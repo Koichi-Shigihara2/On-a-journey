@@ -280,3 +280,22 @@ System Health Check は 11-23 から毎日 failure（終了コード＝全体の
 - **通知はされていた**: System Health は毎回 Discord に1行を送っている（実行ログに「Discord通知: 送信完了」。11-22〜11-29 の全回で確認）。内容は `🟡 System Health 日付: WARNING | SEC✅ … TickerAudit⚠️… SecFresh⚠️… ExtChange⚠️…`（`build_one_line`）。送り先は secret `DISCORD_WEB_HOOK` の指す1つのチャンネルで、実際の画面・届いた時刻はこちらからは見えない。ワークフローの定時は JST 08:30 だが、GitHub の schedule が遅れて実際の実行は 12:50〜16:00 JST ごろ（11-29 は 03:50 UTC＝12:50 JST）。
 - **なぜ気づけなかったか**（見立て）: ①🟡（WARNING）で🔴（CRITICAL）ではなく、毎日ほぼ同じ文面（3件）で、新しい問題か続いている問題かが区別できない。②GitHub 上は11-23から毎日 failure だが、終了コードが「⚠️ が1つでもあれば 1」の設計（SYSHEALTH-SEVERITY-MISMATCH-1）のため、問題が小さくても「失敗」と数えられ、失敗が日常になった（11-22 までは success）。③[K] は誤警告（14銘柄の抹消の後の想定された状態）、[M] は SEC 側の反映待ち、[P] は台帳への登録待ちと、どれも「すぐ直す物」ではなく、誰も直さないまま続いた。
 - **通知の経路の案**（実装はしていない。決めてほしい）: (a) 継続日数を持つ（前日の結果を `_health_history.json` に残し、「⚠️ 3件（6日連続）」と出す。新しい件は 🆕 を付ける）。(b) ⚠️ が3日続いたら全体を 🔴 に上げる（誰も直していない問題の昇格）。(c) 終了コードは 🔴 だけ 1 にし、⚠️ は 0（job success）にする。GitHub の失敗は本当の失敗の時だけ鳴る。(d) 失敗の通知（GitHub の Actions の失敗メール・Discord）の宛先と、確認の担当・期限を決める（[K]・[M]・[P] は「台帳に登録するか、直すか」を期限つきでBACKLOGに）。
+
+## 11. 2026-11-29（夜）System Health の通知の直しと、CL=F の限月の誤判定の修正
+
+### 11-1 System Health の通知（6日間気づけなかった事故への対応）
+- `common/health_history.py`（新）＋ `common/_health_history.json`（毎日記録）＋ `config/system_health_acknowledged.json`（確認済みの台帳。[P] は既存の `external_change_acknowledged.json`）。
+  - **a** 問題ごと（項目の文字。[P] は台帳に無い新しい件を1件ずつ）に最初に出た日・連続の日数・🆕（前の実行に無い問題）を記録し、Discord の1行に「⚠️ 3件（うち 🆕 1件、最長6日連続）」を出す。項目の欄にも「（🆕）」「（N日連続）」を付ける。
+  - **b** 台帳に無い ⚠️ が3日続いたら 🔴 に昇格（その項目の絵文字・全体の重大度が🔴）。台帳に入れた問題は数えず昇格もしない（⚪「確認済み」。`review_by` を過ぎたら効かない）。
+  - **c** 終了コードは🔴があるときだけ1（⚠️だけなら0）。
+  - **d** `CLAUDE_CODE_START.md` に「毎朝の確認」を足し、最初に「System Health の最新の結果（`_health_history.json`）を読み、🔴・🆕・3日以上続く ⚠️ を報告する」を置いた。
+- `System_Health.yml`: `--write-history` で記録を書き、`if: always()` の別のステップで `common/_health_history.json` を commit・push（`contents: write`。🔴で終了コード1でも必ず記録する）。手元の実行は読むだけで書かない。
+- 記録の最初の値（11-23〜11-29）は実行ログから復元した（K＝11-24〜、M＝11-24〜、[P] の RCAT＝11-23〜・COHR と CL=F＝11-25〜）。
+- **今出ている問題の見え方**（手元の実データ、記録の日付 11-29）: 今夜の最初の実行では、[M]（CEG の SEC_LAG、11-24 から6日連続）と [P] の CL=F の件（11-25 から5日連続）が「3日以上続く ⚠️」として🔴に昇格し、`🔴 System Health 日付: CRITICAL | 🔴 2件（うち 🆕 0件、最長6日連続） | …` と出て、終了コードが1になる設計。CL=F は下の修正で閉じたので、最初の実行では [M] だけが🔴になる見込み。CEG が SEC に反映されない間は🔴が続く（直す物ではなく待つ物なので、確認した上で `config/system_health_acknowledged.json` に理由と期限〔例 12-09〕つきで登録するかを決める）。
+- テスト: `tests/test_health_history.py` 11件（🆕・連続の数え方と途切れ・3日で🔴・2日は⚠️のまま・台帳の件は数えず昇格しない・期限切れの台帳・[P] は1件ずつ・記録の書き方と45日・終了コード・Discord の1行）。既存の `tests/test_system_health_workflow_monitor.py` の終了コードの期待を 0/1 に直した。
+
+### 11-2 CL=F の限月の誤判定（[P] の CL=F の件を閉じた）
+- **判定**（`collect_and_send.py::apply_same_contract_change`）: 限月の欄に月の記号が無い値（「CL.NYM」）は乗り換えと判定せず、前日の限月のままとして扱い、印 `contract_unverified` を付ける（値・前日比は変えない）。前日の欄が月の記号の無い値のときは、さらに前の行（直近8件）にさかのぼって月の記号のある直近の限月と比べる（本当の乗り換えは検知し続ける）。テスト3件。11-25 のエントリ（`market_data.json`）は過去の記録なので書き換えていない。
+- **11-24 の行**（`common/market_data/daily/CL=F.json`）: `contract` を `CL.NYM`→`CLF27.NYM` に、`contract_close`＝82.05・`contract_prev_date`＝2026-11-23・`contract_prev_close`＝80.17 を足した（`correct_daily_rows`、reason=`manual`、`_corrections` に前の値と理由を記録）。根拠: Yahoo の今の値（`CLF27.NYM` の日足: 11-23＝80.17・11-24＝82.05〔CL=F の同じ日の終値と一致〕・11-25＝83.68）と、前後の行の限月（11-23・11-25 とも `CLF27.NYM`）。値（open・high・low・close・volume）は変えていない。
+- **ほかの先物（限月を記録し始めた日以降〔CL=F・GC=F は 2026-09-29、ES=F・NQ=F・NIY=F は 10-01〕の全期間で、月の記号の無い限月の行を数えた）**: CL=F 1行（11-24〔直した〕）、ES=F 1行（10-30「ES.CME」）、NQ=F 1行（10-30「NQ.CME」）、GC=F 0行、NIY=F 0行（台帳にあった 11-09 の「NIY.CME」は今は月の記号つきで 0行）。ES=F・NQ=F の2行は確認済みの台帳にあり、Market Pulse が限月を扱うのは CL=F・GC=F だけで影響は無い。同じ形で直すかは決めてほしい（直す場合は Yahoo の `ESZ26.CME`・`NQZ26.CME` の10-30 の終値で確かめてから）。
+- [P] ExternalChange は「8件検知（確認済み7・新しい件0）」になり、CL=F の件が閉じた。

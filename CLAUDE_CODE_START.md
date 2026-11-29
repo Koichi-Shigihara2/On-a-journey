@@ -15,6 +15,10 @@
 - 範囲外の発見は直さず、BACKLOGにも入れず、`FINDINGS.md` に1行で記録する（`CHAT_RULES.md`「発見の溜め方と根治の判断」・事例41）。
   GitHubのscheduleは数時間遅れることがあるため、実行の有無は `gh run list` で先に確かめる
 
+## 毎朝の確認（作業の最初に。2026-11-29 追加）
+
+- **System Health の最新の結果を読む**: `common/_health_history.json`（`git pull` の後。System Health が毎日書く）の `problems` を読み、**🔴・🆕・3日以上続く ⚠️ を報告する**（`severity`＝2が🔴、`new`＝true が🆕、`streak_days`＞＝3 が続いている問題。`acknowledged` は数えない）。直さずに待つ問題は `config/system_health_acknowledged.json`（[P] は `config/external_change_acknowledged.json`）に理由と期限つきで登録する。仕組みは `common/health_history.py`（台帳に無い ⚠️ が3日続くと🔴に上がる。終了コードは🔴だけ1）。
+
 ## 次回の確認手順（未済のものだけ。日時〈JST〉の順。番号は前のまま〈BACKLOGが番号を参照するため〉）
 
 済んだ手順・日付つきの確認の記録は `docs/history/CLAUDE_CODE_START_HISTORY.md`。各項目は「日時｜期限｜確認の手順」。
@@ -77,6 +81,7 @@
    - ⑨**TANUKI の `report.txt`**: SOUN に `Breakeven_Noncash`・`Breakeven_OpIncome_TTM`・`Runway_Basis`（期末つき）。合格: ある。上限が効いた銘柄に `Moat_Phase1_Years: phase1 年数 N → 7（上限）`（11-28 の実測 17銘柄）
    - ⑩**STONKS の出力の4キー**: `results.json` に `core_profit`・`ocf_acceleration`・`ocf_yoy_change`・`gross_margin_trend` が無い（次の STONKS の実行の後）。合格: 0件
    - ⑪**MACRO PULSE のスコア推移**（規則11）: `docs/market-monitor/macro-pulse/data/05_score_history.json` の `points` に `step_rules` の点が日々追加されている。11-30（月）朝は、日曜 22:15 UTC の日次の対象日 2026-11-29 が `points`・`current.as_of`・`recomputed` の最後にある（合格: あり・画面の最新のスコア 37 と同じ）。**11-30 の点は月曜 22:15 UTC の日次の後（12-01 朝）に追加される**ので、そこで `points` の最後が 2026-11-30 になっているかを確かめる（月曜 13:03 UTC の回の対象日は金曜 11-27 のため、点は増えない）。合格: 追加されている・`recomputed` の最後の点と `points` の同じ日の点が一致
+   - ⑫**CEG の9月期が Layer3 に入ったか**（SEC の companyfacts への反映待ち。11-09 提出の 10-Q〈accn 0001868275-26-000119〉。資料 `DUPLICATE_RULES_AND_OLD_PATHS_2026-11-28.md` §10-2）: 11-29（日）夜の SEC_Data_Update の後、`common/sec_data/data/_freshness.json` の CEG が `SEC_LAG` でなく、`common/sec_data/data/CEG/quarterly_2026Q3.json` ができて `common/sec_data/ttm/CEG_ttm_series.json` の最新の `ttm_end` が 2026-09-30、11-30 朝の TANUKI の `latest.json` で `fcf_ttm_end`＝2026-09-30・`earnings_pending` が無い。入っていれば**理論株価・判定の前後を書く**（前〔11-28 計算〕: 理論株価 $28.06・割安度 −88.2%・判定 WATCH・funda 65・timing 40 → 後）。まだ `SEC_LAG` なら、System Health の [M] が🔴のまま続くので報告（期限 12-09 で CRITICAL）。合格: 入っている・前後を記録
    - 合格したら `[[STONKS-DEFICIT-REALITY-EPIC-1]]` の②を済にする（③④は残す）
 ## 決まりへの参照（本文は `CLAUDE_CODE_PROCEDURES.md` の同名の節）
 

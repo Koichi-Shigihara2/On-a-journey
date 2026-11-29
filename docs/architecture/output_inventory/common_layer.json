@@ -230,7 +230,7 @@
     },
     {
      "file": "common/system_health.py",
-     "line": 1360,
+     "line": 1375,
      "func": "main",
      "how": "保存済みファイル",
      "via": "common/sec_data/registration_validator.py::_load_monitor_tickers",
@@ -238,7 +238,7 @@
     },
     {
      "file": "common/system_health.py",
-     "line": 1448,
+     "line": 1481,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "common/sec_data/registration_validator.py::_load_monitor_tickers",
@@ -685,6 +685,22 @@
      "type": "テスト"
     },
     {
+     "file": "tests/test_system_health_ticker_audit.py",
+     "line": 232,
+     "func": "TestRetiredNotCounted.test_retired_in_cik_lookup_only_is_not_a_sync_gap",
+     "how": "保存済みファイル",
+     "via": "common/sec_data/registration_validator.py::_load_monitor_tickers",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_system_health_ticker_audit.py",
+     "line": 238,
+     "func": "TestRetiredNotCounted.test_active_in_cik_lookup_only_is_still_a_sync_gap",
+     "how": "保存済みファイル",
+     "via": "common/sec_data/registration_validator.py::_load_monitor_tickers",
+     "type": "テスト"
+    },
+    {
      "file": "tests/test_system_health_workflow_monitor.py",
      "line": 298,
      "func": "test_main_one_line_shows_j_and_k_in_full",
@@ -695,7 +711,7 @@
     {
      "file": "tests/test_system_health_workflow_monitor.py",
      "line": 306,
-     "func": "test_main_warning_only_j_exits_one",
+     "func": "test_main_warning_only_j_exits_zero",
      "how": "保存済みファイル",
      "via": "common/sec_data/registration_validator.py::_load_monitor_tickers",
      "type": "テスト"
@@ -944,7 +960,7 @@
     },
     {
      "file": "common/system_health.py",
-     "line": 1091,
+     "line": 1094,
      "func": "_check_p",
      "how": "保存済みファイル",
      "via": "common/sector_master.py::load",
@@ -2932,6 +2948,20 @@
   },
   {
    "dir": "common",
+   "file": "common/health_history.py",
+   "decision": "残す（2026-11-27）",
+   "lines": 177,
+   "workflows": [],
+   "code": [],
+   "same_dir": [
+    "common/system_health.py"
+   ],
+   "tests": [
+    "tests/test_health_history.py"
+   ]
+  },
+  {
+   "dir": "common",
    "file": "common/market_pulse_data.py",
    "decision": "残す（2026-11-27）",
    "lines": 63,
@@ -3238,7 +3268,7 @@
    "dir": "common",
    "file": "common/system_health.py",
    "decision": "残す（2026-11-27）",
-   "lines": 1448,
+   "lines": 1481,
    "workflows": [
     ".github/workflows/System_Health.yml"
    ],
@@ -3249,6 +3279,7 @@
     "tests/test_eps_run_status.py",
     "tests/test_external_watch.py",
     "tests/test_fomc_calendar_cache.py",
+    "tests/test_health_history.py",
     "tests/test_market_pulse_headlines_store.py",
     "tests/test_market_pulse_intraday_store.py",
     "tests/test_market_pulse_latest.py",
@@ -3352,7 +3383,7 @@
   "outputs": 8,
   "outputs_with_writer_outside_layer": [],
   "unresolved_write_sites": [],
-  "python_read_sites_into_layer_resolved": 168,
+  "python_read_sites_into_layer_resolved": 170,
   "python_read_sites_unresolved_in_files_mentioning_sec_data": [
    {
     "file": "common/method_change.py",

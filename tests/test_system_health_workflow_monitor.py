@@ -295,15 +295,15 @@ def test_main_one_line_shows_j_and_k_in_full(monkeypatch):
     k_detail = "①見直し候補(candidate>30日)4件: APGE, CON, SN, WST / ②検証由来・無保有4件: APGE, CON, SN, WST"
     sent = _patch_main(monkeypatch, {"label": "🔴 " + j_detail, "ok": False, "detail": j_detail, "critical": True},
                        k_ok=False, k_detail=k_detail)
-    assert sh.main() == 2
+    assert sh.main() == 1                               # 🔴があるときだけ1（⚠️だけなら0。2026-11-29）
     assert j_detail in sent[0]
     assert k_detail in sent[0]
 
 
-def test_main_warning_only_j_exits_one(monkeypatch):
+def test_main_warning_only_j_exits_zero(monkeypatch):
     d = "17件監視 / 失敗（直前に成功あり）1件: Market_Data_Daily_Update.yml(failure 10-07 01:47 UTC、直前の成功 10-06 20:25)"
     _patch_main(monkeypatch, {"label": "⚠️  " + d, "ok": False, "detail": d, "critical": False})
-    assert sh.main() == 1
+    assert sh.main() == 0                               # ⚠️だけなら終了コード0（GitHub の失敗は🔴のときだけ。2026-11-29）
 
 
 # ── 初回待ち（[[SYSHEALTH-CRONRUNS-NEVER-RUN-1]]、2026-10-11） ─────────
@@ -428,9 +428,9 @@ _J_RED = "18件監視 / 成功なし1件: TANUKI_TAIL_SEC_Items.yml(10日間に�
     ({"label": "⚪ " + _J_WAIT, "ok": True, "detail": _J_WAIT, "critical": False, "severity": 0, "icon": "⚪"},
      0, "🟢", "HEALTHY", "CronRuns⚪", "Overall: ✅ HEALTHY"),
     ({"label": "⚠️  " + _J_COVER, "ok": False, "detail": _J_COVER, "critical": False, "severity": 1, "icon": "⚠️"},
-     1, "🟡", "WARNING", "CronRuns⚠️", "Overall: ⚠️ WARNING（問題1件）"),
+     0, "🟡", "WARNING", "CronRuns⚠️", "Overall: ⚠️ WARNING（問題1件）"),
     ({"label": "🔴 " + _J_RED, "ok": False, "detail": _J_RED, "critical": True, "severity": 2, "icon": "🔴"},
-     2, "🔴", "CRITICAL", "CronRuns🔴", "Overall: 🔴 CRITICAL（問題1件）"),
+     1, "🔴", "CRITICAL", "CronRuns🔴", "Overall: 🔴 CRITICAL（問題1件）"),
 ])
 def test_main_overall_severity_matches_discord_and_exit_code(monkeypatch, capsys, j, code, head, word, cron_icon, overall):
     sent = _patch_main(monkeypatch, j)
@@ -448,5 +448,5 @@ def test_main_red_label_of_other_check_is_critical(monkeypatch):
     sent = _patch_main(monkeypatch, {"label": "✅ 17件監視 / すべて正常", "ok": True, "detail": "17件監視 / すべて正常",
                                      "critical": False, "severity": 0, "icon": "✅"})
     monkeypatch.setattr(sh, "check_e_silo", lambda: ("🔴 読み込みエラー: x", False, "x"))
-    assert sh.main() == 2
+    assert sh.main() == 1
     assert sent[0].startswith("🔴 System Health ") and ": CRITICAL |" in sent[0] and "Silo🔴x" in sent[0]

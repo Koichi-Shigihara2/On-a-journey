@@ -1187,7 +1187,8 @@ def discord_notify_label(sent: bool) -> str:
     return "Discord通知: ❌ 送信失敗（HTTPステータスはstderr参照）"
 
 
-def build_one_line(run_date: str, results: dict) -> str:
+def build_one_line(run_date: str, results: dict, summary: str = "") -> str:
+    """Discord の1行。summary は「⚠️ 3件（うち 🆕 1件、最長6日連続）」（common/health_history.py）。あれば状態の後ろに置く"""
     severity = _overall_severity(results)
     globe, status = _OVERALL_HEAD[severity], _OVERALL_WORD[severity]
     parts = []
@@ -1204,7 +1205,10 @@ def build_one_line(run_date: str, results: dict) -> str:
         extra = f"{r.get('short','')}" if (sev or icon == "⚪") else ""
         parts.append(f"{label}{icon}{extra}")
 
-    return f"{globe} System Health {run_date}: {status} | {' '.join(parts)}"
+    head = f"{globe} System Health {run_date}: {status}"
+    if summary:
+        head += f" | {summary}"
+    return f"{head} | {' '.join(parts)}"
 
 
 # ── 全体の重大度（[[SYSHEALTH-SEVERITY-MISMATCH-1]]、2026-10-11） ──────────
@@ -1232,6 +1236,11 @@ def _result_severity(r: dict) -> int:
 
 def _overall_severity(results: dict) -> int:
     return max((_result_severity(r) for r in results.values()), default=0)
+
+
+def _exit_code(severity: int) -> int:
+    """終了コード: 🔴（重大度2）があるときだけ1、⚠️だけなら0（2026-11-29。GitHub の失敗は本当に直す物があるときだけ鳴らす）"""
+    return 1 if severity >= 2 else 0
 
 
 def _overall_text(severity: int, n_problem: int) -> str:
@@ -1340,6 +1349,9 @@ def _check_r(today: Optional[date] = None, daily_dir: Optional[str] = None, wind
 def main() -> int:
     parser = argparse.ArgumentParser(description="全システム健全性チェック")
     parser.add_argument("--quiet", action="store_true", help="コンソール出力を省略")
+    parser.add_argument("--write-history", action="store_true",
+                        help="問題ごとの継続日数の記録（common/_health_history.json）に今日の分を書く（System_Health.yml だけが付ける。"
+                             "付けない実行は記録を読むだけで書かない）")
     args = parser.parse_args()
 
     today    = date.today().isoformat()
@@ -1412,8 +1424,18 @@ def main() -> int:
     results["J"]["severity"] = j.get("severity", results["J"]["severity"])
     results["J"]["icon"] = j.get("icon") or _SEVERITY_ICON[results["J"]["severity"]]
 
+    # 問題ごとの継続日数・🆕・3日続いたら🔴への昇格・確認済みの台帳（common/health_history.py）
+    from common import health_history as hh
+    problems = hh.problem_keys(results, p)
+    history = hh.load_history()
+    ack = hh.load_ack(today)
+    tracked = hh.track(history, today, problems, ack)
+    hh.apply_to_results(results, tracked)
+    summary = hh.summary_text(tracked)
     severity  = _overall_severity(results)
-    n_problem = sum(1 for r in results.values() if r["severity"] > 0)
+    n_problem = len(hh.counted(tracked))
+    if args.write_history:
+        hh.save_history(history, today, problems, tracked, severity)
 
     if not args.quiet:
         print(f"[A] SEC Data:      {label_a}")
@@ -1434,17 +1456,25 @@ def main() -> int:
         print(f"[P] ExternalChange: {label_p}")
         print(f"[Q] Freshness:     {label_q}")
         print(f"[R] DailyValidation: {label_r}")
-        print(f"Overall: {_overall_text(severity, n_problem)}\n")
+        print(f"Overall: {_overall_text(severity, n_problem)}")
+        if summary:
+            print(f"継続: {summary}")
+        for key, tr in sorted(tracked.items(), key=lambda kv: (-kv[1]["severity"], kv[1]["first_seen"])):
+            mark = "⚪確認済み" if tr["acknowledged"] else ("🔴" if tr["severity"] >= 2 else "⚠️")
+            print(f"  {mark}{' 🆕' if tr['new'] else ''} [{tr['item']}] {tr['text'][:70]}（{tr['first_seen']}から{tr['streak_days']}日連続"
+                  f"{'・3日以上続くため昇格' if tr['escalated'] else ''}）")
+        print()
 
     # Discord 通知
-    one_line = build_one_line(today, results)
+    one_line = build_one_line(today, results, summary)
     sent = post_discord(one_line)
     if not args.quiet:
         print(discord_notify_label(sent))
 
-    # 終了コードも全体の重大度から（✅→0、⚠️→1、🔴→2）。SEC content異常（Aの重大）・ワークフロー異常（Jの🔴: 失敗・
-    # 期間内に成功なし）・SECの一次データの鮮度（Mの🔴）は各項目のラベルが🔴のため2になる（以前の判定と同じ）
-    return severity
+    # 終了コードは🔴があるときだけ1（⚠️だけなら0。2026-11-29: ⚠️が1つでも1にしていたため、11-23から毎日 failure になり
+    # 失敗が日常になって6日間気づけなかった）。🔴は、SEC content異常（Aの重大）・ワークフロー異常（Jの🔴）・SECの一次データの鮮度（Mの🔴）・
+    # 台帳に無い⚠️が3日続いた問題の昇格（common/health_history.py）
+    return _exit_code(severity)
 
 
 if __name__ == "__main__":
