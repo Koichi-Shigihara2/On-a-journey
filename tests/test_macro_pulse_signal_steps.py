@@ -94,22 +94,29 @@ def page():
 def test_card_and_healthbar_agree_for_all_values(page):
     if "data/05_signal_steps.json" not in HTML.read_text(encoding="utf-8"):
         pytest.fail("index.html が 05_signal_steps.json を読んでいない（カードとヘルスバーが別の閾値で判定している）")
-    cases = [(key, ind, card, bar, v) for key, ind, card, bar, (lo, hi) in INDS for v in _values(key, lo, hi)]
+    # カードは Python が書く current を読む（規則11）。Python の判定（_step_score・_step_signal）を current に入れて描画し、
+    # 画面が計算するヘルスバー（同じ値・同じ向きを IND_INDEX に入れる）と同じ段になることを確かめる
+    cases = [(key, ind, card, bar, v, {str(t_): [main05._step_score(key, v, t_), main05._step_signal(key, v, t_)[1]] for t_ in (-1, 0, 1)})
+             for key, ind, card, bar, (lo, hi) in INDS for v in _values(key, lo, hi)]
     res = page.evaluate("""(cases) => {
       const out = [];
       const day = 86400000, now = Date.now();
-      for (const [key, ind, card, bar, v] of cases) {
+      for (const [key, ind, card, bar, v, py] of cases) {
         for (const trend of [-1, 0, 1]) {
           const step = Math.max(Math.abs(v) * 0.01, 0.001);
           const vals = [v - 2 * trend * step, v - trend * step, v];
           const saved = IND_INDEX[ind];
           IND_INDEX[ind] = vals.map((x, i) => ({dateMs: now - (3 - i) * day, actual: x, updatedMs: 0, rev: null, revMs: null}));
+          const cur = SCORE_CURRENT.indicators.find(i => i.key === key);
+          const savedCur = Object.assign({}, cur);
+          Object.assign(cur, {value: v, trend: trend, score: py[trend][0], signal: py[trend][1]});
           renderPhaseGauge(); renderL2();
           const c = [...document.querySelectorAll('#pg-signals .pg-sig')].find(e => e.querySelector('.pg-sig-name').textContent.trim() === card);
           const b = [...document.querySelectorAll('#l2Grid .l2-row')].find(e => e.querySelector('.l2-name').textContent.trim() === bar);
           out.push([key, v, trend, c ? c.querySelector('.pg-sig-badge').textContent.trim() : null,
                     b && b.querySelector('.l2-meta') ? b.querySelector('.l2-meta').textContent.trim() : null]);
           IND_INDEX[ind] = saved;
+          Object.assign(cur, savedCur);
         }
       }
       return out;
