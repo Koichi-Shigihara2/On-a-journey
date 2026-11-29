@@ -1022,7 +1022,7 @@
     },
     {
      "file": "tests/test_market_pulse_latest.py",
-     "line": 104,
+     "line": 76,
      "func": "test_pipeline_live_fg_reads_latest_json",
      "how": "保存済みファイル",
      "via": "grep",
@@ -1030,7 +1030,7 @@
     },
     {
      "file": "tests/test_market_pulse_latest.py",
-     "line": 107,
+     "line": 79,
      "func": "test_pipeline_live_fg_reads_latest_json",
      "how": "保存済みファイル",
      "via": "common/market_pulse_data.py::load_latest",
@@ -1038,7 +1038,7 @@
     },
     {
      "file": "tests/test_market_pulse_latest.py",
-     "line": 110,
+     "line": 82,
      "func": "test_pipeline_live_fg_reads_latest_json",
      "how": "保存済みファイル",
      "via": "common/market_pulse_data.py::load_latest",
@@ -1538,14 +1538,6 @@
      "type": "JS・HTML"
     },
     {
-     "file": "scripts/migrate_market_data_comments_history.py",
-     "line": 21,
-     "func": "<module>",
-     "how": "保存済みファイル",
-     "via": "grep",
-     "type": "Python"
-    },
-    {
      "file": "src/market/market_pulse/collect_and_send.py",
      "line": 25,
      "func": "<module>",
@@ -1666,22 +1658,6 @@
      "type": "Python"
     },
     {
-     "file": "tests/test_market_data_comments_history.py",
-     "line": 80,
-     "func": "test_repo_market_data_history_is_derivable_or_already_removed",
-     "how": "保存済みファイル",
-     "via": "grep",
-     "type": "テスト"
-    },
-    {
-     "file": "tests/test_market_data_comments_history.py",
-     "line": 81,
-     "func": "test_repo_market_data_history_is_derivable_or_already_removed",
-     "how": "保存済みファイル",
-     "via": "AST",
-     "type": "テスト"
-    },
-    {
      "file": "tests/test_market_pulse_headlines_push.py",
      "line": 98,
      "func": "test_conflict_rebuilds_and_keeps_both_runs",
@@ -1747,7 +1723,7 @@
     },
     {
      "file": "tests/test_market_pulse_latest.py",
-     "line": 107,
+     "line": 79,
      "func": "test_pipeline_live_fg_reads_latest_json",
      "how": "保存済みファイル",
      "via": "common/market_pulse_data.py::load_latest",
@@ -1755,7 +1731,7 @@
     },
     {
      "file": "tests/test_market_pulse_latest.py",
-     "line": 110,
+     "line": 82,
      "func": "test_pipeline_live_fg_reads_latest_json",
      "how": "保存済みファイル",
      "via": "common/market_pulse_data.py::load_latest",
@@ -2004,8 +1980,8 @@
     "Market Pulse（市況の判定・8段階の結論・天気）",
     "Market Pulseの画面"
    ],
-   "reader_count": 10,
-   "reader_count_test": 6,
+   "reader_count": 9,
+   "reader_count_test": 5,
    "reader_count_compute": 0,
    "group": "2件以上",
    "note": "1日1エントリの市況（指標・センチメント・F&G・Tech Pulse・資金の流れ・クレジット・8段階の結論・天気・data_quality 等）。画面が読む。**AIの出力（Grok）**: summary・haiku（comments_history は2026-11-27に書くのをやめた。画面が前のエントリの summary から作る）（judgment は summary から取り出す）、headlines の items の title_ja・market と translation・relevance。2026-09-26からの再設計（MARKET_PULSE_REDESIGN.md、実装A〜C）で足したキー: stage_conclusions・weather・data_quality・ai_facts・hindenburg・sector_rotation・semis_m7・commodity_fx・watch_list・headlines・calendar・futures",
@@ -2562,11 +2538,6 @@
     {
      "file": "common/market_data/calendar_universe.py",
      "line": 286,
-     "text": "def us_federal_business_days_add(start: date, n: int) -> date:"
-    },
-    {
-     "file": "common/market_data/calendar_universe.py",
-     "line": 299,
      "text": "def previous_us_federal_business_day(d: date) -> date:"
     }
    ],
@@ -2631,12 +2602,12 @@
    "sites": [
     {
      "file": "common/market_data/calendar_universe.py",
-     "line": 332,
+     "line": 319,
      "text": "resp = web_get(\"https://en.wikipedia.org/wiki/List_of_S%26P_500_companies\", \"S&P500構成銘柄 Wikipedia\", headers=headers)"
     },
     {
      "file": "common/market_data/calendar_universe.py",
-     "line": 341,
+     "line": 328,
      "text": "resp = web_get(\"https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv\","
     }
    ],
@@ -2839,9 +2810,7 @@
    "workflows": [
     ".github/workflows/Market_Pulse_Update.yml"
    ],
-   "code": [
-    "scripts/migrate_market_data_comments_history.py"
-   ],
+   "code": [],
    "same_dir": [],
    "tests": [
     "tests/test_buy_roles.py",
@@ -2975,16 +2944,13 @@
    "decision": "残す（2026-10-23）",
    "lines": 317,
    "workflows": [],
-   "code": [
-    "scripts/migrate_market_data_latest.py"
-   ],
+   "code": [],
    "same_dir": [
     "src/market/market_pulse/collect_and_send.py",
     "src/market/market_pulse/stage_conclusions.py"
    ],
    "tests": [
     "tests/test_market_pulse_headlines_store.py",
-    "tests/test_market_pulse_latest.py",
     "tests/test_market_pulse_provisional_kind.py",
     "tests/test_market_pulse_sector_rotation.py",
     "tests/test_sector_master.py",
@@ -3074,7 +3040,7 @@
   "unresolved_write_sites": [],
   "python_read_sites_into_layer_resolved": 24,
   "python_read_sites_unresolved_in_files_mentioning_sec_data": [],
-  "name_hit_sites_resolved": 26,
+  "name_hit_sites_resolved": 25,
   "name_hit_sites_undetermined": [
    {
     "file": "common/method_change.py",
@@ -3102,7 +3068,7 @@
    }
   ],
   "ratio_writer": 0.0,
-  "ratio_reader": 0.074,
+  "ratio_reader": 0.075,
   "threshold": 0.1,
   "hit": false
  },

@@ -96,7 +96,3 @@ def assess(elements: Dict[str, Optional[str]], now_utc: datetime, us_expected_cl
         res["kind"] = kind
         out[name] = res
     return out
-
-
-def stale_names(assessed: Dict[str, Dict[str, Any]]) -> Iterable[str]:
-    return sorted(k for k, v in assessed.items() if v.get("status") == "stale")

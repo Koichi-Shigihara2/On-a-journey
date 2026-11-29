@@ -2938,7 +2938,6 @@
    "workflows": [],
    "code": [
     "browser_checks/check_dependency_map.py",
-    "scripts/migrate_market_data_latest.py",
     "src/market/market_pulse/collect_and_send.py",
     "src/portfolio/snapshot.py",
     "src/value/tanuki_valuation/pipeline.py"
@@ -3204,7 +3203,7 @@
    "dir": "common",
    "file": "common/step_rules.py",
    "decision": "残す（2026-11-27）",
-   "lines": 120,
+   "lines": 107,
    "workflows": [],
    "code": [
     "src/market/macro_pulse/05_main.py",
@@ -3265,7 +3264,7 @@
    "dir": "common",
    "file": "common/value_freshness.py",
    "decision": "残す（2026-11-27）",
-   "lines": 102,
+   "lines": 98,
    "workflows": [],
    "code": [
     "src/market/market_pulse/stage_conclusions.py"
@@ -4104,7 +4103,6 @@
    "what": "market_data.json の最新のエントリだけ（latest.json）を読む部品。latest.json は Market Pulse の段階の一覧に出力として入っている（書き手 collect_and_send.py）",
    "callers": [
     "browser_checks/check_dependency_map.py",
-    "scripts/migrate_market_data_latest.py",
     "src/market/market_pulse/collect_and_send.py",
     "src/portfolio/snapshot.py",
     "src/value/tanuki_valuation/pipeline.py"

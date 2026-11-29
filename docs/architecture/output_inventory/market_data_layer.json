@@ -295,7 +295,7 @@
     {
      "file": "common/market_data/calendar_universe.py",
      "func": "sp500_constituents",
-     "line": 350
+     "line": 337
     }
    ],
    "writers_outside_layer": [],
@@ -327,7 +327,7 @@
    "readers": [
     {
      "file": "common/market_data/calendar_universe.py",
-     "line": 307,
+     "line": 294,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "grep",
@@ -335,7 +335,7 @@
     },
     {
      "file": "common/market_data/calendar_universe.py",
-     "line": 370,
+     "line": 357,
      "func": "write_sp500_copy",
      "how": "保存済みファイル",
      "via": "AST",
@@ -359,7 +359,7 @@
     },
     {
      "file": "tests/test_calendar_universe.py",
-     "line": 45,
+     "line": 44,
      "func": "test_write_sp500_copy_copies_the_cache",
      "how": "保存済みファイル",
      "via": "common/market_data/calendar_universe.py::write_sp500_copy",
@@ -3001,14 +3001,6 @@
      "type": "Python"
     },
     {
-     "file": "scripts/migrate_market_data_latest.py",
-     "line": 57,
-     "func": "main",
-     "how": "保存済みファイル",
-     "via": "common/market_data/reader.py::_load_daily_payload",
-     "type": "Python"
-    },
-    {
      "file": "src/market/market_pulse/breadth_calculator.py",
      "line": 144,
      "func": "compute_breadth",
@@ -3594,7 +3586,7 @@
     },
     {
      "file": "tests/test_common_path_guard.py",
-     "line": 137,
+     "line": 136,
      "func": "test_rotce_partial_run_keeps_other_rows",
      "how": "保存済みファイル",
      "via": "common/sec_data/rotce.py::_load_prices",
@@ -3602,7 +3594,7 @@
     },
     {
      "file": "tests/test_common_path_guard.py",
-     "line": 140,
+     "line": 139,
      "func": "test_rotce_partial_run_keeps_other_rows",
      "how": "保存済みファイル",
      "via": "common/sec_data/rotce.py::_load_prices",
@@ -3610,7 +3602,7 @@
     },
     {
      "file": "tests/test_common_path_guard.py",
-     "line": 152,
+     "line": 151,
      "func": "test_rotce_full_run_rewrites_summary",
      "how": "保存済みファイル",
      "via": "common/sec_data/rotce.py::_load_prices",
@@ -3618,7 +3610,7 @@
     },
     {
      "file": "tests/test_common_path_guard.py",
-     "line": 153,
+     "line": 152,
      "func": "test_rotce_full_run_rewrites_summary",
      "how": "保存済みファイル",
      "via": "common/sec_data/rotce.py::_load_prices",
@@ -4969,7 +4961,7 @@
     "理論株価・判定（TANUKI VALUATION）",
     "HypeCore（TANUKI のtiming・判定の入力）"
    ],
-   "reader_count": 22,
+   "reader_count": 21,
    "reader_count_test": 18,
    "reader_count_compute": 1,
    "group": "2件以上",
@@ -5096,7 +5088,7 @@
     {
      "file": "common/market_data/calendar_universe.py",
      "func": "write_sp500_copy",
-     "line": 375
+     "line": 362
     }
    ],
    "writers_outside_layer": [],
@@ -5208,11 +5200,6 @@
     {
      "file": "common/market_data/calendar_universe.py",
      "line": 286,
-     "text": "def us_federal_business_days_add(start: date, n: int) -> date:"
-    },
-    {
-     "file": "common/market_data/calendar_universe.py",
-     "line": 299,
      "text": "def previous_us_federal_business_day(d: date) -> date:"
     }
    ],
@@ -5277,12 +5264,12 @@
    "sites": [
     {
      "file": "common/market_data/calendar_universe.py",
-     "line": 332,
+     "line": 319,
      "text": "resp = web_get(\"https://en.wikipedia.org/wiki/List_of_S%26P_500_companies\", \"S&P500構成銘柄 Wikipedia\", headers=headers)"
     },
     {
      "file": "common/market_data/calendar_universe.py",
-     "line": 341,
+     "line": 328,
      "text": "resp = web_get(\"https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv\","
     }
    ],
@@ -5309,7 +5296,7 @@
    "dir": "common/market_data",
    "file": "common/market_data/calendar_universe.py",
    "decision": "残す（2026-10-22）",
-   "lines": 390,
+   "lines": 377,
    "workflows": [],
    "code": [
     "common/sec_data/report_consistency_check.py",
@@ -5435,7 +5422,6 @@
     "common/guidance_gap.py",
     "common/sec_data/audit.py",
     "scripts/analysis/market_pulse_redesign.py",
-    "scripts/migrate_market_data_latest.py",
     "src/market/market_pulse/breadth_calculator.py",
     "src/market/market_pulse/collect_and_send.py",
     "src/value/adjusted_eps_analyzer/extract_key_facts.py",
@@ -5456,7 +5442,6 @@
     "tests/test_collect_and_send_market_data_switch.py",
     "tests/test_market_data_reader.py",
     "tests/test_market_data_stale_provisional.py",
-    "tests/test_market_pulse_latest.py",
     "tests/test_reference_check.py"
    ]
   },

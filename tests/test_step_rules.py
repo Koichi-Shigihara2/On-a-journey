@@ -60,7 +60,10 @@ def test_every_boundary_has_a_ramp_at_least_the_continuity_lower_bound(key):
         assert w <= want * 1.08, (key, x, w, want)                # L=3 の式より広くしない（隣の境目と重なる所は狭めてよい。philly の0と5）
         if key != "philly":
             assert abs(w - want) <= 0.08 * want, (key, x, w, want)
-    assert SR.check_table(table) == []                       # 隣り合う境目の幅が重ならない
+    ts = table["tiers"]                                      # 隣り合う境目の補間の幅が重ならない・幅が負でない
+    for a, b in zip(ts, ts[1:]):
+        assert abs(a["x"] - b["x"]) >= (float(a.get("w") or 0.0) + float(b.get("w") or 0.0)) / 2, (key, a["x"], b["x"])
+    assert all(float(t.get("w") or 0.0) >= 0 for t in ts), key
 
 
 @pytest.mark.parametrize("key", list(STEPS))

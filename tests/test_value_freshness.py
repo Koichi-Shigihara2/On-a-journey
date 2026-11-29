@@ -49,7 +49,7 @@ def test_assess_uses_kind_per_input():
     assert res["日経平均"]["status"] == "fresh" and res["日経平均"]["kind"] == "jpx"         # 11-20 は期待する日そのもの
     assert res["HYスプレッド"]["status"] == "fresh" and res["HYスプレッド"]["kind"] == "fred_daily"
     assert res["X"]["status"] == "unknown"
-    assert list(fr.stale_names(fr.assess({"日経平均": "2026-11-19"}, RUN, "2026-11-25"))) == ["日経平均"]
+    assert fr.assess({"日経平均": "2026-11-19"}, RUN, "2026-11-25")["日経平均"]["status"] == "stale"
 
 
 def _entry(nikkei="2026-11-20", spx="2026-11-25"):

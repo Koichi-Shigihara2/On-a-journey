@@ -73,19 +73,6 @@ def ramp_score(table: Dict[str, Any], val: float, trend_dir: int = 0) -> float:
     return y + (hard - plain)
 
 
-def check_table(table: Dict[str, Any]) -> List[str]:
-    """表の検査: 幅が負でない・隣り合う境目の幅が重ならない。問題の文の一覧（無ければ空）"""
-    out: List[str] = []
-    ts = table["tiers"]
-    for a, b in zip(ts, ts[1:]):
-        wa, wb = float(a.get("w") or 0.0), float(b.get("w") or 0.0)
-        if abs(a["x"] - b["x"]) < (wa + wb) / 2:
-            out.append(f"境目 {a['x']} と {b['x']} の補間の幅が重なる（{wa}・{wb}）")
-    if any(float(t.get("w") or 0.0) < 0 for t in ts):
-        out.append("幅が負")
-    return out
-
-
 def hysteresis(prev: Optional[str], value: float, bounds: Sequence[float], labels: Sequence[str], band: float) -> str:
     """境目 bounds（昇順、len(labels)-1 個）で分かれるラベルを、前のラベル prev から、境目を band だけ越えたときだけ切り替える。
     value ≥ 境目 のとき上側（今までの規則: スコアが境目ちょうどなら上のラベル）。前のラベルが無い（None・知らない名前）ときは、

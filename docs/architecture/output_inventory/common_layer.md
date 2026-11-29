@@ -267,7 +267,7 @@
 
 ### `common/market_pulse_data.py`
 - market_data.json の最新のエントリだけ（latest.json）を読む部品。latest.json は Market Pulse の段階の一覧に出力として入っている（書き手 collect_and_send.py）
-- 呼ぶ所: `browser_checks/check_dependency_map.py`、`scripts/migrate_market_data_latest.py`、`src/market/market_pulse/collect_and_send.py`、`src/portfolio/snapshot.py`、`src/value/tanuki_valuation/pipeline.py`
+- 呼ぶ所: `browser_checks/check_dependency_map.py`、`src/market/market_pulse/collect_and_send.py`、`src/portfolio/snapshot.py`、`src/value/tanuki_valuation/pipeline.py`
 
 ### `common/fetch_failure.py`
 - 取得の失敗の重大度の表（System Health の [L][M][O]）と、失敗が続いた日数（failed_since）の記録。ファイルは書かない（failed_since は各書き手が自分のファイルに残す）

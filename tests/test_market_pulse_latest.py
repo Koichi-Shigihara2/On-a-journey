@@ -62,34 +62,6 @@ def test_writer_writes_history_and_latest_and_strips_previous_trails(tmp_path, m
     assert hist[0]["sector_rotation"]["sectors"]["XLK"]["quadrant"] == "Weakening"
 
 
-def _mig():
-    spec = importlib.util.spec_from_file_location("mig_latest", ROOT / "scripts" / "migrate_market_data_latest.py")
-    m = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(m)
-    return m
-
-
-def test_migration_keeps_trail_when_not_reproducible_and_writes_latest(tmp_path, monkeypatch):
-    mig = _mig()
-    import sector_rotation as sr
-    same_trail = _rot()["sectors"]["XLK"]["trail"]
-    es = [{"date": "2026-11-23", "sector_rotation": _rot()}, {"date": "2026-11-24", "sector_rotation": _rot()}, {"date": "2026-11-25", "sector_rotation": _rot()}]
-    es[1]["sector_rotation"]["sectors"]["XLK"]["trail"] = [{"week": "x", "ratio": 1, "momentum": 1}]     # 日足から作り直せない trail
-    # 日足から作り直した trail は same_trail
-    monkeypatch.setattr(sr, "sector_rotation", lambda gs, as_of: {"sectors": {"XLK": {"trail": same_trail}}})
-    assert mig.not_reproducible(es, lambda *a, **k: []) == [(1, "2026-11-24")]
-    p = tmp_path / "market_data.json"
-    p.write_text(json.dumps(es, ensure_ascii=False, indent=2), encoding="utf-8")
-    monkeypatch.setattr("common.market_data.reader.get_price_series_as_of", lambda *a, **k: [])
-    assert mig.main([str(tmp_path)]) == 0
-    out = json.loads(p.read_text(encoding="utf-8"))
-    assert "trail" not in out[0]["sector_rotation"]["sectors"]["XLK"]             # 作り直せる → 消した
-    assert out[1]["sector_rotation"]["sectors"]["XLK"]["trail"][0]["week"] == "x"   # 作り直せない → 残した
-    assert "trail" in out[2]["sector_rotation"]["sectors"]["XLK"]                   # 最新は変えない
-    assert json.loads((tmp_path / "latest.json").read_text(encoding="utf-8")) == out[-1]
-    assert mig.main([str(tmp_path), "--check"]) == 1                                # 作り直せないエントリが残っている間は 1
-
-
 def test_pipeline_live_fg_reads_latest_json(tmp_path):
     tdir = str(ROOT / "src" / "value" / "tanuki_valuation")
     sys.path.insert(0, tdir)

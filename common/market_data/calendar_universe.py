@@ -283,19 +283,6 @@ def us_federal_holidays(year: int) -> set:
     }
 
 
-def us_federal_business_days_add(start: date, n: int) -> date:
-    """start の n 営業日後（土日・連邦の祝日を除く）。"""
-    holidays = us_federal_holidays(start.year) | us_federal_holidays(start.year + 1)
-    count = 0
-    d = start + timedelta(days=1)
-    while True:
-        if d.weekday() < 5 and d not in holidays:
-            count += 1
-            if count == n:
-                return d
-        d += timedelta(days=1)
-
-
 def previous_us_federal_business_day(d: date) -> date:
     """d が土日・連邦の祝日なら、それより前の最も近い営業日（d が営業日ならそのまま）。"""
     while d.weekday() >= 5 or d in us_federal_holidays(d.year):

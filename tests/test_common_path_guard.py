@@ -22,10 +22,9 @@ sys.path.insert(0, REPO)
 REQUESTS_GET_ALLOWED = {"common/external_api.py"}
 
 # 連邦の祝日・営業日の関数（経済指標の公表の予定用。NYSEの休場日ではない）
-FEDERAL_DAY_FUNCS = {"us_federal_holidays", "us_federal_business_days_add", "previous_us_federal_business_day"}
+FEDERAL_DAY_FUNCS = {"us_federal_holidays", "previous_us_federal_business_day"}
 # 使ってよい（ファイル, 関数）。市場の日付ではない日だけ
 FEDERAL_DAY_ALLOWED = {
-    ("common/market_data/calendar_universe.py", "us_federal_business_days_add"),        # 定義
     ("common/market_data/calendar_universe.py", "previous_us_federal_business_day"),    # 定義
     # MACRO PULSE の実行の対象日（経済指標の公表の予定の日。終値は get_sp500_with_asof がその日以前の直近を引く）
     ("src/market/macro_pulse/05_main.py", "default_target_date"),

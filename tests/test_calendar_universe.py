@@ -15,8 +15,7 @@ def test_nyse_and_federal_holidays_are_different_concepts():
     assert date(2026, 10, 12) in cu.us_federal_holidays(2026) and cu.is_nyse_trading_day("2026-10-12")
     assert date(2026, 4, 3) not in cu.us_federal_holidays(2026) and not cu.is_nyse_trading_day("2026-04-03")
     assert date(2026, 6, 19) not in cu.us_federal_holidays(2026) and "2026-06-19" in cu.nyse_holidays("2026-01-01", "2026-12-31")
-    # 連邦の営業日の加算はコロンブス・デーを飛ばす（経済指標の公表の予定用。S&P500 の t+N は nyse_trading_days_add。[[COMMON-PATH-GUARD-1]]）
-    assert cu.us_federal_business_days_add(date(2026, 10, 9), 1) == date(2026, 10, 13)
+    # 連邦の前営業日はコロンブス・デーを飛ばす（経済指標の公表の予定用。S&P500 の t+N は nyse_trading_days_add。[[COMMON-PATH-GUARD-1]]）
     assert cu.previous_us_federal_business_day(date(2026, 10, 12)) == date(2026, 10, 9)
 
 
