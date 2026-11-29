@@ -1474,6 +1474,8 @@ def save_weekly_analysis(df: pd.DataFrame):
 #   - 基準変更の線（05_weekly_analysis.csv で basis が入った最初の日 = basis_start）より前: 当時に記録された値（週次の行の score）だけ。
 #     過去は作り直さない・記録の無い日は補間せず点を出さない（source=recorded）
 #   - 線から後: STEP-RULES-1 の値（その日の events から _compute_current_score。一度書いた日は書き直さない。source=step_rules）
+#   - recomputed（再計算の参考値）: 過去の指標データから全日のスコアを今の基準（STEP-RULES-1）で計算し直した系列（2026-11-29 追加）。
+#     画面の線はこれ・点は上の記録（points）。記録の値とは別のキーで、毎回 events から計算し直す（記録は作り直さない）
 SCORE_HISTORY_PATH = os.path.join(BASE_DATA_DIR, "05_score_history.json")
 
 
@@ -1510,6 +1512,39 @@ def build_score_history(weekly: pd.DataFrame, events: pd.DataFrame, target_date:
     return {"basis": STEP_RULES_BASIS, "basis_start": basis_start, "points": [points[k] for k in sorted(points)]}
 
 
+def build_recomputed_series(events: pd.DataFrame, end_date: date) -> list:
+    """過去の指標データから、全日（暦日）のスコアを今の基準（STEP-RULES-1）で計算した系列 [[日付, スコア], ...]。
+    スコアを出せない日（使える指標の重みが足りない日）は点が無い。各日は、その日までに公開済みの行だけで計算する（先読みしない）"""
+    index = build_score_index(events)
+    firsts = [arr[0][0] for arr in index.values() if arr]
+    if not firsts:
+        return []
+    d = (_EPOCH + timedelta(milliseconds=min(firsts))).date()
+    out = []
+    while d <= end_date:
+        sc = score_from_index(index, d)["score"]
+        if sc is not None:
+            out.append([d.strftime("%Y-%m-%d"), int(sc)])
+        d += timedelta(days=1)
+    return out
+
+
+def build_current_block(index: dict, target_date: date) -> dict:
+    """現在の8指標（画面のカード・ヘッダーの点）。画面は計算せずこれを読む（規則11）。value=None は使えない指標。
+    score は段の表を境目の幅で補間した点（_step_score）、signal は段の名前（bull/neutral/caution/bear）"""
+    cur = score_from_index(index, target_date)
+    items = []
+    for name, key in SCORE_INDICATOR_KEYS:
+        info = cur["indicators"][key]
+        item = {"key": key, "name": name, "value": info["value"], "date": info["date"], "trend": info["trend"],
+                "weight": SCORE_WEIGHTS[key]}
+        if info["value"] is not None:
+            item["score"] = _step_score(key, info["value"], info["trend"])
+            item["signal"] = _step_signal(key, info["value"], info["trend"])[1]
+        items.append(item)
+    return {"as_of": target_date.strftime("%Y-%m-%d"), "score": cur["score"], "weight_total": cur["weight_total"], "indicators": items}
+
+
 def update_score_history(target_date: date, events: pd.DataFrame | None = None, path: str = SCORE_HISTORY_PATH) -> dict:
     """data/05_score_history.json を作り直して書く（線より前は記録だけ・線より後の既存の日は残す）"""
     from common.json_io import atomic_write_json
@@ -1520,8 +1555,12 @@ def update_score_history(target_date: date, events: pd.DataFrame | None = None, 
                 existing = json.load(f)
         except (OSError, ValueError):
             existing = None
-    doc = build_score_history(load_weekly_analysis(), load_events() if events is None else events, target_date, existing)
-    atomic_write_json(path, doc)
+    events = load_events() if events is None else events
+    doc = build_score_history(load_weekly_analysis(), events, target_date, existing)
+    doc["recomputed_basis"] = STEP_RULES_BASIS
+    doc["recomputed"] = build_recomputed_series(events, target_date)
+    doc["current"] = build_current_block(build_score_index(events), target_date)
+    atomic_write_json(path, doc, indent=None)      # 約1万点の系列なので1行にまとめる（画面が読むだけ）
     return doc
 
 
@@ -1604,62 +1643,97 @@ def phase_of_score(score: float, prev_phase=None) -> str:
     return hysteresis(prev_phase, score, PHASE_BOUNDS, PHASE_LABELS, PHASE_BAND)
 
 
-def _compute_current_score(events: pd.DataFrame, target_date: date, prev_phase=None) -> dict:
-    """events.csv から target_date 時点のスコアと各指標の値を計算する。prev_phase: 前の公開の局面（局面の境目の幅に使う。
-    無ければ、その日の段の判定＝初日・7日前や30日前の比較用の計算）"""
-    target_ms = _to_ms(datetime.combine(target_date, datetime.max.time()))
-    known_cutoff_utc = _known_cutoff_utc(target_date)
+# スコアの8指標（events.csv の indicator 名 → キー）と重み
+SCORE_INDICATOR_KEYS = [
+    ('Yield Curve 10Y-2Y', 'yc'),
+    ('HY Spread', 'hy'),
+    ('Philadelphia Fed Manufacturing', 'philly'),
+    ('Chicago Fed National Activity', 'cfnai'),
+    ('Initial Claims 4W MA', 'claims'),
+    ('Building Permits', 'cbcc2'),
+    ('Michigan Consumer Sentiment', 'cbcc'),
+    ('Sahm Rule Recession Indicator', 'sahm'),
+]
+SCORE_WEIGHTS = {'yc': 20, 'hy': 15, 'philly': 18, 'cfnai': 12, 'claims': 10, 'cbcc2': 10, 'cbcc': 8, 'sahm': 7}
 
-    # indicator -> [(date, actual)] sorted by date
-    ind_data = {}
-    for _, r in events.iterrows():
+
+def build_score_index(events: pd.DataFrame) -> dict:
+    """events.csv から、スコアの8指標ごとの行の索引を作る（日ごとの計算を速くするため、1回だけ作る）。
+    indicator → [(d_ms, actual, date_str, known_utc, rev_state)] を d_ms の昇順（同じ日は行の順）に並べたもの。
+    rev_state: None＝改定値なし、(revised_at, 値 or None〈読めない〉)。target_date ごとの絞り込みは score_from_index"""
+    wanted = {n for n, _ in SCORE_INDICATOR_KEYS}
+    out: dict = {n: [] for n in wanted}
+    for r in events.to_dict("records"):
         ind = r.get("indicator", "")
         actual_str = str(r.get("actual", "")).strip()
         date_str = str(r.get("release_date", "")).strip()
-        if not ind or not actual_str or not date_str:
-            continue
-        # [[MACRO-PULSE-CLAIMS-RELEASE-ID-WRONG-1]]・[[MACRO-PULSE-AI-DELTA-LOOKAHEAD-1]]:
-        # 行は観測日に置くため、その日までに書き込まれた（＝公開済みの）行だけを使う
-        # （index.htmlのidxLatestKnownAsOf()〈MACRO-BUG-1〉と同じ考え方の先読み除外）。
-        # updated_atはGitHub Actionsの実行環境（UTC）の時刻。target_dateは米国の日付のため、
-        # 「target_dateの米国東部時間23:59:59」をUTCに直した時刻と比べる（日付の文字列では比べない。
-        # 日次の実行はUTCの0時をまたいで書くため、同じ実行で書いた行が外れてしまう）
-        # M-3: known_at（その値が使えるようになった時刻）があればそれを使う。無ければ従来どおりupdated_at
-        known_utc = _parse_known_at_utc(r.get("known_at", "")) or _parse_updated_at_utc(r.get("updated_at", ""))
-        if known_utc is not None and known_utc > known_cutoff_utc:
+        if ind not in wanted or not actual_str or not date_str:
             continue
         try:
             val = float(actual_str)
-            # M-3 STEP 2: 計算日の時点で改定値が書かれていれば改定値を使う
-            rev_str = str(r.get("revised_actual", "")).strip()
-            rev_at = _parse_known_at_utc(r.get("revised_at", ""))
-            if rev_str and rev_at is not None and rev_at <= known_cutoff_utc:
-                val = float(rev_str)
-            d = datetime.strptime(date_str, "%Y-%m-%d")
-            d_ms = _to_ms(d)
-            if d_ms > target_ms:
-                continue
-            if ind not in ind_data:
-                ind_data[ind] = []
-            ind_data[ind].append((d_ms, val, date_str))
+            d_ms = _to_ms(datetime.strptime(date_str, "%Y-%m-%d"))
         except (ValueError, TypeError):
             continue
+        known_utc = _parse_known_at_utc(r.get("known_at", "")) or _parse_updated_at_utc(r.get("updated_at", ""))
+        rev_str = str(r.get("revised_actual", "")).strip()
+        rev_at = _parse_known_at_utc(r.get("revised_at", ""))
+        rev = None
+        if rev_str and rev_at is not None:
+            try:
+                rev = (rev_at, float(rev_str))
+            except (ValueError, TypeError):
+                rev = (rev_at, None)       # 改定値が読めない行は、改定が有効な日には使わない（従来の動き）
+        out[ind].append((d_ms, val, date_str, known_utc, rev))
+    for ind in out:
+        out[ind].sort(key=lambda x: x[0])
+    return out
 
-    for ind in ind_data:
-        ind_data[ind].sort(key=lambda x: x[0])
+
+def _compute_current_score(events: pd.DataFrame, target_date: date, prev_phase=None) -> dict:
+    """events.csv から target_date 時点のスコアと各指標の値を計算する。prev_phase: 前の公開の局面（局面の境目の幅に使う。
+    無ければ、その日の段の判定＝初日・7日前や30日前の比較用の計算）。日ごとに何度も呼ぶときは build_score_index を1回作って
+    score_from_index を呼ぶ（同じ計算）"""
+    return score_from_index(build_score_index(events), target_date, prev_phase)
+
+
+def score_from_index(index: dict, target_date: date, prev_phase=None) -> dict:
+    """build_score_index の索引から target_date 時点のスコアと各指標の値を計算する（_compute_current_score の本体）。"""
+    import bisect
+    target_ms = _to_ms(datetime.combine(target_date, datetime.max.time()))
+    known_cutoff_utc = _known_cutoff_utc(target_date)
+
+    # [[MACRO-PULSE-CLAIMS-RELEASE-ID-WRONG-1]]・[[MACRO-PULSE-AI-DELTA-LOOKAHEAD-1]]:
+    # 行は観測日に置くため、その日までに書き込まれた（＝公開済みの）行だけを使う
+    # （index.htmlのidxLatestKnownAsOf()〈MACRO-BUG-1〉と同じ考え方の先読み除外）。
+    # known_at（その値が使えるようになった時刻、無ければ updated_at。UTC）が、target_date の米国東部時間23:59:59をUTCに直した時刻より後の行は外す。
+    # 計算日の時点で改定値が書かれていれば改定値を使う（M-3 STEP 2）。最新3点（トレンド用）だけ後ろから集める
+    def last3(ind):
+        arr = index.get(ind, [])
+        hi = bisect.bisect_right(arr, target_ms, key=lambda x: x[0])
+        got = []
+        for k in range(hi - 1, -1, -1):
+            d_ms, val, date_str, known_utc, rev = arr[k]
+            if known_utc is not None and known_utc > known_cutoff_utc:
+                continue
+            if rev is not None and rev[0] <= known_cutoff_utc:
+                if rev[1] is None:
+                    continue
+                val = rev[1]
+            got.append((d_ms, val, date_str))
+            if len(got) == 3:
+                break
+        got.reverse()
+        return got
 
     def latest(ind):
-        arr = ind_data.get(ind, [])
+        arr = last3(ind)
         return (arr[-1][1], arr[-1][2]) if arr else (None, None)
 
     def trend3(ind):
-        arr = ind_data.get(ind, [])
+        arr = last3(ind)
         if len(arr) < 2:
             return 0, []
-        last3 = arr[-3:]
-        changes = []
-        for i in range(1, len(last3)):
-            changes.append(last3[i][1] - last3[i-1][1])
+        changes = [arr[i][1] - arr[i - 1][1] for i in range(1, len(arr))]
         avg = sum(changes) / len(changes)
         return (1 if avg > 0 else -1 if avg < 0 else 0), changes
 
@@ -1667,18 +1741,8 @@ def _compute_current_score(events: pd.DataFrame, target_date: date, prev_phase=N
     score_inputs = []
 
     # 各指標の最新値を取得
-    indicator_keys = [
-        ('Yield Curve 10Y-2Y', 'yc'),
-        ('HY Spread', 'hy'),
-        ('Philadelphia Fed Manufacturing', 'philly'),
-        ('Chicago Fed National Activity', 'cfnai'),
-        ('Initial Claims 4W MA', 'claims'),
-        ('Building Permits', 'cbcc2'),
-        ('Michigan Consumer Sentiment', 'cbcc'),
-        ('Sahm Rule Recession Indicator', 'sahm'),
-    ]
-
-    weights = {'yc':20, 'hy':15, 'philly':18, 'cfnai':12, 'claims':10, 'cbcc2':10, 'cbcc':8, 'sahm':7}
+    indicator_keys = SCORE_INDICATOR_KEYS
+    weights = SCORE_WEIGHTS
 
     for ind_name, key in indicator_keys:
         val, val_date = latest(ind_name)
@@ -1688,7 +1752,7 @@ def _compute_current_score(events: pd.DataFrame, target_date: date, prev_phase=N
         if val is None:
             continue
 
-        # スコア計算（index.html の computeCurrentScore()・ヘルスバーと同じ段の表 SIGNAL_STEPS。MACRO-BUG-1 の
+        # スコア計算（ヘルスバーと同じ段の表 SIGNAL_STEPS。カードは画面が Python の current を読む。MACRO-BUG-1 の
         # philly/claims のトレンド補正±10pt も表の trend に入っている）
         s = _step_score(key, val, trend_dir)
 

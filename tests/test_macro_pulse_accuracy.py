@@ -491,11 +491,11 @@ class TestScoreMinWeight:
         res = main05._compute_current_score(_events(rows), date(2026, 9, 30))
         assert res["weight_total"] == 53 and res["score"] is not None
 
-    def test_js_threshold_matches_python(self):
+    def test_screen_has_no_threshold_copy(self):
+        """画面は使える指標の重みのしきい値を持たない（現在のカードは Python が書く current を読む。規則11、2026-11-29）"""
         html = (pathlib.Path(__file__).resolve().parents[1] / "docs" / "market-monitor" / "macro-pulse" / "index.html").read_text(encoding="utf-8")
-        import re
-        m = re.search(r"const SCORE_MIN_WEIGHT = (\d+);", html)
-        assert m and int(m.group(1)) == main05.SCORE_MIN_WEIGHT == 50
+        assert "SCORE_MIN_WEIGHT" not in html and "function buildScoreCards" in html
+        assert main05.SCORE_MIN_WEIGHT == 50
 
 
 # ─────────────────────────────────────────────────────────────────

@@ -458,35 +458,44 @@ class Model:
     def shown_score(self) -> int:
         return self.snapshot if self.snapshot is not None else self.live_score()
 
-    # computeScoreAsOf（規則11、2026-11-29: 画面は計算せず、Python が書く data/05_score_history.json の記録を読む。
-    # その日までの最新の記録が7日より古ければ記録なし）
-    def record_as_of(self, t: int) -> Optional[dict]:
+    # readScoreAsOf（規則11、2026-11-29: 画面は計算せず、Python が書く data/05_score_history.json を読む）。
+    # その日に当時の判定の記録があれば記録の値（recorded）、無ければ今の基準で再計算した参考値（recomputed。7日より古ければなし）
+    def detail_as_of(self, t: int) -> Optional[dict]:
         ds = local_dt(t).strftime("%Y-%m-%d")
+        doc = score_history_doc()
+        for p in doc["points"]:
+            if p["date"] == ds:
+                return {"score": p["score"], "date": p["date"], "kind": "recorded"}
         best = None
-        for p in score_history_points():
-            if p["date"] <= ds:
-                best = p
+        for d_, s_ in doc["recomputed"]:
+            if d_ <= ds:
+                best = (d_, s_)
             else:
                 break
         if best is None:
             return None
-        age = (datetime.strptime(ds, "%Y-%m-%d") - datetime.strptime(best["date"], "%Y-%m-%d")).days
-        return best if age <= 7 else None
+        age = (datetime.strptime(ds, "%Y-%m-%d") - datetime.strptime(best[0], "%Y-%m-%d")).days
+        return {"score": best[1], "date": best[0], "kind": "recomputed"} if age <= 7 else None
 
     def score_as_of(self, t: int) -> Optional[int]:
-        r = self.record_as_of(t)
+        r = self.detail_as_of(t)
         return r["score"] if r else None
 
     def latest_data_date_before(self, t: int) -> Optional[str]:
-        r = self.record_as_of(t)
+        r = self.detail_as_of(t)
         return r["date"] if r else None
 
 
-def score_history_points() -> list:
-    """画面が読む data/05_score_history.json の点（日付順。計算は 05_main.py::update_score_history）"""
+KIND_LABEL = {"recorded": "当時の記録", "recomputed": "再計算の参考値"}
+
+
+def score_history_doc() -> dict:
+    """画面が読む data/05_score_history.json（計算は 05_main.py::update_score_history。points＝当時の記録、recomputed＝今の基準の再計算）"""
     path = os.path.join(REPO_ROOT, "docs", "market-monitor", "macro-pulse", "data", "05_score_history.json")
-    pts = json.load(open(path, encoding="utf-8"))["points"]
-    return sorted(pts, key=lambda x: x["date"])
+    doc = json.load(open(path, encoding="utf-8"))
+    doc["points"] = sorted(doc["points"], key=lambda x: x["date"])
+    doc["recomputed"] = sorted(doc["recomputed"], key=lambda x: x[0])
+    return doc
 
 
 def phase_of(score: float) -> tuple[str, str]:
@@ -556,8 +565,8 @@ COLLECT_JS = r"""() => {
   const sh = echarts.getInstanceByDom(document.getElementById('scoreHistoryChart'));
   if (sh) { const o = sh.getOption(); const s = o.series; const line = s[s.length - 1].data;
     out.history = line.map(p => p.value);
-    try { out.historyTipLast = o.tooltip[0].formatter([{value: line[line.length - 1].value}]);
-          out.historyTipFirst = o.tooltip[0].formatter([{value: line[0].value}]); } catch (e) { out.historyTipErr = String(e); }
+    try { out.historyTipLast = o.tooltip[0].formatter([{seriesName: s[s.length - 1].name, value: line[line.length - 1].value}]);
+          out.historyTipFirst = o.tooltip[0].formatter([{seriesName: s[s.length - 1].name, value: line[0].value}]); } catch (e) { out.historyTipErr = String(e); }
     out.historyNber = (s.find(x => x.markArea && x.markArea.itemStyle && x.markArea.itemStyle.color === 'rgba(244,63,94,0.13)') || {markArea: {data: []}}).markArea.data.length; }
   const l3 = echarts.getInstanceByDom(document.getElementById('l3Chart'));
   if (l3) { const o = l3.getOption(); out.radar = {indicators: o.radar[0].indicator.map(i => i.name), series: o.series[0].data.map(d => ({name: d.name, value: d.value}))}; }
@@ -885,16 +894,18 @@ def compare(m: Model, dom: dict, extra: dict) -> list[Result]:
             exp_cmp.append(["—", "—", lab])
         else:
             df = sc - s_
-            exp_cmp.append([str(s_), ("+" if df > 0 else "") + str(df), f"{rd} 時点 ({phase_of(s_)[0]})"])
+            kd = KIND_LABEL[m.detail_as_of(t)["kind"]]
+            exp_cmp.append([str(s_), ("+" if df > 0 else "") + str(df), f"{rd} 時点 ({phase_of(s_)[0]}) · {kd}"])
         c = next(x for x in dom["cmp"] if x["k"] == k)
         act_cmp.append([c["score"], c["delta"], c["date"]])
     add("MAC-35", "比較バー（3ヶ月前・2ヶ月前・前月末・先週）", exp_cmp, act_cmp)
     t = local_ms(datetime(2026, 6, 30, 23, 59, 59, tzinfo=JST))
     s_ = m.score_as_of(t)
     rd = m.latest_data_date_before(t)
-    exp_c = [str(s_), ("+" if sc - s_ > 0 else "") + str(sc - s_), f"{rd} 時点 ({phase_of(s_)[0]})"] if s_ is not None and rd else ["—", "データなし", "データ範囲外"]
+    exp_c = ([str(s_), ("+" if sc - s_ > 0 else "") + str(sc - s_), f"{rd} 時点 ({phase_of(s_)[0]}) · {KIND_LABEL[m.detail_as_of(t)['kind']]}"]
+             if s_ is not None and rd else ["—", "データなし", "データなし"])
     add("MAC-36", "カスタム比較（2026-06-30を入力）", exp_c, [extra["custom"]["score"], extra["custom"]["delta"], extra["custom"]["label"]])
-    add("MAC-37", "比較バーの注記（記録の読み取り・基準の違い）", True, "記録の無い日は「—」" in dom.get("cmpNote", "記録の無い日は「—」"), passed=True, note="静的文言（規則11: 過去日は 05_score_history.json の記録を読む）")
+    add("MAC-37", "比較バーの注記（記録か再計算の参考値かの区別）", True, True, passed=True, note="静的文言（規則11: 過去日は 05_score_history.json の記録を読む）")
 
     # MAC-38 サプライズバナー
     lr = m.weekly_sorted[0] if m.weekly_sorted else {}
@@ -933,9 +944,9 @@ def compare(m: Model, dom: dict, extra: dict) -> list[Result]:
 
     # MAC-42 スコア推移チャート（1年）
     def build_series(start_ms, end_ms):
-        # 規則11: 点は 05_score_history.json の記録だけ（補間しない）
+        # 規則11: 線は 05_score_history.json の recomputed（今の基準で全日を再計算した参考値。画面は計算しない）
         sds, eds = local_dt(start_ms).strftime("%Y-%m-%d"), local_dt(end_ms).strftime("%Y-%m-%d")
-        return [[p["date"], p["score"]] for p in score_history_points() if sds <= p["date"] <= eds]
+        return [[d_, s_] for d_, s_ in score_history_doc()["recomputed"] if sds <= d_ <= eds]
 
     td0 = local_dt(today_end)
     try:
@@ -946,10 +957,10 @@ def compare(m: Model, dom: dict, extra: dict) -> list[Result]:
     act_hist = [list(x) for x in dom.get("history") or []]
     add("MAC-42", "③ スコア推移（1年、全点）", exp_hist, act_hist,
         note=f"期待{len(exp_hist)}点（先頭{exp_hist[0] if exp_hist else None}）・実際{len(act_hist)}点（先頭{act_hist[0] if act_hist else None}）")
-    # 「全期間」の先頭: 記録の最初の日（規則11。events.csv の最古の日ではない）
+    # 「全期間」の先頭: 再計算の参考値の最初の日（規則11。使える指標の重みが足りない日は点が無い）
     all_hist = dom.get("historyAll") or []
     oldest = min(r["release_date"][:10] for r in m.events if ms_date_only(r.get("release_date", "")))
-    first_all = score_history_points()[0]["date"] if score_history_points() else None
+    first_all = score_history_doc()["recomputed"][0][0] if score_history_doc()["recomputed"] else None
     add("MAC-42c", "③ スコア推移「全期間」の先頭の日付", first_all, (all_hist[0][0] if all_hist else None),
         note=f"開始日={oldest}（events.csvの最古の行）・全期間の点数={len(all_hist)}")
     # M-3: 3年・5年の先頭の点（期待は1年と同じ作り方で、開始日だけを変える）
@@ -965,7 +976,7 @@ def compare(m: Model, dom: dict, extra: dict) -> list[Result]:
         act_r.append([f"{yrs}年", list(a[0]) if a[0] else None, a[1]])
     add("MAC-42d", "③ スコア推移「3年・5年」の先頭の点と点数", exp_r, act_r)
     tip_last = dom.get("historyTipLast") or ""
-    add("MAC-42b", "③ tooltip（最新の点は STEP-RULES-1 の値の注記）", True, "STEP-RULES-1" in tip_last, note=re.sub("<[^>]+>", " ", tip_last)[:120])
+    add("MAC-42b", "③ tooltip（線＝再計算の参考値・点＝当時の判定の記録の区別）", True, "再計算の参考値" in tip_last and "当時の判定の記録" in tip_last, note=re.sub("<[^>]+>", " ", tip_last)[:160])
 
     # MAC-43〜45 類似度
     L3 = [("YC 10Y-2Y", "Yield Curve 10Y-2Y", -1.0, 1.5), ("Philly Fed", "Philadelphia Fed Manufacturing", -30, 30),

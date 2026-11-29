@@ -654,9 +654,9 @@
       </div>
     </div>
     <!-- [[DUPLICATE-RULES-ZERO-EPIC-1]] 規則11（2026-11-29）: 過去日のスコアは画面で計算せず、Python が書く data/05_score_history.json を読む。
-         判定の基準を変えた日より前は当時に記録された値だけ（記録の無い日は出さない）、後は STEP-RULES-1 の値 -->
+         その日に当時の判定の記録があれば記録の値、無ければ今の基準（STEP-RULES-1）で再計算した参考値。どちらかを日付の横に表示する -->
     <div style="font-family:var(--mono);font-size:9px;color:var(--mut);margin-top:6px;padding:5px 10px;background:rgba(100,116,139,.08);border-left:2px solid var(--bdr)">
-      ※ 比較先の点数は、その日までの最新の記録（7日以内）です。判定の基準を変えた日（2026-11-28）より前は当時に記録された値、後は新しい基準（STEP-RULES-1）の値で、記録の無い日は「—」になります。基準が違う日どうしの差分は参考値です。
+      ※ 比較先の点数は、その日に「当時の判定の記録」があればその値、無ければ「今の基準（STEP-RULES-1）で再計算した参考値」です（日付の横に表示）。判定の基準を変えた日（2026-11-28）より前の記録は旧基準なので、差分は参考値です。
     </div>
   </div>
 
@@ -764,7 +764,7 @@ let DATA = [];
 // コメンタリー生成時にサーバー側で算出・保存された最新スコア
 // （05_weekly_analysis.csv最新行）。{score, phase, analysis_date}。
 // loadWeeklyAnalysis()が読み込み次第セットする。未読込時はnull
-// （computeCurrentScore()はその間ライブ計算値にフォールバックする）。
+// （buildScoreCards()はその間 Python が書いた current.score を使う）。
 let WEEKLY_SNAPSHOT = null;
 let BASIS_START = null;   // 判定の基準を変えた日（週次の行の basis が入った最初の日）。スコア推移のグラフの縦線
 let RAW  = [];
@@ -1182,14 +1182,12 @@ function updateTicker() {
 // ① PHASE GAUGE
 // ═══════════════════════════════════════════════════════
 // MACRO-COMPUTE-DUP-1: 「現在」のスコア計算をrenderPhaseGaugeから分離。
-// computeScoreAsOf()がasOf=現在を指すときに同一ロジックを再利用するための共通関数。
-// M-5 STEP 1: スコアを出すのに要る、使える指標の重みの合計（%）。05_main.py の SCORE_MIN_WEIGHT と同じ値
-const SCORE_MIN_WEIGHT = 50;
+// readScoreAsOf()がasOf=現在を指すときに同一ロジックを再利用するための共通関数。
 
 // [[MACRO-PULSE-CARD-HEALTHBAR-MISMATCH-1]]（M-5 STEP 5）・[[DUPLICATE-RULES-ZERO-EPIC-1]] 規則12・13: 8指標のスコアの段の定義の正は
 // common/step_rules.py の MACRO_SIGNAL_STEPS（Python）。ここは写しを持たず、05_main.py が書く data/05_signal_steps.json を読む
 // （steps＝段の表、ticker_yc＝ティッカーの10Y-2Yの状態ラベルの境目〈スコアの段とは別の粗い境目〉）。
-// カードの点数・文言（computeCurrentScore()）とヘルスバーの判定・目盛り（renderL2()）はどちらもこの表から作る。
+// カードの点数・文言（Python が書く current。buildScoreCards()）とヘルスバーの判定・目盛り（renderL2()）はどちらもこの表から作る。
 // tiers は悪い段から順に判定し、どれにも当たらなければ else。cmp: "<"＝値が小さいほど悪い指標、">"・">="＝大きいほど悪い指標。
 // trend: 直近3点の向きが dir と同じなら score に add を足し、signal を置き換える（Philly・Claims）。
 // 読み込みが終わるまで loadCSVData() は描画しない（SIGNAL_STEPS_READY）
@@ -1200,12 +1198,20 @@ const SIGNAL_STEPS_READY = fetch('data/05_signal_steps.json?t=' + Date.now())
 // SIGNAL_STEPS_END
 
 // スコア推移（過去日のスコア）。計算は Python（05_main.py::update_score_history）で、ここは data/05_score_history.json を読むだけ
-// （[[DUPLICATE-RULES-ZERO-EPIC-1]] 規則11、2026-11-29）。基準変更の線より前は当時の記録だけ・後は STEP-RULES-1 の値。記録の無い日は点が無い
-let SCORE_HISTORY = [];   // [{date:'YYYY-MM-DD', score, source:'recorded'|'step_rules'}] 日付順
+// （[[DUPLICATE-RULES-ZERO-EPIC-1]] 規則11、2026-11-29）。2種類:
+//   SCORE_HISTORY    ＝当時の判定の記録（点）。基準変更の線より前は当時に記録された値だけ・後は STEP-RULES-1 の値。記録の無い日は点が無い
+//   SCORE_RECOMPUTED ＝今の基準（STEP-RULES-1）で過去の指標データから全日を再計算した参考値（線）。記録の値とは別物
+let SCORE_HISTORY = [];      // [{date:'YYYY-MM-DD', score, source:'recorded'|'step_rules'}] 日付順
+let SCORE_RECOMPUTED = [];   // [['YYYY-MM-DD', score], ...] 日付順（全日）
+let SCORE_CURRENT = null;    // 現在の8指標（Python が書く: {as_of, score, weight_total, indicators:[{key,name,value,date,trend,weight,score,signal}]}）
 const SCORE_HISTORY_READY = fetch('data/05_score_history.json?t=' + Date.now())
   .then(r => { if (!r.ok) throw new Error('05_score_history.json ' + r.status); return r.json(); })
-  .then(j => { SCORE_HISTORY = (j.points || []).slice().sort((a, b) => a.date.localeCompare(b.date)); });
-const SCORE_RECORD_MAX_AGE_DAYS = 7;   // その日までの最新の記録が、これより古ければ「記録なし」（週次の記録の1週間分）
+  .then(j => {
+    SCORE_HISTORY = (j.points || []).slice().sort((a, b) => a.date.localeCompare(b.date));
+    SCORE_RECOMPUTED = (j.recomputed || []).slice().sort((a, b) => a[0].localeCompare(b[0]));
+    SCORE_CURRENT = j.current || null;
+  });
+const SCORE_RECOMPUTED_MAX_AGE_DAYS = 7;   // 再計算の参考値が、その日の前のこの日数より古ければ「なし」
 
 // M-4 調査・2026-10-04 の判断: 閾値のパーセンタイル化（M-5 STEP 7 の試算）は採用せず、閾値の出典の有無をカードの tooltip に出す
 // （browser_checks/check_macro_pulse.py の THRESH_BASIS と同じ文言）
@@ -1281,100 +1287,41 @@ function trendDir3(ind, now) {
   return avg > 0 ? 1 : avg < 0 ? -1 : 0;
 }
 
-function computeCurrentScore() {
-  if(!DATA.length)return null;
-  const now=Date.now();
-  const latestActual=(ind)=>idxLatestVal(ind,now);
-  // [[MACRO-PULSE-STALENESS-DISCLOSURE-GAP-1]]対応: 各指標の観測日
-  // （YYYY-MM-DD）をツールチップ表示用に取得する
-  const latestDate=(ind)=>{
-    const e=idxLatestAsOf(ind,now);
-    return e?new Date(e.dateMs).toISOString().slice(0,10):null;
-  };
-  const trend3=(ind)=>trendDir3(ind, now);
+// 8指標カードの表示用の固定の文言（名前・先行性・説明・閾値の表示）と、値の表示の形式。値・点数・判定（signal）・重み・観測日は
+// 計算せず、Python が書く 05_score_history.json の current を読む（[[DUPLICATE-RULES-ZERO-EPIC-1]] 規則11、2026-11-29）。並びがカードの並び
+const CARD_META = [
+  {key:'yc', name:'YC 10Y-2Y', lead:'先行12ヶ月', desc:'10年債と2年債の金利差。逆イールド（マイナス）は景気後退の強力な先行指標。', thresh:'BULL≥+0.5% / BEAR<-0.5%', fmt:v=>(v>=0?'+':'')+v.toFixed(2)+'%'},
+  {key:'hy', name:'HY Spread', lead:'先行2ヶ月', desc:'ハイイールド債と国債の利回り差。信用リスクの高まりを示し、拡大時は景気後退のサイン。', thresh:'BULL≤3.5% / BEAR>6.0%', fmt:v=>v.toFixed(2)+'%'},
+  {key:'cbcc2', name:'Building Permits', lead:'先行3ヶ月', desc:'住宅着工許可件数。住宅投資と建設活動の先行指標。景気サイクルに敏感に反応する。', thresh:'BULL≥1500K / BEAR≤1100K', fmt:v=>v.toFixed(0)+'K'},
+  {key:'philly', name:'Philly Fed Mfg', lead:'先行3ヶ月', desc:'フィラデルフィア連銀製造業景況指数。0超が拡張、0未満が縮小を示す。製造業の先行指標。', thresh:'BULL≥+5 / BEAR<-10', fmt:v=>v.toFixed(1)},
+  {key:'cfnai', name:'CFNAI MA3', lead:'先行1ヶ月', desc:'シカゴ連銀全米活動指数（3ヶ月MA）。85の経済指標を統合した総合景気指数。', thresh:'BULL≥0 / BEAR<-0.7', fmt:v=>v.toFixed(2)},
+  {key:'claims', name:'Initial Claims', lead:'先行1ヶ月', desc:'新規失業保険申請件数4週移動平均。労働市場の健全性を示す週次指標。増加は雇用悪化のサイン。', thresh:'BULL≤215K / BEAR>300K', fmt:v=>(v/1000).toFixed(0)+'K'},
+  // [[MACRO-TOOLTIP-THRESH-LABEL-MISMATCH-1]]対応: 本指標のステップ関数には 'bull' ティアが構造的に存在しない（最良でも 'neutral' 止まり）ため、
+  // thresh は到達可能な最良ティア（NEUTRAL）の境界値を表示する
+  {key:'cbcc', name:'Michigan Sent.', lead:'先行2ヶ月', desc:'ミシガン大学消費者信頼感指数。消費者の現況認識と将来期待を測定。消費支出の先行指標。', thresh:'NEUTRAL≥90 / BEAR<60', fmt:v=>v.toFixed(1)},
+  {key:'sahm', name:'Sahm Rule', lead:'先行1ヶ月', desc:'サームルール不況指標。失業率の3ヶ月移動平均が過去12ヶ月の最低値より0.5pp以上上昇で不況シグナル。', thresh:'BULL<0.3 / BEAR≥0.5', fmt:v=>v.toFixed(2)},
+];
 
-  const yc    =latestActual('Yield Curve 10Y-2Y');
-  const hy    =latestActual('HY Spread');
-  const philly =latestActual('Philadelphia Fed Manufacturing');
-  const cfnai  =latestActual('Chicago Fed National Activity');
-  const claims=latestActual('Initial Claims 4W MA');
-  const cbcc  =latestActual('Michigan Consumer Sentiment');
-  const cbcc2 =latestActual('Building Permits');
-  const sahm   =latestActual('Sahm Rule Recession Indicator');
-
-  const signals=[];
-
-  // [[MACRO-THRESHOLD-INCONSISTENCY-1]]（①YC閾値3セットの調査）・[[MACRO-PULSE-CARD-HEALTHBAR-MISMATCH-1]]（M-5 STEP 5）:
-  // 8指標のカード（この関数）とLAYER2の健全性バー（renderL2()）は、どちらも SIGNAL_STEPS の段で判定する
-  // （YCは bear<-0.5・caution -0.5〜0・neutral 0〜0.5・bull≥0.5）。以前は健全性バーがtickerと同じ -0.2/0.5 を使っていた。
-  // ticker widget（updateTicker()のtk-yc-i、-0.2/0.5の2閾値の INVERTED/FLAT/NORMAL）だけは粗い状態ラベルとして別の閾値のまま
-  let ycScore=50,ycSignal='neutral',ycLabel='—';
-  if(yc!==null){ycLabel=(yc>=0?'+':'')+yc.toFixed(2)+'%';
-    ({score:ycScore, signal:ycSignal}=stepSignal('yc', yc));}
-  signals.push({name:'YC 10Y-2Y',val:ycLabel,score:ycScore,signal:ycSignal,weight:20,lead:'先行12ヶ月',desc:'10年債と2年債の金利差。逆イールド（マイナス）は景気後退の強力な先行指標。',thresh:'BULL≥+0.5% / BEAR<-0.5%',obsDate:latestDate('Yield Curve 10Y-2Y')});
-
-  let hyScore=50,hySignal='neutral',hyLabel='—';
-  if(hy!==null){hyLabel=hy.toFixed(2)+'%';
-    ({score:hyScore, signal:hySignal}=stepSignal('hy', hy));}
-  signals.push({name:'HY Spread',val:hyLabel,score:hyScore,signal:hySignal,weight:15,lead:'先行2ヶ月',desc:'ハイイールド債と国債の利回り差。信用リスクの高まりを示し、拡大時は景気後退のサイン。',thresh:'BULL≤3.5% / BEAR>6.0%',obsDate:latestDate('HY Spread')});
-
-  let cbcc2Score=50,cbcc2Signal='neutral',cbcc2Label='—';
-  if(cbcc2!==null){cbcc2Label=cbcc2.toFixed(0)+'K';
-    ({score:cbcc2Score, signal:cbcc2Signal}=stepSignal('cbcc2', cbcc2));}
-  signals.push({name:'Building Permits',val:cbcc2Label,score:cbcc2Score,signal:cbcc2Signal,weight:10,lead:'先行3ヶ月',desc:'住宅着工許可件数。住宅投資と建設活動の先行指標。景気サイクルに敏感に反応する。',thresh:'BULL≥1500K / BEAR≤1100K',obsDate:latestDate('Building Permits')});
-
-  let phillyScore=50,phillySignal='neutral',phillyLabel='—';
-  if(philly!==null){phillyLabel=philly.toFixed(1);const t=trend3('Philadelphia Fed Manufacturing');
-    ({score:phillyScore, signal:phillySignal}=stepSignal('philly', philly, t));}
-  signals.push({name:'Philly Fed Mfg',val:phillyLabel,score:phillyScore,signal:phillySignal,weight:18,lead:'先行3ヶ月',desc:'フィラデルフィア連銀製造業景況指数。0超が拡張、0未満が縮小を示す。製造業の先行指標。',thresh:'BULL≥+5 / BEAR<-10',obsDate:latestDate('Philadelphia Fed Manufacturing')});
-
-  let cfnaiScore=50,cfnaiSignal='neutral',cfnaiLabel='—';
-  if(cfnai!==null){cfnaiLabel=cfnai.toFixed(2);
-    ({score:cfnaiScore, signal:cfnaiSignal}=stepSignal('cfnai', cfnai));}
-  signals.push({name:'CFNAI MA3',val:cfnaiLabel,score:cfnaiScore,signal:cfnaiSignal,weight:12,lead:'先行1ヶ月',desc:'シカゴ連銀全米活動指数（3ヶ月MA）。85の経済指標を統合した総合景気指数。',thresh:'BULL≥0 / BEAR<-0.7',obsDate:latestDate('Chicago Fed National Activity')});
-
-  let clScore=50,clSignal='neutral',clLabel='—';
-  if(claims!==null){clLabel=(claims/1000).toFixed(0)+'K';const t=trend3('Initial Claims 4W MA');
-    ({score:clScore, signal:clSignal}=stepSignal('claims', claims, t));}
-  signals.push({name:'Initial Claims',val:clLabel,score:clScore,signal:clSignal,weight:10,lead:'先行1ヶ月',desc:'新規失業保険申請件数4週移動平均。労働市場の健全性を示す週次指標。増加は雇用悪化のサイン。',thresh:'BULL≤215K / BEAR>300K',obsDate:latestDate('Initial Claims 4W MA')});
-
-  let cbScore=50,cbSignal='neutral',cbLabel='—';
-  if(cbcc!==null){cbLabel=cbcc.toFixed(1);
-    ({score:cbScore, signal:cbSignal}=stepSignal('cbcc', cbcc));}
-  // [[MACRO-TOOLTIP-THRESH-LABEL-MISMATCH-1]]対応: 本指標のステップ関数には
-  // 'bull'ティアが構造的に存在しない（4分岐とも'bear'/'bear'/'caution'/
-  // 'neutral'で、最良でも'neutral'止まり）。従来のthresh表示「BULL≥90」は
-  // 到達不可能なシグナルを示唆する誤記載だったため、実際に到達可能な最良
-  // ティアのラベル（NEUTRAL）と境界値に修正した。
-  signals.push({name:'Michigan Sent.',val:cbLabel,score:cbScore,signal:cbSignal,weight:8,lead:'先行2ヶ月',desc:'ミシガン大学消費者信頼感指数。消費者の現況認識と将来期待を測定。消費支出の先行指標。',thresh:'NEUTRAL≥90 / BEAR<60',obsDate:latestDate('Michigan Consumer Sentiment')});
-  let sahmScore=50,sahmSignal='neutral',sahmLabel='—';
-  if(sahm!==null){sahmLabel=sahm.toFixed(2);
-    // M-5 STEP 5: 文言も他の指標と同じく段で決める（以前は点数から決めており、最良の段〈12点〉でも「中立」だった）
-    ({score:sahmScore, signal:sahmSignal}=stepSignal('sahm', sahm));}
-
-
-signals.push({name:'Sahm Rule',val:sahmLabel,score:sahmScore,signal:sahmSignal,weight:7,lead:'先行1ヶ月',desc:'サームルール不況指標。失業率の3ヶ月移動平均が過去12ヶ月の最低値より0.5pp以上上昇で不況シグナル。',thresh:'BULL<0.3 / BEAR≥0.5',obsDate:latestDate('Sahm Rule Recession Indicator')});
-  const totalW=signals.reduce((s,sg)=>s+(sg.val!=='—'?sg.weight:0),0);
-  // M-3 STEP 3・M-5 STEP 1: 使える指標の重みの合計（8指標で100）が SCORE_MIN_WEIGHT 未満ならスコアを出さない（null）
-  const liveScore=totalW>=SCORE_MIN_WEIGHT?Math.round(signals.reduce((s,sg)=>s+(sg.val!=='—'?sg.score*sg.weight:0),0)/totalW):null;
-
-  // [[MACRO-PULSE-3M-FORECAST-SNAPSHOT-MISMATCH-1]]: 集計スコアはAI週次解説
-  // 生成時（05_main.py::_compute_current_score()）にサーバー側で算出・
-  // 05_weekly_analysis.csvへ保存された値（WEEKLY_SNAPSHOT）を正とする。
-  // ブラウザ側のライブ再計算（rawScore由来）は、そのスナップショットが
-  // まだ読み込まれていない場合のフォールバックとしてのみ使う。これにより
-  // 「3ヶ月先のマクロ予測」ゲージと「AIウィークリーコメンタリー」が
-  // 常に同一の値を参照する（過去日・本日のスコア推移は 05_score_history.json を読むだけ）。
-  // 各指標ごとのsignals（8指標の現在地カード・アラート判定）は
-  // AIコメンタリーが表現しない粒度のためライブ計算のまま維持する。
-  const score=WEEKLY_SNAPSHOT?WEEKLY_SNAPSHOT.score:liveScore;
-
-  return { score, signals, weightTotal: totalW };
+// 現在の8指標カードの中身。計算しない（Python の current を読むだけ）。読めなければ null
+function buildScoreCards() {
+  if (!SCORE_CURRENT) return null;
+  const byKey = {};
+  (SCORE_CURRENT.indicators || []).forEach(i => { byKey[i.key] = i; });
+  const signals = CARD_META.map(m => {
+    const i = byKey[m.key] || {};
+    const has = i.value !== null && i.value !== undefined;
+    return {name:m.name, val:has ? m.fmt(i.value) : '—', score:has ? i.score : 50, signal:has ? i.signal : 'neutral',
+            weight:i.weight, lead:m.lead, desc:m.desc, thresh:m.thresh, obsDate:has ? i.date : null};
+  });
+  // 集計スコアは AI 週次解説の生成時に保存された値（WEEKLY_SNAPSHOT。[[MACRO-PULSE-3M-FORECAST-SNAPSHOT-MISMATCH-1]]）を正とし、
+  // まだ読み込まれていない間は Python が書いた current.score を使う（どちらも Python の値）
+  const score = WEEKLY_SNAPSHOT ? WEEKLY_SNAPSHOT.score : SCORE_CURRENT.score;
+  return { score, signals, weightTotal: SCORE_CURRENT.weight_total };
 }
 
 
 function renderPhaseGauge() {
-  const result=computeCurrentScore();
+  const result=buildScoreCards();
   if(!result)return;
   const { score, signals, weightTotal } = result;
 
@@ -1658,12 +1605,12 @@ function onL3SliderInput(idx){
   const scoreEl=el('l3SliderScore');
   if(!isNow&&scoreEl){
     const snapDate=new Date(snap.date);snapDate.setHours(23,59,59,0);
-    const snapScore=computeScoreAsOf(snapDate);
+    const snapScore=readScoreAsOf(snapDate);
     if(snapScore!==null){
       const ph=phaseLabel(snapScore);const col=phaseColor(snapScore);
       scoreEl.innerHTML=`→ スコア: <span style="color:${col};font-weight:700">${snapScore}</span> <span style="color:var(--mut)">(${ph})</span>`;
     } else {
-      scoreEl.innerHTML='<span style="color:var(--mut)">→ スコア: 記録なし</span>';
+      scoreEl.innerHTML='<span style="color:var(--mut)">→ スコア: なし</span>';
     }
   } else if(scoreEl){scoreEl.innerHTML='';}
   drawL3Chart(snap.vals, isNow);
@@ -1824,10 +1771,19 @@ function setScoreRange(years) {
 }
 
 function buildScoreTimeSeries(startDate, endDate) {
-  // 05_score_history.json の点だけ（補間しない・記録の無い日は点が無い）
+  // 線: 今の基準（STEP-RULES-1）で全日を再計算した参考値（05_score_history.json の recomputed）
+  const s = localDateStr(startDate), e = localDateStr(endDate);
+  return SCORE_RECOMPUTED.filter(p => p[0] >= s && p[0] <= e);
+}
+
+function buildScoreRecords(startDate, endDate) {
+  // 点: 当時の判定の記録（05_score_history.json の points）。記録の無い日は点が無い
   const s = localDateStr(startDate), e = localDateStr(endDate);
   return SCORE_HISTORY.filter(p => p.date >= s && p.date <= e).map(p => [p.date, p.score]);
 }
+
+const SCORE_LINE_NAME = '今の基準で再計算した参考値（線）';
+const SCORE_DOT_NAME = '当時の判定の記録（点）';
 
 function renderScoreHistory() {
   const chartEl = el('scoreHistoryChart');
@@ -1847,6 +1803,7 @@ function renderScoreHistory() {
   }
 
   const series = buildScoreTimeSeries(startDate, today);
+  const records = buildScoreRecords(startDate, today);
 
   // NBER後退期をmarkAreaに変換（通常 vs 外生で色分け）
   const markAreasNormal = NBER_RECESSIONS
@@ -1883,30 +1840,35 @@ function renderScoreHistory() {
   let chart = echarts.getInstanceByDom(chartEl);
   if(!chart) chart = echarts.init(chartEl, null, {renderer:'svg'});
 
-  // [[DUPLICATE-RULES-ZERO-EPIC-1]] 規則11: 点は Python が書く 05_score_history.json の値だけ（画面は計算しない）。
-  // 基準変更の線より前は当時に記録された値、後は STEP-RULES-1 の値。tooltip に出どころを書く
+  // [[DUPLICATE-RULES-ZERO-EPIC-1]] 規則11: 画面は計算しない（05_score_history.json を読むだけ）。
+  // 線＝今の基準（STEP-RULES-1）で全日を再計算した参考値、点＝当時の判定の記録（基準変更の線より前は旧基準の週次の記録、後は STEP-RULES-1）
   const todayStr = localDateStr(today);
   chart.setOption({
     backgroundColor: 'transparent',
-    grid: {top:24, right:20, bottom:36, left:44},
+    grid: {top:34, right:20, bottom:36, left:44},
+    legend: {
+      data: [{name: SCORE_LINE_NAME, icon:'rect'}, {name: SCORE_DOT_NAME, icon:'circle'}],
+      top:0, left:44, itemWidth:14, itemHeight:8,
+      textStyle:{color:'#94a3b8', fontSize:9, fontFamily:"'Space Mono',monospace"},
+    },
     tooltip: {
       trigger:'axis',
       backgroundColor:'#111520',
       borderColor:'#1e2840',
       textStyle:{color:'#e2e8f0', fontSize:10, fontFamily:"'Space Mono',monospace"},
       formatter: params => {
-        const p = params[0];
+        const line = params.find(x => x.seriesName === SCORE_LINE_NAME);
+        const dot = params.find(x => x.seriesName === SCORE_DOT_NAME);
+        const p = line || dot;
         if(!p) return '';
-        const score = p.value[1];
-        const ph = phaseLabel(score);
-        const col = phaseColor(score);
-        const rec = SCORE_HISTORY.find(x => x.date === p.value[0]);
-        const methodNote = rec && rec.source === 'step_rules'
-          ? '判定の基準 STEP-RULES-1 の値'
-          : '当時に記録された値（旧基準・週次）';
-        return `<span style="font-family:var(--mono);font-size:9px;color:var(--mut)">${p.value[0]}</span><br>` +
-               `Score: <span style="color:${col};font-weight:700">${score}</span> <span style="color:#64748b">(${ph})</span><br>` +
-               `<span style="color:#64748b;font-size:9px">※ ${methodNote}</span>`;
+        const day = p.value[0];
+        const rows = [];
+        if(line) rows.push(`再計算の参考値（今の基準）: <span style="color:${phaseColor(line.value[1])};font-weight:700">${line.value[1]}</span> <span style="color:#64748b">(${phaseLabel(line.value[1])})</span>`);
+        const rec = SCORE_HISTORY.find(x => x.date === day);
+        if(rec) rows.push(`当時の判定の記録: <span style="color:${phaseColor(rec.score)};font-weight:700">${rec.score}</span> <span style="color:#64748b">(${phaseLabel(rec.score)}・${rec.source === 'step_rules' ? '基準 STEP-RULES-1' : '旧基準・週次'})</span>`);
+        else rows.push('<span style="color:#64748b">当時の判定の記録: なし</span>');
+        return `<span style="font-family:var(--mono);font-size:9px;color:var(--mut)">${day}</span><br>` + rows.join('<br>') +
+               `<br><span style="color:#64748b;font-size:9px">※ 線＝今の基準で再計算した参考値／点＝当時の判定の記録</span>`;
       }
     },
     xAxis: {
@@ -1954,14 +1916,25 @@ function renderScoreHistory() {
                  formatter: p => p.name || 'EXOG'}
         }
       },
-      // スコア折れ線
+      // 当時の判定の記録（点）。線とは別の系列（記録の値は作り直さない）
       {
+        name: SCORE_DOT_NAME,
+        type:'line',
+        data: records.map(p => ({value: [p[0], p[1]]})),
+        lineStyle:{width:0},
+        itemStyle:{color:'#f59e0b', borderColor:'#0b0f1a', borderWidth:1},
+        symbol:'circle',
+        symbolSize:7,
+        z:5,
+      },
+      // スコア折れ線（今の基準で再計算した参考値）
+      {
+        name: SCORE_LINE_NAME,
         type:'line',
         data: series.map(p => ({value: [p[0], p[1]]})),
         lineStyle:{color:'#3b82f6', width:2},
         itemStyle:{color:'#3b82f6'},
-        symbol:'circle',
-        symbolSize:3,
+        symbol:'none',
         smooth:0.3,
         areaStyle:{
           color:{
@@ -2183,20 +2156,23 @@ function phaseColor(score){
   return score<30?'var(--grn)':score<52?'var(--acc)':score<70?'var(--amb)':'var(--red)';
 }
 
-// asOf（Date）までの最新のスコアの記録（05_score_history.json の点）。SCORE_RECORD_MAX_AGE_DAYS より古ければ null（補間しない）
-function scoreRecordAsOf(asOf) {
+// asOf（Date）の日のスコア。計算はしない（Python が書いた 05_score_history.json を読むだけ）。
+// その日に当時の判定の記録があれば記録の値（kind='recorded'）、無ければ今の基準で再計算した参考値（kind='recomputed'）。どちらも無ければ null
+function scoreDetailAsOf(asOf) {
   const d = asOf instanceof Date ? asOf : new Date(asOf);
   const ds = localDateStr(d);
+  const rec = SCORE_HISTORY.find(p => p.date === ds);
+  if (rec) return {score: rec.score, date: rec.date, kind: 'recorded'};
   let best = null;
-  for (const p of SCORE_HISTORY) { if (p.date <= ds) best = p; else break; }
+  for (const p of SCORE_RECOMPUTED) { if (p[0] <= ds) best = p; else break; }
   if (!best) return null;
-  const ageDays = Math.round((endOfLocalDay(ds).getTime() - endOfLocalDay(best.date).getTime()) / 86400000);
-  return ageDays <= SCORE_RECORD_MAX_AGE_DAYS ? best : null;
+  const ageDays = Math.round((endOfLocalDay(ds).getTime() - endOfLocalDay(best[0]).getTime()) / 86400000);
+  return ageDays <= SCORE_RECOMPUTED_MAX_AGE_DAYS ? {score: best[1], date: best[0], kind: 'recomputed'} : null;
 }
+const SCORE_KIND_LABEL = {recorded: '当時の記録', recomputed: '再計算の参考値'};
 
-// asOf 時点のスコア。計算はしない（Python が書いた記録を読むだけ）。記録が無ければ null
-function computeScoreAsOf(asOf) {
-  const r = scoreRecordAsOf(asOf);
+function readScoreAsOf(asOf) {
+  const r = scoreDetailAsOf(asOf);
   return r ? r.score : null;
 }
 
@@ -2207,7 +2183,7 @@ function renderCompareBar(currentScore, currentPhase) {
 
 
   function fillCell(scoreId, deltaId, dateId, asOf, label) {
-    const rec = scoreRecordAsOf(asOf);
+    const rec = scoreDetailAsOf(asOf);
     const score = rec ? rec.score : null;
     const refDate = rec ? rec.date : null;
     const scoreEl=el(scoreId), deltaEl=el(deltaId), dateEl=el(dateId);
@@ -2223,7 +2199,7 @@ function renderCompareBar(currentScore, currentPhase) {
     const sign = diff>0?'+':'';
     deltaEl.textContent = `${sign}${diff}`;
     deltaEl.className = 'cmp-delta-lg '+(diff>0?'up':diff<0?'dn':'flat');
-    dateEl.textContent = refDate+' 時点 ('+phaseLabel(score)+')';
+    dateEl.textContent = refDate+' 時点 ('+phaseLabel(score)+') · '+SCORE_KIND_LABEL[rec.kind];
   }
 
   const today = new Date(); today.setHours(23,59,59,0);
@@ -2246,7 +2222,7 @@ function renderCustomCmp() {
   if(!dateStr) return;
   const currentScore = parseInt(el('pg-score-num').textContent||'0');
   const asOf = endOfLocalDay(dateStr);
-  const rec = scoreRecordAsOf(asOf);
+  const rec = scoreDetailAsOf(asOf);
   const score = rec ? rec.score : null;
   const refDate = rec ? rec.date : null;
   const scoreEl = el('cmp-custom-score');
@@ -2255,7 +2231,7 @@ function renderCustomCmp() {
   if(score===null||refDate===null){
     scoreEl.textContent='—'; scoreEl.style.color='var(--mut)';
     deltaEl.textContent='データなし'; deltaEl.className='cmp-delta flat';
-    labelEl.textContent='記録なし';
+    labelEl.textContent='データなし';
     return;
   }
   const diff = currentScore - score;
@@ -2264,7 +2240,7 @@ function renderCustomCmp() {
   scoreEl.style.color = phaseColor(score);
   deltaEl.textContent = `${sign}${diff}`;
   deltaEl.className = 'cmp-delta '+(diff>0?'up':diff<0?'dn':'flat');
-  labelEl.textContent = refDate+' 時点 ('+phaseLabel(score)+')';
+  labelEl.textContent = refDate+' 時点 ('+phaseLabel(score)+') · '+SCORE_KIND_LABEL[rec.kind];
 }
 
 // ═══════════════════════════════════════════════════════

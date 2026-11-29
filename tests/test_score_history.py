@@ -7,7 +7,7 @@
 import importlib.util
 import json
 import sys
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 import pandas as pd
@@ -77,4 +77,120 @@ def test_screen_reads_the_history_and_has_no_past_score_calculation():
     html = (ROOT / "docs" / "market-monitor" / "macro-pulse" / "index.html").read_text(encoding="utf-8")
     assert "data/05_score_history.json" in html
     assert "function calcSignal" not in html and "function lerp" not in html and "latestActualAsOf" not in html   # 過去日の折れ線を持たない
-    assert "function scoreRecordAsOf" in html
+    assert "function scoreDetailAsOf" in html and "SCORE_RECOMPUTED" in html
+
+
+# ───────── 再計算の参考値（線）・現在の8指標（カード）。画面は計算せず読むだけ ─────────
+def _event(ind, d, v, known=None, rev=None, rev_at=None, upd="2026-11-01 00:00:00"):
+    r = {c: "" for c in main05.EVENTS_COLUMNS}
+    r.update(indicator=ind, release_date=d, actual=str(v), updated_at=upd)
+    if known:
+        r["known_at"] = known
+    if rev is not None:
+        r["revised_actual"], r["revised_at"] = str(rev), rev_at
+    return r
+
+
+def _synthetic_events():
+    rows = []
+    for k in range(12):                         # 全部の指標に、月ごとの行（改定値・known_at・読めない行・同じ日の複数行を混ぜる）
+        d = f"2026-{(k % 9) + 1:02d}-{(k % 27) + 1:02d}"
+        rows += [
+            _event("Yield Curve 10Y-2Y", d, 0.1 * k - 0.3, known=d + "T12:00:00Z"),
+            _event("HY Spread", d, 3 + 0.2 * k, rev=3.1 + 0.2 * k, rev_at="2026-10-01T00:00:00Z"),
+            _event("Philadelphia Fed Manufacturing", d, 10 - 3 * k),
+            _event("Chicago Fed National Activity", d, -0.1 * k),
+            _event("Initial Claims 4W MA", d, 200000 + 5000 * k),
+            _event("Building Permits", d, 1500 - 20 * k),
+            _event("Michigan Consumer Sentiment", d, 90 - 2 * k),
+            _event("Sahm Rule Recession Indicator", d, 0.05 * k),
+        ]
+    rows.append(_event("HY Spread", "2026-09-30", "x"))                                   # 読めない値は読み飛ばす
+    rows.append(_event("HY Spread", "2026-10-02", 9.9, rev="bad", rev_at="2026-10-03T00:00:00Z"))   # 改定値が読めない行は、改定が有効な日には使わない
+    return pd.DataFrame(rows, columns=main05.EVENTS_COLUMNS).fillna("")
+
+
+def _reference_score(events, target):
+    """索引を使わない素朴な実装（行を全部見る）。score_from_index と同じ結果になるはずの基準"""
+    cutoff = main05._known_cutoff_utc(target)
+    tms = main05._to_ms(pd.Timestamp(target).to_pydatetime().replace(hour=23, minute=59, second=59, microsecond=999999))
+    inds = {}
+    for _, r in events.iterrows():
+        ind, a, ds = r["indicator"], str(r["actual"]).strip(), str(r["release_date"]).strip()
+        if not ind or not a or not ds:
+            continue
+        ku = main05._parse_known_at_utc(r["known_at"]) or main05._parse_updated_at_utc(r["updated_at"])
+        if ku is not None and ku > cutoff:
+            continue
+        try:
+            v = float(a)
+            rs, ra = str(r["revised_actual"]).strip(), main05._parse_known_at_utc(r["revised_at"])
+            if rs and ra is not None and ra <= cutoff:
+                v = float(rs)
+            dm = main05._to_ms(pd.Timestamp(ds).to_pydatetime())
+            if dm > tms:
+                continue
+        except (ValueError, TypeError):
+            continue
+        inds.setdefault(ind, []).append((dm, v, ds))
+    for k in inds:
+        inds[k].sort(key=lambda x: x[0])
+    return inds
+
+
+def test_index_score_equals_the_plain_calculation_on_every_day():
+    ev = _synthetic_events()
+    idx = main05.build_score_index(ev)
+    d = date(2026, 1, 1)
+    while d <= date(2026, 12, 31):
+        got = main05.score_from_index(idx, d)
+        plain = _reference_score(ev, d)
+        for name, key in main05.SCORE_INDICATOR_KEYS:
+            arr = plain.get(name, [])
+            info = got["indicators"][key]
+            assert info["value"] == (arr[-1][1] if arr else None), (d, key)
+            assert info["date"] == (arr[-1][2] if arr else None), (d, key)
+            last3 = arr[-3:]
+            ch = [last3[i][1] - last3[i - 1][1] for i in range(1, len(last3))]
+            tr = 0 if len(last3) < 2 else (1 if sum(ch) / len(ch) > 0 else -1 if sum(ch) / len(ch) < 0 else 0)
+            assert info["trend"] == tr, (d, key)
+        assert main05._compute_current_score(ev, d) == got                        # 1日だけの呼び出しも同じ
+        d += timedelta(days=1)
+
+
+def test_recomputed_series_is_every_day_with_a_score_and_never_looks_ahead():
+    ev = _synthetic_events()
+    series = main05.build_recomputed_series(ev, date(2026, 12, 31))
+    days = [d for d, _ in series]
+    assert days == sorted(set(days)) and days[-1] == "2026-12-31"
+    assert all(isinstance(s, int) for _, s in series)
+    assert all(main05._compute_current_score(ev, date.fromisoformat(d))["score"] == s for d, s in series[::17])
+    # 最初の行より前の日・重みが足りない日は点が無い
+    assert main05.build_recomputed_series(ev.iloc[0:0], date(2026, 12, 31)) == []
+
+
+def test_current_block_is_what_the_screen_cards_show():
+    ev = _synthetic_events()
+    idx = main05.build_score_index(ev)
+    cur = main05.build_current_block(idx, date(2026, 11, 30))
+    assert [i["key"] for i in cur["indicators"]] == [k for _, k in main05.SCORE_INDICATOR_KEYS]
+    assert cur["weight_total"] == sum(main05.SCORE_WEIGHTS.values()) and cur["score"] is not None
+    for i in cur["indicators"]:
+        assert i["weight"] == main05.SCORE_WEIGHTS[i["key"]] and i["signal"] in ("bull", "neutral", "caution", "bear")
+        assert i["score"] == main05._step_score(i["key"], i["value"], i["trend"])
+    assert main05.build_current_block(idx, date(1990, 1, 1))["score"] is None            # 使える指標が無ければ点を出さない
+
+
+def test_published_json_has_line_dots_and_current():
+    data = ROOT / "docs" / "market-monitor" / "macro-pulse" / "data"
+    doc = json.loads((data / "05_score_history.json").read_text(encoding="utf-8"))
+    assert doc["recomputed_basis"] == BASIS and len(doc["recomputed"]) > 5000                     # 全期間の線
+    assert doc["points"] and all(p["source"] in ("recorded", "step_rules") for p in doc["points"])   # 点（記録）は別のキー
+    assert [i["key"] for i in doc["current"]["indicators"]] == [k for _, k in main05.SCORE_INDICATOR_KEYS]
+
+
+def test_screen_has_no_score_calculation_left():
+    html = (ROOT / "docs" / "market-monitor" / "macro-pulse" / "index.html").read_text(encoding="utf-8")
+    assert "computeCurrentScore" not in html and "computeScoreAsOf" not in html and "SCORE_MIN_WEIGHT" not in html
+    assert "function buildScoreCards" in html and "SCORE_CURRENT" in html
+    assert "今の基準で再計算した参考値（線）" in html and "当時の判定の記録（点）" in html           # 凡例

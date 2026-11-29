@@ -7,17 +7,17 @@
 import json
 import os
 import tempfile
-from typing import Any
+from typing import Any, Optional
 
 
-def atomic_write_json(path: str, payload: Any) -> None:
-    """tempfile→os.replace()でアトミックに書く（UTF-8・ensure_ascii=False・indent=2）。親フォルダが無ければ作る。"""
+def atomic_write_json(path: str, payload: Any, indent: Optional[int] = 2) -> None:
+    """tempfile→os.replace()でアトミックに書く（UTF-8・ensure_ascii=False・既定は indent=2。indent=None なら1行にまとめる）。親フォルダが無ければ作る。"""
     directory = os.path.dirname(path)
     os.makedirs(directory, exist_ok=True)
     fd, tmp_path = tempfile.mkstemp(dir=directory, prefix=".tmp_", suffix=".json")
     try:
         with os.fdopen(fd, "w", encoding="utf-8") as f:
-            json.dump(payload, f, ensure_ascii=False, indent=2)
+            json.dump(payload, f, ensure_ascii=False, indent=indent, **({"separators": (",", ":")} if indent is None else {}))
         os.replace(tmp_path, path)
     except BaseException:
         try:
