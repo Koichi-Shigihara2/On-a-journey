@@ -3246,6 +3246,20 @@ Update workflows実装・本番消費者8ファイル中3/8切替完了〉へ既
 
 ---
 
+## 2026-11-29 済んだ手順（55c。MACRO PULSE の週次の確認に合格、MARKETPULSE-REVIEW-EPIC-1 を BACKLOG_DONE へ移設）
+
+- 実行: weekly-analysis 46218224800（02:58 UTC）・予定表の更新 46218317485（03:00 UTC）、ともに success（GitHub の schedule が約5時間遅れ）
+- ①合格・②合格（上の完了欄のとおり）・③移設
+
+以下は手順55c の原文。
+
+55c. **MACRO PULSE の週次の実行の後の確認**（旧 手順49⑤・51④）と **MARKETPULSE-REVIEW-EPIC-1 の移設の判断**
+   - 日時: 次の MACRO PULSE の週次（土曜 22:11 UTC の weekly-analysis。11-28 の週次は 11-28 22:11 UTC）の実行の後
+   - 期限: 2026-12-01
+   - ①**EPIC 順2（旧 49⑤）**: `05_weekly_analysis.csv` の次の行の `factor_analysis` が、寄与0の指標（点数が1週前と同じ）を理由にしていない。合格: 寄与0の指標を理由に挙げた行 0件（実行ログの「寄与0の指標を理由に挙げた」の警告 0）
+   - ②**EPIC 順4（旧 51④）**: 次の週次の行に `basis=STEP-RULES-1`、`score` は小数の点数を丸めた整数、`phase` は前の週から2pt越えたときだけ変わる（前の週が拡張で今週スコア30・31なら拡張のまま、32以上で踊り場）。画面のスコア推移に縦線。合格: `basis` 列が `STEP-RULES-1`・整数の `score`・局面の変化が2ptの幅どおり
+   - ③**移設の判断**: ①②が合格し、手順48〜54 の残りは 2026-11-28 に合格済み（記録は `docs/history/CLAUDE_CODE_START_HISTORY.md`）。合格: ①②とも合格なら `[[MARKETPULSE-REVIEW-EPIC-1]]` を BACKLOG_DONE.md へ移設（移設しない間は BACKLOG に残す）
+
 ## 済んだ確認手順（2026-11-06）: 18・19・20
 
 結果: 18は合格（BACKLOG_DONE.mdへ移設）、19・20は合格（`[[MARKETPULSE-MOVE-POSTMORTEM-EPIC-1]]`の①・②に確認を書き足した）。19では11-03の`Market_Pulse_Headlines.yml`の2回が`No module named 'common'`で失敗していた（`3e8ca9609d`で修正済み、11-04以降は7回success）。以下は手順の原文。
