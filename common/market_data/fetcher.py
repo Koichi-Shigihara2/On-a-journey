@@ -172,26 +172,7 @@ def _to_str_or_none(value: Any) -> Optional[str]:
     return str(value)
 
 
-def _atomic_write_json(path: str, payload: Any) -> None:
-    """tempfile→os.replace()でアトミック書き込みする（BACKLOG確定事項3）。
-
-    書き込み中にプロセスが中断しても、os.replace()は同一ファイルシステム内
-    でアトミックなrenameのため、既存ファイルは最後まで完了した版のまま残る
-    （中断時に破損した中間状態が観測されることはない）。
-    """
-    directory = os.path.dirname(path)
-    os.makedirs(directory, exist_ok=True)
-    fd, tmp_path = tempfile.mkstemp(dir=directory, prefix=".tmp_", suffix=".json")
-    try:
-        with os.fdopen(fd, "w", encoding="utf-8") as f:
-            json.dump(payload, f, ensure_ascii=False, indent=2)
-        os.replace(tmp_path, path)
-    except BaseException:
-        try:
-            os.remove(tmp_path)
-        except OSError:
-            pass
-        raise
+from common.json_io import atomic_write_json as _atomic_write_json  # noqa: E402,F401  JSONの書き込みの1か所（規則10）
 
 
 def _load_json(path: str, default: Any) -> Any:

@@ -45,7 +45,7 @@
 
 ### `config/monitor_tickers.yaml`（2件以上）
 - 起動元: ワークフローから書き手を呼ぶ参照が見つからない
-- Python・保存済みファイル: `common/market_data/fetcher.py` 行 51・1245・1533・1548・1617・1630（経由 `common/market_data/fetcher.py::get_monitor_tickers`）
+- Python・保存済みファイル: `common/market_data/fetcher.py` 行 51・1226・1514・1529・1598・1611（経由 `common/market_data/fetcher.py::get_monitor_tickers`）
 - Python・保存済みファイル: `common/registration/register_ticker.py` 行 101
 - Python・保存済みファイル: `common/sec_data/registration_validator.py` 行 53・73・449・653・667・669（経由 `common/sec_data/registration_validator.py::_load_monitor_tickers`）
 - Python・保存済みファイル: `common/system_health.py` 行 785・1360・1448（経由 `common/sec_data/registration_validator.py::_load_monitor_tickers`）

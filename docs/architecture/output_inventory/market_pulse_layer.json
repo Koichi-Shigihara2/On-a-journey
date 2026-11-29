@@ -2602,12 +2602,12 @@
    "sites": [
     {
      "file": "common/market_data/calendar_universe.py",
-     "line": 319,
+     "line": 320,
      "text": "resp = web_get(\"https://en.wikipedia.org/wiki/List_of_S%26P_500_companies\", \"S&P500構成銘柄 Wikipedia\", headers=headers)"
     },
     {
      "file": "common/market_data/calendar_universe.py",
-     "line": 328,
+     "line": 329,
      "text": "resp = web_get(\"https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv\","
     }
    ],
@@ -2736,22 +2736,16 @@
    ],
    "sites": [
     {
-     "file": "common/macro_data/fetcher.py",
-     "line": 71,
-     "text": "def _atomic_write_json(path: str, payload: Any) -> None:"
-    },
-    {
-     "file": "common/market_data/fetcher.py",
-     "line": 175,
-     "text": "def _atomic_write_json(path: str, payload: Any) -> None:"
+     "file": "common/json_io.py",
+     "line": 13,
+     "text": "def atomic_write_json(path: str, payload: Any) -> None:"
     }
    ],
    "files": [
-    "common/macro_data/fetcher.py",
-    "common/market_data/fetcher.py"
+    "common/json_io.py"
    ],
    "in_layer": false,
-   "duplicated": true
+   "duplicated": false
   },
   {
    "id": "market_holidays",

@@ -67,13 +67,13 @@
 ### `common/market_data/_daily_rejected_overwrites.json`（2件以上）
 - 起動元: .github/workflows/Market_Data_Daily_Update.yml・.github/workflows/Market_Data_Weekly_Update.yml
 - 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `entries`(2)・`note`(1)
-- Python・保存済みファイル: `common/market_data/fetcher.py` 行 367
+- Python・保存済みファイル: `common/market_data/fetcher.py` 行 348
 - ワークフロー・保存済みファイル: `.github/workflows/Market_Data_Daily_Update.yml` 行 145
 
 ### `common/market_data/_sp500_constituents_cache.json`（2件以上）
 - 起動元: .github/workflows/Beta_Config_Update.yml・.github/workflows/Market_Data_Daily_Update.yml・.github/workflows/Market_Data_Weekly_Update.yml・.github/workflows/Market_Pulse_Update.yml・.github/workflows/SEC_Data_Audit.yml・.github/workflows/Score_Verifier.yml・.github/workflows/TANUKI_VALUATION_Update.yml
 - 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `count`(2)・`fetched_at`(2)・`tickers`(2)
-- Python・保存済みファイル: `common/market_data/calendar_universe.py` 行 294・357
+- Python・保存済みファイル: `common/market_data/calendar_universe.py` 行 294・358
 - Python・保存済みファイル: `src/market/market_pulse/breadth_calculator.py` 行 71・434（経由 `common/market_data/calendar_universe.py::write_sp500_copy`）
 - テスト・保存済みファイル: `tests/test_calendar_universe.py` 行 44（経由 `common/market_data/calendar_universe.py::write_sp500_copy`）
 - 画面（経由（common/market_data/calendar_universe.py → docs/market-monitor/market-pulse/data/nyse_holidays.json））: `docs/market-monitor/market-pulse/index.html`
@@ -156,7 +156,7 @@
 - Python・保存済みファイル: `browser_checks/market_pulse_elements.py` 行 799・820・837・864・941（経由 `common/market_data/reader.py::_load_daily_payload`）
 - Python・保存済みファイル: `common/external_watch.py` 行 50（経由 `common/market_data/futures_roll.py::_load`）
 - Python・保存済みファイル: `common/market_data/daily_guard.py` 行 71・77・91・101・114・121（経由 `common/market_data/daily_guard.py::jpx_pending`）
-- Python・保存済みファイル: `common/market_data/fetcher.py` 行 513・514・534・556・557・566・570・571・585・586・724・741 ほか21（経由 `common/market_data/fetcher.py::_load_json`、`common/market_data/fetcher.py::_mark_no_bar_rows`、`common/market_data/fetcher.py::_repair_close_missing_records` ほか）
+- Python・保存済みファイル: `common/market_data/fetcher.py` 行 494・495・515・537・538・547・551・552・566・567・705・722 ほか21（経由 `common/market_data/fetcher.py::_load_json`、`common/market_data/fetcher.py::_mark_no_bar_rows`、`common/market_data/fetcher.py::_repair_close_missing_records` ほか）
 - Python・保存済みファイル: `common/market_data/futures_roll.py` 行 39・41・86・107・109・124（経由 `common/market_data/futures_roll.py::_load`）
 - Python・保存済みファイル: `common/market_data/reader.py` 行 70・71・96・119・148・154・178・202・227・357・376（経由 `common/market_data/reader.py::_load_daily_payload`、`common/market_data/reader.py::_load_json`）
 - Python・保存済みファイル: `common/multiples.py` 行 75・164・418・423・425・428・434・462・470（経由 `common/multiples.py::_daily_rows`、`common/multiples.py::_load`）
@@ -290,14 +290,15 @@
 
 候補: 段階のフォルダの.pyのうち、ワークフロー・ほかのコード・同じフォルダのどれからも呼ばれないもの（名前を挙げた候補は無い）
 
-候補は0件。見たファイル（8ファイル・3,084行）はどれも、ワークフロー・ほかのコード・同じフォルダのどれかから呼ばれる:
+候補は0件。見たファイル（9ファイル・3,093行）はどれも、ワークフロー・ほかのコード・同じフォルダのどれかから呼ばれる:
 
 | ファイル | 行数 | ワークフロー | ほかのコード | 同じフォルダ | テスト |
 |---|---|---|---|---|---|
-| `calendar_universe.py` | 377 | — | `common/sec_data/report_consistency_check.py`<br>`common/system_health.py`<br>`common/value_freshness.py`<br>`src/market/macro_pulse/05_main.py`<br>ほか7 | `common/market_data/daily_guard.py`<br>`common/market_data/fetcher.py`<br>`common/market_data/reader.py` | 5件 |
+| `json_io.py` | 27 | — | — | `common/macro_data/fetcher.py`<br>`common/market_data/calendar_universe.py`<br>`common/market_data/fetcher.py` | 1件 |
+| `calendar_universe.py` | 378 | — | `common/sec_data/report_consistency_check.py`<br>`common/system_health.py`<br>`common/value_freshness.py`<br>`src/market/macro_pulse/05_main.py`<br>ほか7 | `common/market_data/daily_guard.py`<br>`common/market_data/fetcher.py`<br>`common/market_data/reader.py` | 5件 |
 | `daily_guard.py` | 121 | `.github/workflows/Market_Data_Daily_Update.yml` | — | `common/market_data/calendar_universe.py` | 4件 |
 | `estimates_history.py` | 114 | `.github/workflows/Market_Data_Weekly_Update.yml` | — | — | 2件 |
-| `fetcher.py` | 1,632 | `.github/workflows/Market_Data_Daily_Update.yml`<br>`.github/workflows/Market_Data_Weekly_Update.yml` | `common/macro_data/fetcher.py`<br>`common/registration/register_ticker.py`<br>`common/sec_data/report_consistency_check.py` | `common/market_data/__init__.py`<br>`common/market_data/calendar_universe.py`<br>`common/market_data/futures_roll.py`<br>`common/market_data/reader.py`<br>ほか1 | 11件 |
+| `fetcher.py` | 1,613 | `.github/workflows/Market_Data_Daily_Update.yml`<br>`.github/workflows/Market_Data_Weekly_Update.yml` | `common/macro_data/fetcher.py`<br>`common/registration/register_ticker.py`<br>`common/sec_data/report_consistency_check.py` | `common/market_data/__init__.py`<br>`common/market_data/calendar_universe.py`<br>`common/market_data/futures_roll.py`<br>`common/market_data/reader.py`<br>ほか1 | 11件 |
 | `futures_roll.py` | 127 | `.github/workflows/Market_Data_Daily_Update.yml` | `common/external_watch.py` | — | 1件 |
 | `reader.py` | 379 | — | `browser_checks/check_dependency_map.py`<br>`browser_checks/market_pulse_elements.py`<br>`common/earnings_pending.py`<br>`common/guidance_gap.py`<br>ほか11 | `common/market_data/__init__.py` | 7件 |
 | `split_reconcile.py` | 264 | `.github/workflows/Market_Data_Weekly_Update.yml` | — | — | 2件 |
@@ -309,4 +310,4 @@
 - `unresolved_write_sites`: 1件
   - `common/market_data/split_reconcile.py:234` record_skips → `<?>/_split_reconcile_skips.json`
 - `python_read_sites_unresolved_in_files_mentioning_sec_data`: 1件
-  - `common/market_data/fetcher.py:1596` <module> → `<?>`
+  - `common/market_data/fetcher.py:1577` <module> → `<?>`

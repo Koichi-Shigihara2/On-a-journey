@@ -7,7 +7,7 @@
 - 投資判断: 読み手（その場で計算を含む、テストを除く）に`src/value/tanuki_valuation/`・`src/value/tanuki_score/`・`src/value/hypecore/`・`src/tail/`・`src/market/macro_pulse/`・`docs/market-monitor/macro-pulse/index.html`があれば「効く」
 - 残す／消す: 段階2の判断（2026-10-23、Koichiさんの判断）。移行のスクリプトと誰も読まないキー3つを消し、出力はすべて残す（macro_data_violations_log.json は System Health の [L] が読む）。スクリプトの`DECISIONS`に写す。消したものは下の「消したもの」に記録だけ残す
 
-**件数**: 出力 5（ファイル 4・人が見るもの 1）／読み手0件 0／テストだけ 0／1件 0／2件以上 4／規則の二重 9（検出式 15種のうち。マクロデータ層のファイルを含むもの 1）
+**件数**: 出力 5（ファイル 4・人が見るもの 1）／読み手0件 0／テストだけ 0／1件 0／2件以上 4／規則の二重 8（検出式 15種のうち。マクロデータ層のファイルを含むもの 0）
 
 **誰も読まないキー**: **1**（この段階のJSONのキーで今の書き手のコードにある 44 のうち。下の「誰も読まないキー」。今の書き手のコードに無いキー 0 は数えない）
 
@@ -50,7 +50,7 @@
 ### `common/macro_data/macro_data_violations_log.json`（2件以上）
 - 起動元: .github/workflows/Macro_Data_Update.yml
 - 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `BAMLH0A0HYM2`(2)・`CFNAI`(1)・`CFNAIMA3`(1)・`DFEDTARL`(1)・`DFEDTARU`(1)・`DGS1`(1)・`DGS3MO`(1)・`FEDFUNDS`(1)・`FTSD`(1)・`GACDFSA066MSFRBPHI`(1)・`IC4WSA`(1)・`M2SL`(1)・`MICH`(1)・`PAYEMS`(1)・`PERMIT`(1)・`RRPONTSYD`(1)・`SAHMCURRENT`(1)・`SP500`(1)・`T10Y2Y`(1)・`T5YIE`(1)・`UMCSENT`(1)・`VIXCLS`(1)・`VXNCLS`(1)・`WALCL`(1)・`WDTGAL`(1)・`WRBWFRBL`(1)・`WTREGEN`(1)
-- Python・保存済みファイル: `common/macro_data/fetcher.py` 行 109
+- Python・保存済みファイル: `common/macro_data/fetcher.py` 行 94
 - Python・保存済みファイル: `common/system_health.py` 行 55・847・864・1361・1448（経由 `common/system_health.py::_check_l`）
 - テスト・保存済みファイル: `tests/test_sec_freshness.py` 行 505（経由 `common/system_health.py::_check_l`）
 - テスト・保存済みファイル: `tests/test_system_health_macro_data.py` 行 59（経由 `common/system_health.py::_check_l`）
@@ -62,7 +62,7 @@
 - Python・保存済みファイル: `browser_checks/check_dependency_map.py` 行 447（経由 `common/macro_data/reader.py::_load_series_payload`）
 - Python・保存済みファイル: `browser_checks/check_macro_pulse.py` 行 246・266・269・272・1168・1202・1218・1245・1339・1365（経由 `browser_checks/check_macro_pulse.py::load_series`、`browser_checks/check_macro_pulse.py::load_series_at`）
 - Python・保存済みファイル: `browser_checks/market_pulse_elements.py` 行 958（経由 `common/macro_data/reader.py::_load_series_payload`）
-- Python・保存済みファイル: `common/macro_data/fetcher.py` 行 101
+- Python・保存済みファイル: `common/macro_data/fetcher.py` 行 86
 - Python・保存済みファイル: `common/macro_data/reader.py` 行 41・49・50・62・80・116（経由 `common/macro_data/reader.py::_load_json`、`common/macro_data/reader.py::_load_series_payload`）
 - Python・保存済みファイル: `src/market/macro_pulse/05_main.py` 行 691・714・732・733・736・752・790・791・792・836・950・957 ほか16（経由 `common/macro_data/reader.py::_load_series_payload`）
 - Python・保存済みファイル: `src/market/market_pulse/collect_and_send.py` 行 489・516・1209・1259・1929・1973（経由 `common/macro_data/reader.py::_load_series_payload`）
@@ -78,7 +78,7 @@
 ### `common/macro_data/series_meta.json`（2件以上）
 - 起動元: ワークフローから書き手を呼ぶ参照が見つからない
 - 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `BAMLH0A0HYM2`(4)・`CFNAIMA3`(2)・`DFEDTARL`(1)・`DFEDTARU`(1)・`DGS1`(1)・`DGS3MO`(1)・`FEDFUNDS`(1)・`GACDFSA066MSFRBPHI`(1)・`IC4WSA`(2)・`M2SL`(2)・`MICH`(1)・`PAYEMS`(2)・`PERMIT`(2)・`RRPONTSYD`(2)・`SAHMCURRENT`(1)・`SP500`(2)・`T10Y2Y`(2)・`T5YIE`(1)・`UMCSENT`(2)・`VIXCLS`(1)・`VXNCLS`(1)・`WALCL`(2)・`WDTGAL`(1)・`WRBWFRBL`(2)・`WTREGEN`(2)
-- Python・保存済みファイル: `common/macro_data/fetcher.py` 行 105・368・414（経由 `common/macro_data/fetcher.py::_load_json`、`common/macro_data/fetcher.py::fetch_all_series`）
+- Python・保存済みファイル: `common/macro_data/fetcher.py` 行 90・353・399（経由 `common/macro_data/fetcher.py::_load_json`、`common/macro_data/fetcher.py::fetch_all_series`）
 - Python・保存済みファイル: `common/system_health.py` 行 56・852・864・1361・1448（経由 `common/system_health.py::_check_l`）
 - テスト・保存済みファイル: `tests/test_macro_data_fetcher.py` 行 254・286・406・421・437・440・459・472・479（経由 `common/macro_data/fetcher.py::fetch_all_series`）
 - テスト・保存済みファイル: `tests/test_macro_pulse_accuracy.py` 行 279・280
@@ -129,9 +129,8 @@
 | FCFの基準の選び方・推定のフォールバック | 3 | `common/sec_data/reader.py:295`<br>`src/value/tanuki_valuation/calculator/adjustments.py:199`<br>`src/value/tanuki_valuation/data_fetcher.py:126`<br>`src/value/tanuki_valuation/data_fetcher.py:1178` | いいえ |
 | 景気後退リスクの点数（8指標の段階の点の合計）の計算 | 2 | `docs/market-monitor/macro-pulse/index.html:1494`<br>`docs/market-monitor/macro-pulse/index.html:2446`<br>`src/market/macro_pulse/05_main.py:1588`<br>`src/market/macro_pulse/05_main.py:1749` | いいえ |
 | 指標ごとの段階の信号（しきい値で点を付ける） | 2 | `docs/market-monitor/macro-pulse/index.html:1461`<br>`src/market/macro_pulse/05_main.py:1554`<br>`src/market/macro_pulse/05_main.py:1567` | いいえ |
-| JSONの書き込み（一時ファイル→置き換え）の実装 | 2 | `common/macro_data/fetcher.py:71`<br>`common/market_data/fetcher.py:175` | はい |
 
-1か所だけのもの: データの古さ・遅れの判定（期末からの日数が上限を超えたか）（1）・期の名前（四半期のラベル）の付け方（1）・成長率の上限・下限（1）・EPSの分母の株式数（期間の利益＝期間の加重平均の株式数〈最大EPSはEPS ANALYZERのTTMの値、無ければ今の株式数〉・1株あたりの理論株価・時価総額＝今の完全希薄化後の株式数）（1）・FREDのAPIを直接呼ぶ所（系列の値・公表日）（1）・AI（Grok）のAPIの宛先の直書き（1）
+1か所だけのもの: データの古さ・遅れの判定（期末からの日数が上限を超えたか）（1）・期の名前（四半期のラベル）の付け方（1）・成長率の上限・下限（1）・EPSの分母の株式数（期間の利益＝期間の加重平均の株式数〈最大EPSはEPS ANALYZERのTTMの値、無ければ今の株式数〉・1株あたりの理論株価・時価総額＝今の完全希薄化後の株式数）（1）・FREDのAPIを直接呼ぶ所（系列の値・公表日）（1）・AI（Grok）のAPIの宛先の直書き（1）・JSONの書き込み（一時ファイル→置き換え）の実装（1）
 
 ## 本番外のコード（common/macro_data）
 
@@ -139,11 +138,12 @@
 
 候補: 段階のフォルダの.pyのうち、ワークフロー・ほかのコード・同じフォルダのどれからも呼ばれないもの（名前を挙げた候補は無い）
 
-候補は0件。見たファイル（3ファイル・697行）はどれも、ワークフロー・ほかのコード・同じフォルダのどれかから呼ばれる:
+候補は0件。見たファイル（4ファイル・709行）はどれも、ワークフロー・ほかのコード・同じフォルダのどれかから呼ばれる:
 
 | ファイル | 行数 | ワークフロー | ほかのコード | 同じフォルダ | テスト |
 |---|---|---|---|---|---|
-| `fetcher.py` | 442 | `.github/workflows/Macro_Data_Update.yml` | — | `common/macro_data/__init__.py`<br>`common/macro_data/reader.py` | 4件 |
+| `json_io.py` | 27 | — | — | `common/macro_data/fetcher.py`<br>`common/market_data/calendar_universe.py`<br>`common/market_data/fetcher.py` | 1件 |
+| `fetcher.py` | 427 | `.github/workflows/Macro_Data_Update.yml` | — | `common/macro_data/__init__.py`<br>`common/macro_data/reader.py` | 4件 |
 | `fomc_calendar.py` | 130 | — | `common/system_health.py`<br>`src/market/macro_pulse/05_main.py` | — | 2件 |
 | `reader.py` | 125 | — | `browser_checks/market_pulse_elements.py`<br>`src/market/macro_pulse/05_main.py`<br>`src/market/market_pulse/collect_and_send.py` | `common/macro_data/__init__.py` | 2件 |
 

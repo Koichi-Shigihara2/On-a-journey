@@ -245,7 +245,7 @@
     {
      "file": "common/macro_data/fetcher.py",
      "func": "_write_violations_section",
-     "line": 246
+     "line": 231
     }
    ],
    "writers_outside_layer": [],
@@ -367,7 +367,7 @@
    "readers": [
     {
      "file": "common/macro_data/fetcher.py",
-     "line": 109,
+     "line": 94,
      "func": "_violations_log_path",
      "how": "保存済みファイル",
      "via": "grep",
@@ -483,7 +483,7 @@
     {
      "file": "common/macro_data/fetcher.py",
      "func": "update_series",
-     "line": 330
+     "line": 315
     }
    ],
    "writers_outside_layer": [],
@@ -609,7 +609,7 @@
     },
     {
      "file": "common/macro_data/fetcher.py",
-     "line": 101,
+     "line": 86,
      "func": "_series_path",
      "how": "保存済みファイル",
      "via": "grep",
@@ -1344,7 +1344,7 @@
    "readers": [
     {
      "file": "common/macro_data/fetcher.py",
-     "line": 105,
+     "line": 90,
      "func": "_series_meta_path",
      "how": "保存済みファイル",
      "via": "grep",
@@ -1352,7 +1352,7 @@
     },
     {
      "file": "common/macro_data/fetcher.py",
-     "line": 368,
+     "line": 353,
      "func": "fetch_all_series",
      "how": "保存済みファイル",
      "via": "common/macro_data/fetcher.py::_load_json",
@@ -1360,7 +1360,7 @@
     },
     {
      "file": "common/macro_data/fetcher.py",
-     "line": 414,
+     "line": 399,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "common/macro_data/fetcher.py::fetch_all_series",
@@ -1562,7 +1562,7 @@
     {
      "file": "common/macro_data/fetcher.py",
      "func": "<module>",
-     "line": 435
+     "line": 420
     }
    ],
    "writers_outside_layer": [],
@@ -2208,26 +2208,36 @@
    ],
    "sites": [
     {
-     "file": "common/macro_data/fetcher.py",
-     "line": 71,
-     "text": "def _atomic_write_json(path: str, payload: Any) -> None:"
-    },
-    {
-     "file": "common/market_data/fetcher.py",
-     "line": 175,
-     "text": "def _atomic_write_json(path: str, payload: Any) -> None:"
+     "file": "common/json_io.py",
+     "line": 13,
+     "text": "def atomic_write_json(path: str, payload: Any) -> None:"
     }
    ],
    "files": [
-    "common/macro_data/fetcher.py",
-    "common/market_data/fetcher.py"
+    "common/json_io.py"
    ],
    "in_layer": true,
-   "duplicated": true
+   "duplicated": false
   }
  ],
  "non_production_code": [],
  "non_production_scanned": [
+  {
+   "dir": "common",
+   "file": "common/json_io.py",
+   "decision": "残す（2026-10-23）",
+   "lines": 27,
+   "workflows": [],
+   "code": [],
+   "same_dir": [
+    "common/macro_data/fetcher.py",
+    "common/market_data/calendar_universe.py",
+    "common/market_data/fetcher.py"
+   ],
+   "tests": [
+    "tests/test_output_inventory_check.py"
+   ]
+  },
   {
    "dir": "common/macro_data",
    "file": "common/macro_data/__init__.py",
@@ -2244,7 +2254,7 @@
    "dir": "common/macro_data",
    "file": "common/macro_data/fetcher.py",
    "decision": "残す（2026-10-23）",
-   "lines": 442,
+   "lines": 427,
    "workflows": [
     ".github/workflows/Macro_Data_Update.yml"
    ],

@@ -68,22 +68,7 @@ def _now_jst_iso() -> str:
 
 # ── 共通ユーティリティ（common/market_data/fetcher.pyと同型） ────────
 
-def _atomic_write_json(path: str, payload: Any) -> None:
-    """tempfile→os.replace()でアトミック書き込みする
-    （common/market_data/fetcher.py::_atomic_write_jsonと同じ実装）。"""
-    directory = os.path.dirname(path)
-    os.makedirs(directory, exist_ok=True)
-    fd, tmp_path = tempfile.mkstemp(dir=directory, prefix=".tmp_", suffix=".json")
-    try:
-        with os.fdopen(fd, "w", encoding="utf-8") as f:
-            json.dump(payload, f, ensure_ascii=False, indent=2)
-        os.replace(tmp_path, path)
-    except BaseException:
-        try:
-            os.remove(tmp_path)
-        except OSError:
-            pass
-        raise
+from common.json_io import atomic_write_json as _atomic_write_json  # noqa: E402,F401  JSONの書き込みの1か所（規則10）
 
 
 def _load_json(path: str, default: Any) -> Any:

@@ -738,7 +738,7 @@ _MACRO_DATA.update(
     OUTSIDE_HINT="macro_data", OUTSIDE_PREFIXES=("common/macro_data/",),
     READ_PREFIXES=("common/macro_data",),
     READ_HINT="macro_data", NAME_SHORT="マクロデータ層",
-    KNOWN_DUPLICATE_RULES=["atomic_write_json"], TITLE="マクロデータ層（common/macro_data）の出力の一覧（段階1の下書き）",
+    KNOWN_DUPLICATE_RULES=[], TITLE="マクロデータ層（common/macro_data）の出力の一覧（段階1の下書き）",
     UNREAD_KEY_NOTES={
         "source_detail": "残す（記録）: 作り直せない。値の出所（取得した系列。BAMLH0A0HYM2 の古い6,947件は 05_events.csv から移した印 migrated_from）",
     },

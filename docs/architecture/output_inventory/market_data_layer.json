@@ -10,7 +10,7 @@
     {
      "file": "common/market_data/fetcher.py",
      "func": "<module>",
-     "line": 1627
+     "line": 1608
     }
    ],
    "writers_outside_layer": [],
@@ -238,7 +238,7 @@
     {
      "file": "common/market_data/fetcher.py",
      "func": "_log_rejected",
-     "line": 414
+     "line": 395
     }
    ],
    "writers_outside_layer": [],
@@ -269,7 +269,7 @@
     },
     {
      "file": "common/market_data/fetcher.py",
-     "line": 367,
+     "line": 348,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "grep",
@@ -295,7 +295,7 @@
     {
      "file": "common/market_data/calendar_universe.py",
      "func": "sp500_constituents",
-     "line": 337
+     "line": 338
     }
    ],
    "writers_outside_layer": [],
@@ -335,7 +335,7 @@
     },
     {
      "file": "common/market_data/calendar_universe.py",
-     "line": 357,
+     "line": 358,
      "func": "write_sp500_copy",
      "how": "保存済みファイル",
      "via": "AST",
@@ -390,7 +390,7 @@
     {
      "file": "common/market_data/fetcher.py",
      "func": "fetch_analyst_events",
-     "line": 1522
+     "line": 1503
     }
    ],
    "writers_outside_layer": [],
@@ -682,7 +682,7 @@
     {
      "file": "common/market_data/fetcher.py",
      "func": "fetch_weekly_attributes",
-     "line": 1377
+     "line": 1358
     }
    ],
    "writers_outside_layer": [],
@@ -2267,7 +2267,7 @@
     {
      "file": "common/market_data/fetcher.py",
      "func": "write_daily_rows",
-     "line": 477
+     "line": 458
     }
    ],
    "writers_outside_layer": [],
@@ -2410,7 +2410,7 @@
     },
     {
      "file": "common/market_data/fetcher.py",
-     "line": 513,
+     "line": 494,
      "func": "_replace_provisional_records",
      "how": "保存済みファイル",
      "via": "grep",
@@ -2418,7 +2418,7 @@
     },
     {
      "file": "common/market_data/fetcher.py",
-     "line": 514,
+     "line": 495,
      "func": "_replace_provisional_records",
      "how": "保存済みファイル",
      "via": "common/market_data/fetcher.py::_load_json",
@@ -2426,7 +2426,7 @@
     },
     {
      "file": "common/market_data/fetcher.py",
-     "line": 534,
+     "line": 515,
      "func": "_replace_provisional_records",
      "how": "保存済みファイル",
      "via": "common/market_data/fetcher.py::_load_json",
@@ -2434,7 +2434,7 @@
     },
     {
      "file": "common/market_data/fetcher.py",
-     "line": 556,
+     "line": 537,
      "func": "mark_and_repair_provisional_rows",
      "how": "保存済みファイル",
      "via": "grep",
@@ -2442,7 +2442,31 @@
     },
     {
      "file": "common/market_data/fetcher.py",
-     "line": 557,
+     "line": 538,
+     "func": "mark_and_repair_provisional_rows",
+     "how": "保存済みファイル",
+     "via": "common/market_data/fetcher.py::_load_json",
+     "type": "Python"
+    },
+    {
+     "file": "common/market_data/fetcher.py",
+     "line": 547,
+     "func": "mark_and_repair_provisional_rows",
+     "how": "保存済みファイル",
+     "via": "common/market_data/fetcher.py::_replace_provisional_records",
+     "type": "Python"
+    },
+    {
+     "file": "common/market_data/fetcher.py",
+     "line": 551,
+     "func": "mark_and_repair_provisional_rows",
+     "how": "保存済みファイル",
+     "via": "common/market_data/fetcher.py::_mark_no_bar_rows",
+     "type": "Python"
+    },
+    {
+     "file": "common/market_data/fetcher.py",
+     "line": 552,
      "func": "mark_and_repair_provisional_rows",
      "how": "保存済みファイル",
      "via": "common/market_data/fetcher.py::_load_json",
@@ -2451,30 +2475,6 @@
     {
      "file": "common/market_data/fetcher.py",
      "line": 566,
-     "func": "mark_and_repair_provisional_rows",
-     "how": "保存済みファイル",
-     "via": "common/market_data/fetcher.py::_replace_provisional_records",
-     "type": "Python"
-    },
-    {
-     "file": "common/market_data/fetcher.py",
-     "line": 570,
-     "func": "mark_and_repair_provisional_rows",
-     "how": "保存済みファイル",
-     "via": "common/market_data/fetcher.py::_mark_no_bar_rows",
-     "type": "Python"
-    },
-    {
-     "file": "common/market_data/fetcher.py",
-     "line": 571,
-     "func": "mark_and_repair_provisional_rows",
-     "how": "保存済みファイル",
-     "via": "common/market_data/fetcher.py::_load_json",
-     "type": "Python"
-    },
-    {
-     "file": "common/market_data/fetcher.py",
-     "line": 585,
      "func": "_repair_close_missing_records",
      "how": "保存済みファイル",
      "via": "grep",
@@ -2482,7 +2482,7 @@
     },
     {
      "file": "common/market_data/fetcher.py",
-     "line": 586,
+     "line": 567,
      "func": "_repair_close_missing_records",
      "how": "保存済みファイル",
      "via": "common/market_data/fetcher.py::_load_json",
@@ -2490,7 +2490,7 @@
     },
     {
      "file": "common/market_data/fetcher.py",
-     "line": 724,
+     "line": 705,
      "func": "_stale_provisional_dates",
      "how": "保存済みファイル",
      "via": "common/market_data/fetcher.py::_load_json",
@@ -2498,7 +2498,7 @@
     },
     {
      "file": "common/market_data/fetcher.py",
-     "line": 741,
+     "line": 722,
      "func": "_refetch_stale_provisional",
      "how": "保存済みファイル",
      "via": "common/market_data/fetcher.py::_stale_provisional_dates",
@@ -2506,7 +2506,7 @@
     },
     {
      "file": "common/market_data/fetcher.py",
-     "line": 765,
+     "line": 746,
      "func": "_mark_no_bar_rows",
      "how": "保存済みファイル",
      "via": "grep",
@@ -2514,7 +2514,7 @@
     },
     {
      "file": "common/market_data/fetcher.py",
-     "line": 766,
+     "line": 747,
      "func": "_mark_no_bar_rows",
      "how": "保存済みファイル",
      "via": "common/market_data/fetcher.py::_load_json",
@@ -2522,7 +2522,7 @@
     },
     {
      "file": "common/market_data/fetcher.py",
-     "line": 832,
+     "line": 813,
      "func": "fetch_daily_prices",
      "how": "保存済みファイル",
      "via": "common/market_data/fetcher.py::_stale_provisional_dates",
@@ -2530,7 +2530,7 @@
     },
     {
      "file": "common/market_data/fetcher.py",
-     "line": 859,
+     "line": 840,
      "func": "fetch_daily_prices",
      "how": "保存済みファイル",
      "via": "common/market_data/fetcher.py::_replace_provisional_records",
@@ -2538,7 +2538,7 @@
     },
     {
      "file": "common/market_data/fetcher.py",
-     "line": 861,
+     "line": 842,
      "func": "fetch_daily_prices",
      "how": "保存済みファイル",
      "via": "common/market_data/fetcher.py::_mark_no_bar_rows",
@@ -2546,7 +2546,7 @@
     },
     {
      "file": "common/market_data/fetcher.py",
-     "line": 865,
+     "line": 846,
      "func": "fetch_daily_prices",
      "how": "保存済みファイル",
      "via": "common/market_data/fetcher.py::_repair_close_missing_records",
@@ -2554,7 +2554,7 @@
     },
     {
      "file": "common/market_data/fetcher.py",
-     "line": 867,
+     "line": 848,
      "func": "fetch_daily_prices",
      "how": "保存済みファイル",
      "via": "common/market_data/fetcher.py::_replace_provisional_records",
@@ -2562,7 +2562,7 @@
     },
     {
      "file": "common/market_data/fetcher.py",
-     "line": 869,
+     "line": 850,
      "func": "fetch_daily_prices",
      "how": "保存済みファイル",
      "via": "common/market_data/fetcher.py::_mark_no_bar_rows",
@@ -2570,7 +2570,7 @@
     },
     {
      "file": "common/market_data/fetcher.py",
-     "line": 875,
+     "line": 856,
      "func": "fetch_daily_prices",
      "how": "保存済みファイル",
      "via": "grep",
@@ -2578,7 +2578,7 @@
     },
     {
      "file": "common/market_data/fetcher.py",
-     "line": 876,
+     "line": 857,
      "func": "fetch_daily_prices",
      "how": "保存済みファイル",
      "via": "common/market_data/fetcher.py::_load_json",
@@ -2586,7 +2586,7 @@
     },
     {
      "file": "common/market_data/fetcher.py",
-     "line": 952,
+     "line": 933,
      "func": "backfill_daily_prices",
      "how": "保存済みファイル",
      "via": "common/market_data/fetcher.py::_load_json",
@@ -2594,7 +2594,7 @@
     },
     {
      "file": "common/market_data/fetcher.py",
-     "line": 974,
+     "line": 955,
      "func": "repair_close_missing_records",
      "how": "保存済みファイル",
      "via": "grep",
@@ -2602,7 +2602,7 @@
     },
     {
      "file": "common/market_data/fetcher.py",
-     "line": 975,
+     "line": 956,
      "func": "repair_close_missing_records",
      "how": "保存済みファイル",
      "via": "common/market_data/fetcher.py::_load_json",
@@ -2610,7 +2610,7 @@
     },
     {
      "file": "common/market_data/fetcher.py",
-     "line": 990,
+     "line": 971,
      "func": "repair_close_missing_records",
      "how": "保存済みファイル",
      "via": "common/market_data/fetcher.py::_repair_close_missing_records",
@@ -2618,7 +2618,7 @@
     },
     {
      "file": "common/market_data/fetcher.py",
-     "line": 1004,
+     "line": 985,
      "func": "find_missing_trading_days",
      "how": "保存済みファイル",
      "via": "common/market_data/fetcher.py::_load_json",
@@ -2626,7 +2626,7 @@
     },
     {
      "file": "common/market_data/fetcher.py",
-     "line": 1027,
+     "line": 1008,
      "func": "repair_missing_trading_days",
      "how": "保存済みファイル",
      "via": "common/market_data/fetcher.py::find_missing_trading_days",
@@ -2634,7 +2634,7 @@
     },
     {
      "file": "common/market_data/fetcher.py",
-     "line": 1598,
+     "line": 1579,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "common/market_data/fetcher.py::mark_and_repair_provisional_rows",
@@ -2642,7 +2642,7 @@
     },
     {
      "file": "common/market_data/fetcher.py",
-     "line": 1605,
+     "line": 1586,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "common/market_data/fetcher.py::find_missing_trading_days",
@@ -2650,7 +2650,7 @@
     },
     {
      "file": "common/market_data/fetcher.py",
-     "line": 1613,
+     "line": 1594,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "common/market_data/fetcher.py::repair_close_missing_records",
@@ -2658,7 +2658,7 @@
     },
     {
      "file": "common/market_data/fetcher.py",
-     "line": 1621,
+     "line": 1602,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "common/market_data/fetcher.py::backfill_daily_prices",
@@ -2666,7 +2666,7 @@
     },
     {
      "file": "common/market_data/fetcher.py",
-     "line": 1624,
+     "line": 1605,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "common/market_data/fetcher.py::fetch_daily_prices",
@@ -5088,7 +5088,7 @@
     {
      "file": "common/market_data/calendar_universe.py",
      "func": "write_sp500_copy",
-     "line": 362
+     "line": 363
     }
    ],
    "writers_outside_layer": [],
@@ -5264,12 +5264,12 @@
    "sites": [
     {
      "file": "common/market_data/calendar_universe.py",
-     "line": 319,
+     "line": 320,
      "text": "resp = web_get(\"https://en.wikipedia.org/wiki/List_of_S%26P_500_companies\", \"S&P500構成銘柄 Wikipedia\", headers=headers)"
     },
     {
      "file": "common/market_data/calendar_universe.py",
-     "line": 328,
+     "line": 329,
      "text": "resp = web_get(\"https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv\","
     }
    ],
@@ -5282,6 +5282,22 @@
  ],
  "non_production_code": [],
  "non_production_scanned": [
+  {
+   "dir": "common",
+   "file": "common/json_io.py",
+   "decision": "残す（2026-10-22）",
+   "lines": 27,
+   "workflows": [],
+   "code": [],
+   "same_dir": [
+    "common/macro_data/fetcher.py",
+    "common/market_data/calendar_universe.py",
+    "common/market_data/fetcher.py"
+   ],
+   "tests": [
+    "tests/test_output_inventory_check.py"
+   ]
+  },
   {
    "dir": "common/market_data",
    "file": "common/market_data/__init__.py",
@@ -5296,7 +5312,7 @@
    "dir": "common/market_data",
    "file": "common/market_data/calendar_universe.py",
    "decision": "残す（2026-10-22）",
-   "lines": 377,
+   "lines": 378,
    "workflows": [],
    "code": [
     "common/sec_data/report_consistency_check.py",
@@ -5362,7 +5378,7 @@
    "dir": "common/market_data",
    "file": "common/market_data/fetcher.py",
    "decision": "残す（2026-10-22）",
-   "lines": 1632,
+   "lines": 1613,
    "workflows": [
     ".github/workflows/Market_Data_Daily_Update.yml",
     ".github/workflows/Market_Data_Weekly_Update.yml"
@@ -5556,7 +5572,7 @@
   "python_read_sites_unresolved_in_files_mentioning_sec_data": [
    {
     "file": "common/market_data/fetcher.py",
-    "line": 1596,
+    "line": 1577,
     "func": "<module>",
     "path": "<?>"
    }

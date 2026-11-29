@@ -27,7 +27,16 @@ def set_layer(name: str) -> None:
     globals().update(LAYERS[name])
 
 
+# 段階のフォルダの外にあるが、その段階の書き込みを担う共通の部品（段階のフォルダの tuple → ファイル）。
+# JSONの書き込みの1か所 common/json_io.py（[[DUPLICATE-RULES-ZERO-EPIC-1]] 規則10）は、市場データ層・マクロデータ層の fetcher の書き込みの実体。
+# 部品を呼ぶ所は、その段階のファイルだけを書き手にする（別の段階の呼び出しを混ぜない）
+LAYER_EXTRA_FILES = {("common/market_data",): ("common/json_io.py",), ("common/macro_data",): ("common/json_io.py",)}
+_ALL_EXTRA_FILES = {f for fs in LAYER_EXTRA_FILES.values() for f in fs}
+
+
 def in_layer(path: str) -> bool:
+    if path in _ALL_EXTRA_FILES:   # 共通の部品は、それを担う段階だけの一部（common直下の段階には入れない）
+        return path in LAYER_EXTRA_FILES.get(tuple(LAYER_DIRS), ())
     return any(path.startswith(d + "/") for d in LAYER_DIRS) and not any(path.startswith(x + "/") for x in LAYER_EXCLUDE)
 
 
@@ -554,6 +563,8 @@ def caller_args(func: ast.AST, pname: str, mod: Module) -> Iterable[Tuple[Module
         cm = MODULES.get(c_rel)
         # テストが渡す一時のフォルダは本番の書き先・読み先ではないので、候補にしない（市場データ層の段階から）
         if cm is None or is_test(c_rel):
+            continue
+        if mod.rel in _ALL_EXTRA_FILES and not in_layer(c_rel):   # 共通の部品の呼び出しは、段階のファイルからだけ数える
             continue
         for call in cm.calls_by_line.get(c_line, []):
             fn = call.func.attr if isinstance(call.func, ast.Attribute) else (call.func.id if isinstance(call.func, ast.Name) else "")
@@ -1630,6 +1641,7 @@ def build() -> dict:
     pairs = [(d, rel) for d in NON_PRODUCTION_DIRS for rel in sorted(git_ls_files(f"{d}/*.py", f"{d}/**/*.py"))]
     # 段階のフォルダの .py をすべて見て、名前を挙げたものと、どこからも呼ばれないものを候補にする
     layer_files = [f for f in git_ls_files(*[f"{d}/*.py" for d in LAYER_DIRS], *[f"{d}/**/*.py" for d in LAYER_DIRS]) if in_layer(f)]
+    layer_files += list(LAYER_EXTRA_FILES.get(tuple(LAYER_DIRS), ()))
     pairs += [(posixpath.dirname(rel), rel) for rel in sorted(set(NON_PRODUCTION_FILES) | set(layer_files))]
     for d, rel in pairs:
         if is_test(rel) or "/tests/" in rel:

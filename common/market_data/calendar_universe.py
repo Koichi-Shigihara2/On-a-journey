@@ -297,7 +297,8 @@ SP500_CACHE_FILENAME = "_sp500_constituents_cache.json"
 def sp500_constituents(base_dir: Optional[str] = None, max_age_days: int = 7) -> List[str]:
     """S&P500構成銘柄リスト（Wikipedia→GitHub CSVフォールバック、{max_age_days}日の控え
     common/market_data/_sp500_constituents_cache.json を正とする）。両方失敗なら期限切れの控え、それも無ければ空のリスト。"""
-    from common.market_data.fetcher import _atomic_write_json, _now_iso
+    from common.json_io import atomic_write_json as _atomic_write_json
+    from common.market_data.fetcher import _now_iso
     cache_path = os.path.join(base_dir if base_dir is not None else MARKET_DATA_DIR, SP500_CACHE_FILENAME)
 
     if os.path.exists(cache_path):
