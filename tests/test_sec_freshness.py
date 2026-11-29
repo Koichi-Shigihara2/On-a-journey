@@ -484,7 +484,7 @@ def test_m_sec_lag_thresholds(tmp_path):
     assert r["critical"] is True and "KO(73日)" in r["detail"]
 
 
-def test_main_exits_two_when_m_is_critical(monkeypatch):
+def test_main_exits_one_when_m_is_critical(monkeypatch):
     ok3 = lambda *a: ("✅", True, "OK")  # noqa: E731
     for name in ("check_a_sec", "check_b_score_history", "check_c_latest"):
         monkeypatch.setattr(sh, name, lambda tickers: ("✅", True, "0件"))
@@ -502,7 +502,7 @@ def test_main_exits_two_when_m_is_critical(monkeypatch):
     sent = []
     monkeypatch.setattr(sh, "post_discord", lambda text: sent.append(text) or False)
     monkeypatch.setattr(sys, "argv", ["system_health.py", "--quiet"])
-    assert sh.main() == 2
+    assert sh.main() == 1   # 🔴があるときだけ1（2026-11-29。以前は重大度の値の2）
     assert m_detail in sent[0]  # [M]は切らずに通知に出る
 
 

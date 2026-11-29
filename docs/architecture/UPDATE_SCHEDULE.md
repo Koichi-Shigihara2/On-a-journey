@@ -37,7 +37,7 @@
 | `SEC_Data_Update.yml`<br>SEC Data Update | 日 12:00 | 日 21:00 | — | tickers | — | — | `common/sec_data/data/`<br>`common/sec_data/normalized/`<br>`common/sec_data/ttm/`<br>`config/sector_master.json`<br>`docs/common/multiples/`<br>`docs/common/profitability.json`<br>`docs/common/sec_data/normalized/`<br>`docs/common/stage_v2/` | Adjusted_Eps_Analyzer_update.yml<br>HypeCore_Update.yml<br>SEC_Data_Audit.yml<br>Stonks_Silo_Update.yml |
 | `Score_Verifier.yml`<br>Score Verifier | 毎日 00:00 | 毎日 09:00 | — | あり（入力なし） | — | — | `docs/value-monitor/tanuki_valuation/data/*/score_history.json` | — |
 | `Stonks_Silo_Update.yml`<br>Stonks Silo Update | — | — | SEC_Data_Update.yml<br>Market_Data_Daily_Update.yml | tickers | — | 起動元が成功したときだけ動く（手動・cronは常に動く） | `docs/value-monitor/stonks-silo/data/` | TANUKI_VALUATION_Update.yml |
-| `System_Health.yml`<br>System Health Check | 毎日 23:30 | 毎日（翌日） 08:30 | — | あり（入力なし） | — | — | （commitしない） | — |
+| `System_Health.yml`<br>System Health Check | 毎日 23:30 | 毎日（翌日） 08:30 | — | あり（入力なし） | — | — | `common/_health_history.json` | — |
 | `TANUKI_Score_Update.yml`<br>Portfolio Snapshot Update | 日・土 13:30 | 日・土 22:30 | TANUKI_VALUATION_Update.yml | あり（入力なし） | — | 起動元が成功したときだけ動く（手動・cronは常に動く） | `docs/portfolio/data/history.json` | — |
 | `TANUKI_TAIL_KPI_Update.yml`<br>TANUKI TAIL KPI Update | 日 23:00 | 月 08:00 | — | ticker・quarters | — | — | `docs/portfolio/tail/data/kpi/` | — |
 | `TANUKI_TAIL_Position_Write.yml`<br>TANUKI TAIL Position Write | — | — | — | action・payload | — | — | `docs/portfolio/tail/data/positions/` | — |
