@@ -1,0 +1,236 @@
+{
+  "steps": {
+    "yc": {
+      "tiers": [
+        {
+          "cmp": "<",
+          "x": -0.5,
+          "w": 0.09,
+          "score": 90,
+          "signal": "bear"
+        },
+        {
+          "cmp": "<",
+          "x": 0,
+          "w": 0.13,
+          "score": 70,
+          "signal": "caution"
+        },
+        {
+          "cmp": "<",
+          "x": 0.5,
+          "w": 0.11,
+          "score": 40,
+          "signal": "neutral"
+        }
+      ],
+      "else": {
+        "score": 15,
+        "signal": "bull"
+      }
+    },
+    "hy": {
+      "tiers": [
+        {
+          "cmp": ">",
+          "x": 6,
+          "w": 0.1,
+          "score": 90,
+          "signal": "bear"
+        },
+        {
+          "cmp": ">",
+          "x": 4.5,
+          "w": 0.15,
+          "score": 70,
+          "signal": "caution"
+        },
+        {
+          "cmp": ">",
+          "x": 3.5,
+          "w": 0.12,
+          "score": 40,
+          "signal": "neutral"
+        }
+      ],
+      "else": {
+        "score": 15,
+        "signal": "bull"
+      }
+    },
+    "cbcc2": {
+      "tiers": [
+        {
+          "cmp": "<",
+          "x": 1100,
+          "w": 21,
+          "score": 85,
+          "signal": "bear"
+        },
+        {
+          "cmp": "<",
+          "x": 1300,
+          "w": 21,
+          "score": 60,
+          "signal": "caution"
+        },
+        {
+          "cmp": "<",
+          "x": 1500,
+          "w": 17,
+          "score": 35,
+          "signal": "neutral"
+        }
+      ],
+      "else": {
+        "score": 15,
+        "signal": "bull"
+      }
+    },
+    "philly": {
+      "tiers": [
+        {
+          "cmp": "<",
+          "x": -10,
+          "w": 4.9,
+          "score": 88,
+          "signal": "bear"
+        },
+        {
+          "cmp": "<",
+          "x": 0,
+          "w": 5.4,
+          "score": 65,
+          "signal": "caution",
+          "trend": {
+            "dir": -1,
+            "add": 10,
+            "signal": "bear"
+          }
+        },
+        {
+          "cmp": "<",
+          "x": 5,
+          "w": 4.0,
+          "score": 35,
+          "signal": "neutral"
+        }
+      ],
+      "else": {
+        "score": 12,
+        "signal": "bull"
+      }
+    },
+    "cfnai": {
+      "tiers": [
+        {
+          "cmp": "<",
+          "x": -0.7,
+          "w": 0.04,
+          "score": 82,
+          "signal": "bear"
+        },
+        {
+          "cmp": "<",
+          "x": 0,
+          "w": 0.04,
+          "score": 50,
+          "signal": "neutral"
+        }
+      ],
+      "else": {
+        "score": 18,
+        "signal": "bull"
+      }
+    },
+    "claims": {
+      "tiers": [
+        {
+          "cmp": ">",
+          "x": 300000,
+          "w": 4100,
+          "score": 85,
+          "signal": "bear"
+        },
+        {
+          "cmp": ">",
+          "x": 250000,
+          "w": 4100,
+          "score": 60,
+          "signal": "caution",
+          "trend": {
+            "dir": 1,
+            "add": 10,
+            "signal": "bear"
+          }
+        },
+        {
+          "cmp": ">",
+          "x": 215000,
+          "w": 3300,
+          "score": 35,
+          "signal": "neutral"
+        }
+      ],
+      "else": {
+        "score": 15,
+        "signal": "bull"
+      }
+    },
+    "cbcc": {
+      "tiers": [
+        {
+          "cmp": "<",
+          "x": 60,
+          "w": 1.6,
+          "score": 82,
+          "signal": "bear"
+        },
+        {
+          "cmp": "<",
+          "x": 75,
+          "w": 1.9,
+          "score": 72,
+          "signal": "bear"
+        },
+        {
+          "cmp": "<",
+          "x": 90,
+          "w": 4.7,
+          "score": 60,
+          "signal": "caution"
+        }
+      ],
+      "else": {
+        "score": 30,
+        "signal": "neutral"
+      }
+    },
+    "sahm": {
+      "tiers": [
+        {
+          "cmp": ">=",
+          "x": 0.5,
+          "w": 0.06,
+          "score": 88,
+          "signal": "bear"
+        },
+        {
+          "cmp": ">=",
+          "x": 0.3,
+          "w": 0.06,
+          "score": 50,
+          "signal": "caution"
+        }
+      ],
+      "else": {
+        "score": 12,
+        "signal": "bull"
+      }
+    }
+  },
+  "ticker_yc": {
+    "inverted_below": -0.2,
+    "flat_below": 0.5
+  }
+}

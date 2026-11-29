@@ -1509,46 +1509,9 @@ def _parse_known_at_utc(v) -> datetime | None:
 # M-5 STEP 1: スコアを出すのに要る、使える指標の重みの合計（%）。index.html の SCORE_MIN_WEIGHT と同じ値
 SCORE_MIN_WEIGHT = 50
 
-# [[MACRO-PULSE-CARD-HEALTHBAR-MISMATCH-1]]（M-5 STEP 5）: 8指標のスコアの段の定義。index.html の SIGNAL_STEPS（カード・ヘルスバー・
-# スコアの段を全てここから作る）と同じ内容で、tests/test_macro_pulse_accuracy.py が一致を確かめる。
-# tiers は悪い段から順に判定し、どれにも当たらなければ else。cmp: "<"＝値が小さいほど悪い指標、">"・">="＝大きいほど悪い指標。
-# trend: 直近3点の向き（trend3）が dir と同じなら score に add を足し、signal を置き換える
-SIGNAL_STEPS = {
-    "yc": {"tiers": [{"cmp": "<", "x": -0.5, "w": 0.09, "score": 90, "signal": "bear"},
-                     {"cmp": "<", "x": 0, "w": 0.13, "score": 70, "signal": "caution"},
-                     {"cmp": "<", "x": 0.5, "w": 0.11, "score": 40, "signal": "neutral"}],
-           "else": {"score": 15, "signal": "bull"}},
-    "hy": {"tiers": [{"cmp": ">", "x": 6, "w": 0.1, "score": 90, "signal": "bear"},
-                     {"cmp": ">", "x": 4.5, "w": 0.15, "score": 70, "signal": "caution"},
-                     {"cmp": ">", "x": 3.5, "w": 0.12, "score": 40, "signal": "neutral"}],
-           "else": {"score": 15, "signal": "bull"}},
-    "cbcc2": {"tiers": [{"cmp": "<", "x": 1100, "w": 21, "score": 85, "signal": "bear"},
-                        {"cmp": "<", "x": 1300, "w": 21, "score": 60, "signal": "caution"},
-                        {"cmp": "<", "x": 1500, "w": 17, "score": 35, "signal": "neutral"}],
-              "else": {"score": 15, "signal": "bull"}},
-    "philly": {"tiers": [{"cmp": "<", "x": -10, "w": 4.9, "score": 88, "signal": "bear"},
-                         {"cmp": "<", "x": 0, "w": 5.4, "score": 65, "signal": "caution",
-                          "trend": {"dir": -1, "add": 10, "signal": "bear"}},
-                         {"cmp": "<", "x": 5, "w": 4.0, "score": 35, "signal": "neutral"}],
-               "else": {"score": 12, "signal": "bull"}},
-    # M-5 STEP 6: 中立と拡張の境目は 0（CFNAI は 0 が長期のトレンド成長〈シカゴ連銀〉。以前は −0.35）。
-    # −0.7 はシカゴ連銀の「拡張の後に −0.70 を下回ると後退が始まった可能性が高まる」の目安
-    "cfnai": {"tiers": [{"cmp": "<", "x": -0.7, "w": 0.04, "score": 82, "signal": "bear"},
-                        {"cmp": "<", "x": 0, "w": 0.04, "score": 50, "signal": "neutral"}],
-              "else": {"score": 18, "signal": "bull"}},
-    "claims": {"tiers": [{"cmp": ">", "x": 300000, "w": 4100, "score": 85, "signal": "bear"},
-                         {"cmp": ">", "x": 250000, "w": 4100, "score": 60, "signal": "caution",
-                          "trend": {"dir": 1, "add": 10, "signal": "bear"}},
-                         {"cmp": ">", "x": 215000, "w": 3300, "score": 35, "signal": "neutral"}],
-               "else": {"score": 15, "signal": "bull"}},
-    "cbcc": {"tiers": [{"cmp": "<", "x": 60, "w": 1.6, "score": 82, "signal": "bear"},
-                       {"cmp": "<", "x": 75, "w": 1.9, "score": 72, "signal": "bear"},
-                       {"cmp": "<", "x": 90, "w": 4.7, "score": 60, "signal": "caution"}],
-             "else": {"score": 30, "signal": "neutral"}},
-    "sahm": {"tiers": [{"cmp": ">=", "x": 0.5, "w": 0.06, "score": 88, "signal": "bear"},
-                       {"cmp": ">=", "x": 0.3, "w": 0.06, "score": 50, "signal": "caution"}],
-             "else": {"score": 12, "signal": "bull"}},
-}
+# [[MACRO-PULSE-CARD-HEALTHBAR-MISMATCH-1]]（M-5 STEP 5）・[[DUPLICATE-RULES-ZERO-EPIC-1]] 規則12（2026-11-29）: 8指標のスコアの段の定義の正は
+# common/step_rules.py の MACRO_SIGNAL_STEPS。画面（index.html）は写しを持たず、ここから書き出す data/05_signal_steps.json を読む
+from common.step_rules import MACRO_SIGNAL_STEPS as SIGNAL_STEPS, write_signal_steps_json   # noqa: E402
 
 
 def _step_signal(key: str, val: float, trend_dir: int = 0) -> tuple:
@@ -2655,6 +2618,7 @@ def run(target_date: date, test_mode: bool = False, do_recalc: bool = False,
     ensure_schedule_csv()
     schedule = load_schedule()
     events   = load_events()
+    write_signal_steps_json(BASE_DATA_DIR)   # 画面が読む段の表（正は common/step_rules.py。中身が同じなら何も変わらない）
 
     if do_remind:
         remind_manual_indicators(target_date)

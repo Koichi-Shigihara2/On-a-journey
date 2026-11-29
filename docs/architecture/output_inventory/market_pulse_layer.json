@@ -2627,22 +2627,22 @@
    "sites": [
     {
      "file": "docs/market-monitor/macro-pulse/index.html",
-     "line": 1494,
+     "line": 1269,
      "text": "function computeCurrentScore() {"
     },
     {
      "file": "docs/market-monitor/macro-pulse/index.html",
-     "line": 2446,
+     "line": 2221,
      "text": "function computeScoreAsOf(asOf) {"
     },
     {
      "file": "src/market/macro_pulse/05_main.py",
-     "line": 1588,
+     "line": 1551,
      "text": "def _compute_current_score(events: pd.DataFrame, target_date: date, prev_phase=None) -> dict:"
     },
     {
      "file": "src/market/macro_pulse/05_main.py",
-     "line": 1749,
+     "line": 1712,
      "text": "def _compute_score_change(events: pd.DataFrame, target_date: date, days_back: int) -> int:"
     }
    ],
@@ -2655,34 +2655,23 @@
   },
   {
    "id": "step_signal",
-   "name": "指標ごとの段階の信号（しきい値で点を付ける）",
+   "name": "指標ごとの段階の信号の表（しきい値）の定義",
    "patterns": [
-    "def\\s+_?step_(?:signal|score)\\s*\\(",
-    "function\\s+stepSignal\\s*\\("
+    "^\\s*(?:MACRO_)?SIGNAL_STEPS\\s*(?::[^=\\r\\n]+)?=\\s*\\{",
+    "\\bconst\\s+SIGNAL_STEPS\\s*=\\s*\\{"
    ],
    "sites": [
     {
-     "file": "docs/market-monitor/macro-pulse/index.html",
-     "line": 1461,
-     "text": "function stepSignal(key, val, trend) {"
-    },
-    {
-     "file": "src/market/macro_pulse/05_main.py",
-     "line": 1554,
-     "text": "def _step_signal(key: str, val: float, trend_dir: int = 0) -> tuple:"
-    },
-    {
-     "file": "src/market/macro_pulse/05_main.py",
-     "line": 1567,
-     "text": "def _step_score(key: str, val: float, trend_dir: int = 0) -> float:"
+     "file": "common/step_rules.py",
+     "line": 51,
+     "text": "MACRO_SIGNAL_STEPS: Dict[str, Dict[str, Any]] = {"
     }
    ],
    "files": [
-    "docs/market-monitor/macro-pulse/index.html",
-    "src/market/macro_pulse/05_main.py"
+    "common/step_rules.py"
    ],
    "in_layer": false,
-   "duplicated": true
+   "duplicated": false
   },
   {
    "id": "fred_api",
@@ -3150,6 +3139,25 @@
      883,
      883,
      905
+    ],
+    "decision": "残す（2026-10-23）"
+   },
+   {
+    "page": "docs/market-monitor/market-pulse/index.html",
+    "key": "add",
+    "has_writer": true,
+    "status": "この段階の書き手あり",
+    "sources": [
+     "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/latest.json",
+     "docs/market-monitor/market-pulse/data/market_data.csv",
+     "docs/market-monitor/market-pulse/data/market_data.json"
+    ],
+    "label": "",
+    "lines": [
+     753,
+     912
     ],
     "decision": "残す（2026-10-23）"
    },
@@ -6452,6 +6460,26 @@
    },
    {
     "page": "docs/market-monitor/market-pulse/index.html",
+    "key": "x",
+    "has_writer": true,
+    "status": "この段階の書き手あり",
+    "sources": [
+     "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/latest.json",
+     "docs/market-monitor/market-pulse/data/market_data.csv",
+     "docs/market-monitor/market-pulse/data/market_data.json"
+    ],
+    "label": "",
+    "lines": [
+     930,
+     930,
+     1058
+    ],
+    "decision": "残す（2026-10-23）"
+   },
+   {
+    "page": "docs/market-monitor/market-pulse/index.html",
     "key": "z",
     "has_writer": true,
     "status": "この段階の書き手あり",
@@ -8914,6 +8942,15 @@
       ]
      },
      {
+      "key": "x",
+      "status": "この段階の書き手あり",
+      "lines": [
+       930,
+       930,
+       1058
+      ]
+     },
+     {
       "key": "z",
       "status": "この段階の書き手あり",
       "lines": [
@@ -8926,6 +8963,14 @@
     "page": "docs/market-monitor/market-pulse/index.html",
     "section": "（区画を決められない）",
     "keys": [
+     {
+      "key": "add",
+      "status": "この段階の書き手あり",
+      "lines": [
+       753,
+       912
+      ]
+     },
      {
       "key": "fetched_at",
       "status": "この段階の書き手あり",

@@ -7,7 +7,7 @@
 - 投資判断: 読み手（その場で計算を含む、テストを除く）に`src/value/tanuki_valuation/`・`src/value/tanuki_score/`・`src/value/hypecore/`・`src/tail/`・`src/market/macro_pulse/`・`docs/market-monitor/macro-pulse/index.html`があれば「効く」
 - 残す／消す: 段階2の判断（2026-10-23、Koichiさんの判断）。移行のスクリプトと誰も読まないキー3つを消し、出力はすべて残す（macro_data_violations_log.json は System Health の [L] が読む）。スクリプトの`DECISIONS`に写す。消したものは下の「消したもの」に記録だけ残す
 
-**件数**: 出力 5（ファイル 4・人が見るもの 1）／読み手0件 0／テストだけ 0／1件 0／2件以上 4／規則の二重 8（検出式 15種のうち。マクロデータ層のファイルを含むもの 0）
+**件数**: 出力 5（ファイル 4・人が見るもの 1）／読み手0件 0／テストだけ 0／1件 0／2件以上 4／規則の二重 7（検出式 15種のうち。マクロデータ層のファイルを含むもの 0）
 
 **誰も読まないキー**: **1**（この段階のJSONのキーで今の書き手のコードにある 44 のうち。下の「誰も読まないキー」。今の書き手のコードに無いキー 0 は数えない）
 
@@ -60,7 +60,7 @@
 - 起動元: .github/workflows/Macro_Data_Update.yml
 - 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `records`(5)・`series_id`(3)
 - Python・保存済みファイル: `browser_checks/check_dependency_map.py` 行 447（経由 `common/macro_data/reader.py::_load_series_payload`）
-- Python・保存済みファイル: `browser_checks/check_macro_pulse.py` 行 246・266・269・272・1168・1202・1218・1245・1339・1365（経由 `browser_checks/check_macro_pulse.py::load_series`、`browser_checks/check_macro_pulse.py::load_series_at`）
+- Python・保存済みファイル: `browser_checks/check_macro_pulse.py` 行 251・271・274・277・1173・1207・1223・1250・1344・1370（経由 `browser_checks/check_macro_pulse.py::load_series`、`browser_checks/check_macro_pulse.py::load_series_at`）
 - Python・保存済みファイル: `browser_checks/market_pulse_elements.py` 行 958（経由 `common/macro_data/reader.py::_load_series_payload`）
 - Python・保存済みファイル: `common/macro_data/fetcher.py` 行 86
 - Python・保存済みファイル: `common/macro_data/reader.py` 行 41・49・50・62・80・116（経由 `common/macro_data/reader.py::_load_json`、`common/macro_data/reader.py::_load_series_payload`）
@@ -127,10 +127,9 @@
 | 理論株価の割安・割高の判定のしきい値（upsideの比較） | 5 | `docs/portfolio/index.html:650`<br>`docs/value-monitor/tanuki_score/index.html:358`<br>`docs/value-monitor/tanuki_score/index.html:617`<br>`docs/value-monitor/tanuki_score/index.html:1140`<br>`docs/value-monitor/tanuki_score/index.html:1364`<br>`docs/value-monitor/tanuki_valuation/index.html:468`<br>`docs/value-monitor/tanuki_valuation/stock.html:1108`<br>`docs/value-monitor/tanuki_valuation/stock.html:1176`<br>`docs/value-monitor/tanuki_valuation/stock.html:1177`<br>`src/value/tanuki_valuation/pipeline.py:590`<br>`src/value/tanuki_valuation/pipeline.py:592`<br>`src/value/tanuki_valuation/pipeline.py:594`<br>`src/value/tanuki_valuation/pipeline.py:864`<br>`src/value/tanuki_valuation/pipeline.py:877`<br>`src/value/tanuki_valuation/pipeline.py:897`<br>`src/value/tanuki_valuation/pipeline.py:899`<br>`src/value/tanuki_valuation/pipeline.py:971`<br>`src/value/tanuki_valuation/pipeline.py:972`<br>`src/value/tanuki_valuation/pipeline.py:973`<br>`src/value/tanuki_valuation/pipeline.py:974`<br>`src/value/tanuki_valuation/pipeline.py:1446`<br>`src/value/tanuki_valuation/pipeline.py:1473`<br>`src/value/tanuki_valuation/pipeline.py:1478`<br>`src/value/tanuki_valuation/pipeline.py:1524`<br>`src/value/tanuki_valuation/pipeline.py:1830`<br>`src/value/tanuki_valuation/pipeline.py:2008` | いいえ |
 | β・WACCの作り方 | 3 | `src/value/tanuki_valuation/beta_fetcher.py:110`<br>`src/value/tanuki_valuation/calculator/wacc.py:47`<br>`src/value/tanuki_valuation/calculator/wacc.py:54`<br>`src/value/tanuki_valuation/data_fetcher.py:1194` | いいえ |
 | FCFの基準の選び方・推定のフォールバック | 3 | `common/sec_data/reader.py:295`<br>`src/value/tanuki_valuation/calculator/adjustments.py:199`<br>`src/value/tanuki_valuation/data_fetcher.py:126`<br>`src/value/tanuki_valuation/data_fetcher.py:1178` | いいえ |
-| 景気後退リスクの点数（8指標の段階の点の合計）の計算 | 2 | `docs/market-monitor/macro-pulse/index.html:1494`<br>`docs/market-monitor/macro-pulse/index.html:2446`<br>`src/market/macro_pulse/05_main.py:1588`<br>`src/market/macro_pulse/05_main.py:1749` | いいえ |
-| 指標ごとの段階の信号（しきい値で点を付ける） | 2 | `docs/market-monitor/macro-pulse/index.html:1461`<br>`src/market/macro_pulse/05_main.py:1554`<br>`src/market/macro_pulse/05_main.py:1567` | いいえ |
+| 景気後退リスクの点数（8指標の段階の点の合計）の計算 | 2 | `docs/market-monitor/macro-pulse/index.html:1269`<br>`docs/market-monitor/macro-pulse/index.html:2221`<br>`src/market/macro_pulse/05_main.py:1551`<br>`src/market/macro_pulse/05_main.py:1712` | いいえ |
 
-1か所だけのもの: データの古さ・遅れの判定（期末からの日数が上限を超えたか）（1）・期の名前（四半期のラベル）の付け方（1）・成長率の上限・下限（1）・EPSの分母の株式数（期間の利益＝期間の加重平均の株式数〈最大EPSはEPS ANALYZERのTTMの値、無ければ今の株式数〉・1株あたりの理論株価・時価総額＝今の完全希薄化後の株式数）（1）・FREDのAPIを直接呼ぶ所（系列の値・公表日）（1）・AI（Grok）のAPIの宛先の直書き（1）・JSONの書き込み（一時ファイル→置き換え）の実装（1）
+1か所だけのもの: データの古さ・遅れの判定（期末からの日数が上限を超えたか）（1）・期の名前（四半期のラベル）の付け方（1）・成長率の上限・下限（1）・EPSの分母の株式数（期間の利益＝期間の加重平均の株式数〈最大EPSはEPS ANALYZERのTTMの値、無ければ今の株式数〉・1株あたりの理論株価・時価総額＝今の完全希薄化後の株式数）（1）・指標ごとの段階の信号の表（しきい値）の定義（1）・FREDのAPIを直接呼ぶ所（系列の値・公表日）（1）・AI（Grok）のAPIの宛先の直書き（1）・JSONの書き込み（一時ファイル→置き換え）の実装（1）
 
 ## 本番外のコード（common/macro_data）
 
@@ -142,7 +141,7 @@
 
 | ファイル | 行数 | ワークフロー | ほかのコード | 同じフォルダ | テスト |
 |---|---|---|---|---|---|
-| `json_io.py` | 27 | — | — | `common/macro_data/fetcher.py`<br>`common/market_data/calendar_universe.py`<br>`common/market_data/fetcher.py` | 1件 |
+| `json_io.py` | 27 | — | — | `common/macro_data/fetcher.py`<br>`common/market_data/calendar_universe.py`<br>`common/market_data/fetcher.py`<br>`common/step_rules.py` | 1件 |
 | `fetcher.py` | 427 | `.github/workflows/Macro_Data_Update.yml` | — | `common/macro_data/__init__.py`<br>`common/macro_data/reader.py` | 4件 |
 | `fomc_calendar.py` | 130 | — | `common/system_health.py`<br>`src/market/macro_pulse/05_main.py` | — | 2件 |
 | `reader.py` | 125 | — | `browser_checks/market_pulse_elements.py`<br>`src/market/macro_pulse/05_main.py`<br>`src/market/market_pulse/collect_and_send.py` | `common/macro_data/__init__.py` | 2件 |

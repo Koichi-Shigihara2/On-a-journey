@@ -1030,6 +1030,7 @@ async function loadSchedule() {
 }
 
 async function loadCSVData() {
+  try { await SIGNAL_STEPS_READY; } catch(e) { console.error('signal_steps:', e); showNotice('段の表（05_signal_steps.json）を読めません。','warn'); return; }
   for (const path of CSV_PATHS) {
     try {
       const res=await fetch(path+'?t='+Date.now());
@@ -1151,7 +1152,7 @@ function updateTicker() {
     }
   }
 
-  if(yc!==null){const e1=el('tk-yc');if(e1)e1.textContent=(yc>=0?'+':'')+yc.toFixed(2)+'%';const e2=el('tk-yc-i');if(e2)e2.textContent=yc<-0.2?'INVERTED':yc<0.5?'FLAT':'NORMAL';}
+  if(yc!==null){const e1=el('tk-yc');if(e1)e1.textContent=(yc>=0?'+':'')+yc.toFixed(2)+'%';const e2=el('tk-yc-i');if(e2)e2.textContent=yc<TICKER_YC.inverted_below?'INVERTED':yc<TICKER_YC.flat_below?'FLAT':'NORMAL';}
   if(hy!==null){const e1=el('tk-hy');if(e1)e1.textContent=hy.toFixed(2)+'%';}
 
   // Last update（[[MACRO-PULSE-TICKER-FUTURE-ROW-1]]: 今日以前の行だけを見る）
@@ -1178,243 +1179,17 @@ function updateTicker() {
 // M-5 STEP 1: スコアを出すのに要る、使える指標の重みの合計（%）。05_main.py の SCORE_MIN_WEIGHT と同じ値
 const SCORE_MIN_WEIGHT = 50;
 
-// [[MACRO-PULSE-CARD-HEALTHBAR-MISMATCH-1]]（M-5 STEP 5）: 8指標のスコアの段の定義（1か所）。カードの点数・文言（computeCurrentScore()）と、
-// ヘルスバーの判定・目盛り（renderL2()）をどちらもここから作る。05_main.py の SIGNAL_STEPS と同じ内容（tests で一致を確かめる）。
+// [[MACRO-PULSE-CARD-HEALTHBAR-MISMATCH-1]]（M-5 STEP 5）・[[DUPLICATE-RULES-ZERO-EPIC-1]] 規則12・13: 8指標のスコアの段の定義の正は
+// common/step_rules.py の MACRO_SIGNAL_STEPS（Python）。ここは写しを持たず、05_main.py が書く data/05_signal_steps.json を読む
+// （steps＝段の表、ticker_yc＝ティッカーの10Y-2Yの状態ラベルの境目〈スコアの段とは別の粗い境目〉）。
+// カードの点数・文言（computeCurrentScore()）とヘルスバーの判定・目盛り（renderL2()）はどちらもこの表から作る。
 // tiers は悪い段から順に判定し、どれにも当たらなければ else。cmp: "<"＝値が小さいほど悪い指標、">"・">="＝大きいほど悪い指標。
-// trend: 直近3点の向きが dir と同じなら score に add を足し、signal を置き換える（Philly・Claims）
-// CFNAI（cfnai）: 中立と拡張の境目は 0（CFNAI は 0 が長期のトレンド成長〈シカゴ連銀〉。M-5 STEP 6 で −0.35 から変更）。
-// −0.7 はシカゴ連銀の「拡張の後に −0.70 を下回ると後退が始まった可能性が高まる」の目安
-// SIGNAL_STEPS_BEGIN
-const SIGNAL_STEPS = {
-    "yc": {
-      "tiers": [
-        {
-          "cmp": "<",
-          "x": -0.5,
-          "w": 0.09,
-          "score": 90,
-          "signal": "bear"
-        },
-        {
-          "cmp": "<",
-          "x": 0,
-          "w": 0.13,
-          "score": 70,
-          "signal": "caution"
-        },
-        {
-          "cmp": "<",
-          "x": 0.5,
-          "w": 0.11,
-          "score": 40,
-          "signal": "neutral"
-        }
-      ],
-      "else": {
-        "score": 15,
-        "signal": "bull"
-      }
-    },
-    "hy": {
-      "tiers": [
-        {
-          "cmp": ">",
-          "x": 6,
-          "w": 0.1,
-          "score": 90,
-          "signal": "bear"
-        },
-        {
-          "cmp": ">",
-          "x": 4.5,
-          "w": 0.15,
-          "score": 70,
-          "signal": "caution"
-        },
-        {
-          "cmp": ">",
-          "x": 3.5,
-          "w": 0.12,
-          "score": 40,
-          "signal": "neutral"
-        }
-      ],
-      "else": {
-        "score": 15,
-        "signal": "bull"
-      }
-    },
-    "cbcc2": {
-      "tiers": [
-        {
-          "cmp": "<",
-          "x": 1100,
-          "w": 21,
-          "score": 85,
-          "signal": "bear"
-        },
-        {
-          "cmp": "<",
-          "x": 1300,
-          "w": 21,
-          "score": 60,
-          "signal": "caution"
-        },
-        {
-          "cmp": "<",
-          "x": 1500,
-          "w": 17,
-          "score": 35,
-          "signal": "neutral"
-        }
-      ],
-      "else": {
-        "score": 15,
-        "signal": "bull"
-      }
-    },
-    "philly": {
-      "tiers": [
-        {
-          "cmp": "<",
-          "x": -10,
-          "w": 4.9,
-          "score": 88,
-          "signal": "bear"
-        },
-        {
-          "cmp": "<",
-          "x": 0,
-          "w": 5.4,
-          "score": 65,
-          "signal": "caution",
-          "trend": {
-            "dir": -1,
-            "add": 10,
-            "signal": "bear"
-          }
-        },
-        {
-          "cmp": "<",
-          "x": 5,
-          "w": 4.0,
-          "score": 35,
-          "signal": "neutral"
-        }
-      ],
-      "else": {
-        "score": 12,
-        "signal": "bull"
-      }
-    },
-    "cfnai": {
-      "tiers": [
-        {
-          "cmp": "<",
-          "x": -0.7,
-          "w": 0.04,
-          "score": 82,
-          "signal": "bear"
-        },
-        {
-          "cmp": "<",
-          "x": 0,
-          "w": 0.04,
-          "score": 50,
-          "signal": "neutral"
-        }
-      ],
-      "else": {
-        "score": 18,
-        "signal": "bull"
-      }
-    },
-    "claims": {
-      "tiers": [
-        {
-          "cmp": ">",
-          "x": 300000,
-          "w": 4100,
-          "score": 85,
-          "signal": "bear"
-        },
-        {
-          "cmp": ">",
-          "x": 250000,
-          "w": 4100,
-          "score": 60,
-          "signal": "caution",
-          "trend": {
-            "dir": 1,
-            "add": 10,
-            "signal": "bear"
-          }
-        },
-        {
-          "cmp": ">",
-          "x": 215000,
-          "w": 3300,
-          "score": 35,
-          "signal": "neutral"
-        }
-      ],
-      "else": {
-        "score": 15,
-        "signal": "bull"
-      }
-    },
-    "cbcc": {
-      "tiers": [
-        {
-          "cmp": "<",
-          "x": 60,
-          "w": 1.6,
-          "score": 82,
-          "signal": "bear"
-        },
-        {
-          "cmp": "<",
-          "x": 75,
-          "w": 1.9,
-          "score": 72,
-          "signal": "bear"
-        },
-        {
-          "cmp": "<",
-          "x": 90,
-          "w": 4.7,
-          "score": 60,
-          "signal": "caution"
-        }
-      ],
-      "else": {
-        "score": 30,
-        "signal": "neutral"
-      }
-    },
-    "sahm": {
-      "tiers": [
-        {
-          "cmp": ">=",
-          "x": 0.5,
-          "w": 0.06,
-          "score": 88,
-          "signal": "bear"
-        },
-        {
-          "cmp": ">=",
-          "x": 0.3,
-          "w": 0.06,
-          "score": 50,
-          "signal": "caution"
-        }
-      ],
-      "else": {
-        "score": 12,
-        "signal": "bull"
-      }
-    }
-  };
+// trend: 直近3点の向きが dir と同じなら score に add を足し、signal を置き換える（Philly・Claims）。
+// 読み込みが終わるまで loadCSVData() は描画しない（SIGNAL_STEPS_READY）
+let SIGNAL_STEPS = null, TICKER_YC = null;
+const SIGNAL_STEPS_READY = fetch('data/05_signal_steps.json?t=' + Date.now())
+  .then(r => { if (!r.ok) throw new Error('05_signal_steps.json ' + r.status); return r.json(); })
+  .then(j => { SIGNAL_STEPS = j.steps; TICKER_YC = j.ticker_yc; });
 // SIGNAL_STEPS_END
 
 // M-4 調査・2026-10-04 の判断: 閾値のパーセンタイル化（M-5 STEP 7 の試算）は採用せず、閾値の出典の有無をカードの tooltip に出す

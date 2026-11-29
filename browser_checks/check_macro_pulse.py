@@ -158,10 +158,15 @@ SCORE_MIN_WEIGHT = 50  # M-5 STEP 1（05_main.py・index.html と同じ値）
 
 
 def _load_signal_steps() -> dict:
-    """M-5 STEP 5: index.html の SIGNAL_STEPS（カード・ヘルスバー・スコアの段の定義、JSON）を読む。"""
-    html = open(os.path.join(REPO_ROOT, "docs", "market-monitor", "macro-pulse", "index.html"), encoding="utf-8").read()
-    body = html.split("// SIGNAL_STEPS_BEGIN", 1)[1].split("// SIGNAL_STEPS_END", 1)[0]
-    return json.loads(body.split("=", 1)[1].strip().rstrip(";"))
+    """M-5 STEP 5: 画面が読む data/05_signal_steps.json（カード・ヘルスバー・スコアの段の定義。正は common/step_rules.py）の steps を読む。"""
+    path = os.path.join(REPO_ROOT, "docs", "market-monitor", "macro-pulse", "data", "05_signal_steps.json")
+    return json.load(open(path, encoding="utf-8"))["steps"]
+
+
+def _ticker_yc() -> dict:
+    """ティッカーの10Y-2Yの状態ラベルの境目（正は common/step_rules.py の TICKER_YC_LABELS。画面が読む JSON と同じ）"""
+    path = os.path.join(REPO_ROOT, "docs", "market-monitor", "macro-pulse", "data", "05_signal_steps.json")
+    return json.load(open(path, encoding="utf-8"))["ticker_yc"]
 
 
 STEPS: dict = {}
@@ -719,7 +724,7 @@ def compare(m: Model, dom: dict, extra: dict) -> list[Result]:
         add("MAC-10", "S&P500 前営業日比 #tk-sp-c", None, dom["tk"]["spc"], passed=None, note="同上")
     yc = m.latest_val("Yield Curve 10Y-2Y", now)
     add("MAC-11", "10Y-2Y #tk-yc/#tk-yc-i",
-        [("+" if yc >= 0 else "") + js_fixed(yc, 2) + "%", "INVERTED" if yc < -0.2 else "FLAT" if yc < 0.5 else "NORMAL"] if yc is not None else ["—", "—"],
+        [("+" if yc >= 0 else "") + js_fixed(yc, 2) + "%", "INVERTED" if yc < _ticker_yc()["inverted_below"] else "FLAT" if yc < _ticker_yc()["flat_below"] else "NORMAL"] if yc is not None else ["—", "—"],
         [dom["tk"]["yc"], dom["tk"]["yci"]])
     hy = m.latest_val("HY Spread", now)
     add("MAC-12", "HY #tk-hy", js_fixed(hy, 2) + "%" if hy is not None else "—", dom["tk"]["hy"])

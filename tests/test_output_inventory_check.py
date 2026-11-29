@@ -519,7 +519,7 @@ def test_macro_layers_settings():
     assert not (mp["IO_HELPER_BY_CALLER"] or mp["EXTRA_OUTPUT_DIRS"])
     assert "macro_data" in inv.CHECK_LAYERS and "macro_pulse" in inv.CHECK_LAYERS
     assert md["KNOWN_DUPLICATE_RULES"] == []  # fred_api は external_api.py の1か所に（R-E2）・JSONの書き込みは common/json_io.py の1か所に（規則10）
-    assert mp["KNOWN_DUPLICATE_RULES"] == ["recession_score", "step_signal"]
+    assert mp["KNOWN_DUPLICATE_RULES"] == ["recession_score"]   # step_signal は表の1か所（common/step_rules.py）にした（規則12）
     # 本番外のコードの注記は MACRO PULSE の 05_audit.py だけ（Market Pulse は段階2で4つとも消して空）
     assert [k for k in inv.LAYERS if inv.LAYERS[k]["NONPROD_NOTES"]] == ["macro_pulse"]
 

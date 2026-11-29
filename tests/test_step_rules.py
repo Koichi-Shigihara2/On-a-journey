@@ -135,11 +135,10 @@ def test_js_ramp_matches_python_ramp():
     if not node:
         pytest.skip("node が無い")
     html = (ROOT / "docs" / "market-monitor" / "macro-pulse" / "index.html").read_text(encoding="utf-8")
-    a = html.index("const SIGNAL_STEPS = {")
-    b = html.index("// SIGNAL_STEPS_END")
     c = html.index("function hardScore(key, val, trend)")
     d = html.index("function stepSignal(key, val, trend)")
-    js = html[a:b] + "\n" + html[c:d] + """
+    steps_json = (ROOT / "docs" / "market-monitor" / "macro-pulse" / "data" / "05_signal_steps.json").read_text(encoding="utf-8")
+    js = "const SIGNAL_STEPS = " + json.dumps(json.loads(steps_json)["steps"]) + ";\n" + html[c:d] + """
 const out = {};
 for (const key of Object.keys(SIGNAL_STEPS)) {
   const xs = SIGNAL_STEPS[key].tiers.map(t => t.x), mn = Math.min(...xs), mx = Math.max(...xs), span = (mx - mn) || 1;

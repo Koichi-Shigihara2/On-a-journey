@@ -564,8 +564,6 @@ def caller_args(func: ast.AST, pname: str, mod: Module) -> Iterable[Tuple[Module
         # テストが渡す一時のフォルダは本番の書き先・読み先ではないので、候補にしない（市場データ層の段階から）
         if cm is None or is_test(c_rel):
             continue
-        if mod.rel in _ALL_EXTRA_FILES and not in_layer(c_rel):   # 共通の部品の呼び出しは、段階のファイルからだけ数える
-            continue
         for call in cm.calls_by_line.get(c_line, []):
             fn = call.func.attr if isinstance(call.func, ast.Attribute) else (call.func.id if isinstance(call.func, ast.Name) else "")
             call_args = call.args
@@ -1233,6 +1231,11 @@ def build() -> dict:
         writes, _ = io_sites(mod)
         for w in writes:
             # パスがプレースホルダーだけ（{path} 等、呼び出し元の変数そのまま）のものも決めきれない書き込みとする
+            if rel in _ALL_EXTRA_FILES and w.get("from_callers"):
+                # 共通の部品（common/json_io.py）の書き込みは、この段階のファイルが渡すパスだけ出力にする（別の段階の呼び出しを混ぜない）。
+                # 呼び出し元ごとの解決は段階に関係しないので、ここで段階のファイルに絞る（解決のキャッシュは共有のまま）
+                if not any(c_path == w["path"] and in_layer(c_rel) for c_rel, _l, _f, c_path in (helper_callers(rel, w) or [])):
+                    continue
             if rel in MANUAL_CLI_WRITERS and UNRESOLVED in w["path"]:
                 manual_writes.append({"file": rel, "line": w["line"], "func": w["func"], "note": MANUAL_CLI_WRITERS[rel]})
                 continue
@@ -1244,6 +1247,8 @@ def build() -> dict:
             if by_caller:
                 # パスを引数で受けて書く汎用の関数（_atomic_write_json 等）は、この出力のパスを渡す呼び出し箇所を書き手にする
                 for c_rel, c_line, c_func, c_path in by_caller:
+                    if rel in _ALL_EXTRA_FILES and not in_layer(c_rel):
+                        continue
                     if c_path == w["path"] and not any(x["file"] == c_rel and x["line"] == c_line for x in o["writers"]):
                         o["writers"].append({"file": c_rel, "func": c_func, "line": c_line})
                 continue

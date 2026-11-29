@@ -1,7 +1,8 @@
 """MACRO PULSE: 8指標のカードとヘルスバーの判定が同じ段の定義から作られることの確認（2026-10-04 指示書M-5 STEP 5、
 [[MACRO-PULSE-CARD-HEALTHBAR-MISMATCH-1]]）
 
-- 05_main.py の SIGNAL_STEPS と index.html の SIGNAL_STEPS（JSON）が同じであること
+- 画面が読む data/05_signal_steps.json が common/step_rules.py の表（MACRO_SIGNAL_STEPS）・ティッカーの境目と同じであること
+  （画面は表の写しを持たない。規則12・13）
 - 実ブラウザ（Playwright）で、8指標それぞれの値と直近3点の向きを動かし、実際に描かれたカードの文言（拡張・中立・注意・後退シグナル）と
   ヘルスバーの判定（BULL・NEUTRAL・CAUTION・BEAR）が全ての値で一致すること。Playwright・chromium が無い環境では飛ばす
 """
@@ -36,14 +37,19 @@ INDS = [
 CARD_TO_BAR = {"拡張": "BULL", "中立": "NEUTRAL", "注意": "CAUTION", "後退シグナル": "BEAR"}
 
 
-def _js_steps() -> dict:
-    body = HTML.read_text(encoding="utf-8").split("// SIGNAL_STEPS_BEGIN", 1)[1].split("// SIGNAL_STEPS_END", 1)[0]
-    return json.loads(body.split("=", 1)[1].strip().rstrip(";"))
+STEPS_JSON = HTML.parent / "data" / "05_signal_steps.json"
 
 
-def test_python_and_js_steps_are_the_same():
-    assert "SIGNAL_STEPS_BEGIN" in HTML.read_text(encoding="utf-8")
-    assert _js_steps() == main05.SIGNAL_STEPS
+def test_screen_reads_the_steps_json_and_has_no_copy():
+    html = HTML.read_text(encoding="utf-8")
+    assert "data/05_signal_steps.json" in html and "const SIGNAL_STEPS = {" not in html     # 写しを持たない
+    assert "yc<-0.2" not in html.replace(" ", "")                                            # ティッカーの境目も直書きしない（規則13）
+
+
+def test_published_json_is_the_python_table():
+    from common import step_rules
+    assert json.loads(STEPS_JSON.read_text(encoding="utf-8")) == json.loads(json.dumps(step_rules.signal_steps_payload()))
+    assert main05.SIGNAL_STEPS is step_rules.MACRO_SIGNAL_STEPS
 
 
 def _values(key, lo, hi):
@@ -86,8 +92,8 @@ def page():
 
 
 def test_card_and_healthbar_agree_for_all_values(page):
-    if "SIGNAL_STEPS_BEGIN" not in HTML.read_text(encoding="utf-8"):
-        pytest.fail("index.html に SIGNAL_STEPS が無い（カードとヘルスバーが別の閾値で判定している）")
+    if "data/05_signal_steps.json" not in HTML.read_text(encoding="utf-8"):
+        pytest.fail("index.html が 05_signal_steps.json を読んでいない（カードとヘルスバーが別の閾値で判定している）")
     cases = [(key, ind, card, bar, v) for key, ind, card, bar, (lo, hi) in INDS for v in _values(key, lo, hi)]
     res = page.evaluate("""(cases) => {
       const out = [];

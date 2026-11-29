@@ -691,8 +691,10 @@ _MACRO_RULES = [
     {"id": "recession_score", "name": "景気後退リスクの点数（8指標の段階の点の合計）の計算",
      "patterns": [r"def\s+_?\w*(?:compute|calc)\w*score\w*\s*\(", r"function\s+(?:compute|calc)\w*Score\w*\s*\("],
      "context": r"05_events|events\.csv"},
-    {"id": "step_signal", "name": "指標ごとの段階の信号（しきい値で点を付ける）",
-     "patterns": [r"def\s+_?step_(?:signal|score)\s*\(", r"function\s+stepSignal\s*\("]},
+    # 段の表（しきい値）の定義。正は common/step_rules.py の MACRO_SIGNAL_STEPS の1か所（規則12、2026-11-29）。画面は写しを持たず
+    # data/05_signal_steps.json を読む。補間の式（rampScore）は表の写しではなく、tests/test_step_rules.py が Python と全点で一致を検査する
+    {"id": "step_signal", "name": "指標ごとの段階の信号の表（しきい値）の定義",
+     "patterns": [r"^\s*(?:MACRO_)?SIGNAL_STEPS\s*(?::[^=\r\n]+)?=\s*\{", r"\bconst\s+SIGNAL_STEPS\s*=\s*\{"]},
     # 関数の名前（fred_latest 等）では当てない: reader.py 経由に切り替えた後も名前が残るため。APIを直接呼ぶ所だけ
     {"id": "fred_api", "name": "FREDのAPIを直接呼ぶ所（系列の値・公表日）",
      "patterns": [r"\bFred\(\s*api_key", r"[\"']https://api\.stlouisfed\.org/fred/"]},
@@ -795,7 +797,7 @@ _MACRO_PULSE.update(
     OUTSIDE_HINT="macro", OUTSIDE_PREFIXES=("docs/market-monitor/macro-pulse/", "src/market/macro_pulse/"),
     READ_PREFIXES=("docs/market-monitor/macro-pulse", "src/market/macro_pulse"),
     READ_HINT="macro", NAME_SHORT="MACRO PULSE",
-    KNOWN_DUPLICATE_RULES=["recession_score", "step_signal"],
+    KNOWN_DUPLICATE_RULES=["recession_score"],
     TITLE="MACRO PULSE（src/market/macro_pulse・docs/market-monitor/macro-pulse）の出力の一覧（段階1の下書き）",
     SCREEN_PAGES=("docs/market-monitor/macro-pulse",),
     SCREEN_SECTION_DECISIONS=[],
