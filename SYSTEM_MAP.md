@@ -1861,7 +1861,7 @@ check_dependency_map.py`に整備した（詳細は同ディレクトリのREADM
 | MAC-08 | FRB主眼`#rb-concern`・理由`#rb-reason`・tooltip（FOMC日付） | `analyze_fomc_with_grok()` | `fed.dominant_label`・`ai_reason`・`fomc_date` |
 | MAC-09 | S&P 500 `#tk-sp`（`updateTicker()` 1035） | `get_sp500()` 858（`run()`がイベント行の`sp500_t0`に記録） | `ev.sp500_t0`のうち`release_date`最大の行（未来日付の行も対象） ← FRED `SP500` |
 | MAC-10 | S&P 前営業日比 `#tk-sp-c` | フロント計算（日付ごとの先頭行の`sp500_t0`、最後の2日の差） | `ev.sp500_t0` |
-| MAC-11 | 10Y-2Y `#tk-yc`・INVERTED/FLAT/NORMAL `#tk-yc-i` | フロント（`idxLatestVal`、−0.2/0.5の2閾値。【二重】L2と同じ・スコアとは別閾値〈意図的〉） | `ev`の`Yield Curve 10Y-2Y` ← FRED `T10Y2Y` |
+| MAC-11 | 10Y-2Y `#tk-yc`・INVERTED/FLAT/NORMAL `#tk-yc-i` | フロント（`idxLatestVal`、−0.2/0.5の2閾値。境目の正は`common/step_rules.py`の`TICKER_YC_LABELS`、画面は`data/05_signal_steps.json`の`ticker_yc`を読む。スコアの段〈L2・カード〉とは別の粗い境目〈意図的〉。2026-11-29に直書きを廃止し、二重の印を外した） | `ev`の`Yield Curve 10Y-2Y` ← FRED `T10Y2Y` |
 | MAC-12 | HY SPREAD `#tk-hy` | フロント | `ev`の`HY Spread` ← FRED `BAMLH0A0HYM2`【共有】 |
 | MAC-13 | LAST UPDATE `#tk-last`・`#tk-src` | フロント（各指標の最後の行の最大日付） | `ev.release_date`・`data_source` |
 | MAC-14 | M2カード（値・前月比・方向・水準・解釈・日付）（`renderLiquidityCards()` 2468） | `update_liquidity_csv()`（保存）＋フロント（`liqPrevVal`・`pctRank`・`liqVector`） | `liq.m2` ← FRED `M2SL` |
@@ -1870,7 +1870,7 @@ check_dependency_map.py`に整備した（詳細は同ディレクトリのREADM
 | MAC-17 | FRBバランスシートカード | 同上 | `liq.fed_balance` ← FRED `WALCL` |
 | MAC-18 | Hollow Rallyバッジ（2630-2654、関数化されていない） | フロント（S&Pの6行前比>+1% かつ NET流動性の直前行比<−0.5%） | `liq.sp500`・`liq.net_liquidity` |
 | MAC-19 | ステルス判定バッジ・LAYER 2（`renderStealthCard()` 2680） | `update_liquidity_csv()`（直前行とのRRP・TGA・準備預金の増減） | `liq.stealth_signal` |
-| MAC-20 | LAYER 1（FRB政策意図）`#stealthLayer1`（`updateStealthLayer1()` 2798） | 【二重】MAC-04と同じ値を別の読み方で取る（ファイル末尾の行。MAC-04は`record_date`で並べ替え） | `fed.regime` |
+| MAC-20 | LAYER 1（FRB政策意図）`#stealthLayer1`（`updateStealthLayer1()` 2798） | MAC-04と同じ行を読む（`fetchLatestFedContext()`の1か所。`record_date`が最大の行。2026-11-29に読み方を揃え、二重の印を外した） | `fed.regime` |
 | MAC-21 | LAYER 3（NET流動性の連続減少） | `update_liquidity_csv()`（直近の行の連続減少数） | `liq.net_liq_decline_weeks` |
 | MAC-22 | ステルス警戒アラート | `update_liquidity_csv()`（吸収4以上・減少3以上・吸収額>供給額） | `liq.stealth_alert` |
 | MAC-23 | REPO残高（RRPONTSYD）値・前週比 | フロント（`latestNonEmpty`・7日前の行との差） | `liq.rrp` ← FRED `RRPONTSYD`（Billions→Millions） |

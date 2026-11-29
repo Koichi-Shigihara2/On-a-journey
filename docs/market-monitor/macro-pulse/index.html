@@ -1008,15 +1008,24 @@ function idxLatestVal(ind, targetMs) {
 // ═══════════════════════════════════════════════════════
 // LOAD
 // ═══════════════════════════════════════════════════════
+// FRB政策意図（fed_context）の最新の行を読む1か所（MAC-04 の REGIME バーと MAC-20 の LAYER 1 が同じ行を使う。
+// [[DUPLICATE-RULES-ZERO-EPIC-1]] 規則14）。record_date が最大の行。読めなければ null
+let _fedCtxLatest = null;
+function fetchLatestFedContext() {
+  if (!_fedCtxLatest) {
+    _fedCtxLatest = fetch(FED_CTX_PATH+'?t='+Date.now())
+      .then(r => r.ok ? r.text() : '')
+      .then(text => {
+        const rows = parseCSVRaw(text);
+        return rows.length ? rows.slice().sort((a,b)=>(b.record_date||'').localeCompare(a.record_date||''))[0] : null;
+      })
+      .catch(e => { console.warn('fed_context:', e); return null; });
+  }
+  return _fedCtxLatest;
+}
 async function loadFedContext() {
-  try {
-    const res=await fetch(FED_CTX_PATH+'?t='+Date.now());
-    if(!res.ok)return;
-    const rows=parseCSVRaw(await res.text());
-    if(!rows.length)return;
-    const latest=rows.sort((a,b)=>(b.record_date||'').localeCompare(a.record_date||''))[0];
-    renderRegimeBar(latest);
-  } catch(e){console.warn('fed_context:',e);}
+  const latest = await fetchLatestFedContext();
+  if (latest) renderRegimeBar(latest);
 }
 
 async function loadSchedule() {
@@ -2963,12 +2972,9 @@ function renderStealthCard(rows, latest) {
 function updateStealthLayer1() {
   const el1 = document.getElementById('stealthLayer1');
   if (!el1) return;
-  fetch('data/05_fed_context.csv?t=' + Date.now())
-    .then(r => r.ok ? r.text() : '')
-    .then(text => {
-      const rows = parseCSVRaw(text);
-      if (!rows.length) return;
-      const latest = rows[rows.length - 1];
+  fetchLatestFedContext()
+    .then(latest => {
+      if (!latest) return;
       const regime = latest.regime || '—';
       const color = regime === 'EASING' ? 'var(--grn)' : regime === 'TIGHTENING' ? 'var(--red)' : 'var(--acc)';
       el1.style.color = color;
