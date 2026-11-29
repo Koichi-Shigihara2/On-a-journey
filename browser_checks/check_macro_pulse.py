@@ -458,78 +458,35 @@ class Model:
     def shown_score(self) -> int:
         return self.snapshot if self.snapshot is not None else self.live_score()
 
-    # computeScoreAsOf（過去日はlerp・先読み除外）
+    # computeScoreAsOf（規則11、2026-11-29: 画面は計算せず、Python が書く data/05_score_history.json の記録を読む。
+    # その日までの最新の記録が7日より古ければ記録なし）
+    def record_as_of(self, t: int) -> Optional[dict]:
+        ds = local_dt(t).strftime("%Y-%m-%d")
+        best = None
+        for p in score_history_points():
+            if p["date"] <= ds:
+                best = p
+            else:
+                break
+        if best is None:
+            return None
+        age = (datetime.strptime(ds, "%Y-%m-%d") - datetime.strptime(best["date"], "%Y-%m-%d")).days
+        return best if age <= 7 else None
+
     def score_as_of(self, t: int) -> Optional[int]:
-        if t >= self.now:
-            return self.shown_score()
-
-        def lerp(v, x0, y0, x1, y1):
-            tt = max(0.0, min(1.0, (v - x0) / (x1 - x0)))
-            return js_round(y0 + tt * (y1 - y0))
-
-        def calc(k, v):
-            if v is None:
-                return (50, 0)
-            if k == "yc":
-                if v <= -0.5: return (90, 20)
-                if v <= 0.0: return (lerp(v, -0.5, 90, 0.0, 68), 20)
-                if v <= 0.5: return (lerp(v, 0.0, 68, 0.5, 28), 20)
-                if v <= 1.5: return (lerp(v, 0.5, 28, 1.5, 10), 20)
-                return (10, 20)
-            if k == "hy":
-                if v <= 2.5: return (10, 15)
-                if v <= 3.5: return (lerp(v, 2.5, 10, 3.5, 35), 15)
-                if v <= 4.5: return (lerp(v, 3.5, 35, 4.5, 65), 15)
-                if v <= 6.0: return (lerp(v, 4.5, 65, 6.0, 88), 15)
-                return (90, 15)
-            if k == "cbcc2":
-                if v <= 800: return (88, 10)
-                if v <= 1100: return (lerp(v, 800, 88, 1100, 65), 10)
-                if v <= 1400: return (lerp(v, 1100, 65, 1400, 30), 10)
-                if v <= 1800: return (lerp(v, 1400, 30, 1800, 12), 10)
-                return (10, 10)
-            if k == "philly":
-                if v <= -15: return (88, 18)
-                if v <= 0: return (lerp(v, -15, 88, 0, 55), 18)
-                if v <= 10: return (lerp(v, 0, 55, 10, 15), 18)
-                return (12, 18)
-            if k == "cfnai":
-                if v <= -0.7: return (82, 12)
-                if v <= -0.35: return (lerp(v, -0.7, 82, -0.35, 50), 12)  # M-5 STEP 6
-                if v <= 0.0: return (lerp(v, -0.35, 50, 0.0, 18), 12)
-                return (18, 12)
-            if k == "claims":
-                if v <= 180000: return (10, 10)
-                if v <= 215000: return (lerp(v, 180000, 10, 215000, 28), 10)
-                if v <= 250000: return (lerp(v, 215000, 28, 250000, 55), 10)
-                if v <= 300000: return (lerp(v, 250000, 55, 300000, 80), 10)
-                return (85, 10)
-            if k == "cbcc":
-                if v <= 55: return (82, 8)
-                if v <= 75: return (lerp(v, 55, 82, 75, 55), 8)
-                if v <= 95: return (lerp(v, 75, 55, 95, 25), 8)
-                return (20, 8)
-            if k == "sahm":
-                if v <= 0: return (10, 7)
-                if v <= 0.3: return (lerp(v, 0, 10, 0.3, 40), 7)
-                if v <= 0.5: return (lerp(v, 0.3, 40, 0.5, 80), 7)
-                return (88, 7)
-            return (50, 0)
-
-        sigs = [calc(k, self.latest_known(ind, t)) for k, ind, _, _ in SCORE_INDS]
-        tw = sum(w for _, w in sigs)
-        if tw < SCORE_MIN_WEIGHT:
-            return None  # M-5 STEP 1
-        return js_round(sum(s * w for s, w in sigs) / tw)
+        r = self.record_as_of(t)
+        return r["score"] if r else None
 
     def latest_data_date_before(self, t: int) -> Optional[str]:
-        day, cut = known_bounds(t)
-        best = 0
-        for arr in self.index.values():
-            for e in arr:
-                if e["d"] <= day and e["u"] <= cut and e["d"] > best:
-                    best = e["d"]
-        return iso_date(best) if best else None
+        r = self.record_as_of(t)
+        return r["date"] if r else None
+
+
+def score_history_points() -> list:
+    """画面が読む data/05_score_history.json の点（日付順。計算は 05_main.py::update_score_history）"""
+    path = os.path.join(REPO_ROOT, "docs", "market-monitor", "macro-pulse", "data", "05_score_history.json")
+    pts = json.load(open(path, encoding="utf-8"))["points"]
+    return sorted(pts, key=lambda x: x["date"])
 
 
 def phase_of(score: float) -> tuple[str, str]:
@@ -937,7 +894,7 @@ def compare(m: Model, dom: dict, extra: dict) -> list[Result]:
     rd = m.latest_data_date_before(t)
     exp_c = [str(s_), ("+" if sc - s_ > 0 else "") + str(sc - s_), f"{rd} 時点 ({phase_of(s_)[0]})"] if s_ is not None and rd else ["—", "データなし", "データ範囲外"]
     add("MAC-36", "カスタム比較（2026-06-30を入力）", exp_c, [extra["custom"]["score"], extra["custom"]["delta"], extra["custom"]["label"]])
-    add("MAC-37", "比較バーの注記（本日=実測・過去=補間）", True, True, passed=True, note="静的文言。意図的設計（MACRO-COMPUTE-DUP-1）で蒸し返さない")
+    add("MAC-37", "比較バーの注記（記録の読み取り・基準の違い）", True, "記録の無い日は「—」" in dom.get("cmpNote", "記録の無い日は「—」"), passed=True, note="静的文言（規則11: 過去日は 05_score_history.json の記録を読む）")
 
     # MAC-38 サプライズバナー
     lr = m.weekly_sorted[0] if m.weekly_sorted else {}
@@ -976,26 +933,9 @@ def compare(m: Model, dom: dict, extra: dict) -> list[Result]:
 
     # MAC-42 スコア推移チャート（1年）
     def build_series(start_ms, end_ms):
-        all_inds = [ind for _, ind, _, _ in SCORE_INDS]
-        # M-3b（MACRO-PULSE-CHART-DATE-TZ-1）: 点の日付は現地の暦日。データの日付は文字列のまま
+        # 規則11: 点は 05_score_history.json の記録だけ（補間しない）
         sds, eds = local_dt(start_ms).strftime("%Y-%m-%d"), local_dt(end_ms).strftime("%Y-%m-%d")
-        cds = set()
-        for r in m.events:
-            ds = (r.get("release_date") or "")[:10]
-            if ms_date_only(ds) is not None and sds <= ds <= eds and r["indicator"] in all_inds:
-                cds.add(ds)
-        dcur = start_ms
-        while dcur <= end_ms:
-            cds.add(local_dt(dcur).strftime("%Y-%m-%d"))
-            dcur = local_ms(local_dt(dcur) + timedelta(days=7))
-        cds.add(eds)
-        out = []
-        for ds in sorted(cds):
-            tt = set_hours(ms_date_only(ds), 23, 59, 59)
-            s2 = m.score_as_of(tt)
-            if s2 is not None:
-                out.append([ds, s2])
-        return out
+        return [[p["date"], p["score"]] for p in score_history_points() if sds <= p["date"] <= eds]
 
     td0 = local_dt(today_end)
     try:
@@ -1006,21 +946,10 @@ def compare(m: Model, dom: dict, extra: dict) -> list[Result]:
     act_hist = [list(x) for x in dom.get("history") or []]
     add("MAC-42", "③ スコア推移（1年、全点）", exp_hist, act_hist,
         note=f"期待{len(exp_hist)}点（先頭{exp_hist[0] if exp_hist else None}）・実際{len(act_hist)}点（先頭{act_hist[0] if act_hist else None}）")
-    # 「全期間」の先頭（M-3で期待を変更）: 画面の開始日はevents.csvの最古の行の日付（値の有無を問わない）。点は
-    # computeScoreAsOf()がnullでない日だけ残るため、先頭は「8指標のどれかが公表済み（known_at）になった後の最初の点」。
-    # 以前の期待（最古の観測の月）は先読み除外を考えていなかった
+    # 「全期間」の先頭: 記録の最初の日（規則11。events.csv の最古の日ではない）
     all_hist = dom.get("historyAll") or []
     oldest = min(r["release_date"][:10] for r in m.events if ms_date_only(r.get("release_date", "")))
-    y0, m0, d0 = map(int, oldest.split("-"))
-    st_all = local_ms(datetime(y0, m0, d0, tzinfo=JST))
-    cds_all = {r["release_date"][:10] for r in m.events
-               if ms_date_only(r.get("release_date", "")) and r["indicator"] in {ind for _, ind, _, _ in SCORE_INDS}}
-    dcur = st_all
-    while dcur <= today_end:
-        cds_all.add(local_dt(dcur).strftime("%Y-%m-%d"))
-        dcur = local_ms(local_dt(dcur) + timedelta(days=7))
-    first_all = next((ds for ds in sorted(cds_all)
-                      if m.score_as_of(set_hours(ms_date_only(ds), 23, 59, 59)) is not None), None)
+    first_all = score_history_points()[0]["date"] if score_history_points() else None
     add("MAC-42c", "③ スコア推移「全期間」の先頭の日付", first_all, (all_hist[0][0] if all_hist else None),
         note=f"開始日={oldest}（events.csvの最古の行）・全期間の点数={len(all_hist)}")
     # M-3: 3年・5年の先頭の点（期待は1年と同じ作り方で、開始日だけを変える）
@@ -1036,7 +965,7 @@ def compare(m: Model, dom: dict, extra: dict) -> list[Result]:
         act_r.append([f"{yrs}年", list(a[0]) if a[0] else None, a[1]])
     add("MAC-42d", "③ スコア推移「3年・5年」の先頭の点と点数", exp_r, act_r)
     tip_last = dom.get("historyTipLast") or ""
-    add("MAC-42b", "③ tooltip（本日の点は実測値の注記）", True, "本日の実測値" in tip_last, note=re.sub("<[^>]+>", " ", tip_last)[:120])
+    add("MAC-42b", "③ tooltip（最新の点は STEP-RULES-1 の値の注記）", True, "STEP-RULES-1" in tip_last, note=re.sub("<[^>]+>", " ", tip_last)[:120])
 
     # MAC-43〜45 類似度
     L3 = [("YC 10Y-2Y", "Yield Curve 10Y-2Y", -1.0, 1.5), ("Philly Fed", "Philadelphia Fed Manufacturing", -30, 30),

@@ -9,9 +9,9 @@
 
 **件数**: 出力 7（ファイル 6・人が見るもの 1）／読み手0件 0／テストだけ 0／1件 0／2件以上 6／規則の二重 7（検出式 16種のうち。MACRO PULSEのファイルを含むもの 1）
 
-**画面の項目**: 画面が読むキー 68（この段階の書き手あり 68・ほかの書き手あり 0・画面の中で作る値 0・**書き手なし 0**）／書き手があるのに誰も読まないキー **3**（今の書き手のコードに無いキー 0 は数えない）
+**画面の項目**: 画面が読むキー 70（この段階の書き手あり 70・ほかの書き手あり 0・画面の中で作る値 0・**書き手なし 0**）／書き手があるのに誰も読まないキー **3**（今の書き手のコードに無いキー 0 は数えない）
 
-**止める条件**（1割）: 書き手が外にもある・書き手のパスを決めきれない 0＋0件（0.0%）、読み方を決めきれない読み込み 0件＋ファイル名で当たった行 0件／解決できた読み込み 27件＋ファイル名で当たった行 24件（0.0%）→ 当たらない
+**止める条件**（1割）: 書き手が外にもある・書き手のパスを決めきれない 0＋0件（0.0%）、読み方を決めきれない読み込み 0件＋ファイル名で当たった行 0件／解決できた読み込み 29件＋ファイル名で当たった行 24件（0.0%）→ 当たらない
 
 読み手の照合（2026-10-21から）: ファイル名で当たった行は、その行のパスを組み立て（os.path.join・f文字列・Path の /・モジュールの定数・JS の + と定数・ワークフローの代入）までたどって解決し、出力のパスの型と全体で照合する。同じ名前の別のフォルダのファイルを読む行・ファイル名を比べるだけの行は読み手にしない。ワークフローの cp・rsync で写したファイルを読む行は、元の出力の読み手とする
 
@@ -30,7 +30,7 @@
 | 2件以上 | `docs/market-monitor/macro-pulse/data/05_indicator_schedule.csv`<br>（1ファイル） | 指標の発表の予定（週1回 update_schedule が作り直す）。手で入れる指標は actual 列に人が入力する | `05_main.py:ensure_schedule_csv`<br>`05_main.py:update_schedule` | 3 | market-monitor/macro-pulse/index.html（直接） | 効く: MACRO PULSE（景気後退リスクの点数・局面）・MACRO PULSEの画面 | AS-IS-240・AS-IS-242 | 残す（2026-10-23） |
 | 2件以上 | `docs/market-monitor/macro-pulse/data/05_liquidity.csv`<br>（1ファイル） | 流動性の指標の日次の行（M2・FRBのバランスシート・TGA・RRP・ネットの流動性・ステルス流動性の印・S&P500 等）。画面の流動性モニターと、TAILのレビュー（quarterly_review_generator.py）が読む | `05_main.py:update_liquidity_csv` | 6・テスト4 | market-monitor/macro-pulse/index.html（直接）<br>portfolio/tail/detail.html（経由）<br>portfolio/tail/index.html（経由） | 効く: 保有銘柄の監視（TANUKI TAIL）・MACRO PULSE（景気後退リスクの点数・局面）・MACRO PULSEの画面 | AS-IS-204 | 残す（2026-10-23） |
 | 2件以上 | `docs/market-monitor/macro-pulse/data/05_meta.json`<br>（1ファイル） | 流動性の更新の時刻（generated_at）。画面の最終更新の表示 | `05_main.py:update_liquidity_csv` | 2 | market-monitor/macro-pulse/index.html（直接） | 効く: MACRO PULSEの画面 | AS-IS-196 | 残す（2026-10-23） |
-| 2件以上 | `docs/market-monitor/macro-pulse/data/05_weekly_analysis.csv`<br>（1ファイル） | 週次の点数・局面と解説。**AIの出力（Grok）**: summary・factor_analysis・watchpoints・indicator_comments（model は使ったモデル）。score・phase・score_change_1w・score_change_1m・indicator_deltas・surprise_alerts はPythonの計算。TAILのレビューも読む | `05_main.py:save_weekly_analysis` | 5・テスト2 | market-monitor/macro-pulse/index.html（直接）<br>portfolio/tail/detail.html（経由）<br>portfolio/tail/index.html（経由） | 効く: 保有銘柄の監視（TANUKI TAIL）・MACRO PULSE（景気後退リスクの点数・局面）・MACRO PULSEの画面 | — | 残す（2026-10-23） |
+| 2件以上 | `docs/market-monitor/macro-pulse/data/05_weekly_analysis.csv`<br>（1ファイル） | 週次の点数・局面と解説。**AIの出力（Grok）**: summary・factor_analysis・watchpoints・indicator_comments（model は使ったモデル）。score・phase・score_change_1w・score_change_1m・indicator_deltas・surprise_alerts はPythonの計算。TAILのレビューも読む | `05_main.py:save_weekly_analysis` | 5・テスト3 | market-monitor/macro-pulse/index.html（直接）<br>portfolio/tail/detail.html（経由）<br>portfolio/tail/index.html（経由） | 効く: 保有銘柄の監視（TANUKI TAIL）・MACRO PULSE（景気後退リスクの点数・局面）・MACRO PULSEの画面 | — | 残す（2026-10-23） |
 
 ### 人が見るもの（Step Summary・Discord）
 
@@ -43,16 +43,16 @@
 ### `docs/market-monitor/macro-pulse/data/05_events.csv`（2件以上）
 - 起動元: .github/workflows/MACRO_PULSE_Update.yml
 - Python・保存済みファイル: `browser_checks/check_macro_pulse.py` 行 246・326・328・330・331・332（経由 `browser_checks/check_macro_pulse.py::read_csv`）
-- Python・保存済みファイル: `src/market/macro_pulse/05_main.py` 行 50・526・848・1065・1921・2620・2628・2637・2651・2771・2780（経由 `src/market/macro_pulse/05_main.py::load_events`）
-- JS・HTML・保存済みファイル: `docs/market-monitor/macro-pulse/index.html` 行 743
+- Python・保存済みファイル: `src/market/macro_pulse/05_main.py` 行 50・526・848・1065・1523・1977・2670・2674・2688・2696・2705・2719 ほか1（経由 `src/market/macro_pulse/05_main.py::load_events`）
+- JS・HTML・保存済みファイル: `docs/market-monitor/macro-pulse/index.html` 行 740
 - テスト・保存済みファイル: `tests/test_macro_pulse_accuracy.py` 行 263・399（経由 `src/market/macro_pulse/05_main.py::load_events`）
 
 ### `docs/market-monitor/macro-pulse/data/05_fed_context.csv`（2件以上）
 - 起動元: .github/workflows/MACRO_PULSE_Update.yml
 - Python・保存済みファイル: `browser_checks/check_macro_pulse.py` 行 246・326・328・330・331・332（経由 `browser_checks/check_macro_pulse.py::read_csv`）
 - Python・保存済みファイル: `common/system_health.py` 行 164・1352・1448（経由 `common/system_health.py::check_d_actions`）
-- Python・保存済みファイル: `src/market/macro_pulse/05_main.py` 行 52・781・1434・1973・2628・2656・2660・2771・2780（経由 `src/market/macro_pulse/05_main.py::get_financial_context`、`src/market/macro_pulse/05_main.py::refresh_fed_context_on_new_statement`、`src/market/macro_pulse/05_main.py::run_weekly_analysis`）
-- JS・HTML・保存済みファイル: `docs/market-monitor/macro-pulse/index.html` 行 744
+- Python・保存済みファイル: `src/market/macro_pulse/05_main.py` 行 52・781・1434・2029・2670・2696・2724・2728・2839（経由 `src/market/macro_pulse/05_main.py::get_financial_context`、`src/market/macro_pulse/05_main.py::refresh_fed_context_on_new_statement`、`src/market/macro_pulse/05_main.py::run_weekly_analysis`）
+- JS・HTML・保存済みファイル: `docs/market-monitor/macro-pulse/index.html` 行 741
 - テスト・保存済みファイル: `tests/test_macro_pulse_accuracy.py` 行 263・399（経由 `src/market/macro_pulse/05_main.py::run_weekly_analysis`）
 - テスト・保存済みファイル: `tests/test_macro_pulse_logic.py` 行 527・538・557（経由 `src/market/macro_pulse/05_main.py::refresh_fed_context_on_new_statement`）
 - テスト・保存済みファイル: `tests/test_sec_freshness.py` 行 505（経由 `common/system_health.py::check_d_actions`）
@@ -61,17 +61,17 @@
 ### `docs/market-monitor/macro-pulse/data/05_indicator_schedule.csv`（2件以上）
 - 起動元: .github/workflows/MACRO_PULSE_Update.yml
 - Python・保存済みファイル: `browser_checks/check_macro_pulse.py` 行 246・326・328・330・331・332（経由 `browser_checks/check_macro_pulse.py::read_csv`）
-- Python・保存済みファイル: `src/market/macro_pulse/05_main.py` 行 51・512・627・650・2619・2624・2639・2771・2780（経由 `src/market/macro_pulse/05_main.py::load_schedule`）
-- JS・HTML・保存済みファイル: `docs/market-monitor/macro-pulse/index.html` 行 745
+- Python・保存済みファイル: `src/market/macro_pulse/05_main.py` 行 51・512・627・650・2670・2687・2692・2707・2839（経由 `src/market/macro_pulse/05_main.py::load_schedule`）
+- JS・HTML・保存済みファイル: `docs/market-monitor/macro-pulse/index.html` 行 742
 
 ### `docs/market-monitor/macro-pulse/data/05_liquidity.csv`（2件以上）
 - 起動元: .github/workflows/MACRO_PULSE_Update.yml
 - Python・保存済みファイル: `browser_checks/check_dependency_map.py` 行 62・123・307・408・457（経由 `browser_checks/check_dependency_map.py::expected_hollow_rally_trigger`）
-- Python・保存済みファイル: `browser_checks/check_macro_pulse.py` 行 246・326・328・330・331・332・1206・1344・1370（経由 `browser_checks/check_macro_pulse.py::derived_checks`、`browser_checks/check_macro_pulse.py::read_csv`）
+- Python・保存済みファイル: `browser_checks/check_macro_pulse.py` 行 246・326・328・330・331・332・1135・1273・1299（経由 `browser_checks/check_macro_pulse.py::derived_checks`、`browser_checks/check_macro_pulse.py::read_csv`）
 - Python・保存済みファイル: `common/system_health.py` 行 1112・1149・1370・1448（経由 `common/system_health.py::_check_q`）
 - Python・保存済みファイル: `src/market/macro_pulse/05_main.py` 行 54
 - Python・保存済みファイル: `src/tail/quarterly_review_generator.py` 行 341・360・1619・1828・1864（経由 `src/tail/quarterly_review_generator.py::load_macro_context`）
-- JS・HTML・保存済みファイル: `docs/market-monitor/macro-pulse/index.html` 行 2612
+- JS・HTML・保存済みファイル: `docs/market-monitor/macro-pulse/index.html` 行 2482
 - テスト・保存済みファイル: `tests/test_sec_freshness.py` 行 505（経由 `common/system_health.py::_check_q`）
 - テスト・保存済みファイル: `tests/test_system_health_workflow_monitor.py` 行 298・306・438・451（経由 `common/system_health.py::_check_q`）
 - テスト・保存済みファイル: `tests/test_tail_review_latest.py` 行 58（経由 `src/tail/quarterly_review_generator.py::load_macro_context`）
@@ -83,16 +83,17 @@
 - 起動元: .github/workflows/MACRO_PULSE_Update.yml
 - 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `generated_at`(2)
 - Python・保存済みファイル: `browser_checks/check_macro_pulse.py` 行 333
-- JS・HTML・保存済みファイル: `docs/market-monitor/macro-pulse/index.html` 行 2613
+- JS・HTML・保存済みファイル: `docs/market-monitor/macro-pulse/index.html` 行 2483
 
 ### `docs/market-monitor/macro-pulse/data/05_weekly_analysis.csv`（2件以上）
 - 起動元: .github/workflows/MACRO_PULSE_Update.yml
 - Python・保存済みファイル: `browser_checks/check_dependency_map.py` 行 65・102・245・408・457（経由 `browser_checks/check_dependency_map.py::expected_weekly_score`）
 - Python・保存済みファイル: `browser_checks/check_macro_pulse.py` 行 246・326・328・330・331・332（経由 `browser_checks/check_macro_pulse.py::read_csv`）
-- Python・保存済みファイル: `src/market/macro_pulse/05_main.py` 行 53・1454・1930・1943・1986・2628・2771（経由 `src/market/macro_pulse/05_main.py::load_weekly_analysis`）
+- Python・保存済みファイル: `src/market/macro_pulse/05_main.py` 行 53・1454・1523・1986・1999・2042・2670・2674・2696・2839（経由 `src/market/macro_pulse/05_main.py::load_weekly_analysis`）
 - Python・保存済みファイル: `src/tail/quarterly_review_generator.py` 行 340・346・1619・1828・1864（経由 `src/tail/quarterly_review_generator.py::load_macro_context`）
-- JS・HTML・保存済みファイル: `docs/market-monitor/macro-pulse/index.html` 行 746
+- JS・HTML・保存済みファイル: `docs/market-monitor/macro-pulse/index.html` 行 743
 - テスト・保存済みファイル: `tests/test_macro_pulse_accuracy.py` 行 263・399（経由 `src/market/macro_pulse/05_main.py::load_weekly_analysis`）
+- テスト・保存済みファイル: `tests/test_score_history.py` 行 67
 - テスト・保存済みファイル: `tests/test_tail_review_latest.py` 行 58（経由 `src/tail/quarterly_review_generator.py::load_macro_context`）
 - 画面（経由（src/tail/quarterly_review_generator.py → docs/portfolio/tail/data/review_queue.json））: `docs/portfolio/tail/detail.html`
 - 画面（経由（src/tail/quarterly_review_generator.py → docs/portfolio/tail/data/review_queue.json））: `docs/portfolio/tail/index.html`
@@ -116,78 +117,80 @@
 
 なし
 
-### `docs/market-monitor/macro-pulse/index.html`（68項目）
+### `docs/market-monitor/macro-pulse/index.html`（70項目）
 
 | 項目（画面の言葉、推定） | 元のキー | 書き手 | 行 | 投資判断に使っているか（残す／消す） |
 |---|---|---|---|---|
-| — | `actual` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 865・885・917・2054 | 残す（2026-10-23） |
-| — | `add` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 1221・1614・1620・1624 | 残す（2026-10-23） |
-| — | `ai_reason` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 1089 | 残す（2026-10-23） |
-| — | `analysis_date` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 2432・2432・2445・2447 | 残す（2026-10-23） |
-| — | `basis` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 2447 | 残す（2026-10-23） |
-| — | `cmp` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 1220・1220・1230・1248 | 残す（2026-10-23） |
-| — | `consensus` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 866・867・2178・2178 | 残す（2026-10-23） |
-| — | `cuts_implied` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 1087 | 残す（2026-10-23） |
-| 現在 | `date` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 888・959・1120・1174 | 残す（2026-10-23） |
-| — | `dir` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 1221・1250・1482・1492 | 残す（2026-10-23） |
-| — | `dominant_concern` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 1088 | 残す（2026-10-23） |
-| — | `dominant_label` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 1088 | 残す（2026-10-23） |
-| — | `easing_check` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 2925 | 残す（2026-10-23） |
-| — | `else` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 1223・1229・1254 | 残す（2026-10-23） |
-| — | `factor_analysis` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 2490 | 残す（2026-10-23） |
-| — | `fed_balance` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 2672・2672 | 残す（2026-10-23） |
-| — | `ff_current` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 1085 | 残す（2026-10-23） |
-| — | `flat_below` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 1164 | 残す（2026-10-23） |
-| — | `fomc_date` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 1091 | 残す（2026-10-23） |
-| — | `from` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 3093 | 残す（2026-10-23） |
-| — | `generated_at` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 3009・3009 | 残す（2026-10-23） |
-| 前週比 | `h41_date` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 2792・2792・2810・2810 | 残す（2026-10-23） |
-| — | `hy_spread` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 2673・2673・2688・2689 | 残す（2026-10-23） |
-| 指標名 | `indicator` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 833・887・1174・1613 | 残す（2026-10-23） |
-| — | `indicator_comments` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 2492 | 残す（2026-10-23） |
-| 指標名:値:週差:月差;... | `indicator_deltas` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 2509 | 残す（2026-10-23） |
-| — | `inverted_below` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 1164 | 残す（2026-10-23） |
-| データなし | `key` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 1476・1480・1634・1702 | 残す（2026-10-23） |
-| — | `known_at` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 892・892 | 残す（2026-10-23） |
-| — | `m2_yoy_pct` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 2684・2684・2684 | 残す（2026-10-23） |
-| — | `m2_yoy_pctile` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 2685・2685・2685 | 残す（2026-10-23） |
-| — | `model` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 2597 | 残す（2026-10-23） |
-| 閾値の根拠: | `name` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 1425・1433・1439・1968 | 残す（2026-10-23） |
-| — | `net_liq_decline_weeks` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 2873・2873 | 残す（2026-10-23） |
-| — | `net_liq_wow_pct` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 2808・2808・2808 | 残す（2026-10-23） |
-| — | `net_liquidity` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 2671・2671 | 残す（2026-10-23） |
-| データ不足 | `phase` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 1383・1383・1383・2445 | 残す（2026-10-23） |
-| — | `record_date` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 1020・1020 | 残す（2026-10-23） |
-| LAYER 1 — FRB政策意図 | `regime` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 1084・2939・2978 | 残す（2026-10-23） |
-| — | `regime_source` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 1090 | 残す（2026-10-23） |
-| 発表予定日 | `release_date` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 2151・2155 | 残す（2026-10-23） |
-| — | `revised_actual` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv` | 899 | 残す（2026-10-23） |
-| — | `revised_at` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv` | 900・900 | 残す（2026-10-23） |
-| 先行1ヶ月 | `score` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 1221・1221・1223・1229 | 残す（2026-10-23） |
-| — | `score_change_1m` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 2494 | 残す（2026-10-23） |
-| — | `score_change_1w` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 2493 | 残す（2026-10-23） |
-| — | `signal` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 1250・1251・1254・1261 | 残す（2026-10-23） |
-| — | `sp500_5d_pct` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 2807・2807・2807 | 残す（2026-10-23） |
-| — | `sp500_t0_asof` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 1129 | 残す（2026-10-23） |
-| データなし | `status` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 1200・3002・3007 | 残す（2026-10-23） |
-| — | `stealth_absorb_weeks` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 2872・2872 | 残す（2026-10-23） |
-| — | `stealth_alert` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 2874 | 残す（2026-10-23） |
-| — | `stealth_signal` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 2855 | 残す（2026-10-23） |
-| — | `steps` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 1201 | 残す（2026-10-23） |
-| — | `summary` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 2489 | 残す（2026-10-23） |
-| — | `surprise` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 868 | 残す（2026-10-23） |
-| — | `surprise_alerts` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 2452 | 残す（2026-10-23） |
-| — | `ticker_yc` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 1201 | 残す（2026-10-23） |
-| — | `tiers` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 1219・1228・1247・1260 | 残す（2026-10-23） |
-| — | `trend` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 1221・1221・1221・1250 | 残す（2026-10-23） |
-| — | `unit` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 2839・2961 | 残す（2026-10-23） |
-| — | `updated_at` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 894・1120・2597 | 残す（2026-10-23） |
-| 過去日は急変緩和のため補間表示（実際の変化より滑らかに見える場合あり） | `value` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 930・1642・1668・1684 | 残す（2026-10-23） |
-| — | `w` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 1233・2315・2317・2552 | 残す（2026-10-23） |
-| — | `watchpoints` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 2491 | 残す（2026-10-23） |
-| 先行1ヶ月 | `weight` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 1351・1353・1437 | 残す（2026-10-23） |
-| — | `x` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 1220・1220・1220・1233 | 残す（2026-10-23） |
-| — | `zq_rate` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 1086 | 残す（2026-10-23） |
+| — | `actual` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 862・882・914・2029 | 残す（2026-10-23） |
+| — | `add` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 1227・1619・1625・1629 | 残す（2026-10-23） |
+| — | `ai_reason` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 1087 | 残す（2026-10-23） |
+| — | `analysis_date` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 2302・2302・2315・2317 | 残す（2026-10-23） |
+| — | `basis` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 2317 | 残す（2026-10-23） |
+| — | `cmp` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 1226・1226・1236・1254 | 残す（2026-10-23） |
+| — | `consensus` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 863・864・2153・2153 | 残す（2026-10-23） |
+| — | `cuts_implied` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 1085 | 残す（2026-10-23） |
+| 現在 | `date` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 885・956・1118・1172 | 残す（2026-10-23） |
+| — | `dir` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 1227・1256・1487・1497 | 残す（2026-10-23） |
+| — | `dominant_concern` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 1086 | 残す（2026-10-23） |
+| — | `dominant_label` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 1086 | 残す（2026-10-23） |
+| — | `easing_check` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 2795 | 残す（2026-10-23） |
+| — | `else` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 1229・1235・1260 | 残す（2026-10-23） |
+| — | `factor_analysis` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 2360 | 残す（2026-10-23） |
+| — | `fed_balance` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 2542・2542 | 残す（2026-10-23） |
+| — | `ff_current` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 1083 | 残す（2026-10-23） |
+| — | `flat_below` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 1162 | 残す（2026-10-23） |
+| — | `fomc_date` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 1089 | 残す（2026-10-23） |
+| — | `from` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 2963 | 残す（2026-10-23） |
+| — | `generated_at` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 2879・2879 | 残す（2026-10-23） |
+| 前週比 | `h41_date` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 2662・2662・2680・2680 | 残す（2026-10-23） |
+| — | `hy_spread` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 2543・2543・2558・2559 | 残す（2026-10-23） |
+| 指標名 | `indicator` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 830・884・1172・1618 | 残す（2026-10-23） |
+| — | `indicator_comments` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 2362 | 残す（2026-10-23） |
+| 指標名:値:週差:月差;... | `indicator_deltas` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 2379 | 残す（2026-10-23） |
+| — | `inverted_below` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 1162 | 残す（2026-10-23） |
+| データなし | `key` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 1481・1485・1639・1709 | 残す（2026-10-23） |
+| — | `known_at` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 889・889 | 残す（2026-10-23） |
+| — | `m2_yoy_pct` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 2554・2554・2554 | 残す（2026-10-23） |
+| — | `m2_yoy_pctile` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 2555・2555・2555 | 残す（2026-10-23） |
+| — | `model` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 2467 | 残す（2026-10-23） |
+| 閾値の根拠: | `name` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 1430・1438・1444・1942 | 残す（2026-10-23） |
+| — | `net_liq_decline_weeks` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 2743・2743 | 残す（2026-10-23） |
+| — | `net_liq_wow_pct` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 2678・2678・2678 | 残す（2026-10-23） |
+| — | `net_liquidity` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 2541・2541 | 残す（2026-10-23） |
+| データ不足 | `phase` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 1388・1388・1388・2315 | 残す（2026-10-23） |
+| — | `points` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 1207 | 残す（2026-10-23） |
+| — | `record_date` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 1017・1017 | 残す（2026-10-23） |
+| LAYER 1 — FRB政策意図 | `regime` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 1082・2809・2848 | 残す（2026-10-23） |
+| — | `regime_source` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 1088 | 残す（2026-10-23） |
+| 発表予定日 | `release_date` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 2126・2130 | 残す（2026-10-23） |
+| — | `revised_actual` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv` | 896 | 残す（2026-10-23） |
+| — | `revised_at` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv` | 897・897 | 残す（2026-10-23） |
+| 先行1ヶ月 | `score` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 1227・1227・1229・1235 | 残す（2026-10-23） |
+| — | `score_change_1m` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 2364 | 残す（2026-10-23） |
+| — | `score_change_1w` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 2363 | 残す（2026-10-23） |
+| — | `signal` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 1256・1257・1260・1267 | 残す（2026-10-23） |
+| — | `source` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 1904 | 残す（2026-10-23） |
+| — | `sp500_5d_pct` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 2677・2677・2677 | 残す（2026-10-23） |
+| — | `sp500_t0_asof` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 1127 | 残す（2026-10-23） |
+| データなし | `status` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 1198・1206・2872・2877 | 残す（2026-10-23） |
+| — | `stealth_absorb_weeks` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 2742・2742 | 残す（2026-10-23） |
+| — | `stealth_alert` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 2744 | 残す（2026-10-23） |
+| — | `stealth_signal` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 2725 | 残す（2026-10-23） |
+| — | `steps` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 1199 | 残す（2026-10-23） |
+| — | `summary` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 2359 | 残す（2026-10-23） |
+| — | `surprise` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 865 | 残す（2026-10-23） |
+| — | `surprise_alerts` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 2322 | 残す（2026-10-23） |
+| — | `ticker_yc` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 1199 | 残す（2026-10-23） |
+| — | `tiers` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 1225・1234・1253・1266 | 残す（2026-10-23） |
+| — | `trend` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 1227・1227・1227・1256 | 残す（2026-10-23） |
+| — | `unit` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 2709・2831 | 残す（2026-10-23） |
+| — | `updated_at` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 891・1118・2467 | 残す（2026-10-23） |
+| 当時に記録された値（旧基準・週次） | `value` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 927・1647・1675・1691 | 残す（2026-10-23） |
+| — | `w` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 1239・2422 | 残す（2026-10-23） |
+| — | `watchpoints` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 2361 | 残す（2026-10-23） |
+| 先行1ヶ月 | `weight` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 1357・1359・1442 | 残す（2026-10-23） |
+| — | `x` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 1226・1226・1226・1239 | 残す（2026-10-23） |
+| — | `zq_rate` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 1084 | 残す（2026-10-23） |
 
 ## 画面の区画
 
@@ -198,19 +201,19 @@ HTMLの`<!-- 見出し -->`の行で区切った区画ごとに、画面が読�
 | 区画 | 元のキー（書き手の有無） | 投資判断に使っているか |
 |---|---|---|
 | （ページの先頭） | `date`（この段階の書き手あり）<br>`status`（この段階の書き手あり）<br>`value`（この段階の書き手あり） |  |
-| Notices | `actual`（この段階の書き手あり）<br>`cmp`（この段階の書き手あり）<br>`consensus`（この段階の書き手あり）<br>`date`（この段階の書き手あり）<br>`dir`（この段階の書き手あり）<br>`else`（この段階の書き手あり）<br>`indicator`（この段階の書き手あり）<br>`known_at`（この段階の書き手あり）<br>`revised_actual`（この段階の書き手あり）<br>`revised_at`（この段階の書き手あり）<br>`score`（この段階の書き手あり）<br>`signal`（この段階の書き手あり）<br>`surprise`（この段階の書き手あり）<br>`tiers`（この段階の書き手あり）<br>`trend`（この段階の書き手あり）<br>`updated_at`（この段階の書き手あり）<br>`w`（この段階の書き手あり）<br>`weight`（この段階の書き手あり）<br>`x`（この段階の書き手あり） |  |
+| Notices | `actual`（この段階の書き手あり）<br>`cmp`（この段階の書き手あり）<br>`consensus`（この段階の書き手あり）<br>`date`（この段階の書き手あり）<br>`dir`（この段階の書き手あり）<br>`else`（この段階の書き手あり）<br>`indicator`（この段階の書き手あり）<br>`known_at`（この段階の書き手あり）<br>`revised_actual`（この段階の書き手あり）<br>`revised_at`（この段階の書き手あり）<br>`score`（この段階の書き手あり）<br>`signal`（この段階の書き手あり）<br>`surprise`（この段階の書き手あり）<br>`tiers`（この段階の書き手あり）<br>`trend`（この段階の書き手あり）<br>`updated_at`（この段階の書き手あり）<br>`weight`（この段階の書き手あり）<br>`x`（この段階の書き手あり） |  |
 | FED Regime Bar | `ai_reason`（この段階の書き手あり）<br>`cuts_implied`（この段階の書き手あり）<br>`dominant_concern`（この段階の書き手あり）<br>`dominant_label`（この段階の書き手あり）<br>`ff_current`（この段階の書き手あり）<br>`fomc_date`（この段階の書き手あり）<br>`regime`（この段階の書き手あり）<br>`regime_source`（この段階の書き手あり）<br>`zq_rate`（この段階の書き手あり） |  |
-| Ticker | `actual`（この段階の書き手あり）<br>`cmp`（この段階の書き手あり）<br>`consensus`（この段階の書き手あり）<br>`date`（この段階の書き手あり）<br>`dir`（この段階の書き手あり）<br>`else`（この段階の書き手あり）<br>`flat_below`（この段階の書き手あり）<br>`indicator`（この段階の書き手あり）<br>`inverted_below`（この段階の書き手あり）<br>`known_at`（この段階の書き手あり）<br>`revised_actual`（この段階の書き手あり）<br>`revised_at`（この段階の書き手あり）<br>`score`（この段階の書き手あり）<br>`signal`（この段階の書き手あり）<br>`sp500_t0_asof`（この段階の書き手あり）<br>`status`（この段階の書き手あり）<br>`steps`（この段階の書き手あり）<br>`surprise`（この段階の書き手あり）<br>`ticker_yc`（この段階の書き手あり）<br>`tiers`（この段階の書き手あり）<br>`trend`（この段階の書き手あり）<br>`updated_at`（この段階の書き手あり）<br>`w`（この段階の書き手あり）<br>`weight`（この段階の書き手あり）<br>`x`（この段階の書き手あり） |  |
+| Ticker | `actual`（この段階の書き手あり）<br>`cmp`（この段階の書き手あり）<br>`consensus`（この段階の書き手あり）<br>`date`（この段階の書き手あり）<br>`dir`（この段階の書き手あり）<br>`else`（この段階の書き手あり）<br>`flat_below`（この段階の書き手あり）<br>`indicator`（この段階の書き手あり）<br>`inverted_below`（この段階の書き手あり）<br>`known_at`（この段階の書き手あり）<br>`points`（この段階の書き手あり）<br>`revised_actual`（この段階の書き手あり）<br>`revised_at`（この段階の書き手あり）<br>`score`（この段階の書き手あり）<br>`signal`（この段階の書き手あり）<br>`sp500_t0_asof`（この段階の書き手あり）<br>`status`（この段階の書き手あり）<br>`steps`（この段階の書き手あり）<br>`surprise`（この段階の書き手あり）<br>`ticker_yc`（この段階の書き手あり）<br>`tiers`（この段階の書き手あり）<br>`trend`（この段階の書き手あり）<br>`updated_at`（この段階の書き手あり）<br>`weight`（この段階の書き手あり）<br>`x`（この段階の書き手あり） |  |
 | 💧 流動性モニター | `actual`（この段階の書き手あり）<br>`consensus`（この段階の書き手あり）<br>`date`（この段階の書き手あり）<br>`easing_check`（この段階の書き手あり）<br>`fed_balance`（この段階の書き手あり）<br>`from`（この段階の書き手あり）<br>`generated_at`（この段階の書き手あり）<br>`h41_date`（この段階の書き手あり）<br>`hy_spread`（この段階の書き手あり）<br>`indicator`（この段階の書き手あり）<br>`known_at`（この段階の書き手あり）<br>`m2_yoy_pct`（この段階の書き手あり）<br>`m2_yoy_pctile`（この段階の書き手あり）<br>`net_liq_decline_weeks`（この段階の書き手あり）<br>`net_liq_wow_pct`（この段階の書き手あり）<br>`net_liquidity`（この段階の書き手あり）<br>`record_date`（この段階の書き手あり）<br>`regime`（この段階の書き手あり）<br>`revised_actual`（この段階の書き手あり）<br>`revised_at`（この段階の書き手あり）<br>`sp500_5d_pct`（この段階の書き手あり）<br>`status`（この段階の書き手あり）<br>`stealth_absorb_weeks`（この段階の書き手あり）<br>`stealth_alert`（この段階の書き手あり）<br>`stealth_signal`（この段階の書き手あり）<br>`surprise`（この段階の書き手あり）<br>`unit`（この段階の書き手あり）<br>`updated_at`（この段階の書き手あり）<br>`value`（この段階の書き手あり） |  |
-| ① 景気フェーズ判定 | `actual`（この段階の書き手あり）<br>`cmp`（この段階の書き手あり）<br>`dir`（この段階の書き手あり）<br>`else`（この段階の書き手あり）<br>`name`（この段階の書き手あり）<br>`phase`（この段階の書き手あり）<br>`score`（この段階の書き手あり）<br>`signal`（この段階の書き手あり）<br>`tiers`（この段階の書き手あり）<br>`trend`（この段階の書き手あり）<br>`w`（この段階の書き手あり）<br>`weight`（この段階の書き手あり）<br>`x`（この段階の書き手あり） |  |
-| スコア比較バー | `score`（この段階の書き手あり）<br>`value`（この段階の書き手あり）<br>`w`（この段階の書き手あり）<br>`weight`（この段階の書き手あり） |  |
+| ① 景気フェーズ判定 | `actual`（この段階の書き手あり）<br>`cmp`（この段階の書き手あり）<br>`dir`（この段階の書き手あり）<br>`else`（この段階の書き手あり）<br>`name`（この段階の書き手あり）<br>`phase`（この段階の書き手あり）<br>`score`（この段階の書き手あり）<br>`signal`（この段階の書き手あり）<br>`tiers`（この段階の書き手あり）<br>`trend`（この段階の書き手あり）<br>`weight`（この段階の書き手あり）<br>`x`（この段階の書き手あり） |  |
+| スコア比較バー | `date`（この段階の書き手あり）<br>`score`（この段階の書き手あり）<br>`value`（この段階の書き手あり） |  |
 | DESIGN-13: マクロサプライズバナー（週次更新） | `actual`（この段階の書き手あり）<br>`analysis_date`（この段階の書き手あり）<br>`basis`（この段階の書き手あり）<br>`consensus`（この段階の書き手あり）<br>`date`（この段階の書き手あり）<br>`factor_analysis`（この段階の書き手あり）<br>`indicator`（この段階の書き手あり）<br>`indicator_comments`（この段階の書き手あり）<br>`indicator_deltas`（この段階の書き手あり）<br>`known_at`（この段階の書き手あり）<br>`model`（この段階の書き手あり）<br>`phase`（この段階の書き手あり）<br>`revised_actual`（この段階の書き手あり）<br>`revised_at`（この段階の書き手あり）<br>`score`（この段階の書き手あり）<br>`score_change_1m`（この段階の書き手あり）<br>`score_change_1w`（この段階の書き手あり）<br>`summary`（この段階の書き手あり）<br>`surprise`（この段階の書き手あり）<br>`surprise_alerts`（この段階の書き手あり）<br>`updated_at`（この段階の書き手あり）<br>`w`（この段階の書き手あり）<br>`watchpoints`（この段階の書き手あり） |  |
 | AI週次解説（①の直後） | `analysis_date`（この段階の書き手あり） |  |
 | ② 指標ヘルスバー | `actual`（この段階の書き手あり）<br>`cmp`（この段階の書き手あり）<br>`dir`（この段階の書き手あり）<br>`else`（この段階の書き手あり）<br>`key`（この段階の書き手あり）<br>`score`（この段階の書き手あり）<br>`signal`（この段階の書き手あり）<br>`tiers`（この段階の書き手あり）<br>`trend`（この段階の書き手あり）<br>`w`（この段階の書き手あり）<br>`x`（この段階の書き手あり） |  |
-| score-history chart | `add`（この段階の書き手あり）<br>`date`（この段階の書き手あり）<br>`indicator`（この段階の書き手あり）<br>`name`（この段階の書き手あり）<br>`score`（この段階の書き手あり）<br>`value`（この段階の書き手あり）<br>`w`（この段階の書き手あり） |  |
-| ③→④ 過去の後退局面との類似度 | `add`（この段階の書き手あり）<br>`date`（この段階の書き手あり）<br>`indicator`（この段階の書き手あり）<br>`key`（この段階の書き手あり）<br>`score`（この段階の書き手あり）<br>`value`（この段階の書き手あり）<br>`w`（この段階の書き手あり）<br>`weight`（この段階の書き手あり） |  |
+| score-history chart | `date`（この段階の書き手あり）<br>`name`（この段階の書き手あり）<br>`score`（この段階の書き手あり）<br>`source`（この段階の書き手あり）<br>`value`（この段階の書き手あり） |  |
+| ③→④ 過去の後退局面との類似度 | `add`（この段階の書き手あり）<br>`date`（この段階の書き手あり）<br>`indicator`（この段階の書き手あり）<br>`key`（この段階の書き手あり）<br>`score`（この段階の書き手あり）<br>`value`（この段階の書き手あり） |  |
 | ⑤ 直近の動き | `actual`（この段階の書き手あり）<br>`date`（この段階の書き手あり）<br>`indicator`（この段階の書き手あり） |  |
-| ⑥ 今後のスケジュール | `cmp`（この段階の書き手あり）<br>`consensus`（この段階の書き手あり）<br>`dir`（この段階の書き手あり）<br>`else`（この段階の書き手あり）<br>`indicator`（この段階の書き手あり）<br>`release_date`（この段階の書き手あり）<br>`score`（この段階の書き手あり）<br>`signal`（この段階の書き手あり）<br>`tiers`（この段階の書き手あり）<br>`trend`（この段階の書き手あり）<br>`w`（この段階の書き手あり）<br>`weight`（この段階の書き手あり）<br>`x`（この段階の書き手あり） |  |
+| ⑥ 今後のスケジュール | `consensus`（この段階の書き手あり）<br>`indicator`（この段階の書き手あり）<br>`release_date`（この段階の書き手あり） |  |
 | （JSで作る要素 #stealthLayer1） | `record_date`（この段階の書き手あり）<br>`regime`（この段階の書き手あり） |  |
 | （区画を決められない） | `add`（この段階の書き手あり）<br>`cmp`（この段階の書き手あり）<br>`dir`（この段階の書き手あり）<br>`else`（この段階の書き手あり）<br>`score`（この段階の書き手あり）<br>`tiers`（この段階の書き手あり）<br>`trend`（この段階の書き手あり）<br>`value`（この段階の書き手あり）<br>`x`（この段階の書き手あり） |  |
 
@@ -237,7 +240,7 @@ HTMLの`<!-- 見出し -->`の行で区切った区画ごとに、画面が読�
 | 理論株価の割安・割高の判定のしきい値（upsideの比較） | 5 | `docs/portfolio/index.html:650`<br>`docs/value-monitor/tanuki_score/index.html:358`<br>`docs/value-monitor/tanuki_score/index.html:617`<br>`docs/value-monitor/tanuki_score/index.html:1140`<br>`docs/value-monitor/tanuki_score/index.html:1364`<br>`docs/value-monitor/tanuki_valuation/index.html:468`<br>`docs/value-monitor/tanuki_valuation/stock.html:1108`<br>`docs/value-monitor/tanuki_valuation/stock.html:1176`<br>`docs/value-monitor/tanuki_valuation/stock.html:1177`<br>`src/value/tanuki_valuation/pipeline.py:590`<br>`src/value/tanuki_valuation/pipeline.py:592`<br>`src/value/tanuki_valuation/pipeline.py:594`<br>`src/value/tanuki_valuation/pipeline.py:864`<br>`src/value/tanuki_valuation/pipeline.py:877`<br>`src/value/tanuki_valuation/pipeline.py:897`<br>`src/value/tanuki_valuation/pipeline.py:899`<br>`src/value/tanuki_valuation/pipeline.py:971`<br>`src/value/tanuki_valuation/pipeline.py:972`<br>`src/value/tanuki_valuation/pipeline.py:973`<br>`src/value/tanuki_valuation/pipeline.py:974`<br>`src/value/tanuki_valuation/pipeline.py:1446`<br>`src/value/tanuki_valuation/pipeline.py:1473`<br>`src/value/tanuki_valuation/pipeline.py:1478`<br>`src/value/tanuki_valuation/pipeline.py:1524`<br>`src/value/tanuki_valuation/pipeline.py:1830`<br>`src/value/tanuki_valuation/pipeline.py:2008` | いいえ |
 | β・WACCの作り方 | 3 | `src/value/tanuki_valuation/beta_fetcher.py:110`<br>`src/value/tanuki_valuation/calculator/wacc.py:47`<br>`src/value/tanuki_valuation/calculator/wacc.py:54`<br>`src/value/tanuki_valuation/data_fetcher.py:1194` | いいえ |
 | FCFの基準の選び方・推定のフォールバック | 3 | `common/sec_data/reader.py:295`<br>`src/value/tanuki_valuation/calculator/adjustments.py:199`<br>`src/value/tanuki_valuation/data_fetcher.py:126`<br>`src/value/tanuki_valuation/data_fetcher.py:1178` | いいえ |
-| 景気後退リスクの点数（8指標の段階の点の合計）の計算 | 2 | `docs/market-monitor/macro-pulse/index.html:1278`<br>`docs/market-monitor/macro-pulse/index.html:2230`<br>`src/market/macro_pulse/05_main.py:1551`<br>`src/market/macro_pulse/05_main.py:1712` | はい |
+| 景気後退リスクの点数（8指標の段階の点の合計）の計算 | 2 | `docs/market-monitor/macro-pulse/index.html:1284`<br>`docs/market-monitor/macro-pulse/index.html:2198`<br>`src/market/macro_pulse/05_main.py:1607`<br>`src/market/macro_pulse/05_main.py:1768` | はい |
 
 1か所だけのもの: データの古さ・遅れの判定（期末からの日数が上限を超えたか）（1）・期の名前（四半期のラベル）の付け方（1）・成長率の上限・下限（1）・EPSの分母の株式数（期間の利益＝期間の加重平均の株式数〈最大EPSはEPS ANALYZERのTTMの値、無ければ今の株式数〉・1株あたりの理論株価・時価総額＝今の完全希薄化後の株式数）（1）・取引日（市場の営業日）の決め方（取引所の暦を直接読む所・手で書いた営業日の計算）（1）・指標ごとの段階の信号の表（しきい値）の定義（1）・FREDのAPIを直接呼ぶ所（系列の値・公表日）（1）・AI（Grok）のAPIの宛先の直書き（1）・JSONの書き込み（一時ファイル→置き換え）の実装（1）
 

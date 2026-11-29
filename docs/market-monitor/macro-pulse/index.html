@@ -653,13 +653,10 @@
         <span class="cmp-snap-label" id="cmp-custom-label">日付を選択</span>
       </div>
     </div>
-    <!-- [[RECESSION-SCORE-TRIPLE-CALC-1]]③対応（案B、2026-08-26）:
-         本日のスコアはステップ関数（実測）・比較先の過去日はlerp補間
-         （急変緩和のため、[[MACRO-COMPUTE-DUP-1]]で意図的設計と確定済み）
-         で算出されており計算方式が異なる。差分（±pt）には計算方式の違いに
-         よる分も含まれうることを開示する。 -->
+    <!-- [[DUPLICATE-RULES-ZERO-EPIC-1]] 規則11（2026-11-29）: 過去日のスコアは画面で計算せず、Python が書く data/05_score_history.json を読む。
+         判定の基準を変えた日より前は当時に記録された値だけ（記録の無い日は出さない）、後は STEP-RULES-1 の値 -->
     <div style="font-family:var(--mono);font-size:9px;color:var(--mut);margin-top:6px;padding:5px 10px;background:rgba(100,116,139,.08);border-left:2px solid var(--bdr)">
-      ※ 「本日」は実測値、比較先の過去日は急変緩和のため補間値です。差分には計算方式の違いによる分も含まれる場合があります。
+      ※ 比較先の点数は、その日までの最新の記録（7日以内）です。判定の基準を変えた日（2026-11-28）より前は当時に記録された値、後は新しい基準（STEP-RULES-1）の値で、記録の無い日は「—」になります。基準が違う日どうしの差分は参考値です。
     </div>
   </div>
 
@@ -873,7 +870,7 @@ function applyForecasts(rows) {
 }
 
 // ═══════════════════════════════════════════════════════
-// PERFORMANCE INDEX — O(log n) lookup for latestActualAsOf
+// PERFORMANCE INDEX — O(log n) lookup（idxLatestVal・idxLatestKnownAsOf）
 // ═══════════════════════════════════════════════════════
 // indicator → [{dateMs, actual, updatedMs}] sorted ascending by dateMs
 // updatedMs: このデータがrepoに取り込まれた時刻（MACRO-BUG-1: 過去時点再構築のlook-ahead bias対策）
@@ -1040,6 +1037,7 @@ async function loadSchedule() {
 
 async function loadCSVData() {
   try { await SIGNAL_STEPS_READY; } catch(e) { console.error('signal_steps:', e); showNotice('段の表（05_signal_steps.json）を読めません。','warn'); return; }
+  try { await SCORE_HISTORY_READY; } catch(e) { console.error('score_history:', e); }   // 読めなければ過去日の点数は「記録なし」になる
   for (const path of CSV_PATHS) {
     try {
       const res=await fetch(path+'?t='+Date.now());
@@ -1201,6 +1199,14 @@ const SIGNAL_STEPS_READY = fetch('data/05_signal_steps.json?t=' + Date.now())
   .then(j => { SIGNAL_STEPS = j.steps; TICKER_YC = j.ticker_yc; });
 // SIGNAL_STEPS_END
 
+// スコア推移（過去日のスコア）。計算は Python（05_main.py::update_score_history）で、ここは data/05_score_history.json を読むだけ
+// （[[DUPLICATE-RULES-ZERO-EPIC-1]] 規則11、2026-11-29）。基準変更の線より前は当時の記録だけ・後は STEP-RULES-1 の値。記録の無い日は点が無い
+let SCORE_HISTORY = [];   // [{date:'YYYY-MM-DD', score, source:'recorded'|'step_rules'}] 日付順
+const SCORE_HISTORY_READY = fetch('data/05_score_history.json?t=' + Date.now())
+  .then(r => { if (!r.ok) throw new Error('05_score_history.json ' + r.status); return r.json(); })
+  .then(j => { SCORE_HISTORY = (j.points || []).slice().sort((a, b) => a.date.localeCompare(b.date)); });
+const SCORE_RECORD_MAX_AGE_DAYS = 7;   // その日までの最新の記録が、これより古ければ「記録なし」（週次の記録の1週間分）
+
 // M-4 調査・2026-10-04 の判断: 閾値のパーセンタイル化（M-5 STEP 7 の試算）は採用せず、閾値の出典の有無をカードの tooltip に出す
 // （browser_checks/check_macro_pulse.py の THRESH_BASIS と同じ文言）
 const THRESH_BASIS = {
@@ -1358,8 +1364,7 @@ signals.push({name:'Sahm Rule',val:sahmLabel,score:sahmScore,signal:sahmSignal,w
   // ブラウザ側のライブ再計算（rawScore由来）は、そのスナップショットが
   // まだ読み込まれていない場合のフォールバックとしてのみ使う。これにより
   // 「3ヶ月先のマクロ予測」ゲージと「AIウィークリーコメンタリー」が
-  // 常に同一の値を参照する（computeScoreAsOf()のisEffectivelyNow分岐
-  // 経由で、スコア推移チャートの「本日」データ点・比較バーにも波及する）。
+  // 常に同一の値を参照する（過去日・本日のスコア推移は 05_score_history.json を読むだけ）。
   // 各指標ごとのsignals（8指標の現在地カード・アラート判定）は
   // AIコメンタリーが表現しない粒度のためライブ計算のまま維持する。
   const score=WEEKLY_SNAPSHOT?WEEKLY_SNAPSHOT.score:liveScore;
@@ -1657,6 +1662,8 @@ function onL3SliderInput(idx){
     if(snapScore!==null){
       const ph=phaseLabel(snapScore);const col=phaseColor(snapScore);
       scoreEl.innerHTML=`→ スコア: <span style="color:${col};font-weight:700">${snapScore}</span> <span style="color:var(--mut)">(${ph})</span>`;
+    } else {
+      scoreEl.innerHTML='<span style="color:var(--mut)">→ スコア: 記録なし</span>';
     }
   } else if(scoreEl){scoreEl.innerHTML='';}
   drawL3Chart(snap.vals, isNow);
@@ -1817,38 +1824,9 @@ function setScoreRange(years) {
 }
 
 function buildScoreTimeSeries(startDate, endDate) {
-  // 全データの発表日を収集し週次でサンプリング
-  const changeDates = new Set();
-  const allInds = ['Yield Curve 10Y-2Y','HY Spread',
-    'Philadelphia Fed Manufacturing','Chicago Fed National Activity',
-    'Initial Claims 4W MA','Building Permits','Michigan Consumer Sentiment',
-    'Sahm Rule Recession Indicator'];
-
-
-  // [[MACRO-PULSE-CHART-DATE-TZ-1]]（M-3b）: 点の日付は現地の暦日。データの日付は文字列のまま使う
-  const startDs = localDateStr(startDate), endDs = localDateStr(endDate);
-  DATA.forEach(r => {
-    const ds = (r[COL.date] || '').slice(0,10);
-    if(ds >= startDs && ds <= endDs && allInds.includes(r[COL.indicator])) {
-      changeDates.add(ds);
-    }
-  });
-
-  // 週次サンプリング補完
-  for(let d = new Date(startDate); d <= endDate; d.setDate(d.getDate()+7)) {
-    changeDates.add(localDateStr(d));
-  }
-  changeDates.add(endDs);
-  
-
-  const result = [...changeDates].sort().map(ds => {
-    const d = endOfLocalDay(ds);
-    const score = computeScoreAsOf(d);
-    return [ds, score];
-  }).filter(p => p[1] !== null);
-  
-  
-  return result;
+  // 05_score_history.json の点だけ（補間しない・記録の無い日は点が無い）
+  const s = localDateStr(startDate), e = localDateStr(endDate);
+  return SCORE_HISTORY.filter(p => p.date >= s && p.date <= e).map(p => [p.date, p.score]);
 }
 
 function renderScoreHistory() {
@@ -1905,12 +1883,8 @@ function renderScoreHistory() {
   let chart = echarts.getInstanceByDom(chartEl);
   if(!chart) chart = echarts.init(chartEl, null, {renderer:'svg'});
 
-  // [[RECESSION-SCORE-TRIPLE-CALC-1]]③対応（案B、2026-08-26）: このチャートは
-  // 本日の1点のみcomputeCurrentScore()（ステップ関数）、それ以外の全過去
-  // ポイントはcomputeScoreAsOf()内のlerp補間（c3eb81572で導入、閾値付近の
-  // 急変緩和が目的）で算出されており、計算方式が混在している
-  // （[[MACRO-COMPUTE-DUP-1]]で意図的設計と確定済み）。この違いを画面上でも
-  // 判別できるよう、tooltipに算出方式の注記を追加する。
+  // [[DUPLICATE-RULES-ZERO-EPIC-1]] 規則11: 点は Python が書く 05_score_history.json の値だけ（画面は計算しない）。
+  // 基準変更の線より前は当時に記録された値、後は STEP-RULES-1 の値。tooltip に出どころを書く
   const todayStr = localDateStr(today);
   chart.setOption({
     backgroundColor: 'transparent',
@@ -1926,10 +1900,10 @@ function renderScoreHistory() {
         const score = p.value[1];
         const ph = phaseLabel(score);
         const col = phaseColor(score);
-        const isToday = p.value[0] === todayStr;
-        const methodNote = isToday
-          ? '本日の実測値'
-          : '過去日は急変緩和のため補間表示（実際の変化より滑らかに見える場合あり）';
+        const rec = SCORE_HISTORY.find(x => x.date === p.value[0]);
+        const methodNote = rec && rec.source === 'step_rules'
+          ? '判定の基準 STEP-RULES-1 の値'
+          : '当時に記録された値（旧基準・週次）';
         return `<span style="font-family:var(--mono);font-size:9px;color:var(--mut)">${p.value[0]}</span><br>` +
                `Score: <span style="color:${col};font-weight:700">${score}</span> <span style="color:#64748b">(${ph})</span><br>` +
                `<span style="color:#64748b;font-size:9px">※ ${methodNote}</span>`;
@@ -1986,7 +1960,8 @@ function renderScoreHistory() {
         data: series.map(p => ({value: [p[0], p[1]]})),
         lineStyle:{color:'#3b82f6', width:2},
         itemStyle:{color:'#3b82f6'},
-        symbol:'none',
+        symbol:'circle',
+        symbolSize:3,
         smooth:0.3,
         areaStyle:{
           color:{
@@ -2208,128 +2183,21 @@ function phaseColor(score){
   return score<30?'var(--grn)':score<52?'var(--acc)':score<70?'var(--amb)':'var(--red)';
 }
 
-// asOfDate (Date) 時点での最新実績値を指標名から取得
-// MACRO-BUG-1: look-ahead bias対策のためidxLatestKnownAsOf()を使用
-// （release_dateだけでなくupdated_atも考慮し、当時実際に知り得た値のみ参照）
-function latestActualAsOf(ind, asOf) {
-  const asOfMs = asOf instanceof Date ? asOf.getTime() : new Date(asOf).getTime();
-  return idxLatestKnownAsOf(ind, asOfMs);
+// asOf（Date）までの最新のスコアの記録（05_score_history.json の点）。SCORE_RECORD_MAX_AGE_DAYS より古ければ null（補間しない）
+function scoreRecordAsOf(asOf) {
+  const d = asOf instanceof Date ? asOf : new Date(asOf);
+  const ds = localDateStr(d);
+  let best = null;
+  for (const p of SCORE_HISTORY) { if (p.date <= ds) best = p; else break; }
+  if (!best) return null;
+  const ageDays = Math.round((endOfLocalDay(ds).getTime() - endOfLocalDay(best.date).getTime()) / 86400000);
+  return ageDays <= SCORE_RECORD_MAX_AGE_DAYS ? best : null;
 }
 
-// asOfが実質「現在」を指すかどうか（当日23:59:59等、現時点以降のタイムスタンプ）
-function isEffectivelyNow(asOf) {
-  const asOfMs = asOf instanceof Date ? asOf.getTime() : new Date(asOf).getTime();
-  return asOfMs >= Date.now();
-}
-
-// asOfDate 時点でのスコアを計算
-// MACRO-COMPUTE-DUP-1: asOfが実質「現在」を指す場合はrenderPhaseGaugeと完全に同一の
-// ロジック（trend3考慮のstep関数。computeCurrentScore()）を使う。
-// 過去日付は閾値付近の急変緩和のため引き続きlerp補間する
-// （c3eb81572 2026-05-22の意図的な修正＝スコア履歴チャート/L3スライダー用。維持する）
+// asOf 時点のスコア。計算はしない（Python が書いた記録を読むだけ）。記録が無ければ null
 function computeScoreAsOf(asOf) {
-  if (isEffectivelyNow(asOf)) {
-    const cur = computeCurrentScore();
-    return cur ? cur.score : null;
-  }
-
-  const la = ind => latestActualAsOf(ind, asOf);
-
-  const yc     = la('Yield Curve 10Y-2Y');
-  const hy     = la('HY Spread');
-  const philly = la('Philadelphia Fed Manufacturing');
-  const cfnai  = la('Chicago Fed National Activity');
-  const claims = la('Initial Claims 4W MA');
-  const cbcc2  = la('Building Permits');
-  const cbcc   = la('Michigan Consumer Sentiment');
-  const sahm   = la('Sahm Rule Recession Indicator');
-
-  function calcSignal(ind, val) {
-    if(val === null) return {score:50, w:0};
-    function lerp(v, x0,y0, x1,y1){
-      const t = Math.max(0, Math.min(1, (v-x0)/(x1-x0)));
-      return Math.round(y0 + t*(y1-y0));
-    }
-    switch(ind) {
-      case 'yc':
-        if(val<=-0.5) return {score:90,w:20};
-        if(val<=0.0)  return {score:lerp(val,-0.5,90,0.0,68),w:20};
-        if(val<=0.5)  return {score:lerp(val,0.0,68,0.5,28),w:20};
-        if(val<=1.5)  return {score:lerp(val,0.5,28,1.5,10),w:20};
-        return {score:10,w:20};
-      case 'hy':
-        if(val<=2.5)  return {score:10,w:15};
-        if(val<=3.5)  return {score:lerp(val,2.5,10,3.5,35),w:15};
-        if(val<=4.5)  return {score:lerp(val,3.5,35,4.5,65),w:15};
-        if(val<=6.0)  return {score:lerp(val,4.5,65,6.0,88),w:15};
-        return {score:90,w:15};
-      case 'cbcc2':  // Building Permits
-        if(val<=800)  return {score:88,w:10};
-        if(val<=1100) return {score:lerp(val,800,88,1100,65),w:10};
-        if(val<=1400) return {score:lerp(val,1100,65,1400,30),w:10};
-        if(val<=1800) return {score:lerp(val,1400,30,1800,12),w:10};
-        return {score:10,w:10};
-      case 'philly':
-        if(val<=-15)  return {score:88,w:18};
-        if(val<=0)    return {score:lerp(val,-15,88,0,55),w:18};
-        if(val<=10)   return {score:lerp(val,0,55,10,15),w:18};
-        return {score:12,w:18};
-      case 'cfnai':
-        // M-5 STEP 6: 段（SIGNAL_STEPS）の中立と拡張の境目を 0 に変えたのに合わせ、折れ点を段の区切りに揃える:
-        // −0.7（後退シグナルの段の境目）→82、−0.35（中立の段〈−0.7〜0〉の中央）→50、0（拡張の段の境目）→18。0以上は段と同じ18
-        if(val<=-0.7)  return {score:82,w:12};
-        if(val<=-0.35) return {score:lerp(val,-0.7,82,-0.35,50),w:12};
-        if(val<=0.0)   return {score:lerp(val,-0.35,50,0.0,18),w:12};
-        return {score:18,w:12};
-      case 'claims':
-        if(val<=180000) return {score:10,w:10};
-        if(val<=215000) return {score:lerp(val,180000,10,215000,28),w:10};
-        if(val<=250000) return {score:lerp(val,215000,28,250000,55),w:10};
-        if(val<=300000) return {score:lerp(val,250000,55,300000,80),w:10};
-        return {score:85,w:10};
-      case 'cbcc':  // Michigan
-        if(val<=55)  return {score:82,w:8};
-        if(val<=75)  return {score:lerp(val,55,82,75,55),w:8};
-        if(val<=95)  return {score:lerp(val,75,55,95,25),w:8};
-        return {score:20,w:8};
-      case 'sahm':
-        if(val<=0)   return {score:10,w:7};
-        if(val<=0.3) return {score:lerp(val,0,10,0.3,40),w:7};
-        if(val<=0.5) return {score:lerp(val,0.3,40,0.5,80),w:7};
-        return {score:88,w:7};
-    }
-    return {score:50, w:0};
-  }
-
-  const sigs = [
-    calcSignal('yc',     yc),
-    calcSignal('hy',     hy),
-    calcSignal('cbcc2',  cbcc2),
-    calcSignal('philly', philly),
-    calcSignal('cfnai',  cfnai),
-    calcSignal('claims', claims),
-    calcSignal('cbcc',   cbcc),
-    calcSignal('sahm',   sahm),
-  ];
-
-  const totalW = sigs.reduce((s,sg)=>s+sg.w, 0);
-  if(totalW < SCORE_MIN_WEIGHT) return null;  // M-5 STEP 1: 使える指標の重みが足りない日は点を出さない
-  return Math.round(sigs.reduce((s,sg)=>s+sg.score*sg.w, 0) / totalW);
-}
-
-// 指定日以前に最もデータがある日付を文字列で返す
-// MACRO-BUG-1: updatedMs<=asOfMsも要求し、後日バックフィルされたデータの
-// release_dateだけで「参照日」が先読みされないようにする
-function latestDataDateBefore(asOf) {
-  const { dayMs, cutoffMs } = knownBounds(new Date(asOf).getTime());  // M-3 STEP 6: idxLatestKnownAsOf()と同じ締め
-  let bestMs=0;
-  for(const ind in IND_INDEX){
-    const arr=IND_INDEX[ind];
-    for(const e of arr){
-      if(e.dateMs<=dayMs && e.updatedMs<=cutoffMs && e.dateMs>bestMs) bestMs=e.dateMs;
-    }
-  }
-  return bestMs?new Date(bestMs).toISOString().slice(0,10):null;
+  const r = scoreRecordAsOf(asOf);
+  return r ? r.score : null;
 }
 
 function renderCompareBar(currentScore, currentPhase) {
@@ -2339,8 +2207,9 @@ function renderCompareBar(currentScore, currentPhase) {
 
 
   function fillCell(scoreId, deltaId, dateId, asOf, label) {
-    const score = computeScoreAsOf(asOf);
-    const refDate = latestDataDateBefore(asOf);
+    const rec = scoreRecordAsOf(asOf);
+    const score = rec ? rec.score : null;
+    const refDate = rec ? rec.date : null;
     const scoreEl=el(scoreId), deltaEl=el(deltaId), dateEl=el(dateId);
     if(score===null || refDate===null){
       scoreEl.textContent='—'; scoreEl.style.color='var(--mut)';
@@ -2377,15 +2246,16 @@ function renderCustomCmp() {
   if(!dateStr) return;
   const currentScore = parseInt(el('pg-score-num').textContent||'0');
   const asOf = endOfLocalDay(dateStr);
-  const score = computeScoreAsOf(asOf);
-  const refDate = latestDataDateBefore(asOf);
+  const rec = scoreRecordAsOf(asOf);
+  const score = rec ? rec.score : null;
+  const refDate = rec ? rec.date : null;
   const scoreEl = el('cmp-custom-score');
   const deltaEl = el('cmp-custom-delta');
   const labelEl = el('cmp-custom-label');
   if(score===null||refDate===null){
     scoreEl.textContent='—'; scoreEl.style.color='var(--mut)';
     deltaEl.textContent='データなし'; deltaEl.className='cmp-delta flat';
-    labelEl.textContent='データ範囲外';
+    labelEl.textContent='記録なし';
     return;
   }
   const diff = currentScore - score;

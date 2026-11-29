@@ -1469,6 +1469,62 @@ def save_weekly_analysis(df: pd.DataFrame):
     df.to_csv(WEEKLY_ANALYSIS_PATH, index=False, encoding="utf-8")
     logger.info(f"weekly_analysis.csv saved: {WEEKLY_ANALYSIS_PATH} ({len(df)} rows)")
 
+# ── スコア推移（画面のチャート・比較バー・L3スライダーが読む data/05_score_history.json）──────────────
+# [[DUPLICATE-RULES-ZERO-EPIC-1]] 規則11（2026-11-29、Koichi決定）: 画面は過去日のスコアを計算せず、ここで書く系列を読む。
+#   - 基準変更の線（05_weekly_analysis.csv で basis が入った最初の日 = basis_start）より前: 当時に記録された値（週次の行の score）だけ。
+#     過去は作り直さない・記録の無い日は補間せず点を出さない（source=recorded）
+#   - 線から後: STEP-RULES-1 の値（その日の events から _compute_current_score。一度書いた日は書き直さない。source=step_rules）
+SCORE_HISTORY_PATH = os.path.join(BASE_DATA_DIR, "05_score_history.json")
+
+
+def build_score_history(weekly: pd.DataFrame, events: pd.DataFrame, target_date: date, existing: dict | None = None) -> dict:
+    """スコア推移の中身（JSON にする dict）。weekly=05_weekly_analysis.csv、existing=前に書いた JSON（線より後の日は書き直さない）"""
+    rows = weekly.sort_values("analysis_date") if weekly is not None and len(weekly) else weekly
+    basis_rows = [] if rows is None else [r for _, r in rows.iterrows() if str(r.get("basis", "")).strip() == STEP_RULES_BASIS]
+    basis_start = min((r["analysis_date"] for r in basis_rows), default=None)
+    points: dict = {}
+    if rows is not None:
+        for _, r in rows.iterrows():
+            d = str(r["analysis_date"])
+            try:
+                sc = int(float(r["score"]))
+            except (ValueError, TypeError):
+                continue
+            if basis_start is None or d < basis_start:
+                if not str(r.get("basis", "")).strip():
+                    points[d] = {"date": d, "score": sc, "source": "recorded"}
+            else:
+                points[d] = {"date": d, "score": sc, "source": "step_rules"}      # 週次の行（基準が入っている）の値
+    if basis_start is not None:
+        for p_ in (existing or {}).get("points", []):
+            if p_.get("source") == "step_rules" and p_["date"] >= basis_start and p_["date"] not in points:
+                points[p_["date"]] = {"date": p_["date"], "score": p_["score"], "source": "step_rules"}
+        d = datetime.strptime(basis_start, "%Y-%m-%d").date()
+        while d <= target_date:
+            ds = d.strftime("%Y-%m-%d")
+            if ds not in points:
+                sc = _compute_current_score(events, d)["score"]
+                if sc is not None:
+                    points[ds] = {"date": ds, "score": int(sc), "source": "step_rules"}
+            d += timedelta(days=1)
+    return {"basis": STEP_RULES_BASIS, "basis_start": basis_start, "points": [points[k] for k in sorted(points)]}
+
+
+def update_score_history(target_date: date, events: pd.DataFrame | None = None, path: str = SCORE_HISTORY_PATH) -> dict:
+    """data/05_score_history.json を作り直して書く（線より前は記録だけ・線より後の既存の日は残す）"""
+    from common.json_io import atomic_write_json
+    existing = None
+    if os.path.exists(path):
+        try:
+            with open(path, encoding="utf-8") as f:
+                existing = json.load(f)
+        except (OSError, ValueError):
+            existing = None
+    doc = build_score_history(load_weekly_analysis(), load_events() if events is None else events, target_date, existing)
+    atomic_write_json(path, doc)
+    return doc
+
+
 _EPOCH = datetime(1970, 1, 1)
 
 def _to_ms(dt: datetime) -> float:
@@ -2611,6 +2667,18 @@ def update_liquidity_csv(target_date: date, sp500_val: float | None = None, sp50
 def run(target_date: date, test_mode: bool = False, do_recalc: bool = False,
         do_update_schedule: bool = False, do_remind: bool = False,
         do_fill_returns: bool = False, do_weekly_analysis: bool = False):
+    _run_impl(target_date, test_mode, do_recalc, do_update_schedule, do_remind, do_fill_returns, do_weekly_analysis)
+    # 日次の実行と週次の解説の後に、画面が読むスコア推移を更新する（途中の return の後でも必ず通る）
+    if not (test_mode or do_recalc or do_update_schedule or do_remind or do_fill_returns):
+        try:
+            update_score_history(target_date)
+        except Exception as e:
+            logger.error(f"スコア推移の更新: {e}\n{traceback.format_exc()}")
+
+
+def _run_impl(target_date: date, test_mode: bool = False, do_recalc: bool = False,
+              do_update_schedule: bool = False, do_remind: bool = False,
+              do_fill_returns: bool = False, do_weekly_analysis: bool = False):
     logger.info(f"=== MACRO PULSE v6.0 | {target_date} | recalc={do_recalc} | "
                 f"update_schedule={do_update_schedule} | remind={do_remind} | "
                 f"fill_returns={do_fill_returns} | weekly_analysis={do_weekly_analysis} ===")
