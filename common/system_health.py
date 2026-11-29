@@ -907,12 +907,15 @@ def _check_m(path: Optional[str] = None, now: Optional[datetime] = None,
         gen_dt = datetime.strptime(gen, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc) if gen else None
     except ValueError:
         gen_dt = None
+    run_problem = False
     if gen_dt is None:
         critical_parts.append("全銘柄の実行の記録なし")
+        run_problem = True
     else:
         age = (now - gen_dt).total_seconds() / 86400
         if age > fr.FRESHNESS_MAX_AGE_DAYS:
             critical_parts.append(f"全銘柄の実行が{age:.1f}日前（{gen}）")
+            run_problem = True
 
     # FETCH_FAILED（取得の失敗）は取得の失敗の表（common/fetch_failure.py::judge）で決める: 全銘柄が失敗、または同じ銘柄の
     # 失敗が2日（2回の定時）以上続けば🔴、一部の失敗で1日目なら⚠️。続いた日数は_freshness.jsonのfailed_since（freshness.write が残す）から。
@@ -936,6 +939,11 @@ def _check_m(path: Optional[str] = None, now: Optional[datetime] = None,
 
     acked = fr.acknowledged_accns(ack_path)
     lag_crit, lag_warn, lag_ok, lag_acked = [], [], [], []
+    targets: dict = {}      # 問題の対象ごとの重大度（health_history の「M:CEG」の単位）。1=⚠️・2=🔴
+    for t_ in ff_days:
+        targets[t_] = max(targets.get(t_, 0), 2 if (ff_days and sev_ff == 2) else 1)
+    for t_ in failed_t:
+        targets[t_] = 2 if (n and len(failed_t) / n > fr.FAILED_EXIT_RATIO) else max(targets.get(t_, 0), 1)
     for t, e in sorted(tickers.items()):
         if e.get("status") != fr.SEC_LAG:
             continue
@@ -948,8 +956,10 @@ def _check_m(path: Optional[str] = None, now: Optional[datetime] = None,
         label = f"{t}({lag}日)"
         if lag > fr.SEC_LAG_CRITICAL_DAYS:
             lag_crit.append(label)
+            targets[t] = 2
         elif lag > fr.SEC_LAG_WARN_DAYS:
             lag_warn.append(label)
+            targets[t] = max(targets.get(t, 0), 1)
         else:
             lag_ok.append(label)
     if lag_crit:
@@ -967,7 +977,11 @@ def _check_m(path: Optional[str] = None, now: Optional[datetime] = None,
     if lag_acked:
         parts.append(f"SEC_LAG 確認済み{len(lag_acked)}件: {', '.join(lag_acked)}")
     detail = " / ".join(parts)
-    return result(f"{icon} {detail}", ok, detail, critical)
+    out = result(f"{icon} {detail}", ok, detail, critical)
+    if run_problem:
+        targets["_run"] = 2      # 銘柄ではない問題（全銘柄の実行が古い・記録なし）は「M:_run」
+    out["targets"] = targets
+    return out
 
 
 # ── N. 見出しの積み足しの鮮度（[[MARKETPULSE-MOVE-POSTMORTEM-EPIC-1]] ①、2026-11-01） ──
@@ -1408,7 +1422,7 @@ def main() -> int:
         # Lも切らない（件数と先頭の系列名を全部の形で。以前は20文字で切って「BAMLH0A0H」になっていた）
         "L": {"ok": ok_l, "short": det_l},
         # Mも切らない（どの銘柄・何日かが通知から読めるように）
-        "M": {"ok": ok_m, "short": det_m},
+        "M": {"ok": ok_m, "short": det_m, "targets": m.get("targets") or {}},
         # N（見出しの積み足しの鮮度、[[MARKETPULSE-MOVE-POSTMORTEM-EPIC-1]] ①）も切らない（最新の取得の時刻が読めるように）
         "N": {"ok": ok_n, "short": det_n},
         # O（5分足の日ごとの保存、[[MARKETPULSE-MOVE-POSTMORTEM-EPIC-1]] ②）も切らない

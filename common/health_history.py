@@ -9,8 +9,11 @@
   - 通知に「⚠️ 3件（うち 🆕 1件、最長6日連続）」の形で出す。前の記録に無い問題が 🆕
   - 確認済みの台帳に入っていない ⚠️ が ESCALATE_DAYS 日（3日）続いたら 🔴 に上げる（誰も直していない問題の昇格）
   - 台帳に入れた ⚠️ は数えない（昇格もしない。⚪ で「確認済み」と出す。元から🔴の問題は台帳があっても🔴）。台帳は
-      [P] ExternalChange … 既存の config/external_change_acknowledged.json（台帳に入った件はそもそも問題に出ない）
-      それ以外の項目 … config/system_health_acknowledged.json（key＝項目の文字、review_by を過ぎたら効かない）
+      [P] ExternalChange … 既存の config/external_change_acknowledged.json（kind・ticker・match の対象ごと。台帳に入った件は
+                          そもそも問題に出ない）
+      それ以外の項目 … config/system_health_acknowledged.json。key は「項目」（M＝その項目のすべての対象）か
+                          「項目:対象」（M:CEG＝その銘柄だけ。同じ項目の別の銘柄は止まらない）。review_by を過ぎたら効かない
+  - 問題の単位: 結果に targets（{対象: 重大度}）がある項目（今は [M] の銘柄）は「項目:対象」を1件ずつ、無い項目は項目の文字
   - 終了コードは 🔴 があるときだけ 1（⚠️ だけなら 0）。GitHub の失敗は本当に直す物があるときだけ鳴る
 """
 from __future__ import annotations
@@ -58,7 +61,8 @@ def load_ack(today: str, path: Optional[str] = None) -> Dict[str, dict]:
 
 def problem_keys(results: Dict[str, dict], p: Optional[dict] = None) -> Dict[str, dict]:
     """今回の問題の一覧 {キー: {"item", "severity", "text"}}。項目（A〜R）の重大度が0より大きいものを1件ずつ。
-    [P] は台帳に無い新しい件を1件ずつ（kind・ticker・match）と、FOMC のキャッシュが古い場合を別の問題にする"""
+    [P] は台帳に無い新しい件を1件ずつ（kind・ticker・match）と、FOMC のキャッシュが古い場合を別の問題にする。
+    結果に targets（{対象: 重大度}）がある項目（[M] の銘柄）は「項目:対象」（M:CEG）を1件ずつ。対象ごとに台帳・継続日数が付く"""
     out: Dict[str, dict] = {}
     for letter, r in results.items():
         sev = r.get("severity", 0)
@@ -73,6 +77,12 @@ def problem_keys(results: Dict[str, dict], p: Optional[dict] = None) -> Dict[str
                 out["P:fomc_cache"] = {"item": "P", "severity": sev, "text": "FOMCのキャッシュが古い"}
             if any(k.startswith("P:") for k in out):
                 continue
+        targets = r.get("targets")
+        if targets:
+            for tg, tsev in sorted(targets.items()):
+                out[f"{letter}:{tg}"] = {"item": letter, "severity": min(sev, tsev) if tsev else sev,
+                                         "text": f"{tg} {str(r.get('short', ''))[:120]}"}
+            continue
         out[letter] = {"item": letter, "severity": sev, "text": str(r.get("short", ""))[:140]}
     return out
 
@@ -97,8 +107,9 @@ def track(history: Dict[str, Any], today: str, problems: Dict[str, dict], ack: D
                 else:
                     break
         streak = _days_between(first, today) + 1
-        # 項目の文字（A〜R）か、[P] の件のキー全体で台帳に入れる。台帳が止めるのは ⚠️ だけ（元から🔴の問題は台帳があっても🔴のまま）
-        acked = key in ack and pr["severity"] < 2
+        # 台帳に入れる単位: 「項目:対象」（M:CEG。その銘柄だけ）か、項目の文字（M。その項目のすべての対象）。
+        # 台帳が止めるのは ⚠️ だけ（元から🔴の問題は台帳があっても🔴のまま）
+        acked = (key in ack or pr["item"] in ack) and pr["severity"] < 2
         sev = pr["severity"]
         escalated = False
         if acked:

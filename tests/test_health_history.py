@@ -133,3 +133,68 @@ def test_a_ledger_row_only_stops_a_warning_not_an_item_that_is_red_to_begin_with
     results = _res(M=2)
     _, tr = _run(hist, "2026-11-29", results, ack={"M": {"key": "M", "comment": "待ち"}})
     assert tr["M"]["acknowledged"] is False and tr["M"]["severity"] == 2 and sh._overall_severity(results) == 2
+
+
+# ───────── 台帳の単位: 項目＋対象（M:CEG）。同じ項目の別の対象は止まらない ─────────
+def _m_results(targets, sev=1):
+    r = _res(M=sev)
+    r["M"]["targets"] = dict(targets)
+    return r
+
+
+def test_a_ledger_row_for_one_target_does_not_stop_another_target_of_the_same_item():
+    hist = _days(("2026-11-27", {"M:CEG": 1, "M:KO": 1}), ("2026-11-28", {"M:CEG": 1, "M:KO": 1}))
+    results = _m_results({"CEG": 1, "KO": 1})
+    problems, tr = _run(hist, "2026-11-29", results, ack={"M:CEG": {"key": "M:CEG", "comment": "SEC 側の反映待ち"}})
+    assert set(problems) == {"M:CEG", "M:KO"}
+    assert tr["M:CEG"]["acknowledged"] is True and tr["M:CEG"]["severity"] == 0                   # CEG は止まる
+    assert tr["M:KO"]["acknowledged"] is False and tr["M:KO"]["severity"] == 2 and tr["M:KO"]["escalated"] is True   # KO は止まらず3日で🔴
+    assert results["M"]["severity"] == 2 and sh._overall_severity(results) == 2
+    assert [t["item"] + ":" + k.split(":")[1] for k, t in tr.items() if t in hh.counted(tr)] == ["M:KO"]
+
+
+def test_when_every_target_is_acknowledged_the_item_is_quiet():
+    hist = _days(("2026-11-28", {"M:CEG": 1}))
+    results = _m_results({"CEG": 1})
+    _, tr = _run(hist, "2026-11-29", results, ack={"M:CEG": {"key": "M:CEG"}})
+    assert results["M"]["severity"] == 0 and results["M"]["icon"] == "⚪" and hh.summary_text(tr) == ""
+
+
+def test_an_item_wide_ledger_row_stops_every_target_of_the_item():
+    hist = _days(("2026-11-28", {"M:CEG": 1, "M:KO": 1}))
+    results = _m_results({"CEG": 1, "KO": 1})
+    _, tr = _run(hist, "2026-11-29", results, ack={"M": {"key": "M"}})
+    assert all(t["acknowledged"] for t in tr.values()) and results["M"]["severity"] == 0
+
+
+def test_a_new_target_of_an_acknowledged_item_is_new_and_counted():
+    hist = _days(("2026-11-28", {"M:CEG": 1}))
+    results = _m_results({"CEG": 1, "AAPL": 1})
+    _, tr = _run(hist, "2026-11-29", results, ack={"M:CEG": {"key": "M:CEG"}})
+    assert tr["M:AAPL"]["new"] is True and tr["M:AAPL"]["severity"] == 1
+    assert hh.summary_text(tr) == "⚠️ 1件（うち 🆕 1件、最長1日連続）"
+
+
+def test_target_severity_is_kept_per_target():
+    problems = hh.problem_keys(_m_results({"CEG": 1, "KO": 2}, sev=2))
+    assert problems["M:CEG"]["severity"] == 1 and problems["M:KO"]["severity"] == 2
+
+
+def test_check_m_reports_its_targets_per_ticker(tmp_path):
+    import json as _json
+    from datetime import datetime, timezone
+    doc = {"generated_at": "2026-11-29T18:00:00Z", "counts": {},
+           "tickers": {"CEG": {"status": "SEC_LAG", "pending": [{"accn": "A-1", "filing_date": "2026-11-09"}]},
+                       "KO": {"status": "SEC_LAG", "pending": [{"accn": "A-2", "filing_date": "2026-10-01"}]},
+                       "AAPL": {"status": "OK_NO_NEW"}}}
+    f = tmp_path / "_freshness.json"
+    f.write_text(_json.dumps(doc), encoding="utf-8")
+    ack = tmp_path / "warn_ack.json"
+    ack.write_text(_json.dumps({"acknowledged": []}), encoding="utf-8")
+    r = sh._check_m(str(f), datetime(2026, 11, 29, 20, 0, tzinfo=timezone.utc), str(ack))
+    assert r["targets"] == {"CEG": 1, "KO": 2}                          # CEG は20日（⚠️）、KO は59日（30日超で🔴）
+
+
+def test_the_repo_ledger_registers_ceg_only():
+    ack = hh.load_ack("2026-11-29")
+    assert "M:CEG" in ack and "M" not in ack

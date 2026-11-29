@@ -314,3 +314,19 @@ System Health Check は 11-23 から毎日 failure（終了コード＝全体の
 
 ### 12-3 ES=F・NQ=F の 2026-10-30 の行の限月
 CL=F の 11-24 と同じ手順で直した。先に Yahoo の今の値で確かめた: `ESZ26.CME` の 10-30 終値 7614.0・`NQZ26.CME` の 28534.0 が、それぞれの行の終値と一致（10-29 終値 7754.25・29562.0）。`contract` を `ES.CME`→`ESZ26.CME`・`NQ.CME`→`NQZ26.CME` にし、`contract_close`・`contract_prev_date`（10-29）・`contract_prev_close` を足した（`correct_daily_rows`、reason=`manual`、`_corrections` に前の値と理由）。値（open・high・low・close・volume）は変えていない。限月を記録し始めた日以降で月の記号の無い行は、全銘柄で 0 行になった（`contract_anomalies()` が0件）。確認済みの台帳の ES=F・NQ=F・NIY=F の contract の行は記録として残す。
+
+## 13. 2026-11-29（深夜、続き）System Health の台帳を「項目＋対象」の単位に・手元の定時の処理の確認
+
+### 13-1 台帳の単位（`M:CEG`）
+- **問題の単位**（`common/health_history.py::problem_keys`）: 結果に `targets`（{対象: 重大度}）がある項目は「項目:対象」を1件ずつ記録する。今は [M]（`_check_m` が銘柄ごとに返す: SEC_LAG の30日超は🔴〈2〉・14日超は⚠️〈1〉、FETCH_FAILED・FAILED の銘柄、銘柄ではない「全銘柄の実行が古い・記録なし」は `M:_run`）。[P] は台帳に無い新しい件を1件ずつ（`P:kind:ticker:match`）。対象が無い項目は項目の文字だけ。継続日数・🆕・3日で🔴は、この単位ごとに数える。
+- **台帳**（`config/system_health_acknowledged.json`）: key は「項目:対象」（`M:CEG`＝CEG だけ）か、項目の文字（`M`＝その項目のすべての対象）。**CEG の登録を `M` から `M:CEG` に直した**（review_by 2026-12-09 のまま。手順55b ⑫の「台帳から外す」も `M:CEG`）。記録 `common/_health_history.json` の復元した初期値も `M`→`M:CEG` にそろえた。
+- **テスト**（`tests/test_health_history.py` に7件）: CEG を台帳に入れても同じ [M] の別の銘柄（KO）は止まらず3日で🔴に上がる／全部の対象が台帳なら項目は静か（⚪）／項目だけの key はすべての対象を止める／台帳済みの項目に新しい銘柄が出れば🆕で数える／対象ごとの重大度を保つ／`_check_m` が銘柄ごとの対象を返す（CEG 20日＝⚠️・KO 59日＝🔴）／リポジトリの台帳は `M:CEG` だけ。
+- **[P] の台帳**（`config/external_change_acknowledged.json`）は**もともと対象ごと**（kind・ticker・match の組）なので、形は変えていない。health_history の [P] のキー（`P:kind:ticker:match`）も同じ組。
+- 補足: [M] には、SEC_LAG の提出を銘柄＋accn で確認済みにする別の台帳（`config/warn_acknowledged.json`、WARN-60）もある。そちらは判定そのものから外す（継続日数・昇格の仕組みとは別）。今回の `M:CEG` は継続日数・昇格を止める台帳。
+
+### 13-2 手元で定時に動く処理（GitHub Actions の外）の確認
+- **Windows のタスク スケジューラー**（Microsoft 以外のタスク12件）: OneDrive・Google Chrome・Windows の標準の系統は無関係。関係しうるのは次の4つだけ。
+  - `FG_Level2_Entry`・`FG_Level2_Monitor`・`FG_Level2_Signal`（AutoTrade。`C:\Users\shigi\AutoTrade\fg_level2\trader.py --entry` など）: **3つとも無効（Disabled）**。リポジトリ `On-a-journey-git` のコードは呼ばず、`common/notify.py` の5つの入口も使わない。ただし AutoTrade の中に独自の Discord 送信（`fg_level2\notify.py`、環境変数 `DISCORD_WEB_HOOK`、`config.json` の `discord_webhook_env`）があり、**有効にすれば手元の定時の実行から本物の Discord に送る**（本番切替の後はそれが意図）。これはこのリポジトリの外なので触っていない。
+  - `SaveFlowDaily`（`C:\Users\shigi\Documents\moomoo-test\save_flow_daily.py`、有効）: Discord への送信なし・リポジトリのコードも呼ばない。
+- **ほか**: スタートアップは `moomoo OpenD.lnk` だけ、レジストリの Run は OneDrive・SecurityHealth・Realtek だけ、常駐の python のプロセスは無し、Claude Code の hooks は無し、リポジトリの git hooks は無し。
+- **結論**: `common/notify.py::post_discord` の5つの入口（audit・β更新・判定の変化・MACRO PULSE・TAIL の RSS。System Health・update_notify は audit 経由）を使う、GitHub Actions の外の定時の処理は**無い**。`--notify` を足す設定は不要。

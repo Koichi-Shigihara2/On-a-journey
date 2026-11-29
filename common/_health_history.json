@@ -1,5 +1,5 @@
 {
-  "_comment": "System Health の問題ごとの継続日数（common/health_history.py）。System_Health.yml が毎日書く。days＝日ごとの問題のキーと重大度、problems＝最新の日の問題ごとの最初に出た日・連続の日数・🆕・昇格。朝の確認では、🔴・🆕・3日以上続く ⚠️ を読んで報告する（CLAUDE_CODE_START.md「毎朝の確認」）。2026-11-23〜11-29 の days は、その日の System Health の実行ログから復元した初期値（K＝11-24〜、M＝11-24〜、P の RCAT＝11-23〜・COHR と CL=F＝11-25〜）。",
+  "_comment": "System Health の問題ごとの継続日数（common/health_history.py）。System_Health.yml が毎日書く。days＝日ごとの問題のキーと重大度、problems＝最新の日の問題ごとの最初に出た日・連続の日数・🆕・昇格。朝の確認では、🔴・🆕・3日以上続く ⚠️ を読んで報告する（CLAUDE_CODE_START.md「毎朝の確認」）。2026-11-23〜11-29 の days は、その日の System Health の実行ログから復元した初期値（K＝11-24〜、M:CEG＝11-24〜、P の RCAT＝11-23〜・COHR と CL=F＝11-25〜）。",
   "last_run": "2026-11-29",
   "overall": 1,
   "problems": {},
@@ -16,8 +16,8 @@
       "overall": 1,
       "keys": {
         "K": 1,
-        "M": 1,
-        "P:tag_switch:RCAT:stock_based_compensation AllocatedShareBasedCompensationExpense→ShareBasedCompensation": 1
+        "P:tag_switch:RCAT:stock_based_compensation AllocatedShareBasedCompensationExpense→ShareBasedCompensation": 1,
+        "M:CEG": 1
       }
     },
     {
@@ -25,10 +25,10 @@
       "overall": 1,
       "keys": {
         "K": 1,
-        "M": 1,
         "P:tag_switch:RCAT:stock_based_compensation AllocatedShareBasedCompensationExpense→ShareBasedCompensation": 1,
         "P:tag_switch:COHR:depreciation_and_amortization Depreciation+AmortizationOfIntangibleAssets→Depreciation": 1,
-        "P:contract:CL=F:2026-11-24": 1
+        "P:contract:CL=F:2026-11-24": 1,
+        "M:CEG": 1
       }
     },
     {
@@ -36,10 +36,10 @@
       "overall": 1,
       "keys": {
         "K": 1,
-        "M": 1,
         "P:tag_switch:RCAT:stock_based_compensation AllocatedShareBasedCompensationExpense→ShareBasedCompensation": 1,
         "P:tag_switch:COHR:depreciation_and_amortization Depreciation+AmortizationOfIntangibleAssets→Depreciation": 1,
-        "P:contract:CL=F:2026-11-24": 1
+        "P:contract:CL=F:2026-11-24": 1,
+        "M:CEG": 1
       }
     },
     {
@@ -47,10 +47,10 @@
       "overall": 1,
       "keys": {
         "K": 1,
-        "M": 1,
         "P:tag_switch:RCAT:stock_based_compensation AllocatedShareBasedCompensationExpense→ShareBasedCompensation": 1,
         "P:tag_switch:COHR:depreciation_and_amortization Depreciation+AmortizationOfIntangibleAssets→Depreciation": 1,
-        "P:contract:CL=F:2026-11-24": 1
+        "P:contract:CL=F:2026-11-24": 1,
+        "M:CEG": 1
       }
     },
     {
@@ -58,10 +58,10 @@
       "overall": 1,
       "keys": {
         "K": 1,
-        "M": 1,
         "P:tag_switch:RCAT:stock_based_compensation AllocatedShareBasedCompensationExpense→ShareBasedCompensation": 1,
         "P:tag_switch:COHR:depreciation_and_amortization Depreciation+AmortizationOfIntangibleAssets→Depreciation": 1,
-        "P:contract:CL=F:2026-11-24": 1
+        "P:contract:CL=F:2026-11-24": 1,
+        "M:CEG": 1
       }
     },
     {
@@ -69,10 +69,10 @@
       "overall": 1,
       "keys": {
         "K": 1,
-        "M": 1,
         "P:tag_switch:RCAT:stock_based_compensation AllocatedShareBasedCompensationExpense→ShareBasedCompensation": 1,
         "P:tag_switch:COHR:depreciation_and_amortization Depreciation+AmortizationOfIntangibleAssets→Depreciation": 1,
-        "P:contract:CL=F:2026-11-24": 1
+        "P:contract:CL=F:2026-11-24": 1,
+        "M:CEG": 1
       }
     }
   ]
