@@ -322,3 +322,35 @@ class TestProvisionalDataQuality:
         it = cs._mark_provisional_item({"value": 1.0}, {"date": "2026-09-30", "_provisional": True}, "^GSPC")
         assert it["provisional"] is True
         assert "provisional" not in cs._mark_provisional_item({"value": 1.0}, {"date": "2026-09-29"}, "^GSPC")
+
+
+class TestFuturesContractWithoutMonthCode:
+    """2026-11-24 のCL=Fの行は、Yahooが月の記号の無い限月「CL.NYM」を返した（前後の日は CLF27.NYM）。
+    以前はこれを乗り換えと見なし、11-25のWTI原油の前日比（+1.65%）を「限月乗り換え日」として段階1・2の判定から外していた（2026-11-29）"""
+
+    @staticmethod
+    def _item(pct):
+        return {"value": 82.05, "change": 1.88, "change_percent": pct, "date": "2026-11-24"}
+
+    def test_today_without_month_code_is_not_a_roll_and_is_marked(self):
+        prev = {"date": "2026-11-23", "close": 80.17, "contract": "CLF27.NYM"}
+        last = {"date": "2026-11-24", "close": 82.05, "contract": "CL.NYM"}
+        it = cs.apply_same_contract_change(self._item(2.34), prev, last, [])
+        assert "contract_roll" not in it and it["change_percent"] == 2.34                       # 前日比は通常のまま（判定から外さない）
+        assert it["contract_unverified"] == {"contract": "CL.NYM", "treated_as": "CLF27.NYM",
+                                             "note": "限月の欄に月の記号が無いため、乗り換えと判定せず前日の限月のままとして扱った"}
+        assert sc.stage2({"WTI原油": dict(it, change_percent=6.0), "VIX指数": {"change_percent": 6.0}})["line"] != "同時に大きく動いたもの：なし"
+
+    def test_yesterday_without_month_code_is_compared_with_the_last_valid_contract(self):
+        earlier = [{"date": "2026-11-23", "contract": "CLF27.NYM"}]
+        prev = {"date": "2026-11-24", "close": 82.05, "contract": "CL.NYM"}
+        last = {"date": "2026-11-25", "close": 83.68, "contract": "CLF27.NYM", "contract_close": 83.68, "contract_prev_close": 82.05}
+        it = cs.apply_same_contract_change(self._item(1.99), prev, last, earlier)
+        assert "contract_roll" not in it and "contract_unverified" not in it                   # さかのぼると同じ限月（乗り換えではない）
+
+    def test_a_real_roll_after_an_unverified_day_is_still_detected(self):
+        earlier = [{"date": "2026-11-23", "contract": "CLF27.NYM"}]
+        prev = {"date": "2026-11-24", "close": 82.05, "contract": "CL.NYM"}
+        last = {"date": "2026-11-25", "close": 83.68, "contract": "CLG27.NYM", "contract_close": 83.0, "contract_prev_close": 82.0}
+        it = cs.apply_same_contract_change(self._item(1.99), prev, last, earlier)
+        assert it["contract_roll"]["from"] == "CLF27.NYM" and it["contract_roll"]["to"] == "CLG27.NYM"

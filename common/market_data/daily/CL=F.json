@@ -13532,8 +13532,26 @@
       "low": 79.06999969482422,
       "close": 82.05000305175781,
       "volume": 228554,
-      "contract": "CL.NYM",
-      "_validation_warnings": []
+      "contract": "CLF27.NYM",
+      "contract_close": 82.05000305175781,
+      "contract_prev_date": "2026-11-23",
+      "contract_prev_close": 80.16999816894531,
+      "_validation_warnings": [],
+      "_corrections": [
+        {
+          "at": "2026-11-29T09:18:44Z",
+          "reason": "manual",
+          "reason_label": "明示の修正",
+          "source": "correct_daily_rows:manual",
+          "prev": {
+            "contract": "CL.NYM",
+            "contract_close": null,
+            "contract_prev_close": null,
+            "contract_prev_date": null
+          },
+          "note": "限月の欄が月の記号の無い「CL.NYM」だった11-24の行を、前後の行（CLF27.NYM）とYahooの今の値（CLF27.NYM の11-24 終値 82.05・11-23 終値 80.17）で直した（2026-11-29、DUPLICATE-RULES/System Health [P]）"
+        }
+      ]
     },
     {
       "date": "2026-11-25",

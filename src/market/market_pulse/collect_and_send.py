@@ -812,15 +812,28 @@ def _mark_provisional_item(item, record, symbol):
     return item
 
 
-def apply_same_contract_change(item, prev, last):
+def apply_same_contract_change(item, prev, last, earlier=None):
     """[[MARKETDATA-FUTURES-ROLL-1]]（2026-09-30）: 先物（CL=F・GC=F）の限月が前の行から変わった日（乗り換え日）は、
     新しい限月自身の前営業日の終値と比べた前日比にする（daily/の行のcontract・contract_close・contract_prev_close）。
     新しい限月の前営業日の終値が無い場合は前日比を出さず（None）、「限月乗り換え日」として段階1・2の判定から外す。
-    推測では補わない。乗り換え日でない日と、限月の記録が無い行（2026-09-30より前）は通常の前日比のまま。"""
+    推測では補わない。乗り換え日でない日と、限月の記録が無い行（2026-09-30より前）は通常の前日比のまま。
+
+    限月の欄に月の記号が無い値（Yahooが2026-11-24のCL=Fで返した「CL.NYM」）は限月ではないので、乗り換えと判定しない
+    （2026-11-29。以前は「CLF27.NYM→CL.NYM」を乗り換えと見なし、11-25のWTI原油の前日比を判定から外していた）。
+    - 当日の欄が月の記号の無い値: 前日の限月のままとして扱い、印 contract_unverified を付ける（値は変えない）
+    - 前日の欄が月の記号の無い値: さらに前の行（earlier。古い順）にさかのぼって、月の記号のある直近の限月と比べる"""
+    from common.market_data.futures_roll import has_month_code
     c, pc = last.get("contract"), prev.get("contract")
     if not c:
         return item
     item["contract"] = c
+    if not has_month_code(c):
+        item["contract_unverified"] = {
+            "contract": c, "treated_as": pc if has_month_code(pc) else None,
+            "note": "限月の欄に月の記号が無いため、乗り換えと判定せず前日の限月のままとして扱った"}
+        return item
+    if pc and not has_month_code(pc):
+        pc = next((r.get("contract") for r in reversed(earlier or []) if has_month_code(r.get("contract"))), None)
     if not pc or pc == c:
         return item
     roll = {"from": pc, "to": c, "raw_change_percent": item.get("change_percent")}
@@ -879,7 +892,9 @@ def get_realtime_data():
                 # MP-25（指示書㉓）: 利回りの変化はbpで表示する（^TNXは利回り〈%〉そのもの）
                 data[name]["change_bp"] = round(change * 100, 1)
             if name in ("WTI原油", "金（GOLD）"):
-                apply_same_contract_change(data[name], records[-2], records[-1])
+                # 前日の限月の欄が月の記号の無い値のとき、さらに前の行にさかのぼって比べる（直近8件の限月だけ。値は使わない）
+                earlier = (fetch_recent_records(ticker, count=8, days=14) or [])[:-2]
+                apply_same_contract_change(data[name], records[-2], records[-1], earlier)
         else:
             data[name] = None
 
