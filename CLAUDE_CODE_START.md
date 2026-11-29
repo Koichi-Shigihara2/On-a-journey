@@ -8,7 +8,7 @@
 - BACKLOG.md のアクティブは **26件**（`^### [` の機械カウント）。rcc NG 0・WARN 179〔11-27 終業の実測。START の前の数字 181 は誤り〕、pytest 3164件通過・失敗0・skip 3（kaihatsu）。コマンド: `env -u DISCORD_WEB_HOOK python -m pytest tests/ src/subport/day_trade/test_logic.py -q -p no:cacheprovider`（`PYTHONUTF8=1`。約5〜7分。長いので分けるときは`-k`で絞る）＋`common/sec_data/audit.py`＋`report_consistency_check.py --fail-on-ng`
 - **未公開のコードの置き場所**: ブランチ `parser-layer3-stage2a`（`37d45f7310`、PARSER-LAYER3 段2a＋2b、公開は 12-01〈火〉。手順は `docs/architecture/PARSER_LAYER3_STAGE2_STEP0.md` §2c）の1つだけ（Layer3の定義の列〈PARSER段1・CONTINUITY・DILUTION・DEFICIT・MULTIPLES・TANUKI-SHARES〉は2026-11-23に全部公開済み。記録は`BACKLOG_DONE.md`・各STEP 0・`docs/architecture/PUBLISH_REHEARSAL_2026-11.md`）。PARSER-LAYER3は段3（年次）以降が残る
 - 2026-11-28: 手順47〜54のうち47・48・50・52〜54は合格〔49・51は MACRO の週次待ち〕。STONKS-DEFICIT-REALITY-EPIC-1 ② を公開（`3bc782822d`、手順55）
-- 2026-11-29: 手順55c 合格・MARKETPULSE-REVIEW-EPIC-1 を移設（アクティブ26件）。DUPLICATE-RULES-ZERO-EPIC-1 の MACRO PULSE の分（規則10・12・13・14とデッドコード）済、二重 11→7。規則11〔景気後退リスクの点数〕は案a（Python が `05_score_history.json` を書き、画面の過去日は読むだけ。基準変更の線より前は当時の記録だけ）で実装、二重は 7 のまま（残りは現在の8指標カードの画面計算）
+- 2026-11-29: 手順55c 合格・MARKETPULSE-REVIEW-EPIC-1 を移設（アクティブ26件）。DUPLICATE-RULES-ZERO-EPIC-1 の MACRO PULSE の分（規則10・12・13・14とデッドコード）済、二重 11→7。規則11〔景気後退リスクの点数〕は案a（Python が `05_score_history.json` を書き、画面は読むだけ。線＝今の基準で再計算した参考値・点＝当時の記録）で完了、現在のカードも Python の `current` を読む形に。二重 11→6。手順55b に⑪〔11-30 の点の確認〕を追加
 - 次の作業の順と注記は `PROJECT_STATUS.md` の「次の作業」が正
 - 依頼文の見出しの【Opus】【Sonnet】に合わせて `/model` で切り替える（`CHAT_RULES.md`「モデルの使い分け」。付いていない依頼はOpus）
 - 報告は20行以内（結論・変わった数・判定の変化・決めてほしいこと）。詳しい表はファイルに置き、場所だけ書く（`CHAT_RULES.md`「報告の形」）
@@ -76,6 +76,7 @@
    - ⑧**本番の STONKS 画面**（「③ 黒字化パス · 詳細」）: SOUN は「営業利益(TTM) 報告値 −$69.3M → 調整後 −$221.0M」「評価益 +$151.7M を除外」、AVAV は「−$252.6M → −$101.3M」「減損 −$151.3M を除外」、ASTS は行なし、「runwayの基準」の行（SOUN は TTM 〜2026-09-30、RCAT は年次・営業CFの直近4四半期が揃わない）、右端が切れない。合格: 値が試算（11-28）と同じ
    - ⑨**TANUKI の `report.txt`**: SOUN に `Breakeven_Noncash`・`Breakeven_OpIncome_TTM`・`Runway_Basis`（期末つき）。合格: ある。上限が効いた銘柄に `Moat_Phase1_Years: phase1 年数 N → 7（上限）`（11-28 の実測 17銘柄）
    - ⑩**STONKS の出力の4キー**: `results.json` に `core_profit`・`ocf_acceleration`・`ocf_yoy_change`・`gross_margin_trend` が無い（次の STONKS の実行の後）。合格: 0件
+   - ⑪**MACRO PULSE のスコア推移**（規則11）: `docs/market-monitor/macro-pulse/data/05_score_history.json` の `points` に `step_rules` の点が日々追加されている。11-30（月）朝は、日曜 22:15 UTC の日次の対象日 2026-11-29 が `points`・`current.as_of`・`recomputed` の最後にある（合格: あり・画面の最新のスコア 37 と同じ）。**11-30 の点は月曜 22:15 UTC の日次の後（12-01 朝）に追加される**ので、そこで `points` の最後が 2026-11-30 になっているかを確かめる（月曜 13:03 UTC の回の対象日は金曜 11-27 のため、点は増えない）。合格: 追加されている・`recomputed` の最後の点と `points` の同じ日の点が一致
    - 合格したら `[[STONKS-DEFICIT-REALITY-EPIC-1]]` の②を済にする（③④は残す）
 ## 決まりへの参照（本文は `CLAUDE_CODE_PROCEDURES.md` の同名の節）
 

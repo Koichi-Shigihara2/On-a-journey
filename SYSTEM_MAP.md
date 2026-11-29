@@ -1880,7 +1880,7 @@ check_dependency_map.py`に整備した（詳細は同ディレクトリのREADM
 | MAC-27 | 流動性の注記（静的文言） | — | — |
 | MAC-28 | 局面バッジ`#pg-phase-badge`・説明`#pg-phase-sub`（`renderPhaseGauge()` 1217） | スコアの区切り 30/52/70 | MAC-30と同じ |
 | MAC-29 | トラックの塗り・マーカー | 同上 | 同上 |
-| MAC-30 | RECESSION RISK SCORE `#pg-score-num` | `wk`最新行の`score`（`_compute_current_score()`、週1回）を表示。`computeCurrentScore()`（JS、同じ段の表〈`05_signal_steps.json`〉）は`wk`未読込時だけ。過去日・推移は`05_score_history.json`（Python が書く。2026-11-29に画面の計算を廃止） | `wk.score` ← `ev`の8指標 |
+| MAC-30 | RECESSION RISK SCORE `#pg-score-num` | `wk`最新行の`score`（`_compute_current_score()`、週1回）を表示。`wk`未読込時は`05_score_history.json`の`current.score`（Python が書く）。現在の8指標カードも`current`を読む（`buildScoreCards()`。2026-11-29に画面の計算を廃止）。過去日・推移も同じ JSON（線＝`recomputed`、点＝`points`） | `wk.score` ← `ev`の8指標 |
 | MAC-31 | シグナル数の文 `#pg-signal-text` | `computeCurrentScore()`のsignals（ライブ計算） | `ev`の8指標 |
 | MAC-32 | ALERT `#pg-alert`（後退シグナル3以上かつスコア52以上） | 同上 | 同上 |
 | MAC-33 | 8指標カード（値・判定・先行性・tooltipの閾値・ウェイト・観測日） | `computeCurrentScore()`（ライブ計算） | `ev`の8指標（観測日=`release_date`） ← FRED 8系列 |
