@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28T01:22:49.677186+00:00",
+  "generated_at": "2026-11-29T19:43:16.432386+00:00",
   "tickers": {
     "ASTS": {
       "ticker": "ASTS",
@@ -38,7 +38,6 @@
         "deficit_fixed_risk": "MEDIUM",
         "mature_profit_note": "投資除外後も赤字",
         "revenue_outlier_years": [],
-        "gross_margin_trend": null,
         "unit_economics_score": null
       },
       "runway": {
@@ -54,36 +53,16 @@
         "sti_quarterly_missing": false,
         "burn_basis": "ttm",
         "burn_ttm_end": "2026-09-30",
-        "burn_reason": null
+        "burn_reason": null,
+        "burn_reason_ja": ""
       },
       "profitability_path": {
-        "core_profit": {
-          "2021": -56655000,
-          "2022": -110844000,
-          "2023": -101456000,
-          "2024": -97360000,
-          "2025": -43402000
-        },
         "ocf_annual": {
           "2021": -80095000,
           "2022": -156464000,
           "2023": -148942000,
           "2024": -126143000,
           "2025": -71517000
-        },
-        "ocf_yoy_change": {
-          "2021": null,
-          "2022": -76369000,
-          "2023": 7522000,
-          "2024": 22799000,
-          "2025": 54626000
-        },
-        "ocf_acceleration": {
-          "2021": null,
-          "2022": null,
-          "2023": 83891000,
-          "2024": 15277000,
-          "2025": 31827000
         },
         "ocf_trend": "ACCELERATING",
         "op_breakeven_year": null,
@@ -100,7 +79,10 @@
           "ttm_addback": 0.0,
           "share": 0.0,
           "by_kind": {},
-          "candidates": []
+          "candidates": [],
+          "exclusions": [],
+          "ttm_operating_income": -2374272.0,
+          "ttm_operating_income_adjusted": -2374272.0
         },
         "discontinuous_growth": false,
         "discontinuous_growth_note": "",
@@ -148,7 +130,7 @@
         "ev_sales": 48.0,
         "sales_basis": "TTM 2026-09-30",
         "net_cash": 1206414000.0,
-        "fetched_at": "2026-11-28T01:22:49.677819+00:00",
+        "fetched_at": "2026-11-29T19:43:16.433016+00:00",
         "error": null
       },
       "financial_as_of": {
@@ -159,7 +141,7 @@
         "stale_threshold_days": 135
       },
       "financial_vectors": {
-        "updated_at": "2026-11-28T01:22:54.980581+00:00",
+        "updated_at": "2026-11-29T19:43:21.463727+00:00",
         "fields": {
           "Revenue": {
             "series_q": [
@@ -526,7 +508,6 @@
         "deficit_fixed_risk": "MEDIUM",
         "mature_profit_note": "",
         "revenue_outlier_years": [],
-        "gross_margin_trend": "declining",
         "unit_economics_score": 15.0
       },
       "runway": {
@@ -542,36 +523,16 @@
         "sti_quarterly_missing": false,
         "burn_basis": "ttm",
         "burn_ttm_end": "2026-08-01",
-        "burn_reason": null
+        "burn_reason": null,
+        "burn_reason_ja": ""
       },
       "profitability_path": {
-        "core_profit": {
-          "2022": 45522000,
-          "2023": 76149000,
-          "2024": 113436000,
-          "2025": 99827000,
-          "2026": 362094000
-        },
         "ocf_annual": {
           "2022": -9618000,
           "2023": 11400000,
           "2024": 15292000,
           "2025": -1318000,
           "2026": -78404000
-        },
-        "ocf_yoy_change": {
-          "2022": null,
-          "2023": 21018000,
-          "2024": 3892000,
-          "2025": -16610000,
-          "2026": -77086000
-        },
-        "ocf_acceleration": {
-          "2022": null,
-          "2023": null,
-          "2024": -17126000,
-          "2025": -20502000,
-          "2026": -60476000
         },
         "ocf_trend": "DETERIORATING",
         "op_breakeven_year": null,
@@ -590,7 +551,12 @@
           "by_kind": {
             "impairment": 151306000.0
           },
-          "candidates": []
+          "candidates": [],
+          "exclusions": [
+            "減損 −$151.3M を除外"
+          ],
+          "ttm_operating_income": -252594000.0,
+          "ttm_operating_income_adjusted": -101288000.0
         },
         "discontinuous_growth": false,
         "discontinuous_growth_note": "",
@@ -638,7 +604,7 @@
         "ev_sales": 2.5,
         "sales_basis": "TTM 2026-08-01",
         "net_cash": -149830000.0,
-        "fetched_at": "2026-11-28T01:22:49.980958+00:00",
+        "fetched_at": "2026-11-29T19:43:16.663684+00:00",
         "error": null
       },
       "financial_as_of": {
@@ -649,7 +615,7 @@
         "stale_threshold_days": 135
       },
       "financial_vectors": {
-        "updated_at": "2026-11-28T01:22:54.980877+00:00",
+        "updated_at": "2026-11-29T19:43:21.464056+00:00",
         "fields": {
           "Revenue": {
             "series_q": [
@@ -1130,7 +1096,6 @@
         "deficit_fixed_risk": "MEDIUM",
         "mature_profit_note": "投資除外後も赤字",
         "revenue_outlier_years": [],
-        "gross_margin_trend": "stable",
         "unit_economics_score": 75.0
       },
       "runway": {
@@ -1146,32 +1111,15 @@
         "sti_quarterly_missing": false,
         "burn_basis": "ttm",
         "burn_ttm_end": "2026-09-30",
-        "burn_reason": null
+        "burn_reason": null,
+        "burn_reason_ja": ""
       },
       "profitability_path": {
-        "core_profit": {
-          "2022": null,
-          "2023": 1867000000,
-          "2024": 2823000000,
-          "2025": 3554000000
-        },
         "ocf_annual": {
           "2022": null,
           "2023": 1833000000,
           "2024": 2749000000,
           "2025": 3058000000
-        },
-        "ocf_yoy_change": {
-          "2022": null,
-          "2023": null,
-          "2024": 916000000,
-          "2025": 309000000
-        },
-        "ocf_acceleration": {
-          "2022": null,
-          "2023": null,
-          "2024": null,
-          "2025": -607000000
         },
         "ocf_trend": "IMPROVING",
         "op_breakeven_year": null,
@@ -1188,7 +1136,10 @@
           "ttm_addback": 0.0,
           "share": 0.0,
           "by_kind": {},
-          "candidates": []
+          "candidates": [],
+          "exclusions": [],
+          "ttm_operating_income": -75589000.0,
+          "ttm_operating_income_adjusted": -75589000.0
         },
         "discontinuous_growth": false,
         "discontinuous_growth_note": "",
@@ -1232,7 +1183,7 @@
         "ev_sales": 6.8,
         "sales_basis": "TTM 2026-09-30",
         "net_cash": -43338000000.0,
-        "fetched_at": "2026-11-28T01:22:50.368395+00:00",
+        "fetched_at": "2026-11-29T19:43:17.012412+00:00",
         "error": null
       },
       "financial_as_of": {
@@ -1243,7 +1194,7 @@
         "stale_threshold_days": 135
       },
       "financial_vectors": {
-        "updated_at": "2026-11-28T01:22:54.981034+00:00",
+        "updated_at": "2026-11-29T19:43:21.464228+00:00",
         "fields": {
           "Revenue": {
             "series_q": [
@@ -1726,7 +1677,6 @@
         "deficit_fixed_risk": "MEDIUM",
         "mature_profit_note": "",
         "revenue_outlier_years": [],
-        "gross_margin_trend": "improving",
         "unit_economics_score": 100.0
       },
       "runway": {
@@ -1742,36 +1692,16 @@
         "sti_quarterly_missing": false,
         "burn_basis": "ttm",
         "burn_ttm_end": "2026-10-31",
-        "burn_reason": null
+        "burn_reason": null,
+        "burn_reason_ja": ""
       },
       "profitability_path": {
-        "core_profit": {
-          "2022": 686091000,
-          "2023": 852653000,
-          "2024": 1050361000,
-          "2025": 1249102000,
-          "2026": 1489007000
-        },
         "ocf_annual": {
           "2022": 5672000,
           "2023": 35662000,
           "2024": 148762000,
           "2025": 266168000,
           "2026": 326894000
-        },
-        "ocf_yoy_change": {
-          "2022": null,
-          "2023": 29990000,
-          "2024": 113100000,
-          "2025": 117406000,
-          "2026": 60726000
-        },
-        "ocf_acceleration": {
-          "2022": null,
-          "2023": null,
-          "2024": 83110000,
-          "2025": 4306000,
-          "2026": -56680000
         },
         "ocf_trend": "IMPROVING",
         "op_breakeven_year": 2027,
@@ -1788,7 +1718,10 @@
           "ttm_addback": 0.0,
           "share": 0.0,
           "by_kind": {},
-          "candidates": []
+          "candidates": [],
+          "exclusions": [],
+          "ttm_operating_income": -17316000.0,
+          "ttm_operating_income_adjusted": -17316000.0
         },
         "discontinuous_growth": false,
         "discontinuous_growth_note": "",
@@ -1836,7 +1769,7 @@
         "ev_sales": 4.4,
         "sales_basis": "TTM 2026-10-31",
         "net_cash": 851103000.0,
-        "fetched_at": "2026-11-28T01:22:50.446577+00:00",
+        "fetched_at": "2026-11-29T19:43:17.073085+00:00",
         "error": null
       },
       "financial_as_of": {
@@ -1847,7 +1780,7 @@
         "stale_threshold_days": 135
       },
       "financial_vectors": {
-        "updated_at": "2026-11-28T01:22:54.981322+00:00",
+        "updated_at": "2026-11-29T19:43:21.464534+00:00",
         "fields": {
           "Revenue": {
             "series_q": [
@@ -2330,7 +2263,6 @@
         "deficit_fixed_risk": "LOW",
         "mature_profit_note": "",
         "revenue_outlier_years": [],
-        "gross_margin_trend": "stable",
         "unit_economics_score": 60.0
       },
       "runway": {
@@ -2346,36 +2278,16 @@
         "sti_quarterly_missing": false,
         "burn_basis": "ttm",
         "burn_ttm_end": "2026-09-30",
-        "burn_reason": null
+        "burn_reason": null,
+        "burn_reason_ja": ""
       },
       "profitability_path": {
-        "core_profit": {
-          "2021": 204468000,
-          "2022": 273462000,
-          "2023": 359414000,
-          "2024": 462189000,
-          "2025": 564750000
-        },
         "ocf_annual": {
           "2021": 27902000,
           "2022": 21425000,
           "2023": 74155000,
           "2024": 110924000,
           "2025": 145729000
-        },
-        "ocf_yoy_change": {
-          "2021": null,
-          "2022": -6477000,
-          "2023": 52730000,
-          "2024": 36769000,
-          "2025": 34805000
-        },
-        "ocf_acceleration": {
-          "2021": null,
-          "2022": null,
-          "2023": 59207000,
-          "2024": -15961000,
-          "2025": -1964000
         },
         "ocf_trend": "IMPROVING",
         "op_breakeven_year": 2027,
@@ -2392,7 +2304,10 @@
           "ttm_addback": 0.0,
           "share": 0.0,
           "by_kind": {},
-          "candidates": []
+          "candidates": [],
+          "exclusions": [],
+          "ttm_operating_income": -49351000.0,
+          "ttm_operating_income_adjusted": -49351000.0
         },
         "discontinuous_growth": false,
         "discontinuous_growth_note": "",
@@ -2440,7 +2355,7 @@
         "ev_sales": 21.3,
         "sales_basis": "TTM 2026-09-30",
         "net_cash": 880888000.0,
-        "fetched_at": "2026-11-28T01:22:50.690119+00:00",
+        "fetched_at": "2026-11-29T19:43:17.288378+00:00",
         "error": null
       },
       "financial_as_of": {
@@ -2451,7 +2366,7 @@
         "stale_threshold_days": 135
       },
       "financial_vectors": {
-        "updated_at": "2026-11-28T01:22:54.981590+00:00",
+        "updated_at": "2026-11-29T19:43:21.464815+00:00",
         "fields": {
           "Revenue": {
             "series_q": [
@@ -2934,7 +2849,6 @@
         "deficit_fixed_risk": "LOW",
         "mature_profit_note": "",
         "revenue_outlier_years": [],
-        "gross_margin_trend": "declining",
         "unit_economics_score": 50.0
       },
       "runway": {
@@ -2950,36 +2864,16 @@
         "sti_quarterly_missing": false,
         "burn_basis": "ttm",
         "burn_ttm_end": "2026-07-31",
-        "burn_reason": null
+        "burn_reason": null,
+        "burn_reason_ja": ""
       },
       "profitability_path": {
-        "core_profit": {
-          "2022": 238157000,
-          "2023": 388727000,
-          "2024": 592273000,
-          "2025": 559976000,
-          "2026": 942155000
-        },
         "ocf_annual": {
           "2022": -49814000,
           "2023": -77408000,
           "2024": 35040000,
           "2025": -63971000,
           "2026": 232856000
-        },
-        "ocf_yoy_change": {
-          "2022": null,
-          "2023": -27594000,
-          "2024": 112448000,
-          "2025": -99011000,
-          "2026": 296827000
-        },
-        "ocf_acceleration": {
-          "2022": null,
-          "2023": null,
-          "2024": 140042000,
-          "2025": -211459000,
-          "2026": 395838000
         },
         "ocf_trend": "ACCELERATING",
         "op_breakeven_year": 2027,
@@ -2996,7 +2890,10 @@
           "ttm_addback": 0.0,
           "share": 0.0,
           "by_kind": {},
-          "candidates": []
+          "candidates": [],
+          "exclusions": [],
+          "ttm_operating_income": -90204000.0,
+          "ttm_operating_income_adjusted": -90204000.0
         },
         "discontinuous_growth": false,
         "discontinuous_growth_note": "",
@@ -3044,7 +2941,7 @@
         "ev_sales": 6.1,
         "sales_basis": "TTM 2026-07-31",
         "net_cash": 1256986000.0,
-        "fetched_at": "2026-11-28T01:22:50.890329+00:00",
+        "fetched_at": "2026-11-29T19:43:17.467816+00:00",
         "error": null
       },
       "financial_as_of": {
@@ -3055,7 +2952,7 @@
         "stale_threshold_days": 135
       },
       "financial_vectors": {
-        "updated_at": "2026-11-28T01:22:54.981870+00:00",
+        "updated_at": "2026-11-29T19:43:21.465125+00:00",
         "fields": {
           "Revenue": {
             "series_q": [
@@ -3540,7 +3437,6 @@
         "revenue_outlier_years": [
           2021
         ],
-        "gross_margin_trend": "declining",
         "unit_economics_score": 40.0
       },
       "runway": {
@@ -3556,36 +3452,16 @@
         "sti_quarterly_missing": false,
         "burn_basis": "ttm",
         "burn_ttm_end": "2026-09-30",
-        "burn_reason": null
+        "burn_reason": null,
+        "burn_reason_ja": ""
       },
       "profitability_path": {
-        "core_profit": {
-          "2021": -3076000,
-          "2022": 7665000,
-          "2023": 31780000,
-          "2024": 59539000,
-          "2025": 75965000
-        },
         "ocf_annual": {
           "2021": -26537000,
           "2022": -44698000,
           "2023": -78811000,
           "2024": -105683000,
           "2025": -283187000
-        },
-        "ocf_yoy_change": {
-          "2021": null,
-          "2022": -18161000,
-          "2023": -34113000,
-          "2024": -26872000,
-          "2025": -177504000
-        },
-        "ocf_acceleration": {
-          "2021": null,
-          "2022": null,
-          "2023": -15952000,
-          "2024": 7241000,
-          "2025": -150632000
         },
         "ocf_trend": "DETERIORATING",
         "op_breakeven_year": 2028,
@@ -3607,7 +3483,10 @@
               "tag": "FairValueAdjustmentOfWarrants",
               "ttm_sum": -1254309000
             }
-          ]
+          ],
+          "exclusions": [],
+          "ttm_operating_income": -1270456000.0,
+          "ttm_operating_income_adjusted": -1270456000.0
         },
         "discontinuous_growth": false,
         "discontinuous_growth_note": "",
@@ -3655,7 +3534,7 @@
         "ev_sales": 26.8,
         "sales_basis": "TTM 2026-09-30",
         "net_cash": 903910000.0,
-        "fetched_at": "2026-11-28T01:22:51.065771+00:00",
+        "fetched_at": "2026-11-29T19:43:17.633018+00:00",
         "error": null
       },
       "financial_as_of": {
@@ -3666,7 +3545,7 @@
         "stale_threshold_days": 135
       },
       "financial_vectors": {
-        "updated_at": "2026-11-28T01:22:54.982095+00:00",
+        "updated_at": "2026-11-29T19:43:21.465371+00:00",
         "fields": {
           "Revenue": {
             "series_q": [
@@ -4149,7 +4028,6 @@
         "deficit_fixed_risk": "MEDIUM",
         "mature_profit_note": "投資除外後も赤字",
         "revenue_outlier_years": [],
-        "gross_margin_trend": "declining",
         "unit_economics_score": 40.0
       },
       "runway": {
@@ -4165,36 +4043,16 @@
         "sti_quarterly_missing": false,
         "burn_basis": "ttm",
         "burn_ttm_end": "2026-09-30",
-        "burn_reason": null
+        "burn_reason": null,
+        "burn_reason_ja": ""
       },
       "profitability_path": {
-        "core_profit": {
-          "2021": 1819000,
-          "2022": 60356000,
-          "2023": 53218000,
-          "2024": 40889000,
-          "2025": 71208000
-        },
         "ocf_annual": {
           "2021": -195749000,
           "2022": -235925000,
           "2023": -313831000,
           "2024": -436267000,
           "2025": -509893000
-        },
-        "ocf_yoy_change": {
-          "2021": null,
-          "2022": -40176000,
-          "2023": -77906000,
-          "2024": -122436000,
-          "2025": -73626000
-        },
-        "ocf_acceleration": {
-          "2021": null,
-          "2022": null,
-          "2023": -37730000,
-          "2024": -44530000,
-          "2025": 48810000
         },
         "ocf_trend": "DETERIORATING",
         "op_breakeven_year": 2026,
@@ -4213,7 +4071,12 @@
           "by_kind": {
             "fair_value_change": -8000000.0
           },
-          "candidates": []
+          "candidates": [],
+          "exclusions": [
+            "評価益 +$8.0M を除外"
+          ],
+          "ttm_operating_income": -979336000.0,
+          "ttm_operating_income_adjusted": -987336000.0
         },
         "discontinuous_growth": false,
         "discontinuous_growth_note": "",
@@ -4261,7 +4124,7 @@
         "ev_sales": 17.3,
         "sales_basis": "TTM 2026-09-30",
         "net_cash": 1481471000.0,
-        "fetched_at": "2026-11-28T01:22:51.293949+00:00",
+        "fetched_at": "2026-11-29T19:43:17.803136+00:00",
         "error": null
       },
       "financial_as_of": {
@@ -4272,7 +4135,7 @@
         "stale_threshold_days": 135
       },
       "financial_vectors": {
-        "updated_at": "2026-11-28T01:22:54.982322+00:00",
+        "updated_at": "2026-11-29T19:43:21.465598+00:00",
         "fields": {
           "Revenue": {
             "series_q": [
@@ -4755,7 +4618,6 @@
         "deficit_fixed_risk": "MEDIUM",
         "mature_profit_note": "",
         "revenue_outlier_years": [],
-        "gross_margin_trend": "stable",
         "unit_economics_score": 80.0
       },
       "runway": {
@@ -4771,36 +4633,16 @@
         "sti_quarterly_missing": false,
         "burn_basis": "ttm",
         "burn_ttm_end": "2026-09-30",
-        "burn_reason": null
+        "burn_reason": null,
+        "burn_reason_ja": ""
       },
       "profitability_path": {
-        "core_profit": {
-          "2021": 1221631000,
-          "2022": 1151004000,
-          "2023": 938676000,
-          "2024": 2035782000,
-          "2025": 2494958000
-        },
         "ocf_annual": {
           "2021": -101721000,
           "2022": -237285000,
           "2023": -98244000,
           "2024": 849737000,
           "2025": 1168438000
-        },
-        "ocf_yoy_change": {
-          "2021": null,
-          "2022": -135564000,
-          "2023": 139041000,
-          "2024": 947981000,
-          "2025": 318701000
-        },
-        "ocf_acceleration": {
-          "2021": null,
-          "2022": null,
-          "2023": 274605000,
-          "2024": 808940000,
-          "2025": -629280000
         },
         "ocf_trend": "IMPROVING",
         "op_breakeven_year": null,
@@ -4817,7 +4659,10 @@
           "ttm_addback": 0.0,
           "share": 0.0,
           "by_kind": {},
-          "candidates": []
+          "candidates": [],
+          "exclusions": [],
+          "ttm_operating_income": -162154000.0,
+          "ttm_operating_income_adjusted": -162154000.0
         },
         "discontinuous_growth": false,
         "discontinuous_growth_note": "",
@@ -4865,7 +4710,7 @@
         "ev_sales": 0.9,
         "sales_basis": "TTM 2026-09-30",
         "net_cash": 796909000.0,
-        "fetched_at": "2026-11-28T01:22:51.478852+00:00",
+        "fetched_at": "2026-11-29T19:43:18.016153+00:00",
         "error": null
       },
       "financial_as_of": {
@@ -4876,7 +4721,7 @@
         "stale_threshold_days": 135
       },
       "financial_vectors": {
-        "updated_at": "2026-11-28T01:22:54.982565+00:00",
+        "updated_at": "2026-11-29T19:43:21.465865+00:00",
         "fields": {
           "Revenue": {
             "series_q": [
@@ -5359,7 +5204,6 @@
         "deficit_fixed_risk": "LOW",
         "mature_profit_note": "",
         "revenue_outlier_years": [],
-        "gross_margin_trend": "stable",
         "unit_economics_score": 60.0
       },
       "runway": {
@@ -5375,36 +5219,16 @@
         "sti_quarterly_missing": false,
         "burn_basis": "ttm",
         "burn_ttm_end": "2026-09-30",
-        "burn_reason": null
+        "burn_reason": null,
+        "burn_reason_ja": ""
       },
       "profitability_path": {
-        "core_profit": {
-          "2021": 582121000,
-          "2022": 887660000,
-          "2023": 1211666000,
-          "2024": 1547594000,
-          "2025": 2036420000
-        },
         "ocf_annual": {
           "2021": 64648000,
           "2022": 123595000,
           "2023": 254406000,
           "2024": 380429000,
           "2025": 603114000
-        },
-        "ocf_yoy_change": {
-          "2021": null,
-          "2022": 58947000,
-          "2023": 130811000,
-          "2024": 126023000,
-          "2025": 222685000
-        },
-        "ocf_acceleration": {
-          "2021": null,
-          "2022": null,
-          "2023": 71864000,
-          "2024": -4788000,
-          "2025": 96662000
         },
         "ocf_trend": "ACCELERATING",
         "op_breakeven_year": null,
@@ -5421,7 +5245,10 @@
           "ttm_addback": 0.0,
           "share": 0.0,
           "by_kind": {},
-          "candidates": []
+          "candidates": [],
+          "exclusions": [],
+          "ttm_operating_income": -384850000.0,
+          "ttm_operating_income_adjusted": -384850000.0
         },
         "discontinuous_growth": false,
         "discontinuous_growth_note": "",
@@ -5469,7 +5296,7 @@
         "ev_sales": 38.5,
         "sales_basis": "TTM 2026-09-30",
         "net_cash": 686793000.0,
-        "fetched_at": "2026-11-28T01:22:51.697500+00:00",
+        "fetched_at": "2026-11-29T19:43:18.220889+00:00",
         "error": null
       },
       "financial_as_of": {
@@ -5480,7 +5307,7 @@
         "stale_threshold_days": 135
       },
       "financial_vectors": {
-        "updated_at": "2026-11-28T01:22:54.982803+00:00",
+        "updated_at": "2026-11-29T19:43:21.466143+00:00",
         "fields": {
           "Revenue": {
             "series_q": [
@@ -5963,7 +5790,6 @@
         "deficit_fixed_risk": "LOW",
         "mature_profit_note": "",
         "revenue_outlier_years": [],
-        "gross_margin_trend": "improving",
         "unit_economics_score": 85.0
       },
       "runway": {
@@ -5979,36 +5805,16 @@
         "sti_quarterly_missing": false,
         "burn_basis": "ttm",
         "burn_ttm_end": "2026-07-31",
-        "burn_reason": null
+        "burn_reason": null,
+        "burn_reason_ja": ""
       },
       "profitability_path": {
-        "core_profit": {
-          "2022": null,
-          "2023": 611886000,
-          "2024": 684541000,
-          "2025": 1447361000,
-          "2026": 1425609000
-        },
         "ocf_annual": {
           "2022": null,
           "2023": 19287000,
           "2024": -4518000,
           "2025": 48228000,
           "2026": 282908000
-        },
-        "ocf_yoy_change": {
-          "2022": null,
-          "2023": null,
-          "2024": -23805000,
-          "2025": 52746000,
-          "2026": 234680000
-        },
-        "ocf_acceleration": {
-          "2022": null,
-          "2023": null,
-          "2024": null,
-          "2025": 76551000,
-          "2026": 181934000
         },
         "ocf_trend": "ACCELERATING",
         "op_breakeven_year": 2026,
@@ -6025,7 +5831,10 @@
           "ttm_addback": 0.0,
           "share": 0.0,
           "by_kind": {},
-          "candidates": []
+          "candidates": [],
+          "exclusions": [],
+          "ttm_operating_income": -282398000.0,
+          "ttm_operating_income_adjusted": -282398000.0
         },
         "discontinuous_growth": false,
         "discontinuous_growth_note": "",
@@ -6073,7 +5882,7 @@
         "ev_sales": 14.7,
         "sales_basis": "TTM 2026-07-31",
         "net_cash": 614754000.0,
-        "fetched_at": "2026-11-28T01:22:51.920513+00:00",
+        "fetched_at": "2026-11-29T19:43:18.446577+00:00",
         "error": null
       },
       "financial_as_of": {
@@ -6084,7 +5893,7 @@
         "stale_threshold_days": 135
       },
       "financial_vectors": {
-        "updated_at": "2026-11-28T01:22:54.982961+00:00",
+        "updated_at": "2026-11-29T19:43:21.466327+00:00",
         "fields": {
           "Revenue": {
             "series_q": [
@@ -6567,7 +6376,6 @@
         "deficit_fixed_risk": "MEDIUM",
         "mature_profit_note": "投資除外後も赤字",
         "revenue_outlier_years": [],
-        "gross_margin_trend": "improving",
         "unit_economics_score": 20.0
       },
       "runway": {
@@ -6583,34 +6391,14 @@
         "sti_quarterly_missing": true,
         "burn_basis": "annual_fallback",
         "burn_ttm_end": "2026-09-30",
-        "burn_reason": "ocf_ttm_incomplete"
+        "burn_reason": "ocf_ttm_incomplete",
+        "burn_reason_ja": "営業CFの直近4四半期が揃わない"
       },
       "profitability_path": {
-        "core_profit": {
-          "2021": -710735,
-          "2022": -12285647,
-          "2023": -19923077,
-          "2024": null,
-          "2025": null
-        },
         "ocf_annual": {
           "2021": -1399001,
           "2022": -16019320,
           "2023": -29199420,
-          "2024": null,
-          "2025": null
-        },
-        "ocf_yoy_change": {
-          "2021": null,
-          "2022": -14620319,
-          "2023": -13180100,
-          "2024": null,
-          "2025": null
-        },
-        "ocf_acceleration": {
-          "2021": null,
-          "2022": null,
-          "2023": 1440219,
           "2024": null,
           "2025": null
         },
@@ -6631,7 +6419,12 @@
           "by_kind": {
             "fair_value_change": 100000.0
           },
-          "candidates": []
+          "candidates": [],
+          "exclusions": [
+            "評価損 −$0.1M を除外"
+          ],
+          "ttm_operating_income": -133279165.0,
+          "ttm_operating_income_adjusted": -133179165.0
         },
         "discontinuous_growth": false,
         "discontinuous_growth_note": "",
@@ -6679,7 +6472,7 @@
         "ev_sales": 0.6,
         "sales_basis": "TTM 2026-09-30",
         "net_cash": 241869000.0,
-        "fetched_at": "2026-11-28T01:22:52.015067+00:00",
+        "fetched_at": "2026-11-29T19:43:18.526978+00:00",
         "error": null
       },
       "financial_as_of": {
@@ -6690,7 +6483,7 @@
         "stale_threshold_days": 135
       },
       "financial_vectors": {
-        "updated_at": "2026-11-28T01:22:54.983269+00:00",
+        "updated_at": "2026-11-29T19:43:21.466663+00:00",
         "fields": {
           "Revenue": {
             "series_q": [
@@ -7173,7 +6966,6 @@
         "deficit_fixed_risk": "MEDIUM",
         "mature_profit_note": "",
         "revenue_outlier_years": [],
-        "gross_margin_trend": "improving",
         "unit_economics_score": 45.0
       },
       "runway": {
@@ -7189,36 +6981,16 @@
         "sti_quarterly_missing": false,
         "burn_basis": "ttm",
         "burn_ttm_end": "2026-09-30",
-        "burn_reason": null
+        "burn_reason": null,
+        "burn_reason_ja": ""
       },
       "profitability_path": {
-        "core_profit": {
-          "2021": -30026000,
-          "2022": -41370000,
-          "2023": 20187000,
-          "2024": 125504000,
-          "2025": 105195000
-        },
         "ocf_annual": {
           "2021": -71791000,
           "2022": -106538000,
           "2023": -98867000,
           "2024": -48890000,
           "2025": -165521000
-        },
-        "ocf_yoy_change": {
-          "2021": null,
-          "2022": -34747000,
-          "2023": 7671000,
-          "2024": 49977000,
-          "2025": -116631000
-        },
-        "ocf_acceleration": {
-          "2021": null,
-          "2022": null,
-          "2023": 42418000,
-          "2024": 42306000,
-          "2025": -166608000
         },
         "ocf_trend": "DETERIORATING",
         "op_breakeven_year": 2029,
@@ -7237,7 +7009,12 @@
           "by_kind": {
             "fair_value_change": -12682000.0
           },
-          "candidates": []
+          "candidates": [],
+          "exclusions": [
+            "評価益 +$12.7M を除外"
+          ],
+          "ttm_operating_income": -243714000.0,
+          "ttm_operating_income_adjusted": -256396000.0
         },
         "discontinuous_growth": false,
         "discontinuous_growth_note": "",
@@ -7285,7 +7062,7 @@
         "ev_sales": 32.4,
         "sales_basis": "TTM 2026-09-30",
         "net_cash": 4591865000.0,
-        "fetched_at": "2026-11-28T01:22:52.313694+00:00",
+        "fetched_at": "2026-11-29T19:43:18.796405+00:00",
         "error": null
       },
       "financial_as_of": {
@@ -7296,7 +7073,7 @@
         "stale_threshold_days": 135
       },
       "financial_vectors": {
-        "updated_at": "2026-11-28T01:22:54.983467+00:00",
+        "updated_at": "2026-11-29T19:43:21.466907+00:00",
         "fields": {
           "Revenue": {
             "series_q": [
@@ -7779,7 +7556,6 @@
         "deficit_fixed_risk": "LOW",
         "mature_profit_note": "",
         "revenue_outlier_years": [],
-        "gross_margin_trend": "improving",
         "unit_economics_score": 40.0
       },
       "runway": {
@@ -7795,36 +7571,16 @@
         "sti_quarterly_missing": false,
         "burn_basis": "ttm",
         "burn_ttm_end": "2026-07-31",
-        "burn_reason": null
+        "burn_reason": null,
+        "burn_reason_ja": ""
       },
       "profitability_path": {
-        "core_profit": {
-          "2022": 201262000,
-          "2023": 324569000,
-          "2024": 546962000,
-          "2025": 787955000,
-          "2026": 925620000
-        },
         "ocf_annual": {
           "2022": -95588000,
           "2023": -193287000,
           "2024": -68374000,
           "2025": 33728000,
           "2026": 76616000
-        },
-        "ocf_yoy_change": {
-          "2022": null,
-          "2023": -97699000,
-          "2024": 124913000,
-          "2025": 102102000,
-          "2026": 42888000
-        },
-        "ocf_acceleration": {
-          "2022": null,
-          "2023": null,
-          "2024": 222612000,
-          "2025": -22811000,
-          "2026": -59214000
         },
         "ocf_trend": "IMPROVING",
         "op_breakeven_year": 2030,
@@ -7843,7 +7599,12 @@
           "by_kind": {
             "impairment": 531000.0
           },
-          "candidates": []
+          "candidates": [],
+          "exclusions": [
+            "減損 −$0.5M を除外"
+          ],
+          "ttm_operating_income": -323687000.0,
+          "ttm_operating_income_adjusted": -323156000.0
         },
         "discontinuous_growth": false,
         "discontinuous_growth_note": "",
@@ -7891,7 +7652,7 @@
         "ev_sales": 7.3,
         "sales_basis": "TTM 2026-07-31",
         "net_cash": 655248000.0,
-        "fetched_at": "2026-11-28T01:22:52.523267+00:00",
+        "fetched_at": "2026-11-29T19:43:19.056359+00:00",
         "error": null
       },
       "financial_as_of": {
@@ -7902,7 +7663,7 @@
         "stale_threshold_days": 135
       },
       "financial_vectors": {
-        "updated_at": "2026-11-28T01:22:54.983677+00:00",
+        "updated_at": "2026-11-29T19:43:21.467178+00:00",
         "fields": {
           "Revenue": {
             "series_q": [
@@ -8385,7 +8146,6 @@
         "deficit_fixed_risk": "MEDIUM",
         "mature_profit_note": "",
         "revenue_outlier_years": [],
-        "gross_margin_trend": "declining",
         "unit_economics_score": 65.0
       },
       "runway": {
@@ -8401,36 +8161,16 @@
         "sti_quarterly_missing": false,
         "burn_basis": "ttm",
         "burn_ttm_end": "2026-09-30",
-        "burn_reason": "cash_end_unverified"
+        "burn_reason": "cash_end_unverified",
+        "burn_reason_ja": "現金の期末を確かめられない（TTMは使う）"
       },
       "profitability_path": {
-        "core_profit": {
-          "2021": 111182000,
-          "2022": 132340000,
-          "2023": 107245000,
-          "2024": 131545000,
-          "2025": 207347000
-        },
         "ocf_annual": {
           "2021": 59078000,
           "2022": 39752000,
           "2023": 8056000,
           "2024": 23190000,
           "2025": 87154000
-        },
-        "ocf_yoy_change": {
-          "2021": null,
-          "2022": -19326000,
-          "2023": -31696000,
-          "2024": 15134000,
-          "2025": 63964000
-        },
-        "ocf_acceleration": {
-          "2021": null,
-          "2022": null,
-          "2023": -12370000,
-          "2024": 46830000,
-          "2025": 48830000
         },
         "ocf_trend": "ACCELERATING",
         "op_breakeven_year": null,
@@ -8456,7 +8196,10 @@
               "tag": "InventoryWriteDown",
               "ttm_sum": 8563000
             }
-          ]
+          ],
+          "exclusions": [],
+          "ttm_operating_income": 5971000.0,
+          "ttm_operating_income_adjusted": 5971000.0
         },
         "discontinuous_growth": false,
         "discontinuous_growth_note": "",
@@ -8504,7 +8247,7 @@
         "ev_sales": 20.9,
         "sales_basis": "TTM 2026-09-30",
         "net_cash": -994787000.0,
-        "fetched_at": "2026-11-28T01:22:52.691578+00:00",
+        "fetched_at": "2026-11-29T19:43:19.222918+00:00",
         "error": null
       },
       "financial_as_of": {
@@ -8515,7 +8258,7 @@
         "stale_threshold_days": 135
       },
       "financial_vectors": {
-        "updated_at": "2026-11-28T01:22:54.983876+00:00",
+        "updated_at": "2026-11-29T19:43:21.467437+00:00",
         "fields": {
           "Revenue": {
             "series_q": [
@@ -8998,7 +8741,6 @@
         "deficit_fixed_risk": "LOW",
         "mature_profit_note": "",
         "revenue_outlier_years": [],
-        "gross_margin_trend": "declining",
         "unit_economics_score": 70.0
       },
       "runway": {
@@ -9014,36 +8756,16 @@
         "sti_quarterly_missing": false,
         "burn_basis": "ttm",
         "burn_ttm_end": "2026-09-30",
-        "burn_reason": null
+        "burn_reason": null,
+        "burn_reason_ja": ""
       },
       "profitability_path": {
-        "core_profit": {
-          "2021": 62553642,
-          "2022": 2740000,
-          "2023": 2067000,
-          "2024": -9197000,
-          "2025": 61668000
-        },
         "ocf_annual": {
           "2021": -864358,
           "2022": -94019000,
           "2023": -68265000,
           "2024": -108878000,
           "2025": -98222000
-        },
-        "ocf_yoy_change": {
-          "2021": null,
-          "2022": -93154642,
-          "2023": 25754000,
-          "2024": -40613000,
-          "2025": 10656000
-        },
-        "ocf_acceleration": {
-          "2021": null,
-          "2022": null,
-          "2023": 118908642,
-          "2024": -66367000,
-          "2025": 51269000
         },
         "ocf_trend": "ACCELERATING",
         "op_breakeven_year": 2030,
@@ -9062,7 +8784,12 @@
           "by_kind": {
             "fair_value_change": -151695000.0
           },
-          "candidates": []
+          "candidates": [],
+          "exclusions": [
+            "評価益 +$151.7M を除外"
+          ],
+          "ttm_operating_income": -69346000.0,
+          "ttm_operating_income_adjusted": -221041000.0
         },
         "discontinuous_growth": false,
         "discontinuous_growth_note": "",
@@ -9110,7 +8837,7 @@
         "ev_sales": 4.7,
         "sales_basis": "TTM 2026-09-30",
         "net_cash": 207411000.0,
-        "fetched_at": "2026-11-28T01:22:52.845102+00:00",
+        "fetched_at": "2026-11-29T19:43:19.380644+00:00",
         "error": null
       },
       "financial_as_of": {
@@ -9121,7 +8848,7 @@
         "stale_threshold_days": 135
       },
       "financial_vectors": {
-        "updated_at": "2026-11-28T01:22:54.984041+00:00",
+        "updated_at": "2026-11-29T19:43:21.467641+00:00",
         "fields": {
           "Revenue": {
             "series_q": [
@@ -9604,7 +9331,6 @@
         "deficit_fixed_risk": "LOW",
         "mature_profit_note": "",
         "revenue_outlier_years": [],
-        "gross_margin_trend": "stable",
         "unit_economics_score": 60.0
       },
       "runway": {
@@ -9620,36 +9346,16 @@
         "sti_quarterly_missing": false,
         "burn_basis": "ttm",
         "burn_ttm_end": "2026-07-31",
-        "burn_reason": null
+        "burn_reason": null,
+        "burn_reason_ja": ""
       },
       "profitability_path": {
-        "core_profit": {
-          "2022": 1346270000,
-          "2023": 1765942000,
-          "2024": 2379913000,
-          "2025": 2904096000,
-          "2026": 3528865000
-        },
         "ocf_annual": {
           "2022": 321912000,
           "2023": 462343000,
           "2024": 779846000,
           "2025": 972453000,
           "2026": 1129654000
-        },
-        "ocf_yoy_change": {
-          "2022": null,
-          "2023": 140431000,
-          "2024": 317503000,
-          "2025": 192607000,
-          "2026": 157201000
-        },
-        "ocf_acceleration": {
-          "2022": null,
-          "2023": null,
-          "2024": 177072000,
-          "2025": -124896000,
-          "2026": -35406000
         },
         "ocf_trend": "IMPROVING",
         "op_breakeven_year": null,
@@ -9666,7 +9372,10 @@
           "ttm_addback": 0.0,
           "share": 0.0,
           "by_kind": {},
-          "candidates": []
+          "candidates": [],
+          "exclusions": [],
+          "ttm_operating_income": -133267000.0,
+          "ttm_operating_income_adjusted": -133267000.0
         },
         "discontinuous_growth": false,
         "discontinuous_growth_note": "",
@@ -9714,7 +9423,7 @@
         "ev_sales": 10.9,
         "sales_basis": "TTM 2026-07-31",
         "net_cash": 1839471000.0,
-        "fetched_at": "2026-11-28T01:22:53.076778+00:00",
+        "fetched_at": "2026-11-29T19:43:19.584175+00:00",
         "error": null
       },
       "financial_as_of": {
@@ -9725,7 +9434,7 @@
         "stale_threshold_days": 135
       },
       "financial_vectors": {
-        "updated_at": "2026-11-28T01:22:54.984281+00:00",
+        "updated_at": "2026-11-29T19:43:21.467908+00:00",
         "fields": {
           "Revenue": {
             "series_q": [
@@ -10173,7 +9882,6 @@
     }
   },
   "errors": {},
-  "method_change": "STONKS-DEFICIT-REALITY-EPIC-1-2",
   "method_change_applied": [
     "FCF-DEFINITION-SINGLE-SOURCE-1",
     "FCF-DEFINITION-SINGLE-SOURCE-1-2",
