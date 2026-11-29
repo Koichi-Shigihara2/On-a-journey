@@ -13308,8 +13308,26 @@
       "low": 28232.75,
       "close": 28534.0,
       "volume": 806178,
-      "contract": "NQ.CME",
-      "_validation_warnings": []
+      "contract": "NQZ26.CME",
+      "contract_close": 28534.0,
+      "contract_prev_date": "2026-10-29",
+      "contract_prev_close": 29562.0,
+      "_validation_warnings": [],
+      "_corrections": [
+        {
+          "at": "2026-11-29T09:55:00Z",
+          "reason": "manual",
+          "reason_label": "明示の修正",
+          "source": "correct_daily_rows:manual",
+          "prev": {
+            "contract": "NQ.CME",
+            "contract_close": null,
+            "contract_prev_close": null,
+            "contract_prev_date": null
+          },
+          "note": "限月の欄が月の記号の無い「NQ.CME」だった2026-10-30の行を、前後の行（NQZ26.CME）とYahooの今の値（NQZ26.CME の10-30 終値 28534.0＝この行の終値と一致・10-29 終値 29562.0）で直した（2026-11-29）"
+        }
+      ]
     },
     {
       "date": "2026-11-02",

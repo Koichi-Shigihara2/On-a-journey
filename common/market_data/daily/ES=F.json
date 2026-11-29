@@ -13308,8 +13308,26 @@
       "low": 7558.25,
       "close": 7614.0,
       "volume": 1998904,
-      "contract": "ES.CME",
-      "_validation_warnings": []
+      "contract": "ESZ26.CME",
+      "contract_close": 7614.0,
+      "contract_prev_date": "2026-10-29",
+      "contract_prev_close": 7754.25,
+      "_validation_warnings": [],
+      "_corrections": [
+        {
+          "at": "2026-11-29T09:55:00Z",
+          "reason": "manual",
+          "reason_label": "明示の修正",
+          "source": "correct_daily_rows:manual",
+          "prev": {
+            "contract": "ES.CME",
+            "contract_close": null,
+            "contract_prev_close": null,
+            "contract_prev_date": null
+          },
+          "note": "限月の欄が月の記号の無い「ES.CME」だった2026-10-30の行を、前後の行（ESZ26.CME）とYahooの今の値（ESZ26.CME の10-30 終値 7614.0＝この行の終値と一致・10-29 終値 7754.25）で直した（2026-11-29）"
+        }
+      ]
     },
     {
       "date": "2026-11-02",

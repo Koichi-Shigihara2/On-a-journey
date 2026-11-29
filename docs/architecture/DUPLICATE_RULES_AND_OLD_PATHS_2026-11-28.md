@@ -299,3 +299,18 @@ System Health Check は 11-23 から毎日 failure（終了コード＝全体の
 - **11-24 の行**（`common/market_data/daily/CL=F.json`）: `contract` を `CL.NYM`→`CLF27.NYM` に、`contract_close`＝82.05・`contract_prev_date`＝2026-11-23・`contract_prev_close`＝80.17 を足した（`correct_daily_rows`、reason=`manual`、`_corrections` に前の値と理由を記録）。根拠: Yahoo の今の値（`CLF27.NYM` の日足: 11-23＝80.17・11-24＝82.05〔CL=F の同じ日の終値と一致〕・11-25＝83.68）と、前後の行の限月（11-23・11-25 とも `CLF27.NYM`）。値（open・high・low・close・volume）は変えていない。
 - **ほかの先物（限月を記録し始めた日以降〔CL=F・GC=F は 2026-09-29、ES=F・NQ=F・NIY=F は 10-01〕の全期間で、月の記号の無い限月の行を数えた）**: CL=F 1行（11-24〔直した〕）、ES=F 1行（10-30「ES.CME」）、NQ=F 1行（10-30「NQ.CME」）、GC=F 0行、NIY=F 0行（台帳にあった 11-09 の「NIY.CME」は今は月の記号つきで 0行）。ES=F・NQ=F の2行は確認済みの台帳にあり、Market Pulse が限月を扱うのは CL=F・GC=F だけで影響は無い。同じ形で直すかは決めてほしい（直す場合は Yahoo の `ESZ26.CME`・`NQZ26.CME` の10-30 の終値で確かめてから）。
 - [P] ExternalChange は「8件検知（確認済み7・新しい件0）」になり、CL=F の件が閉じた。
+
+## 12. 2026-11-29（深夜）Discord の送信の1か所・CEG の台帳・ES=F/NQ=F の限月
+
+### 12-1 Discord の送信を `common/notify.py` の1か所に（手元の実行で送らない）
+- **事故**: 11-29、手元で `common/system_health.py` を動かしたとき、手元の環境変数 `DISCORD_WEB_HOOK` で本物の Discord に確認前の仮の結果が2通飛んだ。
+- **洗い出し**（`DISCORD_WEB_HOOK`・`DISCORD_WEBHOOK` を読んで送る処理）: ①`common/sec_data/audit.py::post_discord`（System Health・`update_notify.py` も共用）②`beta_fetcher.py::post_discord` ③`score_watcher.py::post_discord` ④MACRO PULSE `05_main.py::send_discord`（requests）⑤TAIL `edgar_rss_monitor.py::send_discord`（環境変数名 `DISCORD_WEBHOOK`）。5つが別々で、どれも「環境変数があれば送る」だった（audit の main だけは 2026-10-02 から自前で `GITHUB_ACTIONS` を見ていた）。
+- **決まり**（`common/notify.py`）: 送るのは GitHub Actions の中（`GITHUB_ACTIONS=true`）か、明示の `--notify` を付けた実行のときだけ。それ以外はスキップして標準エラーに出す。送る処理（urllib・User-Agent・エラー表示〈URL は出さない〉）は `post_discord(message, env_name=…)` の1つだけ。上の5つは薄い入口になり、各 `main()` の先頭で `consume_notify_flag()`（`--notify` を argv から取り除いて送信を許す）を呼ぶ。System Health の「Discord通知:」の表示は「手元の実行のため送らない」と理由を出す。
+- テスト `tests/test_notify.py` 12件（手元は送らない・Actions の中は送る・`--notify` は argv から取り除かれて送る・環境変数名・本文が空・5つの入口がすべて同じ関数を通る・Discord に POST する処理が `common/notify.py` 以外に無い）。`GITHUB_ACTIONS` と `DISCORD_WEB_HOOK` の有り無しの3通りで通ることを確認。
+- 手元の確かめ: `DISCORD_WEB_HOOK` を（届かない）ダミーの URL にして `system_health.py` を動かすと「手元の実行のため送らない」、`--notify` を付けると送ろうとする（ダミー先なので届かない）。
+
+### 12-2 CEG の [M] を台帳に登録
+`config/system_health_acknowledged.json` に key `M`・review_by 2026-12-09 で登録（理由: 9月期の 10-Q〈11-09 提出〉が SEC の companyfacts API に未反映。取り込み側の問題ではない）。手順55b ⑫に「入っていれば 11-30 朝に台帳から外す」を追記。**台帳が止めるのは ⚠️ だけ**にした（元から🔴の問題は台帳があっても🔴のまま。12-09 に [M] が CRITICAL になれば🔴）。key は項目の文字なので、[M] のほかの ⚠️ も review_by まで止まる（台帳の comment に書いた）。
+
+### 12-3 ES=F・NQ=F の 2026-10-30 の行の限月
+CL=F の 11-24 と同じ手順で直した。先に Yahoo の今の値で確かめた: `ESZ26.CME` の 10-30 終値 7614.0・`NQZ26.CME` の 28534.0 が、それぞれの行の終値と一致（10-29 終値 7754.25・29562.0）。`contract` を `ES.CME`→`ESZ26.CME`・`NQ.CME`→`NQZ26.CME` にし、`contract_close`・`contract_prev_date`（10-29）・`contract_prev_close` を足した（`correct_daily_rows`、reason=`manual`、`_corrections` に前の値と理由）。値（open・high・low・close・volume）は変えていない。限月を記録し始めた日以降で月の記号の無い行は、全銘柄で 0 行になった（`contract_anomalies()` が0件）。確認済みの台帳の ES=F・NQ=F・NIY=F の contract の行は記録として残す。
