@@ -1880,16 +1880,16 @@ check_dependency_map.py`に整備した（詳細は同ディレクトリのREADM
 | MAC-27 | 流動性の注記（静的文言） | — | — |
 | MAC-28 | 局面バッジ`#pg-phase-badge`・説明`#pg-phase-sub`（`renderPhaseGauge()` 1217） | スコアの区切り 30/52/70 | MAC-30と同じ |
 | MAC-29 | トラックの塗り・マーカー | 同上 | 同上 |
-| MAC-30 | RECESSION RISK SCORE `#pg-score-num` | 【二重】`wk`最新行の`score`（`_compute_current_score()` 1418、週1回）を表示。`computeCurrentScore()` 1099（JS、同じステップ関数）は`wk`未読込時だけ | `wk.score` ← `ev`の8指標 |
+| MAC-30 | RECESSION RISK SCORE `#pg-score-num` | `wk`最新行の`score`（`_compute_current_score()`、週1回）を表示。`computeCurrentScore()`（JS、同じ段の表〈`05_signal_steps.json`〉）は`wk`未読込時だけ。過去日・推移は`05_score_history.json`（Python が書く。2026-11-29に画面の計算を廃止） | `wk.score` ← `ev`の8指標 |
 | MAC-31 | シグナル数の文 `#pg-signal-text` | `computeCurrentScore()`のsignals（ライブ計算） | `ev`の8指標 |
 | MAC-32 | ALERT `#pg-alert`（後退シグナル3以上かつスコア52以上） | 同上 | 同上 |
 | MAC-33 | 8指標カード（値・判定・先行性・tooltipの閾値・ウェイト・観測日） | `computeCurrentScore()`（ライブ計算） | `ev`の8指標（観測日=`release_date`） ← FRED 8系列 |
 | MAC-34 | 「? 見方」の指標とウェイト表・スコアの解釈（静的） | — | — |
-| MAC-35 | 比較バー 3ヶ月前・2ヶ月前・前月末・先週（`renderCompareBar()` 2172） | 【二重】`computeScoreAsOf()` 2069（過去日はlerp・`updated_at`で先読み除外）。差分の基準はMAC-30 | `ev`の8指標＋`updated_at` |
+| MAC-35 | 比較バー 3ヶ月前・2ヶ月前・前月末・先週（`renderCompareBar()` 2172） | `computeScoreAsOf()`（2026-11-29から計算せず、`05_score_history.json`の記録を読む。その日までの最新の記録が7日以内、無ければ「—」。基準変更の日〈2026-11-28〉より前は当時の週次の記録、後は STEP-RULES-1）。差分の基準はMAC-30 | `ev`の8指標＋`updated_at` |
 | MAC-36 | カスタム比較（`renderCustomCmp()` 2212） | 同上 | 同上 |
 | MAC-37 | 比較バーの注記（本日=実測・過去=補間、静的） | — | — |
 | MAC-38 | MACRO SURPRISEバナー（`renderWeeklyAnalysis()` 2261） | `detect_macro_surprises()` 152（週1回、前回比の閾値） | `wk.surprise_alerts` ← `ev` |
-| MAC-39 | AIウィークリーコメンタリー（直近12週の日付・スコア・局面・週/月の差・総括・要因・注視・指標チップ・model） | `run_weekly_analysis()` 1705・`generate_weekly_analysis_with_grok()` 1560（Grok）。【二重】週/月の差は`_compute_score_change()` 1528（ステップ関数・先読み除外なし）で、比較バー（MAC-35）とは別計算 | `wk` ← `ev`・`fed` |
+| MAC-39 | AIウィークリーコメンタリー（直近12週の日付・スコア・局面・週/月の差・総括・要因・注視・指標チップ・model） | `run_weekly_analysis()` 1705・`generate_weekly_analysis_with_grok()` 1560（Grok）。週/月の差は`_compute_score_change()`（ステップ関数・先読み除外なし）で、比較バー（MAC-35）は記録を読む別の経路（2026-11-29に画面の計算を廃止し、二重の印を外した） | `wk` ← `ev`・`fed` |
 | MAC-40 | AI欄の見出し・注記（静的） | — | — |
 | MAC-41 | ② 各指標の現在地（8本のヘルスバー、`renderL2()` 1287） | フロント（`L2_CFG`の独自閾値。スコアの閾値とは別〈YCは意図的と明記、他は根拠なし〉） | `ev`の8指標 |
 | MAC-42 | ③ スコア推移チャート・tooltip・NBER帯・期間ボタン（`renderScoreHistory()` 1698・`buildScoreTimeSeries()` 1665） | 本日=MAC-30、過去=`computeScoreAsOf()`（lerp、意図的設計） | `ev`の8指標＋`updated_at` |
