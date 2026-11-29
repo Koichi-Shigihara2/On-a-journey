@@ -1899,7 +1899,9 @@ Phase 2の説明も「取得時検証6項目の実装」から「複数ソース
     ② **3 古さの判定を一本化した**（判定は `common/sec_data/freshness.py::is_stale_period` の1か所。STONKS の `is_stale` はそれを呼び、EPS ANALYZER は実行時に Python で `stale`・`stale_days`・`stale_limit_days` を `summary.json` の各行に書き、画面〔`index.html`〕は読むだけ。基準が変わる銘柄は0〈EPS 82銘柄・STONKS 17銘柄で前後同じ。EPS で印が付くのは CEG 1銘柄〉。検出式は「判定の定義」だけに絞り、既知の一覧から削除）。二重 12→**11**
     ③ **デッドコードの削除**（関数19件・約190行＋`newfield_q4_cutoff_check.py` 217行。parser・MACRO PULSE に関係しないもの。テストだけが呼ぶ3件はテストと一緒に）。`migrate_market_data_*` の2本は、移行が済んでいる〈`--check` が0件〉が、MARKETPULSE-REVIEW-EPIC-1 の確認〔手順55c〕とテストが絡むので手順55c の後に回した。`tools/sim/parser_l3` の3本は段2a の確認の後
   - Python 78,939行・179ファイル → **78,362行・177ファイル**（−577行・−2ファイル。数え方は終業の数と同じ）。ワークフロー 21本（変わらず）。読み手の決まっていない出力 0
-- **残る二重（11）**: 1 Q4の逆算・2 提出日が最新の選び方・4 TTM・7 upside のしきい値・8 β・WACC・9 FCF の基準の選び方・10 JSON の書き込み・11 景気後退リスクの点数・12 段階の信号・13 MAC-11・14 MAC-20（資料の表の番号）
+- **今日（2026-11-29）済（MACRO PULSE の分、資料 §7）**: 10 JSON の書き込み（`common/json_io.py`）・12 段階の信号の表（`common/step_rules.py::MACRO_SIGNAL_STEPS`、画面は `data/05_signal_steps.json` を読む）・13 MAC-11（ティッカーの境目も同じ JSON）・14 MAC-20（`fetchLatestFedContext()` の1か所）。デッドコード3件・`migrate_market_data_*` 2本を削除。画面の前後比較は差0。**11 景気後退リスクの点数は止めた**（下）。二重 11→7
+- **11 を止めた理由（2026-11-29、決めてほしいこと）**: 画面の `computeScoreAsOf()`（比較バー・スコア推移のチャート・L3 スライダーの過去日）は、段の表と別の折れ線（lerp。2026-05-22 の意図的な修正）で計算していて、Python の `_compute_current_score` と**過去日のスコアが違う**。13個の日付（週次ほか）で比べると 13日中12日で1〜4pt ずれる（例 11-21 は画面35・Python32、08-29 は 27 と 31）。「画面は読むだけ」にすると、過去の点数の表示が変わる。選ぶ道: ①Python が全日のスコア系列を書き、画面は過去日もそれを読む（過去の表示が Python の値に変わる。STEP-RULES-1 の基準に揃う）②画面の過去日の折れ線を段の表（rampScore）に替える（同じく表示が変わる）③今のまま残す（二重が1つ残る）
+- **残る二重（7）**: 1 Q4の逆算・2 提出日が最新の選び方・4 TTM・7 upside のしきい値・8 β・WACC・9 FCF の基準の選び方・11 景気後退リスクの点数（資料の表の番号）。なお画面の補間の式（`rampScore`）は表の写しではなく、`tests/test_step_rules.py` が Python と全点で一致を検査している
 - **規則2・3・5 の確認（資料 §5・§6）**: 2 は一部が同じ規則（`normalizer.py` と `layer3_builder.py` の写し）で残す＝段4。3 は上のとおり済。5 は外した
 
 #### 投資判断への影響

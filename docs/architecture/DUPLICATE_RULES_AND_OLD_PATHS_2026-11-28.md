@@ -190,3 +190,30 @@ A は22件のうち関数16件・約150行（`signed`・`fmt_md` を含む）。
 | Python の行数 | 78,939行・179ファイル | **78,362行・177ファイル**（−577行・−2ファイル） |
 | ワークフローの本数 | 21 | 21 |
 | 読み手の決まっていない出力 | 0 | 0 |
+
+## 7. 2026-11-29（手順55c の合格の後。MACRO PULSE の分）
+
+手順55c（MACRO PULSE の週次の確認）は合格し、MARKETPULSE-REVIEW-EPIC-1 を移設した（BACKLOG_DONE）。そのうえで、6-3・5-2 で「手順55c の後」にしていた分を片づけた。1件ずつ commit を分け、画面は Playwright（スコア・局面・カード8枚・ティッカー・REGIME・LAYER 1・各 id の表示・`computeCurrentScore()` の結果）を前後で比べて差0。
+
+| 件 | 内容 | 結果 |
+|---|---|---|
+| デッドコード | `us_federal_business_days_add`・`step_rules.check_table`〔検査はテストの中へ〕・`value_freshness.stale_names`、`migrate_market_data_latest.py`・`migrate_market_data_comments_history.py`（`--check` で移行済みを確認: 198エントリ・旧キー0・食い違い0／trail の作り直せないもの0）とそれだけを読むテスト | 済（`d4ce132f75`） |
+| 10 JSON の書き込み | `common/json_io.py::atomic_write_json` の1か所。両方の fetcher は別名 `_atomic_write_json` で呼ぶ（実装は同一） | 済（`cc733ce36c`）。一覧のスクリプトに「段階のフォルダの外の共通の部品」（`LAYER_EXTRA_FILES`）を足した |
+| 12 段階の信号の表 | 表の正は `common/step_rules.py::MACRO_SIGNAL_STEPS`。`05_main.py` の `run()` が `data/05_signal_steps.json` を書き、画面は読む（写しを削除） | 済（`b4e177b2c6`） |
+| 13 MAC-11 | ティッカーの10Y-2Y（INVERTED/FLAT/NORMAL）の境目 -0.2/0.5 も同じ JSON（`ticker_yc`、正は `TICKER_YC_LABELS`） | 済（同上） |
+| 14 MAC-20 | LAYER 1 と REGIME バーが `fetchLatestFedContext()` の1か所（`record_date` が最大の行）を読む。`05_fed_context.csv` は record_date 順・重複なしで表示は同じ | 済（`a31fd14554`） |
+| 11 景気後退リスクの点数 | **止めた**。画面の `computeScoreAsOf()`（過去日）は段の表と別の折れ線で、Python と過去日のスコアが13日中12日で1〜4pt違う（11-21: 35 と 32、08-29: 27 と 31、01-05: 44 と 42）。画面を読むだけにすると過去の表示が変わる | 決めてほしい（BACKLOG の道①②③） |
+
+注意:
+- 規則12 の「画面の補間の式（`rampScore`・`stepSignal`）」は、表の写しではなく計算の式として画面に残る。`tests/test_step_rules.py::test_js_ramp_matches_python_ramp` が Python と全指標・格子の点で一致を検査する。一覧の検出式（`step_signal`）は「表の定義」だけに絞った。
+- 前の commit（規則10）の途中で、一覧のスクリプトが段階をまたぐ解決のキャッシュを共有するため、マクロデータ層の出力が欠けて rcc が NG-INV-1 を出した。b4e177b2c6 で、共通の部品の書き込みを段階のファイルの呼び出しだけに絞って直した（rcc NG 0）。
+- `.gitignore` が `macro-pulse/data/*` を除外していたため、`05_signal_steps.json` の例外を足した（足さないと CI が新しいファイルを `git add` できない）。
+
+### 7-1 今日の終業の数の変化
+
+| 数 | 変更前（`3367cea144`） | 変更後 |
+|---|---|---|
+| 二重実装の規則 | 11 | **7**（10・12・13・14 を一本化。11 は止めた） |
+| Python の行数 | 78,369行・177ファイル | **78,221行・176ファイル**（−148行・−1ファイル。`migrate_*` 2本 −164 と `json_io.py` +27 ほか。数え方は tests・venv を除く追跡中の `.py`） |
+| ワークフローの本数 | 21 | 21 |
+| 読み手の決まっていない出力 | 0 | 0 |
