@@ -8,7 +8,7 @@
     （System_Health.yml が `--write-history` で毎日書いて commit する。手元の実行は読むだけで書かない）
   - 通知に「⚠️ 3件（うち 🆕 1件、最長6日連続）」の形で出す。前の記録に無い問題が 🆕
   - 確認済みの台帳に入っていない ⚠️ が ESCALATE_DAYS 日（3日）続いたら 🔴 に上げる（誰も直していない問題の昇格）
-  - 台帳に入れた問題は数えない（昇格もしない。⚪ で「確認済み」と出す）。台帳は
+  - 台帳に入れた ⚠️ は数えない（昇格もしない。⚪ で「確認済み」と出す。元から🔴の問題は台帳があっても🔴）。台帳は
       [P] ExternalChange … 既存の config/external_change_acknowledged.json（台帳に入った件はそもそも問題に出ない）
       それ以外の項目 … config/system_health_acknowledged.json（key＝項目の文字、review_by を過ぎたら効かない）
   - 終了コードは 🔴 があるときだけ 1（⚠️ だけなら 0）。GitHub の失敗は本当に直す物があるときだけ鳴る
@@ -97,7 +97,8 @@ def track(history: Dict[str, Any], today: str, problems: Dict[str, dict], ack: D
                 else:
                     break
         streak = _days_between(first, today) + 1
-        acked = key in ack                      # 項目の文字（A〜R）か、[P] の件のキー全体で台帳に入れる
+        # 項目の文字（A〜R）か、[P] の件のキー全体で台帳に入れる。台帳が止めるのは ⚠️ だけ（元から🔴の問題は台帳があっても🔴のまま）
+        acked = key in ack and pr["severity"] < 2
         sev = pr["severity"]
         escalated = False
         if acked:

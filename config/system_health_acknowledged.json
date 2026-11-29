@@ -1,4 +1,11 @@
 {
   "_comment": "System Health の確認済みの台帳（common/health_history.py）。key＝項目の文字（A〜R。[P] は config/external_change_acknowledged.json を使う）。台帳に入れた問題は通知に数えず、3日続いても 🔴 に上げない（⚪ 確認済み）。review_by を過ぎたら効かない。直さずに待つ理由（外の都合など）と期限を comment に書く。",
-  "acknowledged": []
+  "acknowledged": [
+    {
+      "key": "M",
+      "acknowledged_date": "2026-11-29",
+      "review_by": "2026-12-09",
+      "comment": "CEG の9月期の 10-Q（2026-11-09 提出、accn 0001868275-26-000119）が SEC の companyfacts API に未反映。取り込み側の問題ではない（EDGAR の submissions には出ていて、companyfacts・companyconcept・frames に CEG の 2026-09-30 期の数値が無い。他の銘柄は反映済みで、遅れているのは CEG だけ。docs/architecture/DUPLICATE_RULES_AND_OLD_PATHS_2026-11-28.md §10-2）。今夜（11-29）の SEC_Data_Update で反映されたら、11-30 朝の確認（CLAUDE_CODE_START.md 手順55b ⑫）のときにこの行を台帳から外す。反映されないまま 12-09（提出から30日）になると [M] が CRITICAL（🔴）になり、台帳があっても🔴のまま"
+    }
+  ]
 }

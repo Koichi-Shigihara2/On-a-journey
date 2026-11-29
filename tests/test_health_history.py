@@ -126,3 +126,10 @@ def test_the_repo_history_file_and_ledger_are_readable():
     h = hh.load_history()
     assert h["days"] and all("keys" in d for d in h["days"])
     assert isinstance(hh.load_ack("2026-11-29"), dict)
+
+
+def test_a_ledger_row_only_stops_a_warning_not_an_item_that_is_red_to_begin_with():
+    hist = _days(("2026-11-28", {"M": 2}))
+    results = _res(M=2)
+    _, tr = _run(hist, "2026-11-29", results, ack={"M": {"key": "M", "comment": "待ち"}})
+    assert tr["M"]["acknowledged"] is False and tr["M"]["severity"] == 2 and sh._overall_severity(results) == 2
