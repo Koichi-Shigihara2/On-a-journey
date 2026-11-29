@@ -1,23 +1,103 @@
 {
   "ticker": "ADSK",
-  "last_updated": "2026-11-22T18:55:57.466275",
+  "last_updated": "2026-11-29T19:47:06.190416",
   "quarters": [
     {
+      "gaap_eps": 2.6809523809523808,
+      "adjusted_eps": 3.591277428753528,
+      "gaap_net_income": 563000000.0,
+      "adjusted_net_income": 754168260.0382409,
+      "diluted_shares_used": 210000000.0,
+      "adjustments": [
+        {
+          "item_id": "sbc",
+          "item_name": "株式報酬費用",
+          "amount": 186000000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "非現金費用",
+          "extracted_from": "us-gaap:ShareBasedCompensation",
+          "category": "株式報酬関連",
+          "net_amount": 171774378.58508605,
+          "tax_rate_applied": 0.07648183556405354
+        },
+        {
+          "item_id": "amortization_intangibles",
+          "item_name": "無形資産償却費",
+          "amount": 20000000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "買収関連無形資産の償却",
+          "extracted_from": "us-gaap:AmortizationOfIntangibleAssets",
+          "category": "買収・統合関連",
+          "net_amount": 18470363.28871893,
+          "tax_rate_applied": 0.07648183556405354
+        },
+        {
+          "item_id": "restructuring",
+          "item_name": "リストラ費用",
+          "amount": 1000000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "一過性の事業再編費用",
+          "extracted_from": "us-gaap:RestructuringCharges",
+          "category": "リストラ・事業再編関連",
+          "net_amount": 923518.1644359465,
+          "tax_rate_applied": 0.07648183556405354
+        }
+      ],
+      "net_adjustment_total": 191168260.03824094,
+      "filing_date": "2026-10-31",
+      "form": "10-Q",
+      "sector": "Technology",
+      "revenue": 2160000000.0,
+      "diluted_shares": 210000000.0,
+      "period_end": "2026-10-31",
+      "fiscal_year": 2027,
+      "quarter": 3,
+      "tax_expense": -40000000.0,
+      "pretax_income": 523000000.0,
+      "ai_analysis": {
+        "health": "過大調整",
+        "comment": "SBCが調整の大半を占めており恒常的な運用コストであるため、調整後のEPSは実力を過大に見せている可能性が高い。市場がGAAP EPSで判断する場合、非現金費用によりキャッシュ生成力が見えにくくなり企業実力を過小評価するリスクがある一方、SBC加算による過大評価リスクも無視できず、投資家は株式希薄化効果や持続可能性を慎重に検証すべき。",
+        "sources": [
+          {
+            "item": "sbc",
+            "snippet": "株式報酬費用は非現金費用だが、テック企業で毎期発生する恒常的な報酬コストであり、希薄化を伴う。",
+            "confidence": 0.2
+          },
+          {
+            "item": "amortization_intangibles",
+            "snippet": "無形資産償却費は買収関連の非現金償却で、定期的に発生する経常的項目。",
+            "confidence": 0.2
+          },
+          {
+            "item": "restructuring",
+            "snippet": "リストラ費用は一過性の事業再編費用であり、調整の正当性が高い。",
+            "confidence": 0.8
+          }
+        ]
+      }
+    },
+    {
       "gaap_eps": 2.3317535545023698,
-      "adjusted_eps": 3.1063833188142866,
+      "adjusted_eps": 3.1024511880309773,
       "gaap_net_income": 492000000.0,
-      "adjusted_net_income": 655446880.2698145,
+      "adjusted_net_income": 654617200.6745362,
       "diluted_shares_used": 211000000.0,
       "adjustments": [
         {
           "item_id": "sbc",
           "item_name": "株式報酬費用",
-          "amount": 184000000,
+          "amount": 184000000.0,
           "unit": "USD",
           "direction": "add_back",
           "pre_tax": true,
           "reason": "非現金費用",
-          "extracted_from": "us-gaap:AllocatedShareBasedCompensationExpense",
+          "extracted_from": "us-gaap:ShareBasedCompensation",
           "category": "株式報酬関連",
           "net_amount": 152661045.5311973,
           "tax_rate_applied": 0.1703204047217538
@@ -34,9 +114,22 @@
           "category": "買収・統合関連",
           "net_amount": 10785834.7386172,
           "tax_rate_applied": 0.1703204047217538
+        },
+        {
+          "item_id": "restructuring",
+          "item_name": "リストラ費用",
+          "amount": -1000000.0,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "一過性の事業再編費用",
+          "extracted_from": "us-gaap:RestructuringCharges",
+          "category": "リストラ・事業再編関連",
+          "net_amount": -829679.5952782462,
+          "tax_rate_applied": 0.1703204047217538
         }
       ],
-      "net_adjustment_total": 163446880.26981452,
+      "net_adjustment_total": 162617200.6745363,
       "filing_date": "2026-07-31",
       "form": "10-Q",
       "sector": "Technology",
@@ -46,23 +139,7 @@
       "fiscal_year": 2027,
       "quarter": 2,
       "tax_expense": 101000000.0,
-      "pretax_income": 593000000.0,
-      "ai_analysis": {
-        "health": "過大調整",
-        "comment": "SBCと無形資産償却はともに毎期発生する恒常的な非現金コストであり、一過性とは言い難い。GAAP EPSで市場が判断する場合、非現金項目を排除したAdjusted EPS（3.11）に比べて実態が見えにくくなり過小評価の可能性はあるが、SBCは株主希薄化を伴う実質コストのためこれを加算還元することは企業の実力を過大に示すリスクが高い。投資家は調整依存を避け、FCFや希薄化影響を注視すべき。",
-        "sources": [
-          {
-            "item": "sbc",
-            "snippet": "株式報酬費用は非現金費用だが、技術企業において毎期発生する恒常的な報酬コストである。",
-            "confidence": 0.2
-          },
-          {
-            "item": "amortization_intangibles",
-            "snippet": "無形資産償却費は買収関連で発生するが、定期的に計上される非現金項目であり一過性とは言えない。",
-            "confidence": 0.2
-          }
-        ]
-      }
+      "pretax_income": 593000000.0
     },
     {
       "gaap_eps": 2.3160377358490565,
@@ -1852,11 +1929,11 @@
   ],
   "execution_metrics": {
     "revenue_growth_acceleration": {
-      "value": 0.042301774149158394,
+      "value": 0.021175035197240788,
       "reason": "ok",
       "method": "avg4q_yoy_diff",
-      "recent_4q_avg_yoy": 0.17978017262374904,
-      "prior_4q_avg_yoy": 0.13747839847459065
+      "recent_4q_avg_yoy": 0.17613579837781979,
+      "prior_4q_avg_yoy": 0.154960763180579
     },
     "roic_trend": {
       "years": [
@@ -1884,9 +1961,9 @@
       "reason": "ok"
     },
     "sbc_ratio": {
-      "value": 0.08993157380254155,
+      "value": 0.08611111111111111,
       "reason": "ok",
-      "period_end": "2026-07-31"
+      "period_end": "2026-10-31"
     }
   }
 }
