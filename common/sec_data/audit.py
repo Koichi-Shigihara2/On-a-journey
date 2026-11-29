@@ -288,34 +288,9 @@ def upstream_failed_prefix(conclusion=None) -> str:
 
 
 def post_discord(message: str) -> bool:
-    webhook = os.environ.get("DISCORD_WEB_HOOK", "")
-    if not webhook:
-        return False
-    try:
-        import urllib.error
-        import urllib.request
-        payload = json.dumps({"content": message}).encode("utf-8")
-        # [[DISCORD-NOTIFY-403-SILENT-1]]: User-Agent未指定だとurllib既定の
-        # "Python-urllib/x.y"が付き、Discord前段のCloudflareにerror code 1010
-        # （HTTP 403）で拒否され通知が一度も届いていなかった。
-        req = urllib.request.Request(
-            webhook,
-            data=payload,
-            headers={
-                "Content-Type": "application/json",
-                "User-Agent": "On-a-journey-notifier/1.0",
-            },
-            method="POST",
-        )
-        with urllib.request.urlopen(req, timeout=10) as resp:
-            return resp.status in (200, 204)
-    except urllib.error.HTTPError as e:
-        # webhook URL（トークンを含む）は出力しない
-        print(f"Discord送信エラー: HTTP {e.code}", file=sys.stderr)
-        return False
-    except Exception as e:
-        print(f"Discord送信エラー: {type(e).__name__}", file=sys.stderr)
-        return False
+    """Discord に送る。実体は common/notify.py（GitHub Actions の中か --notify のときだけ送る。2026-11-29）"""
+    from common.notify import post_discord as _post
+    return _post(message)
 
 
 def audit_beta_drift(tickers: list[str]) -> list[dict]:
@@ -390,6 +365,8 @@ def audit_beta_drift(tickers: list[str]) -> list[dict]:
 
 
 def main():
+    from common.notify import consume_notify_flag
+    consume_notify_flag()      # --notify（手元の実行でも Discord に送る）。付けなければ GitHub Actions の中だけ送る
     check_beta = "--check-beta" in sys.argv
     args       = [a for a in sys.argv[1:] if not a.startswith("--")]
     tickers    = args if args else get_registered_tickers()
@@ -473,9 +450,10 @@ def main():
 
     # GitHub Actionsの外（ローカルでゲートとして実行したとき）は通知しない。
     # GITHUB_ACTIONSはGitHubのランナーが全ジョブで"true"に設定する（SEC_Data_Audit.ymlの本番実行は常に送信される）。
-    # post_discord()自体はsystem_health.pyも使うため変えず、ここだけで判定する
-    if os.environ.get("GITHUB_ACTIONS") != "true":
-        print("\nDiscord通知: ローカル実行のため送信しない（GITHUB_ACTIONS未設定）")
+    # 送る・送らないの判定は common/notify.py（post_discord もここと同じ条件で判定する）
+    from common.notify import notify_allowed
+    if not notify_allowed():       # GitHub Actions の中か --notify のときだけ送る（common/notify.py）
+        print("\nDiscord通知: ローカル実行のため送信しない（GITHUB_ACTIONS未設定。送るなら --notify）")
     elif post_discord(message):
         print("\nDiscord通知: 送信完了")
 

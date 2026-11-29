@@ -78,6 +78,8 @@ def build_message(outcomes: dict[str, str], result: dict | None, run_url: str = 
 
 
 def main() -> int:
+    from common.notify import consume_notify_flag
+    consume_notify_flag()      # --notify（手元の実行でも Discord に送る）
     outcomes = {key: os.environ.get(key, "") for key, _ in STEPS}
     message = build_message(outcomes, load_result(), os.environ.get("RUN_URL", ""))
     print(message)
@@ -87,7 +89,8 @@ def main() -> int:
     except Exception as e:  # 通知の失敗でワークフローの結果を変えない
         print(f"Discord送信エラー: {type(e).__name__}", file=sys.stderr)
         sent = False
-    print("Discord通知: " + ("送信完了" if sent else "送れなかった（DISCORD_WEB_HOOK未設定または送信失敗）"))
+    from common.notify import notify_allowed, skip_label
+    print("Discord通知: " + ("送信完了" if sent else (skip_label() if not notify_allowed() else "送れなかった（DISCORD_WEB_HOOK未設定または送信失敗）")))
     return 0
 
 

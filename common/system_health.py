@@ -1182,6 +1182,9 @@ def discord_notify_label(sent: bool) -> str:
     ことに気付けなかった。"""
     if sent:
         return "Discord通知: 送信完了"
+    from common.notify import notify_allowed, skip_label
+    if not notify_allowed():
+        return f"Discord通知: {skip_label()}"
     if not os.environ.get("DISCORD_WEB_HOOK", ""):
         return "Discord通知: DISCORD_WEB_HOOK 未設定（スキップ）"
     return "Discord通知: ❌ 送信失敗（HTTPステータスはstderr参照）"
@@ -1347,6 +1350,8 @@ def _check_r(today: Optional[date] = None, daily_dir: Optional[str] = None, wind
 
 
 def main() -> int:
+    from common.notify import consume_notify_flag
+    consume_notify_flag()      # --notify（手元の実行でも Discord に送る）。付けなければ GitHub Actions の中だけ送る
     parser = argparse.ArgumentParser(description="全システム健全性チェック")
     parser.add_argument("--quiet", action="store_true", help="コンソール出力を省略")
     parser.add_argument("--write-history", action="store_true",

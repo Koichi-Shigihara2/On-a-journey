@@ -374,18 +374,18 @@ def save_queue(queue: Dict[str, Any]) -> None:
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 def send_discord(message: str) -> bool:
-    webhook = os.environ.get("DISCORD_WEBHOOK", "")
-    if not webhook:
+    """Discord に送る。実体は common/notify.py（GitHub Actions の中か --notify のときだけ送る。2026-11-29）。
+    この監視の環境変数名は DISCORD_WEBHOOK（ほかは DISCORD_WEB_HOOK）"""
+    from common.notify import notify_allowed, post_discord, skip_label
+    if not notify_allowed():
+        print(f"  Discord スキップ ({skip_label()}): {message[:80]}")
+        return False
+    if not os.environ.get("DISCORD_WEBHOOK", ""):
         print(f"  Discord スキップ (DISCORD_WEBHOOK 未設定): {message[:80]}")
         return False
-    try:
-        r = requests.post(webhook, json={"content": message}, timeout=10)
-        ok = r.status_code in (200, 204)
-        print(f"  Discord {'送信OK' if ok else f'失敗 HTTP {r.status_code}'}")
-        return ok
-    except Exception as e:
-        print(f"  Discord 送信エラー: {e}")
-        return False
+    ok = post_discord(message, env_name="DISCORD_WEBHOOK")
+    print(f"  Discord {'送信OK' if ok else '失敗'}")
+    return ok
 
 
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -548,6 +548,8 @@ def format_alert(alert: Dict[str, Any]) -> str:
 
 
 def main() -> None:
+    from common.notify import consume_notify_flag
+    consume_notify_flag()      # --notify（手元の実行でも Discord に送る）。付けなければ GitHub Actions の中だけ送る
     parser = argparse.ArgumentParser(
         description="TANUKI TAIL — EDGAR RSS Monitor"
     )

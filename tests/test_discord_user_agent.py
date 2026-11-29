@@ -53,6 +53,7 @@ def test_post_discord_sets_user_agent(module, monkeypatch):
         captured["req"] = req
         return _FakeResp()
 
+    monkeypatch.setenv("GITHUB_ACTIONS", "true")      # 送るのは GitHub Actions の中か --notify のときだけ（common/notify.py）
     monkeypatch.setenv("DISCORD_WEB_HOOK", _DUMMY_WEBHOOK)
     monkeypatch.setattr(urllib.request, "urlopen", fake_urlopen)
     assert module.post_discord("test") is True
@@ -66,6 +67,7 @@ def test_post_discord_http_error_prints_status_without_url(module, monkeypatch, 
     def fake_urlopen(req, timeout=None):
         raise urllib.error.HTTPError(_DUMMY_WEBHOOK, 403, "Forbidden", {}, None)
 
+    monkeypatch.setenv("GITHUB_ACTIONS", "true")      # 送るのは GitHub Actions の中か --notify のときだけ（common/notify.py）
     monkeypatch.setenv("DISCORD_WEB_HOOK", _DUMMY_WEBHOOK)
     monkeypatch.setattr(urllib.request, "urlopen", fake_urlopen)
     assert module.post_discord("test") is False
@@ -75,6 +77,7 @@ def test_post_discord_http_error_prints_status_without_url(module, monkeypatch, 
 
 
 def test_system_health_label_distinguishes_unset_and_failure(monkeypatch):
+    monkeypatch.setenv("GITHUB_ACTIONS", "true")
     monkeypatch.delenv("DISCORD_WEB_HOOK", raising=False)
     assert "未設定" in sh.discord_notify_label(False)
 

@@ -242,37 +242,14 @@ def build_discord_message(
 
 
 def post_discord(message: str) -> bool:
-    webhook = os.environ.get("DISCORD_WEB_HOOK", "")
-    if not webhook or not message:
-        return False
-    try:
-        import urllib.error
-        import urllib.request
-        payload = json.dumps({"content": message}).encode("utf-8")
-        # [[DISCORD-NOTIFY-403-SILENT-1]]: User-Agent未指定だとurllib既定の
-        # "Python-urllib/x.y"が付き、Discord前段のCloudflareにerror code 1010
-        # （HTTP 403）で拒否され通知が一度も届いていなかった。
-        req = urllib.request.Request(
-            webhook,
-            data=payload,
-            headers={
-                "Content-Type": "application/json",
-                "User-Agent": "On-a-journey-notifier/1.0",
-            },
-            method="POST",
-        )
-        with urllib.request.urlopen(req, timeout=10) as resp:
-            return resp.status in (200, 204)
-    except urllib.error.HTTPError as e:
-        # webhook URL（トークンを含む）は出力しない
-        print(f"Discord送信エラー: HTTP {e.code}", file=sys.stderr)
-        return False
-    except Exception as e:
-        print(f"Discord送信エラー: {type(e).__name__}", file=sys.stderr)
-        return False
+    """Discord に送る。実体は common/notify.py（GitHub Actions の中か --notify のときだけ送る。2026-11-29）"""
+    from common.notify import post_discord as _post
+    return _post(message)
 
 
 def main():
+    from common.notify import consume_notify_flag
+    consume_notify_flag()      # --notify（手元の実行でも Discord に送る）
     dry_run = "--dry-run" in sys.argv
     targets = [a for a in sys.argv[1:] if not a.startswith("--")]
 

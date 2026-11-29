@@ -612,16 +612,18 @@ def update_schedule(fred_api_key: str, days_ahead: int = 90):
 #  Discord リマインダー（変更なし）
 # ─────────────────────────────────────────────────────────────────
 def send_discord(message: str):
-    webhook_url = os.environ.get("DISCORD_WEB_HOOK", "")
-    if not webhook_url:
+    """Discord に送る。実体は common/notify.py（GitHub Actions の中か --notify のときだけ送る。2026-11-29）"""
+    from common.notify import notify_allowed, post_discord, skip_label
+    if not notify_allowed():
+        logger.info(f"Discord通知: {skip_label()}")
+        return
+    if not os.environ.get("DISCORD_WEB_HOOK", ""):
         logger.warning("DISCORD_WEB_HOOK not set. Skip notification.")
         return
-    try:
-        r = requests.post(webhook_url, json={"content": message}, timeout=10)
-        r.raise_for_status()
+    if post_discord(message):
         logger.info("Discord notification sent.")
-    except Exception as e:
-        logger.warning(f"Discord notification failed: {e}")
+    else:
+        logger.warning("Discord notification failed.")
 
 def remind_manual_indicators(target_date: date):
     schedule = load_schedule()
@@ -2888,6 +2890,8 @@ def default_target_date(now_utc: datetime) -> date:
 
 
 def main():
+    from common.notify import consume_notify_flag
+    consume_notify_flag()      # --notify（手元の実行でも Discord に送る）。付けなければ GitHub Actions の中だけ送る
     p = argparse.ArgumentParser(description="MACRO PULSE v6.0")
     p.add_argument("--test",            action="store_true")
     p.add_argument("--recalc",          action="store_true", help="Recalculate surprises")
