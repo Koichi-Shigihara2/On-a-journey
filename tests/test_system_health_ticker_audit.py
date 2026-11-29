@@ -220,3 +220,20 @@ class TestOverallBehavior:
         _patch_clean_defaults(monkeypatch, rows=rows, held=set(), monitor=set())
         sh.check_k_ticker_audit()
         assert rows == rows_copy
+
+
+class TestRetiredNotCounted:
+    """⑥retired・provisioning の銘柄は、monitor_tickers.yaml に無くても同期漏れに数えない（登録簿の定義 tickers._INVALID_STATUSES）。
+    cik_lookup.csv の行は消さない（2026-11-23 の14銘柄の抹消の後、毎日誤警告していた）"""
+
+    def test_retired_in_cik_lookup_only_is_not_a_sync_gap(self, monkeypatch):
+        rows = [_row("AAA"), _row("OLD", status="retired"), _row("NEW", status="provisioning")]
+        _patch_clean_defaults(monkeypatch, rows=rows, monitor={"AAA"})
+        label, ok, detail = sh.check_k_ticker_audit()
+        assert ok is True and detail == "該当なし（棚卸し正常）"
+
+    def test_active_in_cik_lookup_only_is_still_a_sync_gap(self, monkeypatch):
+        rows = [_row("AAA"), _row("BBB", status="active")]
+        _patch_clean_defaults(monkeypatch, rows=rows, monitor={"AAA"})
+        label, ok, detail = sh.check_k_ticker_audit()
+        assert ok is False and "cik_lookupのみ1件(BBB)" in detail

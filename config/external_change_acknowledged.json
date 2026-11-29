@@ -98,6 +98,20 @@
       "match": "2026-11-09",
       "acknowledged_date": "2026-11-16",
       "comment": "Yahooが2026-11-09の行で月の記号の無い限月「NIY.CME」を返した（前後の日はNIYZ26.CME）。終値60,935は翌日の前日終値と一致し値は正しい。NIY=Fは表示だけ（[[MARKETDATA-FUTURES-ROLL-1]]、docs/architecture/EXTERNAL_CHANGE_2026-11-15.md）"
+    },
+    {
+      "kind": "tag_switch",
+      "ticker": "COHR",
+      "match": "depreciation_and_amortization Depreciation+AmortizationOfIntangibleAssets→Depreciation",
+      "acknowledged_date": "2026-11-29",
+      "comment": "生のXBRLでは、最新の期（2026-09-30）の償却費がタグ AmortizationOfIntangibleAssets で出ておらず Depreciation だけ（77.7M）に見えるため0.55倍と検知された見かけ。Layer3のD&Aは132.9M（前の期126.0M・その前147.1M）で連続し、TTMも546.2M（前年同期538.5M）と連続している。切り替えの前後でLayer3・TTMの値が変わらないので理論株価・判定も変わらない（D&AはFCF推定の部品にしか入らず、COHRは推定を使っていない〈fcf_estimation.applied=false〉）。検証 2026-11-29（docs/architecture/DUPLICATE_RULES_AND_OLD_PATHS_2026-11-28.md §10）"
+    },
+    {
+      "kind": "tag_switch",
+      "ticker": "RCAT",
+      "match": "stock_based_compensation AllocatedShareBasedCompensationExpense→ShareBasedCompensation",
+      "acknowledged_date": "2026-11-29",
+      "comment": "どちらのタグも2026-09-30までの9か月累計が12,229,000で同じ値（切り替えで値は変わらない）。四半期の値は累計の差で、Q1 4.82M・Q2 5.04M・Q3 2.37M（0.47倍は実際の四半期の変化で、タグの違いではない）。TTM 15.5M＝Q4'25 3.31M＋Q1〜Q3 の合計と一致。SBCは最大EPS・RICEの表示だけで、理論株価・判定に入らない（FCF推定は使っていない）。検証 2026-11-29（docs/architecture/DUPLICATE_RULES_AND_OLD_PATHS_2026-11-28.md §10）"
     }
   ]
 }

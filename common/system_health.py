@@ -787,7 +787,10 @@ def check_k_ticker_audit() -> tuple[str, bool, str]:
     orphan_warnings = [msg for sev, cat, msg in reg_issues.all() if cat == "P4-CIKOrphan"]
 
     # ⑥
-    cik_set       = {r["ticker"] for r in rows}
+    # 登録簿で status が retired・provisioning の銘柄は、monitor_tickers.yaml から外れていて正しい（登録の側の定義 tickers._INVALID_STATUSES）。
+    # cik_lookup.csv の行は消さない（抹消の履歴）。2026-11-23 の14銘柄の抹消の後、毎日「cik_lookupのみ14件」を誤警告していた
+    cik_set       = {r["ticker"] for r in rows
+                     if r.get("status", "").strip().lower() not in _tickers_mod._INVALID_STATUSES}
     only_in_cik     = sorted(cik_set - monitor_set)
     only_in_monitor = sorted(monitor_set - cik_set)
 

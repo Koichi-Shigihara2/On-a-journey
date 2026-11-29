@@ -252,3 +252,31 @@ Koichi さんの決定: Python が画面のスコア推移の全日の系列を�
   - 年別の平均差は 1.1〜3.0pt（2004年が最小・2007年と2013年が最大）。原因は、前の画面の過去日が段の表と別の折れ点（lerp）を使っていたため。新しい線は常に今の段の表（STEP-RULES-1）。
 - **二重の規則**: 一覧の検出式で `recession_score`（景気後退リスクの点数の計算）が Python の1ファイルになり、MACRO PULSE の二重は 0。全体 7→6（残り: 1 Q4の逆算・2 提出日の選び方・4 TTM・7 upside のしきい値・8 β・WACC・9 FCFの基準の選び方）。
 - **System Health Check（03:50Z）の失敗**: 失敗した段は「Run System Health Check」。ジョブ内のチェックはすべて動き、Overall が ⚠️ WARNING（問題3件）のため、終了コードが重大度（⚠️→1）になって失敗と数えられる（`common/system_health.py` の終了コードは全項目の重大度の最大。2026-10-11 の SYSHEALTH-SEVERITY-MISMATCH-1 の設計）。11-23 から毎日 failure（11-22 までは success）。3件: [K] TickerAudit「⑥同期漏れ: cik_lookup のみ14件（BBAI・FCX・KULR…）」＝11-23 に UNIVERSE-REBALANCE-2026Q4-1 で `status=retired` にした14銘柄が monitor_tickers.yaml に無く cik_lookup.csv にある（`status=retired` を除外していない。想定された状態の誤警告）、[M] SecFreshness「SEC_LAG 14日超 CEG（20日）」（CEG の取り込みが遅れている。11-24 に15日で始まり、日ごとに増えている。原因は未調査）、[P] ExternalChange「8件検知（新しい件3）」（11-23 に RCAT の stock_based_compensation のタグの切り替えで始まり、11-25 に COHR が加わった。確認済み台帳に未登録）。直すのは報告の後。
+
+## 10. 2026-11-29（夜）System Health の3件と、6日間気づけなかった件
+
+System Health Check は 11-23 から毎日 failure（終了コード＝全体の重大度で、⚠️ が1つでもあれば 1）。11-29 の3件を1件ずつ調べた。
+
+### 10-1 [K] TickerAudit（直した）
+`status=retired`（と `provisioning`）の14銘柄は monitor_tickers.yaml に無くて正しいのに、cik_lookup.csv にあるため「⑥同期漏れ: cik_lookup のみ14件」を毎日出していた。登録簿の側の定義（`common/sec_data/tickers.py::_INVALID_STATUSES`）で retired・provisioning を除いて比べるようにした（cik_lookup.csv の行は消さない）。テスト `tests/test_system_health_ticker_audit.py::TestRetiredNotCounted` を2件足した（retired・provisioning は数えない／active の取りこぼしは今までどおり検知）。手元の実データで ✅ 該当なし。
+
+### 10-2 [M] CEG の SEC データの遅れ（読み取りだけ。直していない）
+- **EDGAR の申告**（submissions API、読み取り）: CEG（CIK 0001868275）の **10-Q（期末 2026-09-30）は 2026-11-09 に提出済み**（accn 0001868275-26-000119、XBRL あり〈isXBRL=1〉。同日に 8-K も提出）。手元の submissions.json も同じ。
+- **落ちている場所**: 取り込みの途中ではなく、**SEC の companyfacts API に、この申告の数値がまだ1件も入っていない**。companyfacts（CIK1868275）は提出日の最大が 2026-08-06・期末の最大が 2026-06-30 で、accn …-26-000119 の事実が0件。companyconcept（Revenues）も同じ。frames（CY2026Q3 の売上の2つのタグ。1,542社・2,183社）にも CEG が無い。SEC_Data_Update は submissions で提出を検知し、company_facts を取り直しても入っていないため `SEC_LAG`（case b「提出はあるが companyfacts に入っていない」）に分類している（`freshness.py` の設計どおり。直近の実行は 11-22 18:43 UTC success）。タグ・期の判定・取得の失敗は関係しない。
+- **他の銘柄**: 84銘柄の最新の 10-K/10-Q の提出日を live の submissions と手元の company_facts の最大 filed で比べると、手元より新しい提出があるのは CEG（11-09）と ADSK（10-Q 11-25 提出。11-22 の実行の後なので、提出から4日で通常の次の日曜の取り込み待ち）だけ。`_freshness.json`（11-22）も SEC_LAG は CEG の1件だけ。ESTC・INTU・RCAT（11-16〜20 提出）は REFRESHED で、提出から数日で反映された。**同じ原因で遅れている銘柄は他に無い**（CEG だけ20日）。
+- **理論株価・判定への影響**: CEG の TANUKI（`latest.json`、計算 2026-11-28）は Layer3 の最新が 2026-06-30 期（`fcf_ttm_end`）。理論株価 $28.06・割安度 −88.2%・判定 WATCH・funda 65・timing 40。画面には `earnings_pending`「最新の決算（11-09 発表）は未反映。次の取り込みは日曜」が出ている。9月期が入ると TTM が 2026-09-30 に進む。判定がどう変わるかは取り込み後でないと分からない。
+- 次の SEC_Data_Update は 11-29（日）の夜。SEC 側が反映すれば自動で解消する。反映されないまま続くなら、30日（11-09 + 30 = 12-09）で [M] が CRITICAL になる（`SEC_LAG_CRITICAL_DAYS`）。（読み取りには SEC の公開の API を、連絡先を含まない汎用のクライアント名で呼んだ。sec.gov の本体のページは 403。）
+
+### 10-3 [P] ExternalChange の新しい3件
+| 件 | 検知 | 確かめたこと | 影響 | 処置 |
+|---|---|---|---|---|
+| RCAT SBC のタグ切り替え（AllocatedShareBasedCompensationExpense→ShareBasedCompensation、0.47倍） | 期末 2026-09-30 | どちらのタグも9か月累計が 12,229,000 で同じ（切り替えで値は変わらない）。四半期は累計の差で Q1 4.82M・Q2 5.04M・Q3 2.37M。TTM 15.5M＝Q4'25 3.31M＋Q1〜Q3 と一致 | なし。SBC は最大EPS・RICE の表示だけで、理論株価・判定に入らない（FCF 推定は使っていない〈`fcf_estimation.applied=false`〉） | **台帳に登録**（理由つき） |
+| COHR D&A のタグ切り替え（Depreciation+AmortizationOfIntangibleAssets→Depreciation、0.55倍） | 期末 2026-09-30 | 生の XBRL で最新の期の償却費が Depreciation（77.7M）だけに見えた見かけ。Layer3 の D&A は 132.9M（前の期 126.0M・その前 147.1M）で連続、TTM 546.2M（前年同期 538.5M）も連続 | なし。切り替えの前後で Layer3・TTM の値は同じで、D&A は FCF 推定の部品にしか入らず COHR は推定を使っていない | **台帳に登録**（理由つき） |
+| CL=F の限月の欄（2026-11-24 が月の記号の無い「CL.NYM」。前後の日は CLF27.NYM） | 11-24 の日足 | 11-24 の行は `contract_close` が無い。`apply_same_contract_change` が「CLF27.NYM→CL.NYM」を乗り換えと見なし、`method=excluded`（前日比 None）にした | **あり（Market Pulse の1日分）**: 11-25 06:33 JST のエントリで WTI原油が「限月乗り換え日」として段階1・2 の判定から外れた（raw の前日比 +1.65%）。翌日の 11-26 のエントリは同一限月の前日比 +1.99%（raw は +2.55%）を出した。TANUKI・HypeCore には無関係（CL=F は Market Pulse だけ） | **台帳に登録しない**。一覧で報告（直すのは報告の後） |
+
+台帳 `config/external_change_acknowledged.json` は 14→16件（RCAT・COHR）。[P] は「新しい件1」（CL=F）が残る。
+
+### 10-4 6日間気づけなかった件（事故として）
+- **通知はされていた**: System Health は毎回 Discord に1行を送っている（実行ログに「Discord通知: 送信完了」。11-22〜11-29 の全回で確認）。内容は `🟡 System Health 日付: WARNING | SEC✅ … TickerAudit⚠️… SecFresh⚠️… ExtChange⚠️…`（`build_one_line`）。送り先は secret `DISCORD_WEB_HOOK` の指す1つのチャンネルで、実際の画面・届いた時刻はこちらからは見えない。ワークフローの定時は JST 08:30 だが、GitHub の schedule が遅れて実際の実行は 12:50〜16:00 JST ごろ（11-29 は 03:50 UTC＝12:50 JST）。
+- **なぜ気づけなかったか**（見立て）: ①🟡（WARNING）で🔴（CRITICAL）ではなく、毎日ほぼ同じ文面（3件）で、新しい問題か続いている問題かが区別できない。②GitHub 上は11-23から毎日 failure だが、終了コードが「⚠️ が1つでもあれば 1」の設計（SYSHEALTH-SEVERITY-MISMATCH-1）のため、問題が小さくても「失敗」と数えられ、失敗が日常になった（11-22 までは success）。③[K] は誤警告（14銘柄の抹消の後の想定された状態）、[M] は SEC 側の反映待ち、[P] は台帳への登録待ちと、どれも「すぐ直す物」ではなく、誰も直さないまま続いた。
+- **通知の経路の案**（実装はしていない。決めてほしい）: (a) 継続日数を持つ（前日の結果を `_health_history.json` に残し、「⚠️ 3件（6日連続）」と出す。新しい件は 🆕 を付ける）。(b) ⚠️ が3日続いたら全体を 🔴 に上げる（誰も直していない問題の昇格）。(c) 終了コードは 🔴 だけ 1 にし、⚠️ は 0（job success）にする。GitHub の失敗は本当の失敗の時だけ鳴る。(d) 失敗の通知（GitHub の Actions の失敗メール・Discord）の宛先と、確認の担当・期限を決める（[K]・[M]・[P] は「台帳に登録するか、直すか」を期限つきでBACKLOGに）。
