@@ -633,7 +633,7 @@
     },
     {
      "file": "common/sec_data/update_notify.py",
-     "line": 82,
+     "line": 84,
      "func": "main",
      "how": "保存済みファイル",
      "via": "common/sec_data/update_notify.py::load_result",
@@ -641,7 +641,7 @@
     },
     {
      "file": "common/sec_data/update_notify.py",
-     "line": 95,
+     "line": 98,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "common/sec_data/update_notify.py::load_result",
@@ -716,15 +716,15 @@
    "top_keys": [
     {
      "key": "counts",
-     "reader_files": 3
-    },
-    {
-     "key": "generated_at",
      "reader_files": 4
     },
     {
-     "key": "tickers",
+     "key": "generated_at",
      "reader_files": 5
+    },
+    {
+     "key": "tickers",
+     "reader_files": 6
     }
    ],
    "readers": [
@@ -770,7 +770,7 @@
     },
     {
      "file": "common/system_health.py",
-     "line": 888,
+     "line": 891,
      "func": "_check_m",
      "how": "保存済みファイル",
      "via": "common/sec_data/freshness.py::load",
@@ -778,7 +778,7 @@
     },
     {
      "file": "common/system_health.py",
-     "line": 1362,
+     "line": 1396,
      "func": "main",
      "how": "保存済みファイル",
      "via": "common/sec_data/freshness.py::load",
@@ -786,7 +786,7 @@
     },
     {
      "file": "common/system_health.py",
-     "line": 1448,
+     "line": 1500,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "common/sec_data/freshness.py::load",
@@ -796,6 +796,14 @@
      "file": "tests/test_check41_registration_ng.py",
      "line": 89,
      "func": "test_run_checks_passes_registration_mode",
+     "how": "保存済みファイル",
+     "via": "common/sec_data/freshness.py::load",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_health_history.py",
+     "line": 194,
+     "func": "test_check_m_reports_its_targets_per_ticker",
      "how": "保存済みファイル",
      "via": "common/sec_data/freshness.py::load",
      "type": "テスト"
@@ -923,7 +931,7 @@
     {
      "file": "tests/test_sec_freshness.py",
      "line": 505,
-     "func": "test_main_exits_two_when_m_is_critical",
+     "func": "test_main_exits_one_when_m_is_critical",
      "how": "保存済みファイル",
      "via": "common/sec_data/freshness.py::load",
      "type": "テスト"
@@ -1019,7 +1027,7 @@
     {
      "file": "tests/test_system_health_workflow_monitor.py",
      "line": 306,
-     "func": "test_main_warning_only_j_exits_one",
+     "func": "test_main_warning_only_j_exits_zero",
      "how": "保存済みファイル",
      "via": "common/sec_data/freshness.py::load",
      "type": "テスト"
@@ -1047,7 +1055,7 @@
    "definitions": [],
    "decision_effect": [],
    "reader_count": 3,
-   "reader_count_test": 5,
+   "reader_count_test": 6,
    "reader_count_compute": 0,
    "group": "2件以上",
    "note": "銘柄ごとのSECデータの新しさ（REFRESHED・SEC_LAG・FAILED等）",
@@ -1126,7 +1134,7 @@
     },
     {
      "file": "common/system_health.py",
-     "line": 1091,
+     "line": 1108,
      "func": "_check_p",
      "how": "保存済みファイル",
      "via": "common/sec_data/source_watch.py::load",
@@ -3538,8 +3546,8 @@
    "launched_by": [
     ".github/workflows/SEC_Data_Update.yml"
    ],
-   "files_tracked": 1924,
-   "top_keys_sampled_files": 1924,
+   "files_tracked": 1925,
+   "top_keys_sampled_files": 1925,
    "top_keys": [
     {
      "key": "accn",
@@ -4187,8 +4195,8 @@
    "launched_by": [
     ".github/workflows/SEC_Data_Update.yml"
    ],
-   "files_tracked": 1924,
-   "top_keys_sampled_files": 1924,
+   "files_tracked": 1925,
+   "top_keys_sampled_files": 1925,
    "top_keys": [
     {
      "key": "accn",
@@ -4821,7 +4829,7 @@
     },
     {
      "file": "common/sec_data/audit.py",
-     "line": 405,
+     "line": 382,
      "func": "main",
      "how": "保存済みファイル",
      "via": "common/sec_data/audit.py::audit_ticker",
@@ -4829,7 +4837,7 @@
     },
     {
      "file": "common/sec_data/audit.py",
-     "line": 513,
+     "line": 491,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "common/sec_data/audit.py::audit_ticker",
@@ -5357,7 +5365,7 @@
     },
     {
      "file": "common/system_health.py",
-     "line": 1349,
+     "line": 1383,
      "func": "main",
      "how": "保存済みファイル",
      "via": "common/sec_data/audit.py::audit_ticker",
@@ -5365,7 +5373,7 @@
     },
     {
      "file": "common/system_health.py",
-     "line": 1360,
+     "line": 1394,
      "func": "main",
      "how": "保存済みファイル",
      "via": "common/sec_data/registration_validator.py::check_p4_orphan_configs",
@@ -5373,7 +5381,7 @@
     },
     {
      "file": "common/system_health.py",
-     "line": 1448,
+     "line": 1500,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "common/sec_data/registration_validator.py::check_p4_orphan_configs",
@@ -5765,7 +5773,7 @@
     },
     {
      "file": "tests/test_common_path_guard.py",
-     "line": 137,
+     "line": 136,
      "func": "test_rotce_partial_run_keeps_other_rows",
      "how": "保存済みファイル",
      "via": "common/sec_data/layer3_builder.py::load_company_facts",
@@ -5773,7 +5781,7 @@
     },
     {
      "file": "tests/test_common_path_guard.py",
-     "line": 140,
+     "line": 139,
      "func": "test_rotce_partial_run_keeps_other_rows",
      "how": "保存済みファイル",
      "via": "common/sec_data/layer3_builder.py::load_company_facts",
@@ -5781,7 +5789,7 @@
     },
     {
      "file": "tests/test_common_path_guard.py",
-     "line": 152,
+     "line": 151,
      "func": "test_rotce_full_run_rewrites_summary",
      "how": "保存済みファイル",
      "via": "common/sec_data/layer3_builder.py::load_company_facts",
@@ -5789,7 +5797,7 @@
     },
     {
      "file": "tests/test_common_path_guard.py",
-     "line": 153,
+     "line": 152,
      "func": "test_rotce_full_run_rewrites_summary",
      "how": "保存済みファイル",
      "via": "common/sec_data/layer3_builder.py::load_company_facts",
@@ -5973,7 +5981,7 @@
     },
     {
      "file": "tests/test_discord_user_agent.py",
-     "line": 96,
+     "line": 99,
      "func": "_run_audit_main",
      "how": "保存済みファイル",
      "via": "common/sec_data/audit.py::audit_ticker",
@@ -6606,7 +6614,7 @@
     {
      "file": "tests/test_sec_freshness.py",
      "line": 505,
-     "func": "test_main_exits_two_when_m_is_critical",
+     "func": "test_main_exits_one_when_m_is_critical",
      "how": "保存済みファイル",
      "via": "common/sec_data/registration_validator.py::check_p4_orphan_configs",
      "type": "テスト"
@@ -6900,6 +6908,22 @@
      "type": "テスト"
     },
     {
+     "file": "tests/test_system_health_ticker_audit.py",
+     "line": 232,
+     "func": "TestRetiredNotCounted.test_retired_in_cik_lookup_only_is_not_a_sync_gap",
+     "how": "保存済みファイル",
+     "via": "common/sec_data/registration_validator.py::check_p4_orphan_configs",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_system_health_ticker_audit.py",
+     "line": 238,
+     "func": "TestRetiredNotCounted.test_active_in_cik_lookup_only_is_still_a_sync_gap",
+     "how": "保存済みファイル",
+     "via": "common/sec_data/registration_validator.py::check_p4_orphan_configs",
+     "type": "テスト"
+    },
+    {
      "file": "tests/test_system_health_workflow_monitor.py",
      "line": 298,
      "func": "test_main_one_line_shows_j_and_k_in_full",
@@ -6910,7 +6934,7 @@
     {
      "file": "tests/test_system_health_workflow_monitor.py",
      "line": 306,
-     "func": "test_main_warning_only_j_exits_one",
+     "func": "test_main_warning_only_j_exits_zero",
      "how": "保存済みファイル",
      "via": "common/sec_data/registration_validator.py::check_p4_orphan_configs",
      "type": "テスト"
@@ -7083,8 +7107,8 @@
    "launched_by": [
     ".github/workflows/SEC_Data_Update.yml"
    ],
-   "files_tracked": 2986,
-   "top_keys_sampled_files": 2986,
+   "files_tracked": 2987,
+   "top_keys_sampled_files": 2987,
    "top_keys": [
     {
      "key": "bs",
@@ -10897,7 +10921,7 @@
     },
     {
      "file": "common/sec_data/audit.py",
-     "line": 405,
+     "line": 382,
      "func": "main",
      "how": "保存済みファイル",
      "via": "common/sec_data/audit.py::audit_ticker",
@@ -10905,7 +10929,7 @@
     },
     {
      "file": "common/sec_data/audit.py",
-     "line": 513,
+     "line": 491,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "common/sec_data/audit.py::audit_ticker",
@@ -11161,7 +11185,7 @@
     },
     {
      "file": "common/system_health.py",
-     "line": 1349,
+     "line": 1383,
      "func": "main",
      "how": "保存済みファイル",
      "via": "common/sec_data/audit.py::audit_ticker",
@@ -11513,7 +11537,7 @@
     },
     {
      "file": "tests/test_discord_user_agent.py",
-     "line": 96,
+     "line": 99,
      "func": "_run_audit_main",
      "how": "保存済みファイル",
      "via": "common/sec_data/audit.py::audit_ticker",
@@ -12622,7 +12646,7 @@
     },
     {
      "file": "common/system_health.py",
-     "line": 1356,
+     "line": 1390,
      "func": "main",
      "how": "保存済みファイル",
      "via": "common/sec_data/tickers.py::_load",
@@ -12630,7 +12654,7 @@
     },
     {
      "file": "common/system_health.py",
-     "line": 1360,
+     "line": 1394,
      "func": "main",
      "how": "保存済みファイル",
      "via": "common/sec_data/registration_validator.py::check_p4_orphan_configs",
@@ -12638,7 +12662,7 @@
     },
     {
      "file": "common/system_health.py",
-     "line": 1448,
+     "line": 1500,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "common/sec_data/registration_validator.py::check_p4_orphan_configs",
@@ -13447,7 +13471,7 @@
     {
      "file": "tests/test_sec_freshness.py",
      "line": 505,
-     "func": "test_main_exits_two_when_m_is_critical",
+     "func": "test_main_exits_one_when_m_is_critical",
      "how": "保存済みファイル",
      "via": "common/sec_data/registration_validator.py::check_p4_orphan_configs",
      "type": "テスト"
@@ -13597,6 +13621,22 @@
      "type": "テスト"
     },
     {
+     "file": "tests/test_system_health_ticker_audit.py",
+     "line": 232,
+     "func": "TestRetiredNotCounted.test_retired_in_cik_lookup_only_is_not_a_sync_gap",
+     "how": "保存済みファイル",
+     "via": "common/sec_data/registration_validator.py::check_p4_orphan_configs",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_system_health_ticker_audit.py",
+     "line": 238,
+     "func": "TestRetiredNotCounted.test_active_in_cik_lookup_only_is_still_a_sync_gap",
+     "how": "保存済みファイル",
+     "via": "common/sec_data/registration_validator.py::check_p4_orphan_configs",
+     "type": "テスト"
+    },
+    {
      "file": "tests/test_system_health_workflow_monitor.py",
      "line": 298,
      "func": "test_main_one_line_shows_j_and_k_in_full",
@@ -13607,7 +13647,7 @@
     {
      "file": "tests/test_system_health_workflow_monitor.py",
      "line": 306,
-     "func": "test_main_warning_only_j_exits_one",
+     "func": "test_main_warning_only_j_exits_zero",
      "how": "保存済みファイル",
      "via": "common/sec_data/registration_validator.py::check_p4_orphan_configs",
      "type": "テスト"
@@ -13977,7 +14017,7 @@
     {
      "file": "common/sec_data/audit.py",
      "func": "main",
-     "line": 485
+     "line": 463
     },
     {
      "file": "common/sec_data/rollback_failed.py",
@@ -14015,44 +14055,6 @@
    "reader_count_compute": 0,
    "group": "人が見る",
    "note": "GitHub Actionsの実行の画面に出す要約（人が見る）",
-   "decision": "残す（2026-10-20）"
-  },
-  {
-   "path": "Discord（DISCORD_WEB_HOOK）",
-   "kind": "通知",
-   "writers": [
-    {
-     "file": "common/sec_data/audit.py",
-     "func": "post_discord",
-     "line": 310
-    }
-   ],
-   "writers_outside_layer": [],
-   "launched_by": [
-    ".github/workflows/SEC_Data_Audit.yml",
-    ".github/workflows/SEC_Data_Update.yml",
-    ".github/workflows/System_Health.yml"
-   ],
-   "files_tracked": null,
-   "top_keys": [],
-   "readers": [
-    {
-     "file": "（人）",
-     "line": 0,
-     "type": "人",
-     "how": "画面・通知を見る",
-     "via": ""
-    }
-   ],
-   "readers_compute": [],
-   "screens": [],
-   "definitions": [],
-   "decision_effect": [],
-   "reader_count": 1,
-   "reader_count_test": 0,
-   "reader_count_compute": 0,
-   "group": "人が見る",
-   "note": "SECデータの監査の結果のDiscordへの通知",
    "decision": "残す（2026-10-20）"
   }
  ],
@@ -14317,7 +14319,7 @@
    "dir": "browser_checks",
    "file": "browser_checks/check_macro_pulse.py",
    "decision": "残す（2026-10-20）",
-   "lines": 1365,
+   "lines": 1310,
    "workflows": [],
    "code": [],
    "same_dir": [],
@@ -14369,17 +14371,6 @@
    "same_dir": [],
    "tests": [],
    "found_by": "どこからも呼ばれない"
-  },
-  {
-   "dir": "common/sec_data",
-   "file": "common/sec_data/newfield_q4_cutoff_check.py",
-   "decision": "残す（2026-10-20）",
-   "lines": 0,
-   "workflows": [],
-   "code": [],
-   "same_dir": [],
-   "tests": [],
-   "found_by": "どこからも呼ばれない"
   }
  ],
  "non_production_scanned": [
@@ -14421,7 +14412,7 @@
    "dir": "browser_checks",
    "file": "browser_checks/check_macro_pulse.py",
    "decision": "残す（2026-10-20）",
-   "lines": 1365,
+   "lines": 1310,
    "workflows": [],
    "code": [],
    "same_dir": [],
@@ -14485,7 +14476,7 @@
    "dir": "common/sec_data",
    "file": "common/sec_data/audit.py",
    "decision": "残す（2026-10-20）",
-   "lines": 513,
+   "lines": 491,
    "workflows": [
     ".github/workflows/SEC_Data_Audit.yml"
    ],
@@ -14500,6 +14491,7 @@
     "tests/test_audit_market_data_switch.py",
     "tests/test_audit_nul_check.py",
     "tests/test_discord_user_agent.py",
+    "tests/test_notify.py",
     "tests/test_sec_update_ticker_failure.py",
     "tests/test_ttm_flow_key_names.py"
    ]
@@ -14735,6 +14727,7 @@
     "common/sec_data/update.py"
    ],
    "tests": [
+    "tests/test_freshness_stale_period.py",
     "tests/test_output_inventory_check.py",
     "tests/test_sec_freshness.py",
     "tests/test_sec_update_ticker_failure.py"
@@ -14807,16 +14800,6 @@
     "tests/test_sec_retag_reconcile.py",
     "tests/test_tangible_equity_tags.py"
    ]
-  },
-  {
-   "dir": "common/sec_data",
-   "file": "common/sec_data/newfield_q4_cutoff_check.py",
-   "decision": "残す（2026-10-20）",
-   "lines": 0,
-   "workflows": [],
-   "code": [],
-   "same_dir": [],
-   "tests": []
   },
   {
    "dir": "common/sec_data",
@@ -15306,7 +15289,7 @@
    "dir": "common/sec_data",
    "file": "common/sec_data/update_notify.py",
    "decision": "残す（2026-10-20）",
-   "lines": 95,
+   "lines": 98,
    "workflows": [
     ".github/workflows/SEC_Data_Update.yml"
    ],
@@ -15439,7 +15422,7 @@
   }
  ],
  "stop_condition": {
-  "outputs": 24,
+  "outputs": 23,
   "outputs_with_writer_outside_layer": [],
   "unresolved_write_sites": [
    {
@@ -15485,7 +15468,7 @@
     "text": "tk = sys.argv[1:] or sorted(os.path.basename(x) for x in glob.glob(\"common/sec_data/data/*\") if glob.glob(x + \"/annual_*"
    }
   ],
-  "ratio_writer": 0.04,
+  "ratio_writer": 0.042,
   "ratio_reader": 0.031,
   "threshold": 0.1,
   "hit": false

@@ -16,7 +16,7 @@ HEAD `4f9723d2a9`。コードは変えていない。数え方は `PROJECT_STATU
 | 4 | TTM（直近4四半期の合計） | `common/sec_data/ttm_calculator.py:242`（`calc_ttm_series`）／`src/value/adjusted_eps_analyzer/pipeline.py:402`（`calculate_ttm`）／`src/value/hypecore/hypecore.py:293`（`rolling(4).sum()`） | `ttm_calculator.py` | **なし** | 中 | 効く（HypeCore stage・EPS） |
 | 5 | 会計年度・会計年度末 | `parser.py:455,464`／`utils.py:112,293,368`（`determine_fiscal_year`）／`src/tail/edgar_rss_monitor.py:137` | `utils.py` | PARSER-LAYER3（parser 側）。TAIL 側は**なし** | 小 | 効く（期の割り当て） |
 | 6 | 期の名前（四半期ラベル） | `edgar_rss_monitor.py:375`／`src/tail/xbrl_segment_fetcher.py:180`／`tanuki_valuation/calculator/segment_growth_xbrl.py:144` | 共通の1関数を新設して3か所が呼ぶ | **なし** | 小 | TAIL は表示のみ。TANUKI のセグメント成長は効く可能性（未確認） |
-| 7 | 理論株価の割安・割高のしきい値（upside） | `tanuki_valuation/pipeline.py:590-594`（30/10/0）／`docs/value-monitor/tanuki_score`・`tanuki_valuation/index.html`・`stock.html`・`docs/portfolio/index.html`（JS の写し） | pipeline が段の名前を出力に書き、画面は読むだけ | **なし**（pipeline のコメントに ARCH-SCORE-SYNC-1 が出るが BACKLOG には無い） | 中 | 効く（判定・BUY のゲート） |
+| 7 **済 2026-11-30** | 理論株価の割安・割高のしきい値（upside） | `tanuki_valuation/pipeline.py:590-594`（30/10/0）／`docs/value-monitor/tanuki_score`・`tanuki_valuation/index.html`・`stock.html`・`docs/portfolio/index.html`（JS の写し） | pipeline が段の名前を出力に書き、画面は読むだけ | **なし**（pipeline のコメントに ARCH-SCORE-SYNC-1 が出るが BACKLOG には無い） | 中 | 効く（判定・BUY のゲート） |
 | 8 | β・WACC | `beta_fetcher.py:110`（`calc_capped_beta`）／`calculator/wacc.py:47,54`／`data_fetcher.py:1194`（`_determine_beta`） | `wacc.py` と `beta_fetcher.py` を入口にし `data_fetcher` の判断を移す | **なし** | 中 | 効く（IV） |
 | 9 | FCF の基準の選び方・フォールバック | `common/sec_data/reader.py:295`（`get_fcf_5yr_avg`）／`calculator/adjustments.py:199`（`determine_fcf_base`）／`data_fetcher.py:126,1178` | FCF-DEFINITION で作った `common/sec_data/fcf.py` に「基準の選び方」まで寄せる | 定義は済（FCF-DEFINITION-SINGLE-SOURCE-1）。**選び方は BACKLOG なし** | 中 | 効く（IV） |
 | 10 | JSON の書き込み（一時ファイル→置き換え） | `common/macro_data/fetcher.py:71`／`common/market_data/fetcher.py:175`（`_atomic_write_json`） | 共通の1関数（新設案）。ほかの `os.replace` 3か所も同時に点検 | **なし** | 小 | 効かない |
@@ -41,7 +41,7 @@ Python 全体の差は追加 85・削除 3・変更 95 ファイル（うち本�
 | C 定義v2の並行計算 | +361 | `stage_v2`（旧 stage と並行して持つ設計） |
 | D 守り・監視 | +1,420 | `split_reconcile` 264・`system_health` +213・`source_watch` 176・`earnings_pending` 148・`fomc_calendar` 130・`futures_roll` 127・`estimates_history` 114・`value_freshness` 102・`external_watch` 76 ほか |
 | E 機能 | +223 | `reverse_growth` 81・`handset_growth` 78・`guidance_gap` 64 |
-| F 試算・移行の道具 | +886 | `tools/sim` 722（`sim.py` 260・`val_guard_proto` 172・`parser_vs_l3` 139 ほか）・`scripts/migrate_*` 164 |
+| F 試算・移行の道具 | +886 | `tools/sim` 722（`sim.py` 260・`val_guard_proto` 172・`parser_vs_l3` 139 ほか）・`scripts/migrate_*` 164 〔削除済み 2026-11-29（この文書を書いた 11-28 の時点では存在した）〕 |
 | G 一覧の道具 | +218 | `scripts/inventory` |
 | H その他 | +894 | `market_pulse` +181・`macro_data` +130・`tanuki_valuation` +158・`market_data/fetcher` +134 ほか |
 
@@ -57,7 +57,7 @@ Python 全体の差は追加 85・削除 3・変更 95 ファイル（うち本�
 | `extract_key_facts.py`（EPS。独自の Q4・提出日。`get_diluted_shares_from_facts` 42行は**どこからも呼ばれない**） | `q4_implied.py`・`fact_selection.py` | 本体は呼ばれている | 規則1・2 の実装と一緒 |
 | `tools/sim/parser_l3/val_guard_proto.py`（172行。削除済み） | `common/sec_data/val_guard.py`（131行、本番に入り済み） | 呼ばれていない | **今すぐ消せる**（試作） |
 | `tools/sim/parser_l3/parser_overlay.py`・`parser_redirect.py`・`parser_vs_l3.py`（計197行） | 段2a の試算の道具 | `parser_vs_l3` 以外は参照なし | 段2a の公開・確認の後 |
-| `scripts/migrate_market_data_latest.py`（87行）・`migrate_market_data_comments_history.py`（77行） | 1回限りの移行 | latest は参照なし／comments_history は参照元あり（未確認） | 移行が済んでいるか確認してから |
+| `scripts/migrate_market_data_latest.py`（87行）・`migrate_market_data_comments_history.py`（77行） | 1回限りの移行 | latest は参照なし／comments_history は参照元あり（未確認） | 移行が済んでいるか確認してから 〔削除済み 2026-11-29（この文書を書いた 11-28 の時点では存在した）〕 |
 | `common/market_data/calendar_universe.py::us_federal_business_days_add`（11行） | R-E1 の整理後の `nyse_trading_days_add` ほか | 本番からは呼ばれない（テストだけ） | 小 |
 | 旧 stage（HypeCore の定義v1） | `stage_v2`（361行） | 両方呼ばれる（並行は設計） | STAGE-V2-ROLLOUT-1 で切り替えた後 |
 | 業種の別の対応表 | `sector_master` | `sector_classifier_v2` は −53 行済み。ほかに残る表があるかは**未確認** | 点検が先 |
@@ -67,7 +67,7 @@ Python 全体の差は追加 85・削除 3・変更 95 ファイル（うち本�
 非テストのコードからの参照が名前の出現数で0〜1のもの。**文字列・`getattr`・表で呼ぶものは拾えず、偽陽性がある**（特に `system_health.py` の `check_*`。`check_j_workflow_runs` はテストが4回呼ぶ）。消す前に1つずつ grep で確かめる。
 
 - 関数・クラス 22件・210行: `src/tail/prediction_tracker.py::format_for_prompt` 51行、`extract_key_facts.py::get_diluted_shares_from_facts` 42行、`common/yfinance_utils.py::safe_yf_history` 18行（テスト4）、`src/value/stonks_silo/fetcher.py::available_tickers`、`common/sec_data/tickers.py::get_tickers_by_flag` 13行、`common/sec_data/fetcher.py::needs_quarterly_update`・`update_quarterly_run_state`、`quarterly_review_generator.py::_lookup_layer2_value`・`_calc_yoy_text_stage2`、`core_calculator.py::create_calculator`、`src/subport/day_trade/backtest.py::fetch_spy_qqq`、`browser_checks/market_pulse_elements.py::fmt_md・signed`、`collect_and_send.py::calc_hindenburg_active`（テスト5）、`value_freshness.py::stale_names`・`step_rules.py::check_table`（新規。テストだけ）、`system_health.py::check_m/n/o/p…`（偽陽性の疑いが強い）。
-- ファイル 9件: `common/sec_data/newfield_q4_cutoff_check.py`（217行、一度きりの検査）、`scripts/migrate_market_data_latest.py`、`tools/sim` 4ファイル（273行）、`browser_checks` 2ファイル（手で動かす検査。`NON_PRODUCTION_DIRS` なので対象外にしてよい）、`src/subport/fg_level2_extended.py`（390行、AutoTrade の別系統。**本件の対象外**として触らない）。
+- ファイル 9件: `common/sec_data/newfield_q4_cutoff_check.py`（217行、一度きりの検査）、`scripts/migrate_market_data_latest.py`、`tools/sim` 4ファイル（273行）、`browser_checks` 2ファイル（手で動かす検査。`NON_PRODUCTION_DIRS` なので対象外にしてよい）、`src/subport/fg_level2_extended.py`（390行、AutoTrade の別系統。**本件の対象外**として触らない）。〔削除済み 2026-11-29（この文書を書いた 11-28 の時点では存在した）〕
 - 合計の見込み: **本番側で消せる見込みは確認後に最大 約700行（デッドコード関数 約200＋ `newfield_q4_cutoff_check` 217＋ tools/sim・migrate 約400 を重複を除いて）**。ただし +7,616 のうち大きいのは使われている新経路なので、デッドコードの削除だけでは戻らない。
 
 ## 3. 二重を0にし、古い経路を消す順番の案
@@ -145,8 +145,8 @@ Python 全体の差は追加 85・削除 3・変更 95 ファイル（うち本�
 - `common/system_health.py::check_j_workflow_runs`（テスト4）・`common/yfinance_utils.py::safe_yf_history`（テスト4）・`src/market/market_pulse/collect_and_send.py::calc_hindenburg_active`（テスト5）・`common/market_data/calendar_universe.py::us_federal_business_days_add`（テスト3）・`common/step_rules.py::check_table`（新しい。テスト1）・`common/value_freshness.py::stale_names`（新しい。テスト1）
 
 **C. ファイル**
-- `common/sec_data/newfield_q4_cutoff_check.py`（217行。`python -m` で手で動かす一度きりの検査。参照なし）→ 消してよい候補
-- `scripts/migrate_market_data_latest.py`・`scripts/migrate_market_data_comments_history.py`（移行の道具。`tests/test_market_pulse_latest.py`・`tests/test_market_data_comments_history.py` が読む。`collect_and_send.py` のコメントも触れる）→ **移行が済んだかを確かめてから、テストと一緒に**
+- `common/sec_data/newfield_q4_cutoff_check.py`（217行。`python -m` で手で動かす一度きりの検査。参照なし）→ 消してよい候補〔削除済み 2026-11-29（この文書を書いた 11-28 の時点では存在した）〕
+- `scripts/migrate_market_data_latest.py`・`scripts/migrate_market_data_comments_history.py`（移行の道具。`tests/test_market_pulse_latest.py`・`tests/test_market_data_comments_history.py` が読む。`collect_and_send.py` のコメントも触れる）→ **移行が済んだかを確かめてから、テストと一緒に**〔削除済み 2026-11-29（この文書を書いた 11-28 の時点では存在した）〕
 - `tools/sim/parser_l3/parser_overlay.py`・`parser_redirect.py`・`parser_vs_l3.py`（`quarterly_bs.py` の説明文が `parser_vs_l3.py` に触れるだけ）→ 段2a の確認の後
 - `tools/sim/regen_derived.py`・`revert_noise.py`・`sim.py`（手で動かす試算の道具。計算方法の変更の手順で使う）→ **残す**
 - `src/subport/fg_level2_extended.py`（390行）→ 別系統（AutoTrade）。**この EPIC の対象外**
@@ -180,7 +180,7 @@ A は22件のうち関数16件・約150行（`signed`・`fmt_md` を含む）。
 
 ### 6-3 デッドコードの削除（5-3 の A と B のうち、parser・MACRO PULSE に関係しないもの）
 - 関数19件（約190行）: 5-3 の A の16件（`fmt_md`・`signed`・`needs_quarterly_update`・`update_quarterly_run_state`・`get_tickers_by_flag`・`check_m/n/o/p`・`fetch_spy_qqq`・`format_for_prompt`・`_calc_yoy_text_stage2`・`_lookup_layer2_value`・`get_diluted_shares_from_facts`・`available_tickers`・`create_calculator`）＋ B のうち `check_j_workflow_runs`（テストは本体の `_check_j` を直接呼ぶ形に）・`safe_yf_history`（テスト3件も削除）・`calc_hindenburg_active`（テスト4件のクラスも削除）。
-- ファイル: `common/sec_data/newfield_q4_cutoff_check.py`（217行）。
+- ファイル: `common/sec_data/newfield_q4_cutoff_check.py`（217行）。〔削除済み 2026-11-29（この文書を書いた 11-28 の時点では存在した）〕
 - 残した: `us_federal_business_days_add`・`step_rules.check_table`・`value_freshness.stale_names`（MACRO PULSE の入力・共通部品。手順55c の後）、`migrate_market_data_latest.py`・`migrate_market_data_comments_history.py`（移行は済んでいて `--check` が0件。ただし MARKETPULSE-REVIEW-EPIC-1 の確認〔手順55c〕とテストが絡むので、手順55c の後に）、`tools/sim/parser_l3` の3本（段2a の確認の後）。
 
 ### 6-4 今日の終業の数（11-28 の最終）
@@ -296,7 +296,7 @@ System Health Check は 11-23 から毎日 failure（終了コード＝全体の
 
 ### 11-2 CL=F の限月の誤判定（[P] の CL=F の件を閉じた）
 - **判定**（`collect_and_send.py::apply_same_contract_change`）: 限月の欄に月の記号が無い値（「CL.NYM」）は乗り換えと判定せず、前日の限月のままとして扱い、印 `contract_unverified` を付ける（値・前日比は変えない）。前日の欄が月の記号の無い値のときは、さらに前の行（直近8件）にさかのぼって月の記号のある直近の限月と比べる（本当の乗り換えは検知し続ける）。テスト3件。11-25 のエントリ（`market_data.json`）は過去の記録なので書き換えていない。
-- **11-24 の行**（`common/market_data/daily/CL=F.json`）: `contract` を `CL.NYM`→`CLF27.NYM` に、`contract_close`＝82.05・`contract_prev_date`＝2026-11-23・`contract_prev_close`＝80.17 を足した（`correct_daily_rows`、reason=`manual`、`_corrections` に前の値と理由を記録）。根拠: Yahoo の今の値（`CLF27.NYM` の日足: 11-23＝80.17・11-24＝82.05〔CL=F の同じ日の終値と一致〕・11-25＝83.68）と、前後の行の限月（11-23・11-25 とも `CLF27.NYM`）。値（open・high・low・close・volume）は変えていない。
+- **11-24 の行**（`daily/` の CL=F のファイル）: `contract` を `CL.NYM`→`CLF27.NYM` に、`contract_close`＝82.05・`contract_prev_date`＝2026-11-23・`contract_prev_close`＝80.17 を足した（`correct_daily_rows`、reason=`manual`、`_corrections` に前の値と理由を記録）。根拠: Yahoo の今の値（`CLF27.NYM` の日足: 11-23＝80.17・11-24＝82.05〔CL=F の同じ日の終値と一致〕・11-25＝83.68）と、前後の行の限月（11-23・11-25 とも `CLF27.NYM`）。値（open・high・low・close・volume）は変えていない。
 - **ほかの先物（限月を記録し始めた日以降〔CL=F・GC=F は 2026-09-29、ES=F・NQ=F・NIY=F は 10-01〕の全期間で、月の記号の無い限月の行を数えた）**: CL=F 1行（11-24〔直した〕）、ES=F 1行（10-30「ES.CME」）、NQ=F 1行（10-30「NQ.CME」）、GC=F 0行、NIY=F 0行（台帳にあった 11-09 の「NIY.CME」は今は月の記号つきで 0行）。ES=F・NQ=F の2行は確認済みの台帳にあり、Market Pulse が限月を扱うのは CL=F・GC=F だけで影響は無い。同じ形で直すかは決めてほしい（直す場合は Yahoo の `ESZ26.CME`・`NQZ26.CME` の10-30 の終値で確かめてから）。
 - [P] ExternalChange は「8件検知（確認済み7・新しい件0）」になり、CL=F の件が閉じた。
 

@@ -547,7 +547,7 @@ function renderDetailTable() {
     const netDebt             = tk?.financial_health?.net_debt ?? null;
 
     return { ticker, cat, funda, timing, revYoy, rule40, epsYoy, fcf: fcfBase, fcfDeficit, fcfDeficitKind, fcfFloor,
-             upside: rawUp, stage, stageL: stageLabel, substage, stageLabel, sellReason,
+             upside: rawUp, upsideBand: tk?.upside_band ?? null, stage, stageL: stageLabel, substage, stageLabel, sellReason,
              matrixInfo, riceVal, riceAvailable, roe, per, perFwd, peg, ps, maxEpsPer, maxEpsRel, maxEpsFallback, maxEpsSharesInfo, perGap, dupont,
              growthRate, dilutionPct, roicWacc, industry, cyclical, fcfHistory, fcfOutlier, latestMissing, earningsPending, growthGap, gapRev, upsideBeta, revGap, revInfo, handsetStale,
              dividendYield, payoutRatio, netCurrentAssetsRatio, buybackTtm, netDebt };
@@ -614,7 +614,7 @@ function renderDetailTable() {
   }
 
   function chipTagBase(key, s) {
-    if (key === 'WATCH' && s.upside != null && s.upside > 0) {
+    if (key === 'WATCH' && s.upside != null && s.upsideBand?.positive) {
       const sub = s.substage ? ' ' + s.substage : '';
       return `<span class="chip-tags">割安+${s.upside.toFixed(0)}%${sub}</span>`;
     }
@@ -1137,7 +1137,7 @@ function computeTraps(s) {
   // 4. ナラティブトラップ: 高HypePhase × FCFマイナス × 大幅割高
   const nt_high_phase = s.stage != null && s.stage >= 3;
   const nt_fcf_neg    = latestFcf != null && latestFcf < 0;
-  const nt_high_prem  = s.upside != null && s.upside < -20;
+  const nt_high_prem  = s.upsideBand?.key === 'rich';   // 段は pipeline の upside_band（latest.json）
   const nt_count      = [nt_high_phase, nt_fcf_neg, nt_high_prem].filter(Boolean).length;
   const narrative_trap = {
     level:   nt_count >= 3 ? 'high' : nt_count >= 2 ? 'medium' : nt_count >= 1 ? 'low' : 'none',

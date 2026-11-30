@@ -425,7 +425,7 @@ function buildRows(results) {
       _upside: upside, _rice: rice, _rice_per: rice_per,
       _ma200: ma200_dev_md, _growth: growth, _moat: moat,
       _wacc: wacc, _q: q, _cf: cf, _date: date,
-      price, ivps, ivps_beta, upside, growth, moat, moatSource, wacc,
+      price, ivps, ivps_beta, upside, upsideBand: d.upside_band ?? null, growth, moat, moatSource, wacc,
       rice, rice_per, ma200_dev_md, ma200_raw, q, cf, date,
       fcfM, hasGO, hasSeg,
     };
@@ -465,7 +465,7 @@ function renderTable() {
     tr.style.cursor = 'pointer';
     tr.onclick = () => { location.href = `stock.html?ticker=${r.ticker}`; };
 
-    const upsideClass = r.upside == null ? '' : r.upside >= 0 ? 'positive' : 'negative';
+    const upsideClass = r.upside == null ? '' : r.upsideBand?.positive ? 'positive' : 'negative';
     const upsideTxt   = r.upside != null ? fmtPct(r.upside) : '—';
 
     // 200MA乖離の色分け（プラス=株価が200MA上 / マイナス=200MA下）

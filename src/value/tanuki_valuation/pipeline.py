@@ -325,6 +325,38 @@ def _resolve_live_risk_free_rate(get_latest_price=None, today=None) -> dict:
 # report.txt の Breakeven_Estimate 行もそれを読む。
 
 
+
+# ── 理論株価の割安・割高の段（[[DUPLICATE-RULES-ZERO-EPIC-1]] 規則7）。しきい値の唯一の置き場 ──
+# (key, 下限〈%〉, 下限を含むか, timing の点, ラベル, 一言コメント)。上から順に当てる。画面（tanuki_score・tanuki_valuation・
+# stock.html・portfolio）は latest.json の upside_band を読むだけで、30/10/0/-20 を持たない
+UPSIDE_BANDS = (
+    ("strong", 30, False, 40, "割安圏", "割安圏({u}%)で買い余地大"),
+    ("good",   10, True,  25, "割安",   "割安({u}%)傾向"),
+    ("slight",  0, True,  10, "若干割安", "若干割安({u}%)"),
+    ("fair",  -20, True,   0, "フェアバリュー近辺", "フェアバリュー近辺"),
+    ("rich",  None, True,  0, "割高",   "割高({u}%超)"),
+)
+
+
+def upside_band(upside):
+    """upside（%）の段。upside が None なら None。{"key", "label", "positive"（0%以上）}"""
+    if upside is None:
+        return None
+    for key, lo, inclusive, _pts, label, _c in UPSIDE_BANDS:
+        if lo is None or upside > lo or (inclusive and upside == lo):
+            return {"key": key, "label": label, "positive": key in ("strong", "good", "slight")}
+    return None
+
+
+def _upside_band_row(upside):
+    if upside is None:
+        return None
+    for row in UPSIDE_BANDS:
+        lo, inclusive = row[1], row[2]
+        if lo is None or upside > lo or (inclusive and upside == lo):
+            return row
+    return None
+
 class TanukiValuationPipeline:
     """TANUKI VALUATION パイプライン"""
 
@@ -586,13 +618,9 @@ class TanukiValuationPipeline:
     def _calc_timing(upside, fg, stage) -> int:
         """JS calcTiming(upside, fg, stage) のPython移植（ARCH-SCORE-SYNC-1）"""
         s = 0
-        if upside is not None:
-            if upside > 30:
-                s += 40
-            elif upside >= 10:
-                s += 25
-            elif upside >= 0:
-                s += 10
+        row = _upside_band_row(upside)
+        if row is not None:
+            s += row[3]
         if fg < 30:
             s += 40
         elif fg < 50:
@@ -968,11 +996,7 @@ class TanukiValuationPipeline:
         if score == Classification.GROWTH_PREMIUM:
             parts.append("成長率が市場要求を上回る")
         if upside is not None:
-            if   upside >  30: parts.append(f"割安圏({upside:.0f}%)で買い余地大")
-            elif upside >  10: parts.append(f"割安({upside:.0f}%)傾向")
-            elif upside >   0: parts.append(f"若干割安({upside:.0f}%)")
-            elif upside > -20: parts.append("フェアバリュー近辺")
-            else:              parts.append(f"割高({upside:.0f}%超)")
+            parts.append(_upside_band_row(upside)[5].format(u=f"{upside:.0f}"))
         if fcf_base is not None:
             if fcf_latest is not None and fcf_latest < 0:
                 parts.append("FCFマイナス（投資フェーズ）")
@@ -1245,6 +1269,7 @@ class TanukiValuationPipeline:
         latest_data["funda_score"]   = score_data.get("funda_score")
         latest_data["score_comment"] = score_data.get("score_comment")
         latest_data["timing_score"]  = score_data.get("timing")
+        latest_data["upside_band"]   = upside_band(valuation.get("upside_percent"))   # 規則7: 画面は読むだけ
         latest_data["sell_reason"]   = score_data.get("sell_reason")
         # FCF-OUTLIER-PREROUNDING-LOSS-1: Policy A/B丸め発生時のみ非None
         latest_data["pre_rounding_score"]   = score_data.get("pre_rounding_score")
