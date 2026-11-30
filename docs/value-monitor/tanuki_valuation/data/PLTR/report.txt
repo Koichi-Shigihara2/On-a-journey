@@ -1,5 +1,5 @@
 PLTR INTEGRATED INVESTMENT REPORT
-Generated: 2026-11-30T05:04:07+09:00
+Generated: 2026-11-30T23:58:50+09:00
 Price: $172.17
 Validation_Status: PASS (品質ゲート: 全チェック通過)
 
@@ -19,10 +19,10 @@ growth, and profitability (0-100)
 Timing_Score: Reference indicators — deviation from IV,
 MA200 momentum, hype phase, analyst consensus
 (composite score requires FG index, shown as components)
-BUY: Funda>=50 AND upside>10% AND Timing>=50
-WATCH: Funda>=50 AND upside 0-20%
+BUY: Funda>=50 AND upside>20% AND Timing>=50
+WATCH: Funda>=50 AND upside>=0% (not BUY)
 HOLD: Funda good, within tolerance range
-TRIM: Funda good, overvalued(>-30%), post-euphoria, required growth exceeds TTM_YoY
+TRIM: Funda good, overvalued(upside<-30%), post-euphoria, required growth exceeds TTM_YoY
 GROWTH_PREMIUM: Would-be-TRIM, but TTM_YoY growth already exceeds required growth
 SELL: Funda deteriorating or long-term downtrend
 PASS: Funda<25, excluded from consideration
@@ -85,8 +85,8 @@ FCF_Breakdown（TTM 2026-09-30）: OCF=$4,097M / CapEx=$43M / SBC(非現金)=$98
    加減算していません（参考表示のみ）。ΔNWCの汎用開示は既存データからの
    直接算出が困難なため見送り、OCF自体の年次推移で代替してください。]
 DCF_Reliability: NORMAL  (通常判定適用)
-Guidance_Gap: 成長率 50.0% − アナリストの売上予想の伸び（次の会計年度・32人）53.7% = -3.7pt／EPS予想の改定（次の会計年度・30日）引き上げ18・引き下げ3
-Upside_Context: β込みWACCの上昇余地 -54%／逆算した成長率 60.5%・TANUKI 50.0%との差 -10.5pt・アナリストの売上予想 53.7%との差 -6.8pt
+Guidance_Gap: 成長率 50.0% − アナリストの売上予想の伸び（次の会計年度・32人）54.1% = -4.1pt／EPS予想の改定（次の会計年度・30日）引き上げ18・引き下げ3
+Upside_Context: β込みWACCの上昇余地 -54%／逆算した成長率 60.5%・TANUKI 50.0%との差 -10.5pt・アナリストの売上予想 54.1%との差 -6.4pt
 DCF_FCF_PV: $118.39B (Ph1=$55.73B + Ph2=$62.66B, 7yr, pre-alpha, Rm=10%)
 Maturity_Profile: Phase1=5yr@0.0%, Phase2=5yr@15.0%
 DCF_Phase1_Taper: 50.0% → 15.0% (7yr linear taper to Phase2 growth, DCF-1b; path=50.0%, 44.2%, 38.3%, 32.5%, 26.7%, 20.8%, 15.0%)
@@ -294,10 +294,10 @@ Phase_History (recent 6 months):
 2026-11: Phase4 (期待剥落期)
 Valuation_Multiples (PER・PS: 倍率の部品〈SEC〉、PEG・EV_EBITDA・Forward PER: yfinance):
   PER: 120.8x
-  PER_Forward_yf: 63.5x
+  PER_Forward_yf: 67.7x
   PEG: 1.26
   PS:  60.8x
-  EV_EBITDA: 112.7x
+  EV_EBITDA: 120.6x
   Shares_Basis: sec_weighted  加重平均希薄化後 2,573,926,000・期末後の発行（買い戻しは負） +0  印: no_cover
   PEG_Signal: 適正水準（成長率対比でPEG 1.0〜2.0）
   PS_Signal: 高水準（売上対比で高い期待が織り込み済み）
@@ -318,7 +318,7 @@ Higher alpha in Phase1-2, lower in Phase3-4
 HYPE_Signal: Combined judgment of Matrix quadrant
 and HypeCore phase
 ERP (Equity Risk Premium, 参考表示):
-  Forward_Earnings_Yield: 1.47%  (ForwardEPS $2.54 / Price $172.17)
+  Forward_Earnings_Yield: 1.48%  (ForwardEPS $2.54 / Price $172.17)
   Risk_Free_Rate (10Y):  4.94%  (^TNX 2026-11-27)
   ERP: -3.46%
   ERP_Signal: 期待過熱圏（市場が将来成長を過度に先取りしている）  [Rf 4.94%, ^TNX 2026-11-27]
@@ -342,7 +342,7 @@ Note: Uses ForwardEPS from yfinance (analyst consensus).
 
 [8. STONKS SILO]
 Short_Report_Target: no
-Short_Interest: 2.6%
+Short_Interest: 2.5%
 Institutional_Ownership: N/A (not in data source)
 Analyst_Consensus: Buy | Target: $235 median ($80-$273) | 29 analysts | vs IV: +73.8%
 Insider_Activity: Sell優勢 | 買い3件 / 売り145件 | 直近90日

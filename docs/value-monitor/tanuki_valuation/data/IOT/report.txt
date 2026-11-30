@@ -1,5 +1,5 @@
 IOT INTEGRATED INVESTMENT REPORT
-Generated: 2026-11-30T05:02:05+09:00
+Generated: 2026-11-30T23:56:59+09:00
 Price: $40.12
 Validation_Status: PASS (品質ゲート: 全チェック通過)
 
@@ -19,10 +19,10 @@ growth, and profitability (0-100)
 Timing_Score: Reference indicators — deviation from IV,
 MA200 momentum, hype phase, analyst consensus
 (composite score requires FG index, shown as components)
-BUY: Funda>=50 AND upside>10% AND Timing>=50
-WATCH: Funda>=50 AND upside 0-20%
+BUY: Funda>=50 AND upside>20% AND Timing>=50
+WATCH: Funda>=50 AND upside>=0% (not BUY)
 HOLD: Funda good, within tolerance range
-TRIM: Funda good, overvalued(>-30%), post-euphoria, required growth exceeds TTM_YoY
+TRIM: Funda good, overvalued(upside<-30%), post-euphoria, required growth exceeds TTM_YoY
 GROWTH_PREMIUM: Would-be-TRIM, but TTM_YoY growth already exceeds required growth
 SELL: Funda deteriorating or long-term downtrend
 PASS: Funda<25, excluded from consideration
@@ -102,7 +102,7 @@ Sensitivity_Matrix (WACC×成長期間 → IV/share):
   11.0%       $16.07  $23.82  $34.94
 一過性費用の定性評価（AI・参考情報、action判定には未使用）:
   Assessment: 一時的な問題と判断（参考）
-  Reasoning: マクロ変動による一時的影響と明記されており、事業運営上の構造的な問題ではなく一過性の財務調整であるため。
+  Reasoning: マクロ変動による一時的影響と明記された貸倒引当金の異常変動であり、事業の構造的悪化を示す内容ではない。
 Financial_Health:
   Net_Debt: $-0.83B (negative=net cash)
   Total_Debt: $0.00B  Cash: $0.29B  ST_Invest: $0.54B
@@ -291,10 +291,10 @@ Phase_History (recent 6 months):
 2026-11: Phase4 (期待剥落期)
 Valuation_Multiples (PER・PS: 倍率の部品〈SEC〉、PEG・EV_EBITDA・Forward PER: yfinance):
   PER: 261.6x
-  PER_Forward_yf: 41.6x
+  PER_Forward_yf: 42.3x
   PEG: N/A
   PS:  12.8x
-  EV_EBITDA: 710.7x
+  EV_EBITDA: 723.7x
   Shares_Basis: sec_weighted  加重平均希薄化後 590,464,665・期末後の発行（買い戻しは負） +0  印: no_cover
   PS_Signal: 適正水準
 Definition:
@@ -338,7 +338,7 @@ Note: Uses ForwardEPS from yfinance (analyst consensus).
 
 [8. STONKS SILO]
 Short_Report_Target: no
-Short_Interest: 9.9%
+Short_Interest: 9.4%
 Institutional_Ownership: N/A (not in data source)
 Analyst_Consensus: Buy | Target: $52 median ($39-$60) | 24 analysts | vs IV: +89.9%
 Insider_Activity: Sell優勢 | 買い0件 / 売り149件 | 直近90日

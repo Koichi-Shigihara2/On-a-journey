@@ -1,5 +1,5 @@
 LLY INTEGRATED INVESTMENT REPORT
-Generated: 2026-11-30T05:02:42+09:00
+Generated: 2026-11-30T23:57:34+09:00
 Price: $1,392.38
 Validation_Status: PASS (品質ゲート: 全チェック通過)
 
@@ -19,10 +19,10 @@ growth, and profitability (0-100)
 Timing_Score: Reference indicators — deviation from IV,
 MA200 momentum, hype phase, analyst consensus
 (composite score requires FG index, shown as components)
-BUY: Funda>=50 AND upside>10% AND Timing>=50
-WATCH: Funda>=50 AND upside 0-20%
+BUY: Funda>=50 AND upside>20% AND Timing>=50
+WATCH: Funda>=50 AND upside>=0% (not BUY)
 HOLD: Funda good, within tolerance range
-TRIM: Funda good, overvalued(>-30%), post-euphoria, required growth exceeds TTM_YoY
+TRIM: Funda good, overvalued(upside<-30%), post-euphoria, required growth exceeds TTM_YoY
 GROWTH_PREMIUM: Would-be-TRIM, but TTM_YoY growth already exceeds required growth
 SELL: Funda deteriorating or long-term downtrend
 PASS: Funda<25, excluded from consideration
@@ -84,8 +84,8 @@ FCF_Breakdown（TTM 2026-09-30）: OCF=$30,645M / CapEx=$10,984M / SBC(非現金
    加減算していません（参考表示のみ）。ΔNWCの汎用開示は既存データからの
    直接算出が困難なため見送り、OCF自体の年次推移で代替してください。]
 DCF_Reliability: NORMAL  (通常判定適用)
-Guidance_Gap: 成長率 24.2% − アナリストの売上予想の伸び（次の会計年度・29人）16.2% = +7.9pt／EPS予想の改定（次の会計年度・30日）引き上げ22・引き下げ1
-Upside_Context: β込みWACCの上昇余地 +30%／逆算した成長率 39.9%・TANUKI 24.2%との差 -15.7pt・アナリストの売上予想 16.2%との差 -23.6pt
+Guidance_Gap: 成長率 24.2% − アナリストの売上予想の伸び（次の会計年度・29人）16.5% = +7.7pt／EPS予想の改定（次の会計年度・30日）引き上げ22・引き下げ1
+Upside_Context: β込みWACCの上昇余地 +30%／逆算した成長率 39.9%・TANUKI 24.2%との差 -15.7pt・アナリストの売上予想 16.5%との差 -23.4pt
 DCF_FCF_PV: $218.32B (7yr discounted FCF sum, pre-alpha, Rm=10%)
 Moat_Phase1_Years: phase1 年数 8 → 7（上限）
 DCF_TV_PV:  $641.45B (terminal value present value, pre-alpha, Rm=10%)
@@ -271,7 +271,7 @@ PER_Comparison:
 Forward_Estimates:
   Next_Earnings_Date: 2027-02-03
   Next_Quarter_EPS: $11.26 (yfinance analyst estimate)
-  Next_FY_EPS: $50.87 (yfinance forward EPS)
+  Next_FY_EPS: $51.08 (yfinance forward EPS)
 Definition:
 
 Market_PER_GAAP: Price / GAAP EPS TTM (market-provided, trailing 12M)
@@ -294,10 +294,10 @@ Phase_History (recent 6 months):
 2026-11: Phase3 (陶酔期)
 Valuation_Multiples (PER・PS: 倍率の部品〈SEC〉、PEG・EV_EBITDA・Forward PER: yfinance):
   PER: 45.1x
-  PER_Forward_yf: 27.7x
+  PER_Forward_yf: 27.3x
   PEG: 1.25
   PS:  14.4x
-  EV_EBITDA: 27.9x
+  EV_EBITDA: 27.6x
   Shares_Basis: sec_weighted  加重平均希薄化後 893,400,000・期末後の発行（買い戻しは負） +0
   PEG_Signal: 適正水準（成長率対比でPEG 1.0〜2.0）
   PS_Signal: 適正水準
@@ -318,9 +318,9 @@ Higher alpha in Phase1-2, lower in Phase3-4
 HYPE_Signal: Combined judgment of Matrix quadrant
 and HypeCore phase
 ERP (Equity Risk Premium, 参考表示):
-  Forward_Earnings_Yield: 3.65%  (ForwardEPS $50.87 / Price $1,392.38)
+  Forward_Earnings_Yield: 3.67%  (ForwardEPS $51.08 / Price $1,392.38)
   Risk_Free_Rate (10Y):  4.94%  (^TNX 2026-11-27)
-  ERP: -1.28%
+  ERP: -1.27%
   ERP_Signal: 期待過熱圏（市場が将来成長を過度に先取りしている）  [Rf 4.94%, ^TNX 2026-11-27]
 Valuation_Multiples: Market-provided values (yfinance),
 NOT self-calculated. Distinct from TANUKI IV.

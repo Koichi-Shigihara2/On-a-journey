@@ -1,5 +1,5 @@
 SOFI INTEGRATED INVESTMENT REPORT
-Generated: 2026-11-30T05:04:40+09:00
+Generated: 2026-12-01T00:00:02+09:00
 Price: $13.37
 Validation_Status: PASS (品質ゲート: 全チェック通過)
 
@@ -11,7 +11,7 @@ Timing_Score (components):
   Deviation_Rate: +124.6%
   MA200_Deviation: -21.3%
   HypeCore_Phase: Phase4 (期待剥落期)
-  Analyst_Consensus: Buy | Target: $20 median ($12-$30) | 23 analysts | vs IV: -33.4%
+  Analyst_Consensus: Hold | Target: $19 median ($12-$30) | 22 analysts | vs IV: -35.4%
 Comment: DCF信頼性LOW(実績FCF赤字)のためupside依存判定を抑制→WATCH
 Definition:
 
@@ -20,10 +20,10 @@ growth, and profitability (0-100)
 Timing_Score: Reference indicators — deviation from IV,
 MA200 momentum, hype phase, analyst consensus
 (composite score requires FG index, shown as components)
-BUY: Funda>=50 AND upside>10% AND Timing>=50
-WATCH: Funda>=50 AND upside 0-20%
+BUY: Funda>=50 AND upside>20% AND Timing>=50
+WATCH: Funda>=50 AND upside>=0% (not BUY)
 HOLD: Funda good, within tolerance range
-TRIM: Funda good, overvalued(>-30%), post-euphoria, required growth exceeds TTM_YoY
+TRIM: Funda good, overvalued(upside<-30%), post-euphoria, required growth exceeds TTM_YoY
 GROWTH_PREMIUM: Would-be-TRIM, but TTM_YoY growth already exceeds required growth
 SELL: Funda deteriorating or long-term downtrend
 PASS: Funda<25, excluded from consideration
@@ -91,8 +91,8 @@ FCF_Breakdown（TTM 2026-09-30）: OCF=$-10,209M / CapEx=$337M / SBC(非現金)=
 DCF_Reliability: LOW ⚠️ (FCF実績マイナス: revenue_floor適用, IV参考値)
   [Policy A: LOW時はBUY/TRIM/HOLD/WATCHをWATCHへ丸め。SELL/PASSは維持。
    FCF実績がマイナスのためIVはrevenue_floorベース推定値。IV絶対値より方向感参考用。]
-Guidance_Gap: 成長率 43.8% − アナリストの売上予想の伸び（次の会計年度・21人）27.1% = +16.7pt／EPS予想の改定（次の会計年度・30日）引き上げ7・引き下げ0
-Upside_Context: β込みWACCの上昇余地 +4%／逆算した成長率 19.2%・TANUKI 43.8%との差 +24.5pt・アナリストの売上予想 27.1%との差 +7.8pt
+Guidance_Gap: 成長率 43.8% − アナリストの売上予想の伸び（次の会計年度・20人）27.0% = +16.7pt／EPS予想の改定（次の会計年度・30日）引き上げ7・引き下げ0
+Upside_Context: β込みWACCの上昇余地 +4%／逆算した成長率 19.2%・TANUKI 43.8%との差 +24.5pt・アナリストの売上予想 27.0%との差 +7.8pt
 DCF_FCF_PV: $7.21B (6yr discounted FCF sum, pre-alpha, Rm=10%)
 DCF_TV_PV:  $29.79B (terminal value present value, pre-alpha, Rm=10%)
 DCF_v0:     $37.00B (= FCF_PV + TV_PV, Rm=10% enterprise value)
@@ -310,7 +310,7 @@ Phase_History (recent 6 months):
 2026-11: Phase4 (期待剥落期)
 Valuation_Multiples (PER・PS: 倍率の部品〈SEC〉、PEG・EV_EBITDA・Forward PER: yfinance):
   PER: 24.7x
-  PER_Forward_yf: 14.3x
+  PER_Forward_yf: 14.9x
   PEG: 0.41
   PS:  3.9x
   EV_EBITDA: N/A
@@ -334,9 +334,9 @@ Higher alpha in Phase1-2, lower in Phase3-4
 HYPE_Signal: Combined judgment of Matrix quadrant
 and HypeCore phase
 ERP (Equity Risk Premium, 参考表示):
-  Forward_Earnings_Yield: 6.73%  (ForwardEPS $0.90 / Price $13.37)
+  Forward_Earnings_Yield: 6.70%  (ForwardEPS $0.90 / Price $13.37)
   Risk_Free_Rate (10Y):  4.94%  (^TNX 2026-11-27)
-  ERP: 1.79%
+  ERP: 1.76%
   ERP_Signal: 期待やや過熱（成長期待が株価に織り込まれ始めている）  [Rf 4.94%, ^TNX 2026-11-27]
 Valuation_Multiples: Market-provided values (yfinance),
 NOT self-calculated. Distinct from TANUKI IV.
@@ -358,9 +358,9 @@ Note: Uses ForwardEPS from yfinance (analyst consensus).
 
 [8. STONKS SILO]
 Short_Report_Target: no
-Short_Interest: 17.5%
+Short_Interest: 15.7%
 Institutional_Ownership: N/A (not in data source)
-Analyst_Consensus: Buy | Target: $20 median ($12-$30) | 23 analysts | vs IV: -33.4%
+Analyst_Consensus: Hold | Target: $19 median ($12-$30) | 22 analysts | vs IV: -35.4%
 Insider_Activity: Sell優勢 | 買い0件 / 売り4件 | 直近90日
 Runway_Months: N/A (profitable or not in STONKS)
 Runway_Basis: 金融は資金の持ちの対象外

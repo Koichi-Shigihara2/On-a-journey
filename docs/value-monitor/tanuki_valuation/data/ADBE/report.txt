@@ -1,5 +1,5 @@
 ADBE INTEGRATED INVESTMENT REPORT
-Generated: 2026-11-30T05:05:47+09:00
+Generated: 2026-12-01T00:02:02+09:00
 Price: $234.79
 Validation_Status: PASS (品質ゲート: 全チェック通過)
 
@@ -19,10 +19,10 @@ growth, and profitability (0-100)
 Timing_Score: Reference indicators — deviation from IV,
 MA200 momentum, hype phase, analyst consensus
 (composite score requires FG index, shown as components)
-BUY: Funda>=50 AND upside>10% AND Timing>=50
-WATCH: Funda>=50 AND upside 0-20%
+BUY: Funda>=50 AND upside>20% AND Timing>=50
+WATCH: Funda>=50 AND upside>=0% (not BUY)
 HOLD: Funda good, within tolerance range
-TRIM: Funda good, overvalued(>-30%), post-euphoria, required growth exceeds TTM_YoY
+TRIM: Funda good, overvalued(upside<-30%), post-euphoria, required growth exceeds TTM_YoY
 GROWTH_PREMIUM: Would-be-TRIM, but TTM_YoY growth already exceeds required growth
 SELL: Funda deteriorating or long-term downtrend
 PASS: Funda<25, excluded from consideration
@@ -85,6 +85,7 @@ FCF_Breakdown（TTM 2026-08-28）: OCF=$10,806M / CapEx=$214M / SBC(非現金)=$
 DCF_Reliability: NORMAL  (通常判定適用)
 Guidance_Gap: 成長率 11.5% − アナリストの売上予想の伸び（次の会計年度・36人）9.1% = +2.3pt／EPS予想の改定（次の会計年度・30日）引き上げ0・引き下げ3
 Upside_Context: β込みWACCの上昇余地 +61%／逆算した成長率 -2.8%・TANUKI 11.5%との差 +14.3pt・アナリストの売上予想 9.1%との差 +11.9pt
+Handset_Growth_Age: ⚠️ 手書きの成長率は181日前（2026-06-03）の設定（180日を超えた。会社の見通しの変化・新しい決算は反映されていない）
 DCF_FCF_PV: $61.31B (7yr discounted FCF sum, pre-alpha, Rm=10%)
 Moat_Phase1_Years: phase1 年数 10 → 7（上限）
 DCF_TV_PV:  $145.11B (terminal value present value, pre-alpha, Rm=10%)
@@ -290,10 +291,10 @@ Phase_History (recent 6 months):
 2026-11: Phase4 (期待剥落期)
 Valuation_Multiples (PER・PS: 倍率の部品〈SEC〉、PEG・EV_EBITDA・Forward PER: yfinance):
   PER: 12.6x
-  PER_Forward_yf: 8.5x
+  PER_Forward_yf: 8.6x
   PEG: 0.54
   PS:  3.5x
-  EV_EBITDA: 9.2x
+  EV_EBITDA: 9.3x
   Shares_Basis: sec_weighted_plus_issuance  加重平均希薄化後 395,500,000・期末後の発行（買い戻しは負） -5,800,000
   PEG_Signal: 割安水準（成長率対比でPEG<1.0）
   PS_Signal: 低水準（売上対比で低い期待）
@@ -338,7 +339,7 @@ Note: Uses ForwardEPS from yfinance (analyst consensus).
 
 [8. STONKS SILO]
 Short_Report_Target: no
-Short_Interest: 4.8%
+Short_Interest: 5.2%
 Institutional_Ownership: N/A (not in data source)
 Analyst_Consensus: Hold | Target: $260 median ($140-$373) | 33 analysts | vs IV: -50.7%
 Insider_Activity: Sell優勢 | 買い0件 / 売り12件 | 直近90日
