@@ -357,6 +357,26 @@ def _upside_band_row(upside):
             return row
     return None
 
+
+# upside の帯以外の関門（しきい値の定数表。帯と同じ場所に置く。名前のない数字を pipeline の中に書かない）
+UPSIDE_GATES = {
+    "buy_min": 20,                # BUY: upside がこれを超え、かつ timing >= 50
+    "trim_premium": -30,          # TRIM・GROWTH_PREMIUM の候補: upside がこれを下回り、かつ stage >= 3
+    "reverse_dcf_premium": -50,   # report.txt の割高の逆算（Valuation Gap Analysis）: upside がこれ以下
+}
+
+
+def upside_is_positive(upside):
+    """upside が0%以上（帯の positive）。classify の WATCH・matrix の象限・画面の符号はこれ（0を含む）"""
+    band = upside_band(upside)
+    return bool(band and band["positive"])
+
+
+def upside_is_rich(upside):
+    """upside が帯の「割高」（-20%を下回る）。sell_tech のしきい値はこの帯"""
+    band = upside_band(upside)
+    return bool(band and band["key"] == "rich")
+
 class TanukiValuationPipeline:
     """TANUKI VALUATION パイプライン"""
 
@@ -871,7 +891,7 @@ class TanukiValuationPipeline:
             from common.dilution import dilution_penalty
             funda = max(0, funda - round(dilution_penalty(dilution_pct)))
 
-        # classify (JS移植。BUY判定はJS同様 upside>20% かつ timing>=50 をゲートとする。ARCH-SCORE-SYNC-1）
+        # classify (JS移植。BUY判定は UPSIDE_GATES の buy_min（20%）を超え かつ timing>=50 をゲートとする。ARCH-SCORE-SYNC-1）
         # [[MARKETDATA-DAILY-CLOSE-NONE-PERMANENT-1]]（2026-09-26）: 株価（有効な終値）が
         # 無い場合はupside・timing・分類を計算不能とし、中立値で埋めない。
         # 分類は前回値を維持せずUNDETERMINED（判定不能）と明示する。
@@ -889,7 +909,7 @@ class TanukiValuationPipeline:
         # sellTech（JS classify()移植。ARCH-SCORE-SYNC-1: Python側に未実装だった技術的SELL条件を追加）
         sell_tech = (
             stage is not None and stage >= 4
-            and upside is not None and upside < -20
+            and upside_is_rich(upside)
             and ma200_dev is not None and ma200_dev < -10
             and funda < 50
         )
@@ -902,7 +922,7 @@ class TanukiValuationPipeline:
             score = Classification.SELL
             sell_reason = "funda" if sell_funda else "tech"
         elif funda >= 50:
-            if upside is not None and upside < -30 and stage is not None and stage >= 3:
+            if upside is not None and upside < UPSIDE_GATES["trim_premium"] and stage is not None and stage >= 3:
                 # DCF-2: 逆DCFの必要成長率が現在TTM成長率を下回る場合は GROWTH_PREMIUM
                 # （DCFが保守的でも現在の成長が市場の要求をすでに上回っている）
                 # GROWTH-VERDICT-SEQUENCING-BUG-1: growth_sanity.phase1_growthは
@@ -922,9 +942,9 @@ class TanukiValuationPipeline:
                     score = Classification.GROWTH_PREMIUM
                 else:
                     score = Classification.TRIM
-            elif upside is not None and upside > 20 and timing >= 50:
+            elif upside is not None and upside > UPSIDE_GATES["buy_min"] and timing >= 50:
                 score = Classification.BUY
-            elif upside is not None and upside > 0:
+            elif upside_is_positive(upside):
                 score = Classification.WATCH
             else:
                 score = Classification.HOLD
@@ -1468,7 +1488,7 @@ class TanukiValuationPipeline:
             _rice_na_reason = rice_base_data.get("rice_na_reason")
             _rice_na_label = f"N/A ({_rice_na_reason})" if _rice_na_reason else "N/A"
             key_metric_y = f"RICE = {rice_base_val:.3f}" if rice_base_val is not None else f"RICE = {_rice_na_label}"
-            qx = upside is not None and upside >= 0
+            qx = upside_is_positive(upside)
             # RICE四分類: ≥3.0=高効率, 1.0〜3.0=中効率, 0〜1.0=低効率, <0=N/A（OCF赤字）
             if rice_base_val is None:
                 rice_efficiency = _rice_na_label
@@ -1495,12 +1515,12 @@ class TanukiValuationPipeline:
                 key_metric_y = "ROE = N/A (負債超過)"
             else:
                 key_metric_y = "ROE = N/A"
-            qx = upside is not None and upside >= 0
+            qx = upside_is_positive(upside)
             qy = roe_pct is not None and roe_pct >= 15
             yH, yL = "高ROE", "低ROE"
         elif "Q異常値" in rice_note:
             matrix = "③成長性系"
-            qx = upside is not None and upside >= 0
+            qx = upside_is_positive(upside)
             _rev_yoy_m3 = None
             _poc_m3 = os.path.join(
                 self.repo_root, "docs", "value-monitor", "hypecore", "data", f"{ticker}_poc.json"
@@ -1546,7 +1566,7 @@ class TanukiValuationPipeline:
                     if fcb is not None and rev:
                         fcf_margin = fcb / rev * 100
             key_metric_y = f"FCF_Margin = {fcf_margin:.1f}%" if fcf_margin is not None else "FCF_Margin = N/A"
-            qx = upside is not None and upside >= 0
+            qx = upside_is_positive(upside)
             qy = fcf_margin is not None and fcf_margin >= 15
             yH, yL = "高FCF", "低FCF"
 
@@ -1852,10 +1872,10 @@ class TanukiValuationPipeline:
         L.append("Timing_Score: Reference indicators — deviation from IV,")
         L.append("MA200 momentum, hype phase, analyst consensus")
         L.append("(composite score requires FG index, shown as components)")
-        L.append("BUY: Funda>=50 AND upside>10% AND Timing>=50")
-        L.append("WATCH: Funda>=50 AND upside 0-20%")
+        L.append(f"BUY: Funda>=50 AND upside>{UPSIDE_GATES['buy_min']}% AND Timing>=50")
+        L.append("WATCH: Funda>=50 AND upside>=0% (not BUY)")
         L.append("HOLD: Funda good, within tolerance range")
-        L.append("TRIM: Funda good, overvalued(>-30%), post-euphoria, required growth exceeds TTM_YoY")
+        L.append(f"TRIM: Funda good, overvalued(upside<{UPSIDE_GATES['trim_premium']}%), post-euphoria, required growth exceeds TTM_YoY")
         L.append("GROWTH_PREMIUM: Would-be-TRIM, but TTM_YoY growth already exceeds required growth")
         L.append("SELL: Funda deteriorating or long-term downtrend")
         L.append("PASS: Funda<25, excluded from consideration")
@@ -2030,7 +2050,7 @@ class TanukiValuationPipeline:
         _beta_stale_flag = f"  ⚠️ override設定から{_beta_stale_days}日経過、要更新確認" if (_beta_stale_days is not None and _beta_stale_days > 90) else ""
         L.append(f"Beta: {beta}{_beta_stale_flag}")
         # --- Valuation Gap Analysis (reverse DCF) ---
-        if upside is not None and upside <= -50 and current_price > 0 and base_iv > 0:
+        if upside is not None and upside <= UPSIDE_GATES["reverse_dcf_premium"] and current_price > 0 and base_iv > 0:
             _gap_shares = comps.get("diluted_shares") or 0
             _gap_nd     = fin_health.get("net_debt") or 0
             _gap_fcf    = comps.get("fcf_base_used") or 0

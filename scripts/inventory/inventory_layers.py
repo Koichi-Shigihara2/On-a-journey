@@ -252,7 +252,10 @@ _TANUKI.update(
     },
     RULES=RULES + [
         {"id": "valuation_threshold", "name": "理論株価の割安・割高の判定のしきい値（upsideの比較）",
-         "patterns": [r"\bupside\w*\s*(?:>=|>|<=|<)\s*-?\d", r"\bupside\w*\s*(?:>=|>|<=|<)\s*[A-Z_]{3,}"]},
+         "patterns": [r"\bupside\w*\s*(?:>=|>|<=|<)\s*-?\d", r"\bupside\w*\s*(?:>=|>|<=|<)\s*[A-Z_]{3,}"],
+         # 段のしきい値の写しではない行（2026-11-30、規則7の後の誤検出4件。しきい値は pipeline.py の UPSIDE_BANDS・UPSIDE_GATES の1か所）:
+         # upsideBeta・upside_percent_beta＝β込みの参考値の符号の表示、X_MAX_CLIP＝散布図の軸の上限、`>=0?'+'`＝数値の前に + を付ける表記
+         "skip_line": r"upsideBeta|upside_percent_beta|X_MAX_CLIP|upside\s*>=\s*0\s*\?\s*'\+'"},
         {"id": "growth_bounds", "name": "成長率の上限・下限",
          "patterns": [r"(?i)^\s*(?:self\.)?_?(?:growth|g|cagr)_(?:cap|floor|max|min|upper|lower)(?![a-z])\w*\s*=(?!=)",
                       r"(?i)^\s*(?:self\.)?_?(?:cap|floor|max|min)_(?:growth|g|cagr)(?![a-z])\w*\s*=(?!=)"]},

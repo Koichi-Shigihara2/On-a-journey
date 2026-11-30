@@ -1584,7 +1584,7 @@ def build() -> dict:
     # 6. 規則（当たる場所は段階に関係しないので、同じ式はプロセスで1回だけ探す）
     rules_out = []
     for rule in RULES:
-        rkey = (tuple(rule["patterns"]), rule.get("context"), rule.get("exclude"))
+        rkey = (tuple(rule["patterns"]), rule.get("context"), rule.get("exclude"), rule.get("skip_line"))
         if rkey in _RULE_SITES:
             sites = [dict(x) for x in _RULE_SITES[rkey]]
             files_hit = sorted({x["file"] for x in sites})
@@ -1605,6 +1605,8 @@ def build() -> dict:
             mod = MODULES.get(rel) if rel.endswith(".py") else None
             for i, line in enumerate(texts.get(rel, "").splitlines(), 1):
                 if mod is not None and i in mod.skip_lines:
+                    continue
+                if rule.get("skip_line") and re.search(rule["skip_line"], line):   # 規則の写しではない行（表示の符号・別の量。理由は規則の定義に書く）
                     continue
                 if any(re.search(p, line) for p in rule["patterns"]):
                     sites.append({"file": rel, "line": i, "text": line.strip()[:120]})
@@ -2118,7 +2120,7 @@ _KEY_CACHE: Dict[str, dict] = {}       # blob → 要約
 _KEY_CACHE_STATE = {"loaded": False, "dirty": False}
 _BLOBS: Dict[str, str] = {}            # パス → blob（このプロセスで1回）
 _SUMMARY: Dict[str, dict] = {}         # パス → 要約（このプロセスで1回）
-_RULE_SITES: Dict[Tuple[Tuple[str, ...], Optional[str], Optional[str]], List[dict]] = {}   # 規則の式 → 当たる場所（このプロセスで1回）
+_RULE_SITES: Dict[Tuple[Tuple[str, ...], Optional[str], Optional[str], Optional[str]], List[dict]] = {}   # 規則の式 → 当たる場所（このプロセスで1回）
 
 
 def file_blobs() -> Dict[str, str]:
