@@ -49,7 +49,7 @@
     }
   },
   "upside_percent": -89.2,
-  "calculation_date": "2026-12-01T00:00:24+09:00",
+  "calculation_date": "2026-12-01T00:21:14+09:00",
   "formula": "Koichi式 v8.2.0（動的WACC + three_stage DCF + FCFベース自動判定 + 成長オプション）",
   "dcf_type": "three_stage",
   "growth": {
@@ -297,7 +297,10 @@
         }
       ],
       "total_transient_amount": 152000000.0,
-      "ai_assessment": null
+      "ai_assessment": {
+        "assessment": "transient",
+        "reasoning": "理由欄に「一過性の事業再編費用」と明記されており、典型的な一時的リストラ費用と判断できるため。"
+      }
     },
     "action": "flagged",
     "note": "TTM 2026-09-30 FCF($3303M)が5年平均($5276M)から37%乖離。一過性費用$152Mは乖離$1973Mの20%（$395M）に届かず除外しない。要確認。"
