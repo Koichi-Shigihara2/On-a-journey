@@ -8,6 +8,7 @@
 - BACKLOG.md のアクティブは **26件**（`^### [` の機械カウント）。rcc NG 0・WARN 179〔11-27 終業の実測。START の前の数字 181 は誤り〕、pytest 3164件通過・失敗0・skip 3（kaihatsu）。コマンド: `env -u DISCORD_WEB_HOOK python -m pytest tests/ src/subport/day_trade/test_logic.py -q -p no:cacheprovider`（`PYTHONUTF8=1`。約5〜7分。長いので分けるときは`-k`で絞る）＋`common/sec_data/audit.py`＋`report_consistency_check.py --fail-on-ng`
 - **未公開のコードの置き場所**: ブランチ `parser-layer3-stage2a`（`37d45f7310`、PARSER-LAYER3 段2a＋2b、公開は 12-01〈火〉。手順は `docs/architecture/PARSER_LAYER3_STAGE2_STEP0.md` §2c）の1つだけ（Layer3の定義の列〈PARSER段1・CONTINUITY・DILUTION・DEFICIT・MULTIPLES・TANUKI-SHARES〉は2026-11-23に全部公開済み。記録は`BACKLOG_DONE.md`・各STEP 0・`docs/architecture/PUBLISH_REHEARSAL_2026-11.md`）。PARSER-LAYER3は段3（年次）以降が残る
 - 2026-11-28: 手順47〜54のうち47・48・50・52〜54は合格〔49・51は MACRO の週次待ち〕。STONKS-DEFICIT-REALITY-EPIC-1 ② を公開（`3bc782822d`、手順55）
+- 2026-11-30: 手順55a 合格・55b は ⑤⑦⑫ だけ残す（記録は履歴）。ENTG の [P] を台帳に登録（TANUKI・判定への影響なし）。TER の [P]（dup_period）は未確認
 - 2026-11-29: 手順55c 合格・MARKETPULSE-REVIEW-EPIC-1 を移設（アクティブ26件）。DUPLICATE-RULES-ZERO-EPIC-1 の MACRO PULSE の分（規則10・12・13・14とデッドコード）済、二重 11→7。規則11〔景気後退リスクの点数〕は案a（Python が `05_score_history.json` を書き、画面は読むだけ。線＝今の基準で再計算した参考値・点＝当時の記録）で完了、現在のカードも Python の `current` を読む形に。二重 11→6。手順55b に⑪〔11-30 の点の確認〕を追加
 - 次の作業の順と注記は `PROJECT_STATUS.md` の「次の作業」が正
 - 依頼文の見出しの【Opus】【Sonnet】に合わせて `/model` で切り替える（`CHAT_RULES.md`「モデルの使い分け」。付いていない依頼はOpus）
@@ -59,30 +60,11 @@
    - 期限: 2026-12-01
    - 確認の手順: ①`attributes/{T}.json` の `estimates.fetched_at` が日曜の定時の時刻に更新されている（監視銘柄84のうち取れない銘柄は一覧にして報告。CIXが取れない理由を確認）②`latest.json` の `guidance_gap.status` が82銘柄で `ok` か `no_estimate`（理由つき）、`report.txt` に `Guidance_Gap` 行がある ③TANUKI SCOREの「成長率−予想(pt)」列で並べ替えられ、stock.htmlに行が出る ④理論株価・判定が前日と同じ。合格したら`[[TANUKI-GUIDANCE-REVISION-BLIND-1]]`をBACKLOG_DONE.mdへ移設する
 
-55a. **11-29（日）Market Data Weekly の後の確認**（EPS予想の改定の履歴・sector_master の写しの廃止・[SKIP] の記録。実測の値は 2026-11-28 に測った値）
-   - 日時: 2026-11-29（日）の Market Data Weekly（13:20 UTC）の後。`gh run list --workflow "Market Data Weekly Update"` で成功を先に確かめる
-   - 期限: 2026-11-30（55b の前に済ませる）
-   - ①**履歴が積まれた**（[[EPS-REVISION-OUTLOOK-MARK-1]]）: `common/market_data/estimates_history/{T}.json` の `records` が2行〔11-28・11-29〕の銘柄が83（CIX だけ無い）。合格: 83銘柄・CIX 以外の欠け 0
-   - ②**属性に新しい項目**: `attributes/{T}.json` の `estimates` に `eps_trend`・`period_ends`・`fiscal` がある。合格: 83銘柄（11-28 の実測 83）。RKLB の 0q だけ値が無いのは同じ（11-28 の実測）
-   - ③**Weekly の commit に全部入った**: 同じ commit に `estimates_history/`・`daily/`・`attributes/` が入る（`git add` の行が単独であること）。合格: `git show --stat <Weekly の commit>` に3つとも出る
-   - ④**sector_master の写し**: `config/sector_master.json` に `rules`・銘柄ごとの `attributes_fetched_at` が無い。合格: grep で 0件・`tickers` 84（11-28 の実測 84）
-   - ⑤**`split_reconcile`**: Weekly のログの「走査 N銘柄、当たり M銘柄」と `[SKIP]`。合格: 当たり 0・[SKIP] 0（11-28 の本番データでの走査の実測 0・0）。`_split_reconcile_skips.json` の `skips` が `{}`
-55b. **11-30（月）朝の定時の後の確認**（STONKS-DEFICIT-REALITY-EPIC-1 ② の2回目ほか。公開は 2026-11-28 手動: kaihatsu `3bc782822d`・Stonks `46092665726`・TANUKI `46092663177`→HypeCore `46093926925`→TANUKI `46094103217`。ID `STONKS-DEFICIT-REALITY-EPIC-1-2`、scope 1銘柄〔SOUN〕）
-   - 日時: 2026-11-30（月）06:30 JST ごろの定時の実行の後（11-29 の Weekly が `profitability.json` を作り直した後）
-   - 期限: 2026-12-01
-   - ①**印が付かない**: `stonks-silo/data/results.json` の `method_change` が無く、`method_change_applied` に `STONKS-DEFICIT-REALITY-EPIC-1-2`。合格: 印 0件
-   - ②**SOUN・AVAV**: SOUN の黒字化の予測が `TOO_FAR`・`op_breakeven_year` 2030・総合 10x_CANDIDATE 78.2、AVAV が `NO_TREND`（公開の直後〔11-28〕の実測）。合格: 4つとも同じ
-   - ③**`profitability.json`**: `noncash_adjustment` が applied 12・candidate 2〔IONQ・SITM〕・none 70、SOUN `loss` 14.99四半期・R² 0.964、RKLB 12.21・S 14.70・RCAT R² 0.001・AVAV R² 0.749（11-28 の実測）。合格: 同じ値（日曜の再計算で動く分は0.1以内）
-   - ④**理論株価・funda・stage**: `latest.json` の `intrinsic_value_per_share`・`funda_score`・HypeCore の stage が前日と同じ。合格: 変化 0件（82銘柄。`tanuki_score` が変わるのは `timing_score` の動きだけ。11-28 の実測は理論株価・funda の変化 0）。`docs/common/stage_v2/SOUN.json` の最新の月も変わらない
-   - ⑤**`expected_by_kind` の廃止**: 11-29・11-30 の Market Pulse の新しいエントリに `data_quality.expected_by_kind` が無い。合格: 0件。`freshness` の各要素に `expected` が出ている
-   - ⑥**System Health**: [Q]（値の日付・鮮度）・[D]（MACRO PULSE の鮮度の項。`05_fed_context.csv` の最後の commit から7日超で ⚠️。11-28 の実測は6日）・[R]（日足の検証の印）が出る。合格: [R] の直近90日の「それ以外」が 1行/1銘柄（WBD。11-28 の実測）・新しい印 0・新しい [SKIP] 0
-   - ⑦**Daily と下流**: Market Data Daily と下流4つ（Market Pulse・Stonks Silo・TANUKI・Portfolio）が成功。合格: すべて success（jpx_only の回は Daily が cancelled・下流が skipped で正）
-   - ⑧**本番の STONKS 画面**（「③ 黒字化パス · 詳細」）: SOUN は「営業利益(TTM) 報告値 −$69.3M → 調整後 −$221.0M」「評価益 +$151.7M を除外」、AVAV は「−$252.6M → −$101.3M」「減損 −$151.3M を除外」、ASTS は行なし、「runwayの基準」の行（SOUN は TTM 〜2026-09-30、RCAT は年次・営業CFの直近4四半期が揃わない）、右端が切れない。合格: 値が試算（11-28）と同じ
-   - ⑨**TANUKI の `report.txt`**: SOUN に `Breakeven_Noncash`・`Breakeven_OpIncome_TTM`・`Runway_Basis`（期末つき）。合格: ある。上限が効いた銘柄に `Moat_Phase1_Years: phase1 年数 N → 7（上限）`（11-28 の実測 17銘柄）
-   - ⑩**STONKS の出力の4キー**: `results.json` に `core_profit`・`ocf_acceleration`・`ocf_yoy_change`・`gross_margin_trend` が無い（次の STONKS の実行の後）。合格: 0件
-   - ⑪**MACRO PULSE のスコア推移**（規則11）: `docs/market-monitor/macro-pulse/data/05_score_history.json` の `points` に `step_rules` の点が日々追加されている。11-30（月）朝は、日曜 22:15 UTC の日次の対象日 2026-11-29 が `points`・`current.as_of`・`recomputed` の最後にある（合格: あり・画面の最新のスコア 37 と同じ）。**11-30 の点は月曜 22:15 UTC の日次の後（12-01 朝）に追加される**ので、そこで `points` の最後が 2026-11-30 になっているかを確かめる（月曜 13:03 UTC の回の対象日は金曜 11-27 のため、点は増えない）。合格: 追加されている・`recomputed` の最後の点と `points` の同じ日の点が一致
-   - ⑫**CEG の9月期が Layer3 に入ったか**（SEC の companyfacts への反映待ち。11-09 提出の 10-Q〈accn 0001868275-26-000119〉。資料 `DUPLICATE_RULES_AND_OLD_PATHS_2026-11-28.md` §10-2）: 11-29（日）夜の SEC_Data_Update の後、`common/sec_data/data/_freshness.json` の CEG が `SEC_LAG` でなく、`common/sec_data/data/CEG/quarterly_2026Q3.json` ができて `common/sec_data/ttm/CEG_ttm_series.json` の最新の `ttm_end` が 2026-09-30、11-30 朝の TANUKI の `latest.json` で `fcf_ttm_end`＝2026-09-30・`earnings_pending` が無い。入っていれば**理論株価・判定の前後を書く**（前〔11-28 計算〕: 理論株価 $28.06・割安度 −88.2%・判定 WATCH・funda 65・timing 40 → 後）。**入っていれば、`config/system_health_acknowledged.json` の [M]（key `M:CEG`、review_by 2026-12-09）を台帳から外す**（`M:CEG` は CEG だけを止める。ほかの銘柄の [M] の ⚠️ は止まらない）。まだ `SEC_LAG` なら、[M] は台帳で ⚠️ として止まっている（⚪確認済み）ので、そのまま待って報告（12-09 で CRITICAL＝台帳があっても🔴）。合格: 入っている・前後を記録・台帳から外した
-   - 合格したら `[[STONKS-DEFICIT-REALITY-EPIC-1]]` の②を済にする（③④は残す）
+55b. **残りの確認（⑤⑦ は12-01〈火〉朝、⑫ は12-06〈日〉の取り込みの後）**（STONKS-DEFICIT-REALITY-EPIC-1 ② の2回目ほか。公開は 2026-11-28 手動: kaihatsu `3bc782822d`。ID `STONKS-DEFICIT-REALITY-EPIC-1-2`。11-30 午後に ①②③④⑥⑧⑨⑩⑪ は合格〔記録は履歴〕）
+   - ⑤**`expected_by_kind` の廃止**: 11-29・11-30 の Market Pulse の新しいエントリ（平日の Market Data Daily の後の回。11-30 は 20:47 UTC 以降）に `data_quality.expected_by_kind` が無い。合格: 0件。`freshness` の各要素に `expected` が出ている。〔11-30 午後の時点では最新が 11-28 のエントリ（廃止の前の形）で、新しいエントリがまだ無い〕
+   - ⑦**Daily と下流**: 平日の Market Data Daily と下流4つ（Market Pulse・Stonks Silo・TANUKI・Portfolio）が成功。合格: すべて success（jpx_only の回は Daily が cancelled・下流が skipped で正）。〔11-30 午後の時点の平日の Daily は 11-27 の手動の1回目 success が最後〕
+   - ⑫**CEG の9月期が Layer3 に入ったか（未反映。次の日曜〈12-06〉の SEC_Data_Update の取り込みで再確認）**: 11-30 の時点で `_freshness.json` の CEG は `SEC_LAG`（case b、提出 0001868275-26-000119・11-09）、`quarterly_2026Q3.json` 無し、TANUKI の `fcf_ttm_end` 2026-06-30・`earnings_pending` あり〔理論株価 $28.06・割安度 −88.2%・funda 65・timing 40 のまま〕。**台帳 `M:CEG`（review_by 2026-12-09）は外さない**（12-09 で CRITICAL＝台帳があっても🔴）。入っていれば、`quarterly_2026Q3.json` ができ `CEG_ttm_series.json` の最新の `ttm_end` が 2026-09-30・`fcf_ttm_end`＝2026-09-30・`earnings_pending` が無いことを確かめ、**理論株価・判定の前後を書き**、台帳 `M:CEG` を外す。合格: 入っている・前後を記録・台帳から外した
+   - ⑤⑦ が合格したら `[[STONKS-DEFICIT-REALITY-EPIC-1]]` の②を済にする（③④は残す）。②が済んだら DUPLICATE-RULES-ZERO-EPIC-1 の規則7（upside のしきい値）へ進む（pipeline.py の 30/10/0 を正にし、段の名前を pipeline が出力に書き、画面は読むだけ。**判定・BUY のゲートに効くので、先に「計算方法の変更の手順」に当たるかを確かめ、当たるなら試算と前後の比較を報告してから commit**）
 ## 決まりへの参照（本文は `CLAUDE_CODE_PROCEDURES.md` の同名の節）
 
 | 知りたいこと | 節 |

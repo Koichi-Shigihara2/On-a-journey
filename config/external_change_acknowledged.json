@@ -112,6 +112,13 @@
       "match": "stock_based_compensation AllocatedShareBasedCompensationExpense→ShareBasedCompensation",
       "acknowledged_date": "2026-11-29",
       "comment": "どちらのタグも2026-09-30までの9か月累計が12,229,000で同じ値（切り替えで値は変わらない）。四半期の値は累計の差で、Q1 4.82M・Q2 5.04M・Q3 2.37M（0.47倍は実際の四半期の変化で、タグの違いではない）。TTM 15.5M＝Q4'25 3.31M＋Q1〜Q3 の合計と一致。SBCは最大EPS・RICEの表示だけで、理論株価・判定に入らない（FCF推定は使っていない）。検証 2026-11-29（docs/architecture/DUPLICATE_RULES_AND_OLD_PATHS_2026-11-28.md §10）"
+    },
+    {
+      "kind": "tag_switch",
+      "ticker": "ENTG",
+      "match": "longlived_impairment ImpairmentOfLongLivedAssetsToBeDisposedOf→AssetImpairmentCharges",
+      "acknowledged_date": "2026-11-30",
+      "comment": "長期性資産の減損の最新の期（2026Q2・Q3）の Layer3 の値は AssetImpairmentCharges（3.8M・0）で、2025までは ImpairmentOfLongLivedAssetsToBeDisposedOf（FY2025 11.7M・両タグで同値）。2026-09-26 の9か月累計は ToBeDisposedOf 10.5M と AssetImpairmentCharges 3.8M で食い違う（Q3 は差の6.7M になりうる）。影響は Stonks ② の足し戻しだけ（TTM 出力の対象外・TANUKI の理論株価・判定に入らない）。試算 2026-11-30: Q3 を6.7Mにすると ttm_addback 9.2M→15.9M（営業利益の1.4%→2.5%で status none→applied）、調整後の営業利益 650.9M→657.6M。段階は黒字のまま・黒字化の予測は無し（breakeven なし）で、判定は変わらない"
     }
   ]
 }
