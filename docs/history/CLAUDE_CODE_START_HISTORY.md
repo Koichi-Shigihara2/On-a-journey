@@ -3429,3 +3429,9 @@ Update workflows実装・本番消費者8ファイル中3/8切替完了〉へ既
    - ③**Weekly の commit に全部入った**: 同じ commit に `estimates_history/`・`daily/`・`attributes/` が入る（`git add` の行が単独であること）。合格: `git show --stat <Weekly の commit>` に3つとも出る
    - ④**sector_master の写し**: `config/sector_master.json` に `rules`・銘柄ごとの `attributes_fetched_at` が無い。合格: grep で 0件・`tickers` 84（11-28 の実測 84）
    - ⑤**`split_reconcile`**: Weekly のログの「走査 N銘柄、当たり M銘柄」と `[SKIP]`。合格: 当たり 0・[SKIP] 0（11-28 の本番データでの走査の実測 0・0）。`_split_reconcile_skips.json` の `skips` が `{}`
+
+12-01 手順55b ⑤⑦ 合格・STONKS-DEFICIT-REALITY-EPIC-1 ② 完了（12-01 夕、Opus）
+- ⑤ Market Pulse の新しいエントリ（2026-12-01T06:31 JST）に `data_quality.expected_by_kind` が無く、`freshness` の要素に `expected`（HY スプレッドは `expected` 2026-11-27・stale・lag 1日）が出ている。11-29・11-30 のエントリは作られない日（11-28 の次が 12-01）。`latest.json` も同じ。
+- ⑦ 11-30 の Market Data Daily（run 21:25Z）success、下流4つ success〔Market Pulse 21:29Z・Stonks Silo 21:29Z・TANUKI 21:33Z・Portfolio 21:48Z〕。それより前の 20:25Z・20:55Z の Daily は jpx_only の cancelled で下流は skipped（正）。
+- 毎朝の確認: 12-01 の System Health はまだ走っていない（`_health_history.json` は 11-30 04:22 UTC のまま。11-30 の ⚠️ は M:CEG〔台帳〕・ENTG・TER で、ENTG・TER は 11-30 に台帳へ登録済みなので次の回で消える）。🔴 0。
+- 55b の残りは ⑪（11-30 の点）と ⑫（12-06）。

@@ -61,11 +61,9 @@
    - 期限: 2026-12-01
    - 確認の手順: ①`attributes/{T}.json` の `estimates.fetched_at` が日曜の定時の時刻に更新されている（監視銘柄84のうち取れない銘柄は一覧にして報告。CIXが取れない理由を確認）②`latest.json` の `guidance_gap.status` が82銘柄で `ok` か `no_estimate`（理由つき）、`report.txt` に `Guidance_Gap` 行がある ③TANUKI SCOREの「成長率−予想(pt)」列で並べ替えられ、stock.htmlに行が出る ④理論株価・判定が前日と同じ。合格したら`[[TANUKI-GUIDANCE-REVISION-BLIND-1]]`をBACKLOG_DONE.mdへ移設する
 
-55b. **残りの確認（⑤⑦ は12-01〈火〉朝、⑫ は12-06〈日〉の取り込みの後）**（STONKS-DEFICIT-REALITY-EPIC-1 ② の2回目ほか。公開は 2026-11-28 手動: kaihatsu `3bc782822d`。ID `STONKS-DEFICIT-REALITY-EPIC-1-2`。11-30 午後に ①②③④⑥⑧⑨⑩⑪ は合格〔記録は履歴〕）
-   - ⑤**`expected_by_kind` の廃止**: 11-29・11-30 の Market Pulse の新しいエントリ（平日の Market Data Daily の後の回。11-30 は 20:47 UTC 以降）に `data_quality.expected_by_kind` が無い。合格: 0件。`freshness` の各要素に `expected` が出ている。〔11-30 午後の時点では最新が 11-28 のエントリ（廃止の前の形）で、新しいエントリがまだ無い〕
-   - ⑦**Daily と下流**: 平日の Market Data Daily と下流4つ（Market Pulse・Stonks Silo・TANUKI・Portfolio）が成功。合格: すべて success（jpx_only の回は Daily が cancelled・下流が skipped で正）。〔11-30 午後の時点の平日の Daily は 11-27 の手動の1回目 success が最後〕
+55b. **残りの確認（⑪の 11-30 の点・⑫ CEG は 12-06〈日〉の取り込みの後）**（STONKS-DEFICIT-REALITY-EPIC-1 ② は 12-01 に済。⑤⑦ 合格・記録は履歴）
+   - ⑪**MACRO PULSE のスコア推移の 11-30 の点**: `05_score_history.json` の `points` の最後が 2026-11-30 で、`recomputed` の同じ日の点と一致。〔12-01 17:53 時点で `points`・`current.as_of` は 11-29 のまま。月曜 22:15 UTC の日次の実行が一覧に出ていない（12-01 03:44Z の1回は fill-returns）。次の日次の後に確かめ、点が増えないなら原因を調べる〕
    - ⑫**CEG の9月期が Layer3 に入ったか（未反映。次の日曜〈12-06〉の SEC_Data_Update の取り込みで再確認）**: 11-30 の時点で `_freshness.json` の CEG は `SEC_LAG`（case b、提出 0001868275-26-000119・11-09）、`quarterly_2026Q3.json` 無し、TANUKI の `fcf_ttm_end` 2026-06-30・`earnings_pending` あり〔理論株価 $28.06・割安度 −88.2%・funda 65・timing 40 のまま〕。**台帳 `M:CEG`（review_by 2026-12-09）は外さない**（12-09 で CRITICAL＝台帳があっても🔴）。入っていれば、`quarterly_2026Q3.json` ができ `CEG_ttm_series.json` の最新の `ttm_end` が 2026-09-30・`fcf_ttm_end`＝2026-09-30・`earnings_pending` が無いことを確かめ、**理論株価・判定の前後を書き**、台帳 `M:CEG` を外す。合格: 入っている・前後を記録・台帳から外した
-   - ⑤⑦ が合格したら `[[STONKS-DEFICIT-REALITY-EPIC-1]]` の②を済にする（③④は残す）。②が済んだら DUPLICATE-RULES-ZERO-EPIC-1 の規則7（upside のしきい値）へ進む（pipeline.py の 30/10/0 を正にし、段の名前を pipeline が出力に書き、画面は読むだけ。**判定・BUY のゲートに効くので、先に「計算方法の変更の手順」に当たるかを確かめ、当たるなら試算と前後の比較を報告してから commit**）
 ## 決まりへの参照（本文は `CLAUDE_CODE_PROCEDURES.md` の同名の節）
 
 | 知りたいこと | 節 |
