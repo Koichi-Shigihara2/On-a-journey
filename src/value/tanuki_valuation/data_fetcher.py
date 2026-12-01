@@ -107,20 +107,9 @@ def _multiples_current(ticker, price, yf_market_cap=None):
 
 
 # セクター別デフォルトβ
-SECTOR_DEFAULT_BETA = {
-    "Technology": 1.20,
-    "Consumer Cyclical": 1.10,
-    "Consumer Defensive": 0.80,
-    "Communication Services": 1.00,
-    "Healthcare": 0.90,
-    "Financial Services": 1.30,
-    "Industrials": 1.10,
-    "Energy": 1.15,
-    "Basic Materials": 1.10,
-    "Real Estate": 0.90,
-    "Utilities": 0.50,
-    "default": 1.00
-}
+# セクター別デフォルトβの表は calculator/wacc.py の1つだけ（[[DUPLICATE-RULES-ZERO-EPIC-1]] 規則8、2026-12-02。
+# 以前は data_fetcher.py にも別の値の表があった。監視の全銘柄が beta_config.json の override を持つので、どちらの表にも今は届かない）
+from calculator.wacc import SECTOR_DEFAULT_BETA, get_default_beta  # noqa: E402
 
 
 def _select_fcf_source(
@@ -1238,8 +1227,8 @@ class TanukiDataFetcher:
             print(f"   [{ticker}] → セクターデフォルトβ採用: {sector} = {sector_beta}")
             return float(sector_beta), f"sector_{sector}"
 
-        # ── 4. 全体デフォルト ──
-        default_beta = SECTOR_DEFAULT_BETA["default"]
+        # ── 4. 全体デフォルト（wacc.py の get_default_beta が表に無いセクターに返す値） ──
+        default_beta = get_default_beta(None)
         print(f"   [{ticker}] → デフォルトβ採用: {default_beta}")
         return float(default_beta), "default"
     
