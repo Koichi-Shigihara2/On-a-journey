@@ -12,6 +12,7 @@
 - 2026-11-30: DUPLICATE-RULES-ZERO-EPIC-1 の規則7（upside のしきい値）済。`pipeline.py` の `UPSIDE_BANDS`（30/10/0/-20）が唯一の置き場で、latest.json の `upside_band`（key・label・positive）を tanuki_score・tanuki_valuation・stock.html が読むだけ。82銘柄で timing_score・コメント・4画面の表示が前後同じ〔Playwright〕、計算方法の変更の手順には当たらない。二重 6→5。rcc WARN 192→176（11-28 の文書のパス9件に注記・市場データ層と SEC 層の一覧を作り直し）
 - 2026-11-29: 手順55c 合格・MARKETPULSE-REVIEW-EPIC-1 を移設（アクティブ26件）。DUPLICATE-RULES-ZERO-EPIC-1 の MACRO PULSE の分（規則10・12・13・14とデッドコード）済、二重 11→7。規則11〔景気後退リスクの点数〕は案a（Python が `05_score_history.json` を書き、画面は読むだけ。線＝今の基準で再計算した参考値・点＝当時の記録）で完了、現在のカードも Python の `current` を読む形に。二重 11→6。手順55b に⑪〔11-30 の点の確認〕を追加
 - 次の作業の順と注記は `PROJECT_STATUS.md` の「次の作業」が正
+- **終業の数の行数は `python tools/count_close.py` の出力だけを使う**（範囲: git の追跡の `.py` から `venv/`・`tests/`・`test_*` を除く。`tools/` は含める。定義は `PROJECT_STATUS.md`「終業の数の数え方の固定」）
 - 依頼文の見出しの【Opus】【Sonnet】に合わせて `/model` で切り替える（`CHAT_RULES.md`「モデルの使い分け」。付いていない依頼はOpus）
 - 報告は20行以内（結論・変わった数・判定の変化・決めてほしいこと）。詳しい表はファイルに置き、場所だけ書く（`CHAT_RULES.md`「報告の形」）
 - 範囲外の発見は直さず、BACKLOGにも入れず、`FINDINGS.md` に1行で記録する（`CHAT_RULES.md`「発見の溜め方と根治の判断」・事例41）。
