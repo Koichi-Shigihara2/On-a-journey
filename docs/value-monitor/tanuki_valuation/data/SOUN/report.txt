@@ -1,6 +1,6 @@
 SOUN INTEGRATED INVESTMENT REPORT
-Generated: 2026-12-01T06:40:29+09:00
-Price: $2.83
+Generated: 2026-12-02T06:40:37+09:00
+Price: $3.06
 Validation_Status: PASS (品質ゲート: 全チェック通過)
 
 [1. TANUKI SCORE]
@@ -8,8 +8,8 @@ Classification: WATCH
 Classification_Pre_Rounding: HOLD
 Funda_Score: 46/100
 Timing_Score (components):
-  Deviation_Rate: +72.4%
-  MA200_Deviation: -57.1%
+  Deviation_Rate: +59.4%
+  MA200_Deviation: -53.5%
   HypeCore_Phase: Phase4 (期待剥落期)
   Analyst_Consensus: Strong Buy | Target: $11 median ($5-$17) | 6 analysts | vs IV: +125.5%
 Comment: DCF信頼性LOW(実績FCF赤字)のためupside依存判定を抑制→WATCH
@@ -34,7 +34,7 @@ Matrix: ④キャッシュ創出力系
 Quadrant: 右下
 Label: 割安×低FCF
 Key_Metric_Y: FCF_Margin = -61.0%
-Deviation_Rate: +72.4%
+Deviation_Rate: +59.4%
 Thresholds:
   RICE_Threshold: 3.0/1.0/0 (>=3.0=high, 1.0-3.0=medium, 0-1.0=low, <0=undefined OCF-negative)
   ROE_Threshold: 15% (above=high profitability)
@@ -58,15 +58,15 @@ Positive deviation = undervalued (intrinsic > current)
 
 
 [3. TANUKI VALUATION]
-Current_Price: $2.83
+Current_Price: $3.06
 Intrinsic_Value_BASE: $4.88
-Deviation_BASE: +72.4%
+Deviation_BASE: +59.5%
 Scenarios:
-BEAR: Growth=35.0%, IV=$4.03, Deviation=+42.4%
-BASE: Growth=50.0%, IV=$4.88, Deviation=+72.4%
-BULL: Growth=60.0%, IV=$5.51, Deviation=+94.7%
-Return_Outlook(BASE): 1年後: $7.32 (+158.7%) / 3年後: $16.47 (+482.0%) / 5年後: $25.57 (+803.5%)
-  5yr_Annualized_Return: +55.3%/yr
+BEAR: Growth=35.0%, IV=$4.03, Deviation=+31.7%
+BASE: Growth=50.0%, IV=$4.88, Deviation=+59.5%
+BULL: Growth=60.0%, IV=$5.51, Deviation=+80.1%
+Return_Outlook(BASE): 1年後: $7.32 (+139.2%) / 3年後: $16.47 (+438.2%) / 5年後: $25.57 (+735.6%)
+  5yr_Annualized_Return: +52.9%/yr
 Growth_Rate_Rec: 48.7% (recommended)
 Growth_Rate_Parallel: 採用値 50.0%（segment_xbrl） / 参考 48.7%（実績CAGR等ベース）
   ⚠️ 実績YoY(直近最大4四半期平均)は51.1%だが、上限50%でクリップして採用（一時的な変動を複数年DCFへそのまま複利適用しないため。calculate_fcf_cagr()と同じ基準）。
@@ -74,9 +74,9 @@ TTM_YoY_Growth: 99.4%
 (DCF Base vs TTM actual: -49.4pt discount)
 Discount_Rate_Primary: 10.00% (DCF discount rate used)
 WACC_CAPM_Reference: 18.55%
-  参考①β込みWACC_IV: $2.25 (Deviation: -20.6%)
-  参考②Rf理論上限_IV（Rf 4.92%、^TNX 2026-11-30）: $21.56 (Deviation: +662.0%)
-  金利感応度チェック: 10年国債利回りが基準4.30%→現在4.92%（^TNX 2026-11-30）に変化すると、Rf基準の必要成長率は-26.3%→-17.3%（+9.0pt、金利環境のみに起因し企業側の材料変化ではない。参考②と同じRf基準の割引率体系だが、Rm=10%基準の主計算とは別のため単純比較不可）
+  参考①β込みWACC_IV: $2.25 (Deviation: -26.6%)
+  参考②Rf理論上限_IV（Rf 5.05%、^TNX 2026-12-01）: $19.76 (Deviation: +545.8%)
+  金利感応度チェック: 10年国債利回りが基準4.30%→現在5.05%（^TNX 2026-12-01）に変化すると、Rf基準の必要成長率は-25.1%→-14.5%（+10.6pt、金利環境のみに起因し企業側の材料変化ではない。参考②と同じRf基準の割引率体系だが、Rm=10%基準の主計算とは別のため単純比較不可）
 Terminal_Growth_Rate: 3.5%
 Beta: 2.5
 FCF_TTM_End: 2026-09-30 (FCF/RICE算出に用いたTTM期末日)
@@ -93,7 +93,7 @@ DCF_Reliability: LOW ⚠️ (FCF実績マイナス: revenue_floor適用, IV参�
   [Policy A: LOW時はBUY/TRIM/HOLD/WATCHをWATCHへ丸め。SELL/PASSは維持。
    FCF実績がマイナスのためIVはrevenue_floorベース推定値。IV絶対値より方向感参考用。]
 Guidance_Gap: 成長率 50.0% − アナリストの売上予想の伸び（次の会計年度・5人）46.9% = +3.1pt／EPS予想の改定（次の会計年度・30日）引き上げ0・引き下げ1
-Upside_Context: β込みWACCの上昇余地 -21%／逆算した成長率 15.2%・TANUKI 50.0%との差 +34.8pt・アナリストの売上予想 46.9%との差 +31.7pt
+Upside_Context: β込みWACCの上昇余地 -27%／逆算した成長率 18.1%・TANUKI 50.0%との差 +31.9pt・アナリストの売上予想 46.9%との差 +28.8pt
 DCF_FCF_PV: $0.34B (4yr discounted FCF sum, pre-alpha, Rm=10%)
 DCF_TV_PV:  $1.67B (terminal value present value, pre-alpha, Rm=10%)
 DCF_v0:     $2.01B (= FCF_PV + TV_PV, Rm=10% enterprise value)
@@ -110,7 +110,7 @@ Sensitivity_Matrix (WACC×成長期間 → IV/share):
   11.0%       $2.79  $4.26  $6.47
 一過性費用の定性評価（AI・参考情報、action判定には未使用）:
   Assessment: 一時的な問題と判断（参考）
-  Reasoning: マクロ変動による一時的な貸倒引当金の計上で、事業運営上の構造的悪化ではなく外部要因による一過性費用と判断される。
+  Reasoning: 理由がマクロ変動による一時的影響と明記されており、事業運営上の構造的問題ではなく外部要因による一過性の費用と判断される。
 Financial_Health:
   Net_Debt: $-0.21B (negative=net cash)
   Total_Debt: $0.00B  Cash: $0.21B
@@ -299,7 +299,7 @@ Valuation_Multiples (PER・PS: 倍率の部品〈SEC〉、PEG・EV_EBITDA・Forw
   PER: N/A
   PER_Forward_yf: -43.9x
   PEG: N/A
-  PS:  5.8x
+  PS:  6.2x
   EV_EBITDA: N/A
   Shares_Basis: sec_weighted  加重平均希薄化後 454,512,160・期末後の発行（買い戻しは負） +0  印: cover_not_after_period_end:2022-03-09
   Shares_OutstandingGap: 表紙の発行済は分母より -96.2%（発行でも希薄化後でもない分〈制限付株・未確定の株等〉。分母には入れない）
@@ -321,10 +321,10 @@ Higher alpha in Phase1-2, lower in Phase3-4
 HYPE_Signal: Combined judgment of Matrix quadrant
 and HypeCore phase
 ERP (Equity Risk Premium, 参考表示):
-  Forward_Earnings_Yield: -2.24%  (ForwardEPS $-0.06 / Price $2.83)
-  Risk_Free_Rate (10Y):  4.92%  (^TNX 2026-11-30)
-  ERP: -7.16%
-  ERP_Signal: 期待過熱圏（市場が将来成長を過度に先取りしている）  [Rf 4.92%, ^TNX 2026-11-30]
+  Forward_Earnings_Yield: -2.07%  (ForwardEPS $-0.06 / Price $3.06)
+  Risk_Free_Rate (10Y):  5.05%  (^TNX 2026-12-01)
+  ERP: -7.12%
+  ERP_Signal: 期待過熱圏（市場が将来成長を過度に先取りしている）  [Rf 5.05%, ^TNX 2026-12-01]
 Valuation_Multiples: Market-provided values (yfinance),
 NOT self-calculated. Distinct from TANUKI IV.
 PER: Price / GAAP EPS (trailing)
