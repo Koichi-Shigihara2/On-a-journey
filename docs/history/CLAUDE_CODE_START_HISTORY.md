@@ -3435,3 +3435,7 @@ Update workflows実装・本番消費者8ファイル中3/8切替完了〉へ既
 - ⑦ 11-30 の Market Data Daily（run 21:25Z）success、下流4つ success〔Market Pulse 21:29Z・Stonks Silo 21:29Z・TANUKI 21:33Z・Portfolio 21:48Z〕。それより前の 20:25Z・20:55Z の Daily は jpx_only の cancelled で下流は skipped（正）。
 - 毎朝の確認: 12-01 の System Health はまだ走っていない（`_health_history.json` は 11-30 04:22 UTC のまま。11-30 の ⚠️ は M:CEG〔台帳〕・ENTG・TER で、ENTG・TER は 11-30 に台帳へ登録済みなので次の回で消える）。🔴 0。
 - 55b の残りは ⑪（11-30 の点）と ⑫（12-06）。
+
+12-02 手順55b ⑪ 合格（12-02 朝、Sonnet）
+- `05_score_history.json` の `points`・`current.as_of`・`recomputed` の最後が 2026-11-30（score 37・`step_rules`）で、recomputed と points の同じ日の点が一致。月曜 22:15 UTC の日次は 12-01 の夜に走った。
+- 12-02 朝の確認: System Health の最新（12-01）は 🔴 0・🆕 0・⚠️ は M:CEG（台帳で確認済み・8日連続）だけ。12-01 の Daily（21:25Z）と下流4つ（Market Pulse・Stonks Silo 21:29Z・TANUKI 21:33Z・Portfolio 21:47Z）success。
