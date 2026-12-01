@@ -27,10 +27,23 @@ def test_jpx_expected_date_allows_for_yahoo_confirmation_lag():
     assert fr.jpx_expected_date(datetime(2026, 11, 27, 0, 44, tzinfo=UTC)) == "2026-11-25"
 
 
-def test_fred_daily_expects_one_business_day_before_us_close():
-    assert fr.expected_as_of("fred_daily", RUN, "2026-11-25") == "2026-11-24"
-    assert fr.expected_as_of("fred_daily", RUN, "2026-11-23") == "2026-11-20"      # 月曜の前は金曜
+def test_fred_daily_expects_three_business_days_before_us_close():
+    # FRED の公表の遅れは1〜3営業日（FRED_LAG_NYSE_DAYS=3）。範囲内は古いにしない（2026-12-01）
+    assert fr.FRED_LAG_NYSE_DAYS == 3
+    assert fr.expected_as_of("fred_daily", RUN, "2026-11-25") == "2026-11-20"      # 11-25 の3取引日前（11-24・11-23・11-20）
+    assert fr.expected_as_of("fred_daily", RUN, "2026-11-30") == "2026-11-24"      # 11-27(金)・11-26は感謝祭の休場・11-25・11-24
+    assert fr.expected_as_of("fred_daily", RUN, "2026-12-01") == "2026-11-25"
     assert fr.expected_as_of("us_close", RUN, "2026-11-25") == "2026-11-25"
+
+
+def test_fred_daily_lag_within_range_is_not_stale_and_beyond_is():
+    # 12-01 06:31 JST の実例: 期待する終値日 11-30・HYスプレッド 11-26（2営業日前）→ 古くない
+    ok = fr.assess({"HYスプレッド": "2026-11-26"}, RUN, "2026-11-30")["HYスプレッド"]
+    assert ok["status"] == "fresh"
+    edge = fr.assess({"HYスプレッド": "2026-11-24"}, RUN, "2026-11-30")["HYスプレッド"]     # ちょうど3営業日前
+    assert edge["status"] == "fresh"
+    over = fr.assess({"HYスプレッド": "2026-11-23"}, RUN, "2026-11-30")["HYスプレッド"]     # 4営業日前は範囲外
+    assert over["status"] == "stale"
 
 
 def test_judge_fresh_stale_unknown():
@@ -73,8 +86,8 @@ def test_data_quality_nikkei_one_trading_day_behind_is_not_flagged_but_older_is(
 
 def test_data_quality_hy_spread_stale_or_missing_date():
     ind, af, b = _entry()
-    dq = sc.data_quality(ind, af, b, "2026-11-25", now_utc=RUN, extras={"HYスプレッド": "2026-11-20"})
-    assert dq["old_elements"] == ["HYスプレッド"] and dq["freshness"]["HYスプレッド"]["expected"] == "2026-11-24"
+    dq = sc.data_quality(ind, af, b, "2026-11-25", now_utc=RUN, extras={"HYスプレッド": "2026-11-19"})   # 期待する日は 11-25 の3取引日前（11-20）
+    assert dq["old_elements"] == ["HYスプレッド"] and dq["freshness"]["HYスプレッド"]["expected"] == "2026-11-20"
     dq = sc.data_quality(ind, af, b, "2026-11-25", now_utc=RUN, extras={"HYスプレッド": None})
     assert dq["old_elements"] == ["HYスプレッド"] and dq["freshness"]["HYスプレッド"]["status"] == "unknown"
 
@@ -135,7 +148,7 @@ def test_system_health_q_macro_liquidity_asof(tmp_path):
                                "data_quality": {"expected_close_date": "2026-11-25", "as_of": {"S&P500": "2026-11-25"}}}]),
                   encoding="utf-8")
     liq = tmp_path / "05_liquidity.csv"
-    liq.write_text("date,sp500,sp500_asof,hy_spread_asof\n2026-11-26,7000,2026-11-20,2026-11-25\n", encoding="utf-8")
+    liq.write_text("date,sp500,sp500_asof,hy_spread_asof\n2026-11-26,7000,2026-11-19,2026-11-25\n", encoding="utf-8")   # 観測日が期待（3取引日前の11-20）より古い
     r = sh._check_q(str(mp), str(liq))
     assert not r["ok"] and "S&P500（FRED）" in r["label"]          # 11-26の行なのに観測日が11-20
     liq.write_text("date,sp500,sp500_asof,hy_spread_asof\n2026-11-26,7000,2026-11-25,2026-11-25\n", encoding="utf-8")

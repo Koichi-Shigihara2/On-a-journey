@@ -29,6 +29,9 @@ KIND_FRED_DAILY = "fred_daily"
 KINDS = (KIND_US_CLOSE, KIND_JPX, KIND_FRED_DAILY)
 
 JPX_CLOSE_HOUR, JPX_CLOSE_MINUTE = 15, 30            # 東京の引け（JST）
+# FRED の日次系列（HYスプレッド等）の公表の遅れ（NYSEの取引日）。実測は1〜3営業日（2026-12-01: 12-01 06:31 JST の時点で HY は11-26＝期待する終値日 11-30 の2営業日前）。
+# 範囲内は「古い」にしない。範囲（3営業日）を超えたら古い
+FRED_LAG_NYSE_DAYS = 3
 JPX_CONFIRM_LAG = timedelta(hours=39)                # Yahooの日足の終値が入るまで（実測の上限。定時の取得は引けの約15時間後）
 _TZ_TYO = ZoneInfo("Asia/Tokyo")
 
@@ -58,11 +61,12 @@ def jpx_expected_date(now_utc: datetime) -> Optional[str]:
     return None
 
 
-def _previous_nyse_day(day: str) -> Optional[str]:
-    days = nyse_trading_days_ending(day, 2)     # day を含む直近2取引日（day が取引日でなければ day より前の2日）
-    if not days:
+def _nyse_day_before(day: str, n: int) -> Optional[str]:
+    """day の n 取引日前（day が取引日でなければ、day より前の直近の取引日から数えて n-1 日前）"""
+    days = nyse_trading_days_ending(day, n + 1)     # day を含む直近 n+1 取引日（day が取引日でなければ day より前の n+1 日）
+    if len(days) < n:
         return None
-    return days[0] if days[-1] == day and len(days) == 2 else days[-1]
+    return days[0] if days[-1] == day and len(days) == n + 1 else days[-n]
 
 
 def expected_as_of(kind: str, now_utc: datetime, us_expected_close: Optional[str]) -> Optional[str]:
@@ -70,7 +74,7 @@ def expected_as_of(kind: str, now_utc: datetime, us_expected_close: Optional[str
     if kind == KIND_JPX:
         return jpx_expected_date(now_utc)
     if kind == KIND_FRED_DAILY:
-        return _previous_nyse_day(us_expected_close) if us_expected_close else None
+        return _nyse_day_before(us_expected_close, FRED_LAG_NYSE_DAYS) if us_expected_close else None
     return us_expected_close
 
 
