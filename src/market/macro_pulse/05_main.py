@@ -9,12 +9,9 @@ MACRO PULSE — Economic Indicators Auto-Update  v6.0
     - S&P500 t0/t1/t5/t10/t20 と変化率を後から自動補完
 
   [監視指標]
-    手入力:  ISM製造業PMI, ISM非製造業PMI
-    FRED自動: NFP, 失業保険4週MA, ミシガン1Y/5Yインフレ期待, CB消費者信頼感,
-              住宅建築許可, 10Y-2Yカーブ, HYスプレッド, VIX
-
-  [Discord リマインダー]
-    --remind フラグ: 当日発表予定の手入力指標を Discord に通知
+    すべて FRED 自動（手入力の指標は無い。2026-12-02 に手入力の仕組みを片付けた）:
+              NFP, 失業保険4週MA, ミシガン消費者信頼感・1Y/5Yインフレ期待（確定値のみ・約1か月遅れ）,
+              CB消費者信頼感, 住宅建築許可, 10Y-2Yカーブ, HYスプレッド, VIX ほか
 
   [市場反応自動補完]
     --fill-returns フラグ: sp500_t1/t5/t10/t20 と ret_* を後から補完
@@ -267,7 +264,6 @@ INDICATOR_CONFIG = {
         "threshold_bull": 5.0,
         "threshold_bear": 0.0,
         "unit": "index",
-        "discord_remind": False,
     },
     "Chicago Fed National Activity": {
         # [[MACRO-PULSE-CFNAI-MA3-SERIES-1]]（2026-10-03）: 表示・説明・閾値（−0.7）は3ヶ月移動平均（CFNAI-MA3）の前提。
@@ -279,7 +275,6 @@ INDICATOR_CONFIG = {
         "threshold_bull": 0.0,
         "threshold_bear": -0.35,
         "unit": "index",
-        "discord_remind": False,
     },
     # ── FRED自動取得 ─────────────────────────────────────────────
     "NFP": {
@@ -291,7 +286,6 @@ INDICATOR_CONFIG = {
         "threshold_bull": 200000,
         "threshold_bear": 100000,
         "unit": "千人",
-        "discord_remind": False,
     },
     "Initial Claims 4W MA": {
         "fred_id": "IC4WSA",
@@ -307,7 +301,6 @@ INDICATOR_CONFIG = {
         "threshold_bull": 250000,
         "threshold_bear": 300000,
         "unit": "件",
-        "discord_remind": False,
     },
     "Michigan Inflation 1Y": {
         "fred_id": "MICH",
@@ -319,7 +312,6 @@ INDICATOR_CONFIG = {
         "threshold_bull": 2.5,
         "threshold_bear": 4.0,
         "unit": "%",
-        "discord_remind": False,
     },
     "Michigan Inflation 5Y": {
         "fred_id": "T5YIE",          # 5-Year Breakeven Inflation Rate（市場ベース代替）
@@ -330,7 +322,6 @@ INDICATOR_CONFIG = {
         "threshold_bull": 2.5,
         "threshold_bear": 3.5,
         "unit": "%",
-        "discord_remind": False,
     },
     "Michigan Consumer Sentiment": {
         "fred_id": "UMCSENT",
@@ -342,7 +333,6 @@ INDICATOR_CONFIG = {
         "threshold_bull": 90.0,
         "threshold_bear": 70.0,
         "unit": "index",
-        "discord_remind": False,
     },
     "Building Permits": {
         "fred_id": "PERMIT",
@@ -354,7 +344,6 @@ INDICATOR_CONFIG = {
         "threshold_bull": 1400.0,
         "threshold_bear": 1200.0,
         "unit": "千件",
-        "discord_remind": False,
     },
     # ── サームルール（月次自動）────────────────────────────
     "Sahm Rule Recession Indicator": {
@@ -365,7 +354,6 @@ INDICATOR_CONFIG = {
         "threshold_bull": 0.3,
         "threshold_bear": 0.5,
         "unit": "pp",
-        "discord_remind": False,
     },
     # ── デイリー指標（毎日自動記録）────────────────────────────
     "Yield Curve 10Y-2Y": {
@@ -375,7 +363,6 @@ INDICATOR_CONFIG = {
         "slug": "yc_10y2y",
         "unit": "%",
         "daily": True,
-        "discord_remind": False,
     },
     "HY Spread": {
         "fred_id": "BAMLH0A0HYM2",
@@ -384,7 +371,6 @@ INDICATOR_CONFIG = {
         "slug": "hy_spread",
         "unit": "%",
         "daily": True,
-        "discord_remind": False,
     },
     "VIX": {
         "fred_id": "VIXCLS",
@@ -393,7 +379,6 @@ INDICATOR_CONFIG = {
         "slug": "vix",
         "unit": "index",
         "daily": True,
-        "discord_remind": False,
     },
 }
 
@@ -624,51 +609,6 @@ def send_discord(message: str):
         logger.info("Discord notification sent.")
     else:
         logger.warning("Discord notification failed.")
-
-def remind_manual_indicators(target_date: date):
-    schedule = load_schedule()
-    date_str = target_date.strftime("%Y-%m-%d")
-    today_rows = schedule[
-        (schedule["release_date"] == date_str) &
-        (schedule["input_method"] == "manual")
-    ]
-
-    if today_rows.empty:
-        logger.info(f"No manual indicators today ({date_str}).")
-        return
-
-    lines = [f"📊 **MACRO PULSE — 手入力リマインダー** ({date_str})"]
-    for _, row in today_rows.iterrows():
-        ind  = row["indicator"]
-        cons = row["consensus"]
-        cons_str = f"  コンセンサス: {cons}" if cons else "  コンセンサス: 未設定"
-        lines.append(f"• **{ind}**\n{cons_str}")
-
-    lines.append("\n→ `data/05_indicator_schedule.csv` の `actual` 列に値を入力してください。")
-    send_discord("\n".join(lines))
-    logger.info(f"Reminded {len(today_rows)} manual indicators.")
-
-def remind_missing_actuals(target_date: date):
-    schedule = load_schedule()
-    cutoff = (target_date - timedelta(days=30)).strftime("%Y-%m-%d")
-    today_str = target_date.strftime("%Y-%m-%d")
-    missing = schedule[
-        (schedule["release_date"] >= cutoff) &
-        (schedule["release_date"] <= today_str) &
-        (schedule["input_method"] == "manual") &
-        (schedule["actual"].str.strip() == "")
-    ]
-
-    if missing.empty:
-        logger.info("No missing actuals.")
-        return
-
-    lines = [f"⚠️ **MACRO PULSE — 未入力アラート** ({today_str})"]
-    for _, row in missing.iterrows():
-        lines.append(f"• **{row['indicator']}** ({row['release_date']}) — actual 未入力")
-    lines.append("\n→ `data/05_indicator_schedule.csv` を更新してください。")
-    send_discord("\n".join(lines))
-    logger.info(f"Missing actuals alert: {len(missing)} rows")
 
 # ─────────────────────────────────────────────────────────────────
 #  FRED アクセス（common.macro_data.reader経由に切替、
@@ -902,14 +842,9 @@ def resolve_forecast(indicator: str, release_date_str: str, actual_val,
 # ─────────────────────────────────────────────────────────────────
 #  指標フェッチ → event row 生成（変更なし）
 # ─────────────────────────────────────────────────────────────────
-# 手入力の速報を観測月の1日へ置く指標（M-3b STEP 1-3）。Michigan Inflation 5YはFREDの値が市場の日次系列（T5YIE）で別物のため含めない
-_PRELIM_TO_OBS_MONTH = {"Michigan Consumer Sentiment", "Michigan Inflation 1Y"}
-
-
 def fetch_event_row(indicator: str, target_date: date,
                     fin_ctx: dict, schedule: pd.DataFrame,
-                    events: pd.DataFrame,
-                    override_actual=None) -> dict:
+                    events: pd.DataFrame) -> dict:
     cfg      = INDICATOR_CONFIG.get(indicator, {})
     fred_id  = cfg.get("fred_id", "")
     date_str = target_date.strftime("%Y-%m-%d")
@@ -931,15 +866,7 @@ def fetch_event_row(indicator: str, target_date: date,
         "known_at_source": "written",
     })
 
-    actual_val = override_actual
-    if override_actual is not None and indicator in _PRELIM_TO_OBS_MONTH:
-        # [[MACRO-PULSE-SLOT-ROWS-1]]（M-3b STEP 1-3）: Michiganの速報（月の中ごろ、手入力）は、その月（観測月）の1日の行に置く。
-        # FREDのUMCSENT・MICHには速報が入らず確定値（月末）だけが入るため、確定値はFREDに入った後にapply_revisions()が
-        # revised_actualとして書く
-        obs = target_date.replace(day=1)
-        row["release_date"] = obs.strftime("%Y-%m-%d")
-        row["event_id"] = make_event_id(indicator, obs)
-
+    actual_val = None
     # MACRODATA-LAYER-CONSTRUCTION-1本番消費者切替（2026-08-12）:
     # common.macro_data.reader経由（ローカルファイル読み取りのみ）に
     # 切替たため、ネットワークI/Oを前提としたリトライ・指数バックオフ
@@ -970,8 +897,7 @@ def fetch_event_row(indicator: str, target_date: date,
     row["consensus"]     = _fmt(fv)
     row["surprise"]      = _fmt(surp)
     row["forecast_source"] = src or ""
-    row["data_source"]   = "FRED" if (fred_id and override_actual is None) else \
-                           ("manual" if override_actual is not None else "N/A")
+    row["data_source"]   = "FRED" if fred_id else "N/A"
 
     return row
 
@@ -2731,11 +2657,11 @@ def update_liquidity_csv(target_date: date, sp500_val: float | None = None, sp50
 #  メインオーケストレーター
 # ─────────────────────────────────────────────────────────────────
 def run(target_date: date, test_mode: bool = False, do_recalc: bool = False,
-        do_update_schedule: bool = False, do_remind: bool = False,
+        do_update_schedule: bool = False,
         do_fill_returns: bool = False, do_weekly_analysis: bool = False):
-    _run_impl(target_date, test_mode, do_recalc, do_update_schedule, do_remind, do_fill_returns, do_weekly_analysis)
+    _run_impl(target_date, test_mode, do_recalc, do_update_schedule, do_fill_returns, do_weekly_analysis)
     # 日次の実行と週次の解説の後に、画面が読むスコア推移を更新する（途中の return の後でも必ず通る）
-    if not (test_mode or do_recalc or do_update_schedule or do_remind or do_fill_returns):
+    if not (test_mode or do_recalc or do_update_schedule or do_fill_returns):
         try:
             update_score_history(target_date)
         except Exception as e:
@@ -2743,20 +2669,16 @@ def run(target_date: date, test_mode: bool = False, do_recalc: bool = False,
 
 
 def _run_impl(target_date: date, test_mode: bool = False, do_recalc: bool = False,
-              do_update_schedule: bool = False, do_remind: bool = False,
+              do_update_schedule: bool = False,
               do_fill_returns: bool = False, do_weekly_analysis: bool = False):
     logger.info(f"=== MACRO PULSE v6.0 | {target_date} | recalc={do_recalc} | "
-                f"update_schedule={do_update_schedule} | remind={do_remind} | "
+                f"update_schedule={do_update_schedule} | remind=False | "
                 f"fill_returns={do_fill_returns} | weekly_analysis={do_weekly_analysis} ===")
 
     ensure_schedule_csv()
     schedule = load_schedule()
     events   = load_events()
     write_signal_steps_json(BASE_DATA_DIR)   # 画面が読む段の表（正は common/step_rules.py。中身が同じなら何も変わらない）
-
-    if do_remind:
-        remind_manual_indicators(target_date)
-        return
 
     if do_weekly_analysis:
         run_weekly_analysis(target_date)
@@ -2770,7 +2692,6 @@ def _run_impl(target_date: date, test_mode: bool = False, do_recalc: bool = Fals
             sys.exit(1)
         update_schedule(fred_api_key)
         update_fed_context(target_date)
-        remind_missing_actuals(target_date)
         logger.info("=== Schedule + Fed Context update complete ===")
         return
 
@@ -2807,16 +2728,8 @@ def _run_impl(target_date: date, test_mode: bool = False, do_recalc: bool = Fals
         if INDICATOR_CONFIG.get(ind, {}).get("daily"):
             continue
 
-        override = None
-        raw = str(sched.get("actual", "")).strip()
-        if raw and raw.lower() not in ("", "nan"):
-            try:
-                override = float(raw)
-            except ValueError:
-                pass
-
         try:
-            row = fetch_event_row(ind, target_date, fin_ctx, schedule, events, override)
+            row = fetch_event_row(ind, target_date, fin_ctx, schedule, events)
             row["sp500_t0"] = str(sp500_t0) if sp500_t0 else ""
             new_rows.append(row)
             time.sleep(0.5)
@@ -2896,7 +2809,6 @@ def main():
     p.add_argument("--test",            action="store_true")
     p.add_argument("--recalc",          action="store_true", help="Recalculate surprises")
     p.add_argument("--update-schedule", action="store_true", help="Update schedule + fed context")
-    p.add_argument("--remind",          action="store_true", help="Send Discord reminders for today's manual indicators")
     p.add_argument("--fill-returns",    action="store_true", help="Backfill S&P500 t+N returns")
     p.add_argument("--weekly-analysis", action="store_true", help="Generate weekly AI commentary")
     p.add_argument("--date", type=str, default=None,
@@ -2908,7 +2820,6 @@ def main():
         test_mode=args.test,
         do_recalc=args.recalc,
         do_update_schedule=args.update_schedule,
-        do_remind=args.remind,
         do_fill_returns=args.fill_returns,
         do_weekly_analysis=args.weekly_analysis)
 

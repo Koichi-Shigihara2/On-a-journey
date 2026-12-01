@@ -18,7 +18,6 @@ on:
           - update-schedule
           - fill-returns
           - recalc
-          - remind
           - weekly-analysis
 
 jobs:
@@ -58,15 +57,6 @@ jobs:
           DISCORD_WEB_HOOK: ${{ secrets.DISCORD_WEB_HOOK }}
         run: |
           python src/market/macro_pulse/05_main.py
-
-      - name: Send Discord reminder for manual indicators
-        if: |
-          (github.event_name == 'schedule' && github.event.schedule == '15 22 * * *') ||
-          (github.event_name == 'workflow_dispatch' && github.event.inputs.mode == 'remind')
-        env:
-          DISCORD_WEB_HOOK: ${{ secrets.DISCORD_WEB_HOOK }}
-        run: |
-          python src/market/macro_pulse/05_main.py --remind
 
       - name: Fill S&P500 returns (t+1/5/10/20)
         if: |

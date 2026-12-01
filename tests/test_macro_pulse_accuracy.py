@@ -457,12 +457,6 @@ class TestSlotRowsToObservationDate:
                                                  self._schedule("Building Permits", "2026-09-15", "PERMIT"), events, None)
         assert not [r for r in rows if r["indicator"] == "Building Permits"]
 
-    def test_manual_michigan_prelim_goes_to_observation_month(self, monkeypatch):
-        """Michiganの速報（手入力、予定表のactual）は、その月の1日の行のactualにする（確定値は後でrevised_actual）。"""
-        row = main05.fetch_event_row("Michigan Consumer Sentiment", date(2026, 10, 9), {},
-                                     pd.DataFrame(columns=main05.SCHEDULE_COLUMNS), _events([]), 55.0)
-        assert row["release_date"] == "2026-10-01" and row["actual"] == "55.0" and row["data_source"] == "manual"
-
     def test_final_value_becomes_revised_actual(self, monkeypatch):
         """速報55.0の行に、FREDの確定値56.1が入るとrevised_actualに書く（M-3 STEP 2の仕組み）。"""
         monkeypatch.setattr(main05, "_store_values", lambda fid: {"2026-10-01": 56.1} if fid == "UMCSENT" else {})

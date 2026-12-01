@@ -2883,6 +2883,21 @@ Layer3の保持期間（[[LAYER3-RETENTION-PERIOD-1]]）・日足の履歴（[[M
 - 勧め: 遅れを受け入れ、画面に「確定値・約1か月遅れ」と出し、使われていない手入力の仕組みと古い説明（`05_main.py` の「手入力: ISM」）を片付ける。公式サイトからの自動取得は、利用条件の確認が前提
 - 8指標すべての取り込みの遅れ（`known_at` と発表日の差）も点検する
 
+**2026-12-02 実施（残りの片付けと点検。値は変えない）:** ①手入力の仕組みを消した: `05_main.py` の `remind_manual_indicators`・`remind_missing_actuals`・`_PRELIM_TO_OBS_MONTH`・`fetch_event_row` の `override_actual`（予定表の `actual` 列を読む経路）・`--remind` フラグと `do_remind`・指標設定の `discord_remind`（12か所、全指標 False 固定で読み手なし）・冒頭の「手入力: ISM」の説明、ワークフロー `MACRO_PULSE_Update.yml` の「手入力リマインダー」の段と `remind` の選択肢、テスト1件（手入力の速報）。予定表（`05_indicator_schedule.csv`）の `input_method` 列と `actual` 列は残す（全101行 FRED。`actual` が入っているのは 2026-03-13 のミシガン1行だけで、もう読まれない）。②画面（MACRO PULSE の指標カードと一覧）のミシガンに「確定値・約1か月遅れ」と出した。③**MACRO PULSE の出力が前後で同じ**: 旧・新の `05_main.py` で `current`（11-28・11-29・12-01 のスコア・局面・各指標）・`recomputed` の末尾・全12指標の `fetch_event_row` を比べて一致（current score 37）。④8指標の取り込みの遅れ（下表。`05_events.csv` の `known_at`〔書いた時刻〕と観測日の差、`known_at_source=written` の直近12件まで。観測日は月次の指標では観測月の1日）:
+
+| 指標（画面の key） | 観測日の置き方 | 観測日→取り込みの日数（中央値／最大） | 発表日（予定表）との差 | 備考 |
+|---|---|---|---|---|
+| Yield Curve 10Y-2Y（yc） | 日次 | 2／2 | — | FRED の日次（1営業日遅れ＋週末） |
+| HY Spread（hy） | 日次 | 2／4 | — | 同上。FRED の遅れは1〜3営業日（[Q] は3営業日まで古いにしない、2026-12-01） |
+| Initial Claims 4W MA（claims） | 週（土曜） | 6／7 | 発表日の 1〜2 日後 | 木曜の発表→翌日に取り込み |
+| Philadelphia Fed Manufacturing（philly） | 月の1日 | 17／19 | — | 月の第3木曜の発表（件数2。直近が少ない） |
+| Chicago Fed National Activity（cfnai） | 月の1日 | 57／60 | — | 翌月下旬の発表（月末から約4週）。8指標で一番遅い |
+| Building Permits（cbcc2） | 月の1日 | 49.5／50 | 発表日の 1〜2 日後 | 翌月中旬の発表（件数2） |
+| Michigan Consumer Sentiment（cbcc） | 月の1日 | 55.5／60 | 発表日（速報）の 8〜22 日後 | **FRED は確定値のみ・約1か月遅れ**（速報は入らない）。画面に表示済み |
+| Sahm Rule（sahm） | 月の1日 | 37／37 | — | 雇用統計の後（件数1） |
+
+月次の指標は `written` の件数が少ない（10月以降の自動の取り込みだけ。それ以前の行は `alfred`・`estimated` の復元）ので、中央値は目安。**判断**: 遅れは仕様（ミシガン・CFNAI・住宅着工許可が約1〜2か月遅れ）で、スコアの入力に使うときは「その時点で分かっていた値」（`known_at`）で組む（実装済み）。公式サイトからの速報の自動取得は利用条件の確認が前提で、今は入れない。**この項目の残りは無い**（段の切り替わり・AI の説明・手入力の片付け・遅れの点検が済み）。確認は手順49⑤・51④（MACRO の週次の後）。
+
 #### 規模の見込み
 小〜中
 
