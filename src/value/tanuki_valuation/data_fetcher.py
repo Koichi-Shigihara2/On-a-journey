@@ -614,11 +614,12 @@ class TanukiDataFetcher:
         # ========================================
         if self.sec_reader:
             try:
-                fcf_avg = self.sec_reader.get_fcf_5yr_avg(ticker)
-                print(f"   [{ticker}] SEC FCF 5yr avg: ${fcf_avg:,.0f}")
-                
                 fcf_list, annual_fcf_dates = self.sec_reader.get_fcf_list_with_dates(ticker, years=5)
                 print(f"   [{ticker}] SEC FCF list: {len(fcf_list)}年分")
+                # [[DUPLICATE-RULES-ZERO-EPIC-1]] 規則9（2026-12-02）: 平均は採用する系列の平均の1本（以前は reader.get_fcf_5yr_avg を
+                # 先に呼び、TTM系列を採ると下で上書きしていた。年次の経路の2銘柄で両者は完全一致を確認済み）
+                fcf_avg = float(mean(fcf_list)) if fcf_list else 0.0
+                print(f"   [{ticker}] SEC FCF 5yr avg: ${fcf_avg:,.0f}")
 
                 # [[FCF-CONVRATE-LOWER-DIVERGENCE-1]]ボトムアップFCF移行
                 # （2026-09-17）: CapEx・SBC・OCF・D&Aを個別系列として取得する
