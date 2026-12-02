@@ -2,6 +2,24 @@
   "note": "確定の行への違う値の上書きを拒んだ記録（common/market_data/fetcher.py::write_daily_rows、[[MARKETDATA-DAILY-ROW-WRITE-1]]）。直すなら理由を指定して write_daily_rows(reason=...) を呼ぶ",
   "entries": [
     {
+      "symbol": "AES",
+      "date": "2026-12-01",
+      "source": "fetch_daily_prices",
+      "fields": {
+        "open": {
+          "old": 15.03499984741211,
+          "new": 15.039999961853027
+        },
+        "volume": {
+          "old": 74490644,
+          "new": 74504600
+        }
+      },
+      "first_at": "2026-12-02T21:27:32Z",
+      "last_at": "2026-12-02T21:27:32Z",
+      "count": 1
+    },
+    {
       "symbol": "KVUE",
       "date": "2026-10-30",
       "source": "fetch_daily_prices",
@@ -14,6 +32,20 @@
       "first_at": "2026-11-03T21:28:09Z",
       "last_at": "2026-11-05T21:26:57Z",
       "count": 3
+    },
+    {
+      "symbol": "TECH",
+      "date": "2026-12-01",
+      "source": "fetch_daily_prices",
+      "fields": {
+        "volume": {
+          "old": 6399014,
+          "new": 6611200
+        }
+      },
+      "first_at": "2026-12-02T21:27:32Z",
+      "last_at": "2026-12-02T21:27:32Z",
+      "count": 1
     }
   ]
 }
