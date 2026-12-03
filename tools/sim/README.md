@@ -14,3 +14,5 @@ python tools/sim/sim.py scope before after --id <ID> --root <出力先> --write 
 - Grok・SEC・Discord は呼ばない。出力は `--root`（既定 `.sim_out/`、gitignore）の下だけ
 - 一時的な差し替え（確かめだけ）は `--hook FILE.py` の `apply(ctx)`（ctx は GS・MC・P・HC のモジュール）
 - テスト: `tests/test_sim_tools.py`（作った値だけ。本物のパイプラインは回さない）
+
+- **日足（`common/market_data/daily/`）を書き換えるコードの試算**は、手元の `daily/` に直接当てない。`.sim_out/` の下に `daily/` を写し、`fetch_daily_prices(..., base_dir=写し)` を呼ぶ（取り直しは `refresh_recent_daily_rows(..., base_dir=写し)`）。前後の比べは `tools/sim/daily_bar_refresh_compare.py`（2026-12-04、DAILY-BAR-REFRESH-1 の試算で手元の `daily/` に当てて `git checkout` で戻した件の再発防止）
