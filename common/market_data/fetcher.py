@@ -364,6 +364,13 @@ _REFRESH_FIELDS = ("open", "high", "low", "close", "volume")
 # Yahooが ^GSPC と同じ出来高の数字を返す指数（2026-12-04、11-25〜12-02 の ^NYA・^RUT は ^GSPC と一致）。出来高は「無し」として扱う:
 # 取得では0にそろえ、取り直しでは出来高を上書きせず、読む側（reader）は None で返す。過去の行は書き換えない
 NO_VOLUME_SYMBOLS = ("^NYA", "^RUT")
+
+
+def _volume_not_refreshed(symbol: str) -> bool:
+    """取り直しで出来高を上書きしない銘柄: ^で始まる指数と DX-Y.NYB。保存した出来高は全日が引けの+25分の同じ途中の値で日どうしの比が
+    一貫しているが、Yahooの今の値（確定した全日分）に替えると、前日までが確定値・最新日だけ途中の値になり、前日比出来高比が偏る
+    （^GSPC は保存/Yahoo 中央値0.58、12-03 の出来高比 1.04→0.60、Market Pulse の Distribution 判定が動かなくなる）。2026-12-04"""
+    return symbol.startswith("^") or symbol == "DX-Y.NYB"
 MARK_ONLY = "mark"
 # 印の欄（値ではない）。_contract_roll は先物の限月の切り替えの印（"confirmed"・"possible"、common/market_data/futures_roll.py、
 # [[EXTERNAL-SOURCE-CHANGE-WATCH-1]] B3、2026-11-04）。印だけを変える経路で付け、確定の行は値が同じなら印も含めてそのまま残る
@@ -512,7 +519,7 @@ def refresh_recent_daily_rows(symbol: str, valid_bars: List[Dict[str, Any]], bas
             continue
         if is_provisional_bar(symbol, b, now):
             continue
-        fields = [k for k in _REFRESH_FIELDS if not (k == "volume" and symbol in NO_VOLUME_SYMBOLS)]
+        fields = [k for k in _REFRESH_FIELDS if not (k == "volume" and _volume_not_refreshed(symbol))]
         changed = [k for k in fields if old.get(k) != b.get(k)]
         if not changed:
             continue

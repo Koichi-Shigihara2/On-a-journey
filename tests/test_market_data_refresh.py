@@ -83,9 +83,9 @@ def test_close_within_1pct_is_overwritten(tmp_path):
 def test_zero_volume_index_row_is_filled(tmp_path):
     """保存した時に出来高が0だった行は、後で Yahoo が出来高を持てば埋まる（^NYA・^RUT は出来高なし扱いのため別のテスト）"""
     base = str(tmp_path)
-    _seed(base, "^DJI", [_bar("2026-11-02", 45000.0, vol=0)])
-    res = fetcher.refresh_recent_daily_rows("^DJI", [_bar("2026-11-02", 45000.0, vol=538000000)], base, EARLY)
-    assert res["refreshed"] == ["2026-11-02"] and _read(base, "^DJI")["2026-11-02"]["volume"] == 538000000
+    _seed(base, "SPY", [_bar("2026-11-02", 650.0, vol=0)])
+    res = fetcher.refresh_recent_daily_rows("SPY", [_bar("2026-11-02", 650.0, vol=34491100)], base, EARLY)
+    assert res["refreshed"] == ["2026-11-02"] and _read(base, "SPY")["2026-11-02"]["volume"] == 34491100
 
 
 def test_only_last_two_trading_days_are_refreshed(tmp_path):
@@ -176,3 +176,24 @@ def test_reader_returns_no_volume_for_no_volume_symbols(tmp_path):
         assert all(r["volume"] is None for r in reader.get_price_series(s, days=5, base_dir=base))
     _seed(base, "^GSPC", [_bar("2026-11-02", 100.0, vol=999)])
     assert reader.get_latest_price("^GSPC", base_dir=base)["volume"] == 999
+
+
+def test_index_and_dollar_index_volume_is_not_refreshed_but_prices_are(tmp_path):
+    """^で始まる指数と DX-Y.NYB は、出来高を上書きしない（open・high・low・close は取り直す）。出来高の差だけなら何も変えない"""
+    base = str(tmp_path)
+    for s in ("^GSPC", "^IXIC", "^DJI", "^VIX", "DX-Y.NYB"):
+        _seed(base, s, [_bar("2026-11-02", 100.0, vol=3000, hi=101.0)])
+        res = fetcher.refresh_recent_daily_rows(s, [_bar("2026-11-02", 100.0, vol=5200, hi=101.3)], base, LATE)
+        got = _read(base, s)["2026-11-02"]
+        assert got["volume"] == 3000 and got["high"] == 101.3 and res["refreshed"] == ["2026-11-02"], s
+        _seed(base, s, [_bar("2026-11-02", 100.0, vol=3000)])
+        only_vol = fetcher.refresh_recent_daily_rows(s, [_bar("2026-11-02", 100.0, vol=5200)], base, LATE)
+        assert only_vol == {"refreshed": [], "ledger": [], "conflict": []} and _read(base, s)["2026-11-02"]["volume"] == 3000, s
+
+
+def test_etf_and_stock_volume_is_still_refreshed(tmp_path):
+    base = str(tmp_path)
+    for s in ("SPY", "AAPL"):
+        _seed(base, s, [_bar("2026-11-02", 100.0, vol=3000)])
+        fetcher.refresh_recent_daily_rows(s, [_bar("2026-11-02", 100.0, vol=3100)], base, LATE)
+        assert _read(base, s)["2026-11-02"]["volume"] == 3100
