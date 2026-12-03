@@ -474,6 +474,8 @@ def write_daily_rows(symbol: str, rows: List[Dict[str, Any]], base_dir: str, now
                  "source": source, "prev": prev, **({"note": note} if note else {})}]
             by_date[d] = new
             out["corrected"].append(d)
+        elif set(_diff_fields(old, new)) == {"volume"} and _volume_not_refreshed(symbol):
+            out["unchanged"].append(d)          # 指数の出来高だけの差は、拒んだ記録にも残さない（毎回の取得で増えるため。他の欄が違えば記録する）
         else:
             out["rejected"].append(d)
             rejects.append({"symbol": symbol, "date": d, "source": source, "fields": _diff_fields(old, new)})

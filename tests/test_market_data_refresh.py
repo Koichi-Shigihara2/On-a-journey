@@ -197,3 +197,18 @@ def test_etf_and_stock_volume_is_still_refreshed(tmp_path):
         _seed(base, s, [_bar("2026-11-02", 100.0, vol=3000)])
         fetcher.refresh_recent_daily_rows(s, [_bar("2026-11-02", 100.0, vol=3100)], base, LATE)
         assert _read(base, s)["2026-11-02"]["volume"] == 3100
+
+
+def test_index_volume_only_difference_is_not_logged_as_rejected_but_other_fields_are(tmp_path):
+    base = str(tmp_path)
+    for s in ("^GSPC", "DX-Y.NYB"):
+        _seed(base, s, [_bar("2026-11-02", 100.0, vol=3000)])
+        out = fetcher.write_daily_rows(s, [_bar("2026-11-02", 100.0, vol=5200)], base, now=LATE)
+        assert out["rejected"] == [] and out["unchanged"] == ["2026-11-02"] and _read(base, s)["2026-11-02"]["volume"] == 3000
+    assert _log(base) == []
+    # 出来高以外の欄も違えば、今までどおり拒んで記録する。株・ETFの出来高だけの差も今までどおり
+    out = fetcher.write_daily_rows("^GSPC", [_bar("2026-11-02", 100.0, vol=5200, hi=105.0)], base, now=LATE)
+    assert out["rejected"] == ["2026-11-02"] and len(_log(base)) == 1
+    _seed(base, "SPY", [_bar("2026-11-02", 100.0, vol=3000)])
+    out = fetcher.write_daily_rows("SPY", [_bar("2026-11-02", 100.0, vol=5200)], base, now=LATE)
+    assert out["rejected"] == ["2026-11-02"] and len(_log(base)) == 2
