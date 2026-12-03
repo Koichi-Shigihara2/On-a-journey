@@ -28,7 +28,7 @@ from datetime import datetime, timedelta
 from typing import Any, Dict, List, Optional
 
 from .calendar_universe import nyse_trading_days_ending, sp500_constituents
-from .fetcher import MARKET_DATA_DIR
+from .fetcher import MARKET_DATA_DIR, NO_VOLUME_SYMBOLS
 
 __all__ = [
     "get_latest_price",
@@ -98,6 +98,8 @@ def get_latest_price(symbol: str, base_dir: Optional[str] = None) -> Optional[Di
         return None
     latest = dict(sorted(records, key=lambda r: r.get("date", ""))[-1])
     latest["symbol"] = symbol
+    if symbol in NO_VOLUME_SYMBOLS:
+        latest["volume"] = None     # Yahooの出来高が ^GSPC と同じ数字（[[DAILY-BAR-REFRESH-1]]）。無しとして返す
     return latest
 
 
@@ -151,7 +153,10 @@ def get_price_series(symbol: str, days: int = 30, base_dir: Optional[str] = None
         return []
 
     anchor_date = max(records.keys())
-    return _price_series_ending_at(symbol, anchor_date, days, base)
+    series = _price_series_ending_at(symbol, anchor_date, days, base)
+    if symbol in NO_VOLUME_SYMBOLS:
+        series = [{**r, "volume": None} for r in series]   # 出来高は無しとして返す（Yahooが ^GSPC と同じ数字を返す指数）
+    return series
 
 
 def get_price_series_as_of(symbol: str, as_of_date: Any, days: int = 30,

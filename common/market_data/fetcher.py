@@ -361,6 +361,9 @@ REFRESH_CLOSE_TOLERANCE = 0.01   # close がこれを超えて違う行は上書
 REFRESH_SETTLE_HOURS = 24        # 確定時刻からこの時間より後に動いた足だけ台帳に残す
 REFRESH_CONFLICT_MARK = "_refresh_close_conflict"
 _REFRESH_FIELDS = ("open", "high", "low", "close", "volume")
+# Yahooが ^GSPC と同じ出来高の数字を返す指数（2026-12-04、11-25〜12-02 の ^NYA・^RUT は ^GSPC と一致）。出来高は「無し」として扱う:
+# 取得では0にそろえ、取り直しでは出来高を上書きせず、読む側（reader）は None で返す。過去の行は書き換えない
+NO_VOLUME_SYMBOLS = ("^NYA", "^RUT")
 MARK_ONLY = "mark"
 # 印の欄（値ではない）。_contract_roll は先物の限月の切り替えの印（"confirmed"・"possible"、common/market_data/futures_roll.py、
 # [[EXTERNAL-SOURCE-CHANGE-WATCH-1]] B3、2026-11-04）。印だけを変える経路で付け、確定の行は値が同じなら印も含めてそのまま残る
@@ -509,7 +512,8 @@ def refresh_recent_daily_rows(symbol: str, valid_bars: List[Dict[str, Any]], bas
             continue
         if is_provisional_bar(symbol, b, now):
             continue
-        changed = [k for k in _REFRESH_FIELDS if old.get(k) != b.get(k)]
+        fields = [k for k in _REFRESH_FIELDS if not (k == "volume" and symbol in NO_VOLUME_SYMBOLS)]
+        changed = [k for k in fields if old.get(k) != b.get(k)]
         if not changed:
             continue
         oc, nc = old.get("close"), b.get("close")
@@ -519,7 +523,7 @@ def refresh_recent_daily_rows(symbol: str, valid_bars: List[Dict[str, Any]], bas
             _log_rejected(base_dir, [{"symbol": symbol, "date": d, "source": "取り直しのclose差1%超（上書きしない）",
                                       "fields": _diff_fields(old, b)}], now)
             continue
-        inc = {**{k: v for k, v in old.items() if not k.startswith("_")}, **{k: b.get(k) for k in _REFRESH_FIELDS}}
+        inc = {**{k: v for k, v in old.items() if not k.startswith("_")}, **{k: b.get(k) for k in fields}}
         final = bar_final_at(symbol, d)
         late = final is None or now > final + timedelta(hours=REFRESH_SETTLE_HOURS)
         res = write_daily_rows(symbol, [inc], base_dir, now=now, source="refresh_recent_daily_rows",
@@ -852,6 +856,9 @@ def fetch_daily_prices(symbols: List[str], base_dir: Optional[str] = None,
     # （自己修復）。既に終値のある過去の行は上書きしない（他システムの入力を
     # 動かさないため）。
     history = _download_historical_bars(target_symbols, period="5d")
+    for _s in NO_VOLUME_SYMBOLS:
+        for _b in history.get(_s) or []:
+            _b["volume"] = 0
     # 指示書㉕ STEP A: 1回目の取得で半数以上の銘柄の最新の足に終値が無い場合は、Yahooが日足を作り直している
     # 時間帯（実測: 00:00〜01:26 UTC頃）に入っている。取り直しても取れないため、取り直さず何も保存せずに終了する
     with_bars = [s for s in target_symbols if history.get(s)]

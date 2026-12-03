@@ -81,11 +81,11 @@ def test_close_within_1pct_is_overwritten(tmp_path):
 
 
 def test_zero_volume_index_row_is_filled(tmp_path):
-    """^NYA のように、保存した時に出来高が0だった行は、後で Yahoo が出来高を持てば埋まる"""
+    """保存した時に出来高が0だった行は、後で Yahoo が出来高を持てば埋まる（^NYA・^RUT は出来高なし扱いのため別のテスト）"""
     base = str(tmp_path)
-    _seed(base, "^NYA", [_bar("2026-11-02", 20000.0, vol=0)])
-    res = fetcher.refresh_recent_daily_rows("^NYA", [_bar("2026-11-02", 20000.0, vol=5130180000)], base, EARLY)
-    assert res["refreshed"] == ["2026-11-02"] and _read(base, "^NYA")["2026-11-02"]["volume"] == 5130180000
+    _seed(base, "^DJI", [_bar("2026-11-02", 45000.0, vol=0)])
+    res = fetcher.refresh_recent_daily_rows("^DJI", [_bar("2026-11-02", 45000.0, vol=538000000)], base, EARLY)
+    assert res["refreshed"] == ["2026-11-02"] and _read(base, "^DJI")["2026-11-02"]["volume"] == 538000000
 
 
 def test_only_last_two_trading_days_are_refreshed(tmp_path):
@@ -138,3 +138,41 @@ def test_writer_still_refuses_unknown_reason_and_plain_overwrite(tmp_path):
     _seed(base, "AAPL", [_bar("2026-11-02", 100.0)])
     out = fetcher.write_daily_rows("AAPL", [_bar("2026-11-02", 100.0, vol=7)], base, now=LATE)
     assert out["rejected"] == ["2026-11-02"] and _read(base, "AAPL")["2026-11-02"]["volume"] == 1000
+
+
+# ── ^NYA・^RUT の出来高は「無し」（Yahooが ^GSPC と同じ数字を返す。2026-12-04） ──
+def test_no_volume_symbols_are_not_refreshed_in_volume_but_other_fields_are(tmp_path):
+    base = str(tmp_path)
+    for s in fetcher.NO_VOLUME_SYMBOLS:
+        _seed(base, s, [_bar("2026-11-02", 20000.0, vol=0, hi=20010.0)])
+        res = fetcher.refresh_recent_daily_rows(s, [_bar("2026-11-02", 20000.0, vol=5520150000, hi=20020.0)], base, LATE)
+        got = _read(base, s)["2026-11-02"]
+        assert got["volume"] == 0 and got["high"] == 20020.0 and res["refreshed"] == ["2026-11-02"]
+
+
+def test_no_volume_symbols_volume_only_difference_changes_nothing(tmp_path):
+    base = str(tmp_path)
+    _seed(base, "^RUT", [_bar("2026-11-02", 2400.0, vol=0)])
+    before = _read(base, "^RUT")
+    res = fetcher.refresh_recent_daily_rows("^RUT", [_bar("2026-11-02", 2400.0, vol=5520150000)], base, LATE)
+    assert res == {"refreshed": [], "ledger": [], "conflict": []} and _read(base, "^RUT") == before
+
+
+def test_fetch_daily_prices_saves_zero_volume_for_no_volume_symbols(tmp_path, monkeypatch):
+    base = str(tmp_path)
+    monkeypatch.setattr(fetcher, "_download_historical_bars",
+                        lambda syms, period="5d", start=None: {"^NYA": [_bar("2026-11-02", 20000.0, vol=5520150000)]})
+    monkeypatch.setattr(fetcher, "_retry_missing_closes", lambda h, **k: {"still_missing": []})
+    fetcher.fetch_daily_prices(["^NYA"], base_dir=base, now=LATE)
+    assert _read(base, "^NYA")["2026-11-02"]["volume"] == 0
+
+
+def test_reader_returns_no_volume_for_no_volume_symbols(tmp_path):
+    from common.market_data import reader
+    base = str(tmp_path)
+    for s in ("^NYA", "^RUT"):
+        _seed(base, s, [_bar("2026-11-02", 100.0, vol=999), _bar("2026-11-03", 101.0, vol=998)])
+        assert reader.get_latest_price(s, base_dir=base)["volume"] is None
+        assert all(r["volume"] is None for r in reader.get_price_series(s, days=5, base_dir=base))
+    _seed(base, "^GSPC", [_bar("2026-11-02", 100.0, vol=999)])
+    assert reader.get_latest_price("^GSPC", base_dir=base)["volume"] == 999
