@@ -65,7 +65,7 @@
 
 55b. **残りの確認（⑫ CEG だけ）**（STONKS-DEFICIT-REALITY-EPIC-1 ② は 12-01 に済。⑤⑦ は 12-01、⑪ は 12-02 に合格・記録は履歴）
    - 日時: 2026-12-07（月）06:30 JST ごろ（12-06〈日〉の SEC_Data_Update〔cron 19:30 UTC〕とその後の連鎖の後。手順56と同じ朝に確かめる）
-   - 期限: 2026-12-09（台帳 `M:CEG` の review_by。この日を過ぎると CRITICAL＝🔴）
+   - 期限: 2026-12-16（台帳 `M:CEG` の review_by。12-07 に 12-09→12-16 へ延長。再確認は 12-13 の SEC_Data_Update の後。なお [M] は提出から30日〔12-09〕で CRITICAL＝🔴になる）
    - ⑫**CEG の9月期が Layer3 に入ったか（未反映。12-06 の SEC_Data_Update の取り込みで再確認）**: 11-30 の時点で `_freshness.json` の CEG は `SEC_LAG`（case b、提出 0001868275-26-000119・11-09）、`quarterly_2026Q3.json` 無し、TANUKI の `fcf_ttm_end` 2026-06-30・`earnings_pending` あり〔理論株価 $28.06・割安度 −88.2%・funda 65・timing 40 のまま〕。**台帳 `M:CEG`（review_by 2026-12-09）は外さない**（12-09 で CRITICAL＝台帳があっても🔴）。入っていれば、`quarterly_2026Q3.json` ができ `CEG_ttm_series.json` の最新の `ttm_end` が 2026-09-30・`fcf_ttm_end`＝2026-09-30・`earnings_pending` が無いことを確かめ、**理論株価・判定の前後を書き**、台帳 `M:CEG` を外す。合格: 入っている・前後を記録・台帳から外した
 56. **PARSER-LAYER3 段2a＋2b（四半期の CF・PL・EPS・株数・RPO を Layer3 の `val` に置き換え）の公開の後の確認**（公開は 2026-12-01 kaihatsu へ。ID `PARSER-LAYER3-SINGLE-SOURCE-1-2`・method_change は登録しない〈理論株価・判定・stage は動かない〉。置き換え 980セル・54銘柄、印は `split_basis_partial` 40・`recast_no_registered_split` 15・`val_suspect` 5・`layer3_zero_parser_nonzero` 2・`nonneg_layer3_negative` 2。試算は82銘柄・全項目の変化0。`docs/architecture/PARSER_LAYER3_STAGE2_STEP0.md` §2c）
    - 日時: 2026-12-07（月）06:30 JST ごろ（12-06〈日〉の SEC_Data_Update〔cron 19:30 UTC〕とその後の連鎖〈HypeCore → TANUKI〉の後。`gh run list --workflow SEC_Data_Update.yml` で成功を先に確かめる）
