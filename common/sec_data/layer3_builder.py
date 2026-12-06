@@ -880,7 +880,7 @@ def _ytd_to_quarterly(fy_entries: list, restating: frozenset = frozenset()) -> t
     前の累計がそれより前の申告から来ているときは、差し引きで四半期を作らずに欠けにする
     （次の差し引きの起点には今の累計を使う）。
 
-    normalizer.py::_ytd_to_quarterly() と同一のアルゴリズムだが、差分変換後の
+    YTD→四半期の差し引きの唯一の実装（normalizer.py・parser.py もこれを呼ぶ。2026-12-07 に normalizer の写しを消した）。差分変換後の
     start/period_days を変換後の期間（前四半期end翌日〜当四半期end）に
     再計算する点が異なる（NORMALIZER-YTD-METADATA-STALE-1のメタデータ
     不整合を修正: 旧実装はvalのみYTD差分にし、start/period_daysをYTD期間
@@ -976,15 +976,16 @@ def _ytd_to_quarterly(fy_entries: list, restating: frozenset = frozenset()) -> t
     return converted, unresolved
 
 
-def _normalize_field_entries(raw_entries: list, additive: bool = True) -> list:
+def _normalize_field_entries(raw_entries: list, additive: bool = True, break_on_restating: bool = True) -> list:
     """
     1フィールドのエントリ群をYTD→単四半期変換する
-    （normalizer.py::_normalize_field()と同型のロジック）。
+    （normalizer.py の `_normalize_field` はこの関数を呼ぶ。2026-12-07 に写しを消した）。
 
     additive=False（株式数等の足し算できない値、NON_ADDITIVE_FIELDS）のときは
     変換せず、年次と単独四半期のエントリだけを返す（YTD累計は捨てる）。
 
     [[QUARTERLY-BASIS-MIX-1]] 案4: 累計どうしのベースが違う差し引きは欠けにする（_ytd_to_quarterly()）。
+    break_on_restating=False は案4の前の動き（normalizer.py が呼ぶ。normalized/ の値を変えないため。2026-12-07、規則2の一本化で写しを消したときに残した）。
     """
     if not raw_entries:
         return []
@@ -1009,7 +1010,7 @@ def _normalize_field_entries(raw_entries: list, additive: bool = True) -> list:
     for e in chain_entries:
         by_fy_start[e["start"]].append(e)
 
-    restating = _restating_filings(raw_entries)
+    restating = _restating_filings(raw_entries) if break_on_restating else frozenset()
     converted: list = []
     unresolved: list = []
     for fy_start, fy_entries in by_fy_start.items():
@@ -1234,7 +1235,7 @@ def _build_missing_quarter_implied_entries(entries: list) -> list:
 def _index_quarterly_by_end(entries: list) -> dict:
     """
     非annualの四半期エントリをend日付でインデックス化する（valueではなく
-    エントリ全体を保持）。normalizer.py::_index_quarterly_by_end()と同一。
+    エントリ全体を保持）。normalizer.py もこれを呼ぶ（2026-12-07 に写しを消した）。
 
     同一end日付に複数候補が存在する場合（単独四半期値=is_ytd Falseと、
     まだ最終クリーンアップ前で残っている未解決の累積値=is_ytd Trueが

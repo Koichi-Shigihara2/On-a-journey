@@ -10,7 +10,7 @@ from typing import Optional, Dict, Any, List
 
 from .config import get_ticker_info
 from .quarterly import TICKER_RESTRICTIONS, _classify_period
-from .normalizer import _ytd_to_quarterly
+from .layer3_builder import _ytd_to_quarterly
 from .tag_definitions import (
     TAG_CANDIDATES, NET_INCOME_CANDIDATES, with_derived_net_income,
     with_derived_intangibles, INTANGIBLE_RESOLVED_DERIVED,

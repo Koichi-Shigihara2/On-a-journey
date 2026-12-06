@@ -12,6 +12,8 @@ from datetime import date, datetime, timedelta
 
 from .contracts import validate_fields
 from .fact_selection import ZERO_TERM, abs_term, derive, set_derived, strip_asof
+# [[DUPLICATE-RULES-ZERO-EPIC-1]] 段2（2026-12-07）: YTD→四半期の差し引き・同じ期の選び方は layer3_builder の1か所（以前はこのファイルに写しがあった）
+from .layer3_builder import _index_quarterly_by_end, _normalize_field_entries
 from .q4_implied import build_q4_implied_entries, implied_q4_value
 
 logger = logging.getLogger(__name__)
@@ -113,158 +115,6 @@ def normalize(ticker: str, raw: dict) -> dict:
         "generated_at": datetime.now().isoformat(),
         "fields": fields_norm,
     }
-
-
-def _normalize_field(entries: list) -> list:
-    """1フィールドのエントリを正規化する"""
-    if not entries:
-        return []
-
-    annual = [e for e in entries if e.get("is_annual")]
-    quarterly = [e for e in entries if not e.get("is_annual")]
-
-    sa_entries = [e for e in quarterly if not e.get("is_ytd")]
-    ytd_entries = [e for e in quarterly if e.get("is_ytd")]
-
-    if not ytd_entries:
-        return sorted(annual + sa_entries, key=lambda x: x["end"])
-
-    # YTDチェーンの起点となるstart（FY開始日）を特定
-    ytd_starts = {e["start"] for e in ytd_entries}
-
-    # Q1 SA など start=FY_start のエントリもYTDチェーンに含める
-    chain_entries = [e for e in quarterly if e["start"] in ytd_starts]
-    passthrough_entries = [e for e in quarterly if e["start"] not in ytd_starts]
-
-    # FY開始日でグルーピング
-    by_fy_start: dict[str, list] = defaultdict(list)
-    for e in chain_entries:
-        by_fy_start[e["start"]].append(e)
-
-    converted: list = []
-    unresolved: list = []
-    for fy_start, fy_entries in by_fy_start.items():
-        sorted_entries = sorted(fy_entries, key=lambda x: x["end"])
-        c, u = _ytd_to_quarterly(sorted_entries)
-        converted.extend(c)
-        unresolved.extend(u)
-
-    # 同一end日付に複数候補（生SA=passthrough / YTD逐次差分=converted）が
-    # 存在する場合、passthrough を優先して1件に絞る。
-    # 多くの企業は同一四半期を「単独3ヶ月」と「累計6/9ヶ月」の両方でXBRLタグ付け
-    # するため（例: AAPL）、両方を素通しすると同一四半期が2件生成され
-    # 二重計上になる（BUG-DUP-QUARTER-1）。生SAタグの方が変換を経ない
-    # 一次情報のため優先する。
-    by_end: dict[str, list] = defaultdict(list)
-    for e in passthrough_entries:
-        by_end[e["end"]].append(("passthrough", e))
-    for e in converted:
-        by_end[e["end"]].append(("converted", e))
-
-    all_quarterly: list = []
-    for end_date, candidates in by_end.items():
-        raw_sa = [e for kind, e in candidates if kind == "passthrough"]
-        pool = raw_sa if raw_sa else [e for kind, e in candidates if kind == "converted"]
-        all_quarterly.append(max(pool, key=lambda x: x.get("filed", "")))
-    all_quarterly.extend(unresolved)
-
-    all_quarterly.sort(key=lambda x: x["end"])
-    return sorted(annual + all_quarterly, key=lambda x: x["end"])
-
-
-def _ytd_to_quarterly(fy_entries: list) -> tuple[list, list]:
-    """
-    YTDエントリのリストを受け取り、差分変換した単一四半期エントリを返す。
-
-    fy_entries: 同一FY内のエントリをend_date昇順でソート済み。
-    Q1（年度最初）がSAの場合は差分なしでそのまま使用し、以降を逐次差分変換する。
-    Q1がSAとして存在せず、チェーン先頭が複数四半期分のYTD（例: 起点Q1が
-    未申告で最初に現れるのが9ヶ月累計等）の場合、その値自体は「1四半期分」
-    としては信頼できない（BUG-CON-YTD-1）ため unresolved に分離するが、
-    後続エントリとの差分計算の起点（prev_ytd）としてはそのまま使用する
-    （2つの累計値の差分はどちらも同じ起点からの累計である限り、起点の
-    絶対値が未確定でも常に正しい単独四半期値になるため）。
-
-    [[NORMALIZER-YTD-METADATA-STALE-1]]対応: Q2以降のYTD差分変換エントリは
-    valのみYTD差分値に更新し、start/period_daysが変換前のYTD期間（FY開始日
-    起点）のまま残っていた。前四半期end翌日〜当四半期endの単四半期期間に
-    再計算する（起点は「前四半期endの翌日」——SECの実際の本人申告SA
-    エントリの慣例〈例: AAPL Revenue実データで確認: Q1 end=2025-12-27の
-    翌日、Q2 start=2025-12-28〉と一致させるため、prev_end自体ではなく
-    +1日した日付を採用する）。
-
-    戻り値: (converted, unresolved)
-    """
-    converted: list = []
-    unresolved: list = []
-    prev_ytd: float = 0
-    prev_ytd_known = False
-    prev_end: str | None = None
-    # [[LAYER3-FIRST-FILED-DATE-1]]: 前回までの累計の first_filed・first_val・_asof（valと同じ計算でたどる）
-    prev_first: dict = ZERO_TERM
-
-    for entry in fy_entries:
-        new_entry = dict(entry)
-
-        if not entry.get("is_ytd"):
-            # SA entry（Q1など）: そのまま使用し、累積YTDに加算
-            standalone = entry["val"]
-            prev_ytd += standalone
-            prev_ytd_known = True
-            prev_end = entry["end"]
-            prev_first = derive([(1, prev_first), (1, entry)])
-            new_entry["val"] = standalone
-            converted.append(new_entry)
-            continue
-
-        if not prev_ytd_known:
-            # チェーン先頭が既にYTD＝起点(Q1相当)が未申告。
-            # この値自体は単独四半期としては使えないため unresolved に回すが、
-            # 以降の差分計算の起点としては採用する。
-            unresolved.append(new_entry)
-            prev_ytd = entry["val"]
-            prev_ytd_known = True
-            prev_end = entry["end"]
-            prev_first = derive([(1, entry)])
-            continue
-
-        # YTD entry: 前回YTDとの差分
-        standalone = entry["val"] - prev_ytd
-        set_derived(new_entry, derive([(1, entry), (-1, prev_first)]))
-        prev_first = derive([(1, entry)])
-        # 異常フラグ: 前QのYTDが正値だったのに累積が減少した場合（決算期変更等）
-        if prev_ytd > 0 and entry["val"] < prev_ytd:
-            new_entry["anomaly"] = True
-            logger.warning(
-                "YTD reversal for end=%s fp=%s val=%s prev_ytd=%s",
-                entry.get("end"), entry.get("fp"), entry["val"], prev_ytd,
-            )
-
-        # start/period_daysを変換後の単四半期期間（前回end翌日〜当期end）に
-        # 再計算する。prev_endがパース不能等で使えない場合は元のstart/
-        # period_days（YTD期間のまま）にフォールバックする（安全側）。
-        new_start = None
-        period_days = entry.get("period_days")
-        if prev_end:
-            try:
-                new_start_date = date.fromisoformat(prev_end) + timedelta(days=1)
-                new_start = new_start_date.isoformat()
-                period_days = (date.fromisoformat(entry["end"]) - new_start_date).days
-            except (ValueError, TypeError):
-                new_start = None
-                period_days = entry.get("period_days")
-
-        prev_ytd = entry["val"]  # YTDは全Q累積なのでprevを上書き
-        prev_end = entry["end"]
-        new_entry["is_ytd"] = False
-        new_entry["val"] = standalone
-        if new_start:
-            new_entry["start"] = new_start
-        if period_days is not None:
-            new_entry["period_days"] = period_days
-        converted.append(new_entry)
-
-    return converted, unresolved
 
 
 # Q4 implied生成本体はcommon/sec_data/q4_implied.py::build_q4_implied_entries()
@@ -408,28 +258,9 @@ def _build_missing_quarter_implied_entries(entries: list) -> list:
     return deduped
 
 
-def _index_quarterly_by_end(entries: list) -> dict:
-    """
-    非annualの四半期エントリをend日付でインデックス化する（value ではなく
-    エントリ全体を保持）。
-
-    同一end日付に複数候補が存在する場合（単独四半期値=is_ytd Falseと、
-    まだ最終クリーンアップ前で残っている未解決の累積値=is_ytd Trueが
-    共存するケース）、単独四半期値を優先する。単独四半期値がない場合のみ
-    累積値にフォールバックし、同種同士では最新filed優先とする。
-    """
-    by_end: dict[str, list] = defaultdict(list)
-    for e in entries:
-        if e.get("is_annual"):
-            continue
-        by_end[e["end"]].append(e)
-
-    result: dict[str, dict] = {}
-    for end_date, candidates in by_end.items():
-        sa = [c for c in candidates if not c.get("is_ytd")]
-        pool = sa if sa else candidates
-        result[end_date] = max(pool, key=lambda x: x.get("filed", ""))
-    return result
+def _normalize_field(entries: list) -> list:
+    """1フィールドのエントリを正規化する（実体は layer3_builder._normalize_field_entries の1か所。normalized/ の値は変えないので案4の欠け〈break_on_restating〉は使わない）"""
+    return _normalize_field_entries(entries, break_on_restating=False)
 
 
 def _calc_gross_profit(fields: dict) -> dict:
