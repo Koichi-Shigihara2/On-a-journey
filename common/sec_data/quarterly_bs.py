@@ -13,7 +13,7 @@ record["replace_marks"][項目]="nonneg_layer3_negative" の印を付ける（HO
 val_suspect（隣の期から外れる印、val_guard の (iii)）のセルは置き換えて record["replace_marks"][項目]="val_suspect:…" の印を残す（原本の再表示・訂正のことが多い）。
 
 parser の四半期のファイルには期末日が無いので、その期の値と一致する Layer3 のエントリの期末日の多数決で決める
-（tools/sim/parser_l3/parser_vs_l3.py の段0の比較と同じ規則。parser のラベル f"{fy}{fp}" は10-Qの前年同期の比較値と
+（段0の比較〈試算の道具 parser_vs_l3.py は 2026-12-07 に削除〉と同じ規則。parser のラベル f"{fy}{fp}" は10-Qの前年同期の比較値と
 区別できないため、ラベルでは決めない）。決まらない期（票が少ない）は置き換えない。
 
 書き手はここだけ: SECParser.parse_and_save が保存の前に呼ぶ（日曜の SEC_Data_Update）。手元で既存のファイルに当てるときは
