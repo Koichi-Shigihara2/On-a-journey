@@ -1,5 +1,5 @@
 {
-  "_comment": "System Health の確認済みの台帳（common/health_history.py）。key は「項目:対象」（例 M:CEG＝[M] の CEG だけ。同じ項目の別の銘柄は止まらない）か、項目の文字だけ（M＝その項目のすべての対象。使うのは対象が無い項目か、本当にすべてを止めたいときだけ）。項目は A〜R。[P] は対象ごとの台帳 config/external_change_acknowledged.json（kind・ticker・match）を使う。台帳に入れた ⚠️ は数えず、3日続いても 🔴 に上げない（⚪ 確認済み。元から🔴の問題は台帳があっても🔴のまま）。review_by を過ぎたら効かない。直さずに待つ理由（外の都合など）と期限を comment に書く。",
+  "_comment": "System Health の確認済みの台帳（common/health_history.py）。key は「項目:対象」（例 M:CEG＝[M] の CEG だけ。同じ項目の別の銘柄は止まらない）か、項目の文字だけ（M＝その項目のすべての対象。使うのは対象が無い項目か、本当にすべてを止めたいときだけ）。項目は A〜R。[P] は対象ごとの台帳 config/external_change_acknowledged.json（kind・ticker・match）を使う。台帳に入れた ⚠️ は数えず、3日続いても 🔴 に上げない（⚪ 確認済み。元から🔴の問題は台帳があっても🔴のまま）。review_by を過ぎたら効かない。[M] の SEC_LAG は config/warn_acknowledged.json の WARN-60（ticker＋accn、review_by は任意）に登録すれば M:銘柄 も確認済みとして読まれる（2026-12-07 に二重登録をやめた。ここの M:銘柄 の行はその上書き用で、既存の M:CEG はこのまま〈WARN-60 に入れると accn が [M] の CRITICAL の判定からも外れるため、12-09 の 🔴 の扱いを変えないよう移していない〉）。直さずに待つ理由（外の都合など）と期限を comment に書く。",
   "acknowledged": [
     {
       "key": "M:CEG",

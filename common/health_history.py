@@ -26,6 +26,7 @@ from typing import Any, Dict, Iterable, List, Optional
 _REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HISTORY_PATH = os.path.join(_REPO, "common", "_health_history.json")
 ACK_PATH = os.path.join(_REPO, "config", "system_health_acknowledged.json")
+WARN_LEDGER_PATH = os.path.join(_REPO, "config", "warn_acknowledged.json")   # [M] の SEC_LAG（WARN-60 の ticker＋accn）。ここに登録すれば M:{ticker} も確認済みになる（台帳の二重の整理、2026-12-07）
 ESCALATE_DAYS = 3        # 台帳に無い ⚠️ がこの日数続いたら 🔴
 KEEP_DAYS = 45           # 記録に残す日数
 
@@ -42,7 +43,7 @@ def load_history(path: Optional[str] = None) -> Dict[str, Any]:
     return {"days": [], "problems": {}}
 
 
-def load_ack(today: str, path: Optional[str] = None) -> Dict[str, dict]:
+def load_ack(today: str, path: Optional[str] = None, warn_path: Optional[str] = None) -> Dict[str, dict]:
     """確認済みの台帳（項目の文字 → 台帳の行）。review_by を過ぎた行は効かない"""
     try:
         with open(path or ACK_PATH, encoding="utf-8") as f:
@@ -50,6 +51,22 @@ def load_ack(today: str, path: Optional[str] = None) -> Dict[str, dict]:
     except (OSError, ValueError):
         return {}
     out = {}
+    # [M] の確認済み（SEC_LAG）は WARN-60 の台帳（config/warn_acknowledged.json、rcc の CHECK-60 と freshness.acknowledged_accns も読む）が
+    # 正。ここでは同じ登録を M:{ticker} として読む（同じ「確認済み」を2か所に別の形で登録しない）。review_by は書いてあれば効く。
+    # この台帳に入れた accn は [M] の CRITICAL の判定からも外れる（freshness.acknowledged_accns）。この台帳の行が優先ではない
+    # （system_health_acknowledged.json に同じ key があればそちら）
+    try:
+        with open(warn_path or WARN_LEDGER_PATH, encoding="utf-8") as f:
+            warn_rows = json.load(f).get("acknowledged") or []
+    except (OSError, ValueError):
+        warn_rows = []
+    for r in warn_rows:
+        if r.get("check") != "WARN-60" or not r.get("ticker"):
+            continue
+        if r.get("review_by") and r["review_by"] < today:
+            continue
+        out.setdefault(f"M:{r['ticker']}", {"key": f"M:{r['ticker']}", "review_by": r.get("review_by"),
+                                           "comment": r.get("comment", ""), "source": "warn_acknowledged.json"})
     for r in rows:
         if not r.get("key"):
             continue

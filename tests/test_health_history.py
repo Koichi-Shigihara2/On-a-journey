@@ -79,7 +79,23 @@ def test_ledger_ignores_rows_past_review_by(tmp_path):
     f = tmp_path / "ack.json"
     f.write_text(json.dumps({"acknowledged": [{"key": "M", "review_by": "2026-12-09"}, {"key": "K", "review_by": "2026-11-20"},
                                                 {"key": "L"}]}), encoding="utf-8")
-    assert sorted(hh.load_ack("2026-11-29", str(f))) == ["L", "M"]
+    assert sorted(hh.load_ack("2026-11-29", str(f), str(tmp_path / "none.json"))) == ["L", "M"]
+
+
+def test_warn60_ledger_registration_also_acknowledges_m_ticker(tmp_path):
+    """WARN-60 の台帳（config/warn_acknowledged.json）に入れた銘柄は M:{ticker} も確認済み（二重登録をしない）。review_by が過ぎれば効かない。
+    system_health_acknowledged.json に同じ key があればそちらが優先"""
+    ack = tmp_path / "ack.json"
+    ack.write_text(json.dumps({"acknowledged": [{"key": "M:ZZZ", "comment": "こちらが優先"}]}), encoding="utf-8")
+    warn = tmp_path / "warn.json"
+    warn.write_text(json.dumps({"acknowledged": [
+        {"check": "WARN-60", "ticker": "CEG", "match": "0001-26-1", "review_by": "2026-12-16"},
+        {"check": "WARN-60", "ticker": "OLD", "match": "0001-26-2", "review_by": "2026-11-01"},
+        {"check": "WARN-60", "ticker": "ZZZ", "match": "0001-26-3"},
+        {"check": "WARN-21", "ticker": "AVAV", "acknowledged_date": "2026-07-12"}]}), encoding="utf-8")
+    out = hh.load_ack("2026-12-07", str(ack), str(warn))
+    assert sorted(out) == ["M:CEG", "M:ZZZ"]
+    assert out["M:ZZZ"]["comment"] == "こちらが優先" and out["M:CEG"]["source"] == "warn_acknowledged.json"
 
 
 def test_external_change_items_are_tracked_one_by_one_and_ledger_items_are_not_problems():
