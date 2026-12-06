@@ -292,18 +292,6 @@ class SECReader:
     # TANUKI VALUATION用ヘルパー
     # =========================================
     
-    def get_fcf_5yr_avg(self, ticker: str) -> float:
-        """FCF 5年平均を取得"""
-        annual_data = self.get_annual_range(ticker, 5)
-        
-        fcf_list = []
-        for data in annual_data:
-            fcf = data.get("cf", {}).get("free_cash_flow")
-            if fcf is not None:
-                fcf_list.append(fcf)
-        
-        return sum(fcf_list) / len(fcf_list) if fcf_list else 0.0
-    
     def get_roe_avg(self, ticker: str, years: int = ROE_AVG_YEARS) -> float:
         """後方互換ラッパー: get_roe_avg_detail() の value のみを返す"""
         avg, _, _ = self.get_roe_avg_detail(ticker, years)
@@ -956,9 +944,6 @@ if __name__ == "__main__":
     
     print("\n=== TSLA サマリー ===")
     print(reader.get_data_summary("TSLA"))
-    
-    print("\n=== TSLA FCF 5年平均 ===")
-    print(f"${reader.get_fcf_5yr_avg('TSLA'):,.0f}")
     
     print("\n=== TSLA ROE平均 ===")
     print(f"{reader.get_roe_avg('TSLA'):.1%}")

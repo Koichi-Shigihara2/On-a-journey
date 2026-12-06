@@ -5,7 +5,7 @@
     from common.sec_data import reader
     
     # TANUKI VALUATION用
-    fcf_avg = reader.get_fcf_5yr_avg("TSLA")
+    fcf_list, fcf_years = reader.get_fcf_list_with_dates("TSLA")
     roe_avg = reader.get_roe_avg("TSLA")
     shares = reader.get_diluted_shares("TSLA")
     
