@@ -49,7 +49,7 @@
     }
   },
   "upside_percent": 111.5,
-  "calculation_date": "2026-12-07T04:44:42+09:00",
+  "calculation_date": "2026-12-07T04:58:45+09:00",
   "formula": "Koichi式 v8.2.0（動的WACC + two_stage DCF + FCFベース自動判定 + 成長オプション）",
   "dcf_type": "two_stage",
   "growth": {
@@ -207,6 +207,12 @@
         {
           "category": "リストラ・事業再編関連",
           "item_name": "リストラ費用",
+          "amount": 71000000,
+          "reason": "一過性の事業再編費用"
+        },
+        {
+          "category": "リストラ・事業再編関連",
+          "item_name": "リストラ費用",
           "amount": 94000000,
           "reason": "一過性の事業再編費用"
         },
@@ -223,14 +229,14 @@
           "reason": "一過性の事業再編費用"
         }
       ],
-      "total_transient_amount": 460000000,
+      "total_transient_amount": 531000000,
       "ai_assessment": {
         "assessment": "transient",
         "reasoning": "理由欄にすべて『一過性の事業再編費用』と明記されており、事業運営上の一時的なリストラ費用と判断される。"
       }
     },
     "action": "flagged",
-    "note": "TTM 2026-10-31 FCF($14443M)が5年平均($10716M)から35%乖離。一過性費用$460Mはあるが、上方乖離のため一過性費用では除外しない。要確認。"
+    "note": "TTM 2026-10-31 FCF($14443M)が5年平均($10716M)から35%乖離。一過性費用$531Mはあるが、上方乖離のため一過性費用では除外しない。要確認。"
   },
   "fcf_estimation": {
     "period_label": "TTM 2026-10-31",
@@ -401,7 +407,7 @@
     "shares_cover": 796000000.0,
     "shares_cover_date": "2026-11-27",
     "outstanding_gap_pct": -1.2,
-    "per_adjusted_ttm": 15.24,
+    "per_adjusted_ttm": 15.42,
     "peg": 0.6448,
     "ps_ttm_sec": 3.205272464354216,
     "ev_ebitda": 15.048,
@@ -423,12 +429,12 @@
     "revenue_ttm": 45309000000,
     "revenue_ttm_end": "2026-10-31",
     "analyst_vs_iv": -26.6,
-    "max_eps": 16.6867,
-    "per_max_eps_ttm": 10.8,
+    "max_eps": 15.4952,
+    "per_max_eps_ttm": 11.6,
     "max_eps_reliability": "HIGH",
     "max_eps_ttm_end": "2026-10-31",
-    "max_eps_shares": 805790897,
-    "max_eps_shares_basis": "current_diluted_fallback"
+    "max_eps_shares": 867750000.0,
+    "max_eps_shares_basis": "ttm_weighted_avg"
   },
   "validation": {
     "model": "basic_checks_only",
@@ -460,7 +466,7 @@
   "risk_free_rate_live_source": "tnx",
   "required_growth_rf_live": -0.2866088371426462,
   "tanuki_score": "BUY",
-  "funda_score": 70,
+  "funda_score": 55,
   "score_comment": "割安圏(112%)で買い余地大、FCF黒字、売上安定成長",
   "timing_score": 65,
   "upside_band": {

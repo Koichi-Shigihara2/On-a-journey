@@ -49,7 +49,7 @@
     }
   },
   "upside_percent": -33.9,
-  "calculation_date": "2026-12-07T04:48:17+09:00",
+  "calculation_date": "2026-12-07T05:01:34+09:00",
   "formula": "Koichi式 v8.2.0（動的WACC + tapering DCF + FCFベース自動判定 + 成長オプション）",
   "dcf_type": "tapering",
   "growth": {
@@ -200,6 +200,12 @@
         {
           "category": "リストラ・事業再編関連",
           "item_name": "リストラ費用",
+          "amount": 22000,
+          "reason": "一過性の事業再編費用"
+        },
+        {
+          "category": "リストラ・事業再編関連",
+          "item_name": "リストラ費用",
           "amount": 24425000,
           "reason": "一過性の事業再編費用"
         },
@@ -216,10 +222,10 @@
           "reason": "一過性の事業再編費用"
         }
       ],
-      "total_transient_amount": 24501000,
+      "total_transient_amount": 24523000,
       "ai_assessment": {
         "assessment": "transient",
-        "reasoning": "理由が『一過性の事業再編費用』と明記されており、事業再編に伴う一時的な費用であるため、事業運営上の一時的な問題と判断される。"
+        "reasoning": "すべての項目の理由が「一過性の事業再編費用」と明記されており、事業運営上の一時的な費用と判断されるため。"
       }
     },
     "action": "flagged",
@@ -372,7 +378,7 @@
     "shares_cover": null,
     "shares_cover_date": null,
     "outstanding_gap_pct": null,
-    "per_adjusted_ttm": 1021.74,
+    "per_adjusted_ttm": 792.08,
     "peg": null,
     "ps_ttm_sec": 9.550874893900883,
     "ev_ebitda": null,
@@ -398,8 +404,8 @@
     "per_max_eps_ttm": null,
     "max_eps_reliability": "HIGH",
     "max_eps_ttm_end": "2026-10-31",
-    "max_eps_shares": 345756353,
-    "max_eps_shares_basis": "current_diluted_fallback"
+    "max_eps_shares": 338598855.25,
+    "max_eps_shares_basis": "ttm_weighted_avg"
   },
   "validation": {
     "model": "basic_checks_only",
@@ -431,7 +437,7 @@
   "risk_free_rate_live_source": "tnx",
   "required_growth_rf_live": 0.033825112970228055,
   "tanuki_score": "GROWTH_PREMIUM",
-  "funda_score": 75,
+  "funda_score": 65,
   "score_comment": "成長率が市場要求を上回る、割高(-34%超)、FCF黒字",
   "timing_score": 30,
   "upside_band": {
