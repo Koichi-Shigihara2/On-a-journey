@@ -1,7 +1,69 @@
 {
   "ticker": "HQY",
-  "last_updated": "2026-11-29T19:47:49.576241",
+  "last_updated": "2026-12-06T19:43:57.265244",
   "quarters": [
+    {
+      "gaap_eps": 0.855944509114474,
+      "adjusted_eps": 1.3736537492910035,
+      "gaap_net_income": 71325000.0,
+      "adjusted_net_income": 114465193.27467002,
+      "diluted_shares_used": 83329000.0,
+      "adjustments": [
+        {
+          "item_id": "sbc",
+          "item_name": "株式報酬費用",
+          "amount": 19238000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "非現金費用",
+          "extracted_from": "us-gaap:ShareBasedCompensation",
+          "category": "株式報酬関連",
+          "net_amount": 14374087.052168448,
+          "tax_rate_applied": 0.252828409805154
+        },
+        {
+          "item_id": "amortization_intangibles",
+          "item_name": "無形資産償却費",
+          "amount": 38500000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "買収関連無形資産の償却",
+          "extracted_from": "us-gaap:AmortizationOfIntangibleAssets",
+          "category": "買収・統合関連",
+          "net_amount": 28766106.222501572,
+          "tax_rate_applied": 0.252828409805154
+        }
+      ],
+      "net_adjustment_total": 43140193.27467002,
+      "filing_date": "2026-10-31",
+      "form": "10-Q",
+      "sector": "ヘルスケア / バイオ",
+      "revenue": 350157000.0,
+      "diluted_shares": 83329000.0,
+      "period_end": "2026-10-31",
+      "fiscal_year": 2027,
+      "quarter": 3,
+      "tax_expense": 24135000.0,
+      "pretax_income": 95460000.0,
+      "ai_analysis": {
+        "health": "過大調整",
+        "comment": "SBCと無形資産償却費はいずれも恒常的に発生する非現金項目であり、一過性とは言い難い。GAAP EPSで市場が判断する場合、非現金費用により企業の実力（キャッシュ生成力）が過小評価されるリスクはあるが、これらを大幅に加算したAdjusted EPS（0.86→1.37）は実態を過大に示す可能性が高い。投資家はSBCの希薄化効果や償却の経済的意味を考慮し、過大調整リスクに留意すべき。",
+        "sources": [
+          {
+            "item": "sbc",
+            "snippet": "非現金費用だが毎期発生する恒常的な株式報酬コスト（従業員インセンティブとして実質的な負担）。",
+            "confidence": 0.2
+          },
+          {
+            "item": "amortization_intangibles",
+            "snippet": "買収関連無形資産の償却で、複数年にわたり恒常的に計上される非現金費用。",
+            "confidence": 0.2
+          }
+        ]
+      }
+    },
     {
       "gaap_eps": 0.781345966148499,
       "adjusted_eps": 1.3478918206220762,
@@ -12,12 +74,12 @@
         {
           "item_id": "sbc",
           "item_name": "株式報酬費用",
-          "amount": 22210000,
+          "amount": 22210000.0,
           "unit": "USD",
           "direction": "add_back",
           "pre_tax": true,
           "reason": "非現金費用",
-          "extracted_from": "us-gaap:AllocatedShareBasedCompensationExpense",
+          "extracted_from": "us-gaap:ShareBasedCompensation",
           "category": "株式報酬関連",
           "net_amount": 16593105.787287315,
           "tax_rate_applied": 0.252899334205884
@@ -46,23 +108,7 @@
       "fiscal_year": 2027,
       "quarter": 2,
       "tax_expense": 22221000.0,
-      "pretax_income": 87865000.0,
-      "ai_analysis": {
-        "health": "過大調整",
-        "comment": "調整項目のSBCと無形資産償却費はいずれも恒常的に発生する費用であり、一過性とは言えません。調整によりEPSが0.78から1.35へ大幅に上昇していますが、市場がGAAP EPSで評価する場合に企業の実力が過小評価される可能性はあるものの、これらは実質的な継続コスト（特にSBCは株主希薄化を伴う）のため、Adjusted EPSは実力を過大に見せているリスクが高いです。投資家は過大評価リスクに警戒し、調整の持続可能性を検証すべきです。",
-        "sources": [
-          {
-            "item": "sbc",
-            "snippet": "株式報酬費用は非現金費用として毎期発生する恒常的なコストであり、調整により実態を過大表示する可能性が高い",
-            "confidence": 0.2
-          },
-          {
-            "item": "amortization_intangibles",
-            "snippet": "買収関連無形資産の償却費は償却期間中恒常的に発生する非現金費用であり、一過性調整として不適切",
-            "confidence": 0.2
-          }
-        ]
-      }
+      "pretax_income": 87865000.0
     },
     {
       "gaap_eps": 0.8166247088440816,
@@ -1054,9 +1100,9 @@
     },
     {
       "gaap_eps": 0.07091795610407114,
-      "adjusted_eps": -0.06209780784629818,
+      "adjusted_eps": -0.06930588406295009,
       "gaap_net_income": 5367000.0,
-      "adjusted_net_income": -4699500.0,
+      "adjusted_net_income": -5245000.0,
       "diluted_shares_used": 75679000.0,
       "adjustments": [
         {
@@ -1088,12 +1134,12 @@
         {
           "item_id": "tax_one_time_dta",
           "item_name": "DTA認識（繰延税金資産）除外",
-          "amount": -10066500.0,
-          "net_amount": -10066500.0,
-          "note": "tax_expense=-4,694,000, median_normal_tax=5,372,500"
+          "amount": -10612000.0,
+          "net_amount": -10612000.0,
+          "note": "tax_expense=-4,694,000, median_normal_tax=5,918,000"
         }
       ],
-      "net_adjustment_total": -10066500.0,
+      "net_adjustment_total": -10612000.0,
       "filing_date": "2021-01-31",
       "form": "10-K",
       "sector": "ヘルスケア / バイオ",
@@ -1798,11 +1844,11 @@
   ],
   "execution_metrics": {
     "revenue_growth_acceleration": {
-      "value": -0.08423415059805661,
+      "value": -0.04730594605921032,
       "reason": "ok",
       "method": "avg4q_yoy_diff",
-      "recent_4q_avg_yoy": 0.07342355714957832,
-      "prior_4q_avg_yoy": 0.15765770774763493
+      "recent_4q_avg_yoy": 0.0770622300021092,
+      "prior_4q_avg_yoy": 0.12436817606131952
     },
     "roic_trend": {
       "years": [
@@ -1830,9 +1876,9 @@
       "reason": "ok"
     },
     "sbc_ratio": {
-      "value": 0.06332470376241689,
+      "value": 0.054941069291774836,
       "reason": "ok",
-      "period_end": "2026-07-31"
+      "period_end": "2026-10-31"
     }
   }
 }

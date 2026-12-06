@@ -1,7 +1,51 @@
 {
   "ticker": "RBRK",
-  "last_updated": "2026-11-29T19:46:25.228569",
+  "last_updated": "2026-12-06T19:42:49.718702",
   "quarters": [
+    {
+      "gaap_eps": -0.2342472411917859,
+      "adjusted_eps": 0.19413834837626154,
+      "gaap_net_income": -48674000.0,
+      "adjusted_net_income": 40339813.27075501,
+      "diluted_shares_used": 207789000.0,
+      "adjustments": [
+        {
+          "item_id": "sbc",
+          "item_name": "株式報酬費用",
+          "amount": 106672000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "非現金費用",
+          "extracted_from": "us-gaap:ShareBasedCompensation",
+          "category": "株式報酬関連",
+          "net_amount": 89013813.27075501,
+          "tax_rate_applied": 0.1655372237254855
+        }
+      ],
+      "net_adjustment_total": 89013813.27075501,
+      "filing_date": "2026-10-31",
+      "form": "10-Q",
+      "sector": "Technology",
+      "revenue": 461514000.0,
+      "diluted_shares": 207789000.0,
+      "period_end": "2026-10-31",
+      "fiscal_year": 2027,
+      "quarter": 3,
+      "tax_expense": 6913000.0,
+      "pretax_income": -41761000.0,
+      "ai_analysis": {
+        "health": "過大調整",
+        "comment": "主な調整はSBC（株式報酬費用）のadd_backであり、これは恒常的に発生するコストであるため調整幅が大きくGAAP EPSを-0.23から+0.19へ転換させている。市場がGAAP EPSの赤字で判断する場合、企業の実力（特にキャッシュ創出力）が過小評価される可能性はあるが、SBCは実質的な希薄化コストを伴うため過大調整のリスクが大きい。投資家は調整後EPSを鵜呑みにせず、希薄化後株主価値や継続的なSBC規模を注視すべきで、過大評価リスクが高い。",
+        "sources": [
+          {
+            "item": "sbc",
+            "snippet": "非現金費用として株式報酬費用をadd_back。SBCは恒常的に発生するコストであり、毎期の報酬として継続する性質を持つ。",
+            "confidence": 0.2
+          }
+        ]
+      }
+    },
     {
       "gaap_eps": -0.2997472064125145,
       "adjusted_eps": 0.14267010145962347,
@@ -12,12 +56,12 @@
         {
           "item_id": "sbc",
           "item_name": "株式報酬費用",
-          "amount": 101018000,
+          "amount": 101018000.0,
           "unit": "USD",
           "direction": "add_back",
           "pre_tax": true,
           "reason": "非現金費用",
-          "extracted_from": "us-gaap:AllocatedShareBasedCompensationExpense",
+          "extracted_from": "us-gaap:ShareBasedCompensation",
           "category": "株式報酬関連",
           "net_amount": 91180879.90052402,
           "tax_rate_applied": 0.09737987387867483
@@ -33,18 +77,7 @@
       "fiscal_year": 2027,
       "quarter": 2,
       "tax_expense": 5482000.0,
-      "pretax_income": -56295000.0,
-      "ai_analysis": {
-        "health": "過大調整",
-        "comment": "SBCは毎期発生する恒常的な報酬コストであり一過性ではないため、GAAP EPS(-0.30)の大幅な赤字をAdjusted EPS(+0.14)に転換する調整は実態を過度に美化している。市場がGAAP EPSで判断する場合、非現金項目を考慮せず企業の実力(特にキャッシュ創出力)を過小評価する可能性があるが、株主希薄化という実質コストを無視すれば過大評価リスクも高い。投資家はSBCの継続性・希薄化効果と今後の現金収支を注視すべき。",
-        "sources": [
-          {
-            "item": "sbc",
-            "snippet": "非現金費用として株式報酬費用をadd_backしているが、継続的に発生する恒常的コストであり一過性ではない。",
-            "confidence": 0.2
-          }
-        ]
-      }
+      "pretax_income": -56295000.0
     },
     {
       "gaap_eps": -0.20549619969754698,
@@ -478,11 +511,11 @@
   ],
   "execution_metrics": {
     "revenue_growth_acceleration": {
-      "value": -0.04617853027792562,
+      "value": -0.10145963667214103,
       "reason": "ok",
       "method": "avg4q_yoy_diff",
-      "recent_4q_avg_yoy": 0.4286917797269011,
-      "prior_4q_avg_yoy": 0.4748703100048267
+      "recent_4q_avg_yoy": 0.38752936686098044,
+      "prior_4q_avg_yoy": 0.48898900353312147
     },
     "roic_trend": {
       "years": [
@@ -510,9 +543,9 @@
       "reason": "insufficient_data"
     },
     "sbc_ratio": {
-      "value": 0.23643214904273743,
+      "value": 0.23113491681725798,
       "reason": "ok",
-      "period_end": "2026-07-31"
+      "period_end": "2026-10-31"
     }
   }
 }

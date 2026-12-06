@@ -1,7 +1,87 @@
 {
   "ticker": "S",
-  "last_updated": "2026-11-29T19:46:34.382532",
+  "last_updated": "2026-12-06T19:42:53.709606",
   "quarters": [
+    {
+      "gaap_eps": -0.11786623628575814,
+      "adjusted_eps": 0.07748005502174252,
+      "gaap_net_income": -40753000.0,
+      "adjusted_net_income": 26789221.25455703,
+      "diluted_shares_used": 345756353.0,
+      "adjustments": [
+        {
+          "item_id": "sbc",
+          "item_name": "株式報酬費用",
+          "amount": 71359000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "非現金費用",
+          "extracted_from": "us-gaap:ShareBasedCompensation",
+          "category": "株式報酬関連",
+          "net_amount": 58576650.33852208,
+          "tax_rate_applied": 0.17912736531450726
+        },
+        {
+          "item_id": "amortization_intangibles",
+          "item_name": "無形資産償却費",
+          "amount": 10900000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "買収関連無形資産の償却",
+          "extracted_from": "us-gaap:AmortizationOfIntangibleAssets",
+          "category": "買収・統合関連",
+          "net_amount": 8947511.71807187,
+          "tax_rate_applied": 0.17912736531450726
+        },
+        {
+          "item_id": "restructuring",
+          "item_name": "リストラ費用",
+          "amount": 22000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "一過性の事業再編費用",
+          "extracted_from": "us-gaap:RestructuringCharges",
+          "category": "リストラ・事業再編関連",
+          "net_amount": 18059.197963080842,
+          "tax_rate_applied": 0.17912736531450726
+        }
+      ],
+      "net_adjustment_total": 67542221.25455703,
+      "filing_date": "2026-10-31",
+      "form": "10-Q",
+      "sector": "Technology",
+      "revenue": 314676000.0,
+      "diluted_shares": 345756353.0,
+      "period_end": "2026-10-31",
+      "fiscal_year": 2027,
+      "quarter": 3,
+      "tax_expense": 6191000.0,
+      "pretax_income": -34562000.0,
+      "ai_analysis": {
+        "health": "過大調整",
+        "comment": "調整項目の大部分を占めるSBC（恒常的非現金費用）と無形資産償却（継続的費用）は実質的なコストであり、リストラ費用の影響は極めて小さいため、GAAP EPSの赤字からAdjusted EPSプラスへの大幅修正は持続可能性に疑問を呈する。市場がGAAP EPSで判断する場合、非現金項目により企業の実力（特にキャッシュ創出力）が過小評価されている可能性はあるが、SBCの継続性と株式希薄化を考慮すると過大評価リスクの方が大きい。投資家は調整後数値ではなく、フリーキャッシュフローとSBCのトレンドを注視すべき。",
+        "sources": [
+          {
+            "item": "sbc",
+            "snippet": "株式報酬費用は毎期発生する恒常的な非現金費用であり、調整により実態を過大評価する可能性が高い",
+            "confidence": 0.2
+          },
+          {
+            "item": "amortization_intangibles",
+            "snippet": "無形資産償却費は買収関連で継続的に発生する費用であり、恒常的性格が強い",
+            "confidence": 0.2
+          },
+          {
+            "item": "restructuring",
+            "snippet": "リストラ費用は一過性の事業再編費用",
+            "confidence": 0.8
+          }
+        ]
+      }
+    },
     {
       "gaap_eps": -0.27347714711790677,
       "adjusted_eps": 0.07232770260320238,
@@ -12,12 +92,12 @@
         {
           "item_id": "sbc",
           "item_name": "株式報酬費用",
-          "amount": 92114000,
+          "amount": 92114000.0,
           "unit": "USD",
           "direction": "add_back",
           "pre_tax": true,
           "reason": "非現金費用",
-          "extracted_from": "us-gaap:AllocatedShareBasedCompensationExpense",
+          "extracted_from": "us-gaap:ShareBasedCompensation",
           "category": "株式報酬関連",
           "net_amount": 85365070.2334988,
           "tax_rate_applied": 0.07326714469571613
@@ -59,28 +139,7 @@
       "fiscal_year": 2027,
       "quarter": 2,
       "tax_expense": 6376000.0,
-      "pretax_income": -87024000.0,
-      "ai_analysis": {
-        "health": "調整大",
-        "comment": "調整項目の多くはSBCと無形資産償却という恒常的コストを含んでおり、リストラは一過性だが全体として調整幅が大きくGAAP EPSを-0.27から+0.07へ転換させている。市場がGAAP EPSで判断する場合、企業の実力（調整後黒字化）が過小評価される可能性が高い。ただしSBCのような恒常的費用を加算しているため調整後EPSが実態を過大に見せているリスクもあり、投資家はSBCの継続性とリストラの再発可能性を注視すべき。",
-        "sources": [
-          {
-            "item": "sbc",
-            "snippet": "非現金費用だがテック企業では毎期発生する恒常的な株式報酬コスト",
-            "confidence": 0.2
-          },
-          {
-            "item": "amortization_intangibles",
-            "snippet": "買収関連無形資産の償却で継続的に発生する非現金費用",
-            "confidence": 0.2
-          },
-          {
-            "item": "restructuring",
-            "snippet": "一過性の事業再編費用としてリストラ関連でほぼ非経常的",
-            "confidence": 0.8
-          }
-        ]
-      }
+      "pretax_income": -87024000.0
     },
     {
       "gaap_eps": -0.22600573553797196,
@@ -1221,11 +1280,11 @@
   ],
   "execution_metrics": {
     "revenue_growth_acceleration": {
-      "value": -0.04481943268099245,
+      "value": -0.03475220114957325,
       "reason": "ok",
       "method": "avg4q_yoy_diff",
-      "recent_4q_avg_yoy": 0.21126106004725595,
-      "prior_4q_avg_yoy": 0.2560804927282484
+      "recent_4q_avg_yoy": 0.20782285726003666,
+      "prior_4q_avg_yoy": 0.2425750584096099
     },
     "roic_trend": {
       "years": [
@@ -1253,9 +1312,9 @@
       "reason": "insufficient_data"
     },
     "sbc_ratio": {
-      "value": 0.31547943188084154,
+      "value": 0.22676975682924658,
       "reason": "ok",
-      "period_end": "2026-07-31"
+      "period_end": "2026-10-31"
     }
   }
 }

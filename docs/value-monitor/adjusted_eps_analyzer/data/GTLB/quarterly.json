@@ -1,7 +1,69 @@
 {
   "ticker": "GTLB",
-  "last_updated": "2026-11-29T19:45:39.724430",
+  "last_updated": "2026-12-06T19:41:59.574422",
   "quarters": [
+    {
+      "gaap_eps": -0.11683346317492659,
+      "adjusted_eps": 0.20764384765965282,
+      "gaap_net_income": -19496000.0,
+      "adjusted_net_income": 34649528.85896627,
+      "diluted_shares_used": 166870000.0,
+      "adjustments": [
+        {
+          "item_id": "sbc",
+          "item_name": "株式報酬費用",
+          "amount": 77202000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "非現金費用",
+          "extracted_from": "us-gaap:ShareBasedCompensation",
+          "category": "株式報酬関連",
+          "net_amount": 52778252.051336,
+          "tax_rate_applied": 0.3163615961848657
+        },
+        {
+          "item_id": "amortization_intangibles",
+          "item_name": "無形資産償却費",
+          "amount": 2000000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "買収関連無形資産の償却",
+          "extracted_from": "us-gaap:AmortizationOfIntangibleAssets",
+          "category": "買収・統合関連",
+          "net_amount": 1367276.8076302686,
+          "tax_rate_applied": 0.3163615961848657
+        }
+      ],
+      "net_adjustment_total": 54145528.85896627,
+      "filing_date": "2026-10-31",
+      "form": "10-Q",
+      "sector": "Technology",
+      "revenue": 293608000.0,
+      "diluted_shares": 166870000.0,
+      "period_end": "2026-10-31",
+      "fiscal_year": 2027,
+      "quarter": 3,
+      "tax_expense": -9022000.0,
+      "pretax_income": -28518000.0,
+      "ai_analysis": {
+        "health": "調整大",
+        "comment": "調整項目の主力は恒常的な株式報酬費用(SBC)と無形資産償却であり、どちらも非現金だが毎期発生する性質の項目です。GAAP EPSが-0.12程度の赤字である一方、Adjusted EPSが+0.21と黒字化するため、市場がGAAP EPSのみで判断する場合、企業のコア事業の実力(特にキャッシュ生成力)が過小評価される可能性が高いです。ただしSBCは株主希薄化を伴う実質コストであるため調整額が大きく、過大評価リスクも存在します。投資家は非GAAPに加えSBCの継続的水準や希薄化効果、フリーキャッシュフローを注視すべきです。",
+        "sources": [
+          {
+            "item": "sbc",
+            "snippet": "非現金費用だが毎期発生する恒常的な株式報酬費用であり、実質的なコストを反映しない可能性",
+            "confidence": 0.2
+          },
+          {
+            "item": "amortization_intangibles",
+            "snippet": "買収関連無形資産の償却で恒常的に発生する非現金項目",
+            "confidence": 0.2
+          }
+        ]
+      }
+    },
     {
       "gaap_eps": -0.21839564204548823,
       "adjusted_eps": 0.20163919427297294,
@@ -12,12 +74,12 @@
         {
           "item_id": "sbc",
           "item_name": "株式報酬費用",
-          "amount": 75006000,
+          "amount": 75006000.0,
           "unit": "USD",
           "direction": "add_back",
           "pre_tax": true,
           "reason": "非現金費用",
-          "extracted_from": "us-gaap:AllocatedShareBasedCompensationExpense",
+          "extracted_from": "us-gaap:ShareBasedCompensation",
           "category": "株式報酬関連",
           "net_amount": 69020731.38689777,
           "tax_rate_applied": 0.0797971977322111
@@ -46,23 +108,7 @@
       "fiscal_year": 2027,
       "quarter": 2,
       "tax_expense": -3195000.0,
-      "pretax_income": -40039000.0,
-      "ai_analysis": {
-        "health": "過大調整",
-        "comment": "SBCと無形資産償却の両調整項目は恒常的な性質が強く、特にSBCは75M超と調整の大半を占め毎期発生するテック企業の標準コストです。GAAP EPSが-0.22の赤字を示す一方、Adjusted EPSが+0.20の黒字化しているため、市場がGAAPベースで判断する場合に企業の実力（非現金費用の実態）が過小評価される可能性があります。ただし恒常的コストの加算戻しは過大調整のリスクが高く、投資家はSBCによる株式希薄化や真のキャッシュフローへの影響を注視すべきで、過大評価リスクも存在します。",
-        "sources": [
-          {
-            "item": "sbc",
-            "snippet": "株式報酬費用は非現金費用だが、成長企業では毎期継続的に発生する恒常的コストであり、従業員インセンティブの本質的部分。",
-            "confidence": 0.2
-          },
-          {
-            "item": "amortization_intangibles",
-            "snippet": "無形資産償却費は買収関連の非現金償却で、過去のM&Aに基づき継続的に発生する恒常的項目。",
-            "confidence": 0.2
-          }
-        ]
-      }
+      "pretax_income": -40039000.0
     },
     {
       "gaap_eps": -0.029256007720008474,
@@ -1139,11 +1185,11 @@
   ],
   "execution_metrics": {
     "revenue_growth_acceleration": {
-      "value": -0.0596081364059195,
+      "value": -0.05494510206274575,
       "reason": "ok",
       "method": "avg4q_yoy_diff",
-      "recent_4q_avg_yoy": 0.23065437153711804,
-      "prior_4q_avg_yoy": 0.29026250794303754
+      "recent_4q_avg_yoy": 0.21944763054060698,
+      "prior_4q_avg_yoy": 0.27439273260335273
     },
     "roic_trend": {
       "years": [
@@ -1171,9 +1217,9 @@
       "reason": "insufficient_data"
     },
     "sbc_ratio": {
-      "value": 0.26202603282399545,
+      "value": 0.2629424266368764,
       "reason": "ok",
-      "period_end": "2026-07-31"
+      "period_end": "2026-10-31"
     }
   }
 }

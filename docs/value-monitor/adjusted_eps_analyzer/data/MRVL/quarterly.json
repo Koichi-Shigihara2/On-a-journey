@@ -1,14 +1,134 @@
 {
   "ticker": "MRVL",
-  "last_updated": "2026-11-29T19:46:06.734136",
+  "last_updated": "2026-12-06T19:42:29.196208",
   "quarters": [
     {
+      "gaap_eps": 0.7514908381220861,
+      "adjusted_eps": 1.1711863990712934,
+      "gaap_net_income": 693100000.0,
+      "adjusted_net_income": 1080185215.8634539,
+      "diluted_shares_used": 922300000.0,
+      "adjustments": [
+        {
+          "item_id": "sbc",
+          "item_name": "株式報酬費用",
+          "amount": 299400000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "非現金費用",
+          "extracted_from": "us-gaap:ShareBasedCompensation",
+          "category": "株式報酬関連",
+          "net_amount": 260434412.6506024,
+          "tax_rate_applied": 0.13014558232931728
+        },
+        {
+          "item_id": "amortization_intangibles",
+          "item_name": "無形資産償却費",
+          "amount": 193500000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "買収関連無形資産の償却",
+          "extracted_from": "us-gaap:AmortizationOfIntangibleAssets",
+          "category": "買収・統合関連",
+          "net_amount": 168316829.8192771,
+          "tax_rate_applied": 0.13014558232931728
+        },
+        {
+          "item_id": "restructuring",
+          "item_name": "リストラ費用",
+          "amount": -300000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "一過性の事業再編費用",
+          "extracted_from": "us-gaap:RestructuringCharges",
+          "category": "リストラ・事業再編関連",
+          "net_amount": -260956.3253012048,
+          "tax_rate_applied": 0.13014558232931728
+        },
+        {
+          "item_id": "contingent_consideration_fv",
+          "item_name": "偶発対価公正価値変動損益",
+          "amount": -47600000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "非現金・非経常の買収偶発対価時価変動",
+          "extracted_from": "us-gaap:BusinessCombinationContingentConsiderationArrangementsChangeInAmountOfContingentConsiderationLiability1",
+          "category": "公正価値変動関連",
+          "net_amount": -41405070.281124495,
+          "tax_rate_applied": 0.13014558232931728
+        }
+      ],
+      "net_adjustment_total": 387085215.8634538,
+      "filing_date": "2026-10-31",
+      "form": "10-Q",
+      "sector": "Technology",
+      "revenue": 3155200000.0,
+      "diluted_shares": 922300000.0,
+      "period_end": "2026-10-31",
+      "fiscal_year": 2027,
+      "quarter": 3,
+      "tax_expense": 103700000.0,
+      "pretax_income": 796800000.0,
+      "special_flags": [
+        "FAIR_VALUE_ADJUSTED"
+      ],
+      "special_notes": {
+        "fair_value_auto_detect": {
+          "flag": "FAIR_VALUE_ADJUSTED",
+          "note": "同じ会計年度のほかの四半期で公正価値変動（非現金・非経常）を調整したため、この四半期の同じ項目も除外して再計算しています（年度内でそろえる）: 偶発対価公正価値変動損益"
+        }
+      },
+      "ai_analysis": {
+        "health": "調整大",
+        "comment": "SBCと無形資産償却が調整の大部分を占め、これらは恒常的に発生する項目（非現金だが実質的なコスト）であるため、調整幅が大きくGAAP EPS（0.75）では企業の実力が見えにくく、市場が実力を過小評価している可能性がある。一方、リストラや偶発対価FV変動は一過性が高い。投資家は非GAAP EPSを参考にしつつ、SBCの希薄化効果や継続的な償却を考慮すべきで、過小評価リスクがある一方、過大調整による過大評価リスクも存在する。",
+        "sources": [
+          {
+            "item": "sbc",
+            "snippet": "株式報酬費用は非現金費用だが、技術企業で毎期発生する恒常的なコストである。",
+            "confidence": 0.2
+          },
+          {
+            "item": "amortization_intangibles",
+            "snippet": "買収関連無形資産の償却は過去のM&Aによる定期的な非現金費用で恒常的。",
+            "confidence": 0.2
+          },
+          {
+            "item": "restructuring",
+            "snippet": "リストラ費用は一過性の事業再編費用として非経常的。",
+            "confidence": 0.8
+          },
+          {
+            "item": "contingent_consideration_fv",
+            "snippet": "偶発対価公正価値変動は非現金・非経常の買収関連項目。",
+            "confidence": 0.75
+          }
+        ]
+      }
+    },
+    {
       "gaap_eps": 0.3343465045592705,
-      "adjusted_eps": 0.5269293841349117,
+      "adjusted_eps": 0.9052897822364812,
       "gaap_net_income": 308000000.0,
-      "adjusted_net_income": 485407348.66508067,
+      "adjusted_net_income": 833952947.3962464,
       "diluted_shares_used": 921200000.0,
       "adjustments": [
+        {
+          "item_id": "sbc",
+          "item_name": "株式報酬費用",
+          "amount": 326200000.0,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "非現金費用",
+          "extracted_from": "us-gaap:ShareBasedCompensation",
+          "category": "株式報酬関連",
+          "net_amount": 265581813.37562782,
+          "tax_rate_applied": 0.1858313507798044
+        },
         {
           "item_id": "amortization_intangibles",
           "item_name": "無形資産償却費",
@@ -34,9 +154,22 @@
           "category": "リストラ・事業再編関連",
           "net_amount": 2442505.947660587,
           "tax_rate_applied": 0.1858313507798044
+        },
+        {
+          "item_id": "contingent_consideration_fv",
+          "item_name": "偶発対価公正価値変動損益",
+          "amount": 101900000.0,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "非現金・非経常の買収偶発対価時価変動",
+          "extracted_from": "us-gaap:BusinessCombinationContingentConsiderationArrangementsChangeInAmountOfContingentConsiderationLiability1",
+          "category": "公正価値変動関連",
+          "net_amount": 82963785.35553794,
+          "tax_rate_applied": 0.1858313507798044
         }
       ],
-      "net_adjustment_total": 177407348.66508064,
+      "net_adjustment_total": 525952947.3962464,
       "filing_date": "2026-08-01",
       "form": "10-Q",
       "sector": "Technology",
@@ -47,21 +180,14 @@
       "quarter": 2,
       "tax_expense": 70300000.0,
       "pretax_income": 378300000.0,
-      "ai_analysis": {
-        "health": "調整大",
-        "comment": "主な調整項目である無形資産償却費は買収に伴う恒常的な非現金費用であり、リストラ費用は一過性。調整によりAdjusted EPSがGAAP EPSの約1.58倍に跳ね上がるため、市場がGAAPベースで判断する場合、非現金償却により企業の実力（キャッシュ生成力）が過小評価される可能性が高い。投資家は調整後EPSを参考にしつつ、償却費が今後も継続する点を考慮すべきであり、過小評価リスクはあるが非GAAP重視の過大評価リスクも伴う。",
-        "sources": [
-          {
-            "item": "amortization_intangibles",
-            "snippet": "買収関連無形資産の償却は毎期継続して発生する恒常的な非現金費用であり、真に一過性とはみなせない。",
-            "confidence": 0.2
-          },
-          {
-            "item": "restructuring",
-            "snippet": "一過性の事業再編費用としてリストラ費用は調整対象として妥当。",
-            "confidence": 0.8
-          }
-        ]
+      "special_flags": [
+        "FAIR_VALUE_ADJUSTED"
+      ],
+      "special_notes": {
+        "fair_value_auto_detect": {
+          "flag": "FAIR_VALUE_ADJUSTED",
+          "note": "同じ会計年度のほかの四半期で公正価値変動（非現金・非経常）を調整したため、この四半期の同じ項目も除外して再計算しています（年度内でそろえる）: 偶発対価公正価値変動損益"
+        }
       }
     },
     {
@@ -1052,9 +1178,9 @@
     },
     {
       "gaap_eps": 0.007739992470824445,
-      "adjusted_eps": -0.11945413477224244,
+      "adjusted_eps": -0.12459907140168151,
       "gaap_net_income": 6168000.0,
-      "adjusted_net_income": -95193000.0,
+      "adjusted_net_income": -99293000.0,
       "diluted_shares_used": 796900000.0,
       "adjustments": [
         {
@@ -1099,12 +1225,12 @@
         {
           "item_id": "tax_one_time_dta",
           "item_name": "DTA認識（繰延税金資産）除外",
-          "amount": -101361000.0,
-          "net_amount": -101361000.0,
-          "note": "tax_expense=-62,461,000, median_normal_tax=38,900,000"
+          "amount": -105461000.0,
+          "net_amount": -105461000.0,
+          "note": "tax_expense=-62,461,000, median_normal_tax=43,000,000"
         }
       ],
-      "net_adjustment_total": -101361000.0,
+      "net_adjustment_total": -105461000.0,
       "filing_date": "2022-01-29",
       "form": "10-K",
       "sector": "Technology",
@@ -1295,9 +1421,9 @@
     },
     {
       "gaap_eps": 0.02472488038277512,
-      "adjusted_eps": -0.10052930622009569,
+      "adjusted_eps": -0.10665968899521532,
       "gaap_net_income": 16536000.0,
-      "adjusted_net_income": -67234000.0,
+      "adjusted_net_income": -71334000.0,
       "diluted_shares_used": 668800000.0,
       "adjustments": [
         {
@@ -1329,12 +1455,12 @@
         {
           "item_id": "tax_one_time_dta",
           "item_name": "DTA認識（繰延税金資産）除外",
-          "amount": -83770000.0,
-          "net_amount": -83770000.0,
-          "note": "tax_expense=-44,870,000, median_normal_tax=38,900,000"
+          "amount": -87870000.0,
+          "net_amount": -87870000.0,
+          "note": "tax_expense=-44,870,000, median_normal_tax=43,000,000"
         }
       ],
-      "net_adjustment_total": -83770000.0,
+      "net_adjustment_total": -87870000.0,
       "filing_date": "2021-01-30",
       "form": "10-K",
       "sector": "Technology",
@@ -1853,9 +1979,9 @@
     },
     {
       "gaap_eps": 0.012023502665663374,
-      "adjusted_eps": -0.11049027926759632,
+      "adjusted_eps": -0.11778371926304236,
       "gaap_net_income": 6759000.0,
-      "adjusted_net_income": -62112000.0,
+      "adjusted_net_income": -66212000.0,
       "diluted_shares_used": 562149000.0,
       "adjustments": [
         {
@@ -1900,12 +2026,12 @@
         {
           "item_id": "tax_one_time_dta",
           "item_name": "DTA認識（繰延税金資産）除外",
-          "amount": -68871000.0,
-          "net_amount": -68871000.0,
-          "note": "tax_expense=-29,971,000, median_normal_tax=38,900,000"
+          "amount": -72971000.0,
+          "net_amount": -72971000.0,
+          "note": "tax_expense=-29,971,000, median_normal_tax=43,000,000"
         }
       ],
-      "net_adjustment_total": -68871000.0,
+      "net_adjustment_total": -72971000.0,
       "filing_date": "2018-08-04",
       "form": "10-Q",
       "sector": "Technology",
@@ -2150,11 +2276,11 @@
   ],
   "execution_metrics": {
     "revenue_growth_acceleration": {
-      "value": -0.08027165976720207,
+      "value": -0.11700974278243659,
       "reason": "ok",
       "method": "avg4q_yoy_diff",
-      "recent_4q_avg_yoy": 0.3075726510201841,
-      "prior_4q_avg_yoy": 0.3878443107873862
+      "recent_4q_avg_yoy": 0.3457304935672211,
+      "prior_4q_avg_yoy": 0.46274023634965766
     },
     "roic_trend": {
       "years": [
@@ -2182,9 +2308,9 @@
       "reason": "insufficient_data"
     },
     "sbc_ratio": {
-      "value": null,
-      "reason": "no_sbc_data",
-      "period_end": "2026-08-01"
+      "value": 0.09489097363083164,
+      "reason": "ok",
+      "period_end": "2026-10-31"
     }
   }
 }
