@@ -3439,3 +3439,14 @@ Update workflows実装・本番消費者8ファイル中3/8切替完了〉へ既
 12-02 手順55b ⑪ 合格（12-02 朝、Sonnet）
 - `05_score_history.json` の `points`・`current.as_of`・`recomputed` の最後が 2026-11-30（score 37・`step_rules`）で、recomputed と points の同じ日の点が一致。月曜 22:15 UTC の日次は 12-01 の夜に走った。
 - 12-02 朝の確認: System Health の最新（12-01）は 🔴 0・🆕 0・⚠️ は M:CEG（台帳で確認済み・8日連続）だけ。12-01 の Daily（21:25Z）と下流4つ（Market Pulse・Stonks Silo 21:29Z・TANUKI 21:33Z・Portfolio 21:47Z）success。
+
+
+## 2026-12-07 済んだ手順（56。PARSER-LAYER3 段2a＋2b の公開の後の確認に合格。段2の束を実行）
+56. **PARSER-LAYER3 段2a＋2b（四半期の CF・PL・EPS・株数・RPO を Layer3 の `val` に置き換え）の公開の後の確認**（公開は 2026-12-01 kaihatsu へ。ID `PARSER-LAYER3-SINGLE-SOURCE-1-2`・method_change は登録しない〈理論株価・判定・stage は動かない〉。置き換え 980セル・54銘柄、印は `split_basis_partial` 40・`recast_no_registered_split` 15・`val_suspect` 5・`layer3_zero_parser_nonzero` 2・`nonneg_layer3_negative` 2。試算は82銘柄・全項目の変化0。`docs/architecture/PARSER_LAYER3_STAGE2_STEP0.md` §2c）
+   - 日時: 2026-12-07（月）06:30 JST ごろ（12-06〈日〉の SEC_Data_Update〔cron 19:30 UTC〕とその後の連鎖〈HypeCore → TANUKI〉の後。`gh run list --workflow SEC_Data_Update.yml` で成功を先に確かめる）
+   - 期限: 2026-12-08
+   - ①**置き換え済みの期が戻っていない**: 12-01 に置き換えた 980セルが、日曜の取り込み後も Layer3 の `val` と一致している（`python common/sec_data/quarterly_bs.py` を手元で実行して「置き換えたセル」が **0** か、増分が日曜に増えた四半期の分だけ）。合格: 既存の期の差 0
+   - ②**新しい四半期のファイル**: 日曜に増えた `quarterly_*.json` の CF・PL・EPS・株数・RPO が Layer3 の `val` と一致し（`replace_from_layer3` が `splits` を渡して印を付ける）、印の種類が上の5種に収まる。合格: 不一致 0・新しい種類の印 0
+   - ③**TANUKI・HypeCore**: 日曜後の TANUKI の `latest.json` で、理論株価・判定・funda・stage が、12-06 の前日との差が新しい決算の分だけ（`earnings_pending` が `none` に戻った銘柄）。合格: 置き換えが原因の変化 0（変化した銘柄は、新しい四半期か株価・F&G の動き）
+   - ④rcc NG 0・`build_output_inventory.py --check` の出力の一覧が同じ。合格後、PARSER-LAYER3-SINGLE-SOURCE-1 の記録に「段2 済」と書く（段3〈年次〉以降が残るので閉じない）。**古い経路の削除（DUPLICATE-RULES-ZERO-EPIC-1 段2。`BACKLOG.md` の EPIC の段2・目安12-08）は、この確認が済んでから**
+- 結果: 合格（12-07 朝）。記録は `BACKLOG.md` の DUPLICATE-RULES-ZERO-EPIC-1 の「段2 済」

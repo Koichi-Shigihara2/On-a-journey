@@ -12,13 +12,13 @@
 自体とは無関係な話題であることに留意）**
 
 **【本線】2026-11-28 から: `[[DUPLICATE-RULES-ZERO-EPIC-1]]`（二重実装の規則を0にする。0になったら機能の追加に入る）。段0＝11-29〜30 の手順55a・b・c の確認、段1＝12-01 の段2a の公開、段2＝段2a の確認の後に古い経路とデッドコードを消す、段3＝小さい種（6・5・3 は11-28 に済、二重 14→11）、段4〜6＝計算方法を変える段（段2a の公開・確認の後。MAC-11・MAC-20 は手順55c の後）。この EPIC の間は、新しい機能・改善・ゲートや手順の改善を行わない（事故を除く）。詳細は BACKLOG と `docs/architecture/DUPLICATE_RULES_AND_OLD_PATHS_2026-11-28.md`。下の番号の作業は、この本線に重ならない範囲で進める**
-**次の作業（2026-12-04 更新〈それまでは2026-11-27 終業〉。上から順。確認の中身は CLAUDE_CODE_START.md「次回の確認手順」〈未済のものだけ〉が正）**:
-1. **12-07（月）06:30 JST ごろ**: 手順56（PARSER-LAYER3 段2a＋2b の公開の後の確認）と手順55b ⑫（CEG）。12-06〈日〉の SEC_Data_Update の後
-2. **手順56 の合格の後 → 段2の束**（DUPLICATE-RULES-ZERO-EPIC-1 段2。下の「段2の束に入れるもの」を1回で）
-3. **DAILY-BAR-REFRESH-1 の公開（手順57）**: ブランチ `daily-bar-refresh-1`〈`b731ad391c`〉を kaihatsu へ。確認は手順57の①〜⑦
-4. **段4a**（EPS ANALYZER を Layer3 へ。計算方法の変更として〔`DUPLICATE_RULES_STAGE4_STEP0.md`〕）
-5. **parser 側の残り**（段3〈年次〉・parser の Q4 の確認。`[[PARSER-LAYER3-SINGLE-SOURCE-1]]`）
+**次の作業（2026-12-07 終業 更新〈それまでは2026-12-04〉。上から順。確認の中身は CLAUDE_CODE_START.md「次回の確認手順」〈未済のものだけ〉が正）**:
+1. **12-08（火）06:30 JST ごろ（依頼4）**: 手順57（DAILY-BAR-REFRESH-1 の公開後の確認、①〜⑦を保存した「前」の値と）。[R] の3件が消えたか・台帳から外す。合格なら BACKLOG の DAILY-BAR-REFRESH-1 を BACKLOG_DONE.md へ。不合格なら merge を戻す。付け足し: [R] が TECH 12-02 だけなら `--repair-provisional` を再実行、同じ平らな足なら台帳の理由を「TECH 12-02 Yahoo の誤データ・印つきで据え置き」・review_by 2026-12-16 に
+2. **段4a の公開 → 手順58**（手順57 の合格の後。ブランチ `eps-layer3-q4-stage4a`〈`6163a22fb9`〉を merge、`DUPLICATE-RULES-ZERO-EPIC-1-2` の committed_at を取り直し、派生ファイルを一緒に公開、TANUKI→HypeCore→TANUKI。公開の翌日に手順58。済んだら `tools/sim/step0_rule1_q4_compare.py` を消す）
+3. **手順55b ⑫（CEG）**: CEG が Layer3 に入るのが ⑥ の完了条件。`M:CEG` は 12-09 に30日で CRITICAL（review_by に関わらず）。確認は 12-13 の SEC_Data_Update の後（SEC_USER_AGENT_EMAIL が未設定のため手元の実機確認は不可）
+4. **段4b 以降・parser 側の残り**（段3〈年次〉・parser の Q4 の確認。`[[PARSER-LAYER3-SINGLE-SOURCE-1]]`・`[[LAYER3-QUARTERLY-KNOWN-ERRORS-1]]`）
 **段2の束に入れるもの（1か所に列挙。2026-12-04）**: ①古い経路の削除（PARSER-LAYER3 段2a・2b で置き換えた後に使われない旧経路〈DUPLICATE-RULES-ZERO-EPIC-1 段2・目安 12-08〉）②規則2 の付け替え（段2の束。`normalizer.py` の写しも）③`reader.get_fcf_5yr_avg` の削除（規則9で `data_fetcher.py` を `get_fcf_list_with_dates` の平均にしたあと読み手が無い）④用の済んだ `tools/sim` の道具（`step0_rule1_q4_compare.py`・`step0_rule4_ttm_compare.py`・DAILY-BAR の測定〔`daily_bar_probe.py`〕。比べる道具として残すものは README に書く）⑤構成銘柄から外れた5銘柄（AVB・EQR・KVUE・PSKY・WBD）の `daily/` の退役（FINDINGS 2026-12-04。`daily/` から出すか足なしの印。`--repair-*` の対象を構成銘柄に絞る）⑥[M] の台帳2つの整理（`config/warn_acknowledged.json`〔WARN-60 の ticker+accn〕と `config/system_health_acknowledged.json`〔`M:CEG`〕。FINDINGS 2026-12-04）
+**終業の数（2026-12-07、`python tools/count_close.py` の出力、kaihatsu `225e77ab4c`）**: Python 78,574行・178ファイル／テスト 44,874行・223ファイル（12-04 は 78,969行・182 → 段2の束の削除で −395行・−4）。ブランチ `eps-layer3-q4-stage4a` の数は公開の後に kaihatsu の数になる。BACKLOG のアクティブ **27件**（機械カウント）。二重の規則（CHECK-INV-3 の検出器）5・rcc NG 0・WARN 175・pytest 3289件通過（失敗0・skip 4）
 **終業の数（2026-12-04、`python tools/count_close.py` の出力、kaihatsu `0b522c1f98`）**: Python 78,969行・182ファイル／テスト 44,634行・222ファイル（12-01 夜 78,888行・181 から +81行）。`daily-bar-refresh-1` の最後のコミット `b731ad391c` では Python 79,170行・183ファイル／テスト 44,850行・223ファイル（kaihatsu への公開の後に kaihatsu の数になる）。BACKLOG のアクティブ **26件**（機械カウント。✅ 付きの移し忘れ 0）。二重の規則（CHECK-INV-3 の検出器）5・rcc WARN 175
 **（旧）次の作業（2026-11-27 終業 更新〈それまでは2026-11-23〉。2026-12-04 に上へ置き換えた。記録として残す）**:
 1. **11-28（土）朝**: daily_guard の確かめ（手順48⑦。^N225 の `jpx_only` の取り直しの回が走り、下流を起動していない）→ 手順47〜54（47＝STONKS ① の定時の後の確認、48〜54＝MARKETPULSE-REVIEW-EPIC-1 の順1〜6・2-b の確認）→ `[[STONKS-DEFICIT-REALITY-EPIC-1]]` ② の公開（11-30 までに）→ 手順48〜54 が合格したら `[[MARKETPULSE-REVIEW-EPIC-1]]` を BACKLOG_DONE.md へ移設
