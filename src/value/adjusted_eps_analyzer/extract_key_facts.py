@@ -39,6 +39,7 @@ if PROJECT_ROOT not in sys.path:
 from common.sec_data.utils import determine_fiscal_year, detect_fiscal_end_month, detect_fiscal_anchor_date
 from common.sec_data.tag_definitions import TAG_CANDIDATES
 from common.sec_data.fact_selection import select_latest_filed
+from common.sec_data.layer3_builder import build_ticker_store, get_quarterly_series
 # [[SEC-XOM-CIK-HOLDING-REORG-1]]: 法人再編でCIKが切り替わった銘柄（cik_history.json）の旧CIKの統合は、
 # SECデータの層（common/sec_data/fetcher.py）と同じ関数を使う（重複した実装を作らない）
 from common.sec_data.fetcher import legacy_ciks_for, merge_us_gaap_facts
@@ -371,6 +372,18 @@ def _neighbor_quarter_diluted_shares(
 # ============================================
 # メイン抽出関数（改善版）
 # ============================================
+def _layer3_net_income_by_end(ticker: str) -> Dict[str, float]:
+    """Layer3 の四半期の純利益（期末日 → 値）。Layer3 が作れない銘柄は空（EPS ANALYZER の値のまま）"""
+    try:
+        store = build_ticker_store(ticker)
+        if not store:
+            return {}
+        return {e["end"]: float(e["val"]) for e in get_quarterly_series(store, "net_income") if e.get("val") is not None}
+    except Exception as e:  # Layer3 が作れないときは今までの値を使う（EPS の実行は止めない）
+        print(f"  [WARN] {ticker}: Layer3 の純利益を読めない（{e}）。EPS ANALYZER の値のまま")
+        return {}
+
+
 def extract_quarterly_facts(ticker: str, years: int = 10) -> List[Dict[str, Any]]:
     """
     四半期データを取得（SEC API直アクセス＋会計年度対応＋10-KからのQ4補完）
@@ -720,6 +733,15 @@ def extract_quarterly_facts(ticker: str, years: int = 10) -> List[Dict[str, Any]
             else:
                 print(f"  Warning: Missing Q1-Q3 for fiscal year {fiscal_year} (have: {q1_key in quarters_map}, {q2_key in quarters_map}, {q3_key in quarters_map})")
         
+        # DUPLICATE-RULES-ZERO-EPIC-1 段4a: 規則1（Q4の逆算）・規則2（提出日の選び方）は Layer3 の1か所にする。
+        # 純利益は Layer3 の四半期系列（会社が出し直した値・Q4の逆算を含む）をそのまま使う（期末日で対応づける）。
+        # Layer3 に無い期は、ここまでの値のまま（株式数・税・調整項目は今までどおり）
+        _l3_ni = _layer3_net_income_by_end(ticker)
+        for _k, _qd in quarters_map.items():
+            _l3v = _l3_ni.get(_qd.get('end'))
+            if _l3v is not None:
+                _qd['net_income'] = {'value': _l3v, 'unit': 'USD'}
+
         # ★★★ すべての四半期に税費用タグを追加 ★★★
         print("\n=== Adding tax expense to all quarters ===")
         tax_tag_candidates = [
