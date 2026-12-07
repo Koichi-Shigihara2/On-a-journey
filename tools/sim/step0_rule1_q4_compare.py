@@ -4,7 +4,8 @@ EPS ANALYZER は自分で四半期を作る（`extract_key_facts.py` が Q4 を�
 その純利益（`quarterly.json` の `gaap_net_income`）を、Layer3 の四半期系列（`q4_implied.py` の Q4・`first_val` の選び方）の
 `net_income` と、全銘柄・全期末で比べる。本番のコード・データは書き換えない（読むだけ）。
 
-使い方: python tools/sim/step0_rule1_q4_compare.py [--out FILE.json] [--since 2023-01-01]
+使い方: python tools/sim/step0_rule1_q4_compare.py [--out FILE.json] [--since 2023-01-01 | --all]
+  --all: 比べる期間を全期間にする（--since を無視。段4a の古い期の分類用）
 """
 import glob
 import json
@@ -19,6 +20,8 @@ from common.sec_data.layer3_builder import build_ticker_store, get_quarterly_ser
 
 def main():
     since = sys.argv[sys.argv.index("--since") + 1] if "--since" in sys.argv else "2023-01-01"
+    if "--all" in sys.argv:
+        since = "0000-00-00"
     rows, n_cmp, n_t = [], 0, 0
     for p in sorted(glob.glob(os.path.join(REPO, "docs", "value-monitor", "adjusted_eps_analyzer", "data", "*", "quarterly.json"))):
         t = os.path.basename(os.path.dirname(p))
