@@ -56,7 +56,7 @@ Python 全体の差は追加 85・削除 3・変更 95 ファイル（うち本�
 | `normalizer.py`（506行。`normalize` は `update.py` が呼ぶ。`_ytd_to_quarterly` は parser が import） | `layer3_builder.py`（提出日の選び方が `normalizer.py:168,431` と同形） | 呼ばれている | 段2a の後。Layer2 の読み手が残るかを調べてから |
 | `extract_key_facts.py`（EPS。独自の Q4・提出日。`get_diluted_shares_from_facts` 42行は**どこからも呼ばれない**） | `q4_implied.py`・`fact_selection.py` | 本体は呼ばれている | 規則1・2 の実装と一緒 |
 | `tools/sim/parser_l3/val_guard_proto.py`（172行。削除済み） | `common/sec_data/val_guard.py`（131行、本番に入り済み） | 呼ばれていない | **今すぐ消せる**（試作） |
-| `tools/sim/parser_l3/parser_overlay.py`・`parser_redirect.py`・`parser_vs_l3.py`（計197行） | 段2a の試算の道具 | `parser_vs_l3` 以外は参照なし | 段2a の公開・確認の後 |
+| `tools/sim/parser_l3/parser_overlay.py`（段2 で削除。最後の版は 08df0cf425^ にある）・`parser_redirect.py`・`parser_vs_l3.py`（計197行） | 段2a の試算の道具 | `parser_vs_l3` 以外は参照なし | 段2a の公開・確認の後 |
 | `scripts/migrate_market_data_latest.py`（87行）・`migrate_market_data_comments_history.py`（77行） | 1回限りの移行 | latest は参照なし／comments_history は参照元あり（未確認） | 移行が済んでいるか確認してから 〔削除済み 2026-11-29（この文書を書いた 11-28 の時点では存在した）〕 |
 | `common/market_data/calendar_universe.py::us_federal_business_days_add`（11行） | R-E1 の整理後の `nyse_trading_days_add` ほか | 本番からは呼ばれない（テストだけ） | 小 |
 | 旧 stage（HypeCore の定義v1） | `stage_v2`（361行） | 両方呼ばれる（並行は設計） | STAGE-V2-ROLLOUT-1 で切り替えた後 |
@@ -147,7 +147,7 @@ Python 全体の差は追加 85・削除 3・変更 95 ファイル（うち本�
 **C. ファイル**
 - `common/sec_data/newfield_q4_cutoff_check.py`（217行。`python -m` で手で動かす一度きりの検査。参照なし）→ 消してよい候補〔削除済み 2026-11-29（この文書を書いた 11-28 の時点では存在した）〕
 - `scripts/migrate_market_data_latest.py`・`scripts/migrate_market_data_comments_history.py`（移行の道具。`tests/test_market_pulse_latest.py`・`tests/test_market_data_comments_history.py` が読む。`collect_and_send.py` のコメントも触れる）→ **移行が済んだかを確かめてから、テストと一緒に**〔削除済み 2026-11-29（この文書を書いた 11-28 の時点では存在した）〕
-- `tools/sim/parser_l3/parser_overlay.py`・`parser_redirect.py`・`parser_vs_l3.py`（`quarterly_bs.py` の説明文が `parser_vs_l3.py` に触れるだけ）→ 段2a の確認の後
+- `tools/sim/parser_l3/parser_overlay.py`（段2 で削除。最後の版は 08df0cf425^ にある）・`parser_redirect.py`・`parser_vs_l3.py`（`quarterly_bs.py` の説明文が `parser_vs_l3.py` に触れるだけ）→ 段2a の確認の後
 - `tools/sim/regen_derived.py`・`revert_noise.py`・`sim.py`（手で動かす試算の道具。計算方法の変更の手順で使う）→ **残す**
 - `src/subport/fg_level2_extended.py`（390行）→ 別系統（AutoTrade）。**この EPIC の対象外**
 - `browser_checks/check_tanuki_score_undetermined.py`・`check_valuation_chart_basis.py` → 手で動かす検査（`NON_PRODUCTION_DIRS`）。対象外
@@ -181,7 +181,7 @@ A は22件のうち関数16件・約150行（`signed`・`fmt_md` を含む）。
 ### 6-3 デッドコードの削除（5-3 の A と B のうち、parser・MACRO PULSE に関係しないもの）
 - 関数19件（約190行）: 5-3 の A の16件（`fmt_md`・`signed`・`needs_quarterly_update`・`update_quarterly_run_state`・`get_tickers_by_flag`・`check_m/n/o/p`・`fetch_spy_qqq`・`format_for_prompt`・`_calc_yoy_text_stage2`・`_lookup_layer2_value`・`get_diluted_shares_from_facts`・`available_tickers`・`create_calculator`）＋ B のうち `check_j_workflow_runs`（テストは本体の `_check_j` を直接呼ぶ形に）・`safe_yf_history`（テスト3件も削除）・`calc_hindenburg_active`（テスト4件のクラスも削除）。
 - ファイル: `common/sec_data/newfield_q4_cutoff_check.py`（217行）。〔削除済み 2026-11-29（この文書を書いた 11-28 の時点では存在した）〕
-- 残した: `us_federal_business_days_add`・`step_rules.check_table`・`value_freshness.stale_names`（MACRO PULSE の入力・共通部品。手順55c の後）、`migrate_market_data_latest.py`・`migrate_market_data_comments_history.py`（移行は済んでいて `--check` が0件。ただし MARKETPULSE-REVIEW-EPIC-1 の確認〔手順55c〕とテストが絡むので、手順55c の後に）、`tools/sim/parser_l3` の3本（段2a の確認の後）。
+- 残した: `us_federal_business_days_add`・`step_rules.check_table`・`value_freshness.stale_names`（MACRO PULSE の入力・共通部品。手順55c の後）、`migrate_market_data_latest.py`・`migrate_market_data_comments_history.py`（移行は済んでいて `--check` が0件。ただし MARKETPULSE-REVIEW-EPIC-1 の確認〔手順55c〕とテストが絡むので、手順55c の後に）、`tools/sim/parser_l3`（段2 で削除。最後の版は 08df0cf425^ にある） の3本（段2a の確認の後）。
 
 ### 6-4 今日の終業の数（11-28 の最終）
 | 数 | 昼の前（`4f9723d2a9`） | 最終 |

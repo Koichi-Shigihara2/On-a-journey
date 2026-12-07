@@ -1,6 +1,6 @@
 # DAILY-BAR-REFRESH-1 STEP 1: 日足が引けの後どれだけ動くか（測定）
 
-測定日: 2026-12-01〜12-03（JST）。道具: `tools/sim/daily_bar_probe.py`（plan / sample / report）。
+測定日: 2026-12-01〜12-03（JST）。道具: `tools/sim/daily_bar_probe.py`（段2 で削除。最後の版は 08df0cf425^ にある）（plan / sample / report）。
 `daily/` には一切書かない。観測は `.sim_out/dbr/obs.jsonl`（gitignore）。
 
 ## 測り方

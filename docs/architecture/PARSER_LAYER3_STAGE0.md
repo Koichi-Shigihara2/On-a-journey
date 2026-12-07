@@ -60,7 +60,7 @@
 | profitability.json | 変化 **0**（保持期間だけを8→11年にした比較） |
 | multiples（倍率の履歴） | 64銘柄の**12か月より前**の月で `net_income_5y_*`・`pe_5y_avg_earnings` が変わる（昔の月は年次の履歴が足りず2〜3年平均だったものが5年平均になる。None→値 334・値→値 4,386セル、ADBE の最初の月 61.9→81.5 等）。直近12か月は0。次の定時の実行（市場データ）で作り直される |
 
-**(c) S2の原因（SOUN WATCH→SELL）:** S2（parserに無い項目をLayer3で足す、6,289セル）から**0の値の追加（1,528セル）だけを除いた試算（S2nz、4,761セル）**では、保有9銘柄が全て ±0.0%・SOUNはWATCHのまま。S2で動いた保有（NVDA −7.8%・PLTR −4.1%・SOFI −32.3%・SOUN →SELL）は **全て0埋めが原因**。0を足さなければ保有は動かない（S2nzで動くのは31銘柄・判定5: ABBV・ALAB・DDOG・GEV・HQY、ほかSITM +214.6% 等）。→ parser に無い項目は足さないが原則。`tools/sim/parser_l3/parser_overlay.py` に `S2nz` を追加。
+**(c) S2の原因（SOUN WATCH→SELL）:** S2（parserに無い項目をLayer3で足す、6,289セル）から**0の値の追加（1,528セル）だけを除いた試算（S2nz、4,761セル）**では、保有9銘柄が全て ±0.0%・SOUNはWATCHのまま。S2で動いた保有（NVDA −7.8%・PLTR −4.1%・SOFI −32.3%・SOUN →SELL）は **全て0埋めが原因**。0を足さなければ保有は動かない（S2nzで動くのは31銘柄・判定5: ABBV・ALAB・DDOG・GEV・HQY、ほかSITM +214.6% 等）。→ parser に無い項目は足さないが原則。`tools/sim/parser_l3/parser_overlay.py`（段2 で削除。最後の版は 08df0cf425^ にある） に `S2nz` を追加。
 
 ## 7. 次（段1以降）への申し送り
 - 段1以降は parser の置き換えの試算（S1）で動く銘柄（ENTG +41%・ABBV +31.8%・CAKE +29%・INTU +27.7%・DDOG −43.3%・HQY・SOFI・TSLA）の理由を原本の申告で確かめた一覧を公開の前に出す（決定(a)）。S1のCAKE +29%は負債の内訳（Q3に長期→短期）が入る可能性があり、個別の確認が要る。
