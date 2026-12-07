@@ -64,12 +64,14 @@ class TestFetchDailyPricesSkipsNoClose:
 
     def test_existing_valid_rows_are_not_overwritten(self, tmp_path, monkeypatch):
         base = str(tmp_path)
-        _write_daily(base, "SPY", [_bar("2026-09-18", 761.69, volume=111)])
+        # 直近2営業日（09-18・09-21）より古い行（09-17）は、取り直しでも上書きしない（直近2営業日の取り直しは
+        # tests/test_market_data_refresh.py。[[DAILY-BAR-REFRESH-1]]）
+        _write_daily(base, "SPY", [_bar("2026-09-17", 760.0, volume=111)])
         monkeypatch.setattr(fetcher, "_download_historical_bars", lambda syms, period="5d", start=None: {
-            "SPY": [_bar("2026-09-18", 761.69, volume=999), _bar("2026-09-21", 773.50)]})
+            "SPY": [_bar("2026-09-17", 760.0, volume=999), _bar("2026-09-18", 761.69), _bar("2026-09-21", 773.50)]})
         fetcher.fetch_daily_prices(["SPY"], base_dir=base)
         recs = {r["date"]: r for r in _read_daily(base, "SPY")}
-        assert recs["2026-09-18"]["volume"] == 111
+        assert recs["2026-09-17"]["volume"] == 111
 
     def test_repair_close_missing_records_only_touches_missing_rows(self, tmp_path, monkeypatch):
         base = str(tmp_path)

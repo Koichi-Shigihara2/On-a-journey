@@ -351,11 +351,30 @@ CORRECTION_REASONS = {
     "split_adjust": "株式分割の調整",
     "provisional_final": "暫定の行の確定",
     "manual": "明示の修正",
+    "auto_refresh": "確定後（引けの24時間より後）の自動の取り直し",
 }
+# 確定の行を新しい足で上書きするが、台帳（_corrections）には残さない取り直し（引けの24時間以内の確定前後の揺れ。
+# [[DAILY-BAR-REFRESH-1]]）。理由の決まりには入れない（台帳に載る理由ではない）
+REFRESH_QUIET = "refresh"
+REFRESH_DAYS = 2                 # 毎回の取得で取り直す直近の営業日の数
+REFRESH_CLOSE_TOLERANCE = 0.01   # close がこれを超えて違う行は上書きせず印を付けて報告する（STEP 0 の決まり）
+REFRESH_SETTLE_HOURS = 24        # 確定時刻からこの時間より後に動いた足だけ台帳に残す
+REFRESH_CONFLICT_MARK = "_refresh_close_conflict"
+_REFRESH_FIELDS = ("open", "high", "low", "close", "volume")
+# Yahooが ^GSPC と同じ出来高の数字を返す指数（2026-12-04、11-25〜12-02 の ^NYA・^RUT は ^GSPC と一致）。出来高は「無し」として扱う:
+# 取得では0にそろえ、取り直しでは出来高を上書きせず、読む側（reader）は None で返す。過去の行は書き換えない
+NO_VOLUME_SYMBOLS = ("^NYA", "^RUT")
+
+
+def _volume_not_refreshed(symbol: str) -> bool:
+    """取り直しで出来高を上書きしない銘柄: ^で始まる指数と DX-Y.NYB。保存した出来高は全日が引けの+25分の同じ途中の値で日どうしの比が
+    一貫しているが、Yahooの今の値（確定した全日分）に替えると、前日までが確定値・最新日だけ途中の値になり、前日比出来高比が偏る
+    （^GSPC は保存/Yahoo 中央値0.58、12-03 の出来高比 1.04→0.60、Market Pulse の Distribution 判定が動かなくなる）。2026-12-04"""
+    return symbol.startswith("^") or symbol == "DX-Y.NYB"
 MARK_ONLY = "mark"
 # 印の欄（値ではない）。_contract_roll は先物の限月の切り替えの印（"confirmed"・"possible"、common/market_data/futures_roll.py、
 # [[EXTERNAL-SOURCE-CHANGE-WATCH-1]] B3、2026-11-04）。印だけを変える経路で付け、確定の行は値が同じなら印も含めてそのまま残る
-_MARK_KEYS = ("_provisional", "_no_yahoo_bar", "_contract_roll")
+_MARK_KEYS = ("_provisional", "_no_yahoo_bar", "_contract_roll", "_refresh_close_conflict")
 
 
 def _row_values(r: Dict[str, Any]) -> Dict[str, Any]:
@@ -400,8 +419,8 @@ def write_daily_rows(symbol: str, rows: List[Dict[str, Any]], base_dir: str, now
     """daily/{symbol}.json に行を書く唯一の関数（規則は上の説明）。日付ごとの結果
     {"added", "replaced", "corrected", "marked", "unchanged", "rejected"}（日付の一覧）を返す。
     reason: None（ふつうの書き込み）・CORRECTION_REASONS のキー（確定の行を直す）・MARK_ONLY（印だけを変える）"""
-    if reason is not None and reason != MARK_ONLY and reason not in CORRECTION_REASONS:
-        raise ValueError(f"直す理由が決まりに無い: {reason}（{sorted(CORRECTION_REASONS)} か {MARK_ONLY}）")
+    if reason is not None and reason not in (MARK_ONLY, REFRESH_QUIET) and reason not in CORRECTION_REASONS:
+        raise ValueError(f"直す理由が決まりに無い: {reason}（{sorted(CORRECTION_REASONS)}・{MARK_ONLY}・{REFRESH_QUIET}）")
     now = now or datetime.now(timezone.utc)
     path = os.path.join(base_dir, "daily", f"{symbol}.json")
     payload = _load_json(path, default={"symbol": symbol, "records": []})
@@ -441,6 +460,12 @@ def write_daily_rows(symbol: str, rows: List[Dict[str, Any]], base_dir: str, now
                 out["unchanged"].append(d)
         elif _row_values(old) == _row_values(new):
             out["unchanged"].append(d)          # 確定の行は値が同じなら印も含めてそのまま
+        elif reason == REFRESH_QUIET:
+            # 確定後の取り直し（引けの24時間以内）: 上書きするが台帳には残さない。これまでの台帳は引き継ぐ
+            if old.get("_corrections"):
+                new["_corrections"] = list(old["_corrections"])
+            by_date[d] = new
+            out["replaced"].append(d)
         elif reason in CORRECTION_REASONS:
             # 理由つきの直しは、暫定の行でも前の値・理由を行に残す（GC=Fの平らな足の取り直し、2026-11-03）
             prev = {k: v["old"] for k, v in _diff_fields(old, new).items()}
@@ -449,6 +474,8 @@ def write_daily_rows(symbol: str, rows: List[Dict[str, Any]], base_dir: str, now
                  "source": source, "prev": prev, **({"note": note} if note else {})}]
             by_date[d] = new
             out["corrected"].append(d)
+        elif set(_diff_fields(old, new)) == {"volume"} and _volume_not_refreshed(symbol):
+            out["unchanged"].append(d)          # 指数の出来高だけの差は、拒んだ記録にも残さない（毎回の取得で増えるため。他の欄が違えば記録する）
         else:
             out["rejected"].append(d)
             rejects.append({"symbol": symbol, "date": d, "source": source, "fields": _diff_fields(old, new)})
@@ -470,6 +497,51 @@ def correct_daily_rows(symbol: str, rows: List[Dict[str, Any]], reason: str, not
         raise ValueError(f"直す理由が決まりに無い: {reason}")
     return write_daily_rows(symbol, rows, _resolve_base_dir(base_dir), now=now, source=f"correct_daily_rows:{reason}",
                             reason=reason, note=note)
+
+
+def refresh_recent_daily_rows(symbol: str, valid_bars: List[Dict[str, Any]], base_dir: str,
+                              now: Optional[datetime] = None) -> Dict[str, List[str]]:
+    """確定後の取り直し（[[DAILY-BAR-REFRESH-1]]）: 取得した足のうち直近 REFRESH_DAYS 営業日の行を、保存済みの確定の行と比べて上書きする。
+    - close が REFRESH_CLOSE_TOLERANCE を超えて違う行は上書きせず、行に REFRESH_CONFLICT_MARK の印を付けて拒んだ記録（DAILY_REJECT_LOG）に残す
+    - 確定時刻から REFRESH_SETTLE_HOURS 時間より後に値が動いた行だけ、理由 auto_refresh で _corrections に前の値を残す（それ以前は台帳に残さない）
+    - 確定前の足・先物・足なしの印の行・人の訂正（split_adjust・manual）のある行は触らない
+    書くのは write_daily_rows だけ。返り値: {refreshed（上書き）, ledger（うち台帳に残した）, conflict（closeが1%超）}（日付の一覧）"""
+    now = now or datetime.now(timezone.utc)
+    out: Dict[str, List[str]] = {"refreshed": [], "ledger": [], "conflict": []}
+    if symbol in FUTURES_SYMBOLS or not valid_bars:
+        return out
+    payload = _load_json(os.path.join(base_dir, "daily", f"{symbol}.json"), default={})
+    stored = {r["date"]: r for r in payload.get("records", []) if r.get("date")}
+    for b in valid_bars[-REFRESH_DAYS:]:
+        d = b["date"]
+        old = stored.get(d)
+        if old is None or _is_replaceable(old) or old.get(NO_BAR_MARK):
+            continue
+        if any(c.get("reason") in ("split_adjust", "manual") for c in old.get("_corrections") or []):
+            continue
+        if is_provisional_bar(symbol, b, now):
+            continue
+        fields = [k for k in _REFRESH_FIELDS if not (k == "volume" and _volume_not_refreshed(symbol))]
+        changed = [k for k in fields if old.get(k) != b.get(k)]
+        if not changed:
+            continue
+        oc, nc = old.get("close"), b.get("close")
+        if "close" in changed and oc and nc is not None and abs(nc / oc - 1) > REFRESH_CLOSE_TOLERANCE:
+            out["conflict"].append(d)
+            write_daily_rows(symbol, [{**old, REFRESH_CONFLICT_MARK: True}], base_dir, now=now, source="取り直しのclose差1%超", reason=MARK_ONLY)
+            _log_rejected(base_dir, [{"symbol": symbol, "date": d, "source": "取り直しのclose差1%超（上書きしない）",
+                                      "fields": _diff_fields(old, b)}], now)
+            continue
+        inc = {**{k: v for k, v in old.items() if not k.startswith("_")}, **{k: b.get(k) for k in fields}}
+        final = bar_final_at(symbol, d)
+        late = final is None or now > final + timedelta(hours=REFRESH_SETTLE_HOURS)
+        res = write_daily_rows(symbol, [inc], base_dir, now=now, source="refresh_recent_daily_rows",
+                               reason="auto_refresh" if late else REFRESH_QUIET)
+        if res["replaced"] or res["corrected"]:
+            out["refreshed"].append(d)
+            if late:
+                out["ledger"].append(d)
+    return out
 
 
 def _append_daily_record(symbol: str, record: Dict[str, Any], base_dir: str, now: Optional[datetime] = None,
@@ -793,6 +865,9 @@ def fetch_daily_prices(symbols: List[str], base_dir: Optional[str] = None,
     # （自己修復）。既に終値のある過去の行は上書きしない（他システムの入力を
     # 動かさないため）。
     history = _download_historical_bars(target_symbols, period="5d")
+    for _s in NO_VOLUME_SYMBOLS:
+        for _b in history.get(_s) or []:
+            _b["volume"] = 0
     # 指示書㉕ STEP A: 1回目の取得で半数以上の銘柄の最新の足に終値が無い場合は、Yahooが日足を作り直している
     # 時間帯（実測: 00:00〜01:26 UTC頃）に入っている。取り直しても取れないため、取り直さず何も保存せずに終了する
     with_bars = [s for s in target_symbols if history.get(s)]
@@ -812,6 +887,7 @@ def fetch_daily_prices(symbols: List[str], base_dir: Optional[str] = None,
             contract_closes[s] = _contract_close_map(contracts[s], start) if contracts[s] else {}
     refetched = _refetch_stale_provisional(target_symbols, history, base, now)
     rejected_total = 0
+    refresh_total = {"refreshed": 0, "ledger": 0, "conflict": 0}
     for symbol in target_symbols:
         # c: その銘柄の取引日でない足（土曜のJPY=X・Labor Dayの先物・日本の祝日の^N225）は保存にも置き換えにも使わない
         raw_bars = history.get(symbol) or []
@@ -850,6 +926,11 @@ def fetch_daily_prices(symbols: List[str], base_dir: Optional[str] = None,
         _mark_no_bar_rows(symbol, bar_dates, covered_from, base, now)
         if not valid_bars:
             continue
+        rr = refresh_recent_daily_rows(symbol, valid_bars, base, now)
+        for k in refresh_total:
+            refresh_total[k] += len(rr[k])
+        if rr["conflict"]:
+            print(f"   [{symbol}] 取り直しのcloseが{REFRESH_CLOSE_TOLERANCE:.0%}超違う行は上書きせず印を付けた: {', '.join(rr['conflict'])}")
         # 5日窓のうち、daily/に行の無い日の終値つきの足を追加する（既存の行は上書きしない）。
         # 以前は最新の足だけを保存したため、ある日の足に終値が無く翌日の実行で次の日の足が取れると、
         # その日は行ごと抜けたままになっていた（2026-09-28）
@@ -876,7 +957,8 @@ def fetch_daily_prices(symbols: List[str], base_dir: Optional[str] = None,
         if record_warnings:
             print(f"   [{symbol}] 保存前検証で{len(record_warnings)}件の警告を検知（保存は継続）")
     return {"status": "fetched", "no_close_after_retry": len(retry["still_missing"]), "with_bars": len(with_bars),
-            "rejected_overwrites": rejected_total}
+            "rejected_overwrites": rejected_total, "refreshed_rows": refresh_total["refreshed"],
+            "refresh_ledger_rows": refresh_total["ledger"], "refresh_close_conflicts": refresh_total["conflict"]}
 
 
 def backfill_daily_prices(symbols: List[str], period: str = "1y",
