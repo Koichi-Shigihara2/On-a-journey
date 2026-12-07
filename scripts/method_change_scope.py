@@ -17,6 +17,7 @@ config/method_change.json の scope は手で書かない。
   hypecore/{T}_poc.json                            … HypeCoreの最新の月（項目は "hype.<キー>"）
   stonks/results.json                              … Stonksの各銘柄（項目は "stonks.<キー>"）
   rotce/{T}.json                                   … ROTCEの各銘柄（項目は "rotce.<キー>"）
+  eps/{T}/quarterly.json                           … EPS ANALYZERの四半期（項目は "eps.<期末日>.<gaap_net_income|gaap_eps|adjusted_eps>"）
   無いものは比べない。dictは1段だけ "<キー>.<キー>" に開き、listは比べない。時刻・印のキーは比べない
 """
 
@@ -38,7 +39,9 @@ SOURCES = {
     "hypecore": os.path.join(REPO_ROOT, "src", "value", "hypecore", "data"),
     "stonks": os.path.join(REPO_ROOT, "docs", "value-monitor", "stonks-silo", "data", "results.json"),
     "rotce": os.path.join(REPO_ROOT, "docs", "common", "sec_data", "rotce"),
+    "eps": os.path.join(REPO_ROOT, "docs", "value-monitor", "adjusted_eps_analyzer", "data"),
 }
+EPS_QUARTER_FIELDS = ("gaap_net_income", "gaap_eps", "adjusted_eps")
 # 時刻・印のキー（比べない）。updated_at・fetched_at は Stonks の financial_vectors・valuation の取得時刻
 # （[[FCF-DEFINITION-SINGLE-SOURCE-1]] 段5b、2026-11-04 に足した。無いと実行のたびに Stonks の全銘柄が scope に入る）
 IGNORE = {"calculation_date", "generated", "generated_at", "checked_at", "updated_at", "fetched_at",
@@ -97,6 +100,15 @@ def load_snapshot(root: str) -> dict[str, dict[str, Any]]:
         for name in sorted(os.listdir(rdir)):
             if name.endswith(".json") and not name.startswith("_"):
                 put(name[:-5], flatten(_read(os.path.join(rdir, name)), "rotce."))
+    edir = os.path.join(root, "eps")
+    if os.path.isdir(edir):
+        for t in sorted(os.listdir(edir)):
+            qp = os.path.join(edir, t, "quarterly.json")
+            if os.path.isfile(qp):
+                for q in (_read(qp) or {}).get("quarters") or []:
+                    end = q.get("period_end")
+                    if end:
+                        put(t, {f"eps.{end}.{k}": q.get(k) for k in EPS_QUARTER_FIELDS if k in q})
     return snap
 
 
@@ -120,10 +132,14 @@ def build_scope(before: dict, after: dict) -> list[dict]:
     return scope
 
 
-def make_entry(change_id: str, before_root: str, after_root: str, committed_at: str | None = None) -> dict:
-    return {"id": change_id,
-            "committed_at": committed_at or datetime.now(JST).isoformat(timespec="seconds"),
-            "scope": build_scope(load_snapshot(before_root), load_snapshot(after_root))}
+def make_entry(change_id: str, before_root: str, after_root: str, committed_at: str | None = None,
+               reason: str | None = None) -> dict:
+    entry = {"id": change_id,
+             "committed_at": committed_at or datetime.now(JST).isoformat(timespec="seconds"),
+             "scope": build_scope(load_snapshot(before_root), load_snapshot(after_root))}
+    if reason:
+        entry["reason"] = reason
+    return entry
 
 
 def write_entry(entry: dict, config_path: str = CONFIG_PATH) -> None:
@@ -159,6 +175,12 @@ def snapshot(dest: str) -> None:
             for n in sorted(os.listdir(SOURCES[key])):
                 if pred(n):
                     shutil.copy2(os.path.join(SOURCES[key], n), os.path.join(dest, key, n))
+    if os.path.isdir(SOURCES["eps"]):
+        for t in sorted(os.listdir(SOURCES["eps"])):
+            p = os.path.join(SOURCES["eps"], t, "quarterly.json")
+            if os.path.isfile(p):
+                os.makedirs(os.path.join(dest, "eps", t), exist_ok=True)
+                shutil.copy2(p, os.path.join(dest, "eps", t, "quarterly.json"))
     if os.path.isfile(SOURCES["stonks"]):
         os.makedirs(os.path.join(dest, "stonks"), exist_ok=True)
         shutil.copy2(SOURCES["stonks"], os.path.join(dest, "stonks", "results.json"))
@@ -184,6 +206,7 @@ def main(argv: list[str] | None = None) -> int:
     d.add_argument("--before", required=True)
     d.add_argument("--after", required=True)
     d.add_argument("--committed-at")
+    d.add_argument("--reason", help="変更の理由（1行。scope の項目の説明に使う）")
     d.add_argument("--write", action="store_true")
     d.add_argument("--config", default=CONFIG_PATH)
     a = ap.parse_args(argv)
@@ -191,7 +214,7 @@ def main(argv: list[str] | None = None) -> int:
         snapshot(a.dest)
         print(f"保存: {a.dest}")
         return 0
-    entry = make_entry(a.id, a.before, a.after, a.committed_at)
+    entry = make_entry(a.id, a.before, a.after, a.committed_at, a.reason)
     print(summarize(entry))
     if a.write:
         write_entry(entry, a.config)
