@@ -7,9 +7,9 @@
 - 投資判断: 読み手（その場で計算を含む、テストを除く）に`src/value/tanuki_valuation/`・`src/value/tanuki_score/`・`src/value/hypecore/`・`docs/portfolio/tail/`・`docs/value-monitor/tanuki_valuation/`があれば「効く」
 - 残す／消す: 段階2の判断（2026-10-22、Koichiさんの判断）。satellite_alerts.json だけを消し、ほかの出力はすべて残す（ctrl/{T}/index.json は画面の index.html が読む）。誰も読まないキー30もすべて残す（作った時点の記録で作り直せない）。画面に出していないレビューのキーは IDEAS_AND_WATCH.md の [[UI-STORY-REDESIGN-1]] に記録。スクリプトの`DECISIONS`に写す。消したものは下の「消したもの」に記録だけ残す
 
-**件数**: 出力 20（ファイル 19・人が見るもの 1）／読み手0件 0／テストだけ 0／1件 4／2件以上 15／規則の二重 6（検出式 12種のうち。TAILのファイルを含むもの 1）
+**件数**: 出力 19（ファイル 19・人が見るもの 0）／読み手0件 0／テストだけ 0／1件 4／2件以上 15／規則の二重 5（検出式 12種のうち。TAILのファイルを含むもの 1）
 
-**画面の項目**: 画面が読むキー 205（この段階の書き手あり 193・ほかの書き手あり 9・画面の中で作る値 3・**書き手なし 0**）／書き手があるのに誰も読まないキー **27**（今の書き手のコードに無いキー 16 は数えない）
+**画面の項目**: 画面が読むキー 207（この段階の書き手あり 195・ほかの書き手あり 9・画面の中で作る値 3・**書き手なし 0**）／書き手があるのに誰も読まないキー **27**（今の書き手のコードに無いキー 16 は数えない）
 
 **止める条件**（1割）: 書き手が外にもある・書き手のパスを決めきれない 0＋0件（0.0%）、読み方を決めきれない読み込み 0件＋ファイル名で当たった行 7件／解決できた読み込み 36件＋ファイル名で当たった行 57件（7.0%）→ 当たらない
 
@@ -56,7 +56,6 @@
 
 | 出力 | 何か | 書き手 | 起動元のワークフロー |
 |---|---|---|---|
-| `Discord（DISCORD_WEBHOOK）` | 新規提出・提出の遅れ（法定の期限超え）のDiscordへの通知 | `edgar_rss_monitor.py:send_discord` | .github/workflows/TANUKI_TAIL_RSS_Monitor.yml |
 
 ## 読み手の内訳
 
@@ -81,7 +80,7 @@
 ### `docs/portfolio/tail/data/rss_state.json`（1件）
 - 起動元: .github/workflows/TANUKI_TAIL_RSS_Monitor.yml
 - 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `ADBE`(0)・`APP`(0)・`CELH`(0)・`CRWV`(0)・`NVDA`(0)・`PLTR`(0)・`SOFI`(0)・`SOUN`(0)・`TSLA`(0)
-- Python・保存済みファイル: `src/tail/edgar_rss_monitor.py` 行 41・348・584・616（経由 `src/tail/edgar_rss_monitor.py::load_state`）
+- Python・保存済みファイル: `src/tail/edgar_rss_monitor.py` 行 41・348・586・618（経由 `src/tail/edgar_rss_monitor.py::load_state`）
 - 画面（経由（src/tail/edgar_rss_monitor.py → docs/portfolio/tail/data/review_queue.json））: `docs/portfolio/tail/detail.html`
 - 画面（経由（src/tail/edgar_rss_monitor.py → docs/portfolio/tail/data/review_queue.json））: `docs/portfolio/tail/index.html`
 
@@ -105,21 +104,21 @@
 ### `docs/portfolio/tail/data/ctrl/{T}/latest.json`（2件以上）
 - 起動元: .github/workflows/TANUKI_TAIL_SEC_Ctrl.yml
 - 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `effective`(2)・`fetched_at`(3)・`filing_date`(3)・`item4_excerpt`(2)・`item4_excerpt_ja`(2)・`material_weaknesses`(2)・`quarter`(2)・`report_date`(1)・`significant_deficiencies`(2)・`ticker`(4)
-- Python・保存済みファイル: `common/system_health.py` 行 226・1354・1448（経由 `common/system_health.py::check_f_tail`）
+- Python・保存済みファイル: `common/system_health.py` 行 226・1388・1500（経由 `common/system_health.py::check_f_tail`）
 - Python・保存済みファイル: `src/tail/sec_ctrl_fetcher.py` 行 282・284・308（経由 `src/tail/sec_ctrl_fetcher.py::_stored_latest`）
 - JS・HTML・保存済みファイル: `docs/portfolio/tail/index.html` 行 894・1389
 - テスト・保存済みファイル: `tests/test_sec_freshness.py` 行 505（経由 `common/system_health.py::check_f_tail`）
-- テスト・保存済みファイル: `tests/test_system_health_workflow_monitor.py` 行 298・306・438・451（経由 `common/system_health.py::check_f_tail`）
+- テスト・保存済みファイル: `tests/test_system_health_workflow_monitor.py` 行 300・308・440・453（経由 `common/system_health.py::check_f_tail`）
 
 ### `docs/portfolio/tail/data/ctrl/{T}/{Q}.json`（2件以上）
 - 起動元: .github/workflows/TANUKI_TAIL_SEC_Ctrl.yml
 - 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `effective`(2)・`fetched_at`(3)・`filing_date`(3)・`item4_excerpt`(2)・`item4_excerpt_ja`(2)・`material_weaknesses`(2)・`quarter`(2)・`quarters`(2)・`report_date`(1)・`significant_deficiencies`(2)・`ticker`(4)
-- Python・保存済みファイル: `common/system_health.py` 行 226・1354・1448（経由 `common/system_health.py::check_f_tail`）
+- Python・保存済みファイル: `common/system_health.py` 行 226・1388・1500（経由 `common/system_health.py::check_f_tail`）
 - Python・保存済みファイル: `src/tail/sec_ctrl_fetcher.py` 行 282・284・308（経由 `src/tail/sec_ctrl_fetcher.py::_stored_latest`）
 - JS・HTML・保存済みファイル: `docs/portfolio/tail/index.html` 行 894・1381・1388・1389・2422
 - テスト・保存済みファイル: `tests/test_output_inventory_check.py` 行 474
 - テスト・保存済みファイル: `tests/test_sec_freshness.py` 行 505（経由 `common/system_health.py::check_f_tail`）
-- テスト・保存済みファイル: `tests/test_system_health_workflow_monitor.py` 行 298・306・438・451（経由 `common/system_health.py::check_f_tail`）
+- テスト・保存済みファイル: `tests/test_system_health_workflow_monitor.py` 行 300・308・440・453（経由 `common/system_health.py::check_f_tail`）
 
 ### `docs/portfolio/tail/data/journal.json`（2件以上）
 - 起動元: .github/workflows/TANUKI_TAIL_Position_Write.yml
@@ -138,7 +137,7 @@
 - Python・保存済みファイル: `src/tail/quarterly_review_generator.py` 行 129・133・1617・1828・1840・1864（経由 `src/tail/quarterly_review_generator.py::load_layer2_kpi`、`src/tail/tail_dcf_bridge.py::_load_layer2_kpi`）
 - Python・保存済みファイル: `src/tail/tail_dcf_bridge.py` 行 105・108・206・337・349（経由 `src/tail/tail_dcf_bridge.py::_load_layer2_kpi`）
 - Python・保存済みファイル: `src/value/tanuki_valuation/calculator/segment_growth_xbrl.py` 行 199・203・251・335・360（経由 `src/value/tanuki_valuation/calculator/segment_growth_xbrl.py::_load_layer2_kpi_series`）
-- Python・保存済みファイル: `src/value/tanuki_valuation/pipeline.py` 行 3436（経由 `src/value/tanuki_valuation/calculator/segment_growth_xbrl.py::_load_layer2_kpi_series`）
+- Python・保存済みファイル: `src/value/tanuki_valuation/pipeline.py` 行 3481（経由 `src/value/tanuki_valuation/calculator/segment_growth_xbrl.py::_load_layer2_kpi_series`）
 - JS・HTML・保存済みファイル: `docs/portfolio/tail/detail.html` 行 323
 - JS・HTML・保存済みファイル: `docs/portfolio/tail/index.html` 行 1357
 - テスト・保存済みファイル: `tests/test_check41_registration_ng.py` 行 89（経由 `common/sec_data/report_consistency_check.py::_check_kpi_fetch_failures`）
@@ -179,9 +178,9 @@
 - 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `positions`(11)
 - Python・保存済みファイル: `common/sec_data/report_consistency_check.py` 行 1946・2019・2031・2124・2199・3520・3528・3536・3548・3752（経由 `src/tail/edgar_rss_monitor.py::get_excluded_positions`、`src/tail/edgar_rss_monitor.py::get_monitored_tickers`）
 - Python・保存済みファイル: `scripts/analysis/market_pulse_redesign.py` 行 399・478（経由 `src/tail/edgar_rss_monitor.py::get_monitored_tickers`）
-- Python・保存済みファイル: `src/market/market_pulse/collect_and_send.py` 行 1600・1634・2018（経由 `src/tail/edgar_rss_monitor.py::get_monitored_tickers`）
+- Python・保存済みファイル: `src/market/market_pulse/collect_and_send.py` 行 1615・1649・2033（経由 `src/tail/edgar_rss_monitor.py::get_monitored_tickers`）
 - Python・保存済みファイル: `src/market/market_pulse/sector_rotation.py` 行 236・272（経由 `src/tail/edgar_rss_monitor.py::get_monitored_tickers`）
-- Python・保存済みファイル: `src/tail/edgar_rss_monitor.py` 行 39・248・282・319・325・567・568・616（経由 `src/tail/edgar_rss_monitor.py::get_excluded_positions`、`src/tail/edgar_rss_monitor.py::get_monitored_tickers`）
+- Python・保存済みファイル: `src/tail/edgar_rss_monitor.py` 行 39・248・282・319・325・569・570・618（経由 `src/tail/edgar_rss_monitor.py::get_excluded_positions`、`src/tail/edgar_rss_monitor.py::get_monitored_tickers`）
 - Python・保存済みファイル: `src/tail/sec_ctrl_fetcher.py` 行 38・378・397・459（経由 `src/tail/sec_ctrl_fetcher.py::load_tail_tickers`）
 - Python・保存済みファイル: `src/tail/workflow_write.py` 行 32
 - JS・HTML・保存済みファイル: `docs/common/ticker-links.js` 行 37
@@ -209,7 +208,7 @@
 - 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `queue`(9)
 - Python・その場で計算: `common/sec_data/report_consistency_check.py` 行 2027（経由 `src/tail/quarterly_review_generator.py::load_queue`）
 - Python・保存済みファイル: `common/sec_data/report_consistency_check.py` 行 2027・3520・3752（経由 `src/tail/quarterly_review_generator.py::load_queue`）
-- Python・保存済みファイル: `src/tail/edgar_rss_monitor.py` 行 42・361・585・616（経由 `src/tail/edgar_rss_monitor.py::load_queue`）
+- Python・保存済みファイル: `src/tail/edgar_rss_monitor.py` 行 42・361・587・618（経由 `src/tail/edgar_rss_monitor.py::load_queue`）
 - Python・保存済みファイル: `src/tail/prediction_tracker.py` 行 73・81（経由 `src/tail/review_status.py::load_queue`）
 - Python・保存済みファイル: `src/tail/quarterly_review_generator.py` 行 58・997・1341・1574・1644・1721・1799・1840・1864（経由 `src/tail/quarterly_review_generator.py::load_queue`、`src/tail/review_status.py::load_queue`）
 - Python・保存済みファイル: `src/tail/review_status.py` 行 27・49・107（経由 `src/tail/review_status.py::load_queue`）
@@ -243,7 +242,7 @@
 ### `docs/portfolio/tail/data/{item_key}/{T}/latest.json`（2件以上）
 - 起動元: .github/workflows/TANUKI_TAIL_SEC_Items.yml
 - 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `accession`(2)・`changed`(3)・`effective`(3)・`excerpt`(2)・`excerpt_ja`(2)・`fetched_at`(3)・`filing_date`(5)・`item4_excerpt`(2)・`item4_excerpt_ja`(2)・`item_key`(1)・`material_weaknesses`(3)・`period`(2)・`quarter`(3)・`report_date`(2)・`segment_outlook`(1)・`significant_deficiencies`(3)・`source`(3)・`ticker`(7)
-- Python・保存済みファイル: `common/system_health.py` 行 226・1354・1448（経由 `common/system_health.py::check_f_tail`）
+- Python・保存済みファイル: `common/system_health.py` 行 226・1388・1500（経由 `common/system_health.py::check_f_tail`）
 - Python・保存済みファイル: `src/tail/sec_ctrl_fetcher.py` 行 282・284・308・414・425・459（経由 `src/tail/sec_ctrl_fetcher.py::_stored_latest`、`src/tail/sec_ctrl_fetcher.py::main`）
 - Python・保存済みファイル: `tools/sim/sim.py` 行 153・155・165・175・176・205・222・223・253・255・260（経由 `tools/sim/sim.py::_latest`、`tools/sim/sim.py::_tickers`、`tools/sim/sim.py::cmd_scope`）
 - JS・HTML・保存済みファイル: `docs/portfolio/tail/detail.html` 行 340
@@ -251,13 +250,13 @@
 - テスト・保存済みファイル: `tests/test_registration_consistency_gate.py` 行 169
 - テスト・保存済みファイル: `tests/test_sec_freshness.py` 行 505（経由 `common/system_health.py::check_f_tail`）
 - テスト・保存済みファイル: `tests/test_sim_tools.py` 行 16・25・26・36・37・38（経由 `tests/test_sim_tools.py::_put`）
-- テスト・保存済みファイル: `tests/test_system_health_workflow_monitor.py` 行 298・306・438・451（経由 `common/system_health.py::check_f_tail`）
+- テスト・保存済みファイル: `tests/test_system_health_workflow_monitor.py` 行 300・308・440・453（経由 `common/system_health.py::check_f_tail`）
 - テスト・保存済みファイル: `tests/test_tail_sec_items_fetcher.py` 行 186・202・225・226
 
 ### `docs/portfolio/tail/data/{item_key}/{T}/{Q}.json`（2件以上）
 - 起動元: .github/workflows/TANUKI_TAIL_SEC_Items.yml
 - 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `accession`(4)・`changed`(3)・`effective`(3)・`excerpt`(4)・`excerpt_ja`(4)・`fetched_at`(4)・`filing_date`(8)・`item4_excerpt`(2)・`item4_excerpt_ja`(2)・`item_key`(3)・`material_weaknesses`(3)・`period`(4)・`periods`(2)・`quarter`(5)・`quarters`(3)・`report_date`(4)・`segment_outlook`(1)・`significant_deficiencies`(3)・`source`(4)・`ticker`(9)
-- Python・保存済みファイル: `common/system_health.py` 行 226・1354・1448（経由 `common/system_health.py::check_f_tail`）
+- Python・保存済みファイル: `common/system_health.py` 行 226・1388・1500（経由 `common/system_health.py::check_f_tail`）
 - Python・保存済みファイル: `src/tail/sec_ctrl_fetcher.py` 行 282・284・308・414・424・425・426・434・459（経由 `src/tail/sec_ctrl_fetcher.py::_stored_latest`、`src/tail/sec_ctrl_fetcher.py::main`）
 - Python・保存済みファイル: `src/tail/sec_items_fetcher.py` 行 361・363・371・407・472・601・608（経由 `src/tail/sec_items_fetcher.py::_stored_period`）
 - Python・保存済みファイル: `tools/sim/sim.py` 行 153・155・165・175・176・205・222・223・253・255・260（経由 `tools/sim/sim.py::_latest`、`tools/sim/sim.py::_tickers`、`tools/sim/sim.py::cmd_scope`）
@@ -268,7 +267,7 @@
 - テスト・保存済みファイル: `tests/test_reference_check.py` 行 24
 - テスト・保存済みファイル: `tests/test_registration_consistency_gate.py` 行 169
 - テスト・保存済みファイル: `tests/test_sec_freshness.py` 行 505（経由 `common/system_health.py::check_f_tail`）
-- テスト・保存済みファイル: `tests/test_system_health_workflow_monitor.py` 行 298・306・438・451（経由 `common/system_health.py::check_f_tail`）
+- テスト・保存済みファイル: `tests/test_system_health_workflow_monitor.py` 行 300・308・440・453（経由 `common/system_health.py::check_f_tail`）
 - テスト・保存済みファイル: `tests/test_tail_sec_items_fetcher.py` 行 184・186・188・197・202・226
 - テスト・保存済みファイル: `tests/test_tail_sec_items_unchanged.py` 行 89・91
 
@@ -348,7 +347,7 @@
 | — | `type` | この段階の書き手あり<br>`docs/portfolio/tail/data/journal.json`<br>`docs/portfolio/tail/data/kpi_proposals/{T}_proposal.json` | 175・187・201 | 残す（2026-10-22） |
 | — | `value` | この段階の書き手あり<br>`docs/portfolio/scenario/{T}/{sc_name}.json`<br>`docs/portfolio/tail/data/ctrl/{T}/index.json` | 117・171・172 | 残す（2026-10-22） |
 
-### `docs/portfolio/tail/detail.html`（84項目）
+### `docs/portfolio/tail/detail.html`（85項目）
 
 | 項目（画面の言葉、推定） | 元のキー | 書き手 | 行 | 投資判断に使っているか（残す／消す） |
 |---|---|---|---|---|
@@ -366,6 +365,7 @@
 | — | `current_price` | この段階の書き手あり<br>`docs/portfolio/scenario/{T}/{sc_name}.json`<br>`docs/portfolio/tail/data/kpi_proposals/{T}_proposal.json` | 372・451・641 | 残す（2026-10-22） |
 | — | `data` | この段階の書き手あり<br>`docs/portfolio/scenario/{T}/{sc_name}.json`<br>`docs/portfolio/tail/data/kpi/{T}_layer2.json` | 526・532 | 残す（2026-10-22） |
 | / データの時点 | `data_as_of` | この段階の書き手あり<br>`docs/portfolio/scenario/{T}/{sc_name}.json`<br>`docs/portfolio/tail/data/kpi_proposals/{T}_proposal.json` | 560・560 | 残す（2026-10-22） |
+| — | `dir` | この段階の書き手あり<br>`docs/portfolio/tail/data/review_queue.json`<br>`docs/portfolio/tail/data/rss_state.json` | 340 | 残す（2026-10-22） |
 | / データの時点 | `earnings_pending` | ほかの書き手あり<br>`docs/value-monitor/tanuki_valuation/data/AAPL/latest.json`<br>`docs/value-monitor/tanuki_valuation/data/ABBV/latest.json` | 375・563 | 残す（2026-10-22） |
 | 有効 (Effective) | `effective` | この段階の書き手あり<br>`docs/portfolio/tail/data/ctrl/{T}/index.json`<br>`docs/portfolio/tail/data/ctrl/{T}/latest.json` | 886・887 | 残す（2026-10-22） |
 | — | `entry_condition` | この段階の書き手あり<br>`docs/portfolio/tail/data/journal.json`<br>`docs/portfolio/tail/data/positions/{T}_thesis.json` | 504・505 | 残す（2026-10-22） |
@@ -437,7 +437,7 @@
 | / データの時点 | `val` | この段階の書き手あり<br>`docs/portfolio/scenario/{T}/{sc_name}.json`<br>`docs/portfolio/tail/data/ctrl/{T}/index.json` | 371・448・563・563 | 残す（2026-10-22） |
 | — | `value` | この段階の書き手あり<br>`docs/portfolio/scenario/{T}/{sc_name}.json`<br>`docs/portfolio/tail/data/ctrl/{T}/index.json` | 264・347・347・360 | 残す（2026-10-22） |
 
-### `docs/portfolio/tail/index.html`（108項目）
+### `docs/portfolio/tail/index.html`（109項目）
 
 | 項目（画面の言葉、推定） | 元のキー | 書き手 | 行 | 投資判断に使っているか（残す／消す） |
 |---|---|---|---|---|
@@ -446,6 +446,7 @@
 | 売上成長率 Y1/Y2/Y3 | `Y3_growth` | この段階の書き手あり<br>`docs/portfolio/scenario/{T}/{sc_name}.json` | 2182 | 残す（2026-10-22） |
 | — | `accuracy` | この段階の書き手あり<br>`docs/portfolio/tail/data/prediction_history.json` | 1809 | 残す（2026-10-22） |
 | — | `actual` | この段階の書き手あり<br>`docs/portfolio/tail/data/prediction_history.json` | 1816 | 残す（2026-10-22） |
+| 0件選択 | `add` | この段階の書き手あり<br>`docs/portfolio/tail/data/review_queue.json`<br>`docs/portfolio/tail/data/rss_state.json` | 1353・2067・2571・2587 | 残す（2026-10-22） |
 | — | `all` | この段階の書き手あり<br>`docs/portfolio/tail/data/review_queue.json`<br>`docs/portfolio/tail/data/rss_state.json` | 871・881・899・901 | 残す（2026-10-22） |
 | 売上成長率 Y1/Y2/Y3 | `assumptions` | この段階の書き手あり<br>`docs/portfolio/scenario/{T}/{sc_name}.json`<br>`docs/portfolio/tail/data/kpi_proposals/{T}_proposal.json` | 2181・2186・2190・2194 | 残す（2026-10-22） |
 | 自動取得可 | `auto_fetchable` | この段階の書き手あり<br>`docs/portfolio/scenario/{T}/{sc_name}.json`<br>`docs/portfolio/tail/data/kpi/{T}_layer2.json` | 2624 | 残す（2026-10-22） |
@@ -565,7 +566,7 @@ HTMLの`<!-- 見出し -->`の行で区切った区画ごとに、画面が読�
 | 区画 | 元のキー（書き手の有無） | 投資判断に使っているか |
 |---|---|---|
 | 認証画面 | `from`（この段階の書き手あり）<br>`key`（この段階の書き手あり）<br>`value`（この段階の書き手あり） |  |
-| アプリシェル（認証後に表示） | `all`（この段階の書き手あり）<br>`backfilled`（この段階の書き手あり）<br>`backfilled_note`（この段階の書き手あり）<br>`base`（この段階の書き手あり）<br>`bear`（この段階の書き手あり）<br>`bull`（この段階の書き手あり）<br>`call2`（この段階の書き手あり）<br>`company`（この段階の書き手あり）<br>`components`（この段階の書き手あり）<br>`concerns`（この段階の書き手あり）<br>`current_price`（この段階の書き手あり）<br>`data`（この段階の書き手あり）<br>`data_as_of`（この段階の書き手あり）<br>`earnings_pending`（ほかの書き手あり）<br>`effective`（この段階の書き手あり）<br>`entry_condition`（この段階の書き手あり）<br>`entry_date`（この段階の書き手あり）<br>`entry_price`（この段階の書き手あり）<br>`entry_story`（この段階の書き手あり）<br>`entry_story_progress`（この段階の書き手あり）<br>`excerpt`（この段階の書き手あり）<br>`excerpt_ja`（この段階の書き手あり）<br>`exit_condition`（この段階の書き手あり）<br>`exit_distance`（この段階の書き手あり）<br>`exit_distance_reason`（この段階の書き手あり）<br>`exit_guide`（この段階の書き手あり）<br>`filing_date`（この段階の書き手あり）<br>`five_perspectives`（この段階の書き手あり）<br>`generated_at`（この段階の書き手あり）<br>`health_score`（この段階の書き手あり）<br>`historical_analogy`（この段階の書き手あり）<br>`implication`（この段階の書き手あり）<br>`intrinsic_value`（この段階の書き手あり）<br>`intrinsic_value_per_share`（ほかの書き手あり）<br>`key`（この段階の書き手あり）<br>`key_assumptions`（この段階の書き手あり）<br>`kpi`（この段階の書き手あり）<br>`kpi_current`（この段階の書き手あり）<br>`kpi_forecasts`（この段階の書き手あり）<br>`kpi_format`（この段階の書き手あり）<br>`kpi_layer1_keys`（この段階の書き手あり）<br>`kpis`（この段階の書き手あり）<br>`label`（この段階の書き手あり）<br>`macro_implications`（この段階の書き手あり）<br>`market_attention`（この段階の書き手あり）<br>`match`（この段階の書き手あり）<br>`material_weaknesses`（この段階の書き手あり）<br>`next_kpis`（この段階の書き手あり）<br>`next_review_focus`（この段階の書き手あり）<br>`ok`（この段階の書き手あり）<br>`operating_margin_terminal`（この段階の書き手あり）<br>`optimism_bias_warning`（この段階の書き手あり）<br>`outcome`（この段階の書き手あり）<br>`period`（この段階の書き手あり）<br>`positions`（この段階の書き手あり）<br>`positives`（この段階の書き手あり）<br>`quarter`（この段階の書き手あり）<br>`queue`（この段階の書き手あり）<br>`recommendation`（この段階の書き手あり）<br>`revenue_growth_y1`（この段階の書き手あり）<br>`revenue_growth_y2`（この段階の書き手あり）<br>`revenue_growth_y3`（この段階の書き手あり）<br>`risk_factors`（この段階の書き手あり）<br>`scenarios`（この段階の書き手あり）<br>`significant_deficiencies`（この段階の書き手あり）<br>`similarity`（この段階の書き手あり）<br>`source`（この段階の書き手あり）<br>`stage1`（この段階の書き手あり）<br>`stage2`（この段階の書き手あり）<br>`status`（この段階の書き手あり）<br>`strategy_name`（この段階の書き手あり）<br>`summary`（この段階の書き手あり）<br>`thesis`（この段階の書き手あり）<br>`thesis_questions`（この段階の書き手あり）<br>`ticker`（この段階の書き手あり）<br>`title`（ほかの書き手あり）<br>`type`（この段階の書き手あり）<br>`unit`（この段階の書き手あり）<br>`upside_percent`（ほかの書き手あり）<br>`val`（この段階の書き手あり）<br>`value`（この段階の書き手あり） |  |
+| アプリシェル（認証後に表示） | `all`（この段階の書き手あり）<br>`backfilled`（この段階の書き手あり）<br>`backfilled_note`（この段階の書き手あり）<br>`base`（この段階の書き手あり）<br>`bear`（この段階の書き手あり）<br>`bull`（この段階の書き手あり）<br>`call2`（この段階の書き手あり）<br>`company`（この段階の書き手あり）<br>`components`（この段階の書き手あり）<br>`concerns`（この段階の書き手あり）<br>`current_price`（この段階の書き手あり）<br>`data`（この段階の書き手あり）<br>`data_as_of`（この段階の書き手あり）<br>`dir`（この段階の書き手あり）<br>`earnings_pending`（ほかの書き手あり）<br>`effective`（この段階の書き手あり）<br>`entry_condition`（この段階の書き手あり）<br>`entry_date`（この段階の書き手あり）<br>`entry_price`（この段階の書き手あり）<br>`entry_story`（この段階の書き手あり）<br>`entry_story_progress`（この段階の書き手あり）<br>`excerpt`（この段階の書き手あり）<br>`excerpt_ja`（この段階の書き手あり）<br>`exit_condition`（この段階の書き手あり）<br>`exit_distance`（この段階の書き手あり）<br>`exit_distance_reason`（この段階の書き手あり）<br>`exit_guide`（この段階の書き手あり）<br>`filing_date`（この段階の書き手あり）<br>`five_perspectives`（この段階の書き手あり）<br>`generated_at`（この段階の書き手あり）<br>`health_score`（この段階の書き手あり）<br>`historical_analogy`（この段階の書き手あり）<br>`implication`（この段階の書き手あり）<br>`intrinsic_value`（この段階の書き手あり）<br>`intrinsic_value_per_share`（ほかの書き手あり）<br>`key`（この段階の書き手あり）<br>`key_assumptions`（この段階の書き手あり）<br>`kpi`（この段階の書き手あり）<br>`kpi_current`（この段階の書き手あり）<br>`kpi_forecasts`（この段階の書き手あり）<br>`kpi_format`（この段階の書き手あり）<br>`kpi_layer1_keys`（この段階の書き手あり）<br>`kpis`（この段階の書き手あり）<br>`label`（この段階の書き手あり）<br>`macro_implications`（この段階の書き手あり）<br>`market_attention`（この段階の書き手あり）<br>`match`（この段階の書き手あり）<br>`material_weaknesses`（この段階の書き手あり）<br>`next_kpis`（この段階の書き手あり）<br>`next_review_focus`（この段階の書き手あり）<br>`ok`（この段階の書き手あり）<br>`operating_margin_terminal`（この段階の書き手あり）<br>`optimism_bias_warning`（この段階の書き手あり）<br>`outcome`（この段階の書き手あり）<br>`period`（この段階の書き手あり）<br>`positions`（この段階の書き手あり）<br>`positives`（この段階の書き手あり）<br>`quarter`（この段階の書き手あり）<br>`queue`（この段階の書き手あり）<br>`recommendation`（この段階の書き手あり）<br>`revenue_growth_y1`（この段階の書き手あり）<br>`revenue_growth_y2`（この段階の書き手あり）<br>`revenue_growth_y3`（この段階の書き手あり）<br>`risk_factors`（この段階の書き手あり）<br>`scenarios`（この段階の書き手あり）<br>`significant_deficiencies`（この段階の書き手あり）<br>`similarity`（この段階の書き手あり）<br>`source`（この段階の書き手あり）<br>`stage1`（この段階の書き手あり）<br>`stage2`（この段階の書き手あり）<br>`status`（この段階の書き手あり）<br>`strategy_name`（この段階の書き手あり）<br>`summary`（この段階の書き手あり）<br>`thesis`（この段階の書き手あり）<br>`thesis_questions`（この段階の書き手あり）<br>`ticker`（この段階の書き手あり）<br>`title`（ほかの書き手あり）<br>`type`（この段階の書き手あり）<br>`unit`（この段階の書き手あり）<br>`upside_percent`（ほかの書き手あり）<br>`val`（この段階の書き手あり）<br>`value`（この段階の書き手あり） |  |
 | （区画を決められない） | `base_intrinsic_value`（この段階の書き手あり）<br>`future_values`（この段階の書き手あり）<br>`kpi_forecasts`（この段階の書き手あり） |  |
 
 ### `docs/portfolio/tail/index.html`
@@ -574,12 +575,12 @@ HTMLの`<!-- 見出し -->`の行で区切った区画ごとに、画面が読�
 |---|---|---|
 | ── Auth screen ── | `all`（この段階の書き手あり）<br>`base`（この段階の書き手あり）<br>`bear`（この段階の書き手あり）<br>`bull`（この段階の書き手あり）<br>`current_price`（この段階の書き手あり）<br>`effective`（この段階の書き手あり）<br>`entry_price`（この段階の書き手あり）<br>`exit_distance`（この段階の書き手あり）<br>`exit_distance_reason`（この段階の書き手あり）<br>`from`（この段階の書き手あり）<br>`future_values`（この段階の書き手あり）<br>`health_score`（この段階の書き手あり）<br>`key`（この段階の書き手あり）<br>`ok`（この段階の書き手あり）<br>`optimism_bias_warning`（この段階の書き手あり）<br>`positions`（この段階の書き手あり）<br>`recommendation`（この段階の書き手あり）<br>`stage1`（この段階の書き手あり）<br>`status`（この段階の書き手あり）<br>`summary`（この段階の書き手あり）<br>`ticker`（この段階の書き手あり）<br>`type`（この段階の書き手あり）<br>`upside_percent`（ほかの書き手あり）<br>`value`（この段階の書き手あり）<br>`values`（この段階の書き手あり） |  |
 | ── Decision Log link ── | `entries`（この段階の書き手あり）<br>`ok`（この段階の書き手あり）<br>`ticker`（この段階の書き手あり）<br>`timestamp`（この段階の書き手あり）<br>`type`（この段階の書き手あり） |  |
-| ── Usage flow guide ── | `all`（この段階の書き手あり）<br>`entry_condition`（この段階の書き手あり）<br>`entry_date`（この段階の書き手あり）<br>`entry_price`（この段階の書き手あり）<br>`entry_story`（この段階の書き手あり）<br>`exit_condition`（この段階の書き手あり）<br>`exit_guide`（この段階の書き手あり）<br>`holding_period`（この段階の書き手あり）<br>`key`（この段階の書き手あり）<br>`ok`（この段階の書き手あり）<br>`positions`（この段階の書き手あり）<br>`status`（この段階の書き手あり）<br>`strategy_name`（この段階の書き手あり）<br>`thesis`（この段階の書き手あり）<br>`ticker`（この段階の書き手あり）<br>`timestamp`（この段階の書き手あり）<br>`type`（この段階の書き手あり）<br>`value`（この段階の書き手あり）<br>`values`（この段階の書き手あり） |  |
-| ── Detail Modal ─────────────────────────────────── | `Y1_growth`（この段階の書き手あり）<br>`Y2_growth`（この段階の書き手あり）<br>`Y3_growth`（この段階の書き手あり）<br>`accuracy`（この段階の書き手あり）<br>`actual`（この段階の書き手あり）<br>`all`（この段階の書き手あり）<br>`assumptions`（この段階の書き手あり）<br>`backfilled`（この段階の書き手あり）<br>`backfilled_note`（この段階の書き手あり）<br>`base`（この段階の書き手あり）<br>`base_intrinsic_value`（この段階の書き手あり）<br>`bear`（この段階の書き手あり）<br>`bull`（この段階の書き手あり）<br>`call2`（この段階の書き手あり）<br>`concerns`（この段階の書き手あり）<br>`current_price`（この段階の書き手あり）<br>`data`（この段階の書き手あり）<br>`data_as_of`（この段階の書き手あり）<br>`deviation_pct`（この段階の書き手あり）<br>`effective`（この段階の書き手あり）<br>`entry_date`（この段階の書き手あり）<br>`entry_price`（この段階の書き手あり）<br>`entry_story`（この段階の書き手あり）<br>`exit_condition`（この段階の書き手あり）<br>`exit_distance`（この段階の書き手あり）<br>`exit_distance_reason`（この段階の書き手あり）<br>`exit_guide`（この段階の書き手あり）<br>`fetched_at`（この段階の書き手あり）<br>`filing_date`（この段階の書き手あり）<br>`forecast_target`（この段階の書き手あり）<br>`generated_at`（この段階の書き手あり）<br>`health_score`（この段階の書き手あり）<br>`intrinsic_value`（この段階の書き手あり）<br>`item4_excerpt`（この段階の書き手あり）<br>`item4_excerpt_ja`（この段階の書き手あり）<br>`key`（この段階の書き手あり）<br>`key_assumptions`（この段階の書き手あり）<br>`kpi_current`（この段階の書き手あり）<br>`kpi_forecast_available`（この段階の書き手あり）<br>`kpi_forecasts`（この段階の書き手あり）<br>`kpi_format`（この段階の書き手あり）<br>`kpi_layer1_keys`（この段階の書き手あり）<br>`kpis`（この段階の書き手あり）<br>`label`（この段階の書き手あり）<br>`matchable`（この段階の書き手あり）<br>`material_weaknesses`（この段階の書き手あり）<br>`next_kpis`（この段階の書き手あり）<br>`ok`（この段階の書き手あり）<br>`operating_margin`（この段階の書き手あり）<br>`optimism_bias_warning`（この段階の書き手あり）<br>`positives`（この段階の書き手あり）<br>`predicted`（この段階の書き手あり）<br>`predictions`（この段階の書き手あり）<br>`q`（ほかの書き手あり）<br>`quarter`（この段階の書き手あり）<br>`quarters`（この段階の書き手あり）<br>`rationale`（この段階の書き手あり）<br>`recommendation`（この段階の書き手あり）<br>`review_quarter`（この段階の書き手あり）<br>`risk_factors`（この段階の書き手あり）<br>`scenario`（この段階の書き手あり）<br>`scenarios`（この段階の書き手あり）<br>`significant_deficiencies`（この段階の書き手あり）<br>`stage1`（この段階の書き手あり）<br>`stage2`（この段階の書き手あり）<br>`strategy_name`（この段階の書き手あり）<br>`summary`（この段階の書き手あり）<br>`target`（この段階の書き手あり）<br>`terminal_growth`（この段階の書き手あり）<br>`thesis`（この段階の書き手あり）<br>`ticker`（この段階の書き手あり）<br>`type`（この段階の書き手あり）<br>`unit`（この段階の書き手あり）<br>`upside_percent`（ほかの書き手あり）<br>`v`（この段階の書き手あり）<br>`value`（この段階の書き手あり）<br>`weighted_growth`（この段階の書き手あり） |  |
+| ── Usage flow guide ── | `add`（この段階の書き手あり）<br>`all`（この段階の書き手あり）<br>`entry_condition`（この段階の書き手あり）<br>`entry_date`（この段階の書き手あり）<br>`entry_price`（この段階の書き手あり）<br>`entry_story`（この段階の書き手あり）<br>`exit_condition`（この段階の書き手あり）<br>`exit_guide`（この段階の書き手あり）<br>`holding_period`（この段階の書き手あり）<br>`key`（この段階の書き手あり）<br>`ok`（この段階の書き手あり）<br>`positions`（この段階の書き手あり）<br>`status`（この段階の書き手あり）<br>`strategy_name`（この段階の書き手あり）<br>`thesis`（この段階の書き手あり）<br>`ticker`（この段階の書き手あり）<br>`timestamp`（この段階の書き手あり）<br>`type`（この段階の書き手あり）<br>`value`（この段階の書き手あり）<br>`values`（この段階の書き手あり） |  |
+| ── Detail Modal ─────────────────────────────────── | `Y1_growth`（この段階の書き手あり）<br>`Y2_growth`（この段階の書き手あり）<br>`Y3_growth`（この段階の書き手あり）<br>`accuracy`（この段階の書き手あり）<br>`actual`（この段階の書き手あり）<br>`add`（この段階の書き手あり）<br>`all`（この段階の書き手あり）<br>`assumptions`（この段階の書き手あり）<br>`backfilled`（この段階の書き手あり）<br>`backfilled_note`（この段階の書き手あり）<br>`base`（この段階の書き手あり）<br>`base_intrinsic_value`（この段階の書き手あり）<br>`bear`（この段階の書き手あり）<br>`bull`（この段階の書き手あり）<br>`call2`（この段階の書き手あり）<br>`concerns`（この段階の書き手あり）<br>`current_price`（この段階の書き手あり）<br>`data`（この段階の書き手あり）<br>`data_as_of`（この段階の書き手あり）<br>`deviation_pct`（この段階の書き手あり）<br>`effective`（この段階の書き手あり）<br>`entry_date`（この段階の書き手あり）<br>`entry_price`（この段階の書き手あり）<br>`entry_story`（この段階の書き手あり）<br>`exit_condition`（この段階の書き手あり）<br>`exit_distance`（この段階の書き手あり）<br>`exit_distance_reason`（この段階の書き手あり）<br>`exit_guide`（この段階の書き手あり）<br>`fetched_at`（この段階の書き手あり）<br>`filing_date`（この段階の書き手あり）<br>`forecast_target`（この段階の書き手あり）<br>`generated_at`（この段階の書き手あり）<br>`health_score`（この段階の書き手あり）<br>`intrinsic_value`（この段階の書き手あり）<br>`item4_excerpt`（この段階の書き手あり）<br>`item4_excerpt_ja`（この段階の書き手あり）<br>`key`（この段階の書き手あり）<br>`key_assumptions`（この段階の書き手あり）<br>`kpi_current`（この段階の書き手あり）<br>`kpi_forecast_available`（この段階の書き手あり）<br>`kpi_forecasts`（この段階の書き手あり）<br>`kpi_format`（この段階の書き手あり）<br>`kpi_layer1_keys`（この段階の書き手あり）<br>`kpis`（この段階の書き手あり）<br>`label`（この段階の書き手あり）<br>`matchable`（この段階の書き手あり）<br>`material_weaknesses`（この段階の書き手あり）<br>`next_kpis`（この段階の書き手あり）<br>`ok`（この段階の書き手あり）<br>`operating_margin`（この段階の書き手あり）<br>`optimism_bias_warning`（この段階の書き手あり）<br>`positives`（この段階の書き手あり）<br>`predicted`（この段階の書き手あり）<br>`predictions`（この段階の書き手あり）<br>`q`（ほかの書き手あり）<br>`quarter`（この段階の書き手あり）<br>`quarters`（この段階の書き手あり）<br>`rationale`（この段階の書き手あり）<br>`recommendation`（この段階の書き手あり）<br>`review_quarter`（この段階の書き手あり）<br>`risk_factors`（この段階の書き手あり）<br>`scenario`（この段階の書き手あり）<br>`scenarios`（この段階の書き手あり）<br>`significant_deficiencies`（この段階の書き手あり）<br>`stage1`（この段階の書き手あり）<br>`stage2`（この段階の書き手あり）<br>`strategy_name`（この段階の書き手あり）<br>`summary`（この段階の書き手あり）<br>`target`（この段階の書き手あり）<br>`terminal_growth`（この段階の書き手あり）<br>`thesis`（この段階の書き手あり）<br>`ticker`（この段階の書き手あり）<br>`type`（この段階の書き手あり）<br>`unit`（この段階の書き手あり）<br>`upside_percent`（ほかの書き手あり）<br>`v`（この段階の書き手あり）<br>`value`（この段階の書き手あり）<br>`weighted_growth`（この段階の書き手あり） |  |
 | ── Journal Modal ───────────────────────────────── | `target`（この段階の書き手あり）<br>`value`（この段階の書き手あり） |  |
 | entry / exit 追加項目 | `value`（この段階の書き手あり） |  |
 | thesis_revision 追加項目 | `health_score`（この段階の書き手あり）<br>`new_thesis`（画面の中で作る値）<br>`ok`（この段階の書き手あり）<br>`old_thesis`（画面の中で作る値）<br>`price`（この段階の書き手あり）<br>`revised_item`（画面の中で作る値）<br>`shares`（この段階の書き手あり）<br>`stage1`（この段階の書き手あり）<br>`status`（この段階の書き手あり）<br>`value`（この段階の書き手あり） |  |
-| ── KPI Setup Modal ──────────────────────────────── | `auto_fetchable`（この段階の書き手あり）<br>`description`（この段階の書き手あり）<br>`exit_threshold`（この段階の書き手あり）<br>`name`（この段階の書き手あり）<br>`ok`（この段階の書き手あり）<br>`proposed_kpis`（この段階の書き手あり）<br>`related_exit_condition`（この段階の書き手あり）<br>`source`（この段階の書き手あり）<br>`status`（この段階の書き手あり）<br>`target`（この段階の書き手あり）<br>`warning_threshold`（この段階の書き手あり） |  |
+| ── KPI Setup Modal ──────────────────────────────── | `add`（この段階の書き手あり）<br>`auto_fetchable`（この段階の書き手あり）<br>`description`（この段階の書き手あり）<br>`exit_threshold`（この段階の書き手あり）<br>`name`（この段階の書き手あり）<br>`ok`（この段階の書き手あり）<br>`proposed_kpis`（この段階の書き手あり）<br>`related_exit_condition`（この段階の書き手あり）<br>`source`（この段階の書き手あり）<br>`status`（この段階の書き手あり）<br>`target`（この段階の書き手あり）<br>`warning_threshold`（この段階の書き手あり） |  |
 | （JSで作る要素 #core-tbody） | `entry_date`（この段階の書き手あり）<br>`entry_price`（この段階の書き手あり）<br>`health_score`（この段階の書き手あり）<br>`kpis`（この段階の書き手あり）<br>`recommendation`（この段階の書き手あり）<br>`stage1`（この段階の書き手あり）<br>`ticker`（この段階の書き手あり）<br>`upside_percent`（ほかの書き手あり） |  |
 | （JSで作る要素 #db-ctrl-zone） | `effective`（この段階の書き手あり）<br>`filing_date`（この段階の書き手あり）<br>`item4_excerpt_ja`（この段階の書き手あり）<br>`ok`（この段階の書き手あり）<br>`quarter`（この段階の書き手あり）<br>`quarters`（この段階の書き手あり） |  |
 | （JSで作る要素 #db-dcf-zone） | `all`（この段階の書き手あり）<br>`base`（この段階の書き手あり）<br>`bear`（この段階の書き手あり）<br>`bull`（この段階の書き手あり）<br>`current_price`（この段階の書き手あり）<br>`future_values`（この段階の書き手あり）<br>`key`（この段階の書き手あり）<br>`ok`（この段階の書き手あり） |  |
@@ -612,13 +613,12 @@ HTMLの`<!-- 見出し -->`の行で区切った区画ごとに、画面が読�
 | 規則 | ファイル数 | 場所 | TAILを含む |
 |---|---|---|---|
 | Q4の逆算（年次−Q1〜Q3） | 3 | `common/sec_data/parser.py:2325`<br>`common/sec_data/q4_implied.py:191`<br>`common/sec_data/q4_implied.py:200`<br>`src/value/adjusted_eps_analyzer/extract_key_facts.py:678`<br>`src/value/adjusted_eps_analyzer/extract_key_facts.py:821`<br>`src/value/adjusted_eps_analyzer/extract_key_facts.py:849` | いいえ |
-| 同じ期の値が複数あるときの選び方（提出日が最新のもの） | 9 | `common/sec_data/bs_lines.py:292`<br>`common/sec_data/bs_lines.py:311`<br>`common/sec_data/bs_lines.py:443`<br>`common/sec_data/cf_lines.py:457`<br>`common/sec_data/cf_lines.py:461`<br>`common/sec_data/cf_lines.py:471`<br>`common/sec_data/fact_selection.py:19`<br>`common/sec_data/fact_selection.py:35`<br>`common/sec_data/layer3_builder.py:1031`<br>`common/sec_data/layer3_builder.py:1254`<br>`common/sec_data/normalizer.py:168`<br>`common/sec_data/normalizer.py:431`<br>`common/sec_data/share_unit_fix.py:104`<br>`common/sec_data/split_adjust.py:156`<br>`src/tail/edgar_rss_monitor.py:220`<br>`src/tail/edgar_rss_monitor.py:411`<br>`src/value/adjusted_eps_analyzer/extract_key_facts.py:560` | はい |
+| 同じ期の値が複数あるときの選び方（提出日が最新のもの） | 8 | `common/sec_data/bs_lines.py:292`<br>`common/sec_data/bs_lines.py:311`<br>`common/sec_data/bs_lines.py:443`<br>`common/sec_data/cf_lines.py:457`<br>`common/sec_data/cf_lines.py:461`<br>`common/sec_data/cf_lines.py:471`<br>`common/sec_data/fact_selection.py:19`<br>`common/sec_data/fact_selection.py:35`<br>`common/sec_data/layer3_builder.py:1032`<br>`common/sec_data/layer3_builder.py:1255`<br>`common/sec_data/share_unit_fix.py:104`<br>`common/sec_data/split_adjust.py:156`<br>`src/tail/edgar_rss_monitor.py:220`<br>`src/tail/edgar_rss_monitor.py:411`<br>`src/value/adjusted_eps_analyzer/extract_key_facts.py:560` | はい |
 | TTM（直近4四半期の合計）の作り方 | 3 | `common/sec_data/ttm_calculator.py:242`<br>`src/value/adjusted_eps_analyzer/pipeline.py:402`<br>`src/value/hypecore/hypecore.py:293` | いいえ |
-| 理論株価の割安・割高の判定のしきい値（upsideの比較） | 5 | `docs/portfolio/index.html:650`<br>`docs/value-monitor/tanuki_score/index.html:358`<br>`docs/value-monitor/tanuki_score/index.html:617`<br>`docs/value-monitor/tanuki_score/index.html:1140`<br>`docs/value-monitor/tanuki_score/index.html:1364`<br>`docs/value-monitor/tanuki_valuation/index.html:468`<br>`docs/value-monitor/tanuki_valuation/stock.html:1108`<br>`docs/value-monitor/tanuki_valuation/stock.html:1176`<br>`docs/value-monitor/tanuki_valuation/stock.html:1177`<br>`src/value/tanuki_valuation/pipeline.py:590`<br>`src/value/tanuki_valuation/pipeline.py:592`<br>`src/value/tanuki_valuation/pipeline.py:594`<br>`src/value/tanuki_valuation/pipeline.py:864`<br>`src/value/tanuki_valuation/pipeline.py:877`<br>`src/value/tanuki_valuation/pipeline.py:897`<br>`src/value/tanuki_valuation/pipeline.py:899`<br>`src/value/tanuki_valuation/pipeline.py:971`<br>`src/value/tanuki_valuation/pipeline.py:972`<br>`src/value/tanuki_valuation/pipeline.py:973`<br>`src/value/tanuki_valuation/pipeline.py:974`<br>`src/value/tanuki_valuation/pipeline.py:1446`<br>`src/value/tanuki_valuation/pipeline.py:1473`<br>`src/value/tanuki_valuation/pipeline.py:1478`<br>`src/value/tanuki_valuation/pipeline.py:1524`<br>`src/value/tanuki_valuation/pipeline.py:1830`<br>`src/value/tanuki_valuation/pipeline.py:2008` | いいえ |
-| β・WACCの作り方 | 3 | `src/value/tanuki_valuation/beta_fetcher.py:110`<br>`src/value/tanuki_valuation/calculator/wacc.py:47`<br>`src/value/tanuki_valuation/calculator/wacc.py:54`<br>`src/value/tanuki_valuation/data_fetcher.py:1194` | いいえ |
-| FCFの基準の選び方・推定のフォールバック | 3 | `common/sec_data/reader.py:295`<br>`src/value/tanuki_valuation/calculator/adjustments.py:199`<br>`src/value/tanuki_valuation/data_fetcher.py:126`<br>`src/value/tanuki_valuation/data_fetcher.py:1178` | いいえ |
+| β・WACCの作り方 | 3 | `src/value/tanuki_valuation/beta_fetcher.py:110`<br>`src/value/tanuki_valuation/calculator/wacc.py:47`<br>`src/value/tanuki_valuation/calculator/wacc.py:54`<br>`src/value/tanuki_valuation/data_fetcher.py:1184` | いいえ |
+| FCFの基準の選び方・推定のフォールバック | 2 | `src/value/tanuki_valuation/calculator/adjustments.py:199`<br>`src/value/tanuki_valuation/data_fetcher.py:115`<br>`src/value/tanuki_valuation/data_fetcher.py:1168` | いいえ |
 
-1か所だけのもの: データの古さ・遅れの判定（期末からの日数が上限を超えたか）（1）・期の名前（四半期のラベル）の付け方（1）・成長率の上限・下限（1）・EPSの分母の株式数（期間の利益＝期間の加重平均の株式数〈最大EPSはEPS ANALYZERのTTMの値、無ければ今の株式数〉・1株あたりの理論株価・時価総額＝今の完全希薄化後の株式数）（1）・AI（Grok）の呼び方（APIの宛先・再試行）（1）・比較・集計から外すレビュー（superseded・skipped_old・後付け・対象より後の期）（1）
+1か所だけのもの: データの古さ・遅れの判定（期末からの日数が上限を超えたか）（1）・期の名前（四半期のラベル）の付け方（1）・理論株価の割安・割高の判定のしきい値（upsideの比較）（1）・成長率の上限・下限（1）・EPSの分母の株式数（期間の利益＝期間の加重平均の株式数〈最大EPSはEPS ANALYZERのTTMの値、無ければ今の株式数〉・1株あたりの理論株価・時価総額＝今の完全希薄化後の株式数）（1）・AI（Grok）の呼び方（APIの宛先・再試行）（1）・比較・集計から外すレビュー（superseded・skipped_old・後付け・対象より後の期）（1）
 
 ## 本番外のコード（src/tail）
 
@@ -626,11 +626,11 @@ HTMLの`<!-- 見出し -->`の行で区切った区画ごとに、画面が読�
 
 候補: 段階のフォルダの.pyのうち、ワークフロー・ほかのコード・同じフォルダのどれからも呼ばれないもの（名前を挙げた候補は無い）
 
-候補は0件。見たファイル（12ファイル・6,835行）はどれも、ワークフロー・ほかのコード・同じフォルダのどれかから呼ばれる:
+候補は0件。見たファイル（12ファイル・6,837行）はどれも、ワークフロー・ほかのコード・同じフォルダのどれかから呼ばれる:
 
 | ファイル | 行数 | ワークフロー | ほかのコード | 同じフォルダ | テスト |
 |---|---|---|---|---|---|
-| `edgar_rss_monitor.py` | 616 | `.github/workflows/TANUKI_TAIL_RSS_Monitor.yml` | `common/sec_data/report_consistency_check.py`<br>`scripts/analysis/market_pulse_redesign.py`<br>`src/market/market_pulse/sector_rotation.py` | — | 3件 |
+| `edgar_rss_monitor.py` | 618 | `.github/workflows/TANUKI_TAIL_RSS_Monitor.yml` | `common/sec_data/report_consistency_check.py`<br>`scripts/analysis/market_pulse_redesign.py`<br>`src/market/market_pulse/sector_rotation.py` | — | 4件 |
 | `kpi_proposer.py` | 834 | — | `common/sec_data/report_consistency_check.py` | — | 0件 |
 | `prediction_tracker.py` | 221 | `.github/workflows/TANUKI_TAIL_RSS_Monitor.yml` | — | — | 3件 |
 | `quarterly_review_generator.py` | 1,864 | `.github/workflows/TANUKI_TAIL_RSS_Monitor.yml` | `common/sec_data/report_consistency_check.py` | — | 5件 |
