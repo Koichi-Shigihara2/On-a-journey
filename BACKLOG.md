@@ -2604,7 +2604,7 @@ Layer3の保持期間（[[LAYER3-RETENTION-PERIOD-1]]）・日足の履歴（[[M
   - AVAV 2021-04-30 Q4: Layer3 20.8、正しくは 11.0（年次 23.34 − 9か月 12.37）。同じ Q3 が 2021-01-30・01-31 の2つの期末で入り、年次−Q1〜Q3 の合計が崩れる
   - RCAT 2024-04-30 Q4: Layer3 −5.9。決算期の変更（4月末→12月末）で暦年の四半期〔2024-03-31〕が旧会計年度の Q3〜Q4 と重なる
   - RCAT 2023-04-30 Q4: Layer3 −11.4、最新の値で揃えると −12.4。年次に最初の 10-K の値（−27.1）、Q1〜Q3 に最新の値を使い世代が混ざる
-- 段4a（`DUPLICATE-RULES-ZERO-EPIC-1-2`）で EPS ANALYZER が Layer3 の値だけを読むようになり、この5期には既存の印 `val_suspect`（`neighbor_outlier`）を EPS 側で付けた（`extract_key_facts.py` の `_LAYER3_KNOWN_ERRORS`）。この項目で直ったら、その5件を外す
+- 印（2026-12-07、段4a）: この5期には Layer3 の既存の印 `val_suspect="known_error"`（値は変えない）を付けた。台帳は `common/sec_data/val_guard.py::KNOWN_ERRORS`（銘柄＋期末日＋項目、各行にこの項目の ID）。EPS ANALYZER は Layer3 の印を `val_guard.get_suspect` で受け取って `quarterly.json` の `val_suspect` に出す（quarterly_bs と同じ関数。Q4 の `quarterly_*.json` は無いので quarterly_bs には出ない）。**この項目で直したら、台帳の行を消す**（5行）
 - 同じ試算の小さな差: AVAV の4期（2020-01-25・2020-10-31・2021-10-30・2022-01-29）は Layer3 が YTD 差、会社の90日の直接値と 0.02〜0.05M ずれる。a と同じ扱いで印は付けない
 
 #### 着手のときに確かめること
