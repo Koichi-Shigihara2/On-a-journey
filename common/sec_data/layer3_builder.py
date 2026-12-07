@@ -70,7 +70,7 @@ from .q4_implied import _SNAKE_TO_PASCAL, build_q4_implied_entries
 from .tag_definitions import NET_INCOME_CANDIDATES, TAG_CANDIDATES, with_derived_net_income, with_derived_intangibles
 from .share_unit_fix import with_share_unit_fix
 from .conditional_tags import conditional_candidate
-from .val_guard import guard_unit_errors, mark_suspect
+from .val_guard import guard_unit_errors, mark_known_errors, mark_suspect
 
 logger = logging.getLogger(__name__)
 
@@ -1631,6 +1631,7 @@ def build_ticker_store(ticker: str) -> dict | None:
 
     # val の守り(iii)（段1）: 隣の期から外れる val は値を変えず印だけ
     mark_suspect(fields_out)
+    mark_known_errors(ticker, fields_out)       # (iv) 既知の誤り（台帳）。値は変えず印だけ
 
     # 申告の履歴（_asof）はQ4の逆算・補完のためのメモリの中だけのキー。読み手に渡す前に消す（[[LAYER3-FIRST-FILED-DATE-1]]）
     for f in fields_out.values():

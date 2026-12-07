@@ -1,5 +1,5 @@
 """EPS ANALYZER の純利益は Layer3 の四半期系列を読む（DUPLICATE-RULES-ZERO-EPIC-1 段4a）。
-Layer3 の既知の誤り5期には既存の印 val_suspect を付ける（値は変えない）。"""
+Layer3 の印 val_suspect（既知の誤りを含む）は Layer3 のものをそのまま受け取る（値は変えない）。"""
 from src.value.adjusted_eps_analyzer import extract_key_facts as ekf
 
 
@@ -13,11 +13,11 @@ def test_values_come_from_layer3_by_period_end(monkeypatch):
     assert ekf._layer3_net_income_by_end("AAPL") == {"2025-03-31": (1.5e6, None)}
 
 
-def test_known_layer3_errors_get_val_suspect_only_for_the_five(monkeypatch):
-    _patch(monkeypatch, [{"end": "2020-12-31", "val": -44.3e6}, {"end": "2021-03-31", "val": -41.5e6}])
+def test_layer3_val_suspect_is_passed_through_with_the_same_function(monkeypatch):
+    _patch(monkeypatch, [{"end": "2020-12-31", "val": -44.3e6, "val_suspect": "known_error"},
+                         {"end": "2021-03-31", "val": -41.5e6}])
     got = ekf._layer3_net_income_by_end("JOBY")
-    assert got["2020-12-31"] == (-44.3e6, "neighbor_outlier") and got["2021-03-31"][1] is None
-    assert len(ekf._LAYER3_KNOWN_ERRORS) == 5
+    assert got["2020-12-31"] == (-44.3e6, "known_error") and got["2021-03-31"][1] is None
 
 
 def test_layer3_failure_falls_back_to_empty(monkeypatch):

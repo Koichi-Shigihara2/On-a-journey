@@ -7,6 +7,14 @@
   (ii) 内訳の行が減った: cf_lines の capex で、最新の申告が前の申告にあった内訳の行（ppe・software）を持たず、その額がどの行にも残っていないとき、
        内訳の揃った申告の値を採る（cf_lines.period_values）。印 val_guard="components_dropped:..."
   (iii) 隣の期から約3.2倍以上外れるのに first_val は約2倍以内: 15件中真の誤りは1件で、ほかは本物の再表示・訂正。値は変えず印 val_suspect だけ
+  (iv)  既知の誤り（KNOWN_ERRORS の台帳。銘柄＋期末日＋項目で引く）: Layer3 の四半期の値そのものが誤り（上場前の SPAC の期間が混ざる等）。
+       値は変えず印 val_suspect="known_error" だけ（LAYER3-QUARTERLY-KNOWN-ERRORS-1 で直したら台帳の行を消す）
+
+印の値（val_suspect）と読み手に出す説明（RULE_TEXT）:
+  | val_suspect      | 意味                                                                       |
+  | neighbor_outlier | (iii) 隣の期から大きく外れる（再表示の可能性もある。値は変えていない）                 |
+  | known_error      | (iv) 既知の誤り（LAYER3-QUARTERLY-KNOWN-ERRORS-1）。値は誤り（値は変えていない）    |
+読み手（EPS ANALYZER・quarterly_bs）は印を get_suspect(entry) で受け取る（同じ1つの関数）。
 """
 from __future__ import annotations
 
@@ -25,6 +33,16 @@ BREADTH_LIMIT = 5           # (iii) 同じ期末で 5 項目以上が first_val 
 MARK_WINDOW_YEARS = 3       # 読み手に渡す印は、最新の期末から 3 年以内の期だけ
 
 UNIT_RULE = "unit_pow10"
+KNOWN_ERROR = "known_error"
+KNOWN_ERRORS_ID = "LAYER3-QUARTERLY-KNOWN-ERRORS-1"
+# (iv) 既知の誤りの台帳（銘柄, 期末日, 項目）→ 項目ID。値は変えない。BACKLOG の LAYER3-QUARTERLY-KNOWN-ERRORS-1 で直したら行を消す
+KNOWN_ERRORS = {
+    ("JOBY", "2020-12-31", "net_income"): KNOWN_ERRORS_ID,   # Q4: 上場前の SPAC（Reinvent）の期間 −63.9 が混ざる。正しくは −33.9
+    ("RKLB", "2020-12-31", "net_income"): KNOWN_ERRORS_ID,   # Q4: 上場前の SPAC（Vector）の期間 −12.34 が混ざる。正しくは −19.0
+    ("AVAV", "2021-04-30", "net_income"): KNOWN_ERRORS_ID,   # Q4: 同じ Q3 が 2021-01-30・01-31 の2つの期末で入る。20.8 でなく 11.0
+    ("RCAT", "2024-04-30", "net_income"): KNOWN_ERRORS_ID,   # Q4: 決算期の変更（4月末→12月末）で暦年の四半期が重なる
+    ("RCAT", "2023-04-30", "net_income"): KNOWN_ERRORS_ID,   # Q4: 年次に最初の 10-K の値、Q1〜Q3 に最新の値で世代が混ざる。−11.4 でなく −12.4
+}
 
 
 def _neighbors(series: List[dict], i: int) -> Optional[float]:
@@ -93,6 +111,24 @@ def mark_suspect(fields_out: Dict[str, Any]) -> int:
     return n
 
 
+def mark_known_errors(ticker: str, fields_out: Dict[str, Any]) -> int:
+    """(iv) 台帳（KNOWN_ERRORS）の四半期の値に印 val_suspect="known_error" を付ける（値は変えない）。付けた数を返す"""
+    n = 0
+    for (t, end, f), _ in KNOWN_ERRORS.items():
+        if t != (ticker or "").upper():
+            continue
+        for e in (fields_out.get(f) or {}).get("entries") or []:
+            if e.get("end") == end and not e.get("is_annual") and not e.get("is_ytd") and e.get("val") is not None:
+                e["val_suspect"] = KNOWN_ERROR
+                n += 1
+    return n
+
+
+def get_suspect(entry: Optional[Dict[str, Any]]) -> Optional[str]:
+    """Layer3 のエントリの印 val_suspect の値（無ければ None）。読み手（EPS ANALYZER・quarterly_bs）が印を受け取る1つの関数"""
+    return (entry or {}).get("val_suspect") or None
+
+
 def marks_from_store(store: Optional[dict]) -> List[Dict[str, Any]]:
     """読み手（TANUKIのreport.txt・stock.html・latest.json）に渡す印の一覧。最新の期末から MARK_WINDOW_YEARS 年以内の期だけ。
     {field, end, kind(年次/四半期), rule, val, other}。val は Layer3 が今使っている値、other は置き換え前（val_latest）または first_val"""
@@ -124,6 +160,7 @@ RULE_TEXT = {
     UNIT_RULE: "最新の申告の値が単位の誤り（10の累乗の差）のため、最初の申告の値を使用",
     "components_dropped": "最新の申告で内訳の行が減っているため、内訳の揃った申告の値を使用",
     "suspect:neighbor_outlier": "最新の申告の値が隣の期から大きく外れる（値は変えていない。再表示の可能性もある）",
+    "suspect:known_error": "既知の誤り（LAYER3-QUARTERLY-KNOWN-ERRORS-1）。Layer3 の値は誤り（値は変えていない）",
 }
 
 

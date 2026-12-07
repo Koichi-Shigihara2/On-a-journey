@@ -40,6 +40,7 @@ from common.sec_data.utils import determine_fiscal_year, detect_fiscal_end_month
 from common.sec_data.tag_definitions import TAG_CANDIDATES
 from common.sec_data.fact_selection import select_latest_filed
 from common.sec_data.layer3_builder import build_ticker_store, get_quarterly_series
+from common.sec_data.val_guard import get_suspect
 # [[SEC-XOM-CIK-HOLDING-REORG-1]]: 法人再編でCIKが切り替わった銘柄（cik_history.json）の旧CIKの統合は、
 # SECデータの層（common/sec_data/fetcher.py）と同じ関数を使う（重複した実装を作らない）
 from common.sec_data.fetcher import legacy_ciks_for, merge_us_gaap_facts
@@ -372,13 +373,6 @@ def _neighbor_quarter_diluted_shares(
 # ============================================
 # メイン抽出関数（改善版）
 # ============================================
-# Layer3 の四半期の純利益の既知の誤り5件（BACKLOG LAYER3-QUARTERLY-KNOWN-ERRORS-1。Layer3 は直さず、EPS 側に既存の印 val_suspect を付ける。
-# そちらで直ったらここから外す）: JOBY・RKLB 2020 Q4＝上場前の SPAC の期間が混ざる／AVAV 2021-04 Q4＝同じ Q3 が2つの期末で入る／
-# RCAT 2024-04 Q4＝決算期の変更で期が重なる／RCAT 2023-04 Q4＝年次と Q1〜Q3 の世代が混ざる
-_LAYER3_KNOWN_ERRORS = {("JOBY", "2020-12-31"), ("RKLB", "2020-12-31"), ("AVAV", "2021-04-30"),
-                        ("RCAT", "2024-04-30"), ("RCAT", "2023-04-30")}
-
-
 def _layer3_net_income_by_end(ticker: str) -> Dict[str, Tuple[float, Optional[str]]]:
     """Layer3 の四半期の純利益（期末日 → (値, val_suspect の印または None)）。Layer3 が作れない銘柄は空（EPS ANALYZER の値のまま）"""
     try:
@@ -389,8 +383,7 @@ def _layer3_net_income_by_end(ticker: str) -> Dict[str, Tuple[float, Optional[st
         for e in get_quarterly_series(store, "net_income"):
             if e.get("val") is None:
                 continue
-            mark = ("neighbor_outlier" if (ticker, e["end"]) in _LAYER3_KNOWN_ERRORS else None)
-            out[e["end"]] = (float(e["val"]), mark)
+            out[e["end"]] = (float(e["val"]), get_suspect(e))      # 印は Layer3 のものをそのまま（quarterly_bs と同じ関数）
         return out
     except Exception as e:  # Layer3 が作れないときは今までの値を使う（EPS の実行は止めない）
         print(f"  [WARN] {ticker}: Layer3 の純利益を読めない（{e}）。EPS ANALYZER の値のまま")
