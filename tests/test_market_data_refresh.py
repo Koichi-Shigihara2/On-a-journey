@@ -212,3 +212,11 @@ def test_index_volume_only_difference_is_not_logged_as_rejected_but_other_fields
     _seed(base, "SPY", [_bar("2026-11-02", 100.0, vol=3000)])
     out = fetcher.write_daily_rows("SPY", [_bar("2026-11-02", 100.0, vol=5200)], base, now=LATE)
     assert out["rejected"] == ["2026-11-02"] and len(_log(base)) == 2
+
+
+def test_repair_default_symbols_excludes_files_outside_the_fetch_universe(tmp_path, monkeypatch):
+    base = str(tmp_path)
+    for s in ("AAPL", "SPY", "AVB"):
+        _seed(base, s, [_bar("2026-11-02", 100.0)])
+    monkeypatch.setattr(fetcher, "get_default_symbol_universe", lambda base_dir=None: ["AAPL", "SPY", "MSFT"])
+    assert fetcher.repair_default_symbols(base) == ["AAPL", "SPY"]

@@ -1601,6 +1601,16 @@ def get_monitor_tickers(config_path: Optional[str] = None) -> List[str]:
         return []
 
 
+def repair_default_symbols(base_dir: Optional[str] = None) -> List[str]:
+    """--repair-missing-days / --repair-missing-close の既定の対象。`daily/` にあるファイルのうち、
+    今の取得の対象（get_default_symbol_universe）に入っている銘柄だけ。構成銘柄から外れて取得されなくなった
+    銘柄は毎回Yahooに取りに行って失敗するため含めない（FINDINGS 2026-12-04）。"""
+    base = _resolve_base_dir(base_dir)
+    universe = set(get_default_symbol_universe(base_dir))
+    return sorted(os.path.splitext(n)[0] for n in os.listdir(os.path.join(base, "daily"))
+                  if n.endswith(".json") and os.path.splitext(n)[0] in universe)
+
+
 def get_default_symbol_universe(base_dir: Optional[str] = None) -> List[str]:
     """S&P500構成銘柄＋監視銘柄＋指数/ETF/商品の和集合を返す
     （BACKLOG [[MARKETDATA-LAYER-CONSTRUCTION-1]]設計。fetch_daily_prices()の
@@ -1663,16 +1673,14 @@ if __name__ == "__main__":
 
     if args.repair_missing_days:
         base_for_repair = _resolve_base_dir(None)
-        repair_symbols = (_dedupe_symbols(args.symbols) if args.symbols else sorted(
-            os.path.splitext(n)[0] for n in os.listdir(os.path.join(base_for_repair, "daily")) if n.endswith(".json")))
+        repair_symbols = (_dedupe_symbols(args.symbols) if args.symbols else repair_default_symbols(base_for_repair))
         res = repair_missing_trading_days(repair_symbols)
         print(json.dumps(res, ensure_ascii=False))
         sys.exit(0)
 
     if args.repair_missing_close:
         base_for_repair = _resolve_base_dir(None)
-        repair_symbols = (_dedupe_symbols(args.symbols) if args.symbols else sorted(
-            os.path.splitext(n)[0] for n in os.listdir(os.path.join(base_for_repair, "daily")) if n.endswith(".json")))
+        repair_symbols = (_dedupe_symbols(args.symbols) if args.symbols else repair_default_symbols(base_for_repair))
         repaired = repair_close_missing_records(repair_symbols)
         print(f"終値の無い行の取り直し: {sum(repaired.values())}行（{sum(1 for v in repaired.values() if v)}銘柄）")
         sys.exit(0)
