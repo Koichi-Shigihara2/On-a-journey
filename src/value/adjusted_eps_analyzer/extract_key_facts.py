@@ -372,13 +372,26 @@ def _neighbor_quarter_diluted_shares(
 # ============================================
 # メイン抽出関数（改善版）
 # ============================================
-def _layer3_net_income_by_end(ticker: str) -> Dict[str, float]:
-    """Layer3 の四半期の純利益（期末日 → 値）。Layer3 が作れない銘柄は空（EPS ANALYZER の値のまま）"""
+# Layer3 の四半期の純利益の既知の誤り5件（BACKLOG LAYER3-QUARTERLY-KNOWN-ERRORS-1。Layer3 は直さず、EPS 側に既存の印 val_suspect を付ける。
+# そちらで直ったらここから外す）: JOBY・RKLB 2020 Q4＝上場前の SPAC の期間が混ざる／AVAV 2021-04 Q4＝同じ Q3 が2つの期末で入る／
+# RCAT 2024-04 Q4＝決算期の変更で期が重なる／RCAT 2023-04 Q4＝年次と Q1〜Q3 の世代が混ざる
+_LAYER3_KNOWN_ERRORS = {("JOBY", "2020-12-31"), ("RKLB", "2020-12-31"), ("AVAV", "2021-04-30"),
+                        ("RCAT", "2024-04-30"), ("RCAT", "2023-04-30")}
+
+
+def _layer3_net_income_by_end(ticker: str) -> Dict[str, Tuple[float, Optional[str]]]:
+    """Layer3 の四半期の純利益（期末日 → (値, val_suspect の印または None)）。Layer3 が作れない銘柄は空（EPS ANALYZER の値のまま）"""
     try:
         store = build_ticker_store(ticker)
         if not store:
             return {}
-        return {e["end"]: float(e["val"]) for e in get_quarterly_series(store, "net_income") if e.get("val") is not None}
+        out = {}
+        for e in get_quarterly_series(store, "net_income"):
+            if e.get("val") is None:
+                continue
+            mark = ("neighbor_outlier" if (ticker, e["end"]) in _LAYER3_KNOWN_ERRORS else None)
+            out[e["end"]] = (float(e["val"]), mark)
+        return out
     except Exception as e:  # Layer3 が作れないときは今までの値を使う（EPS の実行は止めない）
         print(f"  [WARN] {ticker}: Layer3 の純利益を読めない（{e}）。EPS ANALYZER の値のまま")
         return {}
@@ -738,9 +751,11 @@ def extract_quarterly_facts(ticker: str, years: int = 10) -> List[Dict[str, Any]
         # Layer3 に無い期は、ここまでの値のまま（株式数・税・調整項目は今までどおり）
         _l3_ni = _layer3_net_income_by_end(ticker)
         for _k, _qd in quarters_map.items():
-            _l3v = _l3_ni.get(_qd.get('end'))
-            if _l3v is not None:
-                _qd['net_income'] = {'value': _l3v, 'unit': 'USD'}
+            _l3 = _l3_ni.get(_qd.get('end'))
+            if _l3 is not None:
+                _qd['net_income'] = {'value': _l3[0], 'unit': 'USD'}
+                if _l3[1]:
+                    _qd['val_suspect'] = _l3[1]
 
         # ★★★ すべての四半期に税費用タグを追加 ★★★
         print("\n=== Adding tax expense to all quarters ===")
