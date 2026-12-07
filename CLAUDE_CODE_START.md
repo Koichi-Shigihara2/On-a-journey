@@ -5,7 +5,7 @@
 
 ## 今の状態（2026-12-04）
 
-- BACKLOG.md のアクティブは **26件**（`^### [` の機械カウント）。rcc NG 0・WARN 175〔12-04 の実測〕、pytest 3287件通過・失敗0・skip 4（`daily-bar-refresh-1` の最後の実行、12-04。kaihatsu の同じ数は次の終業で数え直す）。二重の規則（CHECK-INV-3 の検出器）は **5**。コマンド: `env -u DISCORD_WEB_HOOK python -m pytest tests/ src/subport/day_trade/test_logic.py -q -p no:cacheprovider`（`PYTHONUTF8=1`。約5〜7分。長いので分けるときは`-k`で絞る）＋`common/sec_data/audit.py`＋`report_consistency_check.py --fail-on-ng`
+- BACKLOG.md のアクティブは **27件**（`^### [` の機械カウント）。rcc NG 0・WARN 175〔12-04 の実測〕、pytest 3287件通過・失敗0・skip 4（`daily-bar-refresh-1` の最後の実行、12-04。kaihatsu の同じ数は次の終業で数え直す）。二重の規則（CHECK-INV-3 の検出器）は **5**。コマンド: `env -u DISCORD_WEB_HOOK python -m pytest tests/ src/subport/day_trade/test_logic.py -q -p no:cacheprovider`（`PYTHONUTF8=1`。約5〜7分。長いので分けるときは`-k`で絞る）＋`common/sec_data/audit.py`＋`report_consistency_check.py --fail-on-ng`
 - **未公開のコードの置き場所**: **ブランチ `daily-bar-refresh-1` の1つ**（DAILY-BAR-REFRESH-1。最後のコミット `b731ad391c`。**kaihatsu には入れていない**。公開は手順56の合格の後〔手順57〕。試算: 本番の Yahoo に当てて668行を上書き・TANUKI の判定変化0〔82銘柄〕・HypeCore は月次の出来高の欄が62銘柄で小さく動く。指数〔`^`始まり・DX-Y.NYB〕の出来高は取り直さず、^NYA・^RUT の出来高は「無し」扱い）。PARSER-LAYER3 段2a＋2b は公開済み（2026-12-01 kaihatsu へ。確認は手順56〔12-07〕待ち）。Layer3の定義の列は2026-11-23に全部公開済み。記録は`BACKLOG_DONE.md`・各STEP 0・`docs/architecture/PUBLISH_REHEARSAL_2026-11.md`）。PARSER-LAYER3は段3（年次）以降が残る
 - 2026-12-04: DAILY-BAR-REFRESH-1 を `daily-bar-refresh-1` で実装（毎回の Market Data Daily で直近2営業日の日足を取り直す。close が1%超違う行は上書きせず印・拒んだ記録。確定から24時間より後に動いた足だけ `_corrections` に理由 `auto_refresh`）。測定の結果は `docs/architecture/DAILY_BAR_REFRESH_STEP1.md`（high・low は引けの+6hで確定、volume は+24h）。PSKY ほか5銘柄の `daily/` の残りは FINDINGS（段2の束で退役）
 - 2026-11-28: 手順47〜54のうち47・48・50・52〜54は合格〔49・51は MACRO の週次待ち〕。STONKS-DEFICIT-REALITY-EPIC-1 ② を公開（`3bc782822d`、手順55）
@@ -86,6 +86,14 @@
    - ⑥**HypeCore・TANUKI**: 公開の翌日の TANUKI の理論株価・判定・stage の変化が、取り直しが原因のもの 0（新しい決算・株価・F&G の動きは除く）。HypeCore の `volume_ratio_20d`・`vol_surge_6m` は小さく動いてよい
    - ⑦`_daily_rejected_overwrites.json` に指数の「出来高だけの差」が増えていない（他の欄が違う記録だけが残る）
    - 不合格のときは、`daily-bar-refresh-1` の merge を戻す（データの `auto_refresh` の行は残るので、必要なら `_corrections` の `auto_refresh` を `prev` で戻す）。合格後、`BACKLOG.md` の DAILY-BAR-REFRESH-1 を BACKLOG_DONE.md へ移設
+58. **段4a（EPS ANALYZER の純利益を Layer3 に）の公開の後の確認**（ブランチ `eps-layer3-q4-stage4a`。ID `DUPLICATE-RULES-ZERO-EPIC-1-2`、`config/method_change.json` に scope 31銘柄・理由「会社の出し直しの反映」を登録済み。公開は手順57 の確認の合格の後）
+   - 日時: 公開〔merge→ゲート→push。`committed_at` を公開の commit の時刻に入れ直す〕の翌日の Adjusted EPS Data Update の後
+   - 期限: 公開の翌日
+   - ①**EPS の前後**: EPS の `summary.json` と各銘柄の `quarterly.json` で、31銘柄の前後が試算（`.sim_out/sb`→`sa` の EPS）と一致する。31銘柄の外で EPS の値が変わった銘柄は 0
+   - ②**印5件**: `val_suspect` が付くのは JOBY 2020-12-31・RKLB 2020-12-31・AVAV 2021-04-30・RCAT 2024-04-30・RCAT 2023-04-30 の5期だけ（`[[LAYER3-QUARTERLY-KNOWN-ERRORS-1]]` で直ったら外す）
+   - ③**TANUKI**: 理論株価・判定・funda の変化 0（AVAV の `components.per_adjusted_ttm` 58.93→40.49 だけ）。HypeCore の stage の変化 0
+   - ④rcc NG 0。合格後、この手順を削除し、`step0_rule1_q4_compare.py`〔`tools/sim/README.md` の注記どおり〕を消せるか確かめる
+   - 不合格のときは、段4a の merge を戻し、`config/method_change.json` の `DUPLICATE-RULES-ZERO-EPIC-1-2` の行を消す
 
 ## 決まりへの参照（本文は `CLAUDE_CODE_PROCEDURES.md` の同名の節）
 
