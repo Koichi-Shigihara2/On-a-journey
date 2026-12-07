@@ -1,7 +1,7 @@
 {
   "intrinsic_value_per_share": 37.86552067843903,
-  "intrinsic_value_beta": 37.98,
-  "upside_percent_beta": -11.3,
+  "intrinsic_value_beta": 40.3,
+  "upside_percent_beta": -5.9,
   "intrinsic_value_rf": 185.36,
   "upside_percent_rf": 332.8,
   "reverse_growth": {
@@ -10,7 +10,7 @@
     "reason": null
   },
   "intrinsic_value_rf_rate": 0.050220003128051756,
-  "v0": 13078305304.192816,
+  "v0": 13814666962.257591,
   "v0_note": "v0はβ込みCAPMベース（intrinsic_value_betaの参考値）。メインの理論株価計算根拠はdcf_components.v0_rm（market_return 10%固定・βなし）を参照すること。",
   "alpha": 0.8,
   "alpha_was_capped": true,
@@ -49,7 +49,7 @@
     }
   },
   "upside_percent": -11.6,
-  "calculation_date": "2026-12-07T04:57:55+09:00",
+  "calculation_date": "2026-12-07T23:39:37+09:00",
   "formula": "Koichi式 v8.2.0（動的WACC + two_stage DCF + FCFベース自動判定 + 成長オプション）",
   "dcf_type": "two_stage",
   "growth": {
@@ -58,8 +58,8 @@
     "phase1_years": 7
   },
   "wacc": {
-    "value": 0.099829,
-    "beta": 0.997,
+    "value": 0.096637,
+    "beta": 0.941,
     "risk_free_rate": 0.043,
     "market_return": 0.1,
     "method": "CAPM"
@@ -129,55 +129,55 @@
   },
   "maturity_profile": null,
   "dcf_components": {
-    "v0": 13078305304.192816,
-    "pv_high_growth": 3654509320.7979183,
-    "pv_terminal": 9423795983.394897,
+    "v0": 13814666962.257591,
+    "pv_high_growth": 3699114408.279908,
+    "pv_terminal": 10115552553.977684,
     "high_growth_detail": [
       {
         "year": 1,
         "fcf": 504259843.83977884,
-        "discount_factor": 1.099829,
-        "pv": 458489314.1022639
+        "discount_factor": 1.096637,
+        "pv": 459823846.7603946
       },
       {
         "year": 2,
         "fcf": 578451773.4110532,
-        "discount_factor": 1.209623829241,
-        "pv": 478207984.5219427
+        "discount_factor": 1.2026127097690003,
+        "pv": 480995892.2870216
       },
       {
         "year": 3,
         "fcf": 663559587.8792773,
-        "discount_factor": 1.3303793664902996,
-        "pv": 498774713.88467723
+        "discount_factor": 1.318829594202947,
+        "pv": 503142779.62522423
       },
       {
         "year": 4,
         "fcf": 761189345.2587397,
-        "discount_factor": 1.4631898082676595,
-        "pv": 520225975.43920034
+        "discount_factor": 1.4462773296979374,
+        "pv": 526309394.2139839
       },
       {
         "year": 5,
         "fcf": 873183403.448677,
-        "discount_factor": 1.6092585836372117,
-        "pv": 542599811.0727031
+        "discount_factor": 1.586041232007957,
+        "pv": 550542688.1892666
       },
       {
         "year": 6,
         "fcf": 1001655187.1191089,
-        "discount_factor": 1.7699092587831309,
-        "pv": 565935898.7747083
+        "discount_factor": 1.7393114985455103,
+        "pv": 575891775.542643
       },
       {
         "year": 7,
         "fcf": 1149029069.8609102,
-        "discount_factor": 1.946597530178192,
-        "pv": 590275623.002423
+        "discount_factor": 1.907393343830453,
+        "pv": 602408031.6613743
       }
     ],
     "terminal_fcf": 1189245087.306042,
-    "terminal_value": 18344337986.179672,
+    "terminal_value": 19294337610.624172,
     "v0_rm": 13040923184.834743,
     "pv_fcf_rm": 3652142090.72581,
     "pv_tv_rm": 9388781094.108934
@@ -337,7 +337,7 @@
     "current_price": 42.83000183105469,
     "latest_revenue": 1501779000.0,
     "rpo": 257121000,
-    "beta": 0.997,
+    "beta": 0.941,
     "sector": "Technology",
     "industry": "Software - Application",
     "financial": false,
@@ -354,8 +354,8 @@
     "moat_score_n_present": 3,
     "moat_phase1_years": 7,
     "moat_phase1_years_uncapped": 7,
-    "pv_high": 3654509320.7979183,
-    "pv_terminal": 9423795983.394897,
+    "pv_high": 3699114408.279908,
+    "pv_terminal": 10115552553.977684,
     "roe_used": 0.35497792458687794,
     "fcf_floor_applied": 0.0,
     "fcf_floor_used_in_base": false,
@@ -367,10 +367,10 @@
     "growth_option_pv": 0,
     "alpha_uncapped": 1.490907283264887,
     "per_gaap_ttm_sec": 42.187468674636065,
-    "per_forward_yf": 27.52183,
+    "per_forward_yf": 27.179157,
     "market_cap_sec": 13606724271.630371,
     "market_cap_source": "sec",
-    "market_cap_yf_gap": -0.03601010484587863,
+    "market_cap_yf_gap": -0.04801267862776293,
     "shares_wd": 317691424.0,
     "shares_issued": 0.0,
     "shares_note": "no_cover",
@@ -380,7 +380,7 @@
     "per_adjusted_ttm": 33.24,
     "peg": 1.6329,
     "ps_ttm_sec": 8.256522476454975,
-    "ev_ebitda": 29.194,
+    "ev_ebitda": 28.857,
     "ma200": 35.28147500991821,
     "forward_eps": 1.57584,
     "next_quarter_eps": 0.31,
@@ -389,8 +389,8 @@
     "analyst_target_low": 40.0,
     "analyst_target_high": 59.0,
     "analyst_count": 15,
-    "analyst_rec_key": "buy",
-    "dividend_yield": 0.0064650197,
+    "analyst_rec_key": "none",
+    "dividend_yield": 0.0065991045,
     "payout_ratio": 0.27719998,
     "insider_buy_count": 0,
     "insider_sell_count": 15,
@@ -415,7 +415,7 @@
       },
       "dcf_components": {
         "pass": true,
-        "detail": "2段階: pv_high $3.65B + pv_terminal $9.42B = $13.08B (差異0.00%)"
+        "detail": "2段階: pv_high $3.70B + pv_terminal $10.12B = $13.81B (差異0.00%)"
       },
       "formula_verification": {
         "pass": true,
@@ -558,7 +558,7 @@
     "roe_decomposed": 0.2514,
     "dupont_bs_period": "2026Q3"
   },
-  "next_earnings_date": "2026-11-05",
+  "next_earnings_date": "2027-02-25",
   "earnings_pending": {
     "status": "none",
     "earnings_date": "2026-11-05",
@@ -587,13 +587,13 @@
     "tanuki_growth": 0.1471,
     "analyst_revenue_growth": 0.09020001,
     "analyst_count": 16,
-    "revisions_up_30d": 3,
-    "revisions_down_30d": 6,
+    "revisions_up_30d": 6,
+    "revisions_down_30d": 8,
     "reason": null,
-    "estimates_fetched_at": "2026-11-29T21:28:44.172526+00:00"
+    "estimates_fetched_at": "2026-12-06T21:29:26.385823+00:00"
   },
   "upside_context": {
-    "upside_percent_beta": -11.3,
+    "upside_percent_beta": -5.9,
     "reverse_g": 0.18743143071610577,
     "tanuki_growth": 0.1471,
     "analyst_revenue_growth": 0.09020001,

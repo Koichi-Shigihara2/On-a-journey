@@ -1,7 +1,7 @@
 {
   "intrinsic_value_per_share": 23.974982477325405,
-  "intrinsic_value_beta": 38.86,
-  "upside_percent_beta": -69.3,
+  "intrinsic_value_beta": 42.81,
+  "upside_percent_beta": -66.2,
   "intrinsic_value_rf": 86.32,
   "upside_percent_rf": -31.9,
   "reverse_growth": {
@@ -10,7 +10,7 @@
     "reason": null
   },
   "intrinsic_value_rf_rate": 0.050220003128051756,
-  "v0": 359389644171.2119,
+  "v0": 390742333211.1219,
   "v0_note": "v0はβ込みCAPMベース（intrinsic_value_betaの参考値）。メインの理論株価計算根拠はdcf_components.v0_rm（market_return 10%固定・βなし）を参照すること。",
   "alpha": 0.6,
   "alpha_was_capped": true,
@@ -49,7 +49,7 @@
     }
   },
   "upside_percent": -81.1,
-  "calculation_date": "2026-12-07T05:06:15+09:00",
+  "calculation_date": "2026-12-07T23:52:29+09:00",
   "formula": "Koichi式 v8.2.0（動的WACC + two_stage DCF + FCFベース自動判定 + 成長オプション）",
   "dcf_type": "two_stage",
   "growth": {
@@ -58,8 +58,8 @@
     "phase1_years": 5
   },
   "wacc": {
-    "value": 0.075946,
-    "beta": 0.578,
+    "value": 0.071956,
+    "beta": 0.508,
     "risk_free_rate": 0.043,
     "market_return": 0.1,
     "method": "CAPM"
@@ -129,43 +129,43 @@
   },
   "maturity_profile": null,
   "dcf_components": {
-    "v0": 359389644171.2119,
-    "pv_high_growth": 69163781569.95303,
-    "pv_terminal": 290225862601.25885,
+    "v0": 390742333211.1219,
+    "pv_high_growth": 69950955070.06215,
+    "pv_terminal": 320791378141.05975,
     "high_growth_detail": [
       {
         "year": 1,
         "fcf": 14259210502.341719,
-        "discount_factor": 1.075946,
-        "pv": 13252719469.51029
+        "discount_factor": 1.071956,
+        "pv": 13302048313.868965
       },
       {
         "year": 2,
         "fcf": 15670768270.038258,
-        "discount_factor": 1.1576597949160001,
-        "pv": 13536591958.067724
+        "discount_factor": 1.1490896659359997,
+        "pv": 13637550431.953032
       },
       {
         "year": 3,
         "fcf": 17222059954.364838,
-        "discount_factor": 1.2455794257006907,
-        "pv": 13826544978.997791
+        "discount_factor": 1.2317735619380905,
+        "pv": 13981514530.371473
       },
       {
         "year": 4,
         "fcf": 18926918193.208206,
-        "discount_factor": 1.3401762007649556,
-        "pv": 14122708776.954077
+        "discount_factor": 1.3204070603609077,
+        "pv": 14334154035.828087
       },
       {
         "year": 5,
         "fcf": 20800544954.64724,
-        "discount_factor": 1.4419572225082509,
-        "pv": 14425216386.423155
+        "discount_factor": 1.415418270796237,
+        "pv": 14695687758.040588
       }
     ],
     "terminal_fcf": 21320558578.51342,
-    "terminal_value": 418493278736.57245,
+    "terminal_value": 454053977734.76056,
     "v0_rm": 241207856241.8339,
     "pv_fcf_rm": 64695997029.423676,
     "pv_tv_rm": 176511859212.41022
@@ -308,7 +308,7 @@
     "current_price": 126.76000213623047,
     "latest_revenue": 713163000000.0,
     "rpo": 0.0,
-    "beta": 0.578,
+    "beta": 0.508,
     "sector": "Consumer Defensive",
     "industry": "Discount Stores",
     "financial": false,
@@ -325,8 +325,8 @@
     "moat_score_n_present": 3,
     "moat_phase1_years": 5,
     "moat_phase1_years_uncapped": 5,
-    "pv_high": 69163781569.95303,
-    "pv_terminal": 290225862601.25885,
+    "pv_high": 69950955070.06215,
+    "pv_terminal": 320791378141.05975,
     "roe_used": 0.1695069966348435,
     "fcf_floor_applied": 0.0,
     "fcf_floor_used_in_base": false,
@@ -338,10 +338,10 @@
     "growth_option_pv": 0,
     "alpha_uncapped": 0.7119293858663426,
     "per_gaap_ttm_sec": 48.20399538408078,
-    "per_forward_yf": 41.238422,
+    "per_forward_yf": 39.265247,
     "market_cap_sec": 1006403015628.8385,
     "market_cap_source": "sec",
-    "market_cap_yf_gap": 0.05271853155766837,
+    "market_cap_yf_gap": -0.002640793816757303,
     "shares_wd": 7952000000.0,
     "shares_issued": -12530102.0,
     "shares_note": null,
@@ -351,7 +351,7 @@
     "per_adjusted_ttm": 44.92,
     "peg": 4.3453,
     "ps_ttm_sec": 1.3505520359924776,
-    "ev_ebitda": 23.213,
+    "ev_ebitda": 23.538,
     "ma200": 118.99239967346192,
     "forward_eps": 3.2283,
     "next_quarter_eps": 0.78,
@@ -361,8 +361,8 @@
     "analyst_target_high": 155.0,
     "analyst_count": 41,
     "analyst_rec_key": "buy",
-    "dividend_yield": 0.0073139304,
-    "payout_ratio": 0.3496,
+    "dividend_yield": 0.0076562995,
+    "payout_ratio": 0.3731,
     "insider_buy_count": 0,
     "insider_sell_count": 23,
     "insider_net_direction": "Sell優勢",
@@ -386,7 +386,7 @@
       },
       "dcf_components": {
         "pass": true,
-        "detail": "2段階: pv_high $69.16B + pv_terminal $290.23B = $359.39B (差異0.00%)"
+        "detail": "2段階: pv_high $69.95B + pv_terminal $320.79B = $390.74B (差異0.00%)"
       },
       "formula_verification": {
         "pass": true,
@@ -552,13 +552,13 @@
     "tanuki_growth": 0.099,
     "analyst_revenue_growth": 0.0417,
     "analyst_count": 37,
-    "revisions_up_30d": 2,
-    "revisions_down_30d": 6,
+    "revisions_up_30d": 20,
+    "revisions_down_30d": 12,
     "reason": null,
-    "estimates_fetched_at": "2026-11-29T21:28:26.897601+00:00"
+    "estimates_fetched_at": "2026-12-06T21:29:05.640359+00:00"
   },
   "upside_context": {
-    "upside_percent_beta": -69.3,
+    "upside_percent_beta": -66.2,
     "reverse_g": 0.9552757723212834,
     "tanuki_growth": 0.099,
     "analyst_revenue_growth": 0.0417,
