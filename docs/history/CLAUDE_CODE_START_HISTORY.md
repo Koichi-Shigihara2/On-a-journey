@@ -3462,3 +3462,10 @@ Update workflows実装・本番消費者8ファイル中3/8切替完了〉へ既
    - 不合格のときは、段4a の merge を戻し、`config/method_change.json` の `DUPLICATE-RULES-ZERO-EPIC-1-2` の行を消す
 - 結果: 合格。EPS は31銘柄・420セルが試算（`sb`→`sa`）と一致（31銘柄の外は0）、印8件、TANUKI は理論株価・判定・funda の変化0・AVAV `per_adjusted_ttm` 56.4→38.75（株価が試算の時と違う分を除けば試算と同じ比）、印は30銘柄（RKLB は TANUKI に無い）、HypeCore は変化0（EPS を読まないので起動していない）、rcc NG 0
 - 手順57 ①〜⑦（②は初回の行数だけ）: 取り直し568行・close の衝突0、Daily 240秒・下流4つ success、指数の出来高は同じ・^NYA ^RUT は None、distribution 50 のまま、理論株価の変化0、拒んだ記録の増加0。[R] は F 12-04 が解消、ADP 12-03（範囲の外）と TECH 12-02 が残り、台帳の R の review_by を 12-16 に
+
+## 2026-12-08 済んだ手順（59。段4b の公開の後の確認に合格）
+59. **段4b（Q4 の逆算を `q4_implied.py` の1か所に。EPS ANALYZER・parser）の公開の後の確認**（公開 `5d6cd6cf60`、ID `DUPLICATE-RULES-ZERO-EPIC-1-3`・scope 10銘柄。EPS run `48057149705`・TANUKI `48059005783`）
+   - ①EPS: 10銘柄の純利益・GAAP EPS 6セルと調整後 EPS 15セルが試算（`.sim_out/s4b_before`→`s4b_impl`）と一致、ほかの銘柄の変化0
+   - ②TANUKI: 値の変化は AVAV の `components.per_adjusted_ttm` だけ。理論株価・判定の変化0
+   - ③rcc NG 0
+- 結果: 合格（12-08 夜）。EPS の変化は27セル＝試算と全部一致、10銘柄の外は0。TANUKI は同じ株価（$99.59）で AVAV の PER 38.75→88.03（試算と同じ値）、計算方法の変更の印は10銘柄。rcc NG 0・WARN 173（175 から減った2件は「Q4の逆算の二重」の行〔SEC層・EPS の一覧〕）
