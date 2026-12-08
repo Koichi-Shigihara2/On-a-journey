@@ -101,3 +101,18 @@ EPS ANALYZER の `extract_quarterly_facts` のうち、**純利益・希薄化�
 
 どちらも計算方法の変更の手順（scope・印）に当たる。二重の規則の数は **5 のまま**（規則1 は parser.py と q4_implied.py の2ファイルが残る。parser 側の Q4 が無くなれば4）。行数は案1が数行の増減、案2が申告の履歴を作る部分で+30〜40行の見込み。
 
+
+## 7. 段4b の実装（2026-12-08、ブランチ `eps-q4-stage4b`、未公開）
+
+案2（チャット側の決定）。EPS の純利益の代わりの計算と調整項目の Q4 は `q4_implied.q4_from_facts`（中身は `implied_q4_value`）を呼ぶ。保持期間で切らない申告の履歴は `quarterly.period_entries`。株式数（加重平均）は調整項目の Q4 の対象から外した。
+
+**parser 側の Q4 の逆算**: `parser.py::_tag_quarterly_corroboration` の1か所だけ。売上などの候補タグが「10-Q の単独四半期で裏付けられる年次値か」を見る判定（残差＝Q4相当が正で、四半期の平均の1.5倍以内）で、値は保存しない。同じ関数に寄せた（履歴を渡さないので年次 − 合計のまま）。84銘柄・30,045件の判定は前後で差0。
+
+**試算（82銘柄、`.sim_out/s4b_before`→`s4b_impl`、`t4b_before`→`t4b_impl`）**: gaap_net_income・gaap_eps 6セル、adjusted_eps 15セル、10銘柄（AVAV・CELH・CIX・COHR・HON・LITE・RCAT・TDY・TER・TSLA）。四半期の数は同じ。TANUKI の理論株価・判定の変化0、`per_adjusted_ttm` は AVAV だけ 38.75→88.03。
+
+**AVAV 2026-04 の のれん減損の根拠（原本）**: 10-K（0001104659-26-078906）の年間の減損は 240,708千ドル、10-Q/A（0001104659-26-076141）の第3四半期は3か月も9か月累計も 240,708千ドル（訂正の説明は「89,402千ドル過少だった」）。第4四半期は 240,708 − 240,708 = 0 なので、89,402千ドルは第3四半期に1回だけ入る。調整後 EPS 1.49 は、第4四半期にこの減損を足し戻さない値。
+
+**二重の規則**: 5 → 4（規則1 は `q4_implied.py` だけ）。
+
+**method_change の案**: `config/method_change.json` に `DUPLICATE-RULES-ZERO-EPIC-1-3`（理由「Q4の逆算を同じ時点の値どうしに（Layer3 と同じ関数）」、scope 10銘柄、`scripts/method_change_scope.py` で作った）。公開のときに `committed_at` を入れ直す。公開の後は EPS のワークフローを1回（続けて TANUKI が起動）。
+
