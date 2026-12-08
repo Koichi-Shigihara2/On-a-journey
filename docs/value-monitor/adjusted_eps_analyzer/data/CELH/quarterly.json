@@ -1,6 +1,6 @@
 {
   "ticker": "CELH",
-  "last_updated": "2026-12-06T19:41:30.392197",
+  "last_updated": "2026-12-08T09:19:04.992429",
   "quarters": [
     {
       "gaap_eps": 0.4980385387898569,
@@ -86,26 +86,26 @@
       },
       "ai_analysis": {
         "health": "調整中",
-        "comment": "調整項目のうちSBCと無形資産償却は恒常的性格が強く（毎期発生する非現金コスト）、リストラ費用と異常貸倒引当金は一過性と判断される。GAAP EPSはこれら調整を控除した値のため、市場がGAAP中心に判断する場合、CELHの現金生成力や事業の実力を過小評価する可能性がある。特に調整後EPSが12%程度上回る中、成長企業としての真の実態が見えにくくなっており、過小評価リスクが中程度存在する。投資家はSBCの継続性と希薄化効果を注視し、調整の質を検証する必要がある。過大調整リスクとしてはSBCを過度に加算すると経済的コストを無視する恐れがある。",
+        "comment": "調整項目にはSBCや無形資産償却のような恒常的・非現金費用と、異常貸倒引当やリストラのような一過性費用が混在。GAAP EPSに市場が着目する場合、非現金・一時的項目を加味しないため企業の実力（調整後EPS）が過小評価されるリスクがある。特にSBC（恒常的コスト）と償却費の調整額が大きいため、Adjusted EPSが実態を過大に示す可能性も。投資家はこれら調整の持続可能性を精査し、コア事業の収益性を優先的に評価すべき。",
         "sources": [
           {
             "item": "sbc",
-            "snippet": "株式報酬費用は非現金費用だが、成長企業で継続的に発生する恒常的なコストであり、完全に一過性とは言えない。",
+            "snippet": "株式報酬費用は非現金費用だが、毎期発生する恒常的な報酬コストであり一過性とはみなせない",
             "confidence": 0.2
           },
           {
             "item": "amortization_intangibles",
-            "snippet": "買収関連無形資産の償却は非現金だが、買収後の一定期間にわたり繰り返し発生する性質を持ち、恒常的要素が強い。",
-            "confidence": 0.2
+            "snippet": "買収関連無形資産の償却は非現金だが継続的に発生する恒常的費用",
+            "confidence": 0.25
           },
           {
             "item": "loan_loss_provision_abnormal",
-            "snippet": "マクロ変動による一時的影響とされる異常変動分の貸倒引当金繰入は、基本的に一過性の調整項目とみなせる。",
+            "snippet": "マクロ変動による一時的影響の異常貸倒引当金繰入であり非経常的",
             "confidence": 0.75
           },
           {
             "item": "restructuring",
-            "snippet": "リストラ費用は事業再編に伴う一過性の支出であり、通常は非経常的と判断される。",
+            "snippet": "一過性の事業再編費用でありリストラ関連の非経常的項目",
             "confidence": 0.8
           }
         ]
@@ -1439,10 +1439,10 @@
       }
     },
     {
-      "gaap_eps": 0.012267469965643108,
-      "adjusted_eps": 0.02446178683583264,
-      "gaap_net_income": 2745791.0,
-      "adjusted_net_income": 5475208.362103912,
+      "gaap_eps": -0.04186715633055887,
+      "adjusted_eps": -0.02200454863970051,
+      "gaap_net_income": -9371000.0,
+      "adjusted_net_income": -4925212.1083782455,
       "diluted_shares_used": 223827000.0,
       "adjustments": [
         {
@@ -1455,8 +1455,8 @@
           "reason": "非現金費用",
           "extracted_from": "us-gaap:ShareBasedCompensation",
           "category": "株式報酬関連",
-          "net_amount": 3271679.3540251004,
-          "tax_rate_applied": 0.4362401538661914
+          "net_amount": 5329046.652719256,
+          "tax_rate_applied": 0.08172464478196963
         },
         {
           "item_id": "amortization_intangibles",
@@ -1468,8 +1468,8 @@
           "reason": "買収関連無形資産の償却",
           "extracted_from": "us-gaap:AmortizationOfIntangibleAssets",
           "category": "買収・統合関連",
-          "net_amount": 56375.98461338086,
-          "tax_rate_applied": 0.4362401538661914
+          "net_amount": 91827.53552180305,
+          "tax_rate_applied": 0.08172464478196963
         },
         {
           "item_id": "loan_loss_provision_abnormal",
@@ -1481,11 +1481,11 @@
           "reason": "マクロ変動による一時的影響",
           "extracted_from": "us-gaap:ProvisionForDoubtfulAccounts",
           "category": "金融関連",
-          "net_amount": -598637.9765345689,
-          "tax_rate_applied": 0.4362401538661914
+          "net_amount": -975086.2966193042,
+          "tax_rate_applied": 0.08172464478196963
         }
       ],
-      "net_adjustment_total": 2729417.362103912,
+      "net_adjustment_total": 4445787.8916217545,
       "filing_date": "2021-09-30",
       "form": "10-Q",
       "sector": "一般消費財 / 製造 / EV",
@@ -1495,24 +1495,14 @@
       "fiscal_year": 2021,
       "quarter": 3,
       "tax_expense": -834000.0,
-      "pretax_income": 1911791.0,
-      "special_flags": [
-        "EPS_DISCREPANCY"
-      ],
-      "special_notes": {
-        "eps_discrepancy": {
-          "flag": "EPS_DISCREPANCY",
-          "official_eps": -0.0419,
-          "eps_diff_pct": 129.3,
-          "note": "XBRLと公式発表のGAAP EPSに129%の差異があります。公式EPS: $-0.04, XBRL計算EPS: $0.01。買収関連負債の公正価値変動など、特殊な会計処理が影響している可能性があります。当ツールのAdj EPSはこれらの一過性項目を除外した実力ベースの値です。"
-        }
-      }
+      "pretax_income": -10205000.0,
+      "val_suspect": "neighbor_outlier"
     },
     {
-      "gaap_eps": 0.01709151799200739,
-      "adjusted_eps": 0.038039177606877445,
-      "gaap_net_income": 3960344.0,
-      "adjusted_net_income": 8814210.0,
+      "gaap_eps": 0.0033662187006395818,
+      "adjusted_eps": 0.02431387831550964,
+      "gaap_net_income": 780000.0,
+      "adjusted_net_income": 5633866.0,
       "diluted_shares_used": 231714000.0,
       "adjustments": [
         {
@@ -1565,24 +1555,14 @@
       "fiscal_year": 2021,
       "quarter": 2,
       "tax_expense": 0,
-      "pretax_income": 3960344.0,
-      "special_flags": [
-        "EPS_DISCREPANCY"
-      ],
-      "special_notes": {
-        "eps_discrepancy": {
-          "flag": "EPS_DISCREPANCY",
-          "official_eps": 0.0033,
-          "eps_diff_pct": 417.9,
-          "note": "XBRLと公式発表のGAAP EPSに418%の差異があります。公式EPS: $0.00, XBRL計算EPS: $0.02。買収関連負債の公正価値変動など、特殊な会計処理が影響している可能性があります。当ツールのAdj EPSはこれらの一過性項目を除外した実力ベースの値です。"
-        }
-      }
+      "pretax_income": 780000.0,
+      "val_suspect": "neighbor_outlier"
     },
     {
-      "gaap_eps": 0.0025367739139854836,
-      "adjusted_eps": 0.01986100747481313,
-      "gaap_net_income": 585424.0,
-      "adjusted_net_income": 4583424.0,
+      "gaap_eps": 0.0025349366265843354,
+      "adjusted_eps": 0.01985917018741198,
+      "gaap_net_income": 585000.0,
+      "adjusted_net_income": 4583000.0,
       "diluted_shares_used": 230775000.0,
       "adjustments": [
         {
@@ -1635,7 +1615,7 @@
       "fiscal_year": 2021,
       "quarter": 1,
       "tax_expense": 0,
-      "pretax_income": 585424.0,
+      "pretax_income": 585000.0,
       "special_flags": [
         "EPS_DISCREPANCY"
       ],
@@ -1643,7 +1623,7 @@
         "eps_discrepancy": {
           "flag": "EPS_DISCREPANCY",
           "official_eps": 0.01,
-          "eps_diff_pct": 74.6,
+          "eps_diff_pct": 74.7,
           "note": "XBRLと公式発表のGAAP EPSに75%の差異があります。公式EPS: $0.01, XBRL計算EPS: $0.00。買収関連負債の公正価値変動など、特殊な会計処理が影響している可能性があります。当ツールのAdj EPSはこれらの一過性項目を除外した実力ベースの値です。"
         }
       }

@@ -1,6 +1,6 @@
 {
   "ticker": "LYFT",
-  "last_updated": "2026-12-06T19:44:34.683815",
+  "last_updated": "2026-12-08T09:23:12.251809",
   "quarters": [
     {
       "gaap_eps": -0.02570666243990067,
@@ -36,11 +36,11 @@
       "pretax_income": 5858000.0,
       "ai_analysis": {
         "health": "過大調整",
-        "comment": "調整項目は恒常的な株式報酬費用(SBC)であり、非現金ながら株主希薄化を伴う実質コストです。GAAP EPSが-0.026と赤字である一方、Adjusted EPSが+0.087と黒字化しており、市場がGAAPベースで判断する場合に企業のキャッシュ生成力や運用実力が過小評価されるリスクがあります。ただしSBCは毎期発生する恒常コストのため調整の信頼性は低く、過大調整により実力以上に良く見せている可能性もあり、投資家は希薄化後EPS、フリーキャッシュフロー、SBCのトレンドを注視すべきです。",
+        "comment": "調整項目はSBC（株式報酬費用）のみで、これはLyftのようなテック企業では毎期発生する恒常的なコストであり、非現金ながら株主希薄化という実質的影響を伴う。GAAP EPSが-0.0257の赤字である一方、SBCを加算したAdjusted EPSが+0.0868と黒字化するため、市場がGAAP EPSのみで判断する場合に企業の実力（特にキャッシュ生成力）を過小評価している可能性がある。ただしSBCの全額加算は過大調整のリスクが高く、投資家は希薄化調整後EPSやSBCの今後のトレンド、フリーキャッシュフローへの影響を注視すべき。過小評価リスクはあるが、恒常的コストを無視した過大評価リスクも存在する。",
         "sources": [
           {
             "item": "sbc",
-            "snippet": "非現金費用として株式報酬費用をadd_backしているが、テック企業で毎期継続的に発生する恒常的コストであり一過性ではない",
+            "snippet": "株式報酬費用は非現金費用としてadd_backされているが、テック企業では継続的に発生する恒常的なコストであり、株主希薄化の実質影響を伴う（毎期発生するSBCの例）",
             "confidence": 0.2
           }
         ]
@@ -674,10 +674,10 @@
       "pretax_income": -194129000.0
     },
     {
-      "gaap_eps": -0.7724662707185621,
-      "adjusted_eps": -0.3136299837706833,
-      "gaap_net_income": -258563000.0,
-      "adjusted_net_income": -104979482.68765819,
+      "gaap_eps": -0.8459895316738567,
+      "adjusted_eps": -0.38517923198455195,
+      "gaap_net_income": -283173000.0,
+      "adjusted_net_income": -128928733.24679717,
       "diluted_shares_used": 334724000.0,
       "adjustments": [
         {
@@ -690,11 +690,11 @@
           "reason": "非現金費用",
           "extracted_from": "us-gaap:ShareBasedCompensation",
           "category": "株式報酬関連",
-          "net_amount": 153583517.3123418,
-          "tax_rate_applied": 0.04538324074747916
+          "net_amount": 154244266.75320283,
+          "tax_rate_applied": 0.04127627340520982
         }
       ],
-      "net_adjustment_total": 153583517.3123418,
+      "net_adjustment_total": 154244266.75320283,
       "filing_date": "2021-12-31",
       "form": "10-K",
       "sector": "Technology",
@@ -704,13 +704,13 @@
       "fiscal_year": 2021,
       "quarter": 4,
       "tax_expense": 11225000.0,
-      "pretax_income": -247338000.0
+      "pretax_income": -271948000.0
     },
     {
-      "gaap_eps": -0.21180862938301065,
-      "adjusted_eps": 0.3157524597500513,
-      "gaap_net_income": -71539000.0,
-      "adjusted_net_income": 106646340.53795907,
+      "gaap_eps": -0.2952275775492742,
+      "adjusted_eps": 0.25048899497599225,
+      "gaap_net_income": -99714000.0,
+      "adjusted_net_income": 84603409.52012631,
       "diluted_shares_used": 337753000.0,
       "adjustments": [
         {
@@ -723,11 +723,11 @@
           "reason": "非現金費用",
           "extracted_from": "us-gaap:ShareBasedCompensation",
           "category": "株式報酬関連",
-          "net_amount": 178185340.53795907,
-          "tax_rate_applied": 0.10209206310081341
+          "net_amount": 184317409.5201263,
+          "tax_rate_applied": 0.07119146604789069
         }
       ],
-      "net_adjustment_total": 178185340.53795907,
+      "net_adjustment_total": 184317409.5201263,
       "filing_date": "2021-09-30",
       "form": "10-Q",
       "sector": "Technology",
@@ -737,7 +737,7 @@
       "fiscal_year": 2021,
       "quarter": 3,
       "tax_expense": 6627000.0,
-      "pretax_income": -64912000.0
+      "pretax_income": -93087000.0
     },
     {
       "gaap_eps": -0.7585583903691949,

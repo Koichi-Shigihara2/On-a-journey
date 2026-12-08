@@ -1,6 +1,6 @@
 {
   "ticker": "DOCN",
-  "last_updated": "2026-12-06T19:44:01.726551",
+  "last_updated": "2026-12-08T09:22:23.405898",
   "quarters": [
     {
       "gaap_eps": -0.3715404335466769,
@@ -49,17 +49,17 @@
       "pretax_income": -36425000.0,
       "ai_analysis": {
         "health": "調整大",
-        "comment": "調整項目の主なものは恒常的なSBC（株式報酬費用）と一時的な異常貸倒引当金です。SBCはテック企業で毎期発生する運用コストであり完全に一過性とは言えませんが、異常貸倒引当はマクロ変動による一時的項目と判断されます。GAAP EPS(-0.37)が大幅赤字を示す一方、調整後EPS(-0.07)と大幅に改善するため、市場がGAAPベースで判断している場合に企業の実力（調整後ベースの損失縮小）を過小評価している可能性があります。ただしSBCの継続性と株式希薄化効果を無視すると過大評価リスクもあるため、投資家はキャッシュフローや非GAAP指標の持続可能性を慎重に検証すべきです。",
+        "comment": "調整項目の大部分を占めるSBCは恒常的な非現金費用であり、毎期発生する性質上調整の妥当性に留意が必要。一方、異常貸倒引当金はマクロ要因による一時的変動とされ非経常性が高い。GAAP EPS(-0.37)が調整後(-0.07)に比べて大幅に悪化しているため、市場がGAAPベースで判断する場合、企業の実力(収益力)が過小評価されている可能性がある。投資家はSBC継続による株式希薄化リスクと、異常引当金の再発可能性に注目すべきで、過大調整リスクも含め総合評価が必要。",
         "sources": [
           {
             "item": "sbc",
-            "snippet": "非現金費用だがテック企業では恒常的に発生する株式報酬費用であり、毎期同様の調整を要する運用コスト",
+            "snippet": "非現金費用。毎期発生する恒常的な株式報酬費用であり、調整により実績が過度に美化される可能性。",
             "confidence": 0.2
           },
           {
             "item": "loan_loss_provision_abnormal",
-            "snippet": "マクロ変動による一時的影響として分類された異常変動分の貸倒引当金繰入",
-            "confidence": 0.75
+            "snippet": "マクロ変動による一時的影響。異常変動分として加算されており、非経常的と判断。",
+            "confidence": 0.65
           }
         ]
       }
@@ -532,10 +532,10 @@
       "pretax_income": 14255000.0
     },
     {
-      "gaap_eps": 0.3578903697557434,
-      "adjusted_eps": 0.5863015712782637,
-      "gaap_net_income": 34506000.0,
-      "adjusted_net_income": 56528265.99479379,
+      "gaap_eps": 0.1653062282839807,
+      "adjusted_eps": 0.35486399033766447,
+      "gaap_net_income": 15938000.0,
+      "adjusted_net_income": 34214211.62840592,
       "diluted_shares_used": 96415000.0,
       "adjustments": [
         {
@@ -548,8 +548,8 @@
           "reason": "非現金費用",
           "extracted_from": "us-gaap:ShareBasedCompensation",
           "category": "株式報酬関連",
-          "net_amount": 18754031.189549353,
-          "tax_rate_applied": 0.1759367611587419
+          "net_amount": 15563913.494958162,
+          "tax_rate_applied": 0.31611242222698993
         },
         {
           "item_id": "loan_loss_provision_abnormal",
@@ -561,8 +561,8 @@
           "reason": "マクロ変動による一時的影響",
           "extracted_from": "us-gaap:ProvisionForDoubtfulAccounts",
           "category": "金融関連",
-          "net_amount": 3247633.224273398,
-          "tax_rate_applied": 0.1759367611587419
+          "net_amount": 2695200.9440034325,
+          "tax_rate_applied": 0.31611242222698993
         },
         {
           "item_id": "restructuring",
@@ -574,11 +574,11 @@
           "reason": "一過性の事業再編費用",
           "extracted_from": "us-gaap:RestructuringCharges",
           "category": "リストラ・事業再編関連",
-          "net_amount": 20601.580971031453,
-          "tax_rate_applied": 0.1759367611587419
+          "net_amount": 17097.18944432525,
+          "tax_rate_applied": 0.31611242222698993
         }
       ],
-      "net_adjustment_total": 22022265.994793784,
+      "net_adjustment_total": 18276211.62840592,
       "filing_date": "2023-12-31",
       "form": "10-K",
       "sector": "Technology",
@@ -588,7 +588,7 @@
       "fiscal_year": 2023,
       "quarter": 4,
       "tax_expense": 7367000.0,
-      "pretax_income": 41873000.0
+      "pretax_income": 23305000.0
     },
     {
       "gaap_eps": 0.186756140795138,
@@ -709,10 +709,10 @@
       "pretax_income": 3981000.0
     },
     {
-      "gaap_eps": -0.36558363417569195,
-      "adjusted_eps": 0.07851487028948842,
-      "gaap_net_income": -34937000.0,
-      "adjusted_net_income": 7503273.57921496,
+      "gaap_eps": -0.17129702296866006,
+      "adjusted_eps": 0.17551010187905944,
+      "gaap_net_income": -16370000.0,
+      "adjusted_net_income": 16772622.886072315,
       "diluted_shares_used": 95565000.0,
       "adjustments": [
         {
@@ -725,8 +725,8 @@
           "reason": "非現金費用",
           "extracted_from": "us-gaap:ShareBasedCompensation",
           "category": "株式報酬関連",
-          "net_amount": 23732141.561463226,
-          "tax_rate_applied": 0.24733939420052567
+          "net_amount": 18532995.942695055,
+          "tax_rate_applied": 0.41222936339808264
         },
         {
           "item_id": "loan_loss_provision_abnormal",
@@ -738,8 +738,8 @@
           "reason": "マクロ変動による一時的影響",
           "extracted_from": "us-gaap:ProvisionForDoubtfulAccounts",
           "category": "金融関連",
-          "net_amount": 3000857.8353225044,
-          "tax_rate_applied": 0.24733939420052567
+          "net_amount": 2343441.5281318445,
+          "tax_rate_applied": 0.41222936339808264
         },
         {
           "item_id": "restructuring",
@@ -751,11 +751,11 @@
           "reason": "一過性の事業再編費用",
           "extracted_from": "us-gaap:RestructuringCharges",
           "category": "リストラ・事業再編関連",
-          "net_amount": 15707274.18242923,
-          "tax_rate_applied": 0.24733939420052567
+          "net_amount": 12266185.415245412,
+          "tax_rate_applied": 0.41222936339808264
         }
       ],
-      "net_adjustment_total": 42440273.57921496,
+      "net_adjustment_total": 33142622.886072315,
       "filing_date": "2023-03-31",
       "form": "10-Q",
       "sector": "Technology",
@@ -765,7 +765,7 @@
       "fiscal_year": 2023,
       "quarter": 1,
       "tax_expense": -11481000.0,
-      "pretax_income": -46418000.0
+      "pretax_income": -27851000.0
     },
     {
       "gaap_eps": -0.09985516735114973,
@@ -814,10 +814,10 @@
       "pretax_income": -10190000.0
     },
     {
-      "gaap_eps": 0.09622513842429788,
-      "adjusted_eps": 0.34951117742500454,
-      "gaap_net_income": 10097000.0,
-      "adjusted_net_income": 36674557.35838315,
+      "gaap_eps": 0.07531616014333228,
+      "adjusted_eps": 0.3256871126341868,
+      "gaap_net_income": 7903000.0,
+      "adjusted_net_income": 34174674.41581786,
       "diluted_shares_used": 104931000.0,
       "adjustments": [
         {
@@ -830,8 +830,8 @@
           "reason": "非現金費用",
           "extracted_from": "us-gaap:ShareBasedCompensation",
           "category": "株式報酬関連",
-          "net_amount": 22604480.311224975,
-          "tax_rate_applied": 0.04193946294714868
+          "net_amount": 22344323.786698624,
+          "tax_rate_applied": 0.05296584781306171
         },
         {
           "item_id": "loan_loss_provision_abnormal",
@@ -843,11 +843,11 @@
           "reason": "マクロ変動による一時的影響",
           "extracted_from": "us-gaap:ProvisionForDoubtfulAccounts",
           "category": "金融関連",
-          "net_amount": 3973077.047158174,
-          "tax_rate_applied": 0.04193946294714868
+          "net_amount": 3927350.629119233,
+          "tax_rate_applied": 0.05296584781306171
         }
       ],
-      "net_adjustment_total": 26577557.35838315,
+      "net_adjustment_total": 26271674.415817857,
       "filing_date": "2022-09-30",
       "form": "10-Q",
       "sector": "Technology",
@@ -857,13 +857,13 @@
       "fiscal_year": 2022,
       "quarter": 3,
       "tax_expense": 442000.0,
-      "pretax_income": 10539000.0
+      "pretax_income": 8345000.0
     },
     {
-      "gaap_eps": -0.06039882148641002,
-      "adjusted_eps": 0.20409221336508387,
-      "gaap_net_income": -6191000.0,
-      "adjusted_net_income": 20919860.054347828,
+      "gaap_eps": -0.06594017677703849,
+      "adjusted_eps": 0.20212893239601284,
+      "gaap_net_income": -6759000.0,
+      "adjusted_net_income": 20718619.828456108,
       "diluted_shares_used": 102502000.0,
       "adjustments": [
         {
@@ -876,8 +876,8 @@
           "reason": "非現金費用",
           "extracted_from": "us-gaap:ShareBasedCompensation",
           "category": "株式報酬関連",
-          "net_amount": 23706651.22282609,
-          "tax_rate_applied": 0.15883152173913043
+          "net_amount": 24027358.350151364,
+          "tax_rate_applied": 0.14745206861755802
         },
         {
           "item_id": "loan_loss_provision_abnormal",
@@ -889,11 +889,11 @@
           "reason": "マクロ変動による一時的影響",
           "extracted_from": "us-gaap:ProvisionForDoubtfulAccounts",
           "category": "金融関連",
-          "net_amount": 3404208.8315217393,
-          "tax_rate_applied": 0.15883152173913043
+          "net_amount": 3450261.478304743,
+          "tax_rate_applied": 0.14745206861755802
         }
       ],
-      "net_adjustment_total": 27110860.054347828,
+      "net_adjustment_total": 27477619.828456108,
       "filing_date": "2022-06-30",
       "form": "10-Q",
       "sector": "Technology",
@@ -903,13 +903,13 @@
       "fiscal_year": 2022,
       "quarter": 2,
       "tax_expense": -1169000.0,
-      "pretax_income": -7360000.0
+      "pretax_income": -7928000.0
     },
     {
-      "gaap_eps": -0.16940549635445878,
-      "adjusted_eps": 0.04773804540471124,
-      "gaap_net_income": -18123000.0,
-      "adjusted_net_income": 5107016.097396009,
+      "gaap_eps": -0.17356515236492803,
+      "adjusted_eps": 0.045428516961890625,
+      "gaap_net_income": -18568000.0,
+      "adjusted_net_income": 4859942.744583059,
       "diluted_shares_used": 106980000.0,
       "adjustments": [
         {
@@ -922,8 +922,8 @@
           "reason": "非現金費用",
           "extracted_from": "us-gaap:ShareBasedCompensation",
           "category": "株式報酬関連",
-          "net_amount": 20115286.23605005,
-          "tax_rate_applied": 0.22576936083868787
+          "net_amount": 20286674.458305974,
+          "tax_rate_applied": 0.21917268548916613
         },
         {
           "item_id": "loan_loss_provision_abnormal",
@@ -935,11 +935,11 @@
           "reason": "マクロ変動による一時的影響",
           "extracted_from": "us-gaap:ProvisionForDoubtfulAccounts",
           "category": "金融関連",
-          "net_amount": 3114729.8613459584,
-          "tax_rate_applied": 0.22576936083868787
+          "net_amount": 3141268.2862770846,
+          "tax_rate_applied": 0.21917268548916613
         }
       ],
-      "net_adjustment_total": 23230016.09739601,
+      "net_adjustment_total": 23427942.74458306,
       "filing_date": "2022-03-31",
       "form": "10-Q",
       "sector": "Technology",
@@ -949,7 +949,7 @@
       "fiscal_year": 2022,
       "quarter": 1,
       "tax_expense": 3338000.0,
-      "pretax_income": -14785000.0
+      "pretax_income": -15230000.0
     },
     {
       "gaap_eps": -0.13006307388655283,

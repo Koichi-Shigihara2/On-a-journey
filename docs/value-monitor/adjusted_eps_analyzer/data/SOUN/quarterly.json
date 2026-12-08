@@ -1,6 +1,6 @@
 {
   "ticker": "SOUN",
-  "last_updated": "2026-12-06T19:43:08.741663",
+  "last_updated": "2026-12-08T09:21:03.434787",
   "quarters": [
     {
       "gaap_eps": -0.10081358439342965,
@@ -84,27 +84,27 @@
       },
       "ai_analysis": {
         "health": "調整中",
-        "comment": "調整項目には恒常的なSBC（株式報酬）と無形資産償却が大半を占める一方、偶発対価FV変動や異常貸倒引当は非経常的と判断される。市場がGAAP EPS(-0.1008)で赤字幅を評価する場合、非現金・非コア費用によりSOUNの実力（調整後-0.0913）が過小評価されるリスクが高い。特にAI成長企業ではSBCは人材投資として継続必至だがキャッシュ影響は限定され、投資家は調整後ベースや収益成長率を重視すべき。過小評価の可能性が優勢だが、FV変動の再発生リスクもあり過大評価を避けるためCF分析を推奨。",
+        "comment": "SBCと無形資産償却は恒常的な運用コストであり、調整後EPSは実態よりも良好に見せている可能性。偶発対価FV変動と異常貸倒引当は一過性が高いが、ネット調整額は小さい。市場がGAAP EPS（-0.10）を基準に判断する場合、損失が強調されて企業の実力（AI技術の成長ポテンシャル）が過小評価されるリスクがある。ただしSBCの継続性と希薄化効果を考慮すると、過小評価の程度は限定的で、投資家は調整の質とキャッシュバーンに注意すべき。過大評価リスクもSBC依存から存在。",
         "sources": [
           {
             "item": "sbc",
-            "snippet": "非現金費用",
+            "snippet": "非現金費用だが成長企業では毎期発生する恒常的コスト",
             "confidence": 0.2
           },
           {
             "item": "amortization_intangibles",
-            "snippet": "買収関連無形資産の償却",
+            "snippet": "買収関連無形資産の償却は継続的に発生する恒常項目",
             "confidence": 0.2
           },
           {
             "item": "loan_loss_provision_abnormal",
-            "snippet": "マクロ変動による一時的影響",
+            "snippet": "マクロ変動による一時的影響とされる異常変動分",
             "confidence": 0.8
           },
           {
             "item": "contingent_consideration_fv",
             "snippet": "非現金・非経常の買収偶発対価時価変動",
-            "confidence": 0.7
+            "confidence": 0.75
           }
         ]
       }
@@ -246,10 +246,10 @@
       }
     },
     {
-      "gaap_eps": 0.09782972173380086,
-      "adjusted_eps": -0.033268090194635315,
-      "gaap_net_income": 40057000.0,
-      "adjusted_net_income": -13621830.516421445,
+      "gaap_eps": 0.09790787414400337,
+      "adjusted_eps": -0.03320099460330438,
+      "gaap_net_income": 40089000.0,
+      "adjusted_net_income": -13594357.801030755,
       "diluted_shares_used": 409456342.0,
       "adjustments": [
         {
@@ -262,8 +262,8 @@
           "reason": "非現金費用",
           "extracted_from": "us-gaap:ShareBasedCompensation",
           "category": "株式報酬関連",
-          "net_amount": 17586479.89461698,
-          "tax_rate_applied": 0.10565094107928286
+          "net_amount": 17587963.14227706,
+          "tax_rate_applied": 0.10557551147899422
         },
         {
           "item_id": "amortization_intangibles",
@@ -275,8 +275,8 @@
           "reason": "買収関連無形資産の償却",
           "extracted_from": "us-gaap:AmortizationOfIntangibleAssets",
           "category": "買収・統合関連",
-          "net_amount": 4424344.794480788,
-          "tax_rate_applied": 0.10565094107928286
+          "net_amount": 4424717.944713416,
+          "tax_rate_applied": 0.10557551147899422
         },
         {
           "item_id": "contingent_consideration_fv",
@@ -288,11 +288,11 @@
           "reason": "非現金・非経常の買収偶発対価時価変動",
           "extracted_from": "us-gaap:BusinessCombinationContingentConsiderationArrangementsChangeInAmountOfContingentConsiderationLiability1",
           "category": "公正価値変動関連",
-          "net_amount": -75689655.20551921,
-          "tax_rate_applied": 0.10565094107928286
+          "net_amount": -75696038.88802123,
+          "tax_rate_applied": 0.10557551147899422
         }
       ],
-      "net_adjustment_total": -53678830.516421445,
+      "net_adjustment_total": -53683357.801030755,
       "filing_date": "2025-12-31",
       "form": "10-K",
       "sector": "Technology",
@@ -302,7 +302,7 @@
       "fiscal_year": 2025,
       "quarter": 4,
       "tax_expense": 4732000.0,
-      "pretax_income": 44789000.0,
+      "pretax_income": 44821000.0,
       "special_flags": [
         "FAIR_VALUE_ADJUSTED"
       ],
@@ -832,10 +832,10 @@
       }
     },
     {
-      "gaap_eps": -0.0891501474643498,
-      "adjusted_eps": -0.06219459407506822,
-      "gaap_net_income": -20439000.0,
-      "adjusted_net_income": -14259037.639939485,
+      "gaap_eps": -0.07852488403545621,
+      "adjusted_eps": -0.05301582473311412,
+      "gaap_net_income": -18003000.0,
+      "adjusted_net_income": -12154667.967918234,
       "diluted_shares_used": 229264904.0,
       "adjustments": [
         {
@@ -848,8 +848,8 @@
           "reason": "非現金費用",
           "extracted_from": "us-gaap:ShareBasedCompensation",
           "category": "株式報酬関連",
-          "net_amount": 5564866.081694403,
-          "tax_rate_applied": 0.2368532526475038
+          "net_amount": 5266243.168429271,
+          "tax_rate_applied": 0.2778053800837533
         },
         {
           "item_id": "restructuring",
@@ -861,11 +861,11 @@
           "reason": "一過性の事業再編費用",
           "extracted_from": "us-gaap:RestructuringCharges",
           "category": "リストラ・事業再編関連",
-          "net_amount": 615096.2783661119,
-          "tax_rate_applied": 0.2368532526475038
+          "net_amount": 582088.8636524949,
+          "tax_rate_applied": 0.2778053800837533
         }
       ],
-      "net_adjustment_total": 6179962.360060515,
+      "net_adjustment_total": 5848332.032081766,
       "filing_date": "2023-12-31",
       "form": "10-K",
       "sector": "Technology",
@@ -875,18 +875,7 @@
       "fiscal_year": 2023,
       "quarter": 4,
       "tax_expense": 3914000.0,
-      "pretax_income": -16525000.0,
-      "special_flags": [
-        "EPS_DISCREPANCY"
-      ],
-      "special_notes": {
-        "eps_discrepancy": {
-          "flag": "EPS_DISCREPANCY",
-          "official_eps": -0.07,
-          "eps_diff_pct": 27.4,
-          "note": "XBRLと公式発表のGAAP EPSに27%の差異があります。公式EPS: $-0.07, XBRL計算EPS: $-0.09。買収関連負債の公正価値変動など、特殊な会計処理が影響している可能性があります。当ツールのAdj EPSはこれらの一過性項目を除外した実力ベースの値です。"
-        }
-      }
+      "pretax_income": -14089000.0
     },
     {
       "gaap_eps": -0.08345099881470411,
@@ -922,10 +911,10 @@
       "pretax_income": -18636000.0
     },
     {
-      "gaap_eps": -0.09934225795394963,
-      "adjusted_eps": -0.07329573902282187,
-      "gaap_net_income": -21932000.0,
-      "adjusted_net_income": -16181655.03137346,
+      "gaap_eps": -0.10557039969600146,
+      "adjusted_eps": -0.07949295635923406,
+      "gaap_net_income": -23307000.0,
+      "adjusted_net_income": -17549827.78505898,
       "diluted_shares_used": 220772111.0,
       "adjustments": [
         {
@@ -938,8 +927,8 @@
           "reason": "非現金費用",
           "extracted_from": "us-gaap:ShareBasedCompensation",
           "category": "株式報酬関連",
-          "net_amount": 5587562.351847548,
-          "tax_rate_applied": 0.01938182663258192
+          "net_amount": 5594196.330275229,
+          "tax_rate_applied": 0.018217562254259502
         },
         {
           "item_id": "restructuring",
@@ -951,11 +940,11 @@
           "reason": "一過性の事業再編費用",
           "extracted_from": "us-gaap:RestructuringCharges",
           "category": "リストラ・事業再編関連",
-          "net_amount": 162782.6167789914,
-          "tax_rate_applied": 0.01938182663258192
+          "net_amount": 162975.88466579292,
+          "tax_rate_applied": 0.018217562254259502
         }
       ],
-      "net_adjustment_total": 5750344.968626539,
+      "net_adjustment_total": 5757172.214941022,
       "filing_date": "2023-06-30",
       "form": "10-Q",
       "sector": "Technology",
@@ -965,13 +954,13 @@
       "fiscal_year": 2023,
       "quarter": 2,
       "tax_expense": 417000.0,
-      "pretax_income": -21515000.0
+      "pretax_income": -22890000.0
     },
     {
-      "gaap_eps": -0.12857763151586615,
-      "adjusted_eps": -0.07160302759678956,
-      "gaap_net_income": -26369000.0,
-      "adjusted_net_income": -14684515.59139785,
+      "gaap_eps": -0.13375116358148617,
+      "adjusted_eps": -0.07674801740542987,
+      "gaap_net_income": -27430000.0,
+      "adjusted_net_income": -15739662.078890078,
       "diluted_shares_used": 205082328.0,
       "adjustments": [
         {
@@ -984,8 +973,8 @@
           "reason": "非現金費用",
           "extracted_from": "us-gaap:ShareBasedCompensation",
           "category": "株式報酬関連",
-          "net_amount": 8144778.7634408595,
-          "tax_rate_applied": 0.012634408602150538
+          "net_amount": 8148859.008892661,
+          "tax_rate_applied": 0.012139773440094462
         },
         {
           "item_id": "restructuring",
@@ -997,11 +986,11 @@
           "reason": "一過性の事業再編費用",
           "extracted_from": "us-gaap:RestructuringCharges",
           "category": "リストラ・事業再編関連",
-          "net_amount": 3539705.64516129,
-          "tax_rate_applied": 0.012634408602150538
+          "net_amount": 3541478.9122172613,
+          "tax_rate_applied": 0.012139773440094462
         }
       ],
-      "net_adjustment_total": 11684484.40860215,
+      "net_adjustment_total": 11690337.921109922,
       "filing_date": "2023-03-31",
       "form": "10-Q",
       "sector": "Technology",
@@ -1011,7 +1000,7 @@
       "fiscal_year": 2023,
       "quarter": 1,
       "tax_expense": 329000.0,
-      "pretax_income": -26040000.0
+      "pretax_income": -27101000.0
     },
     {
       "gaap_eps": -0.35213807321547647,
@@ -1058,10 +1047,10 @@
       }
     },
     {
-      "gaap_eps": -0.14680698115366267,
-      "adjusted_eps": -0.10167897330470672,
-      "gaap_net_income": -28922000.0,
-      "adjusted_net_income": -20031467.46026089,
+      "gaap_eps": -0.1525885021941862,
+      "adjusted_eps": -0.10740456080531993,
+      "gaap_net_income": -30061000.0,
+      "adjusted_net_income": -21159448.162482448,
       "diluted_shares_used": 197006980.0,
       "adjustments": [
         {
@@ -1074,11 +1063,11 @@
           "reason": "非現金費用",
           "extracted_from": "us-gaap:ShareBasedCompensation",
           "category": "株式報酬関連",
-          "net_amount": 8890532.539739111,
-          "tax_rate_applied": 0.030793356618433246
+          "net_amount": 8901551.837517554,
+          "tax_rate_applied": 0.029592081378223792
         }
       ],
-      "net_adjustment_total": 8890532.539739111,
+      "net_adjustment_total": 8901551.837517554,
       "filing_date": "2022-09-30",
       "form": "10-Q",
       "sector": "Technology",
@@ -1088,13 +1077,13 @@
       "fiscal_year": 2022,
       "quarter": 3,
       "tax_expense": 864000.0,
-      "pretax_income": -28058000.0
+      "pretax_income": -29197000.0
     },
     {
       "gaap_eps": -0.18930376681904218,
-      "adjusted_eps": -0.1413062207957069,
+      "adjusted_eps": -0.14139152810106767,
       "gaap_net_income": -30668000.0,
-      "adjusted_net_income": -22892197.29845768,
+      "adjusted_net_income": -22906017.437828198,
       "diluted_shares_used": 162004172.0,
       "adjustments": [
         {
@@ -1109,22 +1098,9 @@
           "category": "株式報酬関連",
           "net_amount": 7761982.562171802,
           "tax_rate_applied": 0.012847187819941213
-        },
-        {
-          "item_id": "warrant_fv_change",
-          "item_name": "ワラント公正価値変動損益",
-          "amount": 14000,
-          "unit": "USD",
-          "direction": "add_back",
-          "pre_tax": true,
-          "reason": "非現金・非経常のワラント時価評価変動",
-          "extracted_from": "us-gaap:FairValueAdjustmentOfWarrants",
-          "category": "公正価値変動関連",
-          "net_amount": 13820.139370520823,
-          "tax_rate_applied": 0.012847187819941213
         }
       ],
-      "net_adjustment_total": 7775802.7015423225,
+      "net_adjustment_total": 7761982.562171802,
       "filing_date": "2022-06-30",
       "form": "10-Q",
       "sector": "Technology",
@@ -1134,22 +1110,13 @@
       "fiscal_year": 2022,
       "quarter": 2,
       "tax_expense": 389000.0,
-      "pretax_income": -30279000.0,
-      "special_flags": [
-        "FAIR_VALUE_ADJUSTED"
-      ],
-      "special_notes": {
-        "fair_value_auto_detect": {
-          "flag": "FAIR_VALUE_ADJUSTED",
-          "note": "同じ会計年度のほかの四半期で公正価値変動（非現金・非経常）を調整したため、この四半期の同じ項目も除外して再計算しています（年度内でそろえる）: ワラント公正価値変動損益"
-        }
-      }
+      "pretax_income": -30279000.0
     },
     {
-      "gaap_eps": -0.00553774149337106,
-      "adjusted_eps": 0.02914752773209566,
-      "gaap_net_income": -385450.0,
-      "adjusted_net_income": 2028790.0,
+      "gaap_eps": -0.3606535859595115,
+      "adjusted_eps": -0.3257568659476572,
+      "gaap_net_income": -25103000.0,
+      "adjusted_net_income": -22674042.13971153,
       "diluted_shares_used": 69604188.0,
       "adjustments": [
         {
@@ -1162,24 +1129,11 @@
           "reason": "非現金費用",
           "extracted_from": "us-gaap:ShareBasedCompensation",
           "category": "株式報酬関連",
-          "net_amount": 1946560.0,
-          "tax_rate_applied": 0.21
-        },
-        {
-          "item_id": "warrant_fv_change",
-          "item_name": "ワラント公正価値変動損益",
-          "amount": 592000,
-          "unit": "USD",
-          "direction": "add_back",
-          "pre_tax": true,
-          "reason": "非現金・非経常のワラント時価評価変動",
-          "extracted_from": "us-gaap:FairValueAdjustmentOfWarrants",
-          "category": "公正価値変動関連",
-          "net_amount": 467680.0,
-          "tax_rate_applied": 0.21
+          "net_amount": 2428957.860288473,
+          "tax_rate_applied": 0.014221647610197568
         }
       ],
-      "net_adjustment_total": 2414240.0,
+      "net_adjustment_total": 2428957.860288473,
       "filing_date": "2022-03-31",
       "form": "10-Q",
       "sector": "Technology",
@@ -1189,29 +1143,24 @@
       "fiscal_year": 2022,
       "quarter": 1,
       "tax_expense": 352000.0,
-      "pretax_income": -33450.0,
+      "pretax_income": -24751000.0,
       "special_flags": [
-        "EPS_DISCREPANCY",
-        "FAIR_VALUE_ADJUSTED"
+        "EPS_DISCREPANCY"
       ],
       "special_notes": {
         "eps_discrepancy": {
           "flag": "EPS_DISCREPANCY",
           "official_eps": -2.0,
-          "eps_diff_pct": 99.7,
-          "note": "XBRLと公式発表のGAAP EPSに100%の差異があります。公式EPS: $-2.00, XBRL計算EPS: $-0.01。買収関連負債の公正価値変動など、特殊な会計処理が影響している可能性があります。当ツールのAdj EPSはこれらの一過性項目を除外した実力ベースの値です。"
-        },
-        "fair_value_auto_detect": {
-          "flag": "FAIR_VALUE_ADJUSTED",
-          "note": "公正価値変動（非現金・非経常）が純利益の30%以上を占めると判定されました。GAAP EPSは経済実態を反映していない可能性があります。Adj EPSは以下の項目を除外して再計算しています: ワラント公正価値変動損益"
+          "eps_diff_pct": 82.0,
+          "note": "XBRLと公式発表のGAAP EPSに82%の差異があります。公式EPS: $-2.00, XBRL計算EPS: $-0.36。買収関連負債の公正価値変動など、特殊な会計処理が影響している可能性があります。当ツールのAdj EPSはこれらの一過性項目を除外した実力ベースの値です。"
         }
       }
     },
     {
       "gaap_eps": -0.009459979340288676,
-      "adjusted_eps": 0.03150099624509732,
+      "adjusted_eps": 0.030488998541651692,
       "gaap_net_income": -636236.0,
-      "adjusted_net_income": 2118616.45,
+      "adjusted_net_income": 2050554.0,
       "diluted_shares_used": 67255538.0,
       "adjustments": [
         {
@@ -1239,22 +1188,9 @@
           "category": "公正価値変動関連",
           "net_amount": 891120.0,
           "tax_rate_applied": 0.21
-        },
-        {
-          "item_id": "derivative_fv_change",
-          "item_name": "デリバティブ公正価値変動損益",
-          "amount": 86155,
-          "unit": "USD",
-          "direction": "add_back",
-          "pre_tax": true,
-          "reason": "非現金・非経常のデリバティブ時価評価変動",
-          "extracted_from": "us-gaap:UnrealizedGainLossOnDerivatives",
-          "category": "公正価値変動関連",
-          "net_amount": 68062.45,
-          "tax_rate_applied": 0.21
         }
       ],
-      "net_adjustment_total": 2754852.45,
+      "net_adjustment_total": 2686790.0,
       "filing_date": "2021-12-31",
       "form": "10-K",
       "sector": "Technology",
@@ -1278,15 +1214,15 @@
         },
         "fair_value_auto_detect": {
           "flag": "FAIR_VALUE_ADJUSTED",
-          "note": "公正価値変動（非現金・非経常）が純利益の30%以上を占めると判定されました。GAAP EPSは経済実態を反映していない可能性があります。Adj EPSは以下の項目を除外して再計算しています: ワラント公正価値変動損益 / 同じ会計年度のほかの四半期で公正価値変動（非現金・非経常）を調整したため、この四半期の同じ項目も除外して再計算しています（年度内でそろえる）: デリバティブ公正価値変動損益"
+          "note": "公正価値変動（非現金・非経常）が純利益の30%以上を占めると判定されました。GAAP EPSは経済実態を反映していない可能性があります。Adj EPSは以下の項目を除外して再計算しています: ワラント公正価値変動損益"
         }
       }
     },
     {
-      "gaap_eps": -0.002821588760840025,
-      "adjusted_eps": 0.041018066289874006,
-      "gaap_net_income": -191075.0,
-      "adjusted_net_income": 2777699.97,
+      "gaap_eps": -0.35117206500869624,
+      "adjusted_eps": -0.29811156934334915,
+      "gaap_net_income": -23781000.0,
+      "adjusted_net_income": -20187799.4776681,
       "diluted_shares_used": 67718940.0,
       "adjustments": [
         {
@@ -1299,8 +1235,8 @@
           "reason": "非現金費用",
           "extracted_from": "us-gaap:ShareBasedCompensation",
           "category": "株式報酬関連",
-          "net_amount": 1038850.0,
-          "tax_rate_applied": 0.21
+          "net_amount": 1245731.2646629189,
+          "tax_rate_applied": 0.052675844362799346
         },
         {
           "item_id": "warrant_fv_change",
@@ -1312,24 +1248,11 @@
           "reason": "非現金・非経常のワラント時価評価変動",
           "extracted_from": "us-gaap:FairValueAdjustmentOfWarrants",
           "category": "公正価値変動関連",
-          "net_amount": 1957620.0,
-          "tax_rate_applied": 0.21
-        },
-        {
-          "item_id": "derivative_fv_change",
-          "item_name": "デリバティブ公正価値変動損益",
-          "amount": -35057,
-          "unit": "USD",
-          "direction": "add_back",
-          "pre_tax": true,
-          "reason": "非現金・非経常のデリバティブ時価評価変動",
-          "extracted_from": "us-gaap:UnrealizedGainLossOnDerivatives",
-          "category": "公正価値変動関連",
-          "net_amount": -27695.030000000002,
-          "tax_rate_applied": 0.21
+          "net_amount": 2347469.257668983,
+          "tax_rate_applied": 0.052675844362799346
         }
       ],
-      "net_adjustment_total": 2968774.97,
+      "net_adjustment_total": 3593200.522331902,
       "filing_date": "2021-09-30",
       "form": "10-Q",
       "sector": "Technology",
@@ -1339,7 +1262,7 @@
       "fiscal_year": 2021,
       "quarter": 3,
       "tax_expense": 1190000.0,
-      "pretax_income": 998925.0,
+      "pretax_income": -22591000.0,
       "special_flags": [
         "EPS_DISCREPANCY",
         "FAIR_VALUE_ADJUSTED"
@@ -1348,37 +1271,23 @@
         "eps_discrepancy": {
           "flag": "EPS_DISCREPANCY",
           "official_eps": -0.01,
-          "eps_diff_pct": 71.8,
-          "note": "XBRLと公式発表のGAAP EPSに72%の差異があります。公式EPS: $-0.01, XBRL計算EPS: $-0.00。買収関連負債の公正価値変動など、特殊な会計処理が影響している可能性があります。当ツールのAdj EPSはこれらの一過性項目を除外した実力ベースの値です。"
+          "eps_diff_pct": 3411.7,
+          "note": "XBRLと公式発表のGAAP EPSに3412%の差異があります。公式EPS: $-0.01, XBRL計算EPS: $-0.35。買収関連負債の公正価値変動など、特殊な会計処理が影響している可能性があります。当ツールのAdj EPSはこれらの一過性項目を除外した実力ベースの値です。"
         },
         "fair_value_auto_detect": {
           "flag": "FAIR_VALUE_ADJUSTED",
-          "note": "公正価値変動（非現金・非経常）が純利益の30%以上を占めると判定されました。GAAP EPSは経済実態を反映していない可能性があります。Adj EPSは以下の項目を除外して再計算しています: ワラント公正価値変動損益 / 同じ会計年度のほかの四半期で公正価値変動（非現金・非経常）を調整したため、この四半期の同じ項目も除外して再計算しています（年度内でそろえる）: デリバティブ公正価値変動損益"
+          "note": "同じ会計年度のほかの四半期で公正価値変動（非現金・非経常）を調整したため、この四半期の同じ項目も除外して再計算しています（年度内でそろえる）: ワラント公正価値変動損益"
         }
       }
     },
     {
-      "gaap_eps": -0.001047242016739304,
-      "adjusted_eps": -0.0019504224880718482,
-      "gaap_net_income": -70540.0,
-      "adjusted_net_income": -131376.32,
+      "gaap_eps": -0.21752466727054554,
+      "adjusted_eps": -0.21752466727054554,
+      "gaap_net_income": -14652000.0,
+      "adjusted_net_income": -14652000.0,
       "diluted_shares_used": 67357878.0,
-      "adjustments": [
-        {
-          "item_id": "derivative_fv_change",
-          "item_name": "デリバティブ公正価値変動損益",
-          "amount": -77008,
-          "unit": "USD",
-          "direction": "add_back",
-          "pre_tax": true,
-          "reason": "非現金・非経常のデリバティブ時価評価変動",
-          "extracted_from": "us-gaap:UnrealizedGainLossOnDerivatives",
-          "category": "公正価値変動関連",
-          "net_amount": -60836.32,
-          "tax_rate_applied": 0.21
-        }
-      ],
-      "net_adjustment_total": -60836.32,
+      "adjustments": [],
+      "net_adjustment_total": 0.0,
       "filing_date": "2021-06-30",
       "form": "10-Q",
       "sector": "Technology",
@@ -1388,39 +1297,16 @@
       "fiscal_year": 2021,
       "quarter": 2,
       "tax_expense": 43000.0,
-      "pretax_income": -27540.0,
-      "special_flags": [
-        "FAIR_VALUE_ADJUSTED"
-      ],
-      "special_notes": {
-        "fair_value_auto_detect": {
-          "flag": "FAIR_VALUE_ADJUSTED",
-          "note": "公正価値変動（非現金・非経常）が純利益の30%以上を占めると判定されました。GAAP EPSは経済実態を反映していない可能性があります。Adj EPSは以下の項目を除外して再計算しています: デリバティブ公正価値変動損益"
-        }
-      }
+      "pretax_income": -14609000.0
     },
     {
       "gaap_eps": -2.5143523612016636e-05,
-      "adjusted_eps": -2.440673964800324e-05,
+      "adjusted_eps": -2.5143523612016636e-05,
       "gaap_net_income": -84033.0,
-      "adjusted_net_income": -81570.57,
+      "adjusted_net_income": -84033.0,
       "diluted_shares_used": 3342133000.0,
-      "adjustments": [
-        {
-          "item_id": "derivative_fv_change",
-          "item_name": "デリバティブ公正価値変動損益",
-          "amount": 3117,
-          "unit": "USD",
-          "direction": "add_back",
-          "pre_tax": true,
-          "reason": "非現金・非経常のデリバティブ時価評価変動",
-          "extracted_from": "us-gaap:UnrealizedGainLossOnDerivatives",
-          "category": "公正価値変動関連",
-          "net_amount": 2462.4300000000003,
-          "tax_rate_applied": 0.21
-        }
-      ],
-      "net_adjustment_total": 2462.4300000000003,
+      "adjustments": [],
+      "net_adjustment_total": 0.0,
       "filing_date": "2021-03-31",
       "form": "10-Q",
       "sector": "Technology",
@@ -1430,16 +1316,7 @@
       "fiscal_year": 2021,
       "quarter": 1,
       "tax_expense": 0,
-      "pretax_income": 0,
-      "special_flags": [
-        "FAIR_VALUE_ADJUSTED"
-      ],
-      "special_notes": {
-        "fair_value_auto_detect": {
-          "flag": "FAIR_VALUE_ADJUSTED",
-          "note": "同じ会計年度のほかの四半期で公正価値変動（非現金・非経常）を調整したため、この四半期の同じ項目も除外して再計算しています（年度内でそろえる）: デリバティブ公正価値変動損益"
-        }
-      }
+      "pretax_income": 0
     }
   ],
   "execution_metrics": {

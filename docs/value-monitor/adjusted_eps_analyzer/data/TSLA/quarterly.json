@@ -1,6 +1,6 @@
 {
   "ticker": "TSLA",
-  "last_updated": "2026-12-06T19:43:07.318205",
+  "last_updated": "2026-12-08T09:21:03.241432",
   "quarters": [
     {
       "gaap_eps": 0.22225360067777464,
@@ -58,17 +58,17 @@
       },
       "ai_analysis": {
         "health": "過大調整",
-        "comment": "調整の大部分を占めるSBC（株式報酬費用）は恒常的に発生する非現金コストであり、毎期の企業運営に不可欠なため一過性とは言い難い。投資公正価値変動は非経常・非現金項目として妥当だが、全体調整幅がGAAP EPSを2倍以上に引き上げる規模のため、市場がGAAPベースで判断する場合に非現金費用によりTeslaの実力（調整後収益力）が過小評価されているように見える可能性がある。ただしSBC加算は株式希薄化の実態を無視する過大調整リスクが高く、投資家は調整後EPSを過信せず、希薄化後株数やフリーキャッシュフローを重視すべき。過大評価リスクに留意。",
+        "comment": "調整項目の大部分を占めるSBC（株式報酬費用）はテスラのような成長企業において毎期発生する恒常的な非現金コストであり、一過性とは判断しにくい。一方、投資公正価値変動は非経常的と見なせるが、全体の調整幅が大きくGAAP EPSを2倍以上に引き上げている。市場がGAAP EPSのみで判断する場合、企業の実力（特に非現金項目を調整したキャッシュ創出力）が過小評価される可能性があるが、SBCを恒常コストとみなせば調整後EPSは過大評価リスクを伴う。投資家はSBCの希薄化効果や長期インセンティブの観点から本質的な収益力を慎重に評価すべき。",
         "sources": [
           {
             "item": "sbc",
-            "snippet": "株式報酬費用は非現金費用としてadd_backされているが、テスラのような成長企業では毎期継続的に発生する恒常的コストであり、従業員インセンティブとして実質的な経済的負担を伴う。",
+            "snippet": "株式報酬費用は成長企業で毎期多額に発生する恒常的な非現金コストであり、調整により実力の過大評価リスクがある",
             "confidence": 0.2
           },
           {
             "item": "investment_fv_change",
-            "snippet": "投資公正価値変動損益は非現金・非経常の時価評価変動であり、コア事業とは無関係な一過性項目としてadd_backが妥当。",
-            "confidence": 0.8
+            "snippet": "投資公正価値変動は市場変動による非現金・非経常的な項目で調整対象として妥当",
+            "confidence": 0.75
           }
         ]
       }
@@ -375,10 +375,10 @@
       "pretax_income": 4154000000.0
     },
     {
-      "gaap_eps": 0.6196740062911067,
-      "adjusted_eps": 0.7219459531582196,
-      "gaap_net_income": 2167000000.0,
-      "adjusted_net_income": 2524644998.194294,
+      "gaap_eps": 0.6213897626537032,
+      "adjusted_eps": 0.7237231397826194,
+      "gaap_net_income": 2173000000.0,
+      "adjusted_net_income": 2530859819.81982,
       "diluted_shares_used": 3497000000.0,
       "adjustments": [
         {
@@ -391,11 +391,11 @@
           "reason": "非現金費用",
           "extracted_from": "us-gaap:ShareBasedCompensation",
           "category": "株式報酬関連",
-          "net_amount": 357644998.194294,
-          "tax_rate_applied": 0.2174070061394005
+          "net_amount": 357859819.8198198,
+          "tax_rate_applied": 0.21693693693693694
         }
       ],
-      "net_adjustment_total": 357644998.194294,
+      "net_adjustment_total": 357859819.8198198,
       "filing_date": "2024-09-30",
       "form": "10-Q",
       "sector": "一般消費財 / 製造 / EV",
@@ -405,13 +405,13 @@
       "fiscal_year": 2024,
       "quarter": 3,
       "tax_expense": 602000000.0,
-      "pretax_income": 2769000000.0
+      "pretax_income": 2775000000.0
     },
     {
-      "gaap_eps": 0.4245906348750359,
-      "adjusted_eps": 0.5253993361785193,
-      "gaap_net_income": 1478000000.0,
-      "adjusted_net_income": 1828915089.2374256,
+      "gaap_eps": 0.40218328066647513,
+      "adjusted_eps": 0.5018774987424676,
+      "gaap_net_income": 1400000000.0,
+      "adjusted_net_income": 1747035573.1225295,
       "diluted_shares_used": 3481000000.0,
       "adjustments": [
         {
@@ -424,11 +424,11 @@
           "reason": "非現金費用",
           "extracted_from": "us-gaap:ShareBasedCompensation",
           "category": "株式報酬関連",
-          "net_amount": 350915089.2374256,
-          "tax_rate_applied": 0.20064899945916712
+          "net_amount": 347035573.1225296,
+          "tax_rate_applied": 0.20948616600790515
         }
       ],
-      "net_adjustment_total": 350915089.2374256,
+      "net_adjustment_total": 347035573.1225296,
       "filing_date": "2024-06-30",
       "form": "10-Q",
       "sector": "一般消費財 / 製造 / EV",
@@ -438,13 +438,13 @@
       "fiscal_year": 2024,
       "quarter": 2,
       "tax_expense": 371000000.0,
-      "pretax_income": 1849000000.0
+      "pretax_income": 1771000000.0
     },
     {
-      "gaap_eps": 0.324052812858783,
-      "adjusted_eps": 0.4293900795697026,
-      "gaap_net_income": 1129000000.0,
-      "adjusted_net_income": 1495995037.2208438,
+      "gaap_eps": 0.3989667049368542,
+      "adjusted_eps": 0.5105836581599783,
+      "gaap_net_income": 1390000000.0,
+      "adjusted_net_income": 1778873465.0293646,
       "diluted_shares_used": 3484000000.0,
       "adjustments": [
         {
@@ -457,11 +457,11 @@
           "reason": "非現金費用",
           "extracted_from": "us-gaap:ShareBasedCompensation",
           "category": "株式報酬関連",
-          "net_amount": 366995037.2208437,
-          "tax_rate_applied": 0.29962779156327546
+          "net_amount": 388873465.02936465,
+          "tax_rate_applied": 0.2578750667378537
         }
       ],
-      "net_adjustment_total": 366995037.2208437,
+      "net_adjustment_total": 388873465.02936465,
       "filing_date": "2024-03-31",
       "form": "10-Q",
       "sector": "一般消費財 / 製造 / EV",
@@ -471,7 +471,7 @@
       "fiscal_year": 2024,
       "quarter": 1,
       "tax_expense": 483000000.0,
-      "pretax_income": 1612000000.0
+      "pretax_income": 1873000000.0
     },
     {
       "gaap_eps": 2.2748923959827834,
@@ -1002,10 +1002,10 @@
       "pretax_income": 18000000.0
     },
     {
-      "gaap_eps": 0.03963509958662157,
-      "adjusted_eps": 0.1230586245772266,
-      "gaap_net_income": 105469000.0,
-      "adjusted_net_income": 327459000.0,
+      "gaap_eps": 0.03945885005636979,
+      "adjusted_eps": 0.12288237504697481,
+      "gaap_net_income": 105000000.0,
+      "adjusted_net_income": 326990000.0,
       "diluted_shares_used": 2661000000.0,
       "adjustments": [
         {
@@ -1032,7 +1032,7 @@
       "fiscal_year": 2019,
       "quarter": 4,
       "tax_expense": 110000000.0,
-      "pretax_income": 215469000.0
+      "pretax_income": 215000000.0
     },
     {
       "gaap_eps": 0.05169920462762111,

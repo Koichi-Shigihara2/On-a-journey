@@ -1,6 +1,6 @@
 {
   "ticker": "AVAV",
-  "last_updated": "2026-12-06T19:41:14.998137",
+  "last_updated": "2026-12-08T09:18:44.385360",
   "quarters": [
     {
       "gaap_eps": -0.10168077355264213,
@@ -62,7 +62,7 @@
       "pretax_income": -5463000.0,
       "ai_analysis": {
         "health": "調整大",
-        "comment": "3つの調整項目はいずれも一過性と位置づけられており（M&A統合費用は買収イベントに伴う非経常的コスト、異常貸倒引当金はマクロ変動の一時的影響、在庫評価損は一過性の減損）、これらを加回すことでGAAP EPSが-0.10からAdjusted EPS +0.06へ転換している。市場がGAAP EPSのみで判断する場合、企業の実力（軽微ながら黒字化するコア収益力）が過小評価される可能性が高い。ただしAVAVのような技術・防衛企業では在庫減損や買収関連費用が今後も散発的に発生するリスクがあり、調整が繰り返されれば調整後EPSによる過大評価リスクも無視できない。投資家は調整項目の再発可能性とキャッシュフローへの影響を注視すべき。",
+        "comment": "調整項目はM&A統合費用、異常貸倒引当金、在庫評価損の3つで、全てadd_backされており、GAAP EPSが-0.10の赤字からAdjusted EPS+0.06の黒字へ転換している。これらは主に一過性項目と見なされるため、市場がGAAP EPSのみで判断する場合、企業の実力を過小評価している可能性が高い。特に買収統合と在庫減損は非経常的性質が強く、投資家は調整後コア利益に着目すべき。過小評価リスクが大きい一方、貸倒引当金のマクロ要因が今後繰り返す場合の持続可能性には注意が必要。",
         "sources": [
           {
             "item": "ma_integration",
@@ -77,16 +77,16 @@
           {
             "item": "inventory_writeoff",
             "snippet": "一過性の在庫評価損",
-            "confidence": 0.6
+            "confidence": 0.65
           }
         ]
       }
     },
     {
-      "gaap_eps": -0.49092081694536915,
-      "adjusted_eps": 0.5724963099068366,
-      "gaap_net_income": -24098000.0,
-      "adjusted_net_income": 28102324.448120117,
+      "gaap_eps": 1.2869711880532306,
+      "adjusted_eps": 2.930948843720335,
+      "gaap_net_income": 63174000.0,
+      "adjusted_net_income": 143872500.0,
       "diluted_shares_used": 49087346.0,
       "adjustments": [
         {
@@ -99,8 +99,8 @@
           "reason": "一過性の買収統合コスト",
           "extracted_from": "us-gaap:BusinessCombinationAcquisitionRelatedCosts",
           "category": "買収・統合関連",
-          "net_amount": 4749386.347732045,
-          "tax_rate_applied": 0.4889836079479187
+          "net_amount": 7342260.0,
+          "tax_rate_applied": 0.21
         },
         {
           "item_id": "goodwill_impairment",
@@ -112,8 +112,8 @@
           "reason": "非現金減損",
           "extracted_from": "us-gaap:GoodwillImpairmentLoss",
           "category": "買収・統合関連",
-          "net_amount": 45685887.48224018,
-          "tax_rate_applied": 0.4889836079479187
+          "net_amount": 70627580.0,
+          "tax_rate_applied": 0.21
         },
         {
           "item_id": "loan_loss_provision_abnormal",
@@ -125,8 +125,8 @@
           "reason": "マクロ変動による一時的影響",
           "extracted_from": "us-gaap:ProvisionForDoubtfulAccounts",
           "category": "金融関連",
-          "net_amount": 60810.95065419768,
-          "tax_rate_applied": 0.4889836079479187
+          "net_amount": 94010.0,
+          "tax_rate_applied": 0.21
         },
         {
           "item_id": "inventory_writeoff",
@@ -138,11 +138,11 @@
           "reason": "一過性の在庫評価損",
           "extracted_from": "us-gaap:InventoryWriteDown",
           "category": "在庫・サプライチェーン関連",
-          "net_amount": 1704239.6674936914,
-          "tax_rate_applied": 0.4889836079479187
+          "net_amount": 2634650.0,
+          "tax_rate_applied": 0.21
         }
       ],
-      "net_adjustment_total": 52200324.44812012,
+      "net_adjustment_total": 80698500.0,
       "filing_date": "2026-04-30",
       "form": "10-K",
       "sector": "宇宙・航空",
@@ -152,13 +152,14 @@
       "fiscal_year": 2026,
       "quarter": 4,
       "tax_expense": -23059000.0,
-      "pretax_income": -47157000.0
+      "pretax_income": 40115000.0,
+      "val_suspect": "neighbor_outlier"
     },
     {
-      "gaap_eps": -3.147295230148238,
-      "adjusted_eps": 1.2677363905033958,
-      "gaap_net_income": -156551000.0,
-      "adjusted_net_income": 63059034.871777624,
+      "gaap_eps": -4.901808132176951,
+      "adjusted_eps": -0.28634615447442147,
+      "gaap_net_income": -243823000.0,
+      "adjusted_net_income": -14243270.34836632,
       "diluted_shares_used": 49741441.0,
       "adjustments": [
         {
@@ -171,8 +172,8 @@
           "reason": "一過性の買収統合コスト",
           "extracted_from": "us-gaap:BusinessCombinationAcquisitionRelatedCosts",
           "category": "買収・統合関連",
-          "net_amount": 6054075.053180443,
-          "tax_rate_applied": 0.12132437544550899
+          "net_amount": 6328913.498016493,
+          "tax_rate_applied": 0.08143490594825929
         },
         {
           "item_id": "goodwill_impairment",
@@ -184,8 +185,8 @@
           "reason": "非現金減損",
           "extracted_from": "us-gaap:GoodwillImpairmentLoss",
           "category": "買収・統合関連",
-          "net_amount": 211504252.23526242,
-          "tax_rate_applied": 0.12132437544550899
+          "net_amount": 221105966.6590064,
+          "tax_rate_applied": 0.08143490594825929
         },
         {
           "item_id": "loan_loss_provision_abnormal",
@@ -197,8 +198,8 @@
           "reason": "マクロ変動による一時的影響",
           "extracted_from": "us-gaap:ProvisionForDoubtfulAccounts",
           "category": "金融関連",
-          "net_amount": -97532.9943255485,
-          "tax_rate_applied": 0.12132437544550899
+          "net_amount": -101960.72543974321,
+          "tax_rate_applied": 0.08143490594825929
         },
         {
           "item_id": "inventory_writeoff",
@@ -210,11 +211,11 @@
           "reason": "一過性の在庫評価損",
           "extracted_from": "us-gaap:InventoryWriteDown",
           "category": "在庫・サプライチェーン関連",
-          "net_amount": 2149240.577660285,
-          "tax_rate_applied": 0.12132437544550899
+          "net_amount": 2246810.2200505575,
+          "tax_rate_applied": 0.08143490594825929
         }
       ],
-      "net_adjustment_total": 219610034.87177762,
+      "net_adjustment_total": 229579729.65163368,
       "filing_date": "2026-01-31",
       "form": "10-Q",
       "sector": "宇宙・航空",
@@ -224,7 +225,7 @@
       "fiscal_year": 2026,
       "quarter": 3,
       "tax_expense": -21616000.0,
-      "pretax_income": -178167000.0
+      "pretax_income": -265439000.0
     },
     {
       "gaap_eps": -0.34396363232674915,
@@ -1015,10 +1016,10 @@
       }
     },
     {
-      "gaap_eps": -0.2662155660165007,
-      "adjusted_eps": -0.18261809535754028,
-      "gaap_net_income": -6629000.0,
-      "adjusted_net_income": -4547350.0,
+      "gaap_eps": -0.26778177616503646,
+      "adjusted_eps": -0.18418430550607603,
+      "gaap_net_income": -6668000.0,
+      "adjusted_net_income": -4586350.0,
       "diluted_shares_used": 24900873.0,
       "adjustments": [
         {
@@ -1058,13 +1059,13 @@
       "fiscal_year": 2023,
       "quarter": 2,
       "tax_expense": -10457000.0,
-      "pretax_income": -17086000.0
+      "pretax_income": -17125000.0
     },
     {
-      "gaap_eps": -0.33820841540266194,
-      "adjusted_eps": -0.33282640526633817,
-      "gaap_net_income": -8389000.0,
-      "adjusted_net_income": -8255503.371952274,
+      "gaap_eps": -0.3384503096084571,
+      "adjusted_eps": -0.33306372385783206,
+      "gaap_net_income": -8395000.0,
+      "adjusted_net_income": -8261389.877353602,
       "diluted_shares_used": 24804232.0,
       "adjustments": [
         {
@@ -1077,8 +1078,8 @@
           "reason": "マクロ変動による一時的影響",
           "extracted_from": "us-gaap:ProvisionForDoubtfulAccounts",
           "category": "金融関連",
-          "net_amount": 12635.483313159259,
-          "tax_rate_applied": 0.4506311602974235
+          "net_amount": 12646.225600276386,
+          "tax_rate_applied": 0.4501641043358093
         },
         {
           "item_id": "inventory_writeoff",
@@ -1090,11 +1091,11 @@
           "reason": "一過性の在庫評価損",
           "extracted_from": "us-gaap:InventoryWriteDown",
           "category": "在庫・サプライチェーン関連",
-          "net_amount": 120861.14473456681,
-          "tax_rate_applied": 0.4506311602974235
+          "net_amount": 120963.89704612194,
+          "tax_rate_applied": 0.4501641043358093
         }
       ],
-      "net_adjustment_total": 133496.62804772606,
+      "net_adjustment_total": 133610.12264639832,
       "filing_date": "2022-07-30",
       "form": "10-Q",
       "sector": "宇宙・航空",
@@ -1104,13 +1105,13 @@
       "fiscal_year": 2023,
       "quarter": 1,
       "tax_expense": 2606000.0,
-      "pretax_income": -5783000.0
+      "pretax_income": -5789000.0
     },
     {
-      "gaap_eps": 0.2921549114554297,
-      "adjusted_eps": -0.1811182208981179,
-      "gaap_net_income": 7212000.0,
-      "adjusted_net_income": -4471000.0,
+      "gaap_eps": 0.29401835099050316,
+      "adjusted_eps": -0.17925478136304446,
+      "gaap_net_income": 7258000.0,
+      "adjusted_net_income": -4425000.0,
       "diluted_shares_used": 24685534.0,
       "adjustments": [
         {
@@ -1144,13 +1145,13 @@
       "fiscal_year": 2022,
       "quarter": 4,
       "tax_expense": -10369000.0,
-      "pretax_income": -3157000.0
+      "pretax_income": -3111000.0
     },
     {
-      "gaap_eps": -0.0014067725971791476,
-      "adjusted_eps": -0.0009304795892770648,
-      "gaap_net_income": -35000.0,
-      "adjusted_net_income": -23150.0,
+      "gaap_eps": 0.00040193502776547077,
+      "adjusted_eps": -0.6712314963683361,
+      "gaap_net_income": 10000.0,
+      "adjusted_net_income": -16700000.0,
       "diluted_shares_used": 24879643.0,
       "adjustments": [
         {
@@ -1165,9 +1166,16 @@
           "category": "金融関連",
           "net_amount": 11850.0,
           "tax_rate_applied": 0.21
+        },
+        {
+          "item_id": "tax_one_time_dta",
+          "item_name": "DTA認識（繰延税金資産）除外",
+          "amount": -16710000.0,
+          "net_amount": -16710000.0,
+          "note": "tax_expense=-15,396,000, median_normal_tax=1,314,000"
         }
       ],
-      "net_adjustment_total": 11850.0,
+      "net_adjustment_total": -16710000.0,
       "filing_date": "2022-01-29",
       "form": "10-Q",
       "sector": "宇宙・航空",
@@ -1177,13 +1185,13 @@
       "fiscal_year": 2022,
       "quarter": 3,
       "tax_expense": -15396000.0,
-      "pretax_income": -15431000.0
+      "pretax_income": -15386000.0
     },
     {
-      "gaap_eps": 0.10270888660914808,
-      "adjusted_eps": -0.3322769105520522,
-      "gaap_net_income": 2556000.0,
-      "adjusted_net_income": -8269000.0,
+      "gaap_eps": 0.1014631997997257,
+      "adjusted_eps": -0.3335225973614746,
+      "gaap_net_income": 2525000.0,
+      "adjusted_net_income": -8300000.0,
       "diluted_shares_used": 24885870.0,
       "adjustments": [
         {
@@ -1217,13 +1225,13 @@
       "fiscal_year": 2022,
       "quarter": 2,
       "tax_expense": -9511000.0,
-      "pretax_income": -6955000.0
+      "pretax_income": -6986000.0
     },
     {
-      "gaap_eps": -0.5653086208143077,
-      "adjusted_eps": -0.5660686996322092,
-      "gaap_net_income": -13918000.0,
-      "adjusted_net_income": -13936713.277310925,
+      "gaap_eps": -0.5678674973131796,
+      "adjusted_eps": -0.568627796546428,
+      "gaap_net_income": -13981000.0,
+      "adjusted_net_income": -13999718.703976436,
       "diluted_shares_used": 24620180.0,
       "adjustments": [
         {
@@ -1236,11 +1244,11 @@
           "reason": "マクロ変動による一時的影響",
           "extracted_from": "us-gaap:ProvisionForDoubtfulAccounts",
           "category": "金融関連",
-          "net_amount": -18713.27731092437,
-          "tax_rate_applied": 0.06433613445378152
+          "net_amount": -18718.703976435936,
+          "tax_rate_applied": 0.06406480117820323
         }
       ],
-      "net_adjustment_total": -18713.27731092437,
+      "net_adjustment_total": -18718.703976435936,
       "filing_date": "2021-07-31",
       "form": "10-Q",
       "sector": "宇宙・航空",
@@ -1250,13 +1258,13 @@
       "fiscal_year": 2022,
       "quarter": 1,
       "tax_expense": -957000.0,
-      "pretax_income": -14875000.0
+      "pretax_income": -14938000.0
     },
     {
-      "gaap_eps": 0.4503614055873054,
-      "adjusted_eps": 0.4512221432228645,
-      "gaap_net_income": 10972000.0,
-      "adjusted_net_income": 10992969.85492138,
+      "gaap_eps": 0.852452212106923,
+      "adjusted_eps": 0.8533323899201465,
+      "gaap_net_income": 20768000.0,
+      "adjusted_net_income": 20789443.469282396,
       "diluted_shares_used": 24362656.0,
       "adjustments": [
         {
@@ -1269,11 +1277,11 @@
           "reason": "マクロ変動による一時的影響",
           "extracted_from": "us-gaap:ProvisionForDoubtfulAccounts",
           "category": "金融関連",
-          "net_amount": 20969.854921379552,
-          "tax_rate_applied": 0.046824776300929544
+          "net_amount": 21443.469282395457,
+          "tax_rate_applied": 0.025296850800206504
         }
       ],
-      "net_adjustment_total": 20969.854921379552,
+      "net_adjustment_total": 21443.469282395457,
       "filing_date": "2021-04-30",
       "form": "10-K",
       "sector": "宇宙・航空",
@@ -1283,7 +1291,8 @@
       "fiscal_year": 2021,
       "quarter": 4,
       "tax_expense": 539000.0,
-      "pretax_income": 11511000.0
+      "pretax_income": 21307000.0,
+      "val_suspect": "known_error"
     },
     {
       "gaap_eps": 0.01063440665822674,
@@ -1313,10 +1322,10 @@
       "pretax_income": -666000.0
     },
     {
-      "gaap_eps": 0.08563076147898542,
-      "adjusted_eps": 0.08497778559512056,
-      "gaap_net_income": 2072000.0,
-      "adjusted_net_income": 2056200.0,
+      "gaap_eps": 0.08653996840588585,
+      "adjusted_eps": 0.08588699252202099,
+      "gaap_net_income": 2094000.0,
+      "adjusted_net_income": 2078200.0,
       "diluted_shares_used": 24196912.0,
       "adjustments": [
         {
@@ -1343,13 +1352,13 @@
       "fiscal_year": 2021,
       "quarter": 2,
       "tax_expense": 2491000.0,
-      "pretax_income": 4563000.0
+      "pretax_income": 4585000.0
     },
     {
-      "gaap_eps": 0.4152363072075563,
-      "adjusted_eps": 0.4102165616270916,
-      "gaap_net_income": 10043000.0,
-      "adjusted_net_income": 9921591.288888888,
+      "gaap_eps": 0.41676610342050857,
+      "adjusted_eps": 0.41174438019332776,
+      "gaap_net_income": 10080000.0,
+      "adjusted_net_income": 9958543.45707451,
       "diluted_shares_used": 24186228.0,
       "adjustments": [
         {
@@ -1362,11 +1371,11 @@
           "reason": "マクロ変動による一時的影響",
           "extracted_from": "us-gaap:ProvisionForDoubtfulAccounts",
           "category": "金融関連",
-          "net_amount": -121408.71111111112,
-          "tax_rate_applied": 0.10728888888888889
+          "net_amount": -121456.5429254895,
+          "tax_rate_applied": 0.10693718437140072
         }
       ],
-      "net_adjustment_total": -121408.71111111112,
+      "net_adjustment_total": -121456.5429254895,
       "filing_date": "2020-08-01",
       "form": "10-Q",
       "sector": "宇宙・航空",
@@ -1376,7 +1385,7 @@
       "fiscal_year": 2021,
       "quarter": 1,
       "tax_expense": 1207000.0,
-      "pretax_income": 11250000.0
+      "pretax_income": 11287000.0
     },
     {
       "gaap_eps": 0.7262487012814217,
@@ -1425,10 +1434,10 @@
       "pretax_income": 23342000.0
     },
     {
-      "gaap_eps": -0.043154936507040276,
-      "adjusted_eps": -0.018824620521363723,
-      "gaap_net_income": -1028000.0,
-      "adjusted_net_income": -448424.0150093809,
+      "gaap_eps": -0.04231534630262315,
+      "adjusted_eps": -0.0180022266775022,
+      "gaap_net_income": -1008000.0,
+      "adjusted_net_income": -428833.65200764814,
       "diluted_shares_used": 23821145.0,
       "adjustments": [
         {
@@ -1441,8 +1450,8 @@
           "reason": "マクロ変動による一時的影響",
           "extracted_from": "us-gaap:ProvisionForDoubtfulAccounts",
           "category": "金融関連",
-          "net_amount": -15429.643527204502,
-          "tax_rate_applied": 0.03564727954971857
+          "net_amount": -15418.738049713193,
+          "tax_rate_applied": 0.036328871892925434
         },
         {
           "item_id": "inventory_writeoff",
@@ -1454,11 +1463,11 @@
           "reason": "一過性の在庫評価損",
           "extracted_from": "us-gaap:InventoryWriteDown",
           "category": "在庫・サプライチェーン関連",
-          "net_amount": 595005.6285178236,
-          "tax_rate_applied": 0.03564727954971857
+          "net_amount": 594585.086042065,
+          "tax_rate_applied": 0.036328871892925434
         }
       ],
-      "net_adjustment_total": 579575.9849906191,
+      "net_adjustment_total": 579166.3479923519,
       "filing_date": "2020-01-25",
       "form": "10-Q",
       "sector": "宇宙・航空",
@@ -1468,7 +1477,7 @@
       "fiscal_year": 2020,
       "quarter": 3,
       "tax_expense": -38000.0,
-      "pretax_income": -1066000.0
+      "pretax_income": -1046000.0
     },
     {
       "gaap_eps": 0.3119050478746196,

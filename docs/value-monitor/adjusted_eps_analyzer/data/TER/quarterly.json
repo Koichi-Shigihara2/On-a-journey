@@ -1,6 +1,6 @@
 {
   "ticker": "TER",
-  "last_updated": "2026-12-06T19:44:52.327865",
+  "last_updated": "2026-12-08T09:23:36.015017",
   "quarters": [
     {
       "gaap_eps": 2.1739850922527966,
@@ -49,16 +49,16 @@
       "pretax_income": 402240000.0,
       "ai_analysis": {
         "health": "調整中",
-        "comment": "調整項目のSBCと無形資産償却はいずれも恒常的に発生する費用（SBCは継続的な報酬コスト、無形資産償却は買収後複数年続く定期費用）であり、一過性とは言えません。市場がGAAP EPS（2.17）で判断する場合、非現金費用を除いた真の収益力・キャッシュ生成能力が見えにくくなり、銘柄の実力を過小評価している可能性があります。ただしSBCの株式希薄化効果などを考慮すると、Adjusted EPS（2.32）を過信すれば過大評価リスクも存在します。投資家は調整の持続性とFCFへの影響を注視し、両EPSをバランスよく評価すべきです。",
+        "comment": "調整項目の株式報酬費用と無形資産償却費はいずれも恒常的に発生する非現金項目であり、一過性とは判断しにくい。市場がGAAP EPS（2.17）で企業を評価する場合、これらを加算還元したAdjusted EPS（2.32）の実力を十分に反映できず、持続的な収益力・キャッシュ生成力を過小評価する可能性がある。ただしSBCは株主希薄化の実質コストを伴うため、調整依存の評価は過大評価リスクも孕む。投資家は調整の持続性、フリーキャッシュフロー、希薄化後EPSに特に注目すべき。",
         "sources": [
           {
             "item": "sbc",
-            "snippet": "株式報酬費用は非現金費用だが、企業が継続的に付与する恒常的な報酬コストであり毎期発生する",
+            "snippet": "株式報酬費用は毎期発生する恒常的な非現金費用であり、株主希薄化を伴う実質コスト。調整により持続的利益を過大に見せる可能性が高い。",
             "confidence": 0.2
           },
           {
             "item": "amortization_intangibles",
-            "snippet": "買収関連無形資産の償却は買収後も複数年にわたって発生する定期的な非現金費用であり恒常的",
+            "snippet": "買収関連無形資産の償却費は継続的に発生する非現金項目で、恒常的な性質を持つ。一過性調整としての妥当性は低い。",
             "confidence": 0.2
           }
         ]
@@ -1274,10 +1274,10 @@
       "pretax_income": 197069000.0
     },
     {
-      "gaap_eps": 0.696944706033133,
-      "adjusted_eps": 0.768620435328949,
-      "gaap_net_income": 125073000.0,
-      "adjusted_net_income": 137935854.70369786,
+      "gaap_eps": 0.696955850639979,
+      "adjusted_eps": 0.7686319443432895,
+      "gaap_net_income": 125075000.0,
+      "adjusted_net_income": 137937920.0999024,
       "diluted_shares_used": 179459000.0,
       "adjustments": [
         {
@@ -1290,8 +1290,8 @@
           "reason": "非現金費用",
           "extracted_from": "us-gaap:ShareBasedCompensation",
           "category": "株式報酬関連",
-          "net_amount": 6189639.240471815,
-          "tax_rate_applied": 0.31794608920420775
+          "net_amount": 6189670.709296049,
+          "tax_rate_applied": 0.3179426215651738
         },
         {
           "item_id": "amortization_intangibles",
@@ -1303,11 +1303,11 @@
           "reason": "買収関連無形資産の償却",
           "extracted_from": "us-gaap:AmortizationOfIntangibleAssets",
           "category": "買収・統合関連",
-          "net_amount": 6673215.4632260315,
-          "tax_rate_applied": 0.31794608920420775
+          "net_amount": 6673249.39060634,
+          "tax_rate_applied": 0.3179426215651738
         }
       ],
-      "net_adjustment_total": 12862854.703697845,
+      "net_adjustment_total": 12862920.099902388,
       "filing_date": "2019-12-31",
       "form": "10-K",
       "sector": "Technology",
@@ -1317,7 +1317,7 @@
       "fiscal_year": 2019,
       "quarter": 4,
       "tax_expense": 58304000.0,
-      "pretax_income": 183377000.0
+      "pretax_income": 183379000.0
     },
     {
       "gaap_eps": 0.7527120015069753,

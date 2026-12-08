@@ -1,6 +1,6 @@
 {
   "ticker": "CSGP",
-  "last_updated": "2026-12-06T19:41:50.639671",
+  "last_updated": "2026-12-08T09:19:19.883498",
   "quarters": [
     {
       "gaap_eps": 0.1841254043294352,
@@ -74,27 +74,27 @@
       "tax_expense": 10000000.0,
       "pretax_income": 84000000.0,
       "ai_analysis": {
-        "health": "過大調整",
-        "comment": "調整項目の大部分を占めるSBCと無形資産償却は毎期発生する恒常的コストであり、これらをadd_backすることでAdjusted EPSがGAAPの2倍超となっているため調整は過大と判断。市場がGAAP EPSで判断する場合、非現金費用を控除した企業の実力が見えにくくなり、過小評価のリスクがある。ただし恒常的項目を除外したAdjusted EPSを過信すると将来的に過大評価・失望リスクも生じる。投資家はSBCの希薄化効果や買収の経済的合理性を別途検証すべき。",
+        "health": "調整大",
+        "comment": "調整項目の多くに恒常的なSBCと無形資産償却が含まれており、これらは毎期発生する性質の費用です。一方M&A統合費用と異常貸倒引当は一過性と判断できます。GAAP EPS 0.184に対しAdjusted EPS 0.401と2倍以上に上方修正されており、市場がGAAPベースで評価する場合、非現金・買収関連費用の影響で企業の実力（キャッシュ生成力）が過小評価されている可能性があります。ただし恒常的項目の調整依存が高いため過大評価リスクもあり、投資家はSBCの今後の推移と調整の持続可能性を慎重に検証する必要があります。",
         "sources": [
           {
             "item": "sbc",
-            "snippet": "毎期発生する株式報酬費用であり、非現金だが恒常的な運用コストである。",
+            "snippet": "非現金費用だが毎期発生する恒常的な株式報酬費用",
             "confidence": 0.2
           },
           {
             "item": "amortization_intangibles",
-            "snippet": "買収関連無形資産の償却は継続的に発生する非現金費用で、恒常的性格が強い。",
+            "snippet": "買収関連無形資産の継続的な償却費",
             "confidence": 0.2
           },
           {
             "item": "ma_integration",
-            "snippet": "一過性の買収統合コストであり、M&A完了後の臨時費用。",
+            "snippet": "一過性の買収統合コスト",
             "confidence": 0.8
           },
           {
             "item": "loan_loss_provision_abnormal",
-            "snippet": "マクロ変動による異常な貸倒引当金繰入で一時的な影響。",
+            "snippet": "マクロ変動による一時的な異常貸倒引当金",
             "confidence": 0.75
           }
         ]
@@ -317,10 +317,10 @@
       "pretax_income": 69500000.0
     },
     {
-      "gaap_eps": -0.07358894974994046,
-      "adjusted_eps": 0.15375120437950524,
-      "gaap_net_income": -30900000.0,
-      "adjusted_net_income": 64560130.71895425,
+      "gaap_eps": -0.07382710169087878,
+      "adjusted_eps": 0.15375296395622146,
+      "gaap_net_income": -31000000.0,
+      "adjusted_net_income": 64560869.56521739,
       "diluted_shares_used": 419900000.0,
       "adjustments": [
         {
@@ -333,8 +333,8 @@
           "reason": "非現金費用",
           "extracted_from": "us-gaap:ShareBasedCompensation",
           "category": "株式報酬関連",
-          "net_amount": 47662745.09803922,
-          "tax_rate_applied": 0.32679738562091504
+          "net_amount": 47713043.47826087,
+          "tax_rate_applied": 0.32608695652173914
         },
         {
           "item_id": "amortization_intangibles",
@@ -346,8 +346,8 @@
           "reason": "買収関連無形資産の償却",
           "extracted_from": "us-gaap:AmortizationOfIntangibleAssets",
           "category": "買収・統合関連",
-          "net_amount": 21542483.66013072,
-          "tax_rate_applied": 0.32679738562091504
+          "net_amount": 21565217.391304348,
+          "tax_rate_applied": 0.32608695652173914
         },
         {
           "item_id": "ma_integration",
@@ -359,8 +359,8 @@
           "reason": "一過性の買収統合コスト",
           "extracted_from": "us-gaap:BusinessCombinationIntegrationRelatedCosts",
           "category": "買収・統合関連",
-          "net_amount": 20196078.43137255,
-          "tax_rate_applied": 0.32679738562091504
+          "net_amount": 20217391.304347824,
+          "tax_rate_applied": 0.32608695652173914
         },
         {
           "item_id": "loan_loss_provision_abnormal",
@@ -372,11 +372,11 @@
           "reason": "マクロ変動による一時的影響",
           "extracted_from": "us-gaap:ProvisionForDoubtfulAccounts",
           "category": "金融関連",
-          "net_amount": 6058823.529411765,
-          "tax_rate_applied": 0.32679738562091504
+          "net_amount": 6065217.391304348,
+          "tax_rate_applied": 0.32608695652173914
         }
       ],
-      "net_adjustment_total": 95460130.71895425,
+      "net_adjustment_total": 95560869.56521739,
       "filing_date": "2025-09-30",
       "form": "10-Q",
       "sector": "不動産 (REITs)",
@@ -386,13 +386,13 @@
       "fiscal_year": 2025,
       "quarter": 3,
       "tax_expense": -15000000.0,
-      "pretax_income": -45900000.0
+      "pretax_income": -46000000.0
     },
     {
-      "gaap_eps": 0.014612302616073533,
-      "adjusted_eps": 0.18236860711760547,
-      "gaap_net_income": 6200000.0,
-      "adjusted_net_income": 77379000.0,
+      "gaap_eps": 0.014140938015555032,
+      "adjusted_eps": 0.18189724251708697,
+      "gaap_net_income": 6000000.0,
+      "adjusted_net_income": 77179000.0,
       "diluted_shares_used": 424300000.0,
       "adjustments": [
         {
@@ -458,13 +458,13 @@
       "fiscal_year": 2025,
       "quarter": 2,
       "tax_expense": 16000000.0,
-      "pretax_income": 22200000.0
+      "pretax_income": 22000000.0
     },
     {
-      "gaap_eps": -0.036053593179049936,
-      "adjusted_eps": 0.11598051157125457,
-      "gaap_net_income": -14800000.0,
-      "adjusted_net_income": 47610000.0,
+      "gaap_eps": -0.03654080389768575,
+      "adjusted_eps": 0.11549330085261876,
+      "gaap_net_income": -15000000.0,
+      "adjusted_net_income": 47410000.0,
       "diluted_shares_used": 410500000.0,
       "adjustments": [
         {
@@ -530,7 +530,7 @@
       "fiscal_year": 2025,
       "quarter": 1,
       "tax_expense": 8000000.0,
-      "pretax_income": -6800000.0
+      "pretax_income": -7000000.0
     },
     {
       "gaap_eps": 0.14664051005394801,
@@ -828,10 +828,10 @@
       "pretax_income": 223075000.0
     },
     {
-      "gaap_eps": 0.2224312377210216,
-      "adjusted_eps": 0.3033453685137551,
-      "gaap_net_income": 90574000.0,
-      "adjusted_net_income": 123522234.05880107,
+      "gaap_eps": 0.2224950884086444,
+      "adjusted_eps": 0.30341498259543975,
+      "gaap_net_income": 90600000.0,
+      "adjusted_net_income": 123550580.91286308,
       "diluted_shares_used": 407200000.0,
       "adjustments": [
         {
@@ -844,8 +844,8 @@
           "reason": "非現金費用",
           "extracted_from": "us-gaap:ShareBasedCompensation",
           "category": "株式報酬関連",
-          "net_amount": 16463967.544864453,
-          "tax_rate_applied": 0.24818633066055745
+          "net_amount": 16465140.248962656,
+          "tax_rate_applied": 0.24813278008298756
         },
         {
           "item_id": "amortization_intangibles",
@@ -857,8 +857,8 @@
           "reason": "買収関連無形資産の償却",
           "extracted_from": "us-gaap:AmortizationOfIntangibleAssets",
           "category": "買収・統合関連",
-          "net_amount": 7668499.427262315,
-          "tax_rate_applied": 0.24818633066055745
+          "net_amount": 7669045.643153527,
+          "tax_rate_applied": 0.24813278008298756
         },
         {
           "item_id": "loan_loss_provision_abnormal",
@@ -870,11 +870,11 @@
           "reason": "マクロ変動による一時的影響",
           "extracted_from": "us-gaap:ProvisionForDoubtfulAccounts",
           "category": "金融関連",
-          "net_amount": 8815767.086674305,
-          "tax_rate_applied": 0.24818633066055745
+          "net_amount": 8816395.020746889,
+          "tax_rate_applied": 0.24813278008298756
         }
       ],
-      "net_adjustment_total": 32948234.05880107,
+      "net_adjustment_total": 32950580.91286307,
       "filing_date": "2023-09-30",
       "form": "10-Q",
       "sector": "不動産 (REITs)",
@@ -884,13 +884,13 @@
       "fiscal_year": 2023,
       "quarter": 3,
       "tax_expense": 29900000.0,
-      "pretax_income": 120474000.0
+      "pretax_income": 120500000.0
     },
     {
-      "gaap_eps": 0.24716006884681582,
-      "adjusted_eps": 0.32510694088573455,
-      "gaap_net_income": 100520000.0,
-      "adjusted_net_income": 132220992.85822824,
+      "gaap_eps": 0.247110892549791,
+      "adjusted_eps": 0.3250540995319283,
+      "gaap_net_income": 100500000.0,
+      "adjusted_net_income": 132199502.27963525,
       "diluted_shares_used": 406700000.0,
       "adjustments": [
         {
@@ -903,8 +903,8 @@
           "reason": "非現金費用",
           "extracted_from": "us-gaap:ShareBasedCompensation",
           "category": "株式報酬関連",
-          "net_amount": 16703182.79896672,
-          "tax_rate_applied": 0.2362862786810515
+          "net_amount": 16702397.416413372,
+          "tax_rate_applied": 0.23632218844984804
         },
         {
           "item_id": "amortization_intangibles",
@@ -916,8 +916,8 @@
           "reason": "買収関連無形資産の償却",
           "extracted_from": "us-gaap:AmortizationOfIntangibleAssets",
           "category": "買収・統合関連",
-          "net_amount": 7942622.701717064,
-          "tax_rate_applied": 0.2362862786810515
+          "net_amount": 7942249.24012158,
+          "tax_rate_applied": 0.23632218844984804
         },
         {
           "item_id": "loan_loss_provision_abnormal",
@@ -929,11 +929,11 @@
           "reason": "マクロ変動による一時的影響",
           "extracted_from": "us-gaap:ProvisionForDoubtfulAccounts",
           "category": "金融関連",
-          "net_amount": 7055187.357544445,
-          "tax_rate_applied": 0.2362862786810515
+          "net_amount": 7054855.623100303,
+          "tax_rate_applied": 0.23632218844984804
         }
       ],
-      "net_adjustment_total": 31700992.85822823,
+      "net_adjustment_total": 31699502.279635254,
       "filing_date": "2023-06-30",
       "form": "10-Q",
       "sector": "不動産 (REITs)",
@@ -943,13 +943,13 @@
       "fiscal_year": 2023,
       "quarter": 2,
       "tax_expense": 31100000.0,
-      "pretax_income": 131620000.0
+      "pretax_income": 131600000.0
     },
     {
-      "gaap_eps": 0.21450270802560314,
-      "adjusted_eps": 0.27959237108449364,
-      "gaap_net_income": 87131000.0,
-      "adjusted_net_income": 113570421.13452132,
+      "gaap_eps": 0.21442639094042343,
+      "adjusted_eps": 0.2795102396093568,
+      "gaap_net_income": 87100000.0,
+      "adjusted_net_income": 113537059.32932073,
       "diluted_shares_used": 406200000.0,
       "adjustments": [
         {
@@ -962,8 +962,8 @@
           "reason": "非現金費用",
           "extracted_from": "us-gaap:ShareBasedCompensation",
           "category": "株式報酬関連",
-          "net_amount": 14979842.002561657,
-          "tax_rate_applied": 0.2510078998719172
+          "net_amount": 14978503.869303526,
+          "tax_rate_applied": 0.2510748065348237
         },
         {
           "item_id": "amortization_intangibles",
@@ -975,8 +975,8 @@
           "reason": "買収関連無形資産の償却",
           "extracted_from": "us-gaap:AmortizationOfIntangibleAssets",
           "category": "買収・統合関連",
-          "net_amount": 7939316.261357678,
-          "tax_rate_applied": 0.2510078998719172
+          "net_amount": 7938607.050730868,
+          "tax_rate_applied": 0.2510748065348237
         },
         {
           "item_id": "loan_loss_provision_abnormal",
@@ -988,11 +988,11 @@
           "reason": "マクロ変動による一時的影響",
           "extracted_from": "us-gaap:ProvisionForDoubtfulAccounts",
           "category": "金融関連",
-          "net_amount": 3520262.8706019893,
-          "tax_rate_applied": 0.2510078998719172
+          "net_amount": 3519948.4092863286,
+          "tax_rate_applied": 0.2510748065348237
         }
       ],
-      "net_adjustment_total": 26439421.134521324,
+      "net_adjustment_total": 26437059.32932072,
       "filing_date": "2023-03-31",
       "form": "10-Q",
       "sector": "不動産 (REITs)",
@@ -1002,7 +1002,7 @@
       "fiscal_year": 2023,
       "quarter": 1,
       "tax_expense": 29200000.0,
-      "pretax_income": 116331000.0
+      "pretax_income": 116300000.0
     },
     {
       "gaap_eps": 0.31264957264957266,

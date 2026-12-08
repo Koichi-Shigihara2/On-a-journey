@@ -1,6 +1,6 @@
 {
   "ticker": "AMD",
-  "last_updated": "2026-12-06T19:41:01.586372",
+  "last_updated": "2026-12-08T09:18:29.743662",
   "quarters": [
     {
       "gaap_eps": 1.4617700180614088,
@@ -48,17 +48,17 @@
       "tax_expense": -555000000.0,
       "pretax_income": 1873000000.0,
       "ai_analysis": {
-        "health": "過大調整",
-        "comment": "調整項目のSBCと無形資産償却費はいずれも恒常的なコスト（SBCは継続的な報酬コスト、無形資産償却は買収後の定期償却）であり一過性ではないため、Adjusted EPSがGAAPを大幅に上回る調整は実力を過大に見せている可能性が高い。市場がGAAP EPSで判断する場合、非現金費用により真のキャッシュ生成力が見えにくくなり過小評価のリスクがあるが、SBCによる株式希薄化や買収の経済性を考慮すると過大評価リスクも無視できない。投資家は非GAAP依存を避け、希薄化後株数や継続的キャッシュフローを別途検証すべき。",
+        "health": "調整大",
+        "comment": "SBCと無形資産償却の2項目はともに恒常的な非現金費用であり、調整によりEPSが約30%押し上げられている。市場がGAAP EPSのみで判断する場合、AMDの現金創出力や事業実力を過小評価する可能性が高い。ただしSBCは株主希薄化を伴う恒常コスト、無形資産償却も過去買収の継続的影響であるため、Adjusted EPSを過信すると過大評価リスクもある。投資家は非GAAPに加え、希薄化後株式数や償却スケジュールも注視すべき。",
         "sources": [
           {
             "item": "sbc",
-            "snippet": "株式報酬費用は非現金費用だが毎期発生する継続的な報酬コストであり恒常的（調整根拠:us-gaap:ShareBasedCompensation）",
+            "snippet": "株式報酬費用は非現金費用として毎期発生する恒常的コストであり、調整でadd_backされている（us-gaap:ShareBasedCompensation）。",
             "confidence": 0.2
           },
           {
             "item": "amortization_intangibles",
-            "snippet": "無形資産償却費は買収関連の定期的な非現金償却で恒常的（調整根拠:us-gaap:AmortizationOfIntangibleAssets）",
+            "snippet": "買収関連無形資産の償却は定期的に発生する非現金費用で一過性ではなく、調整でadd_back（us-gaap:AmortizationOfIntangibleAssets）。",
             "confidence": 0.2
           }
         ]

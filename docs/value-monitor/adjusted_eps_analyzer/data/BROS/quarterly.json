@@ -1,6 +1,6 @@
 {
   "ticker": "BROS",
-  "last_updated": "2026-12-06T19:44:15.313107",
+  "last_updated": "2026-12-08T09:22:39.491763",
   "quarters": [
     {
       "gaap_eps": 0.19653635166234856,
@@ -36,11 +36,11 @@
       "pretax_income": 35964000.0,
       "ai_analysis": {
         "health": "調整大",
-        "comment": "調整項目は株式報酬費用(SBC)であり、恒常的に発生する報酬コスト(非現金だが株主希薄化を伴う)のため一過性とは判断しにくい。市場がGAAP EPS(0.1965)で評価する場合、非現金費用を控除した保守的な数字に依存し企業の実力(調整後0.2345)が十分に見えにくくなる可能性があり、過小評価リスクが存在する。ただしSBCは毎期発生する性質上、調整を過信すると実態より楽観視した過大評価リスクもある。投資家はSBCの継続性・規模と将来の希薄化影響を注視すべき。",
+        "comment": "調整項目は株式報酬費用(SBC)で、恒常的に発生する非現金コストです。一過性ではなく毎期計上されるため、GAAP EPSは企業の実力を過小評価しがちですが、SBCは株主希薄化を伴う実質的な費用である点に留意が必要です。市場がGAAPベースで評価する場合に実力が見えにくくなる可能性がありますが、Adjusted EPSを過信すると過大評価リスクもあります。投資家はSBCの将来推移と株式希薄化効果を注視すべきです。",
         "sources": [
           {
             "item": "sbc",
-            "snippet": "非現金費用としてadd_backされた株式報酬費用。category:株式報酬関連で毎期発生する恒常的コストの可能性が高い。",
+            "snippet": "株式報酬費用は非現金費用としてadd_backされているが、従業員インセンティブとして恒常的に発生する運用コストであり一過性ではない。",
             "confidence": 0.2
           }
         ]
@@ -648,10 +648,10 @@
       "pretax_income": -5161000.0
     },
     {
-      "gaap_eps": -0.13465899180184895,
-      "adjusted_eps": 0.037115772855686464,
-      "gaap_net_income": -6176000.0,
-      "adjusted_net_income": 1702277.8062532041,
+      "gaap_eps": -0.034929356357927786,
+      "adjusted_eps": 0.13654391243676958,
+      "gaap_net_income": -1602000.0,
+      "adjusted_net_income": 6262450.0,
       "diluted_shares_used": 45864000.0,
       "adjustments": [
         {
@@ -664,11 +664,11 @@
           "reason": "非現金費用",
           "extracted_from": "us-gaap:ShareBasedCompensation",
           "category": "株式報酬関連",
-          "net_amount": 7878277.806253204,
-          "tax_rate_applied": 0.20861096873398258
+          "net_amount": 7864450.0,
+          "tax_rate_applied": 0.21
         }
       ],
-      "net_adjustment_total": 7878277.806253204,
+      "net_adjustment_total": 7864450.0,
       "filing_date": "2021-12-31",
       "form": "10-K",
       "sector": "一般消費財 / 製造 / EV",
@@ -678,13 +678,13 @@
       "fiscal_year": 2021,
       "quarter": 4,
       "tax_expense": -1628000.0,
-      "pretax_income": -7804000.0
+      "pretax_income": -3230000.0
     },
     {
-      "gaap_eps": -0.1470954220970594,
-      "adjusted_eps": 2.142056445432122,
-      "gaap_net_income": -6738000.0,
-      "adjusted_net_income": 98121179.59590921,
+      "gaap_eps": -0.24181893597048487,
+      "adjusted_eps": 2.2000298146535444,
+      "gaap_net_income": -11077000.0,
+      "adjusted_net_income": 100776765.71983491,
       "diluted_shares_used": 45807000.0,
       "adjustments": [
         {
@@ -697,11 +697,11 @@
           "reason": "非現金費用",
           "extracted_from": "us-gaap:ShareBasedCompensation",
           "category": "株式報酬関連",
-          "net_amount": 104859179.59590921,
-          "tax_rate_applied": 0.15964080818159143
+          "net_amount": 111853765.71983491,
+          "tax_rate_applied": 0.10358501254349761
         }
       ],
-      "net_adjustment_total": 104859179.59590921,
+      "net_adjustment_total": 111853765.71983491,
       "filing_date": "2021-09-30",
       "form": "10-Q",
       "sector": "一般消費財 / 製造 / EV",
@@ -711,7 +711,7 @@
       "fiscal_year": 2021,
       "quarter": 3,
       "tax_expense": -1280000.0,
-      "pretax_income": -8018000.0
+      "pretax_income": -12357000.0
     },
     {
       "gaap_eps": 0.0,

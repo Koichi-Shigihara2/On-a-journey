@@ -1,6 +1,6 @@
 {
   "ticker": "BSY",
-  "last_updated": "2026-12-06T19:41:18.514659",
+  "last_updated": "2026-12-08T09:18:49.851570",
   "quarters": [
     {
       "gaap_eps": 0.28308286974721736,
@@ -49,16 +49,16 @@
       "pretax_income": 115433000.0,
       "ai_analysis": {
         "health": "調整中",
-        "comment": "調整項目は株式報酬費用(SBC)と無形資産償却費であり、両者とも恒常的に発生する非現金項目です。SBCは人材確保のための継続コスト、無形資産償却は買収に伴う定期的な償却であり一過性とは言えません。市場がGAAP EPS(0.283)で評価する場合、非現金費用の影響で企業の実力(調整後EPS 0.357に見られるキャッシュ生成力)が過小評価される可能性があります。投資家はこれら調整の持続可能性を注視すべきであり、過小評価リスクはある一方、恒常的項目の加算が実態を過大に映すリスクも存在します。",
+        "comment": "調整項目はSBCと無形資産償却費で、どちらも毎期発生する恒常的な非現金項目です。市場がGAAP EPSで判断する場合、これらを控除した保守的な数値により企業の実力（特にソフトウェア企業のコア収益力）が見えにくくなり、過小評価の可能性があります。ただしSBCは株式希薄化という実質コストを伴い、無形資産償却も買収の経済効果を反映するため、調整EPS relianceは過大評価リスクを伴います。投資家はフリーキャッシュフロー、希薄化影響、買収ROIに注目すべきです。",
         "sources": [
           {
             "item": "sbc",
-            "snippet": "非現金費用。毎期発生するSBCは恒常的な運用コストの可能性が高い",
+            "snippet": "株式報酬費用は非現金費用だが、毎期継続して発生する恒常的なコスト（従業員インセンティブとして実質負担あり）",
             "confidence": 0.2
           },
           {
             "item": "amortization_intangibles",
-            "snippet": "買収関連無形資産の償却。定期的に発生する非現金費用であり恒常的",
+            "snippet": "無形資産償却費は買収関連で発生するが、償却期間を通じて毎期発生する恒常的な項目",
             "confidence": 0.2
           }
         ]
@@ -1011,10 +1011,10 @@
       "pretax_income": 37956000.0
     },
     {
-      "gaap_eps": -0.16265007010374416,
-      "adjusted_eps": -0.1017972902465429,
-      "gaap_net_income": -50128000.0,
-      "adjusted_net_income": -31373454.44870629,
+      "gaap_eps": -0.15581674246971755,
+      "adjusted_eps": -0.09533766911912141,
+      "gaap_net_income": -48022000.0,
+      "adjusted_net_income": -29382629.06714422,
       "diluted_shares_used": 308195379.0,
       "adjustments": [
         {
@@ -1027,8 +1027,8 @@
           "reason": "非現金費用",
           "extracted_from": "us-gaap:ShareBasedCompensation",
           "category": "株式報酬関連",
-          "net_amount": 10889650.13413742,
-          "tax_rate_applied": 0.11141165776112454
+          "net_amount": 10822775.077330977,
+          "tax_rate_applied": 0.11686861874084238
         },
         {
           "item_id": "amortization_intangibles",
@@ -1040,8 +1040,8 @@
           "reason": "買収関連無形資産の償却",
           "extracted_from": "us-gaap:AmortizationOfIntangibleAssets",
           "category": "買収・統合関連",
-          "net_amount": 7709392.457264484,
-          "tax_rate_applied": 0.11141165776112454
+          "net_amount": 7662047.863804451,
+          "tax_rate_applied": 0.11686861874084238
         },
         {
           "item_id": "loan_loss_provision_abnormal",
@@ -1053,11 +1053,11 @@
           "reason": "マクロ変動による一時的影響",
           "extracted_from": "us-gaap:ProvisionForDoubtfulAccounts",
           "category": "金融関連",
-          "net_amount": 155502.9598918032,
-          "tax_rate_applied": 0.11141165776112454
+          "net_amount": 154547.99172035258,
+          "tax_rate_applied": 0.11686861874084238
         }
       ],
-      "net_adjustment_total": 18754545.55129371,
+      "net_adjustment_total": 18639370.93285578,
       "filing_date": "2021-09-30",
       "form": "10-Q",
       "sector": "Technology",
@@ -1067,13 +1067,13 @@
       "fiscal_year": 2021,
       "quarter": 3,
       "tax_expense": 5025000.0,
-      "pretax_income": -45103000.0
+      "pretax_income": -42997000.0
     },
     {
-      "gaap_eps": 0.13840688150508876,
-      "adjusted_eps": 0.17692106948633812,
-      "gaap_net_income": 44910000.0,
-      "adjusted_net_income": 57407010.0,
+      "gaap_eps": 0.14061658388850334,
+      "adjusted_eps": 0.1791307718697527,
+      "gaap_net_income": 45627000.0,
+      "adjusted_net_income": 58124010.0,
       "diluted_shares_used": 324478086.0,
       "adjustments": [
         {
@@ -1126,7 +1126,7 @@
       "fiscal_year": 2021,
       "quarter": 2,
       "tax_expense": -20473000.0,
-      "pretax_income": 24437000.0
+      "pretax_income": 25154000.0
     },
     {
       "gaap_eps": 0.17718217734032532,

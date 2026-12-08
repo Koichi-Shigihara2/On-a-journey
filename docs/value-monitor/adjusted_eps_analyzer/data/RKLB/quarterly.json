@@ -1,6 +1,6 @@
 {
   "ticker": "RKLB",
-  "last_updated": "2026-12-06T19:42:51.144423",
+  "last_updated": "2026-12-08T09:20:41.993806",
   "quarters": [
     {
       "gaap_eps": -0.12215458556788208,
@@ -36,11 +36,11 @@
       "pretax_income": -76174000.0,
       "ai_analysis": {
         "health": "調整小",
-        "comment": "調整項目は一過性の在庫評価損としてadd_backされており、恒常的コストではなく一時的な性質が強い。GAAP EPSは-0.122とAdjusted EPS(-0.120)より悪化しており、市場がGAAPベースで判断する場合に企業の実力(調整後業績)が過小評価される可能性がある。在庫評価損の規模は小さく過大調整リスクは低いものの、ロケット製造企業ではサプライチェーン関連の変動が今後も発生しうるため、投資家は在庫管理の継続性と複数期の調整傾向を注視すべき。過小評価の機会がある一方で、調整が繰り返されれば実力の見誤りリスクも生じる。",
+        "comment": "調整項目は一過性の在庫評価損とされ、GAAP EPSに一時的損失が反映されているため、市場がGAAPベースで判断する場合に企業の実力（実質的な損失幅の小ささ）がやや見えにくくなり、過小評価のリスクが生じる。ただし調整額は小さくEPS影響は0.002程度に留まるため、重大な歪みとは言えない。投資家は今後同様の在庫評価損が繰り返されないかを注視すべきであり、恒常化すれば調整の信頼性が低下し過大評価リスクに転じる可能性がある。",
         "sources": [
           {
             "item": "inventory_writeoff",
-            "snippet": "一過性の在庫評価損としてadd_back。extracted_from: us-gaap:InventoryWriteDown、category: 在庫・サプライチェーン関連",
+            "snippet": "一過性の在庫評価損。us-gaap:InventoryWriteDownから抽出され、add_back処理により非経常的損失として調整。",
             "confidence": 0.65
           }
         ]
@@ -389,12 +389,19 @@
       "pretax_income": -22321000.0
     },
     {
-      "gaap_eps": -0.0225428902866186,
-      "adjusted_eps": -0.11336300386381037,
-      "gaap_net_income": -4731643.0,
-      "adjusted_net_income": -23794343.0,
+      "gaap_eps": 0.015226651156064194,
+      "adjusted_eps": -0.11786218865911303,
+      "gaap_net_income": 3196000.0,
+      "adjusted_net_income": -24738700.0,
       "diluted_shares_used": 209895135.0,
       "adjustments": [
+        {
+          "item_id": "tax_one_time_dta",
+          "item_name": "DTA認識（繰延税金資産）除外",
+          "amount": -8872000.0,
+          "net_amount": -8872000.0,
+          "note": "tax_expense=-7,520,000, median_normal_tax=1,352,000"
+        },
         {
           "item_id": "warrant_fv_change",
           "item_name": "ワラント公正価値変動損益",
@@ -409,7 +416,7 @@
           "tax_rate_applied": 0.21
         }
       ],
-      "net_adjustment_total": -19062700.0,
+      "net_adjustment_total": -27934700.0,
       "filing_date": "2021-12-31",
       "form": "10-K",
       "sector": "宇宙・航空",
@@ -419,7 +426,7 @@
       "fiscal_year": 2021,
       "quarter": 4,
       "tax_expense": -7520000.0,
-      "pretax_income": -12251643.0,
+      "pretax_income": -4324000.0,
       "special_flags": [
         "FAIR_VALUE_ADJUSTED"
       ],
@@ -473,10 +480,10 @@
       }
     },
     {
-      "gaap_eps": -0.013412858403079916,
-      "adjusted_eps": 0.011079202851996888,
-      "gaap_net_income": -1059094.0,
-      "adjusted_net_income": 874826.0,
+      "gaap_eps": -0.21105330148912826,
+      "adjusted_eps": -0.18656124023405146,
+      "gaap_net_income": -16665000.0,
+      "adjusted_net_income": -14731080.0,
       "diluted_shares_used": 78961096.0,
       "adjustments": [
         {
@@ -503,22 +510,22 @@
       "fiscal_year": 2021,
       "quarter": 2,
       "tax_expense": 440000.0,
-      "pretax_income": -619094.0,
+      "pretax_income": -16225000.0,
       "special_flags": [
         "FAIR_VALUE_ADJUSTED"
       ],
       "special_notes": {
         "fair_value_auto_detect": {
           "flag": "FAIR_VALUE_ADJUSTED",
-          "note": "公正価値変動（非現金・非経常）が純利益の30%以上を占めると判定されました。GAAP EPSは経済実態を反映していない可能性があります。Adj EPSは以下の項目を除外して再計算しています: ワラント公正価値変動損益"
+          "note": "同じ会計年度のほかの四半期で公正価値変動（非現金・非経常）を調整したため、この四半期の同じ項目も除外して再計算しています（年度内でそろえる）: ワラント公正価値変動損益"
         }
       }
     },
     {
-      "gaap_eps": -0.31240864535925583,
-      "adjusted_eps": -0.2806682282681372,
-      "gaap_net_income": -23560263.0,
-      "adjusted_net_income": -21166563.0,
+      "gaap_eps": -0.21059502203331523,
+      "adjusted_eps": -0.17885460494219657,
+      "gaap_net_income": -15882000.0,
+      "adjusted_net_income": -13488300.0,
       "diluted_shares_used": 75414888.0,
       "adjustments": [
         {
@@ -545,7 +552,7 @@
       "fiscal_year": 2021,
       "quarter": 1,
       "tax_expense": 264000.0,
-      "pretax_income": -23296263.0,
+      "pretax_income": -15618000.0,
       "special_flags": [
         "FAIR_VALUE_ADJUSTED"
       ],
@@ -557,10 +564,10 @@
       }
     },
     {
-      "gaap_eps": -0.2512368645299851,
-      "adjusted_eps": -0.2512368645299851,
-      "gaap_net_income": -18947000.0,
-      "adjusted_net_income": -18947000.0,
+      "gaap_eps": -0.16337958361749474,
+      "adjusted_eps": -0.16337958361749474,
+      "gaap_net_income": -12321253.0,
+      "adjusted_net_income": -12321253.0,
       "diluted_shares_used": 75414888.0,
       "adjustments": [],
       "net_adjustment_total": 0.0,
@@ -573,7 +580,8 @@
       "fiscal_year": 2020,
       "quarter": 4,
       "tax_expense": 467000.0,
-      "pretax_income": -18480000.0
+      "pretax_income": -11854253.0,
+      "val_suspect": "known_error"
     },
     {
       "gaap_eps": -0.16714206351403718,

@@ -1,6 +1,6 @@
 {
   "ticker": "RMBS",
-  "last_updated": "2026-12-06T19:44:43.865222",
+  "last_updated": "2026-12-08T09:23:19.926372",
   "quarters": [
     {
       "gaap_eps": 0.6854156708460492,
@@ -61,22 +61,22 @@
       "tax_expense": 15970000.0,
       "pretax_income": 90535000.0,
       "ai_analysis": {
-        "health": "調整中",
-        "comment": "調整項目の主力であるSBC（株式報酬費用）は恒常的な非現金コストであり、無形資産償却も継続的に発生する一方、リストラ費用は一過性。市場がGAAP EPS（0.685）を基準に判断する場合、非現金項目の控除により企業の実力（特にキャッシュ生成力）が過小評価される可能性がある。ただしSBC追加は希薄化効果を無視するためAdjusted EPS（0.826）が実力を過大に見せているリスクもあり、投資家はSBCの継続性・水準とバランスシートへの影響を注視すべき。全体として過小評価の可能性はあるが、調整の質に注意が必要。",
+        "health": "調整大",
+        "comment": "調整項目のうちSBCと無形資産償却は恒常的な非現金費用であり、リストラ費用のみ一過性と判断される。市場がGAAP EPS（0.685）を基準に評価する場合、これらの加算調整により企業の実力（Adjusted EPS 0.826）が過小評価される可能性がある。特に非現金項目の影響でキャッシュ生成力が見えにくくなっており、過小評価リスクが高い。ただしSBCは実質的な報酬コストのため調整の程度に留意すべきで、過大評価のリスクも一部存在する。",
         "sources": [
           {
             "item": "sbc",
-            "snippet": "株式報酬費用は非現金費用だがテック企業では毎期発生する恒常的な運用コストであり、調整の正当性は中程度。",
+            "snippet": "恒常的な株式報酬費用として毎期発生する非現金コストであり、調整の正当性は中程度。",
             "confidence": 0.2
           },
           {
             "item": "amortization_intangibles",
-            "snippet": "無形資産償却費は買収に伴う継続的な非現金費用で、毎期見込まれる恒常的性格が強い。",
+            "snippet": "買収関連無形資産の定期的な償却費で、恒常的な非現金項目に該当する。",
             "confidence": 0.2
           },
           {
             "item": "restructuring",
-            "snippet": "リストラ費用は一過性の事業再編コストであり、調整対象として妥当性が高い。",
+            "snippet": "一過性の事業再編費用であり、非経常的とみなせる。",
             "confidence": 0.8
           }
         ]
@@ -1424,10 +1424,10 @@
       "pretax_income": -3116000.0
     },
     {
-      "gaap_eps": -0.10653928338071944,
-      "adjusted_eps": -0.04379885390885507,
-      "gaap_net_income": -12066000.0,
-      "adjusted_net_income": -4960395.400593473,
+      "gaap_eps": -0.10644215656842143,
+      "adjusted_eps": -0.04378442853176477,
+      "gaap_net_income": -12055000.0,
+      "adjusted_net_income": -4958761.668936487,
       "diluted_shares_used": 113254000.0,
       "adjustments": [
         {
@@ -1440,8 +1440,8 @@
           "reason": "非現金費用",
           "extracted_from": "us-gaap:ShareBasedCompensation",
           "category": "株式報酬関連",
-          "net_amount": 3132807.863501483,
-          "tax_rate_applied": 0.491839762611276
+          "net_amount": 3128678.3459205152,
+          "tax_rate_applied": 0.4925095951467129
         },
         {
           "item_id": "amortization_intangibles",
@@ -1453,8 +1453,8 @@
           "reason": "買収関連無形資産の償却",
           "extracted_from": "us-gaap:AmortizationOfIntangibleAssets",
           "category": "買収・統合関連",
-          "net_amount": 2319751.483679525,
-          "tax_rate_applied": 0.491839762611276
+          "net_amount": 2316693.6981552555,
+          "tax_rate_applied": 0.4925095951467129
         },
         {
           "item_id": "restructuring",
@@ -1466,11 +1466,11 @@
           "reason": "一過性の事業再編費用",
           "extracted_from": "us-gaap:RestructuringCharges",
           "category": "リストラ・事業再編関連",
-          "net_amount": 1653045.252225519,
-          "tax_rate_applied": 0.491839762611276
+          "net_amount": 1650866.2869877429,
+          "tax_rate_applied": 0.4925095951467129
         }
       ],
-      "net_adjustment_total": 7105604.599406527,
+      "net_adjustment_total": 7096238.331063513,
       "filing_date": "2020-12-31",
       "form": "10-K",
       "sector": "Technology",
@@ -1480,13 +1480,13 @@
       "fiscal_year": 2020,
       "quarter": 4,
       "tax_expense": 3978000.0,
-      "pretax_income": -8088000.0
+      "pretax_income": -8077000.0
     },
     {
-      "gaap_eps": -0.1122658748286889,
-      "adjusted_eps": -0.02227417003474585,
-      "gaap_net_income": -12779000.0,
-      "adjusted_net_income": -2535424.2267150506,
+      "gaap_eps": -0.11189689707277647,
+      "adjusted_eps": -0.02194328108040792,
+      "gaap_net_income": -12737000.0,
+      "adjusted_net_income": -2497759.7988206726,
       "diluted_shares_used": 113828000.0,
       "adjustments": [
         {
@@ -1499,8 +1499,8 @@
           "reason": "非現金費用",
           "extracted_from": "us-gaap:ShareBasedCompensation",
           "category": "株式報酬関連",
-          "net_amount": 6122494.038361846,
-          "tax_rate_applied": 0.10411266632106446
+          "net_amount": 6119902.7055150885,
+          "tax_rate_applied": 0.10449184876864377
         },
         {
           "item_id": "amortization_intangibles",
@@ -1512,11 +1512,11 @@
           "reason": "買収関連無形資産の償却",
           "extracted_from": "us-gaap:AmortizationOfIntangibleAssets",
           "category": "買収・統合関連",
-          "net_amount": 4121081.734923104,
-          "tax_rate_applied": 0.10411266632106446
+          "net_amount": 4119337.4956642385,
+          "tax_rate_applied": 0.10449184876864377
         }
       ],
-      "net_adjustment_total": 10243575.77328495,
+      "net_adjustment_total": 10239240.201179327,
       "filing_date": "2020-09-30",
       "form": "10-Q",
       "sector": "Technology",
@@ -1526,13 +1526,13 @@
       "fiscal_year": 2020,
       "quarter": 3,
       "tax_expense": 1205000.0,
-      "pretax_income": -11574000.0
+      "pretax_income": -11532000.0
     },
     {
-      "gaap_eps": -0.09492656640721304,
-      "adjusted_eps": 0.003131632413976172,
-      "gaap_net_income": -10781000.0,
-      "adjusted_net_income": 355665.7565201018,
+      "gaap_eps": -0.08047758250272954,
+      "adjusted_eps": 0.017306545411730996,
+      "gaap_net_income": -9140000.0,
+      "adjusted_net_income": 1965538.9755011126,
       "diluted_shares_used": 113572000.0,
       "adjustments": [
         {
@@ -1545,8 +1545,8 @@
           "reason": "非現金費用",
           "extracted_from": "us-gaap:ShareBasedCompensation",
           "category": "株式報酬関連",
-          "net_amount": 6605962.432915921,
-          "tax_rate_applied": 0.015064494868656436
+          "net_amount": 6587498.886414254,
+          "tax_rate_applied": 0.017817371937639197
         },
         {
           "item_id": "amortization_intangibles",
@@ -1558,11 +1558,11 @@
           "reason": "買収関連無形資産の償却",
           "extracted_from": "us-gaap:AmortizationOfIntangibleAssets",
           "category": "買収・統合関連",
-          "net_amount": 4530703.3236041805,
-          "tax_rate_applied": 0.015064494868656436
+          "net_amount": 4518040.0890868595,
+          "tax_rate_applied": 0.017817371937639197
         }
       ],
-      "net_adjustment_total": 11136665.756520102,
+      "net_adjustment_total": 11105538.975501113,
       "filing_date": "2020-06-30",
       "form": "10-Q",
       "sector": "Technology",
@@ -1572,13 +1572,13 @@
       "fiscal_year": 2020,
       "quarter": 2,
       "tax_expense": 160000.0,
-      "pretax_income": -10621000.0
+      "pretax_income": -8980000.0
     },
     {
-      "gaap_eps": -0.07070420788790775,
-      "adjusted_eps": 0.017908178214689523,
-      "gaap_net_income": -7983000.0,
-      "adjusted_net_income": 2021958.67768595,
+      "gaap_eps": -0.057914921129779376,
+      "adjusted_eps": 0.027037715984274912,
+      "gaap_net_income": -6539000.0,
+      "adjusted_net_income": 3052747.3986365274,
       "diluted_shares_used": 112907000.0,
       "adjustments": [
         {
@@ -1591,8 +1591,8 @@
           "reason": "非現金費用",
           "extracted_from": "us-gaap:ShareBasedCompensation",
           "category": "株式報酬関連",
-          "net_amount": 5237078.369905956,
-          "tax_rate_applied": 0.13750356226845256
+          "net_amount": 5020783.638320775,
+          "tax_rate_applied": 0.17312522425547183
         },
         {
           "item_id": "amortization_intangibles",
@@ -1604,8 +1604,8 @@
           "reason": "買収関連無形資産の償却",
           "extracted_from": "us-gaap:AmortizationOfIntangibleAssets",
           "category": "買収・統合関連",
-          "net_amount": 4046833.2858364205,
-          "tax_rate_applied": 0.13750356226845256
+          "net_amount": 3879696.4477933263,
+          "tax_rate_applied": 0.17312522425547183
         },
         {
           "item_id": "restructuring",
@@ -1617,11 +1617,11 @@
           "reason": "一過性の事業再編費用",
           "extracted_from": "us-gaap:RestructuringCharges",
           "category": "リストラ・事業再編関連",
-          "net_amount": 721047.0219435736,
-          "tax_rate_applied": 0.13750356226845256
+          "net_amount": 691267.3125224255,
+          "tax_rate_applied": 0.17312522425547183
         }
       ],
-      "net_adjustment_total": 10004958.67768595,
+      "net_adjustment_total": 9591747.398636527,
       "filing_date": "2020-03-31",
       "form": "10-Q",
       "sector": "Technology",
@@ -1631,13 +1631,13 @@
       "fiscal_year": 2020,
       "quarter": 1,
       "tax_expense": 965000.0,
-      "pretax_income": -7018000.0
+      "pretax_income": -5574000.0
     },
     {
-      "gaap_eps": -0.0859141219309947,
-      "adjusted_eps": 0.009279211883044309,
-      "gaap_net_income": -9532000.0,
-      "adjusted_net_income": 1029510.0,
+      "gaap_eps": -0.06197497926956773,
+      "adjusted_eps": 0.033218354544471286,
+      "gaap_net_income": -6876000.0,
+      "adjusted_net_income": 3685510.0,
       "diluted_shares_used": 110948000.0,
       "adjustments": [
         {
@@ -1690,7 +1690,7 @@
       "fiscal_year": 2019,
       "quarter": 4,
       "tax_expense": 3403000.0,
-      "pretax_income": -6129000.0
+      "pretax_income": -3473000.0
     },
     {
       "gaap_eps": -0.15569330278938148,

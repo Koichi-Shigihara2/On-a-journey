@@ -1,6 +1,6 @@
 {
   "ticker": "CRWV",
-  "last_updated": "2026-12-06T19:41:44.499619",
+  "last_updated": "2026-12-08T09:19:18.658520",
   "quarters": [
     {
       "gaap_eps": -1.2683363148479427,
@@ -48,17 +48,17 @@
       "tax_expense": 83000000.0,
       "pretax_income": -626000000.0,
       "ai_analysis": {
-        "health": "調整大",
-        "comment": "調整項目の主なものはSBC（恒常的）と無形資産償却費（恒常的）であり、両者とも非現金だが毎期発生するコストである。市場がGAAP EPS（-1.27）を基準に判断する場合、これらの加算調整により実態のキャッシュフローや事業基盤が見えにくくなり、企業の実力を過小評価するリスクが高い。ただしSBCは株式希薄化を伴う実質コストのため、調整EPS（-1.00）に過度に依拠すると過大評価のリスクもある。投資家は希薄化後株式数や継続的なSBC発生額を注視すべき。",
+        "health": "過大調整",
+        "comment": "SBCと無形資産償却はともに恒常的に発生する費用（非現金だが継続的なコスト）であるため、調整により損失幅が縮小されたAdjusted EPSは企業の実力を過大に示している可能性が高い。市場がGAAP EPSで判断している場合、非現金費用の影響で企業の実力が見えにくくなり過小評価のリスクがある一方、SBCの経済的コストを無視した調整は過大評価を招く恐れもある。投資家は調整の持続性と真のキャッシュフローへの影響を慎重に検証すべき。",
         "sources": [
           {
             "item": "sbc",
-            "snippet": "株式報酬費用は非現金費用としてadd_backされているが、毎期継続して発生する恒常的な報酬コストであり、企業の実質的な費用として考慮すべき。",
+            "snippet": "株式報酬費用は毎期発生する恒常的な非現金費用であり、企業の人材獲得に不可欠な継続コストである。",
             "confidence": 0.2
           },
           {
             "item": "amortization_intangibles",
-            "snippet": "無形資産償却費は買収関連で定期的に発生する非現金償却であり、恒常的な性質を持つため一過性調整としては不適切。",
+            "snippet": "無形資産償却費は買収関連で一定期間継続して発生する経常的な非現金費用である。",
             "confidence": 0.2
           }
         ]
@@ -177,10 +177,10 @@
       "pretax_income": -499726000.0
     },
     {
-      "gaap_eps": -0.22113253012048192,
-      "adjusted_eps": 0.023848373493975904,
-      "gaap_net_income": -110124000.0,
-      "adjusted_net_income": 11876490.0,
+      "gaap_eps": -0.22088353413654618,
+      "adjusted_eps": 0.024097369477911648,
+      "gaap_net_income": -110000000.0,
+      "adjusted_net_income": 12000490.0,
       "diluted_shares_used": 498000000.0,
       "adjustments": [
         {
@@ -220,13 +220,13 @@
       "fiscal_year": 2025,
       "quarter": 3,
       "tax_expense": -127000000.0,
-      "pretax_income": -237124000.0
+      "pretax_income": -237000000.0
     },
     {
-      "gaap_eps": -0.5965277207392197,
-      "adjusted_eps": -0.3478730925822749,
-      "gaap_net_income": -290509000.0,
-      "adjusted_net_income": -169414196.08756787,
+      "gaap_eps": -0.5954825462012321,
+      "adjusted_eps": -0.34695698067099967,
+      "gaap_net_income": -290000000.0,
+      "adjusted_net_income": -168968049.58677685,
       "diluted_shares_used": 487000000.0,
       "adjustments": [
         {
@@ -239,8 +239,8 @@
           "reason": "非現金費用",
           "extracted_from": "us-gaap:ShareBasedCompensation",
           "category": "株式報酬関連",
-          "net_amount": 116282388.70309968,
-          "tax_rate_applied": 0.1979307984445938
+          "net_amount": 116222033.05785124,
+          "tax_rate_applied": 0.19834710743801653
         },
         {
           "item_id": "amortization_intangibles",
@@ -252,11 +252,11 @@
           "reason": "買収関連無形資産の償却",
           "extracted_from": "us-gaap:AmortizationOfIntangibleAssets",
           "category": "買収・統合関連",
-          "net_amount": 4812415.209332437,
-          "tax_rate_applied": 0.1979307984445938
+          "net_amount": 4809917.355371901,
+          "tax_rate_applied": 0.19834710743801653
         }
       ],
-      "net_adjustment_total": 121094803.91243212,
+      "net_adjustment_total": 121031950.41322315,
       "filing_date": "2025-06-30",
       "form": "10-Q",
       "sector": "Technology",
@@ -266,13 +266,13 @@
       "fiscal_year": 2025,
       "quarter": 2,
       "tax_expense": 48000000.0,
-      "pretax_income": -242509000.0
+      "pretax_income": -242000000.0
     },
     {
-      "gaap_eps": -1.2636184738955822,
-      "adjusted_eps": -0.6478673263936586,
-      "gaap_net_income": -314641000.0,
-      "adjusted_net_income": -161318964.272021,
+      "gaap_eps": -1.2650602409638554,
+      "adjusted_eps": -0.649139308162016,
+      "gaap_net_income": -315000000.0,
+      "adjusted_net_income": -161635687.732342,
       "diluted_shares_used": 249000000.0,
       "adjustments": [
         {
@@ -285,8 +285,8 @@
           "reason": "非現金費用",
           "extracted_from": "us-gaap:ShareBasedCompensation",
           "category": "株式報酬関連",
-          "net_amount": 152493267.9672872,
-          "tax_rate_applied": 0.17123223930822176
+          "net_amount": 152535315.9851301,
+          "tax_rate_applied": 0.17100371747211895
         },
         {
           "item_id": "amortization_intangibles",
@@ -298,11 +298,11 @@
           "reason": "買収関連無形資産の償却",
           "extracted_from": "us-gaap:AmortizationOfIntangibleAssets",
           "category": "買収・統合関連",
-          "net_amount": 828767.7606917783,
-          "tax_rate_applied": 0.17123223930822176
+          "net_amount": 828996.2825278811,
+          "tax_rate_applied": 0.17100371747211895
         }
       ],
-      "net_adjustment_total": 153322035.727979,
+      "net_adjustment_total": 153364312.267658,
       "filing_date": "2025-03-31",
       "form": "10-Q",
       "sector": "Technology",
@@ -312,7 +312,7 @@
       "fiscal_year": 2025,
       "quarter": 1,
       "tax_expense": 46000000.0,
-      "pretax_income": -268641000.0
+      "pretax_income": -269000000.0
     },
     {
       "gaap_eps": -0.23359633027522936,

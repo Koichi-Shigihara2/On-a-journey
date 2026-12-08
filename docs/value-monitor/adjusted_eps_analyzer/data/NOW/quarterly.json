@@ -1,6 +1,6 @@
 {
   "ticker": "NOW",
-  "last_updated": "2026-12-06T19:42:40.867611",
+  "last_updated": "2026-12-08T09:20:28.051133",
   "quarters": [
     {
       "gaap_eps": 0.26557725661570203,
@@ -48,17 +48,17 @@
       "tax_expense": 93000000.0,
       "pretax_income": 370000000.0,
       "ai_analysis": {
-        "health": "過大調整",
-        "comment": "SBCと無形資産償却はともに恒常的なコスト（テック企業における毎期の報酬・買収後償却）であり、一過性とは判断しにくい。GAAP EPSが大幅に下方に歪められているように見えるが、実質的な経済的コストを無視した調整のため、調整後EPSは企業の実力を過大に示している可能性が高い。市場がGAAPで判断する場合でも実力は過小評価されにくく、むしろ非GAAP依存で過大評価リスクが生じる。投資家はSBCの継続性と株式希薄化、買収の長期リターンを注視すべき。",
+        "health": "調整大",
+        "comment": "調整項目の主なものはSBC（恒常的運用コスト）と無形資産償却（買収関連で定期発生）であり、両者とも非一過性。GAAP EPSが0.27程度に対しAdjusted EPSが0.86と3倍以上に跳ね上がるため、市場がGAAPベースで判断する場合に企業の実力（キャッシュ生成力）が大幅に見えにくくなっており、過小評価の可能性が高い。ただしSBCは株式希薄化を伴う実質コストであるため、Adjusted EPSを過信すると過大評価リスクもある。投資家はSBC調整後の希薄化EPSやFCFを重点的に検証すべき。",
         "sources": [
           {
             "item": "sbc",
-            "snippet": "非現金費用としてadd_backされているが、成長企業で毎期発生する恒常的な報酬コスト",
+            "snippet": "株式報酬費用は非現金費用だがテック企業では毎期発生する恒常的コストであり、株式希薄化の経済的影響を伴う（confidence低め）",
             "confidence": 0.2
           },
           {
             "item": "amortization_intangibles",
-            "snippet": "買収関連無形資産の償却としてadd_backされているが、過去買収の影響が継続する恒常的性格が強い",
+            "snippet": "無形資産償却費は買収関連の非現金項目だが、償却期間を通じて恒常的に発生するため一過性とはみなせない",
             "confidence": 0.2
           }
         ]
@@ -769,10 +769,10 @@
       "pretax_income": 224129000.0
     },
     {
-      "gaap_eps": 0.07852363861934511,
-      "adjusted_eps": 0.3725560744562623,
-      "gaap_net_income": 79749000.0,
-      "adjusted_net_income": 378369811.9981523,
+      "gaap_eps": 0.07877078194770605,
+      "adjusted_eps": 0.3730028203994316,
+      "gaap_net_income": 80000000.0,
+      "adjusted_net_income": 378823529.41176474,
       "diluted_shares_used": 1015605000.0,
       "adjustments": [
         {
@@ -785,8 +785,8 @@
           "reason": "非現金費用",
           "extracted_from": "us-gaap:ShareBasedCompensation",
           "category": "株式報酬関連",
-          "net_amount": 282945178.8223963,
-          "tax_rate_applied": 0.21621834121219866
+          "net_amount": 283137254.9019608,
+          "tax_rate_applied": 0.21568627450980393
         },
         {
           "item_id": "amortization_intangibles",
@@ -798,11 +798,11 @@
           "reason": "買収関連無形資産の償却",
           "extracted_from": "us-gaap:AmortizationOfIntangibleAssets",
           "category": "買収・統合関連",
-          "net_amount": 15675633.175756028,
-          "tax_rate_applied": 0.21621834121219866
+          "net_amount": 15686274.509803921,
+          "tax_rate_applied": 0.21568627450980393
         }
       ],
-      "net_adjustment_total": 298620811.9981523,
+      "net_adjustment_total": 298823529.41176474,
       "filing_date": "2022-09-30",
       "form": "10-Q",
       "sector": "Technology",
@@ -812,13 +812,13 @@
       "fiscal_year": 2022,
       "quarter": 3,
       "tax_expense": 22000000.0,
-      "pretax_income": 101749000.0
+      "pretax_income": 102000000.0
     },
     {
-      "gaap_eps": 0.01947807583564019,
-      "adjusted_eps": 0.27131472990411476,
-      "gaap_net_income": 19772000.0,
-      "adjusted_net_income": 275408869.17836785,
+      "gaap_eps": 0.019702686461299,
+      "adjusted_eps": 0.2724405955510655,
+      "gaap_net_income": 20000000.0,
+      "adjusted_net_income": 276551724.13793105,
       "diluted_shares_used": 1015090000.0,
       "adjustments": [
         {
@@ -831,8 +831,8 @@
           "reason": "非現金費用",
           "extracted_from": "us-gaap:ShareBasedCompensation",
           "category": "株式報酬関連",
-          "net_amount": 241892951.48060617,
-          "tax_rate_applied": 0.31280411511191436
+          "net_amount": 242758620.68965518,
+          "tax_rate_applied": 0.3103448275862069
         },
         {
           "item_id": "amortization_intangibles",
@@ -844,11 +844,11 @@
           "reason": "買収関連無形資産の償却",
           "extracted_from": "us-gaap:AmortizationOfIntangibleAssets",
           "category": "買収・統合関連",
-          "net_amount": 13743917.697761714,
-          "tax_rate_applied": 0.31280411511191436
+          "net_amount": 13793103.448275862,
+          "tax_rate_applied": 0.3103448275862069
         }
       ],
-      "net_adjustment_total": 255636869.17836788,
+      "net_adjustment_total": 256551724.13793105,
       "filing_date": "2022-06-30",
       "form": "10-Q",
       "sector": "Technology",
@@ -858,13 +858,13 @@
       "fiscal_year": 2022,
       "quarter": 2,
       "tax_expense": 9000000.0,
-      "pretax_income": 28772000.0
+      "pretax_income": 29000000.0
     },
     {
-      "gaap_eps": 0.07430966469428008,
-      "adjusted_eps": 0.37468265027748604,
-      "gaap_net_income": 75350000.0,
-      "adjusted_net_income": 379928207.38137084,
+      "gaap_eps": 0.07396449704142012,
+      "adjusted_eps": 0.37417333797424296,
+      "gaap_net_income": 75000000.0,
+      "adjusted_net_income": 379411764.7058824,
       "diluted_shares_used": 1014000000.0,
       "adjustments": [
         {
@@ -877,8 +877,8 @@
           "reason": "非現金費用",
           "extracted_from": "us-gaap:ShareBasedCompensation",
           "category": "株式報酬関連",
-          "net_amount": 286921499.7070885,
-          "tax_rate_applied": 0.11716461628588166
+          "net_amount": 286764705.88235295,
+          "tax_rate_applied": 0.11764705882352941
         },
         {
           "item_id": "amortization_intangibles",
@@ -890,11 +890,11 @@
           "reason": "買収関連無形資産の償却",
           "extracted_from": "us-gaap:AmortizationOfIntangibleAssets",
           "category": "買収・統合関連",
-          "net_amount": 17656707.674282365,
-          "tax_rate_applied": 0.11716461628588166
+          "net_amount": 17647058.82352941,
+          "tax_rate_applied": 0.11764705882352941
         }
       ],
-      "net_adjustment_total": 304578207.38137084,
+      "net_adjustment_total": 304411764.7058824,
       "filing_date": "2022-03-31",
       "form": "10-Q",
       "sector": "Technology",
@@ -904,7 +904,7 @@
       "fiscal_year": 2022,
       "quarter": 1,
       "tax_expense": 10000000.0,
-      "pretax_income": 85350000.0
+      "pretax_income": 85000000.0
     },
     {
       "gaap_eps": 0.025408653964472578,
