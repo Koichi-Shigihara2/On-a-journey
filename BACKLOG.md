@@ -2596,7 +2596,7 @@ Layer3の保持期間（[[LAYER3-RETENTION-PERIOD-1]]）・日足の履歴（[[M
 **優先度:** 低（直近の TTM・IV・判定に届かない）
 **分類:** SEC 層 / `common/sec_data/layer3_builder.py`・`q4_implied.py`
 **登録日:** 2026-12-07
-**発見:** 2026-12-07 段4a の試算（`tools/sim/step0_rule1_q4_compare.py --all` の差75件を company_facts の原値と1件ずつ突き合わせ）
+**発見:** 2026-12-07 段4a の試算（`tools/sim/step0_rule1_q4_compare.py --all`（段4a の後に削除。最後の版は 03d7df93c0^ にある）の差75件を company_facts の原値と1件ずつ突き合わせ）
 
 #### 内容
 - 5件（net_income の四半期。いずれも TTM 系列の 2021 年の点にだけ入り、直近の点〔2025〜2026〕には届かない）:

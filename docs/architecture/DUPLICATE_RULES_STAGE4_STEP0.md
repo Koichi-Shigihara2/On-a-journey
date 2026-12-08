@@ -1,6 +1,6 @@
 # DUPLICATE-RULES-ZERO-EPIC-1 段4 の STEP 0（規則1 Q4の逆算・規則2 提出日の選び方・規則4 TTM）
 
-2026-12-02、読み取り・試算だけ（本番のコード・データは変えていない。道具は `tools/sim/step0_rule1_q4_compare.py`・`step0_rule4_ttm_compare.py`）。
+2026-12-02、読み取り・試算だけ（本番のコード・データは変えていない。道具は `tools/sim/step0_rule1_q4_compare.py`・`step0_rule4_ttm_compare.py`）。`step0_rule1_q4_compare.py` は（段4a の後に削除。最後の版は 03d7df93c0^ にある）。
 基準: kaihatsu `740ca1e790`（段2a＋2b 公開後・手順56 の確認は 12-07）。資料の表の番号は `DUPLICATE_RULES_AND_OLD_PATHS_2026-11-28.md` §1 と同じ。
 **一次資料**は、SEC の XBRL（`common/sec_data/data/{T}/company_facts.json`＝10-K・10-Q・10-Q/A の facts を提出日・書類の種類つきで持つ原本の写し）で確かめた。書類の本文（HTML）は開いていない。
 
@@ -21,7 +21,7 @@
 - **parser.py:2325**（`_tag_quarterly_corroboration`（タグの裏取り）の中の検査）: 年次−Q1〜Q3（単独四半期だけ）で Q4 を出し、平均の±150% 以内かを見る。**Q4 の値を作る処理ではなく妥当性の判定**。段2a で CF・PL・EPS・株数・RPO の四半期は Layer3 の `val` に置き換わった（`quarterly_bs.py`）ので、parser の Q4 は**置き換えた項目では使われない**。残りの項目（BS 等）で使うかは段3（年次）の STEP 0 で決める。
 - **EPS ANALYZER `extract_key_facts.py`**（`extract_quarterly_facts` 761行、`:720` Q4の逆算・`:863` YTD差分・`:891` 近傍の株数）: company_facts から自分で四半期を作る**並行の Extractor**。提出日の選び方（規則2）・YTD の差し引き・Q4 の逆算・株数の補完がすべて独自。**これが本物の二重**。
 
-### 全銘柄の比較（EPS ANALYZER の `gaap_net_income` と Layer3 の四半期 `net_income`、2023-01〜、`step0_rule1_q4_compare.py`）
+### 全銘柄の比較（EPS ANALYZER の `gaap_net_income` と Layer3 の四半期 `net_income`、2023-01〜、`step0_rule1_q4_compare.py`（段4a の後に削除。最後の版は 03d7df93c0^ にある））
 82銘柄・1,230四半期を比べて **56 四半期が違う**（相対差 0.01% 超）。内訳:
 
 | 型 | 銘柄・期 | 原因 |

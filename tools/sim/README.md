@@ -2,7 +2,7 @@
 
 計算方法の変更の前後を、全銘柄で、公開のデータに触れずに比べる。使い方は `sim.py` の先頭の説明を参照。
 
-比べる道具として残すもの: `step0_rule1_q4_compare.py`（規則1 の Q4: EPS ANALYZER と Layer3 の四半期の比べ。**段4a の完了後に削除**）。用の済んだ `daily_bar_probe.py`・`step0_rule4_ttm_compare.py`・`parser_l3/` は 2026-12-07 に削除（記録は `docs/architecture/` の各 STEP 0）。
+規則1 の Q4 の比べの道具 `step0_rule1_q4_compare.py` は（段4a の後に削除。最後の版は 03d7df93c0^ にある）。用の済んだ `daily_bar_probe.py`・`step0_rule4_ttm_compare.py`・`parser_l3/` は 2026-12-07 に削除（記録は `docs/architecture/` の各 STEP 0）。
 
 標準の流れ（`CLAUDE_CODE_PROCEDURES.md`「計算方法の変更の手順」の1）:
 
