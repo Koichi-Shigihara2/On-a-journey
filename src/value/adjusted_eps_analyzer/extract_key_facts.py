@@ -41,6 +41,7 @@ from common.sec_data.tag_definitions import TAG_CANDIDATES
 from common.sec_data.fact_selection import select_latest_filed
 from common.sec_data.layer3_builder import build_ticker_store, get_quarterly_series
 from common.sec_data.val_guard import get_suspect
+from common.sec_data.q4_implied import q4_from_facts
 # [[SEC-XOM-CIK-HOLDING-REORG-1]]: 法人再編でCIKが切り替わった銘柄（cik_history.json）の旧CIKの統合は、
 # SECデータの層（common/sec_data/fetcher.py）と同じ関数を使う（重複した実装を作らない）
 from common.sec_data.fetcher import legacy_ciks_for, merge_us_gaap_facts
@@ -208,6 +209,12 @@ def fetch_company_facts_with_legacy(ticker: str, cik: str) -> Dict:
         print(f"Merged legacy CIK {legacy_cik} facts for {ticker}")
         facts = merge_us_gaap_facts(legacy_facts, facts)
     return facts
+
+def _raw_facts(facts_data: Dict, us_gaap_tag: Optional[str]) -> List[Dict]:
+    """1タグ分の生の申告（extract_value_from_facts と同じ単位の列。提出の履歴が要る Q4 の逆算に使う）"""
+    units = facts_data.get('facts', {}).get('us-gaap', {}).get((us_gaap_tag or '').replace('us-gaap:', ''), {}).get('units', {})
+    return next((items for unit, items in units.items() if 'USD' in unit or 'shares' in unit), [])
+
 
 def extract_value_from_facts(facts_data: Dict, us_gaap_tag: str, form_type: Optional[str] = None, limit: int = 40, min_end_date: Optional[str] = None) -> List[Dict]:
     """
@@ -688,13 +695,14 @@ def extract_quarterly_facts(ticker: str, years: int = 10) -> List[Dict[str, Any]
                         break
                 
                 if target_k_item:
-                    q1_income = normalize_value(quarters_map[q1_key].get('net_income', {'value':0}))
-                    q2_income = normalize_value(quarters_map[q2_key].get('net_income', {'value':0}))
-                    q3_income = normalize_value(quarters_map[q3_key].get('net_income', {'value':0}))
-                    q1q3_sum = q1_income + q2_income + q3_income
-                    
-                    annual_net = target_k_item['val']
-                    q4_net = annual_net - q1q3_sum
+                    # Q4 の逆算は Layer3 と同じ関数（規則1 は q4_implied.py の1か所）。Layer3 に値がある期は後で置き換わるので、
+                    # この値が残るのは Layer3 の保持期間より古い期だけ
+                    q4_net = q4_from_facts(
+                        (_raw_facts(facts, _annual_tag_used), target_k_item['end'], target_k_item['val']),
+                        [(_raw_facts(facts, _quarterly_tag_used), quarters_map[k].get('start'), quarters_map[k].get('end'),
+                          normalize_value(quarters_map[k].get('net_income', {'value': 0})))
+                         for k in (q1_key, q2_key, q3_key)],
+                        'net_income')
                     
                     # 希薄化後株式数（年次）を取得
                     # SPLIT-AUTO-CHECK-1: 先頭一致でbreakする方式（=最古filed優先）を廃し、
@@ -799,6 +807,7 @@ def extract_quarterly_facts(ticker: str, years: int = 10) -> List[Dict[str, Any]
             'us-gaap:NetIncomeLossAvailableToCommonStockholders', 'us-gaap:NetIncomeLossAvailableToCommonStockholdersBasic',
             'us-gaap:ProfitLoss',
             'us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding',
+            'us-gaap:WeightedAverageNumberOfSharesOutstandingBasic',   # 株式数（加重平均）は年次から差し引けない
             'us-gaap:EarningsPerShareDiluted', 'us-gaap:IncomeLossFromContinuingOperations',
             'us-gaap:IncomeFromContinuingOperations', 'us-gaap:IncomeLossFromContinuingOperationsBeforeIncomeTaxExpenseBenefit',
             'us-gaap:IncomeFromContinuingOperationsBeforeIncomeTaxes', 'us-gaap:IncomeLossBeforeIncomeTaxExpenseBenefit',
@@ -847,8 +856,10 @@ def extract_quarterly_facts(ticker: str, years: int = 10) -> List[Dict[str, Any]
                                 break
 
                 if ytd_9m_val is not None:
-                    # YTD法: Q4 = Annual - YTD_Q3（タグ混在に依存しない）
-                    q4_val = annual_val - ytd_9m_val
+                    # YTD法: Q4 = 年次 − 9か月累計（タグ混在に依存しない）
+                    raw = _raw_facts(facts, adj_tag)
+                    q4_val = q4_from_facts((raw, filing_date, annual_val),
+                                           [(raw, q1_start_str, q3_end_str, ytd_9m_val)], adj_tag)
                     print(f"  [YTD] {adj_tag} Q4 {filing_date}: {q4_val:,.0f} (annual={annual_val:,.0f}, ytd_9m={ytd_9m_val:,.0f})")
                 else:
                     # フォールバック: 同タグのQ1-3合計を減算
@@ -872,12 +883,12 @@ def extract_quarterly_facts(ticker: str, years: int = 10) -> List[Dict[str, Any]
                         print(f"  [SKIP] {adj_tag} Q4 {filing_date}: Q1-Q3にこのタグの四半期申告が"
                               f"1件も存在しないためスキップ (annual={annual_val:,.0f})")
                         continue
-                    q1_val = normalize_value(quarters_map[q1_key].get(adj_tag)) if q1_key in quarters_map else 0
-                    q2_val = normalize_value(quarters_map[q2_key].get(adj_tag)) if q2_key in quarters_map else 0
-                    q3_val = normalize_value(quarters_map[q3_key].get(adj_tag)) if q3_key in quarters_map else 0
-                    q123_sum = q1_val + q2_val + q3_val
-                    q4_val = annual_val - q123_sum
-                    print(f"  [Q1-3sum] {adj_tag} Q4 {filing_date}: {q4_val:,.0f} (annual={annual_val:,.0f}, q123={q123_sum:,.0f})")
+                    raw = _raw_facts(facts, adj_tag)
+                    q123 = [(raw, quarters_map[k].get('start'), quarters_map[k].get('end'),
+                             normalize_value(quarters_map[k].get(adj_tag)))
+                            for k in (q1_key, q2_key, q3_key) if k in quarters_map and adj_tag in quarters_map[k]]
+                    q4_val = q4_from_facts((raw, filing_date, annual_val), q123, adj_tag)
+                    print(f"  [Q1-3sum] {adj_tag} Q4 {filing_date}: {q4_val:,.0f} (annual={annual_val:,.0f}, q123={sum(v for *_, v in q123):,.0f})")
 
                 if abs(q4_val) > 0.01:  # 0でなければ保存
                     data[adj_tag] = {'value': q4_val, 'unit': 'USD'}

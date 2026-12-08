@@ -197,6 +197,23 @@ def implied_q4_value(annual: dict, quarters: list, field_name: str) -> tuple[flo
     return q4_val, extra
 
 
+def q4_from_facts(annual: tuple, quarters: list, field_name: str) -> float:
+    """生の申告から Q4 の値を逆算する（Layer3 の系列を持たない期・項目のため。EPS ANALYZER が使う）。
+
+    annual=(1タグ分の生の申告, 期末日, 値)、quarters=[(1タグ分の生の申告, 期首日, 期末日, 値), ...]
+    （Q1〜Q3 の3件か、9か月累計の1件）。計算は implied_q4_value()＝年次と同じ時点の値どうし。
+    「値」は、その期間の申告が生の申告から作れないときに使う（そのときは最新どうしの差になる）。"""
+    from .quarterly import period_entries
+
+    def _pick(raw, key, val):
+        return period_entries(raw).get(key) or {"val": val}
+
+    raw, end, val = annual
+    a = _pick(raw, ("A", end), val)
+    qs = [_pick(r, ("Q", s, e), v) for r, s, e, v in quarters]
+    return implied_q4_value(a, qs, field_name)[0]
+
+
 def build_q4_implied_entries(
     annual_entries: list,
     quarterly_entries: list,

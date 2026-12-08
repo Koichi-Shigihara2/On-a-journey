@@ -878,6 +878,14 @@ def earliest_filed_by_period(raw_lists) -> dict:
     return out
 
 
+def period_entries(raw_entries: list) -> dict:
+    """生の申告（1タグ分）→ {期間の単位（_period_key）: エントリ}。保持期間で切らない。
+
+    エントリは _process_entries() と同じ形（最新の申告の val・最初の申告・申告の履歴）。保持期間より古い期の
+    Q4の逆算（q4_implied.q4_from_facts）が使う。"""
+    return {_period_key(e): e for e in _process_entries(raw_entries, quarterly_years=100, annual_years=100)}
+
+
 def _process_entries(raw_entries: list, quarterly_years: float | None = None,
                      annual_years: float | None = None, first_filed_floor: dict | None = None) -> list:
     """
