@@ -735,6 +735,8 @@ def process_one_ticker(ticker, adjustment_config, classifier, ticker_to_name,
             result["quarter"] = period_data.get("quarter")
             result["tax_expense"] = data.get("tax_expense", 0) or 0
             result["pretax_income"] = data.get("pretax_income", 0) or 0
+            if period_data.get("val_suspect"):
+                result["val_suspect"] = period_data["val_suspect"]  # Layer3 の既知の誤り・隣から外れる値の印（値は変えない）
 
             quarterly_results.append(result)
 

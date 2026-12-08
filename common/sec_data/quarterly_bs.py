@@ -30,6 +30,8 @@ import os
 import sys
 from typing import Any, Dict, List, Optional, Tuple
 
+from common.sec_data.val_guard import get_suspect
+
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 if REPO not in sys.path:
     sys.path.insert(0, REPO)
@@ -177,8 +179,8 @@ def replace_record(record: Dict[str, Any], store: Dict[str, Any],
             before = target[f]
             changed.append((f, before, v3))
             target[f] = v3
-            if cand[-1].get("val_suspect"):
-                marks[f] = f"val_suspect:{cand[-1]['val_suspect']}"
+            if get_suspect(cand[-1]):
+                marks[f] = f"val_suspect:{get_suspect(cand[-1])}"
             else:
                 m = _split_mark(sec, f, before, v3, end, splits)
                 if m:

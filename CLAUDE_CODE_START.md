@@ -80,6 +80,14 @@
    - ⑥**HypeCore・TANUKI**: 公開の翌日の TANUKI の理論株価・判定・stage の変化が、取り直しが原因のもの 0（新しい決算・株価・F&G の動きは除く）。HypeCore の `volume_ratio_20d`・`vol_surge_6m` は小さく動いてよい
    - ⑦`_daily_rejected_overwrites.json` に指数の「出来高だけの差」が増えていない（他の欄が違う記録だけが残る）
    - 不合格のときは、`daily-bar-refresh-1` の merge を戻す（データの `auto_refresh` の行は残るので、必要なら `_corrections` の `auto_refresh` を `prev` で戻す）。合格後、`BACKLOG.md` の DAILY-BAR-REFRESH-1 を BACKLOG_DONE.md へ移設
+58. **段4a（EPS ANALYZER の純利益を Layer3 に）の公開の後の確認**（ブランチ `eps-layer3-q4-stage4a`。ID `DUPLICATE-RULES-ZERO-EPIC-1-2`、`config/method_change.json` に scope 31銘柄・理由「会社の出し直しの反映」を登録済み。公開は手順57 の確認の合格の後）
+   - 日時: 公開〔merge→ゲート→push。`committed_at` を公開の commit の時刻に入れ直す〕の翌日の Adjusted EPS Data Update の後
+   - 期限: 公開の翌日
+   - ①**EPS の前後**: EPS の `summary.json` と各銘柄の `quarterly.json` で、31銘柄の前後が試算（`.sim_out/sb`→`sa` の EPS）と一致する。31銘柄の外で EPS の値が変わった銘柄は 0
+   - ②**印8件**（Layer3 の印3＋既知の誤り5）: EPS の `quarterly.json` の `val_suspect` が付くのは、Layer3 の印 `neighbor_outlier` の CELH 2021-06-30・2021-09-30・AVAV 2026-04-30 と、既知の誤り `known_error` の JOBY 2020-12-31・RKLB 2020-12-31・AVAV 2021-04-30・RCAT 2024-04-30・RCAT 2023-04-30 の8期だけ（`known_error` の5件は `[[LAYER3-QUARTERLY-KNOWN-ERRORS-1]]` で直したら `val_guard.py::KNOWN_ERRORS` から消す）
+   - ③**TANUKI**: 理論株価・判定・funda の変化 0（AVAV の `components.per_adjusted_ttm` 58.93→40.49 だけ）。HypeCore の stage の変化 0
+   - ④rcc NG 0。合格後、この手順を削除し、`step0_rule1_q4_compare.py`〔`tools/sim/README.md` の注記どおり〕を消せるか確かめる
+   - 不合格のときは、段4a の merge を戻し、`config/method_change.json` の `DUPLICATE-RULES-ZERO-EPIC-1-2` の行を消す
 
 ## 決まりへの参照（本文は `CLAUDE_CODE_PROCEDURES.md` の同名の節）
 
