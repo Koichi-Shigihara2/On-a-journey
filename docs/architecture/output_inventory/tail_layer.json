@@ -3910,7 +3910,7 @@
     },
     {
      "key": "fetched_at",
-     "reader_files": 4
+     "reader_files": 5
     },
     {
      "key": "filing_date",
@@ -3946,7 +3946,7 @@
     },
     {
      "key": "quarters",
-     "reader_files": 3
+     "reader_files": 4
     },
     {
      "key": "report_date",
@@ -3966,7 +3966,7 @@
     },
     {
      "key": "ticker",
-     "reader_files": 9
+     "reader_files": 10
     }
    ],
    "readers": [
@@ -4041,6 +4041,54 @@
      "how": "保存済みファイル",
      "via": "grep",
      "type": "JS・HTML"
+    },
+    {
+     "file": "scripts/method_change_scope.py",
+     "line": 106,
+     "func": "load_snapshot",
+     "how": "保存済みファイル",
+     "via": "grep",
+     "type": "Python"
+    },
+    {
+     "file": "scripts/method_change_scope.py",
+     "line": 139,
+     "func": "make_entry",
+     "how": "保存済みファイル",
+     "via": "scripts/method_change_scope.py::load_snapshot",
+     "type": "Python"
+    },
+    {
+     "file": "scripts/method_change_scope.py",
+     "line": 183,
+     "func": "snapshot",
+     "how": "保存済みファイル",
+     "via": "grep",
+     "type": "Python"
+    },
+    {
+     "file": "scripts/method_change_scope.py",
+     "line": 214,
+     "func": "main",
+     "how": "保存済みファイル",
+     "via": "scripts/method_change_scope.py::snapshot",
+     "type": "Python"
+    },
+    {
+     "file": "scripts/method_change_scope.py",
+     "line": 217,
+     "func": "main",
+     "how": "保存済みファイル",
+     "via": "scripts/method_change_scope.py::load_snapshot",
+     "type": "Python"
+    },
+    {
+     "file": "scripts/method_change_scope.py",
+     "line": 226,
+     "func": "<module>",
+     "how": "保存済みファイル",
+     "via": "scripts/method_change_scope.py::snapshot",
+     "type": "Python"
     },
     {
      "file": "src/tail/sec_ctrl_fetcher.py",
@@ -4466,7 +4514,7 @@
    "decision_effect": [
     "TANUKI TAILの画面（保有銘柄の監視）"
    ],
-   "reader_count": 6,
+   "reader_count": 7,
    "reader_count_test": 8,
    "reader_count_compute": 0,
    "group": "2件以上",
@@ -4500,17 +4548,17 @@
     },
     {
      "file": "src/value/adjusted_eps_analyzer/extract_key_facts.py",
-     "line": 678,
+     "line": 697,
      "text": "q4_net = annual_net - q1q3_sum"
     },
     {
      "file": "src/value/adjusted_eps_analyzer/extract_key_facts.py",
-     "line": 821,
+     "line": 851,
      "text": "q4_val = annual_val - ytd_9m_val"
     },
     {
      "file": "src/value/adjusted_eps_analyzer/extract_key_facts.py",
-     "line": 849,
+     "line": 879,
      "text": "q4_val = annual_val - q123_sum"
     }
    ],
@@ -4604,7 +4652,7 @@
     },
     {
      "file": "src/value/adjusted_eps_analyzer/extract_key_facts.py",
-     "line": 560,
+     "line": 579,
      "text": "if cand['filed'] > existing_filed:"
     }
    ],
@@ -5163,7 +5211,7 @@
   "unresolved_write_sites": [],
   "python_read_sites_into_layer_resolved": 36,
   "python_read_sites_unresolved_in_files_mentioning_sec_data": [],
-  "name_hit_sites_resolved": 57,
+  "name_hit_sites_resolved": 59,
   "name_hit_sites_undetermined": [
    {
     "file": "common/method_change.py",
@@ -5173,19 +5221,19 @@
    },
    {
     "file": "scripts/method_change_scope.py",
-    "line": 82,
+    "line": 85,
     "output": "docs/portfolio/tail/data/{item_key}/{T}/latest.json",
     "text": "elif os.path.isfile(os.path.join(p, \"latest.json\")):"
    },
    {
     "file": "scripts/method_change_scope.py",
-    "line": 83,
+    "line": 86,
     "output": "docs/portfolio/tail/data/{item_key}/{T}/latest.json",
     "text": "put(name, flatten(_read(os.path.join(p, \"latest.json\"))))"
    },
    {
     "file": "scripts/method_change_scope.py",
-    "line": 151,
+    "line": 167,
     "output": "docs/portfolio/tail/data/ctrl/{T}/latest.json",
     "text": "p = os.path.join(src, t, \"latest.json\")"
    },
@@ -5209,7 +5257,7 @@
    }
   ],
   "ratio_writer": 0.0,
-  "ratio_reader": 0.07,
+  "ratio_reader": 0.069,
   "threshold": 0.1,
   "hit": false
  },

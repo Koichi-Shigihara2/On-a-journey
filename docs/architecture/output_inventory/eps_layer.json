@@ -10,7 +10,7 @@
     {
      "file": "src/value/adjusted_eps_analyzer/pipeline.py",
      "func": "run",
-     "line": 1068
+     "line": 1070
     }
    ],
    "writers_outside_layer": [],
@@ -124,7 +124,7 @@
     },
     {
      "file": "src/value/adjusted_eps_analyzer/pipeline.py",
-     "line": 897,
+     "line": 899,
      "func": "_recently_completed_at",
      "how": "保存済みファイル",
      "via": "grep",
@@ -132,7 +132,7 @@
     },
     {
      "file": "src/value/adjusted_eps_analyzer/pipeline.py",
-     "line": 901,
+     "line": 903,
      "func": "_recently_completed_at",
      "how": "保存済みファイル",
      "via": "AST",
@@ -1050,7 +1050,7 @@
     {
      "file": "src/value/adjusted_eps_analyzer/pipeline.py",
      "func": "process_one_ticker",
-     "line": 844
+     "line": 846
     }
    ],
    "writers_outside_layer": [],
@@ -1368,7 +1368,7 @@
     {
      "file": "src/value/adjusted_eps_analyzer/pipeline.py",
      "func": "process_one_ticker",
-     "line": 831
+     "line": 833
     }
    ],
    "writers_outside_layer": [],
@@ -1388,7 +1388,7 @@
     },
     {
      "key": "quarters",
-     "reader_files": 9
+     "reader_files": 8
     },
     {
      "key": "ticker",
@@ -2195,22 +2195,6 @@
      "how": "保存済みファイル",
      "via": "src/value/tanuki_valuation/calculator/adjustments.py::_load_eps_quarterly",
      "type": "テスト"
-    },
-    {
-     "file": "tools/sim/step0_rule1_q4_compare.py",
-     "line": 23,
-     "func": "main",
-     "how": "保存済みファイル",
-     "via": "grep",
-     "type": "Python"
-    },
-    {
-     "file": "tools/sim/step0_rule1_q4_compare.py",
-     "line": 56,
-     "func": "<module>",
-     "how": "保存済みファイル",
-     "via": "tools/sim/step0_rule1_q4_compare.py::main",
-     "type": "Python"
     }
    ],
    "readers_compute": [
@@ -2317,7 +2301,7 @@
     "理論株価・判定（TANUKI VALUATION）",
     "EPSの画面"
    ],
-   "reader_count": 9,
+   "reader_count": 8,
    "reader_count_test": 12,
    "reader_count_compute": 0,
    "group": "2件以上",
@@ -2331,7 +2315,7 @@
     {
      "file": "src/value/adjusted_eps_analyzer/pipeline.py",
      "func": "process_one_ticker",
-     "line": 840
+     "line": 842
     }
    ],
    "writers_outside_layer": [],
@@ -2513,7 +2497,7 @@
     {
      "file": "src/value/adjusted_eps_analyzer/pipeline.py",
      "func": "_write_step_summary",
-     "line": 935
+     "line": 937
     }
    ],
    "writers_outside_layer": [],
@@ -2569,17 +2553,17 @@
     },
     {
      "file": "src/value/adjusted_eps_analyzer/extract_key_facts.py",
-     "line": 678,
+     "line": 697,
      "text": "q4_net = annual_net - q1q3_sum"
     },
     {
      "file": "src/value/adjusted_eps_analyzer/extract_key_facts.py",
-     "line": 821,
+     "line": 851,
      "text": "q4_val = annual_val - ytd_9m_val"
     },
     {
      "file": "src/value/adjusted_eps_analyzer/extract_key_facts.py",
-     "line": 849,
+     "line": 879,
      "text": "q4_val = annual_val - q123_sum"
     }
    ],
@@ -2673,7 +2657,7 @@
     },
     {
      "file": "src/value/adjusted_eps_analyzer/extract_key_facts.py",
-     "line": 560,
+     "line": 579,
      "text": "if cand['filed'] > existing_filed:"
     }
    ],
@@ -2990,7 +2974,7 @@
    "dir": "src/value/adjusted_eps_analyzer",
    "file": "src/value/adjusted_eps_analyzer/extract_key_facts.py",
    "decision": "残す（2026-10-21）",
-   "lines": 1190,
+   "lines": 1220,
    "workflows": [],
    "code": [],
    "same_dir": [
@@ -3001,6 +2985,7 @@
     "tests/test_eps_analyzer_q4_zero_quarterly_presence_guard.py",
     "tests/test_eps_cik_history_merge.py",
     "tests/test_eps_get_cik_registry_only.py",
+    "tests/test_eps_layer3_net_income.py",
     "tests/test_extract_key_facts_neighbor_calendar_distance.py",
     "tests/test_extract_key_facts_net_income_selection.py",
     "tests/test_extract_key_facts_share_fallback.py",
@@ -3039,7 +3024,7 @@
    "dir": "src/value/adjusted_eps_analyzer",
    "file": "src/value/adjusted_eps_analyzer/pipeline.py",
    "decision": "残す（2026-10-21）",
-   "lines": 1081,
+   "lines": 1083,
    "workflows": [
     ".github/workflows/Adjusted_Eps_Analyzer_update.yml"
    ],
@@ -3162,10 +3147,17 @@
   "unresolved_write_sites": [],
   "python_read_sites_into_layer_resolved": 12,
   "python_read_sites_unresolved_in_files_mentioning_sec_data": [],
-  "name_hit_sites_resolved": 20,
-  "name_hit_sites_undetermined": [],
+  "name_hit_sites_resolved": 19,
+  "name_hit_sites_undetermined": [
+   {
+    "file": "scripts/method_change_scope.py",
+    "line": 180,
+    "output": "docs/value-monitor/adjusted_eps_analyzer/data/{T}/quarterly.json",
+    "text": "p = os.path.join(SOURCES[\"eps\"], t, \"quarterly.json\")"
+   }
+  ],
   "ratio_writer": 0.0,
-  "ratio_reader": 0.0,
+  "ratio_reader": 0.031,
   "threshold": 0.1,
   "hit": false
  },
@@ -5290,7 +5282,7 @@
     "note": "残す（確認用）: 検証のテスト（tests/）がこのキーの値を検査する。人が読むのではなく、テストが読む"
    }
   ],
-  "written_key_count": 83,
+  "written_key_count": 84,
   "stale_keys": [],
   "sections": [
    {

@@ -1892,7 +1892,7 @@
     },
     {
      "file": "src/value/adjusted_eps_analyzer/pipeline.py",
-     "line": 825,
+     "line": 827,
      "func": "process_one_ticker",
      "how": "保存済みファイル",
      "via": "common/sec_data/roic.py::calc_roic_wacc_ratio",
@@ -3519,11 +3519,11 @@
     },
     {
      "key": "filed",
-     "reader_files": 17
+     "reader_files": 18
     },
     {
      "key": "form",
-     "reader_files": 17
+     "reader_files": 18
     },
     {
      "key": "lines",
@@ -3645,7 +3645,7 @@
     },
     {
      "file": "common/sec_data/quarterly_bs.py",
-     "line": 197,
+     "line": 199,
      "func": "_build_store",
      "how": "保存済みファイル",
      "via": "common/sec_data/bs_lines.py::load_records",
@@ -3717,7 +3717,7 @@
     },
     {
      "file": "common/sec_data/val_guard.py",
-     "line": 118,
+     "line": 154,
      "func": "load_marks",
      "how": "保存済みファイル",
      "via": "common/sec_data/bs_lines.py::load_records",
@@ -3767,6 +3767,14 @@
      "file": "src/tail/xbrl_segment_fetcher.py",
      "line": 403,
      "func": "fetch_layer3_kpis",
+     "how": "保存済みファイル",
+     "via": "common/sec_data/bs_lines.py::load_records",
+     "type": "Python"
+    },
+    {
+     "file": "src/value/adjusted_eps_analyzer/extract_key_facts.py",
+     "line": 379,
+     "func": "_layer3_net_income_by_end",
      "how": "保存済みファイル",
      "via": "common/sec_data/bs_lines.py::load_records",
      "type": "Python"
@@ -4066,14 +4074,6 @@
      "how": "保存済みファイル",
      "via": "common/sec_data/bs_lines.py::load_records",
      "type": "Python"
-    },
-    {
-     "file": "tools/sim/step0_rule1_q4_compare.py",
-     "line": 25,
-     "func": "main",
-     "how": "保存済みファイル",
-     "via": "common/sec_data/bs_lines.py::load_records",
-     "type": "Python"
     }
    ],
    "readers_compute": [],
@@ -4164,11 +4164,11 @@
     },
     {
      "key": "filed",
-     "reader_files": 14
+     "reader_files": 15
     },
     {
      "key": "form",
-     "reader_files": 13
+     "reader_files": 14
     },
     {
      "key": "lines",
@@ -4274,7 +4274,7 @@
     },
     {
      "file": "common/sec_data/quarterly_bs.py",
-     "line": 197,
+     "line": 199,
      "func": "_build_store",
      "how": "保存済みファイル",
      "via": "common/sec_data/cf_lines.py::load_records",
@@ -4330,7 +4330,7 @@
     },
     {
      "file": "common/sec_data/val_guard.py",
-     "line": 118,
+     "line": 154,
      "func": "load_marks",
      "how": "保存済みファイル",
      "via": "common/sec_data/cf_lines.py::load_records",
@@ -4380,6 +4380,14 @@
      "file": "src/tail/xbrl_segment_fetcher.py",
      "line": 403,
      "func": "fetch_layer3_kpis",
+     "how": "保存済みファイル",
+     "via": "common/sec_data/cf_lines.py::load_records",
+     "type": "Python"
+    },
+    {
+     "file": "src/value/adjusted_eps_analyzer/extract_key_facts.py",
+     "line": 379,
+     "func": "_layer3_net_income_by_end",
      "how": "保存済みファイル",
      "via": "common/sec_data/cf_lines.py::load_records",
      "type": "Python"
@@ -4599,14 +4607,6 @@
      "how": "保存済みファイル",
      "via": "common/sec_data/cf_lines.py::load_records",
      "type": "Python"
-    },
-    {
-     "file": "tools/sim/step0_rule1_q4_compare.py",
-     "line": 25,
-     "func": "main",
-     "how": "保存済みファイル",
-     "via": "common/sec_data/cf_lines.py::load_records",
-     "type": "Python"
     }
    ],
    "readers_compute": [],
@@ -4703,7 +4703,7 @@
     },
     {
      "key": "facts",
-     "reader_files": 18
+     "reader_files": 19
     }
    ],
    "readers": [
@@ -4933,7 +4933,7 @@
     },
     {
      "file": "common/sec_data/quarterly_bs.py",
-     "line": 197,
+     "line": 199,
      "func": "_build_store",
      "how": "保存済みファイル",
      "via": "common/sec_data/layer3_builder.py::load_company_facts",
@@ -4941,7 +4941,7 @@
     },
     {
      "file": "common/sec_data/quarterly_bs.py",
-     "line": 214,
+     "line": 216,
      "func": "replace_from_layer3",
      "how": "保存済みファイル",
      "via": "common/sec_data/layer3_builder.py::load_company_facts",
@@ -4949,7 +4949,7 @@
     },
     {
      "file": "common/sec_data/quarterly_bs.py",
-     "line": 231,
+     "line": 233,
      "func": "regenerate",
      "how": "保存済みファイル",
      "via": "common/sec_data/layer3_builder.py::load_company_facts",
@@ -5293,7 +5293,7 @@
     },
     {
      "file": "common/sec_data/val_guard.py",
-     "line": 118,
+     "line": 154,
      "func": "load_marks",
      "how": "保存済みファイル",
      "via": "common/sec_data/layer3_builder.py::load_company_facts",
@@ -5447,6 +5447,22 @@
      "file": "src/tail/xbrl_segment_fetcher.py",
      "line": 533,
      "func": "fetch_ticker",
+     "how": "保存済みファイル",
+     "via": "common/sec_data/layer3_builder.py::load_company_facts",
+     "type": "Python"
+    },
+    {
+     "file": "src/value/adjusted_eps_analyzer/extract_key_facts.py",
+     "line": 379,
+     "func": "_layer3_net_income_by_end",
+     "how": "保存済みファイル",
+     "via": "common/sec_data/layer3_builder.py::load_company_facts",
+     "type": "Python"
+    },
+    {
+     "file": "src/value/adjusted_eps_analyzer/extract_key_facts.py",
+     "line": 745,
+     "func": "extract_quarterly_facts",
      "how": "保存済みファイル",
      "via": "common/sec_data/layer3_builder.py::load_company_facts",
      "type": "Python"
@@ -5709,7 +5725,7 @@
     },
     {
      "file": "tests/test_close_missing_price.py",
-     "line": 185,
+     "line": 187,
      "func": "TestGetTtmRevenue.test_four_quarters_returns_value_and_end",
      "how": "保存済みファイル",
      "via": "common/sec_data/layer3_builder.py::load_company_facts",
@@ -5717,7 +5733,7 @@
     },
     {
      "file": "tests/test_close_missing_price.py",
-     "line": 190,
+     "line": 192,
      "func": "TestGetTtmRevenue.test_incomplete_quarters_returns_none",
      "how": "保存済みファイル",
      "via": "common/sec_data/layer3_builder.py::load_company_facts",
@@ -5725,7 +5741,7 @@
     },
     {
      "file": "tests/test_close_missing_price.py",
-     "line": 195,
+     "line": 197,
      "func": "TestGetTtmRevenue.test_no_series_returns_none",
      "how": "保存済みファイル",
      "via": "common/sec_data/layer3_builder.py::load_company_facts",
@@ -5945,6 +5961,30 @@
      "func": "_run_audit_main",
      "how": "保存済みファイル",
      "via": "common/sec_data/audit.py::audit_ticker",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_eps_layer3_net_income.py",
+     "line": 13,
+     "func": "test_values_come_from_layer3_by_period_end",
+     "how": "保存済みファイル",
+     "via": "common/sec_data/layer3_builder.py::load_company_facts",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_eps_layer3_net_income.py",
+     "line": 19,
+     "func": "test_layer3_val_suspect_is_passed_through_with_the_same_function",
+     "how": "保存済みファイル",
+     "via": "common/sec_data/layer3_builder.py::load_company_facts",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_eps_layer3_net_income.py",
+     "line": 27,
+     "func": "test_layer3_failure_falls_back_to_empty",
+     "how": "保存済みファイル",
+     "via": "common/sec_data/layer3_builder.py::load_company_facts",
      "type": "テスト"
     },
     {
@@ -6978,22 +7018,6 @@
      "how": "保存済みファイル",
      "via": "common/sec_data/fetcher.py::load_company_facts",
      "type": "Python"
-    },
-    {
-     "file": "tools/sim/step0_rule1_q4_compare.py",
-     "line": 25,
-     "func": "main",
-     "how": "保存済みファイル",
-     "via": "common/sec_data/layer3_builder.py::load_company_facts",
-     "type": "Python"
-    },
-    {
-     "file": "tools/sim/step0_rule1_q4_compare.py",
-     "line": 56,
-     "func": "<module>",
-     "how": "保存済みファイル",
-     "via": "common/sec_data/layer3_builder.py::load_company_facts",
-     "type": "Python"
     }
    ],
    "readers_compute": [],
@@ -7055,7 +7079,7 @@
     "保有銘柄の監視（TANUKI TAIL）"
    ],
    "reader_count": 32,
-   "reader_count_test": 25,
+   "reader_count_test": 26,
    "reader_count_compute": 0,
    "group": "2件以上",
    "note": "SECから取った、その銘柄の全XBRLの申告の生データ",
@@ -7126,7 +7150,7 @@
    "readers": [
     {
      "file": "common/sec_data/quarterly_bs.py",
-     "line": 230,
+     "line": 232,
      "func": "regenerate",
      "how": "保存済みファイル",
      "via": "grep",
@@ -7134,7 +7158,7 @@
     },
     {
      "file": "common/sec_data/quarterly_bs.py",
-     "line": 250,
+     "line": 252,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "common/sec_data/quarterly_bs.py::regenerate",
@@ -8314,7 +8338,7 @@
     },
     {
      "file": "src/value/adjusted_eps_analyzer/pipeline.py",
-     "line": 1017,
+     "line": 1019,
      "func": "run",
      "how": "保存済みファイル",
      "via": "common/sector_master.py::build_entry",
@@ -12658,7 +12682,7 @@
     },
     {
      "file": "src/value/adjusted_eps_analyzer/extract_key_facts.py",
-     "line": 50,
+     "line": 52,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "grep",
@@ -12666,7 +12690,7 @@
     },
     {
      "file": "src/value/adjusted_eps_analyzer/extract_key_facts.py",
-     "line": 155,
+     "line": 157,
      "func": "get_cik",
      "how": "保存済みファイル",
      "via": "common/sec_data/tickers.py::_load",
@@ -12674,7 +12698,7 @@
     },
     {
      "file": "src/value/adjusted_eps_analyzer/extract_key_facts.py",
-     "line": 385,
+     "line": 404,
      "func": "extract_quarterly_facts",
      "how": "保存済みファイル",
      "via": "common/sec_data/tickers.py::_load",
@@ -12706,7 +12730,7 @@
     },
     {
      "file": "src/value/adjusted_eps_analyzer/pipeline.py",
-     "line": 967,
+     "line": 969,
      "func": "run",
      "how": "保存済みファイル",
      "via": "common/sec_data/tickers.py::_load",
@@ -12714,7 +12738,7 @@
     },
     {
      "file": "src/value/adjusted_eps_analyzer/pipeline.py",
-     "line": 984,
+     "line": 986,
      "func": "run",
      "how": "保存済みファイル",
      "via": "common/sec_data/tickers.py::_load",
@@ -12722,7 +12746,7 @@
     },
     {
      "file": "src/value/adjusted_eps_analyzer/pipeline.py",
-     "line": 991,
+     "line": 993,
      "func": "run",
      "how": "保存済みファイル",
      "via": "src/value/adjusted_eps_analyzer/pipeline.py::load_cik_data",
@@ -12730,7 +12754,7 @@
     },
     {
      "file": "src/value/adjusted_eps_analyzer/pipeline.py",
-     "line": 1060,
+     "line": 1062,
      "func": "run",
      "how": "保存済みファイル",
      "via": "common/sec_data/tickers.py::_load",
@@ -12738,7 +12762,7 @@
     },
     {
      "file": "src/value/adjusted_eps_analyzer/pipeline.py",
-     "line": 1061,
+     "line": 1063,
      "func": "run",
      "how": "保存済みファイル",
      "via": "common/sec_data/tickers.py::_load",
@@ -12746,7 +12770,7 @@
     },
     {
      "file": "src/value/adjusted_eps_analyzer/pipeline.py",
-     "line": 1081,
+     "line": 1083,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "src/value/adjusted_eps_analyzer/pipeline.py::load_cik_data",
@@ -13992,17 +14016,17 @@
     },
     {
      "file": "src/value/adjusted_eps_analyzer/extract_key_facts.py",
-     "line": 678,
+     "line": 697,
      "text": "q4_net = annual_net - q1q3_sum"
     },
     {
      "file": "src/value/adjusted_eps_analyzer/extract_key_facts.py",
-     "line": 821,
+     "line": 851,
      "text": "q4_val = annual_val - ytd_9m_val"
     },
     {
      "file": "src/value/adjusted_eps_analyzer/extract_key_facts.py",
-     "line": 849,
+     "line": 879,
      "text": "q4_val = annual_val - q123_sum"
     }
    ],
@@ -14096,7 +14120,7 @@
     },
     {
      "file": "src/value/adjusted_eps_analyzer/extract_key_facts.py",
-     "line": 560,
+     "line": 579,
      "text": "if cand['filed'] > existing_filed:"
     }
    ],
@@ -14644,7 +14668,7 @@
    "dir": "common/sec_data",
    "file": "common/sec_data/layer3_builder.py",
    "decision": "残す（2026-10-20）",
-   "lines": 1896,
+   "lines": 1897,
    "workflows": [],
    "code": [
     "common/multiples.py",
@@ -14654,13 +14678,13 @@
     "src/tail/quarterly_review_generator.py",
     "src/tail/tail_dcf_bridge.py",
     "src/tail/xbrl_segment_fetcher.py",
+    "src/value/adjusted_eps_analyzer/extract_key_facts.py",
     "src/value/hypecore/hypecore.py",
     "src/value/stonks_silo/financial_trend_calculator.py",
     "src/value/stonks_silo/pipeline.py",
     "src/value/tanuki_valuation/calculator/segment_growth_xbrl.py",
     "src/value/tanuki_valuation/pipeline.py",
-    "tools/sim/regen_derived.py",
-    "tools/sim/step0_rule1_q4_compare.py"
+    "tools/sim/regen_derived.py"
    ],
    "same_dir": [
     "common/sec_data/basis_mix.py",
@@ -14824,7 +14848,7 @@
    "dir": "common/sec_data",
    "file": "common/sec_data/quarterly_bs.py",
    "decision": "残す（2026-10-20）",
-   "lines": 253,
+   "lines": 255,
    "workflows": [],
    "code": [],
    "same_dir": [
@@ -15228,17 +15252,20 @@
    "dir": "common/sec_data",
    "file": "common/sec_data/val_guard.py",
    "decision": "残す（2026-10-20）",
-   "lines": 131,
+   "lines": 168,
    "workflows": [],
    "code": [
+    "src/value/adjusted_eps_analyzer/extract_key_facts.py",
     "src/value/tanuki_valuation/data_fetcher.py",
     "src/value/tanuki_valuation/pipeline.py"
    ],
    "same_dir": [
-    "common/sec_data/layer3_builder.py"
+    "common/sec_data/layer3_builder.py",
+    "common/sec_data/quarterly_bs.py"
    ],
    "tests": [
-    "tests/test_layer3_val_guard_stage1.py"
+    "tests/test_layer3_val_guard_stage1.py",
+    "tests/test_val_guard.py"
    ]
   }
  ],
@@ -15326,7 +15353,7 @@
   "unresolved_write_sites": [
    {
     "file": "common/sec_data/quarterly_bs.py",
-    "line": 241,
+    "line": 243,
     "func": "regenerate",
     "path": "{p}"
    }
@@ -15356,7 +15383,7 @@
    },
    {
     "file": "common/sec_data/quarterly_bs.py",
-    "line": 228,
+    "line": 230,
     "output": "common/sec_data/data/{T}/quarterly_{Q}.json",
     "text": "tickers = tickers or sorted(os.path.basename(d) for d in glob.glob(os.path.join(data_dir, \"*\")) if glob.glob(os.path.joi"
    }
@@ -15897,7 +15924,7 @@
     "note": "残す（監査用）: dimension_aggregate_registry の登録の検証コマンド。新しい銘柄を登録する手順（register_ticker）や登録の見直しのとき、人（Claude Code）がこのコマンドをそのまま実行して確かめる"
    }
   ],
-  "written_key_count": 480,
+  "written_key_count": 487,
   "stale_keys": [
    {
     "key": "acquisition",
