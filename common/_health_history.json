@@ -1,24 +1,24 @@
 {
   "_comment": "System Health の問題ごとの継続日数（common/health_history.py）。System_Health.yml が毎日書く。days＝日ごとの問題のキーと重大度、problems＝最新の日の問題ごとの最初に出た日・連続の日数・🆕・昇格。朝の確認では、🔴・🆕・3日以上続く ⚠️ を読んで報告する（CLAUDE_CODE_START.md「毎朝の確認」）",
-  "last_run": "2026-12-07",
+  "last_run": "2026-12-08",
   "overall": 0,
   "problems": {
     "M:CEG": {
       "item": "M",
-      "text": "CEG 84銘柄（REFRESHED 8・SEC_LAG 1・FETCH_FAILED 0・FAILED 0） / SEC_LAG 14日超1件: CEG(28日)",
+      "text": "CEG 84銘柄（REFRESHED 8・SEC_LAG 1・FETCH_FAILED 0・FAILED 0） / SEC_LAG 14日超1件: CEG(29日)",
       "severity": 0,
       "first_seen": "2026-11-24",
-      "streak_days": 14,
+      "streak_days": 15,
       "new": false,
       "escalated": false,
       "acknowledged": true
     },
     "R": {
       "item": "R",
-      "text": "新しい印3件",
+      "text": "新しい印2件",
       "severity": 0,
       "first_seen": "2026-12-04",
-      "streak_days": 4,
+      "streak_days": 5,
       "new": false,
       "escalated": false,
       "acknowledged": true
@@ -146,6 +146,14 @@
     },
     {
       "date": "2026-12-07",
+      "overall": 0,
+      "keys": {
+        "M:CEG": 1,
+        "R": 1
+      }
+    },
+    {
+      "date": "2026-12-08",
       "overall": 0,
       "keys": {
         "M:CEG": 1,
