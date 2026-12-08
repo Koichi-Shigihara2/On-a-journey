@@ -3450,3 +3450,15 @@ Update workflows実装・本番消費者8ファイル中3/8切替完了〉へ既
    - ③**TANUKI・HypeCore**: 日曜後の TANUKI の `latest.json` で、理論株価・判定・funda・stage が、12-06 の前日との差が新しい決算の分だけ（`earnings_pending` が `none` に戻った銘柄）。合格: 置き換えが原因の変化 0（変化した銘柄は、新しい四半期か株価・F&G の動き）
    - ④rcc NG 0・`build_output_inventory.py --check` の出力の一覧が同じ。合格後、PARSER-LAYER3-SINGLE-SOURCE-1 の記録に「段2 済」と書く（段3〈年次〉以降が残るので閉じない）。**古い経路の削除（DUPLICATE-RULES-ZERO-EPIC-1 段2。`BACKLOG.md` の EPIC の段2・目安12-08）は、この確認が済んでから**
 - 結果: 合格（12-07 朝）。記録は `BACKLOG.md` の DUPLICATE-RULES-ZERO-EPIC-1 の「段2 済」
+
+## 2026-12-08 済んだ手順（58。段4a の公開の後の確認に合格。手順57 の①③〜⑦ も合格）
+58. **段4a（EPS ANALYZER の純利益を Layer3 に）の公開の後の確認**（ブランチ `eps-layer3-q4-stage4a`。ID `DUPLICATE-RULES-ZERO-EPIC-1-2`、`config/method_change.json` に scope 31銘柄・理由「会社の出し直しの反映」を登録済み。公開は手順57 の確認の合格の後）
+   - 日時: 公開〔merge→ゲート→push。`committed_at` を公開の commit の時刻に入れ直す〕の翌日の Adjusted EPS Data Update の後
+   - 期限: 公開の翌日
+   - ①**EPS の前後**: EPS の `summary.json` と各銘柄の `quarterly.json` で、31銘柄の前後が試算（`.sim_out/sb`→`sa` の EPS）と一致する。31銘柄の外で EPS の値が変わった銘柄は 0
+   - ②**印8件**（Layer3 の印3＋既知の誤り5）: EPS の `quarterly.json` の `val_suspect` が付くのは、Layer3 の印 `neighbor_outlier` の CELH 2021-06-30・2021-09-30・AVAV 2026-04-30 と、既知の誤り `known_error` の JOBY 2020-12-31・RKLB 2020-12-31・AVAV 2021-04-30・RCAT 2024-04-30・RCAT 2023-04-30 の8期だけ（`known_error` の5件は `[[LAYER3-QUARTERLY-KNOWN-ERRORS-1]]` で直したら `val_guard.py::KNOWN_ERRORS` から消す）
+   - ③**TANUKI**: 理論株価・判定・funda の変化 0（AVAV の `components.per_adjusted_ttm` 58.93→40.49 だけ）。HypeCore の stage の変化 0
+   - ④rcc NG 0。合格後、この手順を削除し、`step0_rule1_q4_compare.py`〔`tools/sim/README.md` の注記どおり〕を消せるか確かめる
+   - 不合格のときは、段4a の merge を戻し、`config/method_change.json` の `DUPLICATE-RULES-ZERO-EPIC-1-2` の行を消す
+- 結果: 合格。EPS は31銘柄・420セルが試算（`sb`→`sa`）と一致（31銘柄の外は0）、印8件、TANUKI は理論株価・判定・funda の変化0・AVAV `per_adjusted_ttm` 56.4→38.75（株価が試算の時と違う分を除けば試算と同じ比）、印は30銘柄（RKLB は TANUKI に無い）、HypeCore は変化0（EPS を読まないので起動していない）、rcc NG 0
+- 手順57 ①〜⑦（②は初回の行数だけ）: 取り直し568行・close の衝突0、Daily 240秒・下流4つ success、指数の出来高は同じ・^NYA ^RUT は None、distribution 50 のまま、理論株価の変化0、拒んだ記録の増加0。[R] は F 12-04 が解消、ADP 12-03（範囲の外）と TECH 12-02 が残り、台帳の R の review_by を 12-16 に
