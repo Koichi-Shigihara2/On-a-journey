@@ -11,6 +11,7 @@ from typing import Optional, Dict, Any, List
 from .config import get_ticker_info
 from .quarterly import TICKER_RESTRICTIONS, _classify_period
 from .layer3_builder import _ytd_to_quarterly
+from .q4_implied import implied_q4_value
 from .tag_definitions import (
     TAG_CANDIDATES, NET_INCOME_CANDIDATES, with_derived_net_income,
     with_derived_intangibles, INTANGIBLE_RESOLVED_DERIVED,
@@ -2322,7 +2323,8 @@ class SECParser:
         if len(standalone_qs) < 3:
             return False
         total_q = sum(standalone_qs.values())
-        implied_q4 = annual_val - total_q
+        # Q4相当の残差は Layer3 と同じ関数で出す（履歴を渡さないので年次 − 合計のまま。規則1 は q4_implied.py の1か所）
+        implied_q4, _ = implied_q4_value({"val": annual_val}, [{"val": v} for v in standalone_qs.values()], tag)
         if implied_q4 <= 0:
             return False
         avg_q = total_q / len(standalone_qs)

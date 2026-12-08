@@ -105,7 +105,7 @@
 - Python・保存済みファイル: `common/sector_master.py` 行 206・291・350・363（経由 `common/sector_master.py::_load_json`、`common/sector_master.py::build_entry`）
 - Python・保存済みファイル: `common/system_health.py` 行 89（経由 `common/market_data/reader.py::get_attributes`）
 - Python・保存済みファイル: `scripts/analysis/market_pulse_redesign.py` 行 404・478（経由 `common/market_data/reader.py::get_attributes`）
-- Python・保存済みファイル: `src/value/adjusted_eps_analyzer/extract_key_facts.py` 行 1072・1197・1220（経由 `common/market_data/reader.py::get_attributes`）
+- Python・保存済みファイル: `src/value/adjusted_eps_analyzer/extract_key_facts.py` 行 1083・1208・1231（経由 `common/market_data/reader.py::get_attributes`）
 - Python・保存済みファイル: `src/value/adjusted_eps_analyzer/pipeline.py` 行 649・663・1019（経由 `common/market_data/reader.py::get_attributes`、`common/sector_master.py::build_entry`）
 - Python・保存済みファイル: `src/value/adjusted_eps_analyzer/sector_classifier_v2.py` 行 47（経由 `common/sector_master.py::build_entry`）
 - Python・保存済みファイル: `src/value/hypecore/hypecore.py` 行 236・490・545・548・1084（経由 `common/market_data/reader.py::get_attributes`）

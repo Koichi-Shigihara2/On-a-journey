@@ -1746,43 +1746,21 @@
    ],
    "sites": [
     {
-     "file": "common/sec_data/parser.py",
-     "line": 2325,
-     "text": "implied_q4 = annual_val - total_q"
-    },
-    {
      "file": "common/sec_data/q4_implied.py",
      "line": 191,
      "text": "q4_val = fy_val - sum(q[\"val\"] or 0 for q in quarters)"
     },
     {
      "file": "common/sec_data/q4_implied.py",
-     "line": 200,
+     "line": 217,
      "text": "def build_q4_implied_entries("
-    },
-    {
-     "file": "src/value/adjusted_eps_analyzer/extract_key_facts.py",
-     "line": 697,
-     "text": "q4_net = annual_net - q1q3_sum"
-    },
-    {
-     "file": "src/value/adjusted_eps_analyzer/extract_key_facts.py",
-     "line": 851,
-     "text": "q4_val = annual_val - ytd_9m_val"
-    },
-    {
-     "file": "src/value/adjusted_eps_analyzer/extract_key_facts.py",
-     "line": 879,
-     "text": "q4_val = annual_val - q123_sum"
     }
    ],
    "files": [
-    "common/sec_data/parser.py",
-    "common/sec_data/q4_implied.py",
-    "src/value/adjusted_eps_analyzer/extract_key_facts.py"
+    "common/sec_data/q4_implied.py"
    ],
    "in_layer": false,
-   "duplicated": true
+   "duplicated": false
   },
   {
    "id": "latest_filed",
@@ -1866,7 +1844,7 @@
     },
     {
      "file": "src/value/adjusted_eps_analyzer/extract_key_facts.py",
-     "line": 579,
+     "line": 586,
      "text": "if cand['filed'] > existing_filed:"
     }
    ],
