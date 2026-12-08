@@ -1,6 +1,6 @@
 {
   "ticker": "TDY",
-  "last_updated": "2026-12-08T09:21:49.478637",
+  "last_updated": "2026-12-08T12:18:22.542036",
   "quarters": [
     {
       "gaap_eps": 5.816631130063966,
@@ -49,16 +49,16 @@
       "pretax_income": 346800000.0,
       "ai_analysis": {
         "health": "調整大",
-        "comment": "SBCと無形資産償却費はいずれも恒常的に発生する非現金費用であり、一過性とは言えない。市場がGAAP EPS（5.82）で評価する場合、これらの費用により企業のキャッシュ生成能力や実力が過小評価される可能性がある。ただしSBCは実質的な希薄化コスト、無形資産償却も買収の経済的対価を反映するため、調整後EPS（6.95）を過信すると過大評価リスクが生じる。投資家は調整の持続可能性とFCFを慎重に検証すべき。",
+        "comment": "SBCと無形資産償却の調整によりAdjusted EPSがGAAP EPSを約19%上回る水準です。これらは主に恒常的な非現金費用であり一過性とは判断しにくいため、市場がGAAP EPSのみで評価する場合に企業の実力（キャッシュ生成力）が過小評価される可能性があります。ただしSBCは実質的な希薄化コストを伴うため、調整後EPSを過信すると過大評価リスクも存在します。投資家は調整項目の持続性と真の経済的利益を慎重に検証すべきです。",
         "sources": [
           {
             "item": "sbc",
-            "snippet": "株式報酬費用は非現金だが毎期発生する恒常的な報酬コストであり、調整の正当性は限定的。",
+            "snippet": "非現金費用として毎期発生する株式報酬費用をadd_back。恒常的な運用コストである可能性が高い",
             "confidence": 0.2
           },
           {
             "item": "amortization_intangibles",
-            "snippet": "無形資産償却費は買収関連の非現金費用だが、取得後複数期にわたり継続する恒常的項目であり一過性ではない。",
+            "snippet": "買収関連無形資産の償却としてadd_back。買収後の複数期にわたる恒常的な非現金費用",
             "confidence": 0.2
           }
         ]
@@ -909,22 +909,22 @@
     },
     {
       "gaap_eps": 3.4854881266490767,
-      "adjusted_eps": 3.677285872487695,
+      "adjusted_eps": 3.6633369455176137,
       "gaap_net_income": 132100000.0,
-      "adjusted_net_income": 139369134.56728363,
+      "adjusted_net_income": 138840470.23511755,
       "diluted_shares_used": 37900000.0,
       "adjustments": [
         {
           "item_id": "amortization_intangibles",
           "item_name": "無形資産償却費",
-          "amount": 10400000,
+          "amount": 9600000,
           "unit": "USD",
           "direction": "add_back",
           "pre_tax": true,
           "reason": "買収関連無形資産の償却",
           "extracted_from": "us-gaap:AmortizationOfIntangibleAssets",
           "category": "買収・統合関連",
-          "net_amount": 6872636.31815908,
+          "net_amount": 6343971.985992997,
           "tax_rate_applied": 0.3391695847923962
         },
         {
@@ -941,7 +941,7 @@
           "tax_rate_applied": 0.3391695847923962
         }
       ],
-      "net_adjustment_total": 7269134.5672836425,
+      "net_adjustment_total": 6740470.235117559,
       "filing_date": "2021-01-03",
       "form": "10-K",
       "sector": "Technology",
@@ -1363,7 +1363,7 @@
         {
           "item_id": "amortization_intangibles",
           "item_name": "無形資産償却費",
-          "amount": -134400000.0,
+          "amount": -134400000,
           "unit": "USD",
           "direction": "add_back",
           "pre_tax": true,

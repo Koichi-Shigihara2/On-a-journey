@@ -1,6 +1,6 @@
 {
   "ticker": "CELH",
-  "last_updated": "2026-12-08T09:19:04.992429",
+  "last_updated": "2026-12-08T12:15:35.734235",
   "quarters": [
     {
       "gaap_eps": 0.4980385387898569,
@@ -86,26 +86,26 @@
       },
       "ai_analysis": {
         "health": "調整中",
-        "comment": "調整項目にはSBCや無形資産償却のような恒常的・非現金費用と、異常貸倒引当やリストラのような一過性費用が混在。GAAP EPSに市場が着目する場合、非現金・一時的項目を加味しないため企業の実力（調整後EPS）が過小評価されるリスクがある。特にSBC（恒常的コスト）と償却費の調整額が大きいため、Adjusted EPSが実態を過大に示す可能性も。投資家はこれら調整の持続可能性を精査し、コア事業の収益性を優先的に評価すべき。",
+        "comment": "調整項目には恒常的な株式報酬費用(SBC)・無形資産償却と一過性のリストラ費用・異常貸倒引当金が混在。市場がGAAP EPSで判断する場合、非現金・一時的費用が同社の真の収益力(Adjusted EPS 0.56)を覆い隠し、実力を過小評価する可能性がある。ただしSBCなど毎期発生するコストのadd-backは調整後EPSを持続可能以上に押し上げており、過大評価リスクも伴う。投資家は調整の持続性とキャッシュフローへの影響を注視し、SBCの希薄化効果を考慮すべき。",
         "sources": [
           {
             "item": "sbc",
-            "snippet": "株式報酬費用は非現金費用だが、毎期発生する恒常的な報酬コストであり一過性とはみなせない",
+            "snippet": "株式報酬費用は非現金費用だが成長企業では恒常的に発生する運用コスト",
             "confidence": 0.2
           },
           {
             "item": "amortization_intangibles",
-            "snippet": "買収関連無形資産の償却は非現金だが継続的に発生する恒常的費用",
-            "confidence": 0.25
+            "snippet": "買収関連無形資産の償却は定期的に発生する非現金費用であり経済的コストを反映",
+            "confidence": 0.2
           },
           {
             "item": "loan_loss_provision_abnormal",
-            "snippet": "マクロ変動による一時的影響の異常貸倒引当金繰入であり非経常的",
-            "confidence": 0.75
+            "snippet": "マクロ変動による一時的な異常貸倒引当金繰入であり非経常的",
+            "confidence": 0.8
           },
           {
             "item": "restructuring",
-            "snippet": "一過性の事業再編費用でありリストラ関連の非経常的項目",
+            "snippet": "一過性の事業再編費用であり通常は非経常的項目",
             "confidence": 0.8
           }
         ]
@@ -1630,9 +1630,9 @@
     },
     {
       "gaap_eps": 0.007459123636559025,
-      "adjusted_eps": 0.01494198871368585,
+      "adjusted_eps": 0.015012752605476971,
       "gaap_net_income": 1665861.0,
-      "adjusted_net_income": 3337024.223404888,
+      "adjusted_net_income": 3352828.064886383,
       "diluted_shares_used": 223332000.0,
       "adjustments": [
         {
@@ -1651,31 +1651,31 @@
         {
           "item_id": "amortization_intangibles",
           "item_name": "無形資産償却費",
-          "amount": 153917,
+          "amount": 171000,
           "unit": "USD",
           "direction": "add_back",
           "pre_tax": true,
           "reason": "買収関連無形資産の償却",
           "extracted_from": "us-gaap:AmortizationOfIntangibleAssets",
           "category": "買収・統合関連",
-          "net_amount": 143882.6374841614,
+          "net_amount": 159851.93974539262,
           "tax_rate_applied": 0.06519333482226529
         },
         {
           "item_id": "loan_loss_provision_abnormal",
           "item_name": "貸倒引当金繰入（異常変動分）",
-          "amount": 12492,
+          "amount": 12315,
           "unit": "USD",
           "direction": "add_back",
           "pre_tax": true,
           "reason": "マクロ変動による一時的影響",
           "extracted_from": "us-gaap:ProvisionForDoubtfulAccounts",
           "category": "金融関連",
-          "net_amount": 11677.604861400261,
+          "net_amount": 11512.144081663802,
           "tax_rate_applied": 0.06519333482226529
         }
       ],
-      "net_adjustment_total": 1671163.2234048883,
+      "net_adjustment_total": 1686967.064886383,
       "filing_date": "2020-12-31",
       "form": "10-K",
       "sector": "一般消費財 / 製造 / EV",

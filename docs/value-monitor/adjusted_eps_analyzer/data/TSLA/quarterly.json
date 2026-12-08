@@ -1,6 +1,6 @@
 {
   "ticker": "TSLA",
-  "last_updated": "2026-12-08T09:21:03.241432",
+  "last_updated": "2026-12-08T12:17:30.974315",
   "quarters": [
     {
       "gaap_eps": 0.22225360067777464,
@@ -58,17 +58,17 @@
       },
       "ai_analysis": {
         "health": "過大調整",
-        "comment": "調整項目の大部分を占めるSBC（株式報酬費用）はテスラのような成長企業において毎期発生する恒常的な非現金コストであり、一過性とは判断しにくい。一方、投資公正価値変動は非経常的と見なせるが、全体の調整幅が大きくGAAP EPSを2倍以上に引き上げている。市場がGAAP EPSのみで判断する場合、企業の実力（特に非現金項目を調整したキャッシュ創出力）が過小評価される可能性があるが、SBCを恒常コストとみなせば調整後EPSは過大評価リスクを伴う。投資家はSBCの希薄化効果や長期インセンティブの観点から本質的な収益力を慎重に評価すべき。",
+        "comment": "SBCは恒常的な非現金費用であり毎期発生するため調整によりGAAP EPSの実態が歪められ、市場がGAAPベースで判断する場合にTSLAの事業実力が過小評価されるリスクがある。ただしSBCは株主希薄化を伴う実質コストのため加算は過大調整の側面が強く、投資家は調整後EPSを鵜呑みにせず希薄化影響を注視すべき。投資公正価値変動は非経常的で調整は妥当だが、全体として調整幅が大きく(GAAP 0.22→調整後 0.53)、過小評価の可能性はある一方で過大評価リスクも孕む。",
         "sources": [
           {
             "item": "sbc",
-            "snippet": "株式報酬費用は成長企業で毎期多額に発生する恒常的な非現金コストであり、調整により実力の過大評価リスクがある",
+            "snippet": "株式報酬費用は非現金費用だが、テスラの事業運営で毎期発生する恒常的なコストであり株主希薄化効果を伴う実質コストである。",
             "confidence": 0.2
           },
           {
             "item": "investment_fv_change",
-            "snippet": "投資公正価値変動は市場変動による非現金・非経常的な項目で調整対象として妥当",
-            "confidence": 0.75
+            "snippet": "投資公正価値変動損益は非現金・非経常の投資時価評価変動であり、コア事業の実力把握のため調整すべき一過性項目。",
+            "confidence": 0.8
           }
         ]
       }
@@ -206,7 +206,7 @@
         {
           "item_id": "restructuring",
           "item_name": "リストラ費用",
-          "amount": 152000000.0,
+          "amount": 152000000,
           "unit": "USD",
           "direction": "add_back",
           "pre_tax": true,
@@ -1135,9 +1135,9 @@
     },
     {
       "gaap_eps": 0.05450683860883157,
-      "adjusted_eps": 0.11235419616808175,
+      "adjusted_eps": 0.11240944331850629,
       "gaap_net_income": 139483000.0,
-      "adjusted_net_income": 287514387.9941212,
+      "adjusted_net_income": 287655765.4520576,
       "diluted_shares_used": 2559000000.0,
       "adjustments": [
         {
@@ -1156,18 +1156,18 @@
         {
           "item_id": "litigation_settlement",
           "item_name": "訴訟和解金・罰金",
-          "amount": 4100000.0,
+          "amount": 4300000,
           "unit": "USD",
           "direction": "add_back",
           "pre_tax": true,
           "reason": "非経常的な訴訟関連費用",
           "extracted_from": "us-gaap:LitigationSettlementExpense",
           "category": "訴訟・罰金関連",
-          "net_amount": 2898237.8876951146,
+          "net_amount": 3039615.345631462,
           "tax_rate_applied": 0.29311271031826475
         }
       ],
-      "net_adjustment_total": 148031387.99412122,
+      "net_adjustment_total": 148172765.45205757,
       "filing_date": "2018-12-31",
       "form": "10-K",
       "sector": "一般消費財 / 製造 / EV",

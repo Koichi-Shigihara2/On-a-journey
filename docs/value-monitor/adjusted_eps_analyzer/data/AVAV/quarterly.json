@@ -1,6 +1,6 @@
 {
   "ticker": "AVAV",
-  "last_updated": "2026-12-08T09:18:44.385360",
+  "last_updated": "2026-12-08T12:15:13.032537",
   "quarters": [
     {
       "gaap_eps": -0.10168077355264213,
@@ -62,7 +62,7 @@
       "pretax_income": -5463000.0,
       "ai_analysis": {
         "health": "調整大",
-        "comment": "調整項目はM&A統合費用、異常貸倒引当金、在庫評価損の3つで、全てadd_backされており、GAAP EPSが-0.10の赤字からAdjusted EPS+0.06の黒字へ転換している。これらは主に一過性項目と見なされるため、市場がGAAP EPSのみで判断する場合、企業の実力を過小評価している可能性が高い。特に買収統合と在庫減損は非経常的性質が強く、投資家は調整後コア利益に着目すべき。過小評価リスクが大きい一方、貸倒引当金のマクロ要因が今後繰り返す場合の持続可能性には注意が必要。",
+        "comment": "調整項目はM&A統合費用、異常変動の貸倒引当金、在庫評価損と主に一過性の性質を持つが、合計でEPSを約0.17押し上げており赤字から黒字化している。市場がGAAP EPSのマイナス値で判断する場合、AVAVの本業収益力を実質的に過小評価している可能性が高い。投資家はこれら非経常項目の再発リスクを注視し、過小評価による投資機会がある一方で、調整の恣意性による過大評価リスクにも留意すべき。",
         "sources": [
           {
             "item": "ma_integration",
@@ -72,21 +72,21 @@
           {
             "item": "loan_loss_provision_abnormal",
             "snippet": "マクロ変動による一時的影響",
-            "confidence": 0.7
+            "confidence": 0.65
           },
           {
             "item": "inventory_writeoff",
             "snippet": "一過性の在庫評価損",
-            "confidence": 0.65
+            "confidence": 0.7
           }
         ]
       }
     },
     {
       "gaap_eps": 1.2869711880532306,
-      "adjusted_eps": 2.930948843720335,
+      "adjusted_eps": 1.4921344494770608,
       "gaap_net_income": 63174000.0,
-      "adjusted_net_income": 143872500.0,
+      "adjusted_net_income": 73244920.0,
       "diluted_shares_used": 49087346.0,
       "adjustments": [
         {
@@ -100,19 +100,6 @@
           "extracted_from": "us-gaap:BusinessCombinationAcquisitionRelatedCosts",
           "category": "買収・統合関連",
           "net_amount": 7342260.0,
-          "tax_rate_applied": 0.21
-        },
-        {
-          "item_id": "goodwill_impairment",
-          "item_name": "のれん減損",
-          "amount": 89402000,
-          "unit": "USD",
-          "direction": "add_back",
-          "pre_tax": true,
-          "reason": "非現金減損",
-          "extracted_from": "us-gaap:GoodwillImpairmentLoss",
-          "category": "買収・統合関連",
-          "net_amount": 70627580.0,
           "tax_rate_applied": 0.21
         },
         {
@@ -142,7 +129,7 @@
           "tax_rate_applied": 0.21
         }
       ],
-      "net_adjustment_total": 80698500.0,
+      "net_adjustment_total": 10070920.0,
       "filing_date": "2026-04-30",
       "form": "10-K",
       "sector": "宇宙・航空",
@@ -1270,7 +1257,7 @@
         {
           "item_id": "loan_loss_provision_abnormal",
           "item_name": "貸倒引当金繰入（異常変動分）",
-          "amount": 22000.0,
+          "amount": 22000,
           "unit": "USD",
           "direction": "add_back",
           "pre_tax": true,

@@ -1,6 +1,6 @@
 {
   "ticker": "HON",
-  "last_updated": "2026-12-08T09:21:51.218037",
+  "last_updated": "2026-12-08T12:18:09.475978",
   "quarters": [
     {
       "gaap_eps": 2.080200501253133,
@@ -75,27 +75,27 @@
       "pretax_income": 724000000.0,
       "ai_analysis": {
         "health": "調整大",
-        "comment": "調整項目のうちSBCと無形資産償却が大半を占め、これらは恒常的に発生する非現金費用であるため、調整後EPSがGAAP EPSを約35%上回る大幅な調整となっている。市場がGAAP EPSのみで判断する場合、企業の実力（特に買収後のコア収益力）が過小評価される可能性が高い。ただしSBC・償却の加算は実質的な経済コストを無視した過大調整のリスクもあり、投資家はこれらの項目の継続性と真のコアEPSを慎重に検証する必要がある。過小評価リスクの方がやや優勢だが、調整の質に注意。",
+        "comment": "調整項目には恒常的なSBCや無形資産償却が大半を占めつつ、M&A統合・リストラ費用も含まれるため、調整後EPS（2.81）はGAAP EPS（2.08）を約35%上回る大幅調整となっている。市場がGAAP EPSで判断する場合、非現金・買収関連費用の影響で企業の実力が見えにくくなり、過小評価の可能性がある。ただしSBC・償却は毎期発生する恒常コストのため過大調整リスクも高く、投資家は持続可能なコアEPSを慎重に見極める必要がある。",
         "sources": [
           {
             "item": "sbc",
-            "snippet": "非現金費用だが毎期発生する恒常的な株式報酬コストであり、調整により実力値が過大に見えるリスク",
+            "snippet": "株式報酬費用は非現金費用だが、企業が継続的に付与する恒常的な運用コストである。",
             "confidence": 0.2
           },
           {
             "item": "amortization_intangibles",
-            "snippet": "買収関連無形資産の償却は非現金だが定期的に発生する継続的な費用",
+            "snippet": "買収関連無形資産の償却は定期的に発生する非現金費用であり、恒常的と見なされる。",
             "confidence": 0.2
           },
           {
             "item": "ma_integration",
-            "snippet": "一過性の買収統合コストとして加算されており、真に一時的である可能性が高い",
+            "snippet": "M&A統合費用は一過性の買収統合コストであり、特定の取引に関連する。",
             "confidence": 0.8
           },
           {
             "item": "restructuring",
-            "snippet": "一過性の事業再編費用として位置づけられるが、事業環境次第で繰り返される可能性",
-            "confidence": 0.7
+            "snippet": "リストラ費用は一過性の事業再編費用であり、通常は非経常的と分類される。",
+            "confidence": 0.8
           }
         ]
       }
@@ -822,9 +822,9 @@
     },
     {
       "gaap_eps": 3.7803052978150253,
-      "adjusted_eps": 4.291050583657587,
+      "adjusted_eps": 4.286321460640527,
       "gaap_net_income": 1263000000.0,
-      "adjusted_net_income": 1433640000.0,
+      "adjusted_net_income": 1432060000.0,
       "diluted_shares_used": 334100000.0,
       "adjustments": [
         {
@@ -843,14 +843,14 @@
         {
           "item_id": "amortization_intangibles",
           "item_name": "無形資産償却費",
-          "amount": 76000000,
+          "amount": 74000000,
           "unit": "USD",
           "direction": "add_back",
           "pre_tax": true,
           "reason": "買収関連無形資産の償却",
           "extracted_from": "us-gaap:AmortizationOfIntangibleAssets",
           "category": "買収・統合関連",
-          "net_amount": 60040000.0,
+          "net_amount": 58460000.0,
           "tax_rate_applied": 0.21
         },
         {
@@ -867,7 +867,7 @@
           "tax_rate_applied": 0.21
         }
       ],
-      "net_adjustment_total": 170640000.0,
+      "net_adjustment_total": 169060000.0,
       "filing_date": "2023-12-31",
       "form": "10-K",
       "sector": "一般消費財 / 製造 / EV",
@@ -1819,10 +1819,10 @@
       "pretax_income": 1822000000.0
     },
     {
-      "gaap_eps": 4.573705179282869,
-      "adjusted_eps": 5.249868229727039,
-      "gaap_net_income": 1722000000.0,
-      "adjusted_net_income": 1976575388.4922302,
+      "gaap_eps": 4.571049136786189,
+      "adjusted_eps": 5.247103462899104,
+      "gaap_net_income": 1721000000.0,
+      "adjusted_net_income": 1975534453.7815125,
       "diluted_shares_used": 376500000.0,
       "adjustments": [
         {
@@ -1835,8 +1835,8 @@
           "reason": "非現金費用",
           "extracted_from": "us-gaap:ShareBasedCompensation",
           "category": "株式報酬関連",
-          "net_amount": 31821923.561528772,
-          "tax_rate_applied": 0.2767744645107098
+          "net_amount": 31816806.722689074,
+          "tax_rate_applied": 0.276890756302521
         },
         {
           "item_id": "restructuring",
@@ -1848,11 +1848,11 @@
           "reason": "一過性の事業再編費用",
           "extracted_from": "us-gaap:RestructuringCharges",
           "category": "リストラ・事業再編関連",
-          "net_amount": 222753464.9307014,
-          "tax_rate_applied": 0.2767744645107098
+          "net_amount": 222717647.05882353,
+          "tax_rate_applied": 0.276890756302521
         }
       ],
-      "net_adjustment_total": 254575388.49223018,
+      "net_adjustment_total": 254534453.7815126,
       "filing_date": "2018-12-31",
       "form": "10-K",
       "sector": "一般消費財 / 製造 / EV",
@@ -1862,7 +1862,7 @@
       "fiscal_year": 2018,
       "quarter": 4,
       "tax_expense": 659000000.0,
-      "pretax_income": 2381000000.0
+      "pretax_income": 2380000000.0
     },
     {
       "gaap_eps": 6.218085106382978,

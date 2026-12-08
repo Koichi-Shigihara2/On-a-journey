@@ -1,6 +1,6 @@
 {
   "ticker": "MRVL",
-  "last_updated": "2026-12-08T09:20:23.729197",
+  "last_updated": "2026-12-08T12:16:47.011734",
   "quarters": [
     {
       "gaap_eps": 0.7514908381220861,
@@ -83,27 +83,27 @@
         }
       },
       "ai_analysis": {
-        "health": "調整大",
-        "comment": "SBCと無形資産償却が調整の大部分を占め、これらは恒常的に発生する項目（非現金だが実質的なコスト）であるため、調整後EPSは実態を大幅に上方修正したものとなっています。市場がGAAP EPSで判断する場合、非現金・買収関連費用により企業の真の収益力やキャッシュ生成能力が見えにくくなり、銘柄の実力を過小評価するリスクがあります。一方でSBCは株主希薄化を伴う恒常コストであるため、過大調整の懸念もあり、調整後ベースでの過大評価リスクも存在します。投資家は調整項目の持続可能性とフリーキャッシュフローを慎重に検証すべきです。",
+        "health": "過大調整",
+        "comment": "SBCと無形資産償却が調整の大部分を占め、これらは恒常的な非現金コストであるためAdjusted EPSは実態を過大に示す可能性が高い。市場がGAAP EPS(0.75)で判断する場合、非現金費用により企業の実力が過小評価されているように見えるが、恒常項目の全額加回は過大調整のリスクを伴い、持続可能な利益を過大評価する恐れがある。投資家はコア事業のキャッシュフローとSBCの経済的コストに特に注目すべき。",
         "sources": [
           {
             "item": "sbc",
-            "snippet": "非現金費用。毎期発生する恒常的な株式報酬関連コスト",
+            "snippet": "非現金費用だがテック企業では毎期発生する恒常的な運用コスト(株式報酬費用)",
             "confidence": 0.2
           },
           {
             "item": "amortization_intangibles",
-            "snippet": "買収関連無形資産の償却。過去のM&Aから継続的に発生する項目",
+            "snippet": "買収関連無形資産の償却は定期的に発生する恒常的な非現金費用",
             "confidence": 0.2
           },
           {
             "item": "restructuring",
-            "snippet": "一過性の事業再編費用",
+            "snippet": "一過性の事業再編費用としてリストラ費用を調整",
             "confidence": 0.8
           },
           {
             "item": "contingent_consideration_fv",
-            "snippet": "非現金・非経常の買収偶発対価時価変動",
+            "snippet": "非現金・非経常の買収偶発対価公正価値変動(非経常項目)",
             "confidence": 0.75
           }
         ]
@@ -1199,14 +1199,14 @@
         {
           "item_id": "amortization_intangibles",
           "item_name": "無形資産償却費",
-          "amount": 294807000,
+          "amount": 294800000,
           "unit": "USD",
           "direction": "add_back",
           "pre_tax": true,
           "reason": "買収関連無形資産の償却",
           "extracted_from": "us-gaap:AmortizationOfIntangibleAssets",
           "category": "買収・統合関連",
-          "net_amount": 232897530.0,
+          "net_amount": 232892000.0,
           "tax_rate_applied": 0.21
         },
         {
