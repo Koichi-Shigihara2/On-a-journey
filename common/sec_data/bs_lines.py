@@ -32,6 +32,7 @@ from datetime import date
 from typing import Any, Dict, List, Optional, Tuple
 
 from . import cf_lines as _cf
+from .fact_selection import select_latest_filed
 
 DATA_DIR = _cf.DATA_DIR
 XBRLI = _cf.XBRLI
@@ -289,7 +290,7 @@ def zero_fields_with_10k(rec: Dict[str, Any], records: Dict[str, Dict[str, Any]]
         return [f for f in z if f in ZERO_ALWAYS]
     tenk = [r for r in records.values() if r.get("status") == "ok" and str(r.get("form", "")).startswith("10-K")
             and r.get("concepts") and (r.get("filed") or "") <= (rec.get("filed") or "")]
-    last = max(tenk, key=lambda r: r["filed"]) if tenk else None
+    last = select_latest_filed(tenk, lambda r: r["filed"]) if tenk else None
     zk = set(zero_fields(last)) if last else set()
     return [f for f in z if f in ZERO_ALWAYS or (f in ZERO_IF_10K and f in zk)]
 
@@ -440,7 +441,7 @@ def latest_balance(ticker: str, cash: Optional[float], data_dir: str = DATA_DIR)
     recs = [r for r in allrecs.values() if r.get("status") == "ok"]
     if not recs or cash is None:
         return {}
-    rec = max(recs, key=lambda r: r["filed"])
+    rec = select_latest_filed(recs, lambda r: r["filed"])
     rv = record_values(rec)
     ends = sorted({d for _k, d in rv})
     if not ends:

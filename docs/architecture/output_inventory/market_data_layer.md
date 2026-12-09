@@ -9,7 +9,7 @@
 
 **件数**: 出力 10（ファイル 10・人が見るもの 0）／読み手0件 0／テストだけ 0／1件 3／2件以上 7／規則の二重 0（検出式 3種のうち。市場データ層のファイルを含むもの 0）
 
-**誰も読まないキー**: **28**（この段階のJSONのキーで今の書き手のコードにある 125 のうち。下の「誰も読まないキー」。今の書き手のコードに無いキー 4 は数えない）
+**誰も読まないキー**: **29**（この段階のJSONのキーで今の書き手のコードにある 126 のうち。下の「誰も読まないキー」。今の書き手のコードに無いキー 4 は数えない）
 
 **止める条件**（1割）: 書き手が外にもある・書き手のパスを決めきれない 0＋1件（9.1%）、読み方を決めきれない読み込み 1件＋ファイル名で当たった行 4件／解決できた読み込み 25件＋ファイル名で当たった行 43件（6.8%）→ 当たらない
 
@@ -156,7 +156,7 @@
 - Python・保存済みファイル: `browser_checks/market_pulse_elements.py` 行 799・820・837・864・941（経由 `common/market_data/reader.py::_load_daily_payload`）
 - Python・保存済みファイル: `common/external_watch.py` 行 50（経由 `common/market_data/futures_roll.py::_load`）
 - Python・保存済みファイル: `common/market_data/daily_guard.py` 行 71・77・91・101・114・121（経由 `common/market_data/daily_guard.py::jpx_pending`）
-- Python・保存済みファイル: `common/market_data/fetcher.py` 行 513・566・567・587・609・610・619・623・624・638・639・777 ほか23（経由 `common/market_data/fetcher.py::_load_json`、`common/market_data/fetcher.py::_mark_no_bar_rows`、`common/market_data/fetcher.py::_repair_close_missing_records` ほか）
+- Python・保存済みファイル: `common/market_data/fetcher.py` 行 528・582・583・603・625・626・635・639・640・654・655・793 ほか23（経由 `common/market_data/fetcher.py::_load_json`、`common/market_data/fetcher.py::_mark_no_bar_rows`、`common/market_data/fetcher.py::_repair_close_missing_records` ほか）
 - Python・保存済みファイル: `common/market_data/futures_roll.py` 行 39・41・86・107・109・124（経由 `common/market_data/futures_roll.py::_load`）
 - Python・保存済みファイル: `common/market_data/reader.py` 行 70・71・96・121・150・156・183・207・232・362・381（経由 `common/market_data/reader.py::_load_daily_payload`、`common/market_data/reader.py::_load_json`）
 - Python・保存済みファイル: `common/multiples.py` 行 75・164・418・423・425・428・434・462・470（経由 `common/multiples.py::_daily_rows`、`common/multiples.py::_load`）
@@ -182,7 +182,7 @@
 - テスト・保存済みファイル: `tests/test_market_data_daily_write.py` 行 132・136・144・161・176・183（経由 `common/market_data/fetcher.py::backfill_daily_prices`、`common/market_data/fetcher.py::find_missing_trading_days`、`common/market_data/fetcher.py::mark_and_repair_provisional_rows`）
 - テスト・保存済みファイル: `tests/test_market_data_fetcher.py` 行 725・756・773・784・801（経由 `common/market_data/fetcher.py::backfill_daily_prices`）
 - テスト・保存済みファイル: `tests/test_market_data_reader.py` 行 43・48・57・64・69・74・75・80・96・108・122・127 ほか30（経由 `common/market_data/reader.py::_load_daily_payload`）
-- テスト・保存済みファイル: `tests/test_market_data_refresh.py` 行 42・51・62・69・79・87・95・104・106・108・112・119 ほか10（経由 `common/market_data/fetcher.py::fetch_daily_prices`、`common/market_data/fetcher.py::refresh_recent_daily_rows`、`common/market_data/reader.py::_load_daily_payload`）
+- テスト・保存済みファイル: `tests/test_market_data_refresh.py` 行 46・55・66・72・80・89・96・106・114・122・131・133 ほか13（経由 `common/market_data/fetcher.py::fetch_daily_prices`、`common/market_data/fetcher.py::refresh_recent_daily_rows`、`common/market_data/reader.py::_load_daily_payload`）
 - テスト・保存済みファイル: `tests/test_market_data_stale_provisional.py` 行 67・79・89・107・121・129・136・137・138・164・175・185 ほか7（経由 `common/market_data/fetcher.py::fetch_daily_prices`、`common/market_data/fetcher.py::find_missing_trading_days`、`common/market_data/reader.py::_load_daily_payload`）
 - テスト・保存済みファイル: `tests/test_output_inventory_check.py` 行 428
 - テスト・保存済みファイル: `tests/test_registration_consistency_gate.py` 行 65・72・78・83（経由 `common/market_data/fetcher.py::find_missing_trading_days`）
@@ -228,6 +228,7 @@
 この段階の出力のJSON（全ファイル、入れ子8段まで）のキーのうち、テストを除くコード（.py・.js・.html。書き手のファイルを含む）に読みの形（`.key`・`['key']`〈代入でない〉・`.get('key')`）で出てこないもの。銘柄名・日付など小文字を含まないキーは除く。Pythonで`for k in d`・`d.items()`のように回して読むものは拾えないので、消す前にキーの名前でgrepする
 
 - `_contract_roll`（`common/market_data/daily/{T}.json`）: 残す（動的な読み）: 先物の限月の切り替えの印。fetcher が既存の行の印を上書きしないために自分で読む（_MARK_KEYS）
+- `_fetched_at`（`common/market_data/daily/{T}.json`）
 - `ago_30d`（`common/market_data/attributes/{T}.json`）: これから作る: [[EPS-REVISION-OUTLOOK-MARK-1]]（EPS予想の改定の履歴〈estimates_history/〉の元。見通しの悪化の確認の印〔遅れて追う印。予測ではない〕を、履歴が回り始めた後に stock.html の GUIDANCE のブロックの下の行と TANUKI SCORE の1列に出す。BUY チェックリストには出さない。読み手は画面）
 - `ago_60d`（`common/market_data/attributes/{T}.json`）: これから作る: [[EPS-REVISION-OUTLOOK-MARK-1]]（EPS予想の改定の履歴〈estimates_history/〉の元。見通しの悪化の確認の印〔遅れて追う印。予測ではない〕を、履歴が回り始めた後に stock.html の GUIDANCE のブロックの下の行と TANUKI SCORE の1列に出す。BUY チェックリストには出さない。読み手は画面）
 - `ago_7d`（`common/market_data/attributes/{T}.json`）: これから作る: [[EPS-REVISION-OUTLOOK-MARK-1]]（EPS予想の改定の履歴〈estimates_history/〉の元。見通しの悪化の確認の印〔遅れて追う印。予測ではない〕を、履歴が回り始めた後に stock.html の GUIDANCE のブロックの下の行と TANUKI SCORE の1列に出す。BUY チェックリストには出さない。読み手は画面）
@@ -299,7 +300,7 @@
 
 候補: 段階のフォルダの.pyのうち、ワークフロー・ほかのコード・同じフォルダのどれからも呼ばれないもの（名前を挙げた候補は無い）
 
-候補は0件。見たファイル（9ファイル・3,188行）はどれも、ワークフロー・ほかのコード・同じフォルダのどれかから呼ばれる:
+候補は0件。見たファイル（9ファイル・3,204行）はどれも、ワークフロー・ほかのコード・同じフォルダのどれかから呼ばれる:
 
 | ファイル | 行数 | ワークフロー | ほかのコード | 同じフォルダ | テスト |
 |---|---|---|---|---|---|
@@ -307,7 +308,7 @@
 | `calendar_universe.py` | 378 | — | `common/sec_data/report_consistency_check.py`<br>`common/system_health.py`<br>`common/value_freshness.py`<br>`src/market/macro_pulse/05_main.py`<br>ほか7 | `common/market_data/daily_guard.py`<br>`common/market_data/fetcher.py`<br>`common/market_data/reader.py` | 5件 |
 | `daily_guard.py` | 121 | `.github/workflows/Market_Data_Daily_Update.yml` | — | `common/market_data/calendar_universe.py` | 4件 |
 | `estimates_history.py` | 114 | `.github/workflows/Market_Data_Weekly_Update.yml` | — | — | 2件 |
-| `fetcher.py` | 1,703 | `.github/workflows/Market_Data_Daily_Update.yml`<br>`.github/workflows/Market_Data_Weekly_Update.yml` | `common/macro_data/fetcher.py`<br>`common/registration/register_ticker.py`<br>`common/sec_data/report_consistency_check.py` | `common/market_data/__init__.py`<br>`common/market_data/calendar_universe.py`<br>`common/market_data/futures_roll.py`<br>`common/market_data/reader.py`<br>ほか1 | 12件 |
+| `fetcher.py` | 1,719 | `.github/workflows/Market_Data_Daily_Update.yml`<br>`.github/workflows/Market_Data_Weekly_Update.yml` | `common/macro_data/fetcher.py`<br>`common/registration/register_ticker.py`<br>`common/sec_data/report_consistency_check.py` | `common/market_data/__init__.py`<br>`common/market_data/calendar_universe.py`<br>`common/market_data/futures_roll.py`<br>`common/market_data/reader.py`<br>ほか1 | 12件 |
 | `futures_roll.py` | 127 | `.github/workflows/Market_Data_Daily_Update.yml` | `common/external_watch.py`<br>`src/market/market_pulse/collect_and_send.py` | — | 1件 |
 | `reader.py` | 384 | — | `browser_checks/check_dependency_map.py`<br>`browser_checks/market_pulse_elements.py`<br>`common/earnings_pending.py`<br>`common/guidance_gap.py`<br>ほか11 | `common/market_data/__init__.py` | 8件 |
 | `split_reconcile.py` | 264 | `.github/workflows/Market_Data_Weekly_Update.yml` | — | — | 2件 |
@@ -319,4 +320,4 @@
 - `unresolved_write_sites`: 1件
   - `common/market_data/split_reconcile.py:234` record_skips → `<?>/_split_reconcile_skips.json`
 - `python_read_sites_unresolved_in_files_mentioning_sec_data`: 1件
-  - `common/market_data/fetcher.py:1669` <module> → `<?>`
+  - `common/market_data/fetcher.py:1685` <module> → `<?>`

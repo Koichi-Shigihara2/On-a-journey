@@ -1768,98 +1768,20 @@
    "patterns": [
     "max\\([^)]*key\\s*=\\s*lambda[^)]*[\\\"']filed[\\\"']",
     "sorted\\([^)]*[\\\"']filed[\\\"'][^)]*reverse\\s*=\\s*True",
-    "\\[[\\\"']filed[\\\"']\\]\\s*>=?\\s*\\w+(\\[[\\\"']filed[\\\"']\\]|_filed)",
     "def\\s+select_latest_filed\\s*\\("
    ],
    "sites": [
     {
-     "file": "common/sec_data/bs_lines.py",
-     "line": 292,
-     "text": "last = max(tenk, key=lambda r: r[\"filed\"]) if tenk else None"
-    },
-    {
-     "file": "common/sec_data/bs_lines.py",
-     "line": 311,
-     "text": "if cur is None or rec[\"filed\"] >= cur[\"filed\"]:"
-    },
-    {
-     "file": "common/sec_data/bs_lines.py",
-     "line": 443,
-     "text": "rec = max(recs, key=lambda r: r[\"filed\"])"
-    },
-    {
-     "file": "common/sec_data/cf_lines.py",
-     "line": 457,
-     "text": "if cur is None or v[\"filed\"] >= cur[\"filed\"]:"
-    },
-    {
-     "file": "common/sec_data/cf_lines.py",
-     "line": 461,
-     "text": "latest = max(cs, key=lambda c: c[\"v\"][\"filed\"])"
-    },
-    {
-     "file": "common/sec_data/cf_lines.py",
-     "line": 471,
-     "text": "pick = max(full, key=lambda c: c[\"v\"][\"filed\"])[\"v\"]"
-    },
-    {
      "file": "common/sec_data/fact_selection.py",
      "line": 19,
-     "text": "def select_latest_filed(candidates: Sequence[dict[str, Any]]) -> dict[str, Any]:"
-    },
-    {
-     "file": "common/sec_data/fact_selection.py",
-     "line": 35,
-     "text": "return max(candidates, key=lambda c: c.get(\"filed\", \"\"))"
-    },
-    {
-     "file": "common/sec_data/layer3_builder.py",
-     "line": 1032,
-     "text": "all_quarterly.append(max(pool, key=lambda x: x.get(\"filed\", \"\")))"
-    },
-    {
-     "file": "common/sec_data/layer3_builder.py",
-     "line": 1255,
-     "text": "result[end_date] = max(pool, key=lambda x: x.get(\"filed\", \"\"))"
-    },
-    {
-     "file": "common/sec_data/share_unit_fix.py",
-     "line": 104,
-     "text": "adopted = max(same, key=lambda f: (f.get(\"filed\") or \"\", f.get(\"accn\") or \"\"))"
-    },
-    {
-     "file": "common/sec_data/split_adjust.py",
-     "line": 156,
-     "text": "cands = [(src, float(max(es, key=lambda e: e.get(\"filed\") or \"\")[\"val\"])) for src, es in groups if es]"
-    },
-    {
-     "file": "src/tail/edgar_rss_monitor.py",
-     "line": 220,
-     "text": "if latest is None or entry[\"filed\"] > latest[\"filed\"]:"
-    },
-    {
-     "file": "src/tail/edgar_rss_monitor.py",
-     "line": 411,
-     "text": "if latest[\"filed\"] >= prev_filed:"
-    },
-    {
-     "file": "src/value/adjusted_eps_analyzer/extract_key_facts.py",
-     "line": 586,
-     "text": "if cand['filed'] > existing_filed:"
+     "text": "def select_latest_filed(candidates: Sequence[Any], filed_of: Optional[Callable[[Any], str]] = None) -> Any:"
     }
    ],
    "files": [
-    "common/sec_data/bs_lines.py",
-    "common/sec_data/cf_lines.py",
-    "common/sec_data/fact_selection.py",
-    "common/sec_data/layer3_builder.py",
-    "common/sec_data/share_unit_fix.py",
-    "common/sec_data/split_adjust.py",
-    "src/tail/edgar_rss_monitor.py",
-    "src/value/adjusted_eps_analyzer/extract_key_facts.py"
+    "common/sec_data/fact_selection.py"
    ],
    "in_layer": false,
-   "duplicated": true
+   "duplicated": false
   },
   {
    "id": "staleness",

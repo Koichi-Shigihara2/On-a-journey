@@ -1029,7 +1029,7 @@ def _normalize_field_entries(raw_entries: list, additive: bool = True, break_on_
     for end_date, candidates in by_end.items():
         raw_sa = [e for kind, e in candidates if kind == "passthrough"]
         pool = raw_sa if raw_sa else [e for kind, e in candidates if kind == "converted"]
-        all_quarterly.append(max(pool, key=lambda x: x.get("filed", "")))
+        all_quarterly.append(select_latest_filed(pool))
     all_quarterly.extend(unresolved)
 
     all_quarterly.sort(key=lambda x: x["end"])
@@ -1252,7 +1252,7 @@ def _index_quarterly_by_end(entries: list) -> dict:
     for end_date, candidates in by_end.items():
         sa = [c for c in candidates if not c.get("is_ytd")]
         pool = sa if sa else candidates
-        result[end_date] = max(pool, key=lambda x: x.get("filed", ""))
+        result[end_date] = select_latest_filed(pool)
     return result
 
 

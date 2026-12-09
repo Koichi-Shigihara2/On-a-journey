@@ -38,8 +38,15 @@ RULES = [
     {
         "id": "latest_filed",
         "name": "同じ期の値が複数あるときの選び方（提出日が最新のもの）",
+        # 2026-12-10 [[DUPLICATE-RULES-ZERO-EPIC-1]]: 選び方は common/sec_data/fact_selection.py::select_latest_filed の1か所
+        # （layer3_builder・bs_lines・cf_lines の max(...key=filed) の写しは呼び出しに替えた。82銘柄で Layer3・TANUKI・HypeCore の前後の差0）。
+        # 検出式は「max/sorted の写し」と「定義」。次は規則の写しではないので数えない（`>=`・`>` の比較の形は式から外した）:
+        #   ・share_unit_fix.py の (filed, accn) 同着の決め方・split_adjust.py の出所ごとの最新＝別の規則（skip_line）
+        #   ・bs_lines.values・cf_lines の「提出日の昇順に走査して同着は後勝ち」の比較・EPS ANALYZER の更新の比較・TAIL RSS の新旧の比較＝
+        #     「同じ期の候補から選ぶ」のではなく順に見て更新する／新旧を比べる処理（同着の扱いが違うので select_latest_filed に替えない）
         "patterns": [r"max\([^)]*key\s*=\s*lambda[^)]*[\"']filed[\"']", r"sorted\([^)]*[\"']filed[\"'][^)]*reverse\s*=\s*True",
-                     r"\[[\"']filed[\"']\]\s*>=?\s*\w+(\[[\"']filed[\"']\]|_filed)", r"def\s+select_latest_filed\s*\("],
+                     r"def\s+select_latest_filed\s*\("],
+        "skip_line": r"get\([\"']filed[\"']\)\s*or\s*[\"']{2}\s*,\s*\w+\.get\([\"']accn[\"']\)|for\s+src\s*,\s*es\s+in\s+groups|float\(max\(es,",
     },
     {
         "id": "staleness",
@@ -122,7 +129,7 @@ DELETED: List[Tuple[str, str]] = [
 ]
 
 # 規則の二重のうち既知のもの（CHECK-INV-3 で WARN。SEC層のファイルを含むものでこれ以外が二重になったら NG）
-KNOWN_DUPLICATE_RULES = ["q4_implied", "latest_filed", "ttm_sum"]
+KNOWN_DUPLICATE_RULES = ["ttm_sum"]
 
 OUTSIDE_HINT = "sec_data"                    # 外の書き手を探す .py（この語を含むものだけ見る）
 OUTSIDE_PREFIXES: Tuple[str, ...] = ("common/sec_data/",)   # 外の書き手として数える書き先
@@ -368,7 +375,7 @@ _EPS.update(
     OUTSIDE_HINT="adjusted_eps", OUTSIDE_PREFIXES=("docs/value-monitor/adjusted_eps_analyzer/", "src/value/adjusted_eps_analyzer/"),
     READ_PREFIXES=("docs/value-monitor/adjusted_eps_analyzer", "src/value/adjusted_eps_analyzer"),
     READ_HINT="adjusted_eps", NAME_SHORT="EPS",
-    KNOWN_DUPLICATE_RULES=["q4_implied", "latest_filed", "ttm_sum"], TITLE="EPS（adjusted_eps_analyzer）の出力の一覧（段階1の下書き）",
+    KNOWN_DUPLICATE_RULES=["ttm_sum"], TITLE="EPS（adjusted_eps_analyzer）の出力の一覧（段階1の下書き）",
     SCREEN_PAGES=("docs/value-monitor/adjusted_eps_analyzer",),
     SCREEN_SECTION_DECISIONS=[],
     UNREAD_KEY_NOTES={
@@ -594,7 +601,7 @@ _TAIL.update(
     OUTSIDE_HINT="tail", OUTSIDE_PREFIXES=("docs/portfolio/tail/", "src/tail/"),
     READ_PREFIXES=("docs/portfolio/tail", "src/tail"),
     READ_HINT="tail", NAME_SHORT="TAIL",
-    KNOWN_DUPLICATE_RULES=["latest_filed"], TITLE="TANUKI TAIL（src/tail）の出力の一覧（段階1の下書き）",
+    KNOWN_DUPLICATE_RULES=[], TITLE="TANUKI TAIL（src/tail）の出力の一覧（段階1の下書き）",
     SCREEN_PAGES=("docs/portfolio/tail",),
     SCREEN_SECTION_DECISIONS=[],
     UNREAD_KEY_NOTES={

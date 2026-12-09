@@ -45,14 +45,14 @@
 
 ### `config/monitor_tickers.yaml`（2件以上）
 - 起動元: ワークフローから書き手を呼ぶ参照が見つからない
-- Python・保存済みファイル: `common/market_data/fetcher.py` 行 51・1308・1596・1609・1621・1676・1683・1688・1701（経由 `common/market_data/fetcher.py::get_monitor_tickers`）
+- Python・保存済みファイル: `common/market_data/fetcher.py` 行 51・1324・1612・1625・1637・1692・1699・1704・1717（経由 `common/market_data/fetcher.py::get_monitor_tickers`）
 - Python・保存済みファイル: `common/registration/register_ticker.py` 行 101
 - Python・保存済みファイル: `common/sec_data/registration_validator.py` 行 53・73・449・653・667・669（経由 `common/sec_data/registration_validator.py::_load_monitor_tickers`）
 - Python・保存済みファイル: `common/system_health.py` 行 785・1394・1500（経由 `common/sec_data/registration_validator.py::_load_monitor_tickers`）
 - Python・保存済みファイル: `src/value/adjusted_eps_analyzer/pipeline.py` 行 972・1083（経由 `src/value/adjusted_eps_analyzer/pipeline.py::run`）
 - テスト・保存済みファイル: `tests/test_eps_run_status.py` 行 95・115・125・133・151・160・174（経由 `src/value/adjusted_eps_analyzer/pipeline.py::run`）
 - テスト・保存済みファイル: `tests/test_market_data_fetcher.py` 行 245・267・280・290・319・335・350・361・371・393・401・422 ほか17（経由 `common/market_data/fetcher.py::get_monitor_tickers`）
-- テスト・保存済みファイル: `tests/test_market_data_refresh.py` 行 222（経由 `common/market_data/fetcher.py::get_monitor_tickers`）
+- テスト・保存済みファイル: `tests/test_market_data_refresh.py` 行 249（経由 `common/market_data/fetcher.py::get_monitor_tickers`）
 - テスト・保存済みファイル: `tests/test_sec_freshness.py` 行 505（経由 `common/sec_data/registration_validator.py::_load_monitor_tickers`）
 - テスト・保存済みファイル: `tests/test_system_health_ticker_audit.py` 行 71・80・88・96・106・114・120・133・141・154・165・174 ほか6（経由 `common/sec_data/registration_validator.py::_load_monitor_tickers`）
 - テスト・保存済みファイル: `tests/test_system_health_workflow_monitor.py` 行 300・308・440・453（経由 `common/sec_data/registration_validator.py::_load_monitor_tickers`）

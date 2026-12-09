@@ -48,7 +48,7 @@ def test_same_inventory_has_no_ng_and_known_rules_are_warn():
     saved = _inventory()
     ng, warn = _check_sec(saved, copy.deepcopy(saved))
     assert ng == []
-    assert len([w for w in warn if "WARN-INV-3" in w]) == len(SEC_KNOWN) == 3   # 2026-11-28: 古さの判定・会計年度は1か所
+    assert len([w for w in warn if "WARN-INV-3" in w]) == len(SEC_KNOWN) == 1   # 2026-12-10: 提出日の選び方も1か所（残りは TTM だけ）
 
 
 def test_output_not_in_inventory_is_ng():
@@ -194,13 +194,13 @@ def test_eps_layer_is_checked_and_known_rules_are_warn():
     """EPS の段階3（2026-10-21）: CHECK-INV を当て、既知の規則の二重（Q4の逆算・同じ期の値の選び方・TTMの作り方）は WARN、それ以外の新しい二重は NG。"""
     assert "eps" in inv.CHECK_LAYERS
     known = inv.LAYERS["eps"]["KNOWN_DUPLICATE_RULES"]
-    assert known == ["q4_implied", "latest_filed", "ttm_sum"]
+    assert known == ["ttm_sum"]
     saved = _inventory()
     saved["rules"] = [_rule(r, ["src/value/adjusted_eps_analyzer/extract_key_facts.py", "common/sec_data/layer3_builder.py"]) for r in known]
     now = copy.deepcopy(saved)
     now["rules"].append(_rule("adj_rule", ["src/value/adjusted_eps_analyzer/pipeline.py", "docs/x.html"]))
     ng, warn = inv.check_inventory(saved, now, known_rules=known, out_json="eps_layer.json", tag="EPS")
-    assert len([x for x in warn if "WARN-INV-3" in x]) == 3
+    assert len([x for x in warn if "WARN-INV-3" in x]) == len(known) == 1
     assert any("NG-INV-3" in x and "adj_rule" in x for x in ng)
 
 
@@ -462,7 +462,7 @@ def test_tail_layer_settings():
     assert not tl["IO_HELPER_BY_CALLER"]
     assert tl["SCREEN_PAGES"] == ("docs/portfolio/tail",)
     assert "tail" in inv.CHECK_LAYERS[-5:]
-    assert tl["KNOWN_DUPLICATE_RULES"] == ["latest_filed"]  # grok_call は external_api.py の1か所に（R-E2）
+    assert tl["KNOWN_DUPLICATE_RULES"] == []  # grok_call は external_api.py の1か所に（R-E2）
 
 
 def test_api_page_relative_fetch_is_also_page_relative(monkeypatch):

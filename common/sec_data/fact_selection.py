@@ -13,14 +13,15 @@ parser.py本体（本人データ優先・fy一致・期間近似等を含む多
 本関数はあくまで「同一期間の複数候補からfiled日最新の1件を選ぶ」という
 末端の判定ロジックのみを担う。
 """
-from typing import Any, Sequence
+from typing import Any, Callable, Optional, Sequence
 
 
-def select_latest_filed(candidates: Sequence[dict[str, Any]]) -> dict[str, Any]:
+def select_latest_filed(candidates: Sequence[Any], filed_of: Optional[Callable[[Any], str]] = None) -> Any:
     """同一期間内の複数候補factから、filed日が最新のものを返す。
 
     Args:
         candidates: 各要素が"filed"キー（文字列、ISO8601日付相当）を持つdictの列。
+        filed_of: 要素から提出日を取り出す関数（既定は c.get("filed", "")。要素が入れ子のときだけ渡す）。
                      空でないことを呼び出し元が保証すること。
 
     Returns:
@@ -32,7 +33,7 @@ def select_latest_filed(candidates: Sequence[dict[str, Any]]) -> dict[str, Any]:
     """
     if not candidates:
         raise ValueError("select_latest_filed: candidates must not be empty")
-    return max(candidates, key=lambda c: c.get("filed", ""))
+    return max(candidates, key=filed_of or (lambda c: c.get("filed", "")))
 
 
 # ---------------------------------------------------------------------------

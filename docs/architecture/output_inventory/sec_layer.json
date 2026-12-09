@@ -3499,7 +3499,7 @@
     {
      "file": "common/sec_data/bs_lines.py",
      "func": "save_record",
-     "line": 230
+     "line": 231
     }
    ],
    "writers_outside_layer": [],
@@ -3573,7 +3573,7 @@
     },
     {
      "file": "common/sec_data/bs_lines.py",
-     "line": 213,
+     "line": 214,
      "func": "backfill_ticker",
      "how": "保存済みファイル",
      "via": "common/sec_data/bs_lines.py::load_records",
@@ -3581,7 +3581,7 @@
     },
     {
      "file": "common/sec_data/bs_lines.py",
-     "line": 240,
+     "line": 241,
      "func": "load_records",
      "how": "保存済みファイル",
      "via": "AST",
@@ -3589,7 +3589,7 @@
     },
     {
      "file": "common/sec_data/bs_lines.py",
-     "line": 344,
+     "line": 345,
      "func": "fill_layer3_bs",
      "how": "保存済みファイル",
      "via": "common/sec_data/bs_lines.py::load_records",
@@ -3597,7 +3597,7 @@
     },
     {
      "file": "common/sec_data/bs_lines.py",
-     "line": 410,
+     "line": 411,
      "func": "prefer_face_debt",
      "how": "保存済みファイル",
      "via": "common/sec_data/bs_lines.py::load_records",
@@ -3605,7 +3605,7 @@
     },
     {
      "file": "common/sec_data/bs_lines.py",
-     "line": 439,
+     "line": 440,
      "func": "latest_balance",
      "how": "保存済みファイル",
      "via": "common/sec_data/bs_lines.py::load_records",
@@ -3613,7 +3613,7 @@
     },
     {
      "file": "common/sec_data/bs_lines.py",
-     "line": 470,
+     "line": 471,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "common/sec_data/bs_lines.py::load_records",
@@ -3621,7 +3621,7 @@
     },
     {
      "file": "common/sec_data/cf_lines.py",
-     "line": 379,
+     "line": 380,
      "func": "fetch_new_filings",
      "how": "保存済みファイル",
      "via": "common/sec_data/bs_lines.py::load_records",
@@ -4148,7 +4148,7 @@
     {
      "file": "common/sec_data/cf_lines.py",
      "func": "save_record",
-     "line": 258
+     "line": 259
     }
    ],
    "writers_outside_layer": [],
@@ -4218,7 +4218,7 @@
     },
     {
      "file": "common/sec_data/cf_lines.py",
-     "line": 268,
+     "line": 269,
      "func": "load_records",
      "how": "保存済みファイル",
      "via": "AST",
@@ -4226,7 +4226,7 @@
     },
     {
      "file": "common/sec_data/cf_lines.py",
-     "line": 379,
+     "line": 380,
      "func": "fetch_new_filings",
      "how": "保存済みファイル",
      "via": "common/sec_data/cf_lines.py::load_records",
@@ -4234,7 +4234,7 @@
     },
     {
      "file": "common/sec_data/cf_lines.py",
-     "line": 526,
+     "line": 527,
      "func": "fill_layer3_capex",
      "how": "保存済みファイル",
      "via": "common/sec_data/cf_lines.py::load_records",
@@ -4242,7 +4242,7 @@
     },
     {
      "file": "common/sec_data/cf_lines.py",
-     "line": 568,
+     "line": 569,
      "func": "annual_capex_from_10k",
      "how": "保存済みファイル",
      "via": "common/sec_data/cf_lines.py::load_records",
@@ -4813,7 +4813,7 @@
     },
     {
      "file": "common/sec_data/bs_lines.py",
-     "line": 207,
+     "line": 208,
      "func": "backfill_ticker",
      "how": "保存済みファイル",
      "via": "grep",
@@ -4821,7 +4821,7 @@
     },
     {
      "file": "common/sec_data/bs_lines.py",
-     "line": 210,
+     "line": 211,
      "func": "backfill_ticker",
      "how": "保存済みファイル",
      "via": "AST",
@@ -4829,7 +4829,7 @@
     },
     {
      "file": "common/sec_data/bs_lines.py",
-     "line": 470,
+     "line": 471,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "common/sec_data/bs_lines.py::backfill_ticker",
@@ -14022,98 +14022,20 @@
    "patterns": [
     "max\\([^)]*key\\s*=\\s*lambda[^)]*[\\\"']filed[\\\"']",
     "sorted\\([^)]*[\\\"']filed[\\\"'][^)]*reverse\\s*=\\s*True",
-    "\\[[\\\"']filed[\\\"']\\]\\s*>=?\\s*\\w+(\\[[\\\"']filed[\\\"']\\]|_filed)",
     "def\\s+select_latest_filed\\s*\\("
    ],
    "sites": [
     {
-     "file": "common/sec_data/bs_lines.py",
-     "line": 292,
-     "text": "last = max(tenk, key=lambda r: r[\"filed\"]) if tenk else None"
-    },
-    {
-     "file": "common/sec_data/bs_lines.py",
-     "line": 311,
-     "text": "if cur is None or rec[\"filed\"] >= cur[\"filed\"]:"
-    },
-    {
-     "file": "common/sec_data/bs_lines.py",
-     "line": 443,
-     "text": "rec = max(recs, key=lambda r: r[\"filed\"])"
-    },
-    {
-     "file": "common/sec_data/cf_lines.py",
-     "line": 457,
-     "text": "if cur is None or v[\"filed\"] >= cur[\"filed\"]:"
-    },
-    {
-     "file": "common/sec_data/cf_lines.py",
-     "line": 461,
-     "text": "latest = max(cs, key=lambda c: c[\"v\"][\"filed\"])"
-    },
-    {
-     "file": "common/sec_data/cf_lines.py",
-     "line": 471,
-     "text": "pick = max(full, key=lambda c: c[\"v\"][\"filed\"])[\"v\"]"
-    },
-    {
      "file": "common/sec_data/fact_selection.py",
      "line": 19,
-     "text": "def select_latest_filed(candidates: Sequence[dict[str, Any]]) -> dict[str, Any]:"
-    },
-    {
-     "file": "common/sec_data/fact_selection.py",
-     "line": 35,
-     "text": "return max(candidates, key=lambda c: c.get(\"filed\", \"\"))"
-    },
-    {
-     "file": "common/sec_data/layer3_builder.py",
-     "line": 1032,
-     "text": "all_quarterly.append(max(pool, key=lambda x: x.get(\"filed\", \"\")))"
-    },
-    {
-     "file": "common/sec_data/layer3_builder.py",
-     "line": 1255,
-     "text": "result[end_date] = max(pool, key=lambda x: x.get(\"filed\", \"\"))"
-    },
-    {
-     "file": "common/sec_data/share_unit_fix.py",
-     "line": 104,
-     "text": "adopted = max(same, key=lambda f: (f.get(\"filed\") or \"\", f.get(\"accn\") or \"\"))"
-    },
-    {
-     "file": "common/sec_data/split_adjust.py",
-     "line": 156,
-     "text": "cands = [(src, float(max(es, key=lambda e: e.get(\"filed\") or \"\")[\"val\"])) for src, es in groups if es]"
-    },
-    {
-     "file": "src/tail/edgar_rss_monitor.py",
-     "line": 220,
-     "text": "if latest is None or entry[\"filed\"] > latest[\"filed\"]:"
-    },
-    {
-     "file": "src/tail/edgar_rss_monitor.py",
-     "line": 411,
-     "text": "if latest[\"filed\"] >= prev_filed:"
-    },
-    {
-     "file": "src/value/adjusted_eps_analyzer/extract_key_facts.py",
-     "line": 586,
-     "text": "if cand['filed'] > existing_filed:"
+     "text": "def select_latest_filed(candidates: Sequence[Any], filed_of: Optional[Callable[[Any], str]] = None) -> Any:"
     }
    ],
    "files": [
-    "common/sec_data/bs_lines.py",
-    "common/sec_data/cf_lines.py",
-    "common/sec_data/fact_selection.py",
-    "common/sec_data/layer3_builder.py",
-    "common/sec_data/share_unit_fix.py",
-    "common/sec_data/split_adjust.py",
-    "src/tail/edgar_rss_monitor.py",
-    "src/value/adjusted_eps_analyzer/extract_key_facts.py"
+    "common/sec_data/fact_selection.py"
    ],
    "in_layer": true,
-   "duplicated": true
+   "duplicated": false
   },
   {
    "id": "staleness",
@@ -14419,7 +14341,7 @@
    "dir": "common/sec_data",
    "file": "common/sec_data/bs_lines.py",
    "decision": "残す（2026-10-20）",
-   "lines": 472,
+   "lines": 473,
    "workflows": [],
    "code": [],
    "same_dir": [
@@ -14439,7 +14361,7 @@
    "dir": "common/sec_data",
    "file": "common/sec_data/cf_lines.py",
    "decision": "残す（2026-10-20）",
-   "lines": 577,
+   "lines": 578,
    "workflows": [],
    "code": [],
    "same_dir": [
@@ -14528,12 +14450,14 @@
    "dir": "common/sec_data",
    "file": "common/sec_data/fact_selection.py",
    "decision": "残す（2026-10-20）",
-   "lines": 153,
+   "lines": 154,
    "workflows": [],
    "code": [
     "src/value/adjusted_eps_analyzer/extract_key_facts.py"
    ],
    "same_dir": [
+    "common/sec_data/bs_lines.py",
+    "common/sec_data/cf_lines.py",
     "common/sec_data/layer3_builder.py",
     "common/sec_data/normalizer.py",
     "common/sec_data/q4_implied.py",

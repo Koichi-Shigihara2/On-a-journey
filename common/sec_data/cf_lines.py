@@ -45,6 +45,7 @@ import xml.etree.ElementTree as ET
 from datetime import date
 from typing import Any, Dict, List, Optional, Tuple
 
+from .fact_selection import select_latest_filed
 from .fcf import CAPEX_NO_CF_LINE_MARK
 
 _MODULE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -458,7 +459,7 @@ def period_values(records: Dict[str, Dict[str, Any]]) -> Dict[str, Dict[str, Any
                 out[p] = v
             cands.setdefault(p, []).append({"v": v, "present": present, "kinds": kinds})
     for p, cs in cands.items():
-        latest = max(cs, key=lambda c: c["v"]["filed"])
+        latest = select_latest_filed(cs, lambda c: c["v"]["filed"])
         gone = set()
         for c in cs:
             for comp in c["present"] - latest["present"]:
@@ -468,7 +469,7 @@ def period_values(records: Dict[str, Dict[str, Any]]) -> Dict[str, Dict[str, Any
         if not gone:
             continue
         full = [c for c in cs if gone <= c["present"]]
-        pick = max(full, key=lambda c: c["v"]["filed"])["v"]
+        pick = select_latest_filed(full, lambda c: c["v"]["filed"])["v"]
         if pick is not latest["v"] and pick["ppe"] + pick["software"] != latest["v"]["ppe"] + latest["v"]["software"]:
             out[p] = dict(pick, guard="components_dropped:" + ",".join(sorted(gone)))
     return out

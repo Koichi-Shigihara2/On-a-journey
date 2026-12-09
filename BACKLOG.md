@@ -1906,6 +1906,7 @@ Phase 2の説明も「取得時検証6項目の実装」から「複数ソース
 - **段2 の進捗（2026-12-07、手順56 合格）**: ⑥ [M] の確認済みの台帳は、CEG が Layer3 に入って `M:CEG` を外した時点で完了とする（`M:CEG` は WARN-60 へ移さない。12-09 の 🔴 は本当の異常として出す）
 - **段4a 済（2026-12-08、公開 `fe79423c62`・手順58 合格）**: EPS ANALYZER の純利益は Layer3 の値を読む（31銘柄・420セル）。ただし EPS の Q4 の逆算のコード（`extract_key_facts.py`、Layer3 に値が無いときの純利益と、調整項目の Q4）は残っているので、規則1（Q4 の逆算）は3ファイルのまま・二重の規則は5
 - **段4b 済（2026-12-08、公開 `5d6cd6cf60`・手順59 合格）**: Q4 の逆算は `common/sec_data/q4_implied.py` の1か所（EPS ANALYZER の純利益と調整項目・parser の裏付けの判定が呼ぶ）。10銘柄・27セル。二重の規則は **4**（残りは 2 提出日の選び方・4 TTM・8 β/WACC・9 FCF の基準）
+- **規則2 済（2026-12-10）**: 提出日が最新の選び方は `fact_selection.select_latest_filed` の1か所（`filed_of` を足して、layer3_builder 2か所・bs_lines 2か所・cf_lines 2か所の `max(...key=filed)` を呼び出しに）。Layer3 84銘柄の前後の差0、TANUKI→HypeCore→TANUKI 82銘柄の全キーの差0（時刻だけ除く）。`>=`・`>` の比較の形（走査して後勝ち・新旧の比べ・RSS）と、同着を accn で決める share_unit_fix・出所ごとの split_adjust は別の規則として検出式から外した（同着の扱いが違うので呼び出しに替えない）。二重の規則は **3**（残りは 4 TTM・8 β/WACC・9 FCF の基準）
 - **段2 ②の残り（2026-12-07）**: normalizer 側は `break_on_restating=False`（基準が混ざる四半期を欠けにしない。HON SBC 3期・RCAT OCF 5期）。段4 で Layer3 の規則（案4）に揃えるときに値が変わる
 
 #### 投資判断への影響
