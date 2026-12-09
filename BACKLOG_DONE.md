@@ -4,6 +4,78 @@
 
 ## 2026-12-10（完了）
 
+### ✅ [POINT-IN-TIME-HISTORY-INTEGRITY-1] 過去の時点の値の基準が混ざる: 日足の分割の調整の経路が無い・HONの併合と分社・Q4のfirst_filedが翌年の10-Kの日付
+**完了（2026-12-10）:** 手順43に合格（12-10、読み取り）。倍率の履歴の直近12か月の株数は公開直後（5cde1fe3f3）から84銘柄1008か月で差0、stage_v2のラベルの変化0（SOUNの`raw`欄だけ）、NVDAの2021-01は25.2B・CRWVの2025-11〜2026-02は497.886M。(1)〜(4)が全部済み。
+**型・処置（2026-11-11 束ね）:** 型C・型X・根治策
+**優先度:** 中
+**分類:** 時点の履歴 / `common/market_data/daily/`・`config/split_history.yaml`・Layer3の`first_filed`
+**登録日:** 2026-11-11
+**着手条件:** [[MULTIPLES-ADOPT-1]]と[[STAGE-V2-ROLLOUT-1]]の切り替えより前
+**発見:** FINDINGS 2026-11-03（日足の分割の調整）・2026-11-05（HONの併合と分社・Q4のfirst_filed）（束ね: `docs/architecture/BUNDLING_2026-11-11.md`）。**登録だけで、実装は許可されていない**
+**実装（2026-11-12、チャット側の決定: (a)週1回 (b)台帳だけ (c)案A）:** (1) `common/market_data/split_reconcile.py`（Yahooとの比で決め、書き手は`correct_daily_rows(reason="split_adjust")`だけ）をMarket Data Weeklyの段に。当たりはAPH・CTVAの2銘柄 (2) HONの`price_factor 0.9535`を`config/split_price_ledger.json`に（`multiples.carry_annotations`で作り直しでも残る・`split_history.yaml`は変えない） (3) 案A（コード変更なし）。詳細は`docs/architecture/POINT_IN_TIME_STEP0.md`。**完了の条件の残り: 次回の確認手順32（定時のMarket Data Weeklyで2回目が0件）。済んだらBACKLOG_DONE.mdへ移設**
+**(4) 公開済み（2026-11-25、`182a82a42d`・`5cde1fe3f3`。確認は手順43。(1)〜(4)が全部済むので、手順43の後にBACKLOG_DONE.mdへ移設）**
+**(4) 倍率の履歴の株数をas-ofにする（2026-11-16、チャット側の決定。実装はこの公開まで未）:** 倍率の履歴の株数は、その月末までに申告された値（as-of）を使う。今は`common/sec_data/split_adjust.py::shares_by_end`（126行目）が同じ期末の候補から最新の申告の`val`を取り、`multiples.py`は使える日を`first_filed`で決めるため基準が違う。CRWV・ONDSで11-09の10-Qの丸めた前年比較（2025-09-30）に置き換わった（2025-11〜2026-02の4か月の`shares`、差は最大0.02%。PARSER段0とは無関係）。着手は公開の列（MULTIPLES・SHARES）の後。`multiples.py`が重なるため
+
+#### 内容
+- 束ねた行: (1) `daily/`に株式分割の調整の経路が無い（`split_adjust.py`は株数の点だけ）。Yahooの日足は分割の後に過去の足も調整した値で返り、確定の行と値が違うと`_daily_rejected_overwrites.json`に出る。`fetcher.correct_daily_rows(reason="split_adjust")`は用意したが呼ぶ処理が無い (2) HONの2026-06-29の株式併合（分社と同時）で、併合の前の終値はYahooの比0.9535（併合と分社が混ざった値）で割り戻した値。`split_history.yaml`の0.5で換算したLayer3の株数と掛けると時価総額が約半分。`history.json`に跳ね2か所（2026-06-26・27の理論株価79.99、06-30のma200 429.4） (3) Layer3の四半期の第4四半期の`first_filed`が翌年の10-Kの日付（HON 2024-12-31・JNJ 2023-01-01・DOCN 2023-12-31・DELL 2024-02-02）。`first_filed`で絞るとその間は4四半期のTTMが組めない。DOCN・DELLは年次の組み替えが無く、原因は未調査
+- 方針: `split_history.yaml`と日足の基準をそろえる。Q4の`first_filed`の原因を調べる
+- **前提（順序）**: [[MULTIPLES-ADOPT-1]]と[[STAGE-V2-ROLLOUT-1]]の切り替えより前に行う（時点の倍率の履歴・定義v2の時点の値が日足の基準・`first_filed`に依るため）
+- 関連: [[MARKETDATA-DAILY-ROW-WRITE-1]]・[[LAYER3-FIRST-FILED-DATE-1]]・[[HYPECORE-STAGE-TIMESCALE-1]]
+
+#### 投資判断への影響
+なし（今の公開の値は正しい）。過去の履歴の表示に跳ね。時点の倍率の履歴（定義v2の段B・C）には効く
+
+#### 規模の見込み
+中
+
+---
+
+### ✅ [EARNINGS-REFLECTION-LAG-1] 最新の決算の反映が遅い（NVDA 11/17の決算が、11/21朝の時点で7月末までの数字）
+**完了（2026-12-10）:** 手順44に合格（12-10、読み取り）。12-06の日曜の後、82銘柄で`earnings_pending`が`none`74・`pending`8。pendingの8銘柄（AMAT・AVAV・CEG・CPRT・DELL・IOT・NVDA・SNPS）の発表日は全て米国東部の今日以前、`_freshness.json`の最新の申告日が発表日より前（CEGはSEC_LAG）。取りこぼし0（`calendar.last_earnings_date`は82銘柄に有り）。案Aは別に決める。
+**型・処置:** 調査
+**優先度:** 低
+**分類:** SEC_Data_Update の連鎖
+**登録日:** 2026-11-22
+**発見:** 2026-11-22 チャット（F&G 9.6のExtreme Fearで週明けに買う株を検討し、On-a-journeyの出力を外部の決算・ニュースと突き合わせた）
+**STEP 0の結果（2026-11-25）:** `docs/architecture/EARNINGS_REFLECTION_LAG_STEP0.md`。遅れの正体は日曜1回の取得（提出→Layer3 中央値4.5日、Layer3→TANUKIは0日）。案A（平日に提出を検知して銘柄だけ取る）・案B（反映前の印）の決めてほしいこと(a)〜(g)あり。NVDAは11-22時点でsubmissionsに新しい10-Qが無い（提出日はEDGARで要確認）。**登録だけで、実装は許可されていない**
+**案B公開済み（2026-11-25、`e8eb2a5d17`ほか。表示だけ）:** `common/earnings_pending.py`（判定は1か所。発表日 ≤ 米国東部の今日 かつ Layer3の最新の期末の次の四半期が発表日より前）、`latest.json`の`earnings_pending`・`report.txt`の`Earnings_Pending`・stock.html・TANUKI SCORE・TAILレビューの表示。案Aは`[[SEC-FILING-WATCH-WEEKDAY-1]]`（IDEAS_AND_WATCH.md）へ。確認は手順44（日曜の取り込みの後に印が外れること）。**確認の後にBACKLOG_DONE.mdへ移設する**
+**着手条件:** 上の行列の後
+
+#### 内容
+- 10-Q提出から反映までの経路（週1回の日曜の更新か、取得の遅れか）を読み取りで確かめ、決算の直後に間に合わせる必要があるかを決める
+
+#### 投資判断への影響
+あり（決算直後の判断に古い数字を使う）
+
+#### 規模の見込み
+小〜中
+
+---
+
+### ✅ [TANUKI-GUIDANCE-REVISION-BLIND-1] 会社が業績見通しを下げてもTANUKIのIVに反映されず、IVが動かずに株価だけ下がると割安に見える
+**完了（2026-12-10）:** 手順45に合格（12-10、読み取り）。`estimates.fetched_at`は81銘柄が12-06の定時、CIXだけ空（アナリストの来年度の売上予想が無い）。`guidance_gap`はok 81・no_estimate 1、report.txtの`Guidance_Gap`行・stock.html・TANUKI SCOREの列は有る。判定に入れるか（b）は別に決める。
+**型・処置:** 型A（入力の時点のずれ）・調査から
+**優先度:** 中
+**分類:** TANUKI VALUATION / 判定・HypeCore
+**登録日:** 2026-11-22
+**発見:** 2026-11-22 チャット（F&G 9.6のExtreme Fearで週明けに買う株を検討し、On-a-journeyの出力を外部の決算・ニュースと突き合わせた）
+**案1公開済み（2026-11-25、`2cc1a0bd61`。表示だけ）:** 成長率−アナリストの売上予想の伸び（次の会計年度）の差`growth_gap_pt`と、EPS予想の改定の件数（30日）を、stock.html・TANUKI SCOREの列（並べ替え可）・report.txtに出す。理論株価・判定の変化0。全銘柄の分布は`GUIDANCE_REVISION_STEP0.md`の7。手書きの成長率25銘柄の一覧は`HAND_SET_GROWTH_SURVEY_2026-11-25.md`（FINDINGS）。確認は手順45（11-30朝）。**確認の後にBACKLOG_DONE.mdへ移設する**
+**STEP 0の結果（2026-11-25）:** `docs/architecture/GUIDANCE_REVISION_STEP0.md`。成長率に先の見通しが入る経路は無い（INTUは手書きのFY2025設定で固定12.77%、CRM・NOWは過去の売上の重み付き平均）。TANUKIの成長率は3銘柄とも予想より高い（+2.6〜4.8pt）が、成長率を予想まで下げても上昇余地は+50%前後〜+90%で判定が崩れる様子は無い（内挿の目安）。案1（予想の改定・成長率の差を印で出す、表示だけ）を勧める。決めてほしいこと(a)〜(e)あり。**登録だけで、実装は許可されていない**
+**着手条件:** 上の行列の後
+
+#### 内容
+- INTU: 11/19に今年度の売上の伸びの見通しを9〜10%→8〜9%、Credit Karmaを11〜13%→3〜7%に下げたが、TANUKIはBUY・割安度+144%・IVの30日の変化−1%のまま。NOWも契約残高（cRPO）の伸びの見通し18.5%（2年超で最も遅い）・GAAP営業利益率17%→9.5%がIVに出ない
+- IVは過去の決算数字から計算するため、見通しの変更は次の決算書類まで入らない
+- 決めること（Koichi）: 見通しの変更を (a) 印として出すだけ (b) 判定に入れる。取り方（決算発表の文書・外部データ）
+
+#### 投資判断への影響
+今あり（見通しを下げて売られた銘柄が割安に見える）
+
+#### 規模の見込み
+中〜大
+
+---
+
 ### ✅ [DAILY-BAR-REFRESH-1] 米国の日足の、直近数日の取り直し（夜の取得の high・low・volume は後で直される。保存した履歴の volume は全体で約0.7%低い）
 夜の取得（引けの20分後）で保存した米国の日足は、high・low・volume が後で Yahoo に直される（31日・571銘柄の測定: volume は99.7%の行で違い中央値 +0.68%・p90 +7.9%、high・low は約35%の行で違う、close は1.5%で、2026-11-20 の満期日だけ79行）。保存した行は取り直さないので差は縮まらず、`high ≥ close ≥ low` の印や、`^NYA` の volume 0（Yahoo は今は持つ）が残る。日本の `^N225` の暫定の取り直し（`jpx_only`）を、米国の「確定後の取り直し」に広げる。
 **完了（2026-12-10）:** 手順57 ② に合格。12-10 06:25 JST の Market Data Daily（run 48408936497）success。台帳 `auto_refresh` は0行。ⓐ新しい足（12-09）577本に `_fetched_at`（12-09T21:27Z）。ⓑ12-08 の足は値が動いた574本だけ `_fetched_at` が付いた（AAPL は volume 36.83M→38.08M）。ⓒはテストで担保。
