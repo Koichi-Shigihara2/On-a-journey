@@ -7,6 +7,7 @@
 
 - BACKLOG.md のアクティブは **27件**（`^### [` の機械カウント）。rcc NG 0・WARN 173〔12-08 の実測〕、pytest 3296件通過・失敗0・skip 4（段4b の公開の前の kaihatsu、12-08）。二重の規則（CHECK-INV-3 の検出器）は **4**（2 提出日の選び方・4 TTM・8 β/WACC・9 FCF の基準）。コマンド: `env -u DISCORD_WEB_HOOK python -m pytest tests/ src/subport/day_trade/test_logic.py -q -p no:cacheprovider`（`PYTHONUTF8=1`。約5〜7分。長いので分けるときは`-k`で絞る）＋`common/sec_data/audit.py`＋`report_consistency_check.py --fail-on-ng`
 - **未公開のコードの置き場所**: **無し**。段4a（EPS ANALYZER の純利益を Layer3 に、`fe79423c62`）と段4b（Q4 の逆算を `q4_implied.py` の1か所に、`5d6cd6cf60`）は 12-08 に公開し、手順58・59 に合格。PARSER-LAYER3は段3（年次）以降が残る
+- 2026-12-09: 手順57 ② の2回目は565行で不合格→台帳の判定を直した（前の値を取った時刻で判定・`_fetched_at`・台帳1,133行を削除）。②は12-10 にもう一度
 - 2026-12-08: 手順57 の①③〜⑦ 合格（②の2回目は12-09）。段4a・段4b を公開（二重の規則 5→4）。ADP 12-03 の日足を取り直し、TECH 12-02 は Yahoo の誤データで据え置き（台帳の R、review_by 12-16）
 - 2026-12-07: 手順56 合格（履歴へ移した）。段2の束（古い経路・デッドコードの削除、構成から外れた5銘柄の `daily/`・`attributes/`・`analyst_history/` の退役）を公開。手順57（DAILY-BAR-REFRESH-1）を kaihatsu へ merge・push（確認は12-08）。段4a は試算・分類（EPS-Layer3 の差75件＝a66・b4・c5）・印の直しまでブランチで済み、未公開
 - 2026-12-04: DAILY-BAR-REFRESH-1 を `daily-bar-refresh-1` で実装（毎回の Market Data Daily で直近2営業日の日足を取り直す。close が1%超違う行は上書きせず印・拒んだ記録。確定から24時間より後に動いた足だけ `_corrections` に理由 `auto_refresh`）。測定の結果は `docs/architecture/DAILY_BAR_REFRESH_STEP1.md`（high・low は引けの+6hで確定、volume は+24h）。PSKY ほか5銘柄の `daily/` の残りは FINDINGS（段2の束で退役）
@@ -71,9 +72,9 @@
    - ⑫**CEG の9月期が Layer3 に入ったか（未反映。12-06 の SEC_Data_Update の取り込みで再確認）**: 11-30 の時点で `_freshness.json` の CEG は `SEC_LAG`（case b、提出 0001868275-26-000119・11-09）、`quarterly_2026Q3.json` 無し、TANUKI の `fcf_ttm_end` 2026-06-30・`earnings_pending` あり〔理論株価 $28.06・割安度 −88.2%・funda 65・timing 40 のまま〕。**台帳 `M:CEG`（review_by 2026-12-09）は外さない**（12-09 で CRITICAL＝台帳があっても🔴）。入っていれば、`quarterly_2026Q3.json` ができ `CEG_ttm_series.json` の最新の `ttm_end` が 2026-09-30・`fcf_ttm_end`＝2026-09-30・`earnings_pending` が無いことを確かめ、**理論株価・判定の前後を書き**、台帳 `M:CEG` を外す。合格: 入っている・前後を記録・台帳から外した
 
 57. **DAILY-BAR-REFRESH-1（毎回の Daily で直近2営業日の日足を取り直す）の公開後の確認**（**12-07 に kaihatsu へ merge・push 済み**。ブランチ `daily-bar-refresh-1`〈`b731ad391c`〉。手順56 は 12-07 に合格。method_change は登録しない〈理論株価・判定・stage は動かない。HypeCore の月次の出来高の欄は小さく動く〉。測定と案は `docs/architecture/DAILY_BAR_REFRESH_STEP1.md`・`DAILY_BAR_REFRESH_STEP0.md`）
-   - 日時: **2026-12-09（水）06:30 JST ごろ**（12-09 の Market Data Daily の後。残りは②だけ。①③〜⑦ は 12-08 に合格・記録は履歴）
-   - 期限: 2026-12-09
-   - ②**台帳の増え方**: `_corrections` の `auto_refresh` が、初回は約570行、2回目以降は **1日数十行以下**。合格: 2回目以降に数百行になっていない（なっていれば取り直しが毎回動いている）
+   - 日時: **2026-12-10（木）06:30 JST ごろ**（12-10 の Market Data Daily の後。残りは②だけ。①③〜⑦ は 12-08 に合格・記録は履歴）
+   - 期限: 2026-12-10
+   - ②**台帳の増え方**: `_corrections` の `auto_refresh` が、2回目以降は **0〜数十行**。**12-09 は565行で不合格**（原因: 台帳の判定が「取り直した時点で引けから24時間を過ぎているか」で、Daily は1日1回なので各足の2回目の取得〔約+24.5時間〕が毎日ほぼ全銘柄で載った）。**直した**: 行に `_fetched_at`（その値を取った時刻）を付け、「前に保存した値を取った時刻が、確定時刻から24時間より後」の足が動いたときだけ載せる。12-07・12-08 の台帳 1,133行は全部削除済み（値は同じ）。12-10 の朝は、12-08 の足が `_fetched_at` の無い行なので載らない。合格: `auto_refresh` が 0〜数十行
    - 不合格のときは、`daily-bar-refresh-1` の merge を戻す（データの `auto_refresh` の行は残るので、必要なら `_corrections` の `auto_refresh` を `prev` で戻す）。合格後、`BACKLOG.md` の DAILY-BAR-REFRESH-1 を BACKLOG_DONE.md へ移設
 
 ## 決まりへの参照（本文は `CLAUDE_CODE_PROCEDURES.md` の同名の節）
