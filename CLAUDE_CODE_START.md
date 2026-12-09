@@ -75,6 +75,7 @@
    - 日時: **2026-12-10（木）06:30 JST ごろ**（12-10 の Market Data Daily の後。残りは②だけ。①③〜⑦ は 12-08 に合格・記録は履歴）
    - 期限: 2026-12-10
    - ②**台帳の増え方**: `_corrections` の `auto_refresh` が、2回目以降は **0〜数十行**。**12-09 は565行で不合格**（原因: 台帳の判定が「取り直した時点で引けから24時間を過ぎているか」で、Daily は1日1回なので各足の2回目の取得〔約+24.5時間〕が毎日ほぼ全銘柄で載った）。**直した**: 行に `_fetched_at`（その値を取った時刻）を付け、「前に保存した値を取った時刻が、確定時刻から24時間より後」の足が動いたときだけ載せる。12-07・12-08 の台帳 1,133行は全部削除済み（値は同じ）。12-10 の朝は、12-08 の足が `_fetched_at` の無い行なので載らない。合格: `auto_refresh` が 0〜数十行
+   - ②b**`_fetched_at`**（12-10 の Daily の後、`daily/{T}.json` の行で見る）: ⓐ12-10 に新しく入った足（12-09 の足）に `_fetched_at`（2026-12-10T21:2x:xxZ、12-10 06:2x JST）が入っている。ⓑ12-09 の Daily で入った足（12-08 の足。`_fetched_at` の無い行）は、12-10 の取り直しで**値が動いた行だけ** `_fetched_at` が 12-10 の時刻になる（値が同じ行は書き換えないので付かない。台帳には載らない）。ⓒ本当の出し直し（前の値を取った時刻が確定の24時間より後）が台帳に載ることは、テストで担保されているとみなす: `tests/test_market_data_refresh.py` の `test_after_24h_overwrites_and_records_ledger_with_reason_auto_refresh`・`test_ledger_accumulates_and_keeps_previous_corrections`（載る）、`test_value_settling_after_first_fetch_is_not_in_ledger`（確定しただけは載らず、次に動けば載る）・`test_row_without_fetched_at_is_refreshed_but_not_in_ledger`（欄の無い行は載らない）
    - 不合格のときは、`daily-bar-refresh-1` の merge を戻す（データの `auto_refresh` の行は残るので、必要なら `_corrections` の `auto_refresh` を `prev` で戻す）。合格後、`BACKLOG.md` の DAILY-BAR-REFRESH-1 を BACKLOG_DONE.md へ移設
 
 ## 決まりへの参照（本文は `CLAUDE_CODE_PROCEDURES.md` の同名の節）
