@@ -2,6 +2,23 @@
 
 ---
 
+## 2026-12-10（完了）
+
+### ✅ [DAILY-BAR-REFRESH-1] 米国の日足の、直近数日の取り直し（夜の取得の high・low・volume は後で直される。保存した履歴の volume は全体で約0.7%低い）
+夜の取得（引けの20分後）で保存した米国の日足は、high・low・volume が後で Yahoo に直される（31日・571銘柄の測定: volume は99.7%の行で違い中央値 +0.68%・p90 +7.9%、high・low は約35%の行で違う、close は1.5%で、2026-11-20 の満期日だけ79行）。保存した行は取り直さないので差は縮まらず、`high ≥ close ≥ low` の印や、`^NYA` の volume 0（Yahoo は今は持つ）が残る。日本の `^N225` の暫定の取り直し（`jpx_only`）を、米国の「確定後の取り直し」に広げる。
+**完了（2026-12-10）:** 手順57 ② に合格。12-10 06:25 JST の Market Data Daily（run 48408936497）success。台帳 `auto_refresh` は0行。ⓐ新しい足（12-09）577本に `_fetched_at`（12-09T21:27Z）。ⓑ12-08 の足は値が動いた574本だけ `_fetched_at` が付いた（AAPL は volume 36.83M→38.08M）。ⓒはテストで担保。
+**型・処置:** 型A（取得の時点のずれ）。値を後から直すので、計算方法の変更の手順は不要（理論株価・判定は終値だけを使い、volume・high・low への影響は STEP 1 で測る）
+**優先度:** 中
+**分類:** 市場データ層（`common/market_data/fetcher.py`・`daily_guard.py`・`calendar_universe.py`）・Market Pulse の出来高比・HypeCore の volume
+**登録日:** 2026-11-28
+**STEP 0（2026-11-28）:** `docs/architecture/DAILY_BAR_REFRESH_STEP0.md`（ずれの分布・確定の時間・日本の仕組みを米国に広げる案・下流・費用〔+10秒・+10回/実行・台帳の増え方〕・案: 別の理由 `auto_refresh`・close が1%超違う行は上書きしない・記録を絞る）。**決めてほしいこと**は §6（取り直しを入れるか・窓 K・時刻・閾値・台帳の絞り方・SNDK の2行の差し替え）
+**方針（2026-11-28、Koichi）:** 取り直しは**入れる方向**。**実装は、STEP 1 の測定（引けの後の 1・2・3・6・12・24時間に取り直して、volume・high・low・close の確定の時間を決める）と、HypeCore の stage への影響の確認（volume の月平均・20日平均との比が約0.7%低い影響を、全銘柄の前後比較で）の後**。**時期は、段2a の公開（12-01）の後**。取り直しで埋まる既知の欠け: `^NYA` の volume（保存が 0。最後に正の出来高比が Market Pulse に入ったのは 2026-08-11 のエントリで、以後 `NYSE Composite_volume_ratio` は None〔AI の入力の文には「前日比出来高比:N/A」〕。画面と判定は読んでいない）。同じ件で、SNDK の 11-20・11-23 の分割の二重の調整は差し替え済み（11-28）、`split_reconcile` に連続性の確認を足す変更を別に出している（FINDINGS 2026-11-28）。
+**扱いの変更（2026-12-01、Koichi）: 「不具合の直し」として扱う**。理由: 夜の取得の値が後で Yahoo に直され、System Health の [R] の印が週に何度も出て、手での差し替えが続いている（11-28 HPE・TECH の 11-25 の行、12-01 ADM・TJX の 11-30 の行を `correct_daily_rows`〔reason `manual`〕で差し替えた。ADM は high 68.005→68.010・low 67.010→67.000・volume 4,202,372→4,365,300、TJX は low 138.76→138.69・volume 9,192,438→11,560,600。終値・始値は同じ）。**着手は段2a（PARSER-LAYER3）の公開の確認が済んだ後**。**最小の形**: 毎回の Market Data Daily（米国の取得の回）で、直近2〜3営業日の行を取り直し、high・low・volume が違う行を差し替える（close が1%超違う行は上書きせず印だけ）。**行数・容量の増え方の見積もり**（STEP 0 §5 の測定による）: ①コード +120〜180行・テスト +100行（`fetcher.py` に取り直しの関数・`daily_guard.py` で回の分け方・理由 `auto_refresh` を `CORRECTION_REASONS` に足す）②実行時間 +約10秒（一括60銘柄×10回）・API +10回/実行 ③**daily/ の容量**: 取り直しは行を置き換えるので行数は増えない。台帳（`_corrections`）に毎回1件ずつ記録すると 約330バイト×約560行 ≒ **185KB/日・約47MB/年**（今 daily/ は 191MB・589ファイル）になるので、**記録は絞る**（行に `_refreshed_at` だけ〔約40バイト×560行 ≒ 22KB/日・約5.6MB/年〕を付け、`_corrections` は close が動いたときだけ）④[R] の印は、取り直しの後に high ≥ close ≥ low を満たせば消える。見積もりは STEP 1 の測定（確定の時間）の後に更新する
+**`split_reconcile` の後続（2026-11-28）:** 連続性の確認で止めた銘柄は、`common/market_data/_split_reconcile_skips.json` に残り、System Health の [R] が新しい [SKIP] を ⚠️ で出す。**Yahoo の分割の記録（`splits`）の日付と境の一致を、当てる条件に加えるか検討する。[SKIP] が本物の分割を止めたときの救済にもなる**（連続性で止めた境が、`splits` の分割の日と同じなら、本物の分割として当てる）。`^NYA` などの出来高が無い指数は、AI の入力の文の「前日比出来高比」から外した（`market_data.json` の `volume_ratio` はそのまま。取り直しで出来高が埋まれば文に戻る）。
+**登録だけで、実装は許可されていない**
+
+---
+
 ## 2026-11-29（完了）
 
 ### ✅ [MARKETPULSE-REVIEW-EPIC-1] MARKET PULSE の作りの点検（2026-11-20終値の画面を全項目点検、Koichi依頼 2026-11-22）

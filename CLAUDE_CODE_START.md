@@ -5,8 +5,9 @@
 
 ## 今の状態（2026-12-08 終業）
 
-- BACKLOG.md のアクティブは **27件**（`^### [` の機械カウント）。rcc NG 0・WARN 173〔12-08 の実測〕、pytest 3296件通過・失敗0・skip 4（段4b の公開の前の kaihatsu、12-08）。二重の規則（CHECK-INV-3 の検出器）は **4**（2 提出日の選び方・4 TTM・8 β/WACC・9 FCF の基準）。コマンド: `env -u DISCORD_WEB_HOOK python -m pytest tests/ src/subport/day_trade/test_logic.py -q -p no:cacheprovider`（`PYTHONUTF8=1`。約5〜7分。長いので分けるときは`-k`で絞る）＋`common/sec_data/audit.py`＋`report_consistency_check.py --fail-on-ng`
+- BACKLOG.md のアクティブは **26件**（`^### [` の機械カウント）。rcc NG 0・WARN 173〔12-08 の実測〕、pytest 3296件通過・失敗0・skip 4（段4b の公開の前の kaihatsu、12-08）。二重の規則（CHECK-INV-3 の検出器）は **4**（2 提出日の選び方・4 TTM・8 β/WACC・9 FCF の基準）。コマンド: `env -u DISCORD_WEB_HOOK python -m pytest tests/ src/subport/day_trade/test_logic.py -q -p no:cacheprovider`（`PYTHONUTF8=1`。約5〜7分。長いので分けるときは`-k`で絞る）＋`common/sec_data/audit.py`＋`report_consistency_check.py --fail-on-ng`
 - **未公開のコードの置き場所**: **無し**。段4a（EPS ANALYZER の純利益を Layer3 に、`fe79423c62`）と段4b（Q4 の逆算を `q4_implied.py` の1か所に、`5d6cd6cf60`）は 12-08 に公開し、手順58・59 に合格。PARSER-LAYER3は段3（年次）以降が残る
+- 2026-12-10: 手順57 合格（②の2回目・②b。履歴へ移した）。DAILY-BAR-REFRESH-1 を BACKLOG_DONE.md へ移設。台帳 `auto_refresh` 0行、12-09 の足577本に `_fetched_at`、12-08 の足は値が動いた574本だけ更新
 - 2026-12-09: 手順57 ② の2回目は565行で不合格→台帳の判定を直した（前の値を取った時刻で判定・`_fetched_at`・台帳1,133行を削除）。②は12-10 にもう一度
 - 2026-12-08: 手順57 の①③〜⑦ 合格（②の2回目は12-09）。段4a・段4b を公開（二重の規則 5→4）。ADP 12-03 の日足を取り直し、TECH 12-02 は Yahoo の誤データで据え置き（台帳の R、review_by 12-16）
 - 2026-12-07: 手順56 合格（履歴へ移した）。段2の束（古い経路・デッドコードの削除、構成から外れた5銘柄の `daily/`・`attributes/`・`analyst_history/` の退役）を公開。手順57（DAILY-BAR-REFRESH-1）を kaihatsu へ merge・push（確認は12-08）。段4a は試算・分類（EPS-Layer3 の差75件＝a66・b4・c5）・印の直しまでブランチで済み、未公開
@@ -70,13 +71,6 @@
    - 日時: 2026-12-07（月）06:30 JST ごろ（12-06〈日〉の SEC_Data_Update〔cron 19:30 UTC〕とその後の連鎖の後。手順56と同じ朝に確かめる）
    - 期限: 2026-12-16（台帳 `M:CEG` の review_by。12-07 に 12-09→12-16 へ延長。再確認は 12-13 の SEC_Data_Update の後。なお [M] は提出から30日〔12-09〕で CRITICAL＝🔴になる）
    - ⑫**CEG の9月期が Layer3 に入ったか（未反映。12-06 の SEC_Data_Update の取り込みで再確認）**: 11-30 の時点で `_freshness.json` の CEG は `SEC_LAG`（case b、提出 0001868275-26-000119・11-09）、`quarterly_2026Q3.json` 無し、TANUKI の `fcf_ttm_end` 2026-06-30・`earnings_pending` あり〔理論株価 $28.06・割安度 −88.2%・funda 65・timing 40 のまま〕。**台帳 `M:CEG`（review_by 2026-12-09）は外さない**（12-09 で CRITICAL＝台帳があっても🔴）。入っていれば、`quarterly_2026Q3.json` ができ `CEG_ttm_series.json` の最新の `ttm_end` が 2026-09-30・`fcf_ttm_end`＝2026-09-30・`earnings_pending` が無いことを確かめ、**理論株価・判定の前後を書き**、台帳 `M:CEG` を外す。合格: 入っている・前後を記録・台帳から外した
-
-57. **DAILY-BAR-REFRESH-1（毎回の Daily で直近2営業日の日足を取り直す）の公開後の確認**（**12-07 に kaihatsu へ merge・push 済み**。ブランチ `daily-bar-refresh-1`〈`b731ad391c`〉。手順56 は 12-07 に合格。method_change は登録しない〈理論株価・判定・stage は動かない。HypeCore の月次の出来高の欄は小さく動く〉。測定と案は `docs/architecture/DAILY_BAR_REFRESH_STEP1.md`・`DAILY_BAR_REFRESH_STEP0.md`）
-   - 日時: **2026-12-10（木）06:30 JST ごろ**（12-10 の Market Data Daily の後。残りは②だけ。①③〜⑦ は 12-08 に合格・記録は履歴）
-   - 期限: 2026-12-10
-   - ②**台帳の増え方**: `_corrections` の `auto_refresh` が、2回目以降は **0〜数十行**。**12-09 は565行で不合格**（原因: 台帳の判定が「取り直した時点で引けから24時間を過ぎているか」で、Daily は1日1回なので各足の2回目の取得〔約+24.5時間〕が毎日ほぼ全銘柄で載った）。**直した**: 行に `_fetched_at`（その値を取った時刻）を付け、「前に保存した値を取った時刻が、確定時刻から24時間より後」の足が動いたときだけ載せる。12-07・12-08 の台帳 1,133行は全部削除済み（値は同じ）。12-10 の朝は、12-08 の足が `_fetched_at` の無い行なので載らない。合格: `auto_refresh` が 0〜数十行
-   - ②b**`_fetched_at`**（12-10 の Daily の後、`daily/{T}.json` の行で見る）: ⓐ12-10 に新しく入った足（12-09 の足）に `_fetched_at`（2026-12-10T21:2x:xxZ、12-10 06:2x JST）が入っている。ⓑ12-09 の Daily で入った足（12-08 の足。`_fetched_at` の無い行）は、12-10 の取り直しで**値が動いた行だけ** `_fetched_at` が 12-10 の時刻になる（値が同じ行は書き換えないので付かない。台帳には載らない）。ⓒ本当の出し直し（前の値を取った時刻が確定の24時間より後）が台帳に載ることは、テストで担保されているとみなす: `tests/test_market_data_refresh.py` の `test_after_24h_overwrites_and_records_ledger_with_reason_auto_refresh`・`test_ledger_accumulates_and_keeps_previous_corrections`（載る）、`test_value_settling_after_first_fetch_is_not_in_ledger`（確定しただけは載らず、次に動けば載る）・`test_row_without_fetched_at_is_refreshed_but_not_in_ledger`（欄の無い行は載らない）
-   - 不合格のときは、`daily-bar-refresh-1` の merge を戻す（データの `auto_refresh` の行は残るので、必要なら `_corrections` の `auto_refresh` を `prev` で戻す）。合格後、`BACKLOG.md` の DAILY-BAR-REFRESH-1 を BACKLOG_DONE.md へ移設
 
 ## 決まりへの参照（本文は `CLAUDE_CODE_PROCEDURES.md` の同名の節）
 
