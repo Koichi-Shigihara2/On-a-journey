@@ -351,14 +351,18 @@ CORRECTION_REASONS = {
     "split_adjust": "株式分割の調整",
     "provisional_final": "暫定の行の確定",
     "manual": "明示の修正",
-    "auto_refresh": "確定後（引けの24時間より後）の自動の取り直し",
+    "auto_refresh": "確定後（前の値を取ったのが引けの24時間より後）の自動の取り直し",
 }
 # 確定の行を新しい足で上書きするが、台帳（_corrections）には残さない取り直し（引けの24時間以内の確定前後の揺れ。
 # [[DAILY-BAR-REFRESH-1]]）。理由の決まりには入れない（台帳に載る理由ではない）
 REFRESH_QUIET = "refresh"
 REFRESH_DAYS = 2                 # 毎回の取得で取り直す直近の営業日の数
 REFRESH_CLOSE_TOLERANCE = 0.01   # close がこれを超えて違う行は上書きせず印を付けて報告する（STEP 0 の決まり）
-REFRESH_SETTLE_HOURS = 24        # 確定時刻からこの時間より後に動いた足だけ台帳に残す
+REFRESH_SETTLE_HOURS = 24        # 前に保存した値を取った時刻が、確定時刻からこの時間より後だった足が動いたときだけ台帳に残す
+# 行に残す「この値を取った時刻」（UTC。write_daily_rows が取得・取り直し・暫定の確定で行を書くときに付ける）。台帳に残すかの判定だけが読む。
+# Daily は1日1回なので、各足の2回目の取得（引けの約+24.5時間）は確定前の値が確定しただけで、「取り直した時点で24時間を過ぎている」
+# では毎日ほぼ全銘柄が台帳に載った（2026-12-09、565行）。行に前の取得の時刻が無い（この欄の前の行）ときは台帳に残さない
+FETCHED_AT = "_fetched_at"
 REFRESH_CONFLICT_MARK = "_refresh_close_conflict"
 _REFRESH_FIELDS = ("open", "high", "low", "close", "volume")
 # Yahooが ^GSPC と同じ出来高の数字を返す指数（2026-12-04、11-25〜12-02 の ^NYA・^RUT は ^GSPC と一致）。出来高は「無し」として扱う:
@@ -446,14 +450,16 @@ def write_daily_rows(symbol: str, rows: List[Dict[str, Any]], base_dir: str, now
             else:
                 out["unchanged"].append(d)
             continue
-        new = {k: v for k, v in inc.items() if k not in _MARK_KEYS and k not in ("_validation_warnings", "_corrections")}
+        new = {k: v for k, v in inc.items() if k not in _MARK_KEYS and k not in ("_validation_warnings", FETCHED_AT, "_corrections")}
         _mark_provisional(symbol, new, now)
         new["_validation_warnings"] = validate_price_record(new)
+        if reason in (None, REFRESH_QUIET, "auto_refresh", "provisional_final"):
+            new[FETCHED_AT] = now.strftime("%Y-%m-%dT%H:%M:%SZ")
         if old is None:
             by_date[d] = new
             out["added"].append(d)
         elif _is_replaceable(old) and reason not in CORRECTION_REASONS:
-            if new != old:
+            if {k: v for k, v in new.items() if k != FETCHED_AT} != {k: v for k, v in old.items() if k != FETCHED_AT}:
                 by_date[d] = new
                 out["replaced"].append(d)
             else:
@@ -499,11 +505,20 @@ def correct_daily_rows(symbol: str, rows: List[Dict[str, Any]], reason: str, not
                             reason=reason, note=note)
 
 
+def _parse_fetched_at(v: Any) -> Optional[datetime]:
+    """行の FETCHED_AT（UTC の ISO 文字列）を datetime に。無い・読めないときは None"""
+    try:
+        return datetime.strptime(v, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+    except (TypeError, ValueError):
+        return None
+
+
 def refresh_recent_daily_rows(symbol: str, valid_bars: List[Dict[str, Any]], base_dir: str,
                               now: Optional[datetime] = None) -> Dict[str, List[str]]:
     """確定後の取り直し（[[DAILY-BAR-REFRESH-1]]）: 取得した足のうち直近 REFRESH_DAYS 営業日の行を、保存済みの確定の行と比べて上書きする。
     - close が REFRESH_CLOSE_TOLERANCE を超えて違う行は上書きせず、行に REFRESH_CONFLICT_MARK の印を付けて拒んだ記録（DAILY_REJECT_LOG）に残す
-    - 確定時刻から REFRESH_SETTLE_HOURS 時間より後に値が動いた行だけ、理由 auto_refresh で _corrections に前の値を残す（それ以前は台帳に残さない）
+    - 前に保存した値を取った時刻（行の FETCHED_AT）が確定時刻から REFRESH_SETTLE_HOURS 時間より後だった行が動いたときだけ、理由 auto_refresh で
+      _corrections に前の値を残す（確定前の値が確定しただけの取り直しは台帳に残さない。FETCHED_AT の無い行も残さない）
     - 確定前の足・先物・足なしの印の行・人の訂正（split_adjust・manual）のある行は触らない
     書くのは write_daily_rows だけ。返り値: {refreshed（上書き）, ledger（うち台帳に残した）, conflict（closeが1%超）}（日付の一覧）"""
     now = now or datetime.now(timezone.utc)
@@ -534,7 +549,8 @@ def refresh_recent_daily_rows(symbol: str, valid_bars: List[Dict[str, Any]], bas
             continue
         inc = {**{k: v for k, v in old.items() if not k.startswith("_")}, **{k: b.get(k) for k in fields}}
         final = bar_final_at(symbol, d)
-        late = final is None or now > final + timedelta(hours=REFRESH_SETTLE_HOURS)
+        fetched = _parse_fetched_at(old.get(FETCHED_AT))
+        late = fetched is not None and (final is None or fetched > final + timedelta(hours=REFRESH_SETTLE_HOURS))
         res = write_daily_rows(symbol, [inc], base_dir, now=now, source="refresh_recent_daily_rows",
                                reason="auto_refresh" if late else REFRESH_QUIET)
         if res["replaced"] or res["corrected"]:

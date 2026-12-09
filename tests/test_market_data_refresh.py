@@ -15,6 +15,10 @@ EARLY = datetime(2026, 11, 3, 10, 0, tzinfo=timezone.utc)    # 11-02 の引け�
 LATE = datetime(2026, 11, 4, 10, 0, tzinfo=timezone.utc)     # 引けの約37時間後（24時間より後）
 
 
+SETTLED = "2026-11-03T21:30:00Z"   # 前の値を取った時刻が、確定時刻（11-02 21:00Z）の24時間より後（+24.5時間）
+FIRST = "2026-11-03T00:30:00Z"     # 前の値を取った時刻が、確定の直後（+3.5時間）。Daily の1回目の取得
+
+
 def _bar(d, close, vol=1000, hi=None, lo=None):
     return {"date": d, "open": close, "high": hi if hi is not None else close + 1, "low": lo if lo is not None else close - 1,
             "close": close, "volume": vol}
@@ -47,12 +51,35 @@ def test_within_24h_overwrites_without_ledger(tmp_path):
 
 def test_after_24h_overwrites_and_records_ledger_with_reason_auto_refresh(tmp_path):
     base = str(tmp_path)
-    _seed(base, "AAPL", [_bar("2026-11-02", 100.0, vol=1000)])
+    _seed(base, "AAPL", [{**_bar("2026-11-02", 100.0, vol=1000), "_fetched_at": SETTLED}])
     res = fetcher.refresh_recent_daily_rows("AAPL", [_bar("2026-11-02", 100.0, vol=1100)], base, LATE)
     got = _read(base, "AAPL")["2026-11-02"]
     assert res["ledger"] == ["2026-11-02"] and got["volume"] == 1100
     c = got["_corrections"]
     assert len(c) == 1 and c[0]["reason"] == "auto_refresh" and c[0]["prev"] == {"volume": 1000}
+
+
+def test_value_settling_after_first_fetch_is_not_in_ledger(tmp_path):
+    """Daily の2回目の取得（引けの約+24.5時間）で、1回目の値が確定しただけの動きは台帳に載せない（2026-12-09、565行）。取り直しそのものはする"""
+    base = str(tmp_path)
+    _seed(base, "AAPL", [{**_bar("2026-11-02", 100.0, vol=1000, hi=101.0), "_fetched_at": FIRST}])
+    res = fetcher.refresh_recent_daily_rows("AAPL", [_bar("2026-11-02", 100.0, vol=1100, hi=101.2)], base, LATE)
+    got = _read(base, "AAPL")["2026-11-02"]
+    assert res == {"refreshed": ["2026-11-02"], "ledger": [], "conflict": []}
+    assert got["volume"] == 1100 and got["high"] == 101.2 and "_corrections" not in got
+    assert got["_fetched_at"] == "2026-11-04T10:00:00Z"
+    # 次に動いたとき（前の値を取ったのが確定の24時間より後）は台帳に載る
+    res2 = fetcher.refresh_recent_daily_rows("AAPL", [_bar("2026-11-02", 100.0, vol=1200, hi=101.2)], base, LATE)
+    assert res2["ledger"] == ["2026-11-02"]
+
+
+def test_row_without_fetched_at_is_refreshed_but_not_in_ledger(tmp_path):
+    """前の取得の時刻が行に無い（この欄の前の行）ときは、いつ取った値か分からないので台帳に載せない"""
+    base = str(tmp_path)
+    _seed(base, "AAPL", [_bar("2026-11-02", 100.0, vol=1000)])
+    res = fetcher.refresh_recent_daily_rows("AAPL", [_bar("2026-11-02", 100.0, vol=1100)], base, LATE)
+    assert res == {"refreshed": ["2026-11-02"], "ledger": [], "conflict": []}
+    assert "_corrections" not in _read(base, "AAPL")["2026-11-02"]
 
 
 def test_same_values_change_nothing(tmp_path):
@@ -114,7 +141,7 @@ def test_untouched_rows_provisional_manual_correction_futures_and_unfinished_bar
 
 def test_ledger_accumulates_and_keeps_previous_corrections(tmp_path):
     base = str(tmp_path)
-    prev = {**_bar("2026-11-02", 100.0), "_corrections": [{"reason": "auto_refresh", "prev": {"volume": 1}}]}
+    prev = {**_bar("2026-11-02", 100.0), "_fetched_at": SETTLED, "_corrections": [{"reason": "auto_refresh", "prev": {"volume": 1}}]}
     _seed(base, "AAPL", [prev])
     fetcher.refresh_recent_daily_rows("AAPL", [_bar("2026-11-02", 100.0, vol=2000)], base, LATE)
     c = _read(base, "AAPL")["2026-11-02"]["_corrections"]
@@ -123,7 +150,7 @@ def test_ledger_accumulates_and_keeps_previous_corrections(tmp_path):
 
 def test_fetch_daily_prices_refreshes_and_reports_counts(tmp_path, monkeypatch):
     base = str(tmp_path)
-    _seed(base, "AAPL", [_bar("2026-11-02", 100.0, vol=1000)])
+    _seed(base, "AAPL", [{**_bar("2026-11-02", 100.0, vol=1000), "_fetched_at": SETTLED}])
     monkeypatch.setattr(fetcher, "_download_historical_bars",
                         lambda syms, period="5d", start=None: {"AAPL": [_bar("2026-11-02", 100.0, vol=1100)]})
     monkeypatch.setattr(fetcher, "_retry_missing_closes", lambda h, **k: {"still_missing": []})
