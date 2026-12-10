@@ -181,9 +181,19 @@ def _usable(e: Dict[str, Any], as_of: str) -> Optional[Tuple[str, float]]:
     return ff, float(v)
 
 
+class QuarterPoints(dict):
+    """{期末: 値}。starts に {期末: 開始日}（Layer3 の四半期の start）を持つ。ttm_series が共通の窓の規則に使う"""
+    starts: Dict[str, str]
+
+    def __init__(self, data=(), starts: Optional[Dict[str, str]] = None):
+        super().__init__(data)
+        self.starts = dict(starts or {})
+
+
 def quarterly_points(entries: List[Dict[str, Any]], as_of: str) -> Dict[str, float]:
     """1四半期の値（年次・累計を除く）を期末ごとに。その時点までに最初に申告された値（first_val）"""
     best: Dict[str, Tuple[str, float]] = {}
+    starts: Dict[str, str] = {}
     for e in entries or []:
         if e.get("is_annual") or e.get("is_ytd"):
             continue
@@ -193,7 +203,9 @@ def quarterly_points(entries: List[Dict[str, Any]], as_of: str) -> Dict[str, flo
         u = _usable(e, as_of)
         if u and (e["end"] not in best or u[0] < best[e["end"]][0]):
             best[e["end"]] = u
-    return {k: v[1] for k, v in sorted(best.items())}
+            if e.get("start"):
+                starts[e["end"]] = e["start"]
+    return QuarterPoints({k: v[1] for k, v in sorted(best.items())}, starts)
 
 
 def annual_points(entries: List[Dict[str, Any]], as_of: str) -> Dict[str, float]:
@@ -208,14 +220,13 @@ def annual_points(entries: List[Dict[str, Any]], as_of: str) -> Dict[str, float]
 
 
 def ttm_series(quarters: Dict[str, float]) -> Dict[str, float]:
-    """続く4四半期の合計を、最後の四半期の期末ごとに"""
-    ends = sorted(quarters)
-    out = {}
-    for i in range(3, len(ends)):
-        chain = ends[i - 3:i + 1]
-        if all(STEP_DAYS[0] <= (_d(b) - _d(a)).days <= STEP_DAYS[1] for a, b in zip(chain, chain[1:])):
-            out[ends[i]] = sum(quarters[e] for e in chain)
-    return out
+    """続く4四半期の合計を、最後の四半期の期末ごとに。4四半期の窓は共通の規則（common/sec_data/ttm_calculator.ttm_windows。
+    期末が連続した4四半期だけ。四半期の開始日は quarters.starts〈QuarterPoints〉、無ければ期末の91日前とみなす）
+    （[[DUPLICATE-RULES-ZERO-EPIC-1]] 最後の束の続き。以前は STEP_DAYS〈期末の間隔70〜125日〉で自分で窓を作っていた）"""
+    from common.sec_data.ttm_calculator import ttm_by_end
+    starts = getattr(quarters, "starts", {}) or {}
+    ents = [{"end": e, "val": v, "start": starts.get(e)} for e, v in quarters.items()]
+    return dict(sorted(ttm_by_end(ents).items()))
 
 
 def month_ends_upto(as_of: str, n: int = HISTORY_MONTHS) -> List[str]:
@@ -427,7 +438,7 @@ def compute(ticker: str, as_of: str, store: Dict[str, Any], sector_entry: Option
     # 黒字化の予測の回帰は、現金を伴わない評価損益・減損を足し戻した営業利益で行う（許可リスト。種類・量は noncash_adjustment に残す）
     cfg = noncash_cfg if noncash_cfg is not None else load_noncash_config()
     addback, addback_kind = noncash_addback_quarters(fields, cfg, as_of)
-    q_oi_adj = {e: v + addback.get(e, 0.0) for e, v in q_oi.items()}
+    q_oi_adj = QuarterPoints({e: v + addback.get(e, 0.0) for e, v in q_oi.items()}, q_oi.starts)
     oi_ttm_adj = ttm_series(q_oi_adj)
     ends = sorted(set(oi_ttm) & set(rev_ttm))
     margins = [(e, oi_ttm_adj[e] / rev_ttm[e]) for e in ends if e in oi_ttm_adj and rev_ttm[e] and rev_ttm[e] > 0]

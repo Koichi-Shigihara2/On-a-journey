@@ -59,6 +59,7 @@ from common.sec_data.layer3_builder import (
 )
 from common import method_change as _method_change  # 計算方法の変更の印（[[METHOD-CHANGE-PUBLISH-TIMING-1]]）
 from common.sec_data.q4_implied import build_q4_implied_entries
+from common.sec_data.ttm_calculator import ttm_windows  # noqa: E402  TTMの窓は共通の規則（DUPLICATE-RULES-ZERO-EPIC-1）
 from common.sec_data.split_adjust import adjust_share_points, load_split_history  # noqa: F401
 # 期末日ごとの株数（分割換算）は倍率の部品（common/multiples.py）と共通（2026-11-05、[[HYPECORE-STAGE-TIMESCALE-1]] 段B-4）
 from common.sec_data.split_adjust import (  # noqa: E402
@@ -477,11 +478,12 @@ def compute_ticker(ticker: str, repo_root: str = REPO_ROOT, store: Optional[dict
         """四半期の分子: 普通株主帰属純利益、無ければLayer3の純利益"""
         return common_ni[x]["val"] if x in common_ni else ni[x]["val"]
 
+    # TTM の4四半期の窓は共通の規則（ttm_calculator.ttm_windows）。以前は STEP の間隔（QUARTER_GAP_DAYS）で自分で窓を作っていた
+    _wins = {w[0]["end"]: sorted(e["end"] for e in w) for w in ttm_windows(list(ni.values()))}
     for i in range(len(ends)):
         q = ends[i]
-        window = ends[i - 3:i + 1] if i >= 3 else []
-        ttm_ok = bool(window) and all(
-            QUARTER_GAP_DAYS[0] <= _days(window[k], window[k + 1]) <= QUARTER_GAP_DAYS[1] for k in range(3))
+        window = _wins.get(q, [])
+        ttm_ok = bool(window)
         cn = common_ni.get(q)
         row: Dict[str, Any] = {
             "end": q,
