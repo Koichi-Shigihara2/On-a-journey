@@ -54,6 +54,12 @@
    - 期限: 2026-12-16（台帳 `M:CEG` の review_by。12-07 に 12-09→12-16 へ延長。再確認は 12-13 の SEC_Data_Update の後。なお [M] は提出から30日〔12-09〕で CRITICAL＝🔴になる）
    - ⑫**CEG の9月期が Layer3 に入ったか（未反映。12-06 の SEC_Data_Update の取り込みで再確認）**: 11-30 の時点で `_freshness.json` の CEG は `SEC_LAG`（case b、提出 0001868275-26-000119・11-09）、`quarterly_2026Q3.json` 無し、TANUKI の `fcf_ttm_end` 2026-06-30・`earnings_pending` あり〔理論株価 $28.06・割安度 −88.2%・funda 65・timing 40 のまま〕。**台帳 `M:CEG`（review_by 2026-12-09）は外さない**（12-09 で CRITICAL＝台帳があっても🔴）。入っていれば、`quarterly_2026Q3.json` ができ `CEG_ttm_series.json` の最新の `ttm_end` が 2026-09-30・`fcf_ttm_end`＝2026-09-30・`earnings_pending` が無いことを確かめ、**理論株価・判定の前後を書き**、台帳 `M:CEG` を外す。合格: 入っている・前後を記録・台帳から外した
 
+60. **DUPLICATE-RULES-ZERO-EPIC-1 規則4（HypeCore の売上TTMを共通のTTMへ）の公開の確認**（ID `DUPLICATE-RULES-ZERO-EPIC-1-4`、試算は `.sim_out/r4mc2`）
+   - 日時: HypeCore を手で1回動かし、TANUKI へ連鎖した後（2026-12-10）
+   - 期限: 2026-12-11
+   - 確認の手順: ①HypeCore の月次（docs/value-monitor/hypecore/data/{T}_poc.json）が、7銘柄（BROS・CART・ESTC・FRSH・GTLB・RCAT・SOUN）は試算と一致、ほかの銘柄は変化0（時刻・印を除く） ②stage の変化0 ③TANUKI の理論株価・判定の変化0 ④rcc NG 0 ⑤印は RCAT の hype.fundamental_score だけ（scope は最新の月だけを比べるため。ほかの6銘柄は最新の月が変わらない）
+   - 合格したら履歴へ移し、DUPLICATE-RULES-ZERO-EPIC-1 を終わりの条件に照らして BACKLOG_DONE.md へ移す
+
 ## 決まりへの参照（本文は `CLAUDE_CODE_PROCEDURES.md` の同名の節）
 
 | 知りたいこと | 節 |

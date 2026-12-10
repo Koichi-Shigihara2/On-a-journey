@@ -45640,6 +45640,25 @@
         }
       ],
       "reason": "Q4の逆算を同じ時点の値どうしに（Layer3 と同じ関数）"
+    },
+    {
+      "id": "DUPLICATE-RULES-ZERO-EPIC-1-4",
+      "committed_at": "2026-12-10T11:04:04+09:00",
+      "scope": [
+        {
+          "ticker": "RCAT",
+          "fields": [
+            "hype.fundamental_score"
+          ],
+          "before": {
+            "hype.fundamental_score": -0.216
+          },
+          "after": {
+            "hype.fundamental_score": -0.818
+          }
+        }
+      ],
+      "reason": "欠けた四半期を飛ばした TTM を欠けにする（共通の TTM へ）"
     }
   ]
 }
