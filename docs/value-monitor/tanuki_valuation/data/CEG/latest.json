@@ -1,15 +1,15 @@
 {
   "intrinsic_value_per_share": 28.058498928221724,
   "intrinsic_value_beta": 18.47,
-  "upside_percent_beta": -92.2,
-  "intrinsic_value_rf": 194.43,
-  "upside_percent_rf": -18.3,
+  "upside_percent_beta": -92.1,
+  "intrinsic_value_rf": 196.41,
+  "upside_percent_rf": -15.8,
   "reverse_growth": {
     "status": "ok",
-    "reverse_g": 0.935989735810699,
+    "reverse_g": 0.922276749845287,
     "reason": null
   },
-  "intrinsic_value_rf_rate": 0.04950999736785889,
+  "intrinsic_value_rf_rate": 0.04928999900817871,
   "v0": 30182364680.732765,
   "v0_note": "v0はβ込みCAPMベース（intrinsic_value_betaの参考値）。メインの理論株価計算根拠はdcf_components.v0_rm（market_return 10%固定・βなし）を参照すること。",
   "alpha": 0.47061540194465834,
@@ -25,31 +25,31 @@
     "1年後": {
       "future_value": 30.77,
       "value_growth_pct": 9.7,
-      "expected_return_pct": -87.1
+      "expected_return_pct": -86.8
     },
     "2年後": {
       "future_value": 33.74,
       "value_growth_pct": 20.2,
-      "expected_return_pct": -85.8
+      "expected_return_pct": -85.5
     },
     "3年後": {
       "future_value": 36.99,
       "value_growth_pct": 31.8,
-      "expected_return_pct": -84.4
+      "expected_return_pct": -84.1
     },
     "4年後": {
       "future_value": 40.56,
       "value_growth_pct": 44.5,
-      "expected_return_pct": -82.9
+      "expected_return_pct": -82.6
     },
     "5年後": {
       "future_value": 41.37,
       "value_growth_pct": 47.4,
-      "expected_return_pct": -82.6
+      "expected_return_pct": -82.3
     }
   },
-  "upside_percent": -88.2,
-  "calculation_date": "2026-12-11T00:41:52+09:00",
+  "upside_percent": -88.0,
+  "calculation_date": "2026-12-11T07:12:02+09:00",
   "formula": "Koichi式 v8.2.0（動的WACC + tapering DCF + FCFベース自動判定 + 成長オプション）",
   "dcf_type": "tapering",
   "growth": {
@@ -212,7 +212,7 @@
       "total_transient_amount": 33000000,
       "ai_assessment": {
         "assessment": "transient",
-        "reasoning": "マクロ変動による一時的影響と明記された貸倒引当金の異常変動であり、事業運営上の一時的な問題と判断される。収益力の構造的悪化を示す兆候ではない。"
+        "reasoning": "すべての項目の理由がマクロ変動による一時的影響と明記されており、事業運営上の一過性問題と判断される。"
       }
     },
     "action": "flagged",
@@ -322,7 +322,7 @@
     "roe_10yr_avg": 0.11205128617729962,
     "roe_years_used": 5,
     "roe_outlier_adj": false,
-    "current_price": 237.85000610351562,
+    "current_price": 233.16000366210938,
     "latest_revenue": 25533000000.0,
     "rpo": 11855000000,
     "beta": 1.154,
@@ -354,31 +354,31 @@
     "rpo_pv": 0.0,
     "growth_option_pv": 0,
     "alpha_uncapped": 0.47061540194465834,
-    "per_gaap_ttm_sec": 24.3209270584908,
-    "per_forward_yf": 18.509909,
-    "market_cap_sec": 84272012257.67062,
+    "per_gaap_ttm_sec": 23.84135924535422,
+    "per_forward_yf": 17.749887,
+    "market_cap_sec": 82610309785.15237,
     "market_cap_source": "sec",
-    "market_cap_yf_gap": 0.034940143369619925,
+    "market_cap_yf_gap": 0.012408306632834654,
     "shares_wd": 360000000.0,
     "shares_issued": -5692621.0,
     "shares_note": null,
     "shares_cover": 354307379.0,
     "shares_cover_date": "2026-07-31",
     "outstanding_gap_pct": 0.0,
-    "per_adjusted_ttm": 25.77,
-    "peg": 0.8193,
-    "ps_ttm_sec": 2.694979605298069,
-    "ev_ebitda": 11.642,
-    "ma200": 275.4928002166748,
+    "per_adjusted_ttm": 25.26,
+    "peg": 0.61,
+    "ps_ttm_sec": 2.641839136077786,
+    "ev_ebitda": 11.429,
+    "ma200": 275.4693502044678,
     "forward_eps": 13.40093,
-    "next_quarter_eps": 2.57,
+    "next_quarter_eps": 2.44,
     "analyst_target_median": 346.0,
-    "analyst_target_mean": 337.8626,
+    "analyst_target_mean": 337.08,
     "analyst_target_low": 240.0,
     "analyst_target_high": 399.0,
     "analyst_count": 23,
     "analyst_rec_key": "buy",
-    "dividend_yield": 0.006326376,
+    "dividend_yield": 0.006879333,
     "payout_ratio": 0.134,
     "insider_buy_count": 0,
     "insider_sell_count": 0,
@@ -389,7 +389,7 @@
     "structural_deficit_kind": "capex_profit",
     "analyst_vs_iv": 1133.1,
     "max_eps": 10.3356,
-    "per_max_eps_ttm": 23.0,
+    "per_max_eps_ttm": 22.6,
     "max_eps_reliability": "MED",
     "max_eps_ttm_end": "2026-06-30",
     "max_eps_shares": 335250000.0,
@@ -418,11 +418,11 @@
     "overall": "PASS",
     "ai_comment": null
   },
-  "required_growth_rf_base": -0.014347474004171135,
-  "risk_free_rate_live": 0.04950999736785889,
+  "required_growth_rf_base": -0.01826558281017443,
+  "risk_free_rate_live": 0.04928999900817871,
   "risk_free_rate_live_date": "2026-12-10",
   "risk_free_rate_live_source": "tnx",
-  "required_growth_rf_live": 0.036029462940152746,
+  "required_growth_rf_live": 0.030367901179071843,
   "tanuki_score": "WATCH",
   "funda_score": 65,
   "score_comment": "DCF信頼性LOW(実績FCF赤字)のためupside依存判定を抑制→WATCH",
@@ -538,7 +538,7 @@
   },
   "computed_runway_basis": "ttm",
   "computed_runway_ttm_end": "2026-06-30",
-  "net_current_assets_ratio": 0.0704,
+  "net_current_assets_ratio": 0.0718,
   "dupont": {
     "ni_ttm": 3465000000,
     "revenue_ttm": 31270000000,
@@ -600,22 +600,22 @@
   "fcf_margin_note": null,
   "guidance_gap": {
     "status": "ok",
-    "growth_gap_pt": 7.8,
+    "growth_gap_pt": 8.0,
     "tanuki_growth": 0.0965,
-    "analyst_revenue_growth": 0.018099999,
+    "analyst_revenue_growth": 0.0162,
     "analyst_count": 13,
     "revisions_up_30d": 13,
     "revisions_down_30d": 3,
     "reason": null,
-    "estimates_fetched_at": "2026-12-06T21:23:53.141728+00:00"
+    "estimates_fetched_at": "2026-12-10T15:31:53.368045+00:00"
   },
   "upside_context": {
-    "upside_percent_beta": -92.2,
-    "reverse_g": 0.935989735810699,
+    "upside_percent_beta": -92.1,
+    "reverse_g": 0.922276749845287,
     "tanuki_growth": 0.0965,
-    "analyst_revenue_growth": 0.018099999,
-    "gap_tanuki_pt": -83.9,
-    "gap_analyst_pt": -91.8,
+    "analyst_revenue_growth": 0.0162,
+    "gap_tanuki_pt": -82.6,
+    "gap_analyst_pt": -90.6,
     "status": "ok",
     "reason": null
   },
@@ -653,7 +653,7 @@
     "fcf_margin_bear_multiplier": 1.0,
     "fcf_margin_note": null
   },
-  "erp": 0.0068,
+  "erp": 0.0082,
   "dilution_severity": "medium",
   "dilution_comment": "やや高い希薄化 ℹ️ 要注意"
 }
