@@ -434,14 +434,14 @@ class TestHypecoreRegression:
     def test_fetch_quarterly_fundamentals_excludes_ytd_and_annual(self, monkeypatch):
         store = _make_layer3_store({
             "revenue": [
-                {"end": "2023-03-31", "val": 100, "is_annual": False, "is_ytd": False},
-                {"end": "2023-06-30", "val": 110, "is_annual": False, "is_ytd": False},
-                {"end": "2023-09-30", "val": 120, "is_annual": False, "is_ytd": False},
-                {"end": "2023-12-31", "val": 130, "is_annual": False, "is_ytd": False},
-                {"end": "2024-03-31", "val": 140, "is_annual": False, "is_ytd": False},
-                {"end": "2024-06-30", "val": 150, "is_annual": False, "is_ytd": False},
-                {"end": "2024-09-30", "val": 160, "is_annual": False, "is_ytd": False},
-                {"end": "2024-12-31", "val": 170, "is_annual": False, "is_ytd": False},
+                {"start": "2023-01-01", "end": "2023-03-31", "val": 100, "is_annual": False, "is_ytd": False},
+                {"start": "2023-04-01", "end": "2023-06-30", "val": 110, "is_annual": False, "is_ytd": False},
+                {"start": "2023-07-01", "end": "2023-09-30", "val": 120, "is_annual": False, "is_ytd": False},
+                {"start": "2023-10-01", "end": "2023-12-31", "val": 130, "is_annual": False, "is_ytd": False},
+                {"start": "2024-01-01", "end": "2024-03-31", "val": 140, "is_annual": False, "is_ytd": False},
+                {"start": "2024-04-01", "end": "2024-06-30", "val": 150, "is_annual": False, "is_ytd": False},
+                {"start": "2024-07-01", "end": "2024-09-30", "val": 160, "is_annual": False, "is_ytd": False},
+                {"start": "2024-10-01", "end": "2024-12-31", "val": 170, "is_annual": False, "is_ytd": False},
                 {"end": "2024-06-30", "val": 999, "is_annual": False, "is_ytd": True},
                 {"end": "2024-12-31", "val": 500, "is_annual": True,  "is_ytd": False},
             ],

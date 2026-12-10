@@ -209,6 +209,24 @@ def _last4_is_contiguous(last4: list[dict]) -> bool:
         return False
 
 
+def ttm_by_end(entries: list[dict]) -> dict[str, float]:
+    """
+    [[DUPLICATE-RULES-ZERO-EPIC-1]] 規則4: 四半期ごとの期末について、その期末で終わる4四半期のTTMを返す
+    （calc_ttm_series の約1年おき6点とは別に、全期末を返す版。月次の売上の伸びなど期末ごとに要る読み手用）。
+
+    entries: 四半期の値（"end"・"start"・"val" を持つ。val が None の要素は呼び出し側で除くこと）。
+    4四半期が _last4_is_contiguous を満たさない期末（欠けた四半期をまたぐ窓）は結果に入れない＝欠け。
+    4四半期の合計だけで、calc_ttm_series と同じ連続性の規則（305〜425日・隣接±10日）を使う。
+    """
+    q = sorted(entries, key=lambda e: e["end"], reverse=True)
+    out: dict[str, float] = {}
+    for i in range(len(q) - 3):
+        last4 = q[i:i + 4]
+        if _last4_is_contiguous(last4):
+            out[last4[0]["end"]] = sum(e["val"] for e in last4)
+    return out
+
+
 # [[LAYER3-RETENTION-PERIOD-1]]（2026-10-14、Koichi了承）: TANUKI VALUATIONのFCFの
 # 平均（「5年平均」）・方式・外れ値・CAGRに使うTTMの点数。4四半期がそろう点のうち
 # 直近の5点。年次の経路（get_fcf_list_with_dates(years=5)）・FCFのCAGR（fcf_list[:5]）と揃える。
