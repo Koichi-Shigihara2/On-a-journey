@@ -106,7 +106,14 @@ def run_hypecore(tanuki_dir: str, out_dir: str, ctx: Dict[str, Any]) -> int:
     os.makedirs(out_dir, exist_ok=True)
     HC._TANUKI_DIR = Path(tanuki_dir)
     HC._OUT_DIR = Path(out_dir)
-    tickers = sorted(d for d in os.listdir(tanuki_dir) if os.path.isfile(os.path.join(tanuki_dir, d, "latest.json")))
+    # HypeCore の銘柄は HypeCore の一覧（cik_lookup.csv の hypecore=true）。TANUKI の銘柄の一覧ではない
+    # （RKLB のように TANUKI に無く HypeCore にある銘柄が漏れていた。2026-12-10）
+    try:
+        sys.path.insert(0, os.path.join(REPO, "common", "sec_data"))
+        from tickers import get_hypecore_tickers
+        tickers = sorted(get_hypecore_tickers())
+    except Exception:
+        tickers = sorted(d for d in os.listdir(tanuki_dir) if os.path.isfile(os.path.join(tanuki_dir, d, "latest.json")))
     n = 0
     with contextlib.redirect_stdout(io.StringIO()):
         for t in tickers:
@@ -222,6 +229,9 @@ def cmd_scope(change_id: str, root: str, before: str, after: str, write: bool) -
         for t in _tickers(root, name):
             shutil.copyfile(os.path.join(root, name, "tanuki2" if os.path.isdir(os.path.join(root, name, "tanuki2")) else "tanuki", t, "latest.json"),
                             os.path.join(d, f"{t}.json"))
+        hsrc = os.path.join(root, name, "hypecore")      # HypeCore は全期間の月次を比べる（method_change_scope.load_snapshot）
+        if os.path.isdir(hsrc):
+            shutil.copytree(hsrc, os.path.join(os.path.dirname(d), "hypecore"))
         snaps[label] = os.path.dirname(d)
     entry = mcs.make_entry(change_id, snaps["before"], snaps["after"])
     print(mcs.summarize(entry).split("\n")[0])

@@ -1892,7 +1892,7 @@
     },
     {
      "file": "src/value/adjusted_eps_analyzer/pipeline.py",
-     "line": 827,
+     "line": 831,
      "func": "process_one_ticker",
      "how": "保存済みファイル",
      "via": "common/sec_data/roic.py::calc_roic_wacc_ratio",
@@ -3781,7 +3781,7 @@
     },
     {
      "file": "src/value/hypecore/hypecore.py",
-     "line": 270,
+     "line": 271,
      "func": "fetch_quarterly_fundamentals",
      "how": "保存済みファイル",
      "via": "common/sec_data/bs_lines.py::load_records",
@@ -4394,7 +4394,7 @@
     },
     {
      "file": "src/value/hypecore/hypecore.py",
-     "line": 270,
+     "line": 271,
      "func": "fetch_quarterly_fundamentals",
      "how": "保存済みファイル",
      "via": "common/sec_data/cf_lines.py::load_records",
@@ -5469,7 +5469,7 @@
     },
     {
      "file": "src/value/hypecore/hypecore.py",
-     "line": 270,
+     "line": 271,
      "func": "fetch_quarterly_fundamentals",
      "how": "保存済みファイル",
      "via": "common/sec_data/layer3_builder.py::load_company_facts",
@@ -5477,7 +5477,7 @@
     },
     {
      "file": "src/value/hypecore/hypecore.py",
-     "line": 539,
+     "line": 555,
      "func": "compute_scores",
      "how": "保存済みファイル",
      "via": "common/sec_data/layer3_builder.py::load_company_facts",
@@ -8330,7 +8330,7 @@
     },
     {
      "file": "src/value/adjusted_eps_analyzer/pipeline.py",
-     "line": 663,
+     "line": 671,
      "func": "process_one_ticker",
      "how": "保存済みファイル",
      "via": "common/sector_master.py::build_entry",
@@ -8338,7 +8338,7 @@
     },
     {
      "file": "src/value/adjusted_eps_analyzer/pipeline.py",
-     "line": 1019,
+     "line": 1023,
      "func": "run",
      "how": "保存済みファイル",
      "via": "common/sector_master.py::build_entry",
@@ -10795,7 +10795,7 @@
     {
      "file": "common/sec_data/ttm_calculator.py",
      "func": "save_ttm_series",
-     "line": 413
+     "line": 447
     }
    ],
    "writers_outside_layer": [],
@@ -12706,7 +12706,7 @@
     },
     {
      "file": "src/value/adjusted_eps_analyzer/pipeline.py",
-     "line": 391,
+     "line": 392,
      "func": "load_cik_data",
      "how": "保存済みファイル",
      "via": "grep",
@@ -12714,7 +12714,7 @@
     },
     {
      "file": "src/value/adjusted_eps_analyzer/pipeline.py",
-     "line": 394,
+     "line": 395,
      "func": "load_cik_data",
      "how": "保存済みファイル",
      "via": "AST",
@@ -12722,7 +12722,7 @@
     },
     {
      "file": "src/value/adjusted_eps_analyzer/pipeline.py",
-     "line": 655,
+     "line": 663,
      "func": "process_one_ticker",
      "how": "保存済みファイル",
      "via": "common/sec_data/tickers.py::_load",
@@ -12730,7 +12730,7 @@
     },
     {
      "file": "src/value/adjusted_eps_analyzer/pipeline.py",
-     "line": 969,
+     "line": 973,
      "func": "run",
      "how": "保存済みファイル",
      "via": "common/sec_data/tickers.py::_load",
@@ -12738,7 +12738,7 @@
     },
     {
      "file": "src/value/adjusted_eps_analyzer/pipeline.py",
-     "line": 986,
+     "line": 990,
      "func": "run",
      "how": "保存済みファイル",
      "via": "common/sec_data/tickers.py::_load",
@@ -12746,7 +12746,7 @@
     },
     {
      "file": "src/value/adjusted_eps_analyzer/pipeline.py",
-     "line": 993,
+     "line": 997,
      "func": "run",
      "how": "保存済みファイル",
      "via": "src/value/adjusted_eps_analyzer/pipeline.py::load_cik_data",
@@ -12754,7 +12754,7 @@
     },
     {
      "file": "src/value/adjusted_eps_analyzer/pipeline.py",
-     "line": 1062,
+     "line": 1066,
      "func": "run",
      "how": "保存済みファイル",
      "via": "common/sec_data/tickers.py::_load",
@@ -12762,7 +12762,7 @@
     },
     {
      "file": "src/value/adjusted_eps_analyzer/pipeline.py",
-     "line": 1063,
+     "line": 1067,
      "func": "run",
      "how": "保存済みファイル",
      "via": "common/sec_data/tickers.py::_load",
@@ -12770,7 +12770,7 @@
     },
     {
      "file": "src/value/adjusted_eps_analyzer/pipeline.py",
-     "line": 1083,
+     "line": 1087,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "src/value/adjusted_eps_analyzer/pipeline.py::load_cik_data",
@@ -14061,34 +14061,58 @@
    "id": "ttm_sum",
    "name": "TTM（直近4四半期の合計）の作り方",
    "patterns": [
-    "def\\s+_?\\w*(calc|calculate|compute|build)_ttm\\w*\\s*\\(",
+    "def\\s+_?\\w*(calc|calculate|compute)_ttm\\w*\\s*\\(",
     "rolling\\(\\s*4\\s*\\)\\.sum\\(",
-    "function\\s+\\w*(ttm|Ttm|TTM)\\w*\\s*\\("
+    "function\\s+\\w*(ttm|Ttm|TTM)\\w*\\s*\\(",
+    "\\[\\s*[A-Za-z_]\\w*\\s*-\\s*3\\s*:\\s*[A-Za-z_]\\w*\\s*\\+\\s*1\\s*\\]"
    ],
    "sites": [
     {
+     "file": "common/profitability.py",
+     "line": 215,
+     "text": "chain = ends[i - 3:i + 1]"
+    },
+    {
+     "file": "common/sec_data/rotce.py",
+     "line": 482,
+     "text": "window = ends[i - 3:i + 1] if i >= 3 else []"
+    },
+    {
      "file": "common/sec_data/ttm_calculator.py",
-     "line": 242,
+     "line": 276,
      "text": "def calc_ttm_series("
-    },
-    {
-     "file": "src/value/adjusted_eps_analyzer/pipeline.py",
-     "line": 402,
-     "text": "def calculate_ttm(quarterly_results: List[Dict], end_idx: int) -> Optional[Dict]:"
-    },
-    {
-     "file": "src/value/hypecore/hypecore.py",
-     "line": 293,
-     "text": "rev_ttm       = rev.rolling(4).sum()"
     }
    ],
    "files": [
-    "common/sec_data/ttm_calculator.py",
-    "src/value/adjusted_eps_analyzer/pipeline.py",
-    "src/value/hypecore/hypecore.py"
+    "common/profitability.py",
+    "common/sec_data/rotce.py",
+    "common/sec_data/ttm_calculator.py"
    ],
    "in_layer": true,
    "duplicated": true
+  },
+  {
+   "id": "prior_year_position",
+   "name": "前年同期の探し方（期末の差で探す。行の位置で4つ前を取らない）",
+   "patterns": [
+    "\\.shift\\(\\s*4\\s*\\)",
+    "pct_change\\(\\s*4\\s*\\)",
+    "\\[\\s*[A-Za-z_]\\w*\\s*-\\s*4\\s*\\]",
+    "_quarters\\[\\s*4\\s*\\]",
+    "def\\s+prior_year_by_end\\s*\\("
+   ],
+   "sites": [
+    {
+     "file": "common/sec_data/utils.py",
+     "line": 85,
+     "text": "def prior_year_by_end(values: Dict[str, Any]) -> Dict[str, Any]:"
+    }
+   ],
+   "files": [
+    "common/sec_data/utils.py"
+   ],
+   "in_layer": true,
+   "duplicated": false
   },
   {
    "id": "quarter_label",
@@ -14100,7 +14124,7 @@
    "sites": [
     {
      "file": "common/sec_data/utils.py",
-     "line": 454,
+     "line": 474,
      "text": "def quarter_label(period_end: str, strict: bool = False) -> str:"
     }
    ],
@@ -14721,7 +14745,7 @@
    "dir": "common/sec_data",
    "file": "common/sec_data/quarterly.py",
    "decision": "残す（2026-10-20）",
-   "lines": 1139,
+   "lines": 1140,
    "workflows": [],
    "code": [
     "tools/sim/regen_derived.py"
@@ -15040,7 +15064,8 @@
     "src/value/hypecore/hypecore.py",
     "src/value/stonks_silo/pipeline.py",
     "src/value/tanuki_valuation/pipeline.py",
-    "src/value/tanuki_valuation/score_verifier.py"
+    "src/value/tanuki_valuation/score_verifier.py",
+    "tools/sim/sim.py"
    ],
    "same_dir": [
     "common/sec_data/config.py",
@@ -15065,9 +15090,11 @@
    "dir": "common/sec_data",
    "file": "common/sec_data/ttm_calculator.py",
    "decision": "残す（2026-10-20）",
-   "lines": 416,
+   "lines": 450,
    "workflows": [],
    "code": [
+    "src/value/adjusted_eps_analyzer/pipeline.py",
+    "src/value/hypecore/hypecore.py",
     "src/value/stonks_silo/financial_as_of.py",
     "src/value/tanuki_valuation/data_fetcher.py",
     "tools/sim/regen_derived.py"
@@ -15089,6 +15116,7 @@
     "tests/test_runway_ttm.py",
     "tests/test_stonks_silo_financial_as_of.py",
     "tests/test_ttm_anchor_reach.py",
+    "tests/test_ttm_by_end.py",
     "tests/test_ttm_calculator.py"
    ]
   },
@@ -15133,7 +15161,7 @@
    "dir": "common/sec_data",
    "file": "common/sec_data/utils.py",
    "decision": "残す（2026-10-20）",
-   "lines": 468,
+   "lines": 488,
    "workflows": [],
    "code": [
     "src/tail/edgar_rss_monitor.py",
@@ -15146,13 +15174,15 @@
     "common/sec_data/fye_change_candidate_scan.py",
     "common/sec_data/parser.py",
     "common/sec_data/quarterly.py",
-    "common/sec_data/report_consistency_check.py"
+    "common/sec_data/report_consistency_check.py",
+    "common/sec_data/ttm_calculator.py"
    ],
    "tests": [
     "tests/test_check31_fields_snapshot_hash.py",
     "tests/test_fiscal_year_anchor_window.py",
     "tests/test_freeze_inputs_only.py",
-    "tests/test_quarter_label.py"
+    "tests/test_quarter_label.py",
+    "tests/test_ttm_by_end.py"
    ]
   },
   {
@@ -15196,11 +15226,11 @@
    "sites": [
     {
      "file": "src/value/hypecore/hypecore.py",
-     "line": 1074
+     "line": 1090
     },
     {
      "file": "src/value/hypecore/hypecore.py",
-     "line": 1119
+     "line": 1135
     }
    ]
   },

@@ -1,7 +1,7 @@
 """
 tests/test_eps_analyzer_ttm_period_label.py
 
-[[NETINCOME-DUAL-PIPELINE-1]]: EPS Analyzer::calculate_ttm()のperiod文字列に
+[[NETINCOME-DUAL-PIPELINE-1]]: EPS Analyzer::build_ttm_results()のperiod文字列に
 "TTM "を明示的に前置したことの回帰テスト。STONKS SILOの単年度net_income_fy
 との混同を防ぐ目的（NAMING_CONVENTIONS.md規則2）。
 
@@ -32,6 +32,11 @@ def _make_quarter(filing_date, gaap_net_income, net_adjustment_total=0.0, dilute
     }
 
 
+def _ttm(quarters):
+    res = aea_pipeline.build_ttm_results(quarters)
+    return res[0] if res else None
+
+
 class TestCalculateTtmPeriodLabel:
     def test_period_string_starts_with_ttm_prefix(self):
         """periodが"TTM "で始まり、既存の"{start} to {end}"形式は維持される"""
@@ -41,7 +46,7 @@ class TestCalculateTtmPeriodLabel:
             _make_quarter("2025-09-30", 11_000_000),
             _make_quarter("2025-12-31", 15_000_000),
         ]
-        result = aea_pipeline.calculate_ttm(quarters, end_idx=3)
+        result = _ttm(quarters)
         assert result is not None
         assert result["period"] == "TTM 2025-03-31 to 2025-12-31"
         assert result["period"].startswith("TTM ")
@@ -55,7 +60,7 @@ class TestCalculateTtmPeriodLabel:
             _make_quarter("2024-07-01", 1.0),
             _make_quarter("2024-10-01", 1.0),
         ]
-        result = aea_pipeline.calculate_ttm(quarters, end_idx=3)
+        result = _ttm(quarters)
         end_date = result["period"].split(" to ")[1]
         assert end_date == "2024-10-01"
 
@@ -68,7 +73,7 @@ class TestCalculateTtmPeriodLabel:
             _make_quarter("2025-07-01", 300.0),
             _make_quarter("2025-10-01", 400.0),
         ]
-        result = aea_pipeline.calculate_ttm(quarters, end_idx=3)
+        result = _ttm(quarters)
         assert "net_income" in result
         assert "net_income_ttm" not in result
         assert result["net_income"] == 1000.0
@@ -76,4 +81,12 @@ class TestCalculateTtmPeriodLabel:
     def test_insufficient_quarters_returns_none(self):
         """既存の欠損ガード（4四半期未満）はプレフィックス追加後も不変"""
         quarters = [_make_quarter("2025-01-01", 100.0)]
-        assert aea_pipeline.calculate_ttm(quarters, end_idx=0) is None
+        assert aea_pipeline.build_ttm_results(quarters) == []
+
+    def test_window_across_missing_quarter_is_dropped(self):
+        """欠けた四半期をまたぐ窓は作らない（位置で4つ並べない。共通のTTMの規則）"""
+        quarters = [
+            _make_quarter("2025-01-01", 1.0), _make_quarter("2025-04-01", 1.0),
+            _make_quarter("2025-10-01", 1.0), _make_quarter("2026-01-01", 1.0),
+        ]
+        assert aea_pipeline.build_ttm_results(quarters) == []

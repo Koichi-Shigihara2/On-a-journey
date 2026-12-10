@@ -10,7 +10,7 @@
     {
      "file": "src/value/hypecore/hypecore.py",
      "func": "run_poc",
-     "line": 1161
+     "line": 1177
     }
    ],
    "writers_outside_layer": [],
@@ -23,7 +23,7 @@
    "readers": [
     {
      "file": "src/value/hypecore/hypecore.py",
-     "line": 1294,
+     "line": 1310,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "grep",
@@ -76,7 +76,7 @@
     {
      "file": "src/value/hypecore/hypecore.py",
      "func": "_save_tickers_index",
-     "line": 1233
+     "line": 1249
     }
    ],
    "writers_outside_layer": [],
@@ -167,7 +167,7 @@
     {
      "file": "src/value/hypecore/hypecore.py",
      "func": "<module>",
-     "line": 1297
+     "line": 1313
     }
    ],
    "writers_outside_layer": [],
@@ -184,6 +184,10 @@
     {
      "key": "generated_at",
      "reader_files": 9
+    },
+    {
+     "key": "method_change",
+     "reader_files": 2
     },
     {
      "key": "method_change_applied",
@@ -641,7 +645,7 @@
     },
     {
      "file": "src/value/hypecore/hypecore.py",
-     "line": 1225,
+     "line": 1241,
      "func": "_save_tickers_index",
      "how": "保存済みファイル",
      "via": "grep",
@@ -649,7 +653,7 @@
     },
     {
      "file": "src/value/hypecore/hypecore.py",
-     "line": 1295,
+     "line": 1311,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "grep",
@@ -657,7 +661,7 @@
     },
     {
      "file": "src/value/hypecore/hypecore.py",
-     "line": 1317,
+     "line": 1333,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "src/value/hypecore/hypecore.py::_save_tickers_index",
@@ -1807,34 +1811,58 @@
    "id": "ttm_sum",
    "name": "TTM（直近4四半期の合計）の作り方",
    "patterns": [
-    "def\\s+_?\\w*(calc|calculate|compute|build)_ttm\\w*\\s*\\(",
+    "def\\s+_?\\w*(calc|calculate|compute)_ttm\\w*\\s*\\(",
     "rolling\\(\\s*4\\s*\\)\\.sum\\(",
-    "function\\s+\\w*(ttm|Ttm|TTM)\\w*\\s*\\("
+    "function\\s+\\w*(ttm|Ttm|TTM)\\w*\\s*\\(",
+    "\\[\\s*[A-Za-z_]\\w*\\s*-\\s*3\\s*:\\s*[A-Za-z_]\\w*\\s*\\+\\s*1\\s*\\]"
    ],
    "sites": [
     {
+     "file": "common/profitability.py",
+     "line": 215,
+     "text": "chain = ends[i - 3:i + 1]"
+    },
+    {
+     "file": "common/sec_data/rotce.py",
+     "line": 482,
+     "text": "window = ends[i - 3:i + 1] if i >= 3 else []"
+    },
+    {
      "file": "common/sec_data/ttm_calculator.py",
-     "line": 242,
+     "line": 276,
      "text": "def calc_ttm_series("
-    },
-    {
-     "file": "src/value/adjusted_eps_analyzer/pipeline.py",
-     "line": 402,
-     "text": "def calculate_ttm(quarterly_results: List[Dict], end_idx: int) -> Optional[Dict]:"
-    },
-    {
-     "file": "src/value/hypecore/hypecore.py",
-     "line": 293,
-     "text": "rev_ttm       = rev.rolling(4).sum()"
     }
    ],
    "files": [
-    "common/sec_data/ttm_calculator.py",
-    "src/value/adjusted_eps_analyzer/pipeline.py",
-    "src/value/hypecore/hypecore.py"
+    "common/profitability.py",
+    "common/sec_data/rotce.py",
+    "common/sec_data/ttm_calculator.py"
    ],
-   "in_layer": true,
+   "in_layer": false,
    "duplicated": true
+  },
+  {
+   "id": "prior_year_position",
+   "name": "前年同期の探し方（期末の差で探す。行の位置で4つ前を取らない）",
+   "patterns": [
+    "\\.shift\\(\\s*4\\s*\\)",
+    "pct_change\\(\\s*4\\s*\\)",
+    "\\[\\s*[A-Za-z_]\\w*\\s*-\\s*4\\s*\\]",
+    "_quarters\\[\\s*4\\s*\\]",
+    "def\\s+prior_year_by_end\\s*\\("
+   ],
+   "sites": [
+    {
+     "file": "common/sec_data/utils.py",
+     "line": 85,
+     "text": "def prior_year_by_end(values: Dict[str, Any]) -> Dict[str, Any]:"
+    }
+   ],
+   "files": [
+    "common/sec_data/utils.py"
+   ],
+   "in_layer": false,
+   "duplicated": false
   },
   {
    "id": "quarter_label",
@@ -1846,7 +1874,7 @@
    "sites": [
     {
      "file": "common/sec_data/utils.py",
-     "line": 454,
+     "line": 474,
      "text": "def quarter_label(period_end: str, strict: bool = False) -> str:"
     }
    ],
@@ -2015,7 +2043,7 @@
    "dir": "src/value/hypecore",
    "file": "src/value/hypecore/hypecore.py",
    "decision": "残す（2026-10-21）",
-   "lines": 1317,
+   "lines": 1333,
    "workflows": [
     ".github/workflows/HypeCore_Update.yml"
    ],
@@ -2058,11 +2086,11 @@
    "sites": [
     {
      "file": "src/value/hypecore/hypecore.py",
-     "line": 1074
+     "line": 1090
     },
     {
      "file": "src/value/hypecore/hypecore.py",
-     "line": 1119
+     "line": 1135
     }
    ]
   },
@@ -3180,7 +3208,7 @@
     "note": "残す（動的な読み）: 計算方法の変更の『前回読んだ ID』の記録。次の実行が common/method_change.py で前回の出力から定数のキー名で読んで印を付ける（一覧の読みの形では拾えない）"
    }
   ],
-  "written_key_count": 47,
+  "written_key_count": 48,
   "stale_keys": [],
   "sections": [
    {

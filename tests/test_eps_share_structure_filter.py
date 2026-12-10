@@ -13,7 +13,7 @@ LOARのIPO前4半期（diluted_shares=204,000、IPO後の約9,500万株とは
 
 - apply_share_structure_filter(): 該当四半期にspecial_flags=
   ["SHARE_STRUCTURE_MISMATCH"]を付与する（削除はしない、監査可能性維持）
-- calculate_ttm(): フラグ付き四半期を1件でも含む窓はNoneを返す
+- build_ttm_results(): フラグ付き四半期を1件でも含む窓は作らない
 - aggregate_annual(): フラグ付き四半期を年度集計の対象から除外する
   （除外後4四半期未満の年度は既存ロジックで自然にスキップされる）
 
@@ -118,7 +118,7 @@ class TestCalculateTtmSkipsFlaggedWindows:
         ]
         quarters[0]["special_flags"] = ["SHARE_STRUCTURE_MISMATCH"]
         quarters[1]["special_flags"] = ["SHARE_STRUCTURE_MISMATCH"]
-        assert aea_pipeline.calculate_ttm(quarters, 3) is None
+        assert aea_pipeline.build_ttm_results(quarters) == []
 
     def test_window_without_flagged_quarter_computes_normally(self):
         quarters = [
@@ -127,7 +127,7 @@ class TestCalculateTtmSkipsFlaggedWindows:
             _make_quarter("2025-09-30", 95_200_000),
             _make_quarter("2025-12-31", 95_300_000),
         ]
-        ttm = aea_pipeline.calculate_ttm(quarters, 3)
+        ttm = (aea_pipeline.build_ttm_results(quarters) or [None])[0]
         assert ttm is not None
         assert ttm["diluted_shares"] == sum(q["diluted_shares_used"] for q in quarters) / 4
 

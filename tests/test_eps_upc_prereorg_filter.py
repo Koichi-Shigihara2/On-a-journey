@@ -17,7 +17,7 @@ Adjusted EPSが算出されてしまうが、これは実態のない会計上�
 - apply_upc_prereorg_filter(): net_income正確に0かつrevenue>0の四半期に
   special_flags=["UPC_PREREORG_ZERO_PROFIT"]を付与する（削除はしない、
   監査可能性維持）
-- calculate_ttm(): フラグ付き四半期を1件でも含む窓はNoneを返す
+- build_ttm_results(): フラグ付き四半期を1件でも含む窓は作らない
   （[[EPS-LOAR-1]]のSHARE_STRUCTURE_MISMATCHと同型の除外機構を共有）
 - aggregate_annual(): フラグ付き四半期を年度集計の対象から除外する
   （除外後4四半期未満の年度は既存ロジックで自然にスキップされる）
@@ -124,7 +124,7 @@ class TestCalculateTtmSkipsUpcFlaggedWindows:
         ]
         quarters[0]["special_flags"] = ["UPC_PREREORG_ZERO_PROFIT"]
         quarters[1]["special_flags"] = ["UPC_PREREORG_ZERO_PROFIT"]
-        assert aea_pipeline.calculate_ttm(quarters, 3) is None
+        assert aea_pipeline.build_ttm_results(quarters) == []
 
     def test_window_without_flagged_quarter_computes_normally(self):
         quarters = [
@@ -133,7 +133,7 @@ class TestCalculateTtmSkipsUpcFlaggedWindows:
             _make_quarter("2025-09-30", 5_200_000, 95_200_000),
             _make_quarter("2025-12-31", 5_300_000, 95_300_000),
         ]
-        ttm = aea_pipeline.calculate_ttm(quarters, 3)
+        ttm = (aea_pipeline.build_ttm_results(quarters) or [None])[0]
         assert ttm is not None
         assert ttm["net_income"] == sum(q["gaap_net_income"] for q in quarters)
 

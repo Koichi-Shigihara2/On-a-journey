@@ -79,6 +79,26 @@ def compute_fields_snapshot_hash(data: Dict[str, Any], fields: Sequence[str]) ->
     return "sha256:" + hashlib.sha256(canonical.encode("utf-8")).hexdigest()
 
 
+PRIOR_YEAR_GAP_DAYS = (350, 380)  # 前年同期の期末の差（52週決算の371日までを含む）
+
+
+def prior_year_by_end(values: Dict[str, Any]) -> Dict[str, Any]:
+    """
+    [[DUPLICATE-RULES-ZERO-EPIC-1]]: 期末（ISO日付）→値 から、各期末の「前年同期の値」を返す。
+    行の位置で4つ前を取らず、期末の差が PRIOR_YEAR_GAP_DAYS（365に近い方）の期を探す。
+    欠けた四半期があっても別の期と取り違えない。前年同期が無い期末は結果に入れない＝欠け。
+    TTM・四半期・年次のどれでも使える（TTM の前年比、四半期の前年同期比、調整後EPSの前年比）。
+    """
+    lo, hi = PRIOR_YEAR_GAP_DAYS
+    ends = {date.fromisoformat(k): v for k, v in values.items()}
+    out: Dict[str, Any] = {}
+    for d in ends:
+        cand = [(abs((d - p).days - 365), pv) for p, pv in ends.items() if lo <= (d - p).days <= hi]
+        if cand:
+            out[d.isoformat()] = min(cand, key=lambda x: x[0])[1]
+    return out
+
+
 def quarters_in_trailing_window(
     quarters: Sequence[Tuple[str, Any]],
     fy_end: str,

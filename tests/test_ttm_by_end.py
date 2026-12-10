@@ -27,6 +27,14 @@ def test_fewer_than_four_quarters():
 
 
 def test_prior_year_is_found_by_end_date_not_position():
-    from common.sec_data.ttm_calculator import ttm_prior_year
+    from common.sec_data.utils import prior_year_by_end
     ttm = {"2023-12-31": 10, "2024-03-31": 14, "2024-12-31": 30}
-    assert ttm_prior_year(ttm) == {"2024-12-31": 10}
+    assert prior_year_by_end(ttm) == {"2024-12-31": 10}
+
+
+def test_ttm_windows_infers_start_when_missing():
+    from common.sec_data.ttm_calculator import ttm_windows
+    ends = ["2025-03-31", "2025-06-30", "2025-09-30", "2025-12-31", "2026-03-31"]
+    ws = ttm_windows([{"end": e} for e in ends])
+    assert [w[0]["end"] for w in ws] == ["2026-03-31", "2025-12-31"]
+    assert ttm_windows([{"end": e} for e in ["2025-03-31", "2025-06-30", "2025-12-31", "2026-03-31"]]) == []

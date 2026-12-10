@@ -31,6 +31,7 @@ if PROJECT_ROOT not in sys.path:
     sys.path.insert(0, PROJECT_ROOT)
 from common.sec_data.tickers import get_eps_tickers, get_registrable_tickers
 from common.sec_data.split_adjust import unadjusted_indices  # noqa: E402
+from common.sec_data.ttm_calculator import prior_year_by_end, ttm_windows  # noqa: E402  共通のTTMの窓・前年同期の探し方（DUPLICATE-RULES-ZERO-EPIC-1）
 
 # ============================================
 # Alpha Vantage API 差分検知機能
@@ -304,7 +305,7 @@ def apply_share_structure_filter(ticker: str, quarterly_results: List[Dict]) -> 
 
     削除はせず special_flags=["SHARE_STRUCTURE_MISMATCH"] を付与するのみ
     （quarterly.jsonには残し監査可能性を維持、表示側・集計側でスキップする
-    設計）。calculate_ttm()・aggregate_annual()はこのフラグを見て、
+    設計）。build_ttm_results()・aggregate_annual()はこのフラグを見て、
     フラグ付き四半期を含むTTM窓・年度を除外する。
     """
     valid = [q for q in quarterly_results if (q.get('diluted_shares', 0) or 0) > 0]
@@ -358,7 +359,7 @@ def apply_upc_prereorg_filter(ticker: str, quarterly_results: List[Dict]) -> Lis
 
     削除はせず special_flags=["UPC_PREREORG_ZERO_PROFIT"] を付与するのみ
     （[[EPS-LOAR-1]]のSHARE_STRUCTURE_MISMATCHと同型の設計、quarterly.json
-    には数値を残し監査可能性を維持する）。calculate_ttm()・
+    には数値を残し監査可能性を維持する）。build_ttm_results()・
     aggregate_annual()・generate_summary()はこのフラグを見て、フラグ付き
     四半期を含むTTM窓・年度・最新/YoY計算から除外する。個別四半期表示
     （stock.html）はSHARE_STRUCTURE_MISMATCHと異なり非表示にはせず、
@@ -399,36 +400,41 @@ def load_cik_data() -> List[Dict]:
         print(f"Warning: Could not load cik_lookup.csv: {e}")
     return data
 
-def calculate_ttm(quarterly_results: List[Dict], end_idx: int) -> Optional[Dict]:
-    if end_idx < 3:
-        return None
-    ttm_data = quarterly_results[end_idx-3:end_idx+1]
-    # [[EPS-LOAR-1]]/[[EPS-UPC-PREREORG-1]]: 株式数構造が別物
-    # （SHARE_STRUCTURE_MISMATCH）またはUp-C組織再編前ゼロ利益
-    # （UPC_PREREORG_ZERO_PROFIT）の四半期を1件でも含む窓はTTMとして
-    # 無意味なため丸ごと除外する（部分的な差し替えはしない）。
-    if any(flag in (q.get('special_flags') or [])
-           for q in ttm_data for flag in ADJUSTED_EPS_AGGREGATE_EXCLUDE_FLAGS):
-        return None
-    if len(ttm_data) < 4:
-        return None
-    total_net_income = sum(q["gaap_net_income"] for q in ttm_data)
-    total_adjustments = sum(q.get("net_adjustment_total", 0) for q in ttm_data)
-    avg_shares = sum(q["diluted_shares_used"] for q in ttm_data) / 4
-    # [[NETINCOME-DUAL-PIPELINE-1]]: periodに"TTM "を明示的に前置し、STONKS SILO
-    # の単年度net_income_fyとの混同を防ぐ（NAMING_CONVENTIONS.md規則2）。
-    # netincomeキー自体は改名しない（stock.htmlのupdateChart()等にttm[].
-    # net_incomeへの直接参照が存在しないことを確認済み、2026-08-13）。
-    # 既存の"{start} to {end}"形式・末尾日付を`.split(' to ')[1]`で抽出する
-    # フロントエンド側の解析（stock.html）はプレフィックス追加後も影響を
-    # 受けない（' to '区切り自体は変わらないため）。
-    return {
-        "period": f"TTM {ttm_data[0]['filing_date']} to {ttm_data[-1]['filing_date']}",
-        "net_income": total_net_income,
-        "diluted_shares": avg_shares,
-        "eps": total_net_income / avg_shares if avg_shares else 0,
-        "adjusted_eps": (total_net_income + total_adjustments) / avg_shares if avg_shares else 0
-    }
+def build_ttm_results(quarterly_results: List[Dict]) -> List[Dict]:
+    """TTM（直近4四半期の合計）の一覧（四半期の並びと同じ順＝新しい順）。
+    4四半期の窓は共通の TTM の規則（common/sec_data/ttm_calculator.ttm_windows。期末が連続した4四半期だけ）で作る
+    （[[DUPLICATE-RULES-ZERO-EPIC-1]] 最後の束。以前は行の位置で4つ並べるだけで、欠けた四半期をまたぐ窓も合計していた）。"""
+    entries = [{"end": q.get("period_end", q.get("filing_date", "")), "q": q, "i": i}
+               for i, q in enumerate(quarterly_results) if q.get("period_end", q.get("filing_date"))]
+    results = []
+    # 窓の並びと窓の中の並びは、渡された四半期の並び（本番は新しい順）のまま
+    for w in sorted(ttm_windows(entries), key=lambda w: max(e["i"] for e in w)):
+        ttm_data = [e["q"] for e in sorted(w, key=lambda e: e["i"])]
+        # [[EPS-LOAR-1]]/[[EPS-UPC-PREREORG-1]]: 株式数構造が別物
+        # （SHARE_STRUCTURE_MISMATCH）またはUp-C組織再編前ゼロ利益
+        # （UPC_PREREORG_ZERO_PROFIT）の四半期を1件でも含む窓はTTMとして
+        # 無意味なため丸ごと除外する（部分的な差し替えはしない）。
+        if any(flag in (q.get('special_flags') or [])
+               for q in ttm_data for flag in ADJUSTED_EPS_AGGREGATE_EXCLUDE_FLAGS):
+            continue
+        total_net_income = sum(q["gaap_net_income"] for q in ttm_data)
+        total_adjustments = sum(q.get("net_adjustment_total", 0) for q in ttm_data)
+        avg_shares = sum(q["diluted_shares_used"] for q in ttm_data) / 4
+        # [[NETINCOME-DUAL-PIPELINE-1]]: periodに"TTM "を明示的に前置し、STONKS SILO
+        # の単年度net_income_fyとの混同を防ぐ（NAMING_CONVENTIONS.md規則2）。
+        # netincomeキー自体は改名しない（stock.htmlのupdateChart()等にttm[].
+        # net_incomeへの直接参照が存在しないことを確認済み、2026-08-13）。
+        # 既存の"{start} to {end}"形式・末尾日付を`.split(' to ')[1]`で抽出する
+        # フロントエンド側の解析（stock.html）はプレフィックス追加後も影響を
+        # 受けない（' to '区切り自体は変わらないため）。
+        results.append({
+            "period": f"TTM {ttm_data[0]['filing_date']} to {ttm_data[-1]['filing_date']}",
+            "net_income": total_net_income,
+            "diluted_shares": avg_shares,
+            "eps": total_net_income / avg_shares if avg_shares else 0,
+            "adjusted_eps": (total_net_income + total_adjustments) / avg_shares if avg_shares else 0
+        })
+    return results
 
 def aggregate_annual(quarterly_results: List[Dict]) -> List[Dict]:
     # fiscal_year フィールドを使ってグループ化（extract_key_facts.py が常に設定する）
@@ -525,8 +531,10 @@ def generate_summary(tickers_data: Dict[str, Dict], existing_summary_path: str =
         if _quarters:
             latest = _quarters[0]
             yoy_growth = None
-            if len(_quarters) >= 5:
-                prev = _quarters[4]
+            # 前年同期は期末の差で探す（行の位置で4つ前ではない。prior_year_by_end）
+            _prior_by_end = prior_year_by_end({q.get("period_end", q["filing_date"]): q for q in _quarters})
+            prev = _prior_by_end.get(latest.get("period_end", latest["filing_date"]))
+            if prev is not None:
                 if prev["adjusted_eps"] != 0:
                     yoy_growth = (latest["adjusted_eps"] - prev["adjusted_eps"]) / abs(prev["adjusted_eps"])
 
@@ -799,11 +807,7 @@ def process_one_ticker(ticker, adjustment_config, classifier, ticker_to_name,
         quarterly_results = apply_upc_prereorg_filter(ticker, quarterly_results)
 
         # TTM・年次集計・AI分析
-        ttm_results = []
-        for i in range(3, len(quarterly_results)):
-            ttm = calculate_ttm(quarterly_results, i)
-            if ttm:
-                ttm_results.append(ttm)
+        ttm_results = build_ttm_results(quarterly_results)
 
         annual_results = aggregate_annual(quarterly_results)
 

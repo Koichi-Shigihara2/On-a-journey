@@ -36,7 +36,7 @@ if str(_REPO_ROOT) not in sys.path:
 from common.sec_data.layer3_builder import (  # noqa: E402
     build_ticker_store, get_quarterly_series,
 )
-from common.sec_data.ttm_calculator import ttm_by_end, ttm_prior_year  # noqa: E402  共通のTTM（規則4）
+from common.sec_data.ttm_calculator import prior_year_by_end, ttm_by_end  # noqa: E402  共通のTTM（規則4）
 from common import method_change as _method_change  # noqa: E402  計算方法の変更の印（[[METHOD-CHANGE-PUBLISH-TIMING-1]]）
 from common.sec_data.basis_mix import from_store as _basis_mix_from_store  # noqa: E402  [[QUARTERLY-BASIS-MIX-1]]
 
@@ -299,10 +299,16 @@ def fetch_quarterly_fundamentals(ticker: str) -> pd.DataFrame:
     # 1年前のTTMも共通側（ttm_prior_year。期末の差で探す）
     _ttm = ttm_by_end(_entries("Revenue"))
     rev_ttm = pd.Series({pd.Timestamp(k): v for k, v in _ttm.items()}, dtype=float).reindex(rev.index)
-    rev_ttm_prior = pd.Series({pd.Timestamp(k): v for k, v in ttm_prior_year(_ttm).items()},
+    rev_ttm_prior = pd.Series({pd.Timestamp(k): v for k, v in prior_year_by_end(_ttm).items()},
                               dtype=float).reindex(rev.index).replace(0, np.nan)
     rev_yoy       = (rev_ttm / rev_ttm_prior - 1) * 100
-    ni_yoy      = ni.pct_change(4) * 100 if not ni.empty else pd.Series(dtype=float)
+    # 純利益の前年同期比も、行の位置で4つ前ではなく期末の差で前年同期を探す（prior_year_by_end）
+    if not ni.empty:
+        _ni_prior = pd.Series({pd.Timestamp(k): v for k, v in prior_year_by_end(
+            {d.strftime("%Y-%m-%d"): float(v) for d, v in ni.items()}).items()}, dtype=float).reindex(ni.index)
+        ni_yoy = (ni / _ni_prior - 1) * 100
+    else:
+        ni_yoy = pd.Series(dtype=float)
     # [[RULE40-DEFINITION-MISMATCH-1]]: 旧変数名"op_margin"はNetIncome/Revenue
     # （純利益率）を計算しており誤称だったため、net_marginへ改名（2026-08-13）。
     net_margin  = (ni / rev.replace(0, np.nan) * 100) if (not ni.empty) else pd.Series(dtype=float)
@@ -317,8 +323,9 @@ def fetch_quarterly_fundamentals(ticker: str) -> pd.DataFrame:
     if bm:
         mixed_ends = set(bm.get("mixed_ttm_ends") or [])
         ends = [d.strftime("%Y-%m-%d") for d in rev_yoy.index]
+        _prior_end = prior_year_by_end({e: e for e in ends})   # 1年前の期末は期末の差で探す（行の位置で4つ前ではない）
         bad = [rev_yoy.index[i] for i, e in enumerate(ends)
-               if e in mixed_ends or (i >= 4 and ends[i - 4] in mixed_ends)]
+               if e in mixed_ends or _prior_end.get(e) in mixed_ends]
         if bad:
             rev_yoy = rev_yoy.copy()
             rev_yoy.loc[bad] = np.nan

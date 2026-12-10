@@ -1,0 +1,31 @@
+"""method_change_scope.load_snapshot: HypeCore の月次は最新の月だけでなく全期間を比べる（DUPLICATE-RULES-ZERO-EPIC-1）。"""
+import json
+import os
+import sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "scripts"))
+import method_change_scope as mcs  # noqa: E402
+
+
+def _write(root, rows):
+    d = os.path.join(root, "hypecore")
+    os.makedirs(d, exist_ok=True)
+    with open(os.path.join(d, "AAA_poc.json"), "w", encoding="utf-8") as f:
+        json.dump({"monthly": rows}, f)
+
+
+def test_past_month_change_is_in_scope(tmp_path):
+    before, after = str(tmp_path / "b"), str(tmp_path / "a")
+    _write(before, [{"date": "2024-01", "fundamental_score": 1.0}, {"date": "2024-02", "fundamental_score": 2.0}])
+    _write(after, [{"date": "2024-01", "fundamental_score": 1.5}, {"date": "2024-02", "fundamental_score": 2.0}])
+    scope = mcs.build_scope(mcs.load_snapshot(before), mcs.load_snapshot(after))
+    assert [s["ticker"] for s in scope] == ["AAA"]
+    assert scope[0]["fields"] == ["hype.2024-01.fundamental_score"]
+
+
+def test_latest_month_keeps_old_field_name(tmp_path):
+    before, after = str(tmp_path / "b"), str(tmp_path / "a")
+    _write(before, [{"date": "2024-01", "fundamental_score": 1.0}, {"date": "2024-02", "fundamental_score": 2.0}])
+    _write(after, [{"date": "2024-01", "fundamental_score": 1.0}, {"date": "2024-02", "fundamental_score": 3.0}])
+    scope = mcs.build_scope(mcs.load_snapshot(before), mcs.load_snapshot(after))
+    assert scope[0]["fields"] == ["hype.fundamental_score"]

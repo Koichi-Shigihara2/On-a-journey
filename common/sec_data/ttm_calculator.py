@@ -12,10 +12,11 @@ build_ticker_store()の戻り値（snake_case、Layer3の32フィールド）へ
 import json
 import logging
 import os
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 
 from .contracts import validate_field_classification
 from .retention import TTM_POINTS
+from .utils import prior_year_by_end  # noqa: F401  前年同期の探し方の1か所（TTMの前年比もこれ）
 from .layer3_builder import load_concept_definitions, get_field_entries
 from .q4_implied import build_q4_implied_entries
 from .fcf import CAPEX_NO_CF_LINE_MARK, CAPEX_TTM_NEGATIVE_MARK, free_cash_flow, ttm_capex
@@ -209,41 +210,37 @@ def _last4_is_contiguous(last4: list[dict]) -> bool:
         return False
 
 
+def _infer_start(end: str) -> str:
+    return (date.fromisoformat(end) - timedelta(days=91)).isoformat()
+
+
+def ttm_windows(entries: list[dict]) -> list[list[dict]]:
+    """
+    [[DUPLICATE-RULES-ZERO-EPIC-1]] 規則4: 四半期の値の列から、連続した4四半期の窓の一覧を返す（各窓は end の新しい順、
+    窓の並びも最新が先）。連続は _last4_is_contiguous と同じ規則（305〜425日・隣接±10日）。欠けた四半期をまたぐ窓は入らない。
+
+    entries: "end" を持つ dict（"start" が無い読み手〈EPS ANALYZER の四半期の記録〉は end の91日前を start とみなす）。
+    窓の中身は渡された dict そのまま（合計する項目は呼び出し側が選ぶ）。
+    """
+    q = sorted(entries, key=lambda e: e["end"], reverse=True)
+    out = []
+    for i in range(len(q) - 3):
+        w = q[i:i + 4]
+        probe = [dict(e, start=e.get("start") or _infer_start(e["end"])) for e in w]
+        if _last4_is_contiguous(probe):
+            out.append(w)
+    return out
+
+
 def ttm_by_end(entries: list[dict]) -> dict[str, float]:
     """
     [[DUPLICATE-RULES-ZERO-EPIC-1]] 規則4: 四半期ごとの期末について、その期末で終わる4四半期のTTMを返す
     （calc_ttm_series の約1年おき6点とは別に、全期末を返す版。月次の売上の伸びなど期末ごとに要る読み手用）。
 
     entries: 四半期の値（"end"・"start"・"val" を持つ。val が None の要素は呼び出し側で除くこと）。
-    4四半期が _last4_is_contiguous を満たさない期末（欠けた四半期をまたぐ窓）は結果に入れない＝欠け。
-    4四半期の合計だけで、calc_ttm_series と同じ連続性の規則（305〜425日・隣接±10日）を使う。
+    4四半期が連続しない期末（欠けた四半期をまたぐ窓）は結果に入れない＝欠け（ttm_windows）。
     """
-    q = sorted(entries, key=lambda e: e["end"], reverse=True)
-    out: dict[str, float] = {}
-    for i in range(len(q) - 3):
-        last4 = q[i:i + 4]
-        if _last4_is_contiguous(last4):
-            out[last4[0]["end"]] = sum(e["val"] for e in last4)
-    return out
-
-
-PRIOR_YEAR_GAP_DAYS = (350, 380)  # 1年前のTTMの期末の差（52週決算の371日までを含む）
-
-
-def ttm_prior_year(ttm: dict[str, float]) -> dict[str, float]:
-    """
-    [[DUPLICATE-RULES-ZERO-EPIC-1]] 規則4: ttm_by_end の結果から、各期末の「1年前のTTM」を返す。
-    行の位置で4つ前を取らず、期末の差が PRIOR_YEAR_GAP_DAYS の TTM を探す（欠けた四半期があっても別の期と取り違えない）。
-    1年前が無い期末は結果に入れない＝欠け。
-    """
-    lo, hi = PRIOR_YEAR_GAP_DAYS
-    ends = {date.fromisoformat(k): v for k, v in ttm.items()}
-    out: dict[str, float] = {}
-    for d, _v in ends.items():
-        cand = [(abs((d - p).days - 365), pv) for p, pv in ends.items() if lo <= (d - p).days <= hi]
-        if cand:
-            out[d.isoformat()] = min(cand, key=lambda x: x[0])[1]
-    return out
+    return {w[0]["end"]: sum(e["val"] for e in w) for w in ttm_windows(entries)}
 
 
 # [[LAYER3-RETENTION-PERIOD-1]]（2026-10-14、Koichi了承）: TANUKI VALUATIONのFCFの

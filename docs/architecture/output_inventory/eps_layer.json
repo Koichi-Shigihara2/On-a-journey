@@ -10,7 +10,7 @@
     {
      "file": "src/value/adjusted_eps_analyzer/pipeline.py",
      "func": "run",
-     "line": 1070
+     "line": 1074
     }
    ],
    "writers_outside_layer": [],
@@ -116,7 +116,7 @@
     },
     {
      "file": "src/value/adjusted_eps_analyzer/pipeline.py",
-     "line": 503,
+     "line": 509,
      "func": "generate_summary",
      "how": "保存済みファイル",
      "via": "AST",
@@ -124,7 +124,7 @@
     },
     {
      "file": "src/value/adjusted_eps_analyzer/pipeline.py",
-     "line": 899,
+     "line": 903,
      "func": "_recently_completed_at",
      "how": "保存済みファイル",
      "via": "grep",
@@ -132,7 +132,7 @@
     },
     {
      "file": "src/value/adjusted_eps_analyzer/pipeline.py",
-     "line": 903,
+     "line": 907,
      "func": "_recently_completed_at",
      "how": "保存済みファイル",
      "via": "AST",
@@ -1050,7 +1050,7 @@
     {
      "file": "src/value/adjusted_eps_analyzer/pipeline.py",
      "func": "process_one_ticker",
-     "line": 846
+     "line": 850
     }
    ],
    "writers_outside_layer": [],
@@ -1368,7 +1368,7 @@
     {
      "file": "src/value/adjusted_eps_analyzer/pipeline.py",
      "func": "process_one_ticker",
-     "line": 833
+     "line": 837
     }
    ],
    "writers_outside_layer": [],
@@ -2315,7 +2315,7 @@
     {
      "file": "src/value/adjusted_eps_analyzer/pipeline.py",
      "func": "process_one_ticker",
-     "line": 842
+     "line": 846
     }
    ],
    "writers_outside_layer": [],
@@ -2497,7 +2497,7 @@
     {
      "file": "src/value/adjusted_eps_analyzer/pipeline.py",
      "func": "_write_step_summary",
-     "line": 937
+     "line": 941
     }
    ],
    "writers_outside_layer": [],
@@ -2598,34 +2598,58 @@
    "id": "ttm_sum",
    "name": "TTM（直近4四半期の合計）の作り方",
    "patterns": [
-    "def\\s+_?\\w*(calc|calculate|compute|build)_ttm\\w*\\s*\\(",
+    "def\\s+_?\\w*(calc|calculate|compute)_ttm\\w*\\s*\\(",
     "rolling\\(\\s*4\\s*\\)\\.sum\\(",
-    "function\\s+\\w*(ttm|Ttm|TTM)\\w*\\s*\\("
+    "function\\s+\\w*(ttm|Ttm|TTM)\\w*\\s*\\(",
+    "\\[\\s*[A-Za-z_]\\w*\\s*-\\s*3\\s*:\\s*[A-Za-z_]\\w*\\s*\\+\\s*1\\s*\\]"
    ],
    "sites": [
     {
+     "file": "common/profitability.py",
+     "line": 215,
+     "text": "chain = ends[i - 3:i + 1]"
+    },
+    {
+     "file": "common/sec_data/rotce.py",
+     "line": 482,
+     "text": "window = ends[i - 3:i + 1] if i >= 3 else []"
+    },
+    {
      "file": "common/sec_data/ttm_calculator.py",
-     "line": 242,
+     "line": 276,
      "text": "def calc_ttm_series("
-    },
-    {
-     "file": "src/value/adjusted_eps_analyzer/pipeline.py",
-     "line": 402,
-     "text": "def calculate_ttm(quarterly_results: List[Dict], end_idx: int) -> Optional[Dict]:"
-    },
-    {
-     "file": "src/value/hypecore/hypecore.py",
-     "line": 293,
-     "text": "rev_ttm       = rev.rolling(4).sum()"
     }
    ],
    "files": [
-    "common/sec_data/ttm_calculator.py",
-    "src/value/adjusted_eps_analyzer/pipeline.py",
-    "src/value/hypecore/hypecore.py"
+    "common/profitability.py",
+    "common/sec_data/rotce.py",
+    "common/sec_data/ttm_calculator.py"
    ],
-   "in_layer": true,
+   "in_layer": false,
    "duplicated": true
+  },
+  {
+   "id": "prior_year_position",
+   "name": "前年同期の探し方（期末の差で探す。行の位置で4つ前を取らない）",
+   "patterns": [
+    "\\.shift\\(\\s*4\\s*\\)",
+    "pct_change\\(\\s*4\\s*\\)",
+    "\\[\\s*[A-Za-z_]\\w*\\s*-\\s*4\\s*\\]",
+    "_quarters\\[\\s*4\\s*\\]",
+    "def\\s+prior_year_by_end\\s*\\("
+   ],
+   "sites": [
+    {
+     "file": "common/sec_data/utils.py",
+     "line": 85,
+     "text": "def prior_year_by_end(values: Dict[str, Any]) -> Dict[str, Any]:"
+    }
+   ],
+   "files": [
+    "common/sec_data/utils.py"
+   ],
+   "in_layer": false,
+   "duplicated": false
   },
   {
    "id": "quarter_label",
@@ -2637,7 +2661,7 @@
    "sites": [
     {
      "file": "common/sec_data/utils.py",
-     "line": 454,
+     "line": 474,
      "text": "def quarter_label(period_end: str, strict: bool = False) -> str:"
     }
    ],
@@ -2930,7 +2954,7 @@
    "dir": "src/value/adjusted_eps_analyzer",
    "file": "src/value/adjusted_eps_analyzer/pipeline.py",
    "decision": "残す（2026-10-21）",
-   "lines": 1083,
+   "lines": 1087,
    "workflows": [
     ".github/workflows/Adjusted_Eps_Analyzer_update.yml"
    ],
@@ -3001,11 +3025,11 @@
    "sites": [
     {
      "file": "src/value/hypecore/hypecore.py",
-     "line": 1074
+     "line": 1090
     },
     {
      "file": "src/value/hypecore/hypecore.py",
-     "line": 1119
+     "line": 1135
     }
    ]
   },
@@ -3057,7 +3081,7 @@
   "name_hit_sites_undetermined": [
    {
     "file": "scripts/method_change_scope.py",
-    "line": 180,
+    "line": 187,
     "output": "docs/value-monitor/adjusted_eps_analyzer/data/{T}/quarterly.json",
     "text": "p = os.path.join(SOURCES[\"eps\"], t, \"quarterly.json\")"
    }
@@ -3513,12 +3537,10 @@
      1092,
      1092,
      1092,
-     1096,
-     1097,
-     1149,
-     1161,
-     1163,
-     1243
+     1145,
+     1157,
+     1159,
+     1239
     ],
     "decision": "残す（2026-10-21）"
    },
@@ -3535,7 +3557,7 @@
     ],
     "label": "",
     "lines": [
-     1321
+     1317
     ],
     "decision": "残す（2026-10-21）"
    },
@@ -3552,10 +3574,10 @@
     ],
     "label": "項目",
     "lines": [
-     1319,
-     1438,
-     1438,
-     1443
+     1315,
+     1434,
+     1434,
+     1439
     ],
     "decision": "残す（2026-10-21）"
    },
@@ -3573,9 +3595,9 @@
     "label": "",
     "lines": [
      1013,
-     1445,
-     1445,
-     1445
+     1441,
+     1441,
+     1441
     ],
     "decision": "残す（2026-10-21）"
    },
@@ -3592,7 +3614,7 @@
     ],
     "label": "調整なし",
     "lines": [
-     1198
+     1194
     ],
     "decision": "残す（2026-10-21）"
    },
@@ -3660,10 +3682,10 @@
     ],
     "label": "引用ソース:",
     "lines": [
-     1202,
-     1202,
-     1448,
-     1448
+     1198,
+     1198,
+     1444,
+     1444
     ],
     "decision": "残す（2026-10-21）"
    },
@@ -3731,7 +3753,7 @@
     ],
     "label": "",
     "lines": [
-     1322
+     1318
     ],
     "decision": "残す（2026-10-21）"
    },
@@ -3766,7 +3788,7 @@
     ],
     "label": "",
     "lines": [
-     1242
+     1238
     ],
     "decision": "残す（2026-10-21）"
    },
@@ -3783,7 +3805,7 @@
     ],
     "label": "",
     "lines": [
-     1110
+     1106
     ],
     "decision": "残す（2026-10-21）"
    },
@@ -3800,7 +3822,7 @@
     ],
     "label": "",
     "lines": [
-     1105
+     1101
     ],
     "decision": "残す（2026-10-21）"
    },
@@ -3868,7 +3890,7 @@
     ],
     "label": "",
     "lines": [
-     1459
+     1455
     ],
     "decision": "残す（2026-10-21）"
    },
@@ -3897,12 +3919,10 @@
      1089,
      1090,
      1090,
-     1094,
-     1094,
-     1426,
-     1436,
-     1474,
-     1474
+     1422,
+     1432,
+     1470,
+     1470
     ],
     "decision": "残す（2026-10-21）"
    },
@@ -3954,8 +3974,8 @@
     ],
     "label": "",
     "lines": [
-     1222,
-     1223
+     1218,
+     1219
     ],
     "decision": "残す（2026-10-21）"
    },
@@ -3972,11 +3992,11 @@
     ],
     "label": "XBRL計算EPS:",
     "lines": [
-     1113,
-     1124,
-     1137,
-     1163,
-     1242
+     1109,
+     1120,
+     1133,
+     1159,
+     1238
     ],
     "decision": "残す（2026-10-21）"
    },
@@ -3993,7 +4013,7 @@
     ],
     "label": "",
     "lines": [
-     1318
+     1314
     ],
     "decision": "残す（2026-10-21）"
    },
@@ -4027,7 +4047,7 @@
     ],
     "label": "調整なし",
     "lines": [
-     1195
+     1191
     ],
     "decision": "残す（2026-10-21）"
    },
@@ -4078,9 +4098,9 @@
     ],
     "label": "",
     "lines": [
-     1209,
-     1447,
-     1447
+     1205,
+     1443,
+     1443
     ],
     "decision": "残す（2026-10-21）"
    },
@@ -4097,8 +4117,8 @@
     ],
     "label": "",
     "lines": [
-     1339,
-     1447
+     1335,
+     1443
     ],
     "decision": "残す（2026-10-21）"
    },
@@ -4115,9 +4135,9 @@
     ],
     "label": "",
     "lines": [
-     1339,
-     1447,
-     1456
+     1335,
+     1443,
+     1452
     ],
     "decision": "残す（2026-10-21）"
    },
@@ -4308,7 +4328,7 @@
     ],
     "label": "",
     "lines": [
-     1320
+     1316
     ],
     "decision": "残す（2026-10-21）"
    },
@@ -4325,8 +4345,8 @@
     ],
     "label": "",
     "lines": [
-     1337,
-     1457
+     1333,
+     1453
     ],
     "decision": "残す（2026-10-21）"
    },
@@ -4393,7 +4413,7 @@
     ],
     "label": "",
     "lines": [
-     1109
+     1105
     ],
     "decision": "残す（2026-10-21）"
    },
@@ -4461,8 +4481,8 @@
     "lines": [
      828,
      1022,
-     1239,
-     1514
+     1235,
+     1510
     ],
     "decision": "残す（2026-10-21）"
    },
@@ -4481,8 +4501,8 @@
     "lines": [
      720,
      720,
-     1226,
-     1226
+     1222,
+     1222
     ],
     "decision": "残す（2026-10-21）"
    },
@@ -4594,8 +4614,8 @@
     ],
     "label": "",
     "lines": [
-     1222,
-     1223
+     1218,
+     1219
     ],
     "decision": "残す（2026-10-21）"
    },
@@ -4644,7 +4664,7 @@
      1012,
      1034,
      1066,
-     1503
+     1499
     ],
     "decision": "残す（2026-10-21）"
    },
@@ -4661,7 +4681,7 @@
     ],
     "label": "",
     "lines": [
-     1392
+     1388
     ],
     "decision": "残す（2026-10-21）"
    },
@@ -4684,7 +4704,7 @@
      717,
      770,
      806,
-     1458
+     1454
     ],
     "decision": "残す（2026-10-21）"
    },
@@ -4880,7 +4900,7 @@
     ],
     "label": "",
     "lines": [
-     1210
+     1206
     ],
     "decision": "残す（2026-10-21）"
    },
@@ -4914,11 +4934,11 @@
     ],
     "label": "引用ソース:",
     "lines": [
-     1199,
-     1199,
-     1201,
-     1445,
-     1445
+     1195,
+     1195,
+     1197,
+     1441,
+     1441
     ],
     "decision": "残す（2026-10-21）"
    },
@@ -4937,14 +4957,14 @@
     "lines": [
      627,
      627,
-     1104,
-     1104,
-     1143,
-     1143,
-     1247,
-     1247,
-     1423,
-     1423
+     1100,
+     1100,
+     1139,
+     1139,
+     1243,
+     1243,
+     1419,
+     1419
     ],
     "decision": "残す（2026-10-21）"
    },
@@ -4961,12 +4981,12 @@
     ],
     "label": "",
     "lines": [
-     1105,
-     1105,
-     1144,
-     1144,
-     1424,
-     1424
+     1101,
+     1101,
+     1140,
+     1140,
+     1420,
+     1420
     ],
     "decision": "残す（2026-10-21）"
    },
@@ -5037,9 +5057,9 @@
      1020,
      1020,
      1021,
-     1505,
-     1505,
-     1513
+     1501,
+     1501,
+     1509
     ],
     "decision": "残す（2026-10-21）"
    },
@@ -5056,8 +5076,8 @@
     ],
     "label": "",
     "lines": [
-     1144,
-     1424
+     1140,
+     1420
     ],
     "decision": "残す（2026-10-21）"
    },
@@ -5091,8 +5111,8 @@
      1053,
      1067,
      1068,
-     1511,
-     1512
+     1507,
+     1508
     ],
     "decision": "残す（2026-10-21）"
    },
@@ -5569,25 +5589,23 @@
        1092,
        1092,
        1092,
-       1096,
-       1097,
-       1149,
-       1161,
-       1163
+       1145,
+       1157,
+       1159
       ]
      },
      {
       "key": "eps_diff_pct",
       "status": "この段階の書き手あり",
       "lines": [
-       1110
+       1106
       ]
      },
      {
       "key": "eps_discrepancy",
       "status": "この段階の書き手あり",
       "lines": [
-       1105
+       1101
       ]
      },
      {
@@ -5600,53 +5618,51 @@
        1089,
        1089,
        1090,
-       1090,
-       1094,
-       1094
+       1090
       ]
      },
      {
       "key": "gaap_eps",
       "status": "この段階の書き手あり",
       "lines": [
-       1113,
-       1124,
-       1137,
-       1163
+       1109,
+       1120,
+       1133,
+       1159
       ]
      },
      {
       "key": "official_eps",
       "status": "この段階の書き手あり",
       "lines": [
-       1109
+       1105
       ]
      },
      {
       "key": "special_flags",
       "status": "この段階の書き手あり",
       "lines": [
-       1104,
-       1104,
-       1143,
-       1143
+       1100,
+       1100,
+       1139,
+       1139
       ]
      },
      {
       "key": "special_notes",
       "status": "この段階の書き手あり",
       "lines": [
-       1105,
-       1105,
-       1144,
-       1144
+       1101,
+       1101,
+       1140,
+       1140
       ]
      },
      {
       "key": "upc_prereorg_zero_profit",
       "status": "この段階の書き手あり",
       "lines": [
-       1144
+       1140
       ]
      }
     ]
@@ -6180,8 +6196,8 @@
        1053,
        1067,
        1068,
-       1511,
-       1512
+       1507,
+       1508
       ]
      }
     ]
@@ -6194,60 +6210,60 @@
       "key": "adjusted_eps",
       "status": "この段階の書き手あり",
       "lines": [
-       1243
+       1239
       ]
      },
      {
       "key": "eps",
       "status": "この段階の書き手あり",
       "lines": [
-       1242
+       1238
       ]
      },
      {
       "key": "fiscal_year",
       "status": "この段階の書き手あり",
       "lines": [
-       1222,
-       1223
+       1218,
+       1219
       ]
      },
      {
       "key": "gaap_eps",
       "status": "この段階の書き手あり",
       "lines": [
-       1242
+       1238
       ]
      },
      {
       "key": "period",
       "status": "この段階の書き手あり",
       "lines": [
-       1239
+       1235
       ]
      },
      {
       "key": "period_end",
       "status": "この段階の書き手あり",
       "lines": [
-       1226,
-       1226
+       1222,
+       1222
       ]
      },
      {
       "key": "quarter",
       "status": "この段階の書き手あり",
       "lines": [
-       1222,
-       1223
+       1218,
+       1219
       ]
      },
      {
       "key": "special_flags",
       "status": "この段階の書き手あり",
       "lines": [
-       1247,
-       1247
+       1243,
+       1243
       ]
      }
     ]
@@ -6260,45 +6276,45 @@
       "key": "comment",
       "status": "この段階の書き手あり",
       "lines": [
-       1198
+       1194
       ]
      },
      {
       "key": "confidence",
       "status": "この段階の書き手あり",
       "lines": [
-       1202,
-       1202
+       1198,
+       1198
       ]
      },
      {
       "key": "health",
       "status": "この段階の書き手あり",
       "lines": [
-       1195
+       1191
       ]
      },
      {
       "key": "item",
       "status": "この段階の書き手あり",
       "lines": [
-       1209
+       1205
       ]
      },
      {
       "key": "snippet",
       "status": "この段階の書き手あり",
       "lines": [
-       1210
+       1206
       ]
      },
      {
       "key": "sources",
       "status": "この段階の書き手あり",
       "lines": [
-       1199,
-       1199,
-       1201
+       1195,
+       1195,
+       1197
       ]
      }
     ]
@@ -6311,63 +6327,63 @@
       "key": "adjusted_net_income",
       "status": "この段階の書き手あり",
       "lines": [
-       1321
+       1317
       ]
      },
      {
       "key": "adjustments",
       "status": "この段階の書き手あり",
       "lines": [
-       1319
+       1315
       ]
      },
      {
       "key": "diluted_shares_used",
       "status": "この段階の書き手あり",
       "lines": [
-       1322
+       1318
       ]
      },
      {
       "key": "gaap_net_income",
       "status": "この段階の書き手あり",
       "lines": [
-       1318
+       1314
       ]
      },
      {
       "key": "item_id",
       "status": "この段階の書き手あり",
       "lines": [
-       1339
+       1335
       ]
      },
      {
       "key": "item_name",
       "status": "この段階の書き手あり",
       "lines": [
-       1339
+       1335
       ]
      },
      {
       "key": "net_adjustment_total",
       "status": "この段階の書き手あり",
       "lines": [
-       1320
+       1316
       ]
      },
      {
       "key": "net_amount",
       "status": "この段階の書き手あり",
       "lines": [
-       1337
+       1333
       ]
      },
      {
       "key": "raw",
       "status": "この段階の書き手あり",
       "lines": [
-       1392
+       1388
       ]
      }
     ]
@@ -6380,134 +6396,134 @@
       "key": "adjustments",
       "status": "この段階の書き手あり",
       "lines": [
-       1438,
-       1438,
-       1443
+       1434,
+       1434,
+       1439
       ]
      },
      {
       "key": "ai_analysis",
       "status": "この段階の書き手あり",
       "lines": [
-       1445,
-       1445,
-       1445
+       1441,
+       1441,
+       1441
       ]
      },
      {
       "key": "confidence",
       "status": "この段階の書き手あり",
       "lines": [
-       1448,
-       1448
+       1444,
+       1444
       ]
      },
      {
       "key": "extracted_from",
       "status": "この段階の書き手あり",
       "lines": [
-       1459
+       1455
       ]
      },
      {
       "key": "filing_date",
       "status": "この段階の書き手あり",
       "lines": [
-       1426,
-       1436,
-       1474,
-       1474
+       1422,
+       1432,
+       1470,
+       1470
       ]
      },
      {
       "key": "item",
       "status": "この段階の書き手あり",
       "lines": [
-       1447,
-       1447
+       1443,
+       1443
       ]
      },
      {
       "key": "item_id",
       "status": "この段階の書き手あり",
       "lines": [
-       1447
+       1443
       ]
      },
      {
       "key": "item_name",
       "status": "この段階の書き手あり",
       "lines": [
-       1447,
-       1456
+       1443,
+       1452
       ]
      },
      {
       "key": "net_amount",
       "status": "この段階の書き手あり",
       "lines": [
-       1457
+       1453
       ]
      },
      {
       "key": "period",
       "status": "この段階の書き手あり",
       "lines": [
-       1514
+       1510
       ]
      },
      {
       "key": "quarters",
       "status": "この段階の書き手あり",
       "lines": [
-       1503
+       1499
       ]
      },
      {
       "key": "reason",
       "status": "この段階の書き手あり",
       "lines": [
-       1458
+       1454
       ]
      },
      {
       "key": "sources",
       "status": "この段階の書き手あり",
       "lines": [
-       1445,
-       1445
+       1441,
+       1441
       ]
      },
      {
       "key": "special_flags",
       "status": "この段階の書き手あり",
       "lines": [
-       1423,
-       1423
+       1419,
+       1419
       ]
      },
      {
       "key": "special_notes",
       "status": "この段階の書き手あり",
       "lines": [
-       1424,
-       1424
+       1420,
+       1420
       ]
      },
      {
       "key": "ttm",
       "status": "この段階の書き手あり",
       "lines": [
-       1505,
-       1505,
-       1513
+       1501,
+       1501,
+       1509
       ]
      },
      {
       "key": "upc_prereorg_zero_profit",
       "status": "この段階の書き手あり",
       "lines": [
-       1424
+       1420
       ]
      }
     ]

@@ -60,8 +60,23 @@ RULES = [
     {
         "id": "ttm_sum",
         "name": "TTM（直近4四半期の合計）の作り方",
-        "patterns": [r"def\s+_?\w*(calc|calculate|compute|build)_ttm\w*\s*\(", r"rolling\(\s*4\s*\)\.sum\(", r"function\s+\w*(ttm|Ttm|TTM)\w*\s*\("],
+        # 2026-12-10 [[DUPLICATE-RULES-ZERO-EPIC-1]] 最後の束: 窓の作り方は ttm_calculator.ttm_windows の1か所（EPS ANALYZER・HypeCore は読むだけ）。
+        # 検出式は「窓を自分で作る形」: 窓を作る関数の定義（calc/calculate/compute_ttm）・rolling(4).sum・位置の切り出し [i-3:i+1]
+        # （build_ttm_results のように共通の窓を読んで合計する関数は数えない）
+        # 残り（2026-12-10 の実測）: common/profitability.py::ttm_series・common/sec_data/rotce.py の窓は、自分の連続の規則（STEP_DAYS・QUARTER_GAP_DAYS）で作っている＝別の計算方法の変更で共通の窓に寄せる
+        "patterns": [r"def\s+_?\w*(calc|calculate|compute)_ttm\w*\s*\(", r"rolling\(\s*4\s*\)\.sum\(", r"function\s+\w*(ttm|Ttm|TTM)\w*\s*\(",
+                     r"\[\s*[A-Za-z_]\w*\s*-\s*3\s*:\s*[A-Za-z_]\w*\s*\+\s*1\s*\]"],
         "context": r"sec_data|10-Q|quarterly",
+    },
+    {
+        # 2026-12-10 [[DUPLICATE-RULES-ZERO-EPIC-1]] 最後の束: 前年同期は common/sec_data/utils.py::prior_year_by_end の1か所
+        # （期末の差350〜380日で探す）。「行の位置で4つ前」の形（shift(4)・pct_change(4)・[i - 4]・[4]）が戻ったら数える
+        "id": "prior_year_position",
+        "name": "前年同期の探し方（期末の差で探す。行の位置で4つ前を取らない）",
+        "patterns": [r"\.shift\(\s*4\s*\)", r"pct_change\(\s*4\s*\)", r"\[\s*[A-Za-z_]\w*\s*-\s*4\s*\]", r"_quarters\[\s*4\s*\]",
+                     r"def\s+prior_year_by_end\s*\("],
+        "context": r"quarter|ttm|period_end|sec_data",
+        "skip_line": r"\.sim_out",
     },
     {
         "id": "quarter_label",

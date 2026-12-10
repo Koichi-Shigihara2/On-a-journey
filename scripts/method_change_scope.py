@@ -14,7 +14,7 @@ config/method_change.json の scope は手で書かない。
 
 スナップショットのフォルダ:
   tanuki/{T}.json または tanuki/{T}/latest.json   … TANUKI VALUATIONのlatest.json（項目はキーのまま）
-  hypecore/{T}_poc.json                            … HypeCoreの最新の月（項目は "hype.<キー>"）
+  hypecore/{T}_poc.json                            … HypeCoreの最新の月（項目は "hype.<キー>"）と、過去の全部の月（"hype.<月>.<キー>"）
   stonks/results.json                              … Stonksの各銘柄（項目は "stonks.<キー>"）
   rotce/{T}.json                                   … ROTCEの各銘柄（項目は "rotce.<キー>"）
   eps/{T}/quarterly.json                           … EPS ANALYZERの四半期（項目は "eps.<期末日>.<gaap_net_income|gaap_eps|adjusted_eps>"）
@@ -90,7 +90,14 @@ def load_snapshot(root: str) -> dict[str, dict[str, Any]]:
             if name.endswith("_poc.json"):
                 monthly = (_read(os.path.join(hdir, name)) or {}).get("monthly") or []
                 if monthly:
-                    put(name[: -len("_poc.json")], flatten(monthly[-1], "hype."))
+                    t = name[: -len("_poc.json")]
+                    put(t, flatten(monthly[-1], "hype."))
+                    # 履歴の出力（月次）は最新の月だけでなく全期間を比べる（項目は "hype.<月>.<キー>"）。
+                    # 最新の月だけだと、過去の月だけが変わる銘柄が scope から漏れる（DUPLICATE-RULES-ZERO-EPIC-1-4 で RKLB 等）
+                    for row in monthly[:-1]:
+                        m = row.get("date") or row.get("month")
+                        if m:
+                            put(t, flatten(row, f"hype.{m}."))
     spath = os.path.join(root, "stonks", "results.json")
     if os.path.isfile(spath):
         for t, row in ((_read(spath) or {}).get("tickers") or {}).items():

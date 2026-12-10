@@ -1091,11 +1091,7 @@
         if (Math.abs(prev.adjusted_eps) > 0.0001)
           return (latest.adjusted_eps - prev.adjusted_eps) / Math.abs(prev.adjusted_eps);
       }
-      const idx = allQuarters.findIndex(q => q.filing_date === latest.filing_date);
-      if (idx >= 4) {
-        const prevEps = allQuarters[idx-4].adjusted_eps;
-        if (Math.abs(prevEps) > 0.0001) return (latest.adjusted_eps - prevEps) / Math.abs(prevEps);
-      }
+      // 前年同期が見つからないときは出さない（行の位置で4つ前を取らない。DUPLICATE-RULES-ZERO-EPIC-1）
       return null;
     }
 

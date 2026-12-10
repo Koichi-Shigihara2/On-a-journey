@@ -14,7 +14,7 @@ from datetime import date, datetime, timedelta
 from .tag_definitions import (
     TAG_CANDIDATES, NET_INCOME_CANDIDATES, with_derived_net_income,
 )
-from .utils import quarters_in_trailing_window
+from .utils import prior_year_by_end, quarters_in_trailing_window
 from .fact_selection import ASOF_KEY, asof_history, select_first_filed, select_latest_filed
 
 logger = logging.getLogger(__name__)
@@ -1058,11 +1058,12 @@ def check_revenue_quality(ticker: str, normalized: dict) -> dict:
     # --- チェック3: yoyトレンド急変 ---
     if len(q_only) >= 5:
         yoys = []
-        for i in range(4, len(q_only)):
-            e, v = q_only[i]
-            pe, pv = q_only[i - 4]
-            yoys.append((e, (v - pv) / abs(pv) * 100))
-        latest_yoy = yoys[-1][1]
+        _prior = prior_year_by_end(dict(q_only))   # 前年同期は期末の差で探す（行の位置で4つ前ではない）
+        for e, v in q_only:
+            if e in _prior:
+                yoys.append((e, (v - _prior[e]) / abs(_prior[e]) * 100))
+        if yoys:
+            latest_yoy = yoys[-1][1]
         if len(yoys) >= 3:
             recent = [y for _, y in yoys[-3:]]
             avg_prev = sum(recent[:-1]) / len(recent[:-1])
