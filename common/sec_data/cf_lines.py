@@ -454,12 +454,10 @@ def period_values(records: Dict[str, Dict[str, Any]]) -> Dict[str, Dict[str, Any
                     v[k] += x["values"][p]
                     if k in ("ppe", "software"):
                         present.add(k)
-            cur = out.get(p)
-            if cur is None or v["filed"] >= cur["filed"]:
-                out[p] = v
             cands.setdefault(p, []).append({"v": v, "present": present, "kinds": kinds})
     for p, cs in cands.items():
         latest = select_latest_filed(cs, lambda c: c["v"]["filed"])
+        out[p] = latest["v"]
         gone = set()
         for c in cs:
             for comp in c["present"] - latest["present"]:

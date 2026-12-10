@@ -298,7 +298,7 @@ def zero_fields_with_10k(rec: Dict[str, Any], records: Dict[str, Dict[str, Any]]
 def values(records: Dict[str, Dict[str, Any]]) -> Dict[Tuple[str, str], Dict[str, Any]]:
     """{(分類, 時点): {"val", "accn", "filed", "form"[, "no_bs_line"]}}（その時点を載せた最新の申告の値）。
     行が無く近い名前の行も無い分類は、その申告の当期の時点を0（no_bs_line=True）"""
-    out: Dict[Tuple[str, str], Dict[str, Any]] = {}
+    cands: Dict[Tuple[str, str], List[Dict[str, Any]]] = {}
     for accn, rec in sorted(records.items(), key=lambda kv: kv[1].get("filed") or ""):
         if rec.get("status") != "ok":
             continue
@@ -308,10 +308,9 @@ def values(records: Dict[str, Dict[str, Any]]) -> Dict[Tuple[str, str], Dict[str
             for f in zero_fields_with_10k(rec, records):
                 items.setdefault((f, inst), (0, True))
         for key, (v, z) in items.items():
-            cur = out.get(key)
-            if cur is None or rec["filed"] >= cur["filed"]:
-                out[key] = {"val": _cf._num(v), "accn": accn, "filed": rec["filed"], "form": rec["form"], **({"no_bs_line": True} if z else {})}
-    return out
+            cands.setdefault(key, []).append(
+                {"val": _cf._num(v), "accn": accn, "filed": rec["filed"], "form": rec["form"], **({"no_bs_line": True} if z else {})})
+    return {key: select_latest_filed(cs) for key, cs in cands.items()}
 
 
 ANNUAL_NOTE_DAYS = 400

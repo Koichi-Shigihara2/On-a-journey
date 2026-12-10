@@ -39,10 +39,10 @@ RULES = [
         "id": "latest_filed",
         "name": "同じ期の値が複数あるときの選び方（提出日が最新のもの）",
         # 2026-12-10 [[DUPLICATE-RULES-ZERO-EPIC-1]]: 選び方は common/sec_data/fact_selection.py::select_latest_filed の1か所
-        # （layer3_builder・bs_lines・cf_lines の max(...key=filed) の写しは呼び出しに替えた。82銘柄で Layer3・TANUKI・HypeCore の前後の差0）。
+        # （layer3_builder・bs_lines・cf_lines の max(...key=filed)・「同着は後勝ち」の比較の写しは呼び出しに替えた〈同じ期・同じ提出日で accn が違う候補は0件〉。82銘柄で Layer3・TANUKI・HypeCore の前後の差0）。
         # 検出式は「max/sorted の写し」と「定義」。次は規則の写しではないので数えない（`>=`・`>` の比較の形は式から外した）:
         #   ・share_unit_fix.py の (filed, accn) 同着の決め方・split_adjust.py の出所ごとの最新＝別の規則（skip_line）
-        #   ・bs_lines.values・cf_lines の「提出日の昇順に走査して同着は後勝ち」の比較・EPS ANALYZER の更新の比較・TAIL RSS の新旧の比較＝
+        #   ・EPS ANALYZER の更新の比較・TAIL RSS の新旧の比較＝
         #     「同じ期の候補から選ぶ」のではなく順に見て更新する／新旧を比べる処理（同着の扱いが違うので select_latest_filed に替えない）
         "patterns": [r"max\([^)]*key\s*=\s*lambda[^)]*[\"']filed[\"']", r"sorted\([^)]*[\"']filed[\"'][^)]*reverse\s*=\s*True",
                      r"def\s+select_latest_filed\s*\("],
