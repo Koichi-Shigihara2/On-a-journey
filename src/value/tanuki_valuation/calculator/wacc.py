@@ -5,7 +5,7 @@ CAPM: WACC = Rf + β × (Rm - Rf)
 責務: 動的WACC計算（CAPM）
 """
 
-from typing import Dict, Any, Optional
+from typing import Dict, Any, Optional, Tuple
 from dataclasses import dataclass
 
 
@@ -49,6 +49,24 @@ def get_default_beta(sector: Optional[str]) -> float:
     if sector and sector in SECTOR_DEFAULT_BETA:
         return SECTOR_DEFAULT_BETA[sector]
     return 1.00  # 汎用デフォルト
+
+
+# βの範囲（[[DUPLICATE-RULES-ZERO-EPIC-1]] 規則8、2026-12-10）。範囲の数字はここだけ（beta_fetcher・data_fetcher は読むだけ）
+BETA_FLOOR = 0.3      # beta_config.json へ書くときのクリップ（beta_fetcher.calc_capped_beta）
+BETA_CAP = 2.5
+YF_BETA_MIN = 0.1     # override が無い銘柄で yfinance のβを採る範囲（resolve_beta）
+YF_BETA_MAX = 3.0
+
+
+def resolve_beta(yf_beta: Optional[float], sector: Optional[str]) -> Tuple[float, str]:
+    """beta_config.json の override が無い銘柄のβの決め方（優先順位2〜4）。(β, 出所) を返す。
+    出所は "yfinance" / "sector" / "default"。override（優先順位1）は呼び出し元が先に見る"""
+    if yf_beta is not None and YF_BETA_MIN <= yf_beta <= YF_BETA_MAX:
+        return float(yf_beta), "yfinance"
+    sector_beta = SECTOR_DEFAULT_BETA.get(sector) if sector else None
+    if sector_beta:
+        return float(sector_beta), "sector"
+    return float(get_default_beta(None)), "default"
 
 
 def calculate_wacc(

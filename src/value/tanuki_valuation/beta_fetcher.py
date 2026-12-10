@@ -53,8 +53,8 @@ if _repo_str not in sys.path:
 # そちらが同等のリトライ機構=safe_yf_ticker経由を持つ）。
 from common.market_data.reader import get_attributes as _get_market_data_attributes
 
-BETA_CAP    = 2.5
-BETA_FLOOR  = 0.3
+# βの範囲は calculator/wacc.py の1か所（[[DUPLICATE-RULES-ZERO-EPIC-1]] 規則8）。sys.path[0] はこのスクリプトのフォルダ
+from calculator.wacc import BETA_CAP, BETA_FLOOR  # noqa: E402,F401
 DRIFT_WARN  = 0.5   # この差分以上で「大きな乖離」と判定
 
 

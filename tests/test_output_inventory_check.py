@@ -106,7 +106,7 @@ def test_tanuki_known_rules_and_known_screen_keys_are_not_ng():
     saved = _tanuki_inventory()
     ng, warn = _check_tanuki(saved, copy.deepcopy(saved))
     assert ng == []
-    assert len([w for w in warn if "WARN-INV-3" in w]) == len(inv.LAYERS["tanuki"]["KNOWN_DUPLICATE_RULES"]) == 4   # 2026-11-28: 期の名前は1か所
+    assert len([w for w in warn if "WARN-INV-3" in w]) == len(inv.LAYERS["tanuki"]["KNOWN_DUPLICATE_RULES"]) == 2   # 2026-12-10: β・WACC・FCFの平均も1か所
 
 
 def _new_screen_key_without_writer():

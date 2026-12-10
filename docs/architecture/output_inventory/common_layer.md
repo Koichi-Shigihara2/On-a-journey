@@ -116,7 +116,7 @@
 - Python・保存済みファイル: `src/value/hypecore/hypecore.py` 行 245・548（経由 `common/multiples.py::load_part`）
 - Python・保存済みファイル: `src/value/stonks_silo/pipeline.py` 行 115（経由 `common/multiples.py::load_part`）
 - Python・保存済みファイル: `src/value/stonks_silo/valuation_fetcher.py` 行 99（経由 `common/multiples.py::load_part`）
-- Python・保存済みファイル: `src/value/tanuki_valuation/data_fetcher.py` 行 101・918（経由 `common/multiples.py::load_part`）
+- Python・保存済みファイル: `src/value/tanuki_valuation/data_fetcher.py` 行 101・915（経由 `common/multiples.py::load_part`）
 - テスト・保存済みファイル: `tests/test_valuation_fetcher_market_data_switch.py` 行 64・85・101・117・128・141・155（経由 `common/multiples.py::load_part`）
 - 画面（経由（src/value/hypecore/hypecore.py → docs/value-monitor/hypecore/data/tickers.json））: `docs/index.html`
 - 画面（経由（src/value/hypecore/hypecore.py → docs/value-monitor/hypecore/data/{T}_poc.json））: `docs/portfolio/index.html`

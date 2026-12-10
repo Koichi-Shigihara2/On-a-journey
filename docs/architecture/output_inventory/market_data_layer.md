@@ -112,7 +112,7 @@
 - Python・保存済みファイル: `src/value/stonks_silo/pipeline.py` 行 115・267（経由 `common/market_data/reader.py::get_attributes`）
 - Python・保存済みファイル: `src/value/stonks_silo/valuation_fetcher.py` 行 94（経由 `common/market_data/reader.py::get_attributes`）
 - Python・保存済みファイル: `src/value/tanuki_valuation/beta_fetcher.py` 行 104・176・265（経由 `common/market_data/reader.py::get_attributes`）
-- Python・保存済みファイル: `src/value/tanuki_valuation/data_fetcher.py` 行 792（経由 `common/market_data/reader.py::get_attributes`）
+- Python・保存済みファイル: `src/value/tanuki_valuation/data_fetcher.py` 行 789（経由 `common/market_data/reader.py::get_attributes`）
 - Python・保存済みファイル: `src/value/tanuki_valuation/pipeline.py` 行 449・512・1039・1124・1185・1226・3442・3465・4026（経由 `common/market_data/reader.py::get_attributes`）
 - ワークフロー・保存済みファイル: `.github/workflows/Market_Data_Weekly_Update.yml` 行 115
 - テスト・保存済みファイル: `tests/test_audit_market_data_switch.py` 行 42・66・71・78・87・95・99・104・111（経由 `common/market_data/reader.py::get_attributes`）
@@ -169,7 +169,7 @@
 - Python・保存済みファイル: `src/value/hypecore/hypecore.py` 行 159・238・536・548（経由 `common/market_data/reader.py::_load_daily_payload`）
 - Python・保存済みファイル: `src/value/stonks_silo/pipeline.py` 行 115（経由 `common/market_data/reader.py::_load_daily_payload`）
 - Python・保存済みファイル: `src/value/stonks_silo/valuation_fetcher.py` 行 87（経由 `common/market_data/reader.py::_load_daily_payload`）
-- Python・保存済みファイル: `src/value/tanuki_valuation/data_fetcher.py` 行 785・848（経由 `common/market_data/reader.py::_load_daily_payload`）
+- Python・保存済みファイル: `src/value/tanuki_valuation/data_fetcher.py` 行 782・845（経由 `common/market_data/reader.py::_load_daily_payload`）
 - Python・保存済みファイル: `src/value/tanuki_valuation/pipeline.py` 行 449（経由 `common/market_data/reader.py::_load_daily_payload`）
 - Python・保存済みファイル: `src/value/tanuki_valuation/score_verifier.py` 行 47・77（経由 `common/market_data/reader.py::_load_daily_payload`）
 - Python・保存済みファイル: `tools/sim/daily_bar_refresh_compare.py` 行 75・89・91・108・114（経由 `tools/sim/daily_bar_refresh_compare.py::_records`、`tools/sim/daily_bar_refresh_compare.py::market_pulse`）

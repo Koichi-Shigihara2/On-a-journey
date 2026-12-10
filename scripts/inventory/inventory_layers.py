@@ -237,7 +237,7 @@ _TANUKI.update(
     OUTSIDE_HINT="tanuki", OUTSIDE_PREFIXES=("docs/value-monitor/tanuki_valuation/", "docs/value-monitor/tanuki_score/", "src/value/tanuki_valuation/", "src/value/tanuki_score/"),
     READ_PREFIXES=("docs/value-monitor/tanuki_valuation", "docs/value-monitor/tanuki_score", "src/value/tanuki_valuation", "src/value/tanuki_score"),
     READ_HINT="tanuki", NAME_SHORT="TANUKI",
-    KNOWN_DUPLICATE_RULES=["valuation_threshold", "growth_bounds", "wacc_beta", "fcf_fallback"], TITLE="TANUKI VALUATION・TANUKI Scoreの出力の一覧（段階1の下書き）",
+    KNOWN_DUPLICATE_RULES=["valuation_threshold", "growth_bounds"], TITLE="TANUKI VALUATION・TANUKI Scoreの出力の一覧（段階1の下書き）",
     SCREEN_PAGES=("docs/value-monitor/tanuki_valuation", "docs/value-monitor/tanuki_score"),
     SCREEN_SECTION_DECISIONS=[],
     UNREAD_KEY_NOTES={
@@ -266,11 +266,21 @@ _TANUKI.update(
         {"id": "growth_bounds", "name": "成長率の上限・下限",
          "patterns": [r"(?i)^\s*(?:self\.)?_?(?:growth|g|cagr)_(?:cap|floor|max|min|upper|lower)(?![a-z])\w*\s*=(?!=)",
                       r"(?i)^\s*(?:self\.)?_?(?:cap|floor|max|min)_(?:growth|g|cagr)(?![a-z])\w*\s*=(?!=)"]},
-        {"id": "wacc_beta", "name": "β・WACCの作り方",
-         "patterns": [r"def\s+_?\w*(?:calculate_wacc|calc_wacc|cost_of_equity|capped_beta|determine_beta|default_beta)\w*\s*\(",
+        # 2026-12-10 [[DUPLICATE-RULES-ZERO-EPIC-1]] 規則8: βの表・範囲・決め方・WACCの式は calculator/wacc.py の1か所
+        # （SECTOR_DEFAULT_BETA・BETA_FLOOR/CAP・YF_BETA_MIN/MAX・resolve_beta・calculate_wacc）。beta_fetcher.calc_capped_beta
+        # （書き込み時のクリップ）と data_fetcher._determine_beta（override の優先順位）は wacc.py の定数・resolve_beta を読む呼び出し側で、
+        # 規則の写しではない。検出式は「定義」と「範囲の数字の直書き」だけ。画面の JS にβの式が戻ったら二重
+        {"id": "wacc_beta", "name": "β・WACCの作り方（表・範囲・決め方・式の定義）",
+         "patterns": [r"def\s+_?(?:calculate_wacc|calc_wacc|cost_of_equity|resolve_beta)\s*\(",
+                      r"^\s*SECTOR_DEFAULT_BETA\s*(?::[^=\n]+)?=\s*\{",
+                      r"^\s*(?:BETA_FLOOR|BETA_CAP|YF_BETA_MIN|YF_BETA_MAX)\s*=",
+                      r"\b0\.1\s*<=\s*\w*beta\w*\s*<=\s*3\.0",
                       r"function\s+\w*(?:[Ww]acc|WACC|[Bb]eta)\w*\s*\("]},
-        {"id": "fcf_fallback", "name": "FCFの基準の選び方・推定のフォールバック",
-         "patterns": [r"def\s+_?\w*(?:fcf_base|select_fcf_source|estimate_fcf|fcf_fallback|fcf_2yr_avg|fcf_5yr_avg)\w*\s*\("]},
+        # 2026-12-10 規則9: FCF の平均の取り方（採用した系列の平均）は data_fetcher の1行。_select_fcf_source（系列の選び）→
+        # determine_fcf_base（CV で基準の選び）→ _calc_fcf_2yr_avg（2年平均）は役目の違う段で、規則の写しではない。
+        # 検出式は「平均の写し」（reader の get_fcf_5yr_avg が戻る・別の所で fcf_avg を mean で作る）だけ
+        {"id": "fcf_fallback", "name": "FCFの平均の取り方（採用した系列の平均）",
+         "patterns": [r"def\s+_?get_fcf_5yr_avg\s*\(", r"\bfcf_avg\s*=\s*float\(\s*mean\("]},
         # [[EPS-SHARES-BASIS-MISMATCH-1]]（2026-10-29）: 期間の利益を割るEPSの分母は期間の加重平均の株式数
         # （EPS ANALYZERのdiluted_shares）。最大EPSはEPS ANALYZERのttm.jsonの同じ期末のTTMの値を読む。
         # 1株あたりの理論株価・時価総額は今の完全希薄化後の株式数（components.diluted_shares）

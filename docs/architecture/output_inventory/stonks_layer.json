@@ -1255,70 +1255,76 @@
   },
   {
    "id": "wacc_beta",
-   "name": "β・WACCの作り方",
+   "name": "β・WACCの作り方（表・範囲・決め方・式の定義）",
    "patterns": [
-    "def\\s+_?\\w*(?:calculate_wacc|calc_wacc|cost_of_equity|capped_beta|determine_beta|default_beta)\\w*\\s*\\(",
+    "def\\s+_?(?:calculate_wacc|calc_wacc|cost_of_equity|resolve_beta)\\s*\\(",
+    "^\\s*SECTOR_DEFAULT_BETA\\s*(?::[^=\\n]+)?=\\s*\\{",
+    "^\\s*(?:BETA_FLOOR|BETA_CAP|YF_BETA_MIN|YF_BETA_MAX)\\s*=",
+    "\\b0\\.1\\s*<=\\s*\\w*beta\\w*\\s*<=\\s*3\\.0",
     "function\\s+\\w*(?:[Ww]acc|WACC|[Bb]eta)\\w*\\s*\\("
    ],
    "sites": [
     {
-     "file": "src/value/tanuki_valuation/beta_fetcher.py",
-     "line": 110,
-     "text": "def calc_capped_beta(raw_beta: float, ticker: str) -> tuple[float, str]:"
+     "file": "src/value/tanuki_valuation/calculator/wacc.py",
+     "line": 32,
+     "text": "SECTOR_DEFAULT_BETA: Dict[str, float] = {"
     },
     {
      "file": "src/value/tanuki_valuation/calculator/wacc.py",
-     "line": 47,
-     "text": "def get_default_beta(sector: Optional[str]) -> float:"
+     "line": 55,
+     "text": "BETA_FLOOR = 0.3      # beta_config.json へ書くときのクリップ（beta_fetcher.calc_capped_beta）"
     },
     {
      "file": "src/value/tanuki_valuation/calculator/wacc.py",
-     "line": 54,
+     "line": 56,
+     "text": "BETA_CAP = 2.5"
+    },
+    {
+     "file": "src/value/tanuki_valuation/calculator/wacc.py",
+     "line": 57,
+     "text": "YF_BETA_MIN = 0.1     # override が無い銘柄で yfinance のβを採る範囲（resolve_beta）"
+    },
+    {
+     "file": "src/value/tanuki_valuation/calculator/wacc.py",
+     "line": 58,
+     "text": "YF_BETA_MAX = 3.0"
+    },
+    {
+     "file": "src/value/tanuki_valuation/calculator/wacc.py",
+     "line": 61,
+     "text": "def resolve_beta(yf_beta: Optional[float], sector: Optional[str]) -> Tuple[float, str]:"
+    },
+    {
+     "file": "src/value/tanuki_valuation/calculator/wacc.py",
+     "line": 72,
      "text": "def calculate_wacc("
-    },
-    {
-     "file": "src/value/tanuki_valuation/data_fetcher.py",
-     "line": 1184,
-     "text": "def _determine_beta("
     }
    ],
    "files": [
-    "src/value/tanuki_valuation/beta_fetcher.py",
-    "src/value/tanuki_valuation/calculator/wacc.py",
-    "src/value/tanuki_valuation/data_fetcher.py"
+    "src/value/tanuki_valuation/calculator/wacc.py"
    ],
    "in_layer": false,
-   "duplicated": true
+   "duplicated": false
   },
   {
    "id": "fcf_fallback",
-   "name": "FCFの基準の選び方・推定のフォールバック",
+   "name": "FCFの平均の取り方（採用した系列の平均）",
    "patterns": [
-    "def\\s+_?\\w*(?:fcf_base|select_fcf_source|estimate_fcf|fcf_fallback|fcf_2yr_avg|fcf_5yr_avg)\\w*\\s*\\("
+    "def\\s+_?get_fcf_5yr_avg\\s*\\(",
+    "\\bfcf_avg\\s*=\\s*float\\(\\s*mean\\("
    ],
    "sites": [
     {
-     "file": "src/value/tanuki_valuation/calculator/adjustments.py",
-     "line": 199,
-     "text": "def determine_fcf_base("
-    },
-    {
      "file": "src/value/tanuki_valuation/data_fetcher.py",
-     "line": 115,
-     "text": "def _select_fcf_source("
-    },
-    {
-     "file": "src/value/tanuki_valuation/data_fetcher.py",
-     "line": 1168,
-     "text": "def _calc_fcf_2yr_avg(self, fcf_list: list) -> float:"
+     "line": 667,
+     "text": "fcf_avg = float(mean(fcf_list)) if fcf_list else 0.0     # 採用した系列の平均（年次でもTTMでも同じ1本）"
     }
    ],
    "files": [
-    "src/value/tanuki_valuation/calculator/adjustments.py",
     "src/value/tanuki_valuation/data_fetcher.py"
    ],
    "in_layer": false,
-   "duplicated": true
+   "duplicated": false
   },
   {
    "id": "eps_shares_basis",

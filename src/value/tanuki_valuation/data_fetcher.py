@@ -109,7 +109,7 @@ def _multiples_current(ticker, price, yf_market_cap=None):
 # セクター別デフォルトβ
 # セクター別デフォルトβの表は calculator/wacc.py の1つだけ（[[DUPLICATE-RULES-ZERO-EPIC-1]] 規則8、2026-12-02。
 # 以前は data_fetcher.py にも別の値の表があった。監視の全銘柄が beta_config.json の override を持つので、どちらの表にも今は届かない）
-from calculator.wacc import SECTOR_DEFAULT_BETA, get_default_beta  # noqa: E402
+from calculator.wacc import SECTOR_DEFAULT_BETA, get_default_beta, resolve_beta  # noqa: E402
 
 
 def _select_fcf_source(
@@ -616,10 +616,7 @@ class TanukiDataFetcher:
             try:
                 fcf_list, annual_fcf_dates = self.sec_reader.get_fcf_list_with_dates(ticker, years=5)
                 print(f"   [{ticker}] SEC FCF list: {len(fcf_list)}年分")
-                # [[DUPLICATE-RULES-ZERO-EPIC-1]] 規則9（2026-12-02）: 平均は採用する系列の平均の1本（以前は reader.get_fcf_5yr_avg を
-                # 先に呼び、TTM系列を採ると下で上書きしていた。年次の経路の2銘柄で両者は完全一致を確認済み）
-                fcf_avg = float(mean(fcf_list)) if fcf_list else 0.0
-                print(f"   [{ticker}] SEC FCF 5yr avg: ${fcf_avg:,.0f}")
+                # [[DUPLICATE-RULES-ZERO-EPIC-1]] 規則9: 平均は採用する系列の平均の1本。下の系列の選び（年次→TTM）の後に1回だけ出す
 
                 # [[FCF-CONVRATE-LOWER-DIVERGENCE-1]]ボトムアップFCF移行
                 # （2026-09-17）: CapEx・SBC・OCF・D&Aを個別系列として取得する
@@ -667,9 +664,9 @@ class TanukiDataFetcher:
         ttm_fcf_dates = ttm_reader.get_fcf_dates()
         fcf_list, _use_ttm_fcf = _select_fcf_source(fcf_list, fcf_series)
         fcf_dates = _select_fcf_dates(_use_ttm_fcf, annual_fcf_dates, ttm_fcf_dates)
+        fcf_avg = float(mean(fcf_list)) if fcf_list else 0.0     # 採用した系列の平均（年次でもTTMでも同じ1本）
 
         if _use_ttm_fcf:
-            fcf_avg = float(mean(fcf_list))
             fcf_source = "ttm_series"
             fcf_ttm_end = ttm_reader.get_ttm_end()
             fcf_ttm_periods = ttm_reader.get_periods()
@@ -1192,7 +1189,7 @@ class TanukiDataFetcher:
 
         優先順位:
         1. beta_config.json の overrides（Koichi意図β）
-        2. yfinanceのβ（0.1〜3.0の範囲内）
+        2. yfinanceのβ（wacc.YF_BETA_MIN〜MAX＝0.1〜3.0の範囲内）
         3. セクター別デフォルトβ
         4. 全体デフォルト（1.0）
 
@@ -1218,20 +1215,16 @@ class TanukiDataFetcher:
                 print(f"   [{ticker}]   理由: {reason}")
             return beta_val, f"beta_config({sector_label})"
 
-        # ── 2. yfinanceのβ（有効範囲: 0.1〜3.0） ──
-        if yf_beta is not None and 0.1 <= yf_beta <= 3.0:
-            return float(yf_beta), "yfinance"
-
-        # ── 3. セクター別デフォルト ──
-        sector_beta = SECTOR_DEFAULT_BETA.get(sector)
-        if sector_beta:
-            print(f"   [{ticker}] → セクターデフォルトβ採用: {sector} = {sector_beta}")
-            return float(sector_beta), f"sector_{sector}"
-
-        # ── 4. 全体デフォルト（wacc.py の get_default_beta が表に無いセクターに返す値） ──
-        default_beta = get_default_beta(None)
-        print(f"   [{ticker}] → デフォルトβ採用: {default_beta}")
-        return float(default_beta), "default"
+        # ── 2〜4. yfinanceのβ（範囲は wacc.YF_BETA_MIN〜MAX）・セクター別デフォルト・全体デフォルト ──
+        # 決め方は calculator/wacc.py::resolve_beta の1か所（[[DUPLICATE-RULES-ZERO-EPIC-1]] 規則8）
+        beta_val, kind = resolve_beta(yf_beta, sector)
+        if kind == "yfinance":
+            return beta_val, "yfinance"
+        if kind == "sector":
+            print(f"   [{ticker}] → セクターデフォルトβ採用: {sector} = {beta_val}")
+            return beta_val, f"sector_{sector}"
+        print(f"   [{ticker}] → デフォルトβ採用: {beta_val}")
+        return beta_val, "default"
     
     def _determine_diluted_shares(
         self, 
