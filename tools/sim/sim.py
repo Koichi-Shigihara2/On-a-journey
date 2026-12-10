@@ -153,6 +153,39 @@ def cmd_chain(name: str, root: str, hooks: List[str]) -> str:
     return base
 
 
+def cmd_eps(name: str, root: str, published: bool) -> str:
+    """EPS ANALYZER の TTM の前後。--published: 今の公開のデータ（前）をそのまま写す。
+    指定なし: 公開の quarterly.json から、今のコード（pipeline.build_ttm_results・Layer3 の開始日）で ttm.json を作る（後）。
+    どちらも {root}/{name}/eps/{T}/{quarterly,ttm}.json に書く（method_change_scope の写し）"""
+    base = os.path.join(root, name, "eps")
+    src = os.path.join(REPO, "docs", "value-monitor", "adjusted_eps_analyzer", "data")
+    if not published:
+        safe_environment()
+        sys.path.insert(0, REPO)
+        import src.value.adjusted_eps_analyzer.pipeline as P
+    n = 0
+    sys.path.insert(0, os.path.join(REPO, "common", "sec_data"))
+    from tickers import get_eps_tickers   # ルートのフォルダを listdir で走査しない（tests/test_no_direct_ticker_access.py）
+    for t in sorted(get_eps_tickers()):
+        qp = os.path.join(src, t, "quarterly.json")
+        if not os.path.isfile(qp):
+            continue
+        os.makedirs(os.path.join(base, t), exist_ok=True)
+        shutil.copyfile(qp, os.path.join(base, t, "quarterly.json"))
+        if published:
+            tp = os.path.join(src, t, "ttm.json")
+            if os.path.isfile(tp):
+                shutil.copyfile(tp, os.path.join(base, t, "ttm.json"))
+        else:
+            with open(qp, encoding="utf-8") as f:
+                quarters = json.load(f).get("quarters", [])
+            with open(os.path.join(base, t, "ttm.json"), "w", encoding="utf-8") as f:
+                json.dump({"ticker": t, "ttm": P.build_ttm_results(quarters, P.layer3_quarter_starts(t))}, f, ensure_ascii=False)
+        n += 1
+    print(f"done {name} eps: {n}銘柄 → {base}")
+    return base
+
+
 # ───────── 比べる ─────────
 def _latest(root: str, name: str, ticker: str) -> Optional[dict]:
     base = os.path.join(root, name)
@@ -229,6 +262,9 @@ def cmd_scope(change_id: str, root: str, before: str, after: str, write: bool) -
         for t in _tickers(root, name):
             shutil.copyfile(os.path.join(root, name, "tanuki2" if os.path.isdir(os.path.join(root, name, "tanuki2")) else "tanuki", t, "latest.json"),
                             os.path.join(d, f"{t}.json"))
+        esrc = os.path.join(root, name, "eps")           # EPS の quarterly.json・ttm.json（`sim.py eps` で作る）
+        if os.path.isdir(esrc):
+            shutil.copytree(esrc, os.path.join(os.path.dirname(d), "eps"))
         hsrc = os.path.join(root, name, "hypecore")      # HypeCore は全期間の月次を比べる（method_change_scope.load_snapshot）
         if os.path.isdir(hsrc):
             shutil.copytree(hsrc, os.path.join(os.path.dirname(d), "hypecore"))
@@ -248,6 +284,8 @@ def main(argv: Optional[List[str]] = None) -> int:
         s.add_argument("name")
         s.add_argument("--root", default=DEFAULT_ROOT)
         s.add_argument("--hook", action="append", default=[])
+    s = sub.add_parser("eps")
+    s.add_argument("name"); s.add_argument("--root", default=DEFAULT_ROOT); s.add_argument("--published", action="store_true")
     s = sub.add_parser("compare")
     s.add_argument("before"); s.add_argument("after")
     s.add_argument("--root", default=DEFAULT_ROOT); s.add_argument("--top", type=int, default=25)
@@ -259,6 +297,8 @@ def main(argv: Optional[List[str]] = None) -> int:
         cmd_run(a.name, a.root, a.hook)
     elif a.cmd == "chain":
         cmd_chain(a.name, a.root, a.hook)
+    elif a.cmd == "eps":
+        cmd_eps(a.name, a.root, a.published)
     elif a.cmd == "compare":
         cmd_compare(a.root, a.before, a.after, a.top)
     else:

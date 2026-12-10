@@ -9,14 +9,14 @@
 
 **件数**: 出力 5（ファイル 4・人が見るもの 1）／読み手0件 0／テストだけ 0／1件 0／2件以上 4／規則の二重 1（検出式 11種のうち。EPSのファイルを含むもの 0）
 
-**画面の項目**: 画面が読むキー 113（この段階の書き手あり 104・ほかの書き手あり 5・画面の中で作る値 1・**書き手なし 3**）／書き手があるのに誰も読まないキー **2**（今の書き手のコードに無いキー 0 は数えない）
+**画面の項目**: 画面が読むキー 115（この段階の書き手あり 106・ほかの書き手あり 5・画面の中で作る値 1・**書き手なし 3**）／書き手があるのに誰も読まないキー **2**（今の書き手のコードに無いキー 0 は数えない）
 
-**止める条件**（1割）: 書き手が外にもある・書き手のパスを決めきれない 0＋0件（0.0%）、読み方を決めきれない読み込み 0件＋ファイル名で当たった行 1件／解決できた読み込み 12件＋ファイル名で当たった行 19件（3.1%）→ 当たらない
+**止める条件**（1割）: 書き手が外にもある・書き手のパスを決めきれない 0＋0件（0.0%）、読み方を決めきれない読み込み 0件＋ファイル名で当たった行 1件／解決できた読み込み 13件＋ファイル名で当たった行 21件（2.9%）→ 当たらない
 
 読み手の照合（2026-10-21から）: ファイル名で当たった行は、その行のパスを組み立て（os.path.join・f文字列・Path の /・モジュールの定数・JS の + と定数・ワークフローの代入）までたどって解決し、出力のパスの型と全体で照合する。同じ名前の別のフォルダのファイルを読む行・ファイル名を比べるだけの行は読み手にしない。ワークフローの cp・rsync で写したファイルを読む行は、元の出力の読み手とする
 
 フォルダを決めきれない行（ファイル名で当たった行）:
-- `scripts/method_change_scope.py` 行 187（`docs/value-monitor/adjusted_eps_analyzer/data/{T}/quarterly.json`）: `p = os.path.join(SOURCES["eps"], t, "quarterly.json")`
+- `scripts/method_change_scope.py` 行 196（`docs/value-monitor/adjusted_eps_analyzer/data/{T}/quarterly.json`）: `for fn in ("quarterly.json", "ttm.json"):`
 
 ## 消したもの（段階2、2026-10-21）
 
@@ -30,8 +30,8 @@
 |---|---|---|---|---|---|---|---|---|
 | 2件以上 | `docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>（1ファイル） | 全銘柄の一覧（銘柄ごとの最新期のGAAP EPS・調整後EPS・差・前年比・健全性）と実行の結果（run_status）。EPSの画面の一覧・TANUKI VALUATIONの調整後EPSが読む | `pipeline.py:run` | 8・テスト7 | common/ticker-links.js（直接）<br>portfolio/index.html（経由）<br>portfolio/tail/detail.html（経由）<br>portfolio/tail/index.html（経由）<br>value-monitor/adjusted_eps_analyzer/index.html（直接）<br>value-monitor/adjusted_eps_analyzer/stock.html（直接）<br>value-monitor/adjusted_eps_analyzer/tickers.html（直接）<br>value-monitor/hypecore/detail.html（経由）<br>value-monitor/stonks-silo/index.html（経由）<br>value-monitor/tanuki_score/index.html（直接）<br>value-monitor/tanuki_valuation/index.html（経由）<br>value-monitor/tanuki_valuation/stock.html（経由） | 効く: 理論株価・判定（TANUKI VALUATION）・EPSの画面 | — | 残す（2026-10-21） |
 | 2件以上 | `docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json`<br>（82ファイル） | 銘柄ごとの年次の調整後EPS（年ごとの調整項目）。TANUKI VALUATIONのFCFの外れ値の判定が、一過性の費用の突合に読む（calculator/adjustments.py） | `pipeline.py:process_one_ticker` | 3・テスト7 | portfolio/index.html（経由）<br>portfolio/tail/detail.html（経由）<br>portfolio/tail/index.html（経由）<br>value-monitor/adjusted_eps_analyzer/index.html（経由）<br>value-monitor/adjusted_eps_analyzer/stock.html（経由）<br>value-monitor/hypecore/detail.html（経由）<br>value-monitor/stonks-silo/index.html（経由）<br>value-monitor/tanuki_score/index.html（経由）<br>value-monitor/tanuki_valuation/index.html（経由）<br>value-monitor/tanuki_valuation/stock.html（経由） | 効く: 理論株価・判定（TANUKI VALUATION） | AS-IS-020・AS-IS-021 | 残す（2026-10-21） |
-| 2件以上 | `docs/value-monitor/adjusted_eps_analyzer/data/{T}/quarterly.json`<br>（82ファイル） | 銘柄ごとの四半期の調整後EPS（調整項目・税の調整・AIの分析・特記）と経営者実行力の指標（execution_metrics）。EPSの個別ページ・TANUKI VALUATIONの調整後PERが読む | `pipeline.py:process_one_ticker` | 8・テスト12 | portfolio/index.html（経由）<br>portfolio/tail/detail.html（経由）<br>portfolio/tail/index.html（経由）<br>value-monitor/adjusted_eps_analyzer/index.html（経由）<br>value-monitor/adjusted_eps_analyzer/stock.html（直接）<br>value-monitor/hypecore/detail.html（経由）<br>value-monitor/stonks-silo/index.html（直接）<br>value-monitor/tanuki_score/index.html（経由）<br>value-monitor/tanuki_valuation/index.html（経由）<br>value-monitor/tanuki_valuation/stock.html（経由） | 効く: 理論株価・判定（TANUKI VALUATION）・EPSの画面 | AS-IS-181・AS-IS-265 | 残す（2026-10-21） |
-| 2件以上 | `docs/value-monitor/adjusted_eps_analyzer/data/{T}/ttm.json`<br>（82ファイル） | 銘柄ごとの直近4四半期の合計（TTM）の純利益・調整後純利益・EPSの時系列。EPSの個別ページが読む | `pipeline.py:process_one_ticker` | 2 | portfolio/index.html（経由）<br>portfolio/tail/detail.html（経由）<br>portfolio/tail/index.html（経由）<br>value-monitor/adjusted_eps_analyzer/index.html（経由）<br>value-monitor/adjusted_eps_analyzer/stock.html（直接）<br>value-monitor/hypecore/detail.html（経由）<br>value-monitor/stonks-silo/index.html（経由）<br>value-monitor/tanuki_score/index.html（経由）<br>value-monitor/tanuki_valuation/index.html（経由）<br>value-monitor/tanuki_valuation/stock.html（経由） | 効く: 理論株価・判定（TANUKI VALUATION）・EPSの画面 | AS-IS-033 | 残す（2026-10-21） |
+| 2件以上 | `docs/value-monitor/adjusted_eps_analyzer/data/{T}/quarterly.json`<br>（82ファイル） | 銘柄ごとの四半期の調整後EPS（調整項目・税の調整・AIの分析・特記）と経営者実行力の指標（execution_metrics）。EPSの個別ページ・TANUKI VALUATIONの調整後PERが読む | `pipeline.py:process_one_ticker` | 9・テスト12 | portfolio/index.html（経由）<br>portfolio/tail/detail.html（経由）<br>portfolio/tail/index.html（経由）<br>value-monitor/adjusted_eps_analyzer/index.html（経由）<br>value-monitor/adjusted_eps_analyzer/stock.html（直接）<br>value-monitor/hypecore/detail.html（経由）<br>value-monitor/stonks-silo/index.html（直接）<br>value-monitor/tanuki_score/index.html（経由）<br>value-monitor/tanuki_valuation/index.html（経由）<br>value-monitor/tanuki_valuation/stock.html（経由） | 効く: 理論株価・判定（TANUKI VALUATION）・EPSの画面 | AS-IS-181・AS-IS-265 | 残す（2026-10-21） |
+| 2件以上 | `docs/value-monitor/adjusted_eps_analyzer/data/{T}/ttm.json`<br>（82ファイル） | 銘柄ごとの直近4四半期の合計（TTM）の純利益・調整後純利益・EPSの時系列。EPSの個別ページが読む | `pipeline.py:process_one_ticker` | 3 | portfolio/index.html（経由）<br>portfolio/tail/detail.html（経由）<br>portfolio/tail/index.html（経由）<br>value-monitor/adjusted_eps_analyzer/index.html（経由）<br>value-monitor/adjusted_eps_analyzer/stock.html（直接）<br>value-monitor/hypecore/detail.html（経由）<br>value-monitor/stonks-silo/index.html（経由）<br>value-monitor/tanuki_score/index.html（経由）<br>value-monitor/tanuki_valuation/index.html（経由）<br>value-monitor/tanuki_valuation/stock.html（経由） | 効く: 理論株価・判定（TANUKI VALUATION）・EPSの画面 | AS-IS-033 | 残す（2026-10-21） |
 
 ### 人が見るもの（Step Summary・Discord）
 
@@ -45,7 +45,7 @@
 - 起動元: .github/workflows/Adjusted_Eps_Analyzer_update.yml
 - 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `last_updated`(5)・`run_status`(3)・`tickers`(12)
 - Python・保存済みファイル: `common/system_health.py` 行 207・353・407・1391・1500（経由 `common/system_health.py::_check_i`）
-- Python・保存済みファイル: `src/value/adjusted_eps_analyzer/pipeline.py` 行 509・903・907
+- Python・保存済みファイル: `src/value/adjusted_eps_analyzer/pipeline.py` 行 522・916・920
 - Python・保存済みファイル: `src/value/tanuki_valuation/pipeline.py` 行 512・607・612・854・1039・1124・1185・1248・1459・1667・3195（経由 `src/value/tanuki_valuation/pipeline.py::TanukiValuationPipeline._load_eps_map`）
 - JS・HTML・保存済みファイル: `docs/common/ticker-links.js` 行 31
 - JS・HTML・保存済みファイル: `docs/value-monitor/adjusted_eps_analyzer/index.html` 行 233
@@ -95,13 +95,14 @@
 
 ### `docs/value-monitor/adjusted_eps_analyzer/data/{T}/quarterly.json`（2件以上）
 - 起動元: .github/workflows/Adjusted_Eps_Analyzer_update.yml
-- 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `execution_metrics`(1)・`last_updated`(2)・`quarters`(8)・`ticker`(13)
+- 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `execution_metrics`(1)・`last_updated`(2)・`quarters`(9)・`ticker`(14)
 - Python・保存済みファイル: `common/sec_data/audit.py` 行 126・130・227・382・491（経由 `common/sec_data/audit.py::audit_ticker`）
 - Python・保存済みファイル: `common/sec_data/report_consistency_check.py` 行 1285・1333・2459・2463・2963・2995・3029・3466・3708・3752（経由 `common/sec_data/report_consistency_check.py::_read_eps_quarterly`）
 - Python・保存済みファイル: `common/system_health.py` 行 89・1383（経由 `common/sec_data/audit.py::audit_ticker`）
 - Python・保存済みファイル: `src/value/tanuki_valuation/calculator/adjustments.py` 行 1050・1054・1147（経由 `src/value/tanuki_valuation/calculator/adjustments.py::_load_eps_quarterly`）
 - Python・保存済みファイル: `src/value/tanuki_valuation/core_calculator.py` 行 255・982・1039・1043・1074（経由 `src/value/tanuki_valuation/calculator/adjustments.py::_load_eps_quarterly`、`src/value/tanuki_valuation/core_calculator.py::_calc_adjusted_per`）
 - Python・保存済みファイル: `src/value/tanuki_valuation/pipeline.py` 行 476・512・1102・1173・1197・1459・1677・1681・2812・2815・4026（経由 `src/value/tanuki_valuation/core_calculator.py::_calc_adjusted_per`、`src/value/tanuki_valuation/pipeline.py::TanukiValuationPipeline._generate_report`）
+- Python・保存済みファイル: `tools/sim/sim.py` 行 168・178・299・308（経由 `tools/sim/sim.py::cmd_eps`）
 - JS・HTML・保存済みファイル: `docs/value-monitor/adjusted_eps_analyzer/stock.html` 行 617
 - JS・HTML・保存済みファイル: `docs/value-monitor/stonks-silo/index.html` 行 663
 - テスト・その場で計算: `tests/test_eps_sector_classifier_master.py` 行 31・43・45・50（経由 `src/value/adjusted_eps_analyzer/sector_classifier_v2.py::SectorClassifierV2`）
@@ -129,8 +130,9 @@
 
 ### `docs/value-monitor/adjusted_eps_analyzer/data/{T}/ttm.json`（2件以上）
 - 起動元: .github/workflows/Adjusted_Eps_Analyzer_update.yml
-- 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `last_updated`(1)・`ticker`(3)・`ttm`(2)
+- 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `last_updated`(1)・`ticker`(4)・`ttm`(3)
 - Python・保存済みファイル: `src/value/tanuki_valuation/pipeline.py` 行 512・1436・1440・4026（経由 `src/value/tanuki_valuation/pipeline.py::TanukiValuationPipeline._save_result`）
+- Python・保存済みファイル: `tools/sim/sim.py` 行 174・299・308（経由 `tools/sim/sim.py::cmd_eps`）
 - JS・HTML・保存済みファイル: `docs/value-monitor/adjusted_eps_analyzer/stock.html` 行 633
 - テスト・その場で計算: `tests/test_eps_sector_classifier_master.py` 行 31・43・45・50（経由 `src/value/adjusted_eps_analyzer/sector_classifier_v2.py::SectorClassifierV2`）
 - テスト・その場で計算: `tests/test_split_history_adjustments.py` 行 41・52（経由 `src/value/adjusted_eps_analyzer/pipeline.py::load_split_history`）
@@ -165,7 +167,7 @@
 
 なし
 
-### `docs/value-monitor/adjusted_eps_analyzer/index.html`（23項目）
+### `docs/value-monitor/adjusted_eps_analyzer/index.html`（24項目）
 
 | 項目（画面の言葉、推定） | 元のキー | 書き手 | 行 | 投資判断に使っているか（残す／消す） |
 |---|---|---|---|---|
@@ -188,49 +190,50 @@
 | — | `stale_limit_days` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 190・191・194 | 残す（2026-10-21） |
 | — | `table_to_sheet` | 書き手なし | 461 | 残す（2026-10-21） |
 | — | `tanuki` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 242 | 残す（2026-10-21） |
+| — | `text` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 421 | 残す（2026-10-21） |
 | ⚠️ 過大評価注意 — 調整でGAAPより悪く見せている可能性 | `ticker` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 244・279・280・292 | 残す（2026-10-21） |
 | データが見つかりません | `tickers` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 236 | 残す（2026-10-21） |
 | — | `upside_percent` | ほかの書き手あり<br>`docs/value-monitor/tanuki_valuation/data/AAPL/latest.json`<br>`docs/value-monitor/tanuki_valuation/data/ABBV/latest.json` | 247 | 残す（2026-10-21） |
 | YoY成長 | `yoy_growth` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 206・330・330・380 | 残す（2026-10-21） |
 
-### `docs/value-monitor/adjusted_eps_analyzer/stock.html`（89項目）
+### `docs/value-monitor/adjusted_eps_analyzer/stock.html`（90項目）
 
 | 項目（画面の言葉、推定） | 元のキー | 書き手 | 行 | 投資判断に使っているか（残す／消す） |
 |---|---|---|---|---|
 | — | `adjusted_eps` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 1091・1092・1092・1092 | 残す（2026-10-21） |
-| — | `adjusted_net_income` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 1317 | 残す（2026-10-21） |
-| 項目 | `adjustments` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 1315・1434・1434・1439 | 残す（2026-10-21） |
-| — | `ai_analysis` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 1013・1441・1441・1441 | 残す（2026-10-21） |
-| 調整なし | `comment` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 1194 | 残す（2026-10-21） |
+| — | `adjusted_net_income` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 1326 | 残す（2026-10-21） |
+| 項目 | `adjustments` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 1324・1443・1443・1448 | 残す（2026-10-21） |
+| — | `ai_analysis` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 1013・1450・1450・1450 | 残す（2026-10-21） |
+| 調整なし | `comment` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 1203 | 残す（2026-10-21） |
 | — | `company_reported` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 812 | 残す（2026-10-21） |
 | — | `components` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 960 | 残す（2026-10-21） |
 | — | `computed` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 820 | 残す（2026-10-21） |
-| 引用ソース: | `confidence` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 1198・1198・1444・1444 | 残す（2026-10-21） |
+| 引用ソース: | `confidence` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 1207・1207・1453・1453 | 残す（2026-10-21） |
 | — | `current` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 762 | 残す（2026-10-21） |
 | >出典: ${co.source \|\| | `definition` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 835 | 残す（2026-10-21） |
 | — | `diff` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 821 | 残す（2026-10-21） |
-| — | `diluted_shares_used` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 1318 | 残す（2026-10-21） |
+| — | `diluted_shares_used` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 1327 | 残す（2026-10-21） |
 | — | `end` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 843・867 | 残す（2026-10-21） |
-| — | `eps` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 1238 | 残す（2026-10-21） |
-| — | `eps_diff_pct` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 1106 | 残す（2026-10-21） |
-| — | `eps_discrepancy` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 1101 | 残す（2026-10-21） |
+| — | `eps` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 1247 | 残す（2026-10-21） |
+| — | `eps_diff_pct` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 1115 | 残す（2026-10-21） |
+| — | `eps_discrepancy` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 1110 | 残す（2026-10-21） |
 | — | `error` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 672 | 残す（2026-10-21） |
 | — | `excluded_from_percentile` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 857 | 残す（2026-10-21） |
 | — | `execution_metrics` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 669 | 残す（2026-10-21） |
-| — | `extracted_from` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 1455 | 残す（2026-10-21） |
+| — | `extracted_from` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 1464 | 残す（2026-10-21） |
 | — | `filing_date` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 983・1034・1066・1075 | 残す（2026-10-21） |
 | ・ | `filled_components` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 928 | 残す（2026-10-21） |
 | — | `filled_from_annual` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 854・927 | 残す（2026-10-21） |
-| — | `fiscal_year` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 1218・1219 | 残す（2026-10-21） |
-| XBRL計算EPS: | `gaap_eps` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 1109・1120・1133・1159 | 残す（2026-10-21） |
-| — | `gaap_net_income` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 1314 | 残す（2026-10-21） |
+| — | `fiscal_year` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 1227・1228 | 残す（2026-10-21） |
+| XBRL計算EPS: | `gaap_eps` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 1118・1129・1142・1168 | 残す（2026-10-21） |
+| — | `gaap_net_income` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 1323 | 残す（2026-10-21） |
 | — | `guidance` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 822 | 残す（2026-10-21） |
-| 調整なし | `health` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 1191 | 残す（2026-10-21） |
+| 調整なし | `health` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 1200 | 残す（2026-10-21） |
 | 長期目標 <span style= | `high` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 829 | 残す（2026-10-21） |
 | — | `history` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 765 | 残す（2026-10-21） |
-| — | `item` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 1205・1443・1443 | 残す（2026-10-21） |
-| — | `item_id` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 1335・1443 | 残す（2026-10-21） |
-| — | `item_name` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 1335・1443・1452 | 残す（2026-10-21） |
+| — | `item` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 1214・1452・1452 | 残す（2026-10-21） |
+| — | `item_id` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 1344・1452 | 残す（2026-10-21） |
+| — | `item_name` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 1344・1452・1461 | 残す（2026-10-21） |
 | — | `label` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 908 | 残す（2026-10-21） |
 | （登録済みの最新 ${co.last_registered_quarter_en | `last_registered_quarter_end` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 825 | 残す（2026-10-21） |
 | — | `last_updated` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 653 | 残す（2026-10-21） |
@@ -241,26 +244,27 @@
 | 算出不可 | `missing_components` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 771・771・772 | 残す（2026-10-21） |
 | 。無形資産を0と仮定した期は除外 | `n_excluded_assumed_zero` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 808・808 | 残す（2026-10-21） |
 | 比較できる四半期が期（8期以上で判定） | `n_quarters` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 801・807 | 残す（2026-10-21） |
-| — | `net_adjustment_total` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 1316 | 残す（2026-10-21） |
-| — | `net_amount` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 1333・1453 | 残す（2026-10-21） |
+| — | `net_adjustment_total` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 1325 | 残す（2026-10-21） |
+| — | `net_amount` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 1342・1462 | 残す（2026-10-21） |
 | 純利益（普通株主帰属のタグなし） | `net_income_source` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 787 | 残す（2026-10-21） |
 | — | `next_earnings_date` | ほかの書き手あり<br>`docs/value-monitor/tanuki_valuation/data/AAPL/latest.json`<br>`docs/value-monitor/tanuki_valuation/data/ABBV/latest.json` | 951 | 残す（2026-10-21） |
 | ・ | `notes` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 774 | 残す（2026-10-21） |
-| — | `official_eps` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 1105 | 残す（2026-10-21） |
+| — | `official_eps` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 1114 | 残す（2026-10-21） |
 | — | `per_adjusted_ttm` | ほかの書き手あり<br>`docs/value-monitor/tanuki_valuation/data/AAPL/latest.json`<br>`docs/value-monitor/tanuki_valuation/data/ABBV/latest.json` | 962 | 残す（2026-10-21） |
 | — | `per_gaap_ttm_sec` | ほかの書き手あり<br>`docs/value-monitor/tanuki_valuation/data/AAPL/latest.json`<br>`docs/value-monitor/tanuki_valuation/data/ABBV/latest.json` | 961 | 残す（2026-10-21） |
 | — | `percentile` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 762 | 残す（2026-10-21） |
-| ガイダンス（）<span style= | `period` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 828・1022・1235・1510 | 残す（2026-10-21） |
-| 期末: | `period_end` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 720・720・1222・1222 | 残す（2026-10-21） |
+| ガイダンス（）<span style= | `period` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 828・1022・1244・1519 | 残す（2026-10-21） |
+| 期末: | `period_end` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 720・720・1096・1231 | 残す（2026-10-21） |
 | 末と末の平均 | `prev_quarter_end` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 790 | 残す（2026-10-21） |
 | 。参考（TTM）（自社比の目安はこちらで比較） | `price` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 794 | 残す（2026-10-21） |
 | 。参考（TTM）（自社比の目安はこちらで比較） | `price_date` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 794 | 残す（2026-10-21） |
 | — | `prior_4q_avg_yoy` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 691 | 残す（2026-10-21） |
 | 。参考（TTM）（自社比の目安はこちらで比較） | `ptbv` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 766・769・792・792 | 残す（2026-10-21） |
-| — | `quarter` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 1218・1219 | 残す（2026-10-21） |
+| — | `q` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 1102・1103・1103 | 残す（2026-10-21） |
+| — | `quarter` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 1227・1228 | 残す（2026-10-21） |
 | （直近の四半期: ） | `quarter_end` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 777・777・789・790 | 残す（2026-10-21） |
 | — | `quarters` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 625・626・626・655 | 残す（2026-10-21） |
-| — | `raw` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 1388 | 残す（2026-10-21） |
+| — | `raw` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 1397 | 残す（2026-10-21） |
 | 算出不可 | `reason` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 687・702・704・717 | 残す（2026-10-21） |
 | — | `recent_4q_avg_yoy` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 691 | 残す（2026-10-21） |
 | — | `revenue_growth_acceleration` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 684 | 残す（2026-10-21） |
@@ -272,16 +276,16 @@
 | 直近4年中3年以上で算出不能（営業赤字等） | `sbc_ratio` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 714 | 残す（2026-10-21） |
 | 。参考（TTM）（自社比の目安はこちらで比較） | `shares_quarter_end` | ほかの書き手あり<br>`docs/common/sec_data/rotce/AAPL.json`<br>`docs/common/sec_data/rotce/ALAB.json` | 794 | 残す（2026-10-21） |
 | — | `signal` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 797・798 | 残す（2026-10-21） |
-| — | `snippet` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 1206 | 残す（2026-10-21） |
+| — | `snippet` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 1215 | 残す（2026-10-21） |
 | >出典: ${co.source \|\| | `source` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 835 | 残す（2026-10-21） |
-| 引用ソース: | `sources` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 1195・1195・1197・1441 | 残す（2026-10-21） |
-| — | `special_flags` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 627・627・1100・1100 | 残す（2026-10-21） |
-| — | `special_notes` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 1101・1101・1140・1140 | 残す（2026-10-21） |
+| 引用ソース: | `sources` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 1204・1204・1206・1450 | 残す（2026-10-21） |
+| — | `special_flags` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 627・627・1109・1109 | 残す（2026-10-21） |
+| — | `special_notes` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 1110・1110・1149・1149 | 残す（2026-10-21） |
 | — | `tanuki` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 641 | 残す（2026-10-21） |
 | — | `ticker` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 597 | 残す（2026-10-21） |
 | — | `tickers` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 597 | 残す（2026-10-21） |
-| — | `ttm` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 1020・1020・1021・1501 | 残す（2026-10-21） |
-| — | `upc_prereorg_zero_profit` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 1140・1420 | 残す（2026-10-21） |
+| — | `ttm` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 1020・1020・1021・1510 | 残す（2026-10-21） |
+| — | `upc_prereorg_zero_profit` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 1149・1429 | 残す（2026-10-21） |
 | ガイダンス（）<span style= | `value` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 588・609・687・688 | 残す（2026-10-21） |
 | — | `values` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 817・867 | 残す（2026-10-21） |
 | （ROIC、WACC=10%基準） | `year` | この段階の書き手あり<br>`docs/value-monitor/adjusted_eps_analyzer/data/summary.json`<br>`docs/value-monitor/adjusted_eps_analyzer/data/{T}/annual.json` | 707 | 残す（2026-10-21） |
@@ -302,7 +306,7 @@ HTMLの`<!-- 見出し -->`の行で区切った区画ごとに、画面が読�
 | 区画 | 元のキー（書き手の有無） | 投資判断に使っているか |
 |---|---|---|
 | （ページの先頭） | `company_name`（この段階の書き手あり）<br>`deviation_rate`（画面の中で作る値）<br>`eps_ratio`（この段階の書き手あり）<br>`gaap_to_adj_positive`（この段階の書き手あり）<br>`last_updated`（この段階の書き手あり）<br>`tanuki`（この段階の書き手あり）<br>`ticker`（この段階の書き手あり）<br>`tickers`（この段階の書き手あり）<br>`upside_percent`（ほかの書き手あり）<br>`yoy_growth`（この段階の書き手あり） | 残す（2026-10-21、Koichiさんの判断: 一覧の表） |
-| （JSで作る要素 #main-table） | `adjusted_eps`（この段階の書き手あり）<br>`book_append_sheet`（書き手なし）<br>`book_new`（書き手なし）<br>`company_name`（この段階の書き手あり）<br>`days`（この段階の書き手あり）<br>`deviation_rate`（画面の中で作る値）<br>`eps_diff`（この段階の書き手あり）<br>`eps_ratio`（この段階の書き手あり）<br>`gaap_eps`（この段階の書き手あり）<br>`gaap_to_adj_positive`（この段階の書き手あり）<br>`health`（この段階の書き手あり）<br>`latest_filing_date`（この段階の書き手あり）<br>`latest_fiscal_quarter`（この段階の書き手あり）<br>`stale`（この段階の書き手あり）<br>`stale_days`（この段階の書き手あり）<br>`stale_limit_days`（この段階の書き手あり）<br>`table_to_sheet`（書き手なし）<br>`ticker`（この段階の書き手あり）<br>`yoy_growth`（この段階の書き手あり） | 残す（2026-10-21、Koichiさんの判断: 一覧の表） |
+| （JSで作る要素 #main-table） | `adjusted_eps`（この段階の書き手あり）<br>`book_append_sheet`（書き手なし）<br>`book_new`（書き手なし）<br>`company_name`（この段階の書き手あり）<br>`days`（この段階の書き手あり）<br>`deviation_rate`（画面の中で作る値）<br>`eps_diff`（この段階の書き手あり）<br>`eps_ratio`（この段階の書き手あり）<br>`gaap_eps`（この段階の書き手あり）<br>`gaap_to_adj_positive`（この段階の書き手あり）<br>`health`（この段階の書き手あり）<br>`latest_filing_date`（この段階の書き手あり）<br>`latest_fiscal_quarter`（この段階の書き手あり）<br>`stale`（この段階の書き手あり）<br>`stale_days`（この段階の書き手あり）<br>`stale_limit_days`（この段階の書き手あり）<br>`table_to_sheet`（書き手なし）<br>`text`（この段階の書き手あり）<br>`ticker`（この段階の書き手あり）<br>`yoy_growth`（この段階の書き手あり） | 残す（2026-10-21、Koichiさんの判断: 一覧の表） |
 
 ### `docs/value-monitor/adjusted_eps_analyzer/stock.html`
 
@@ -312,7 +316,7 @@ HTMLの`<!-- 見出し -->`の行で区切った区画ごとに、画面が読�
 | エラー | `error`（この段階の書き手あり）<br>`execution_metrics`（この段階の書き手あり）<br>`quarters`（この段階の書き手あり）<br>`special_flags`（この段階の書き手あり） | 残す（2026-10-21、Koichiさんの判断） |
 | メインコンテンツ | `last_updated`（この段階の書き手あり）<br>`quarters`（この段階の書き手あり） | 残す（2026-10-21、Koichiさんの判断） |
 | 銘柄ヘッダー | `next_earnings_date`（ほかの書き手あり）<br>`tanuki`（この段階の書き手あり）<br>`ticker`（この段階の書き手あり）<br>`tickers`（この段階の書き手あり） | 残す（2026-10-21、Koichiさんの判断） |
-| メトリクスカード | `adjusted_eps`（この段階の書き手あり）<br>`eps_diff_pct`（この段階の書き手あり）<br>`eps_discrepancy`（この段階の書き手あり）<br>`filing_date`（この段階の書き手あり）<br>`gaap_eps`（この段階の書き手あり）<br>`official_eps`（この段階の書き手あり）<br>`special_flags`（この段階の書き手あり）<br>`special_notes`（この段階の書き手あり）<br>`upc_prereorg_zero_profit`（この段階の書き手あり） | 残す（2026-10-21、Koichiさんの判断） |
+| メトリクスカード | `adjusted_eps`（この段階の書き手あり）<br>`eps_diff_pct`（この段階の書き手あり）<br>`eps_discrepancy`（この段階の書き手あり）<br>`filing_date`（この段階の書き手あり）<br>`gaap_eps`（この段階の書き手あり）<br>`official_eps`（この段階の書き手あり）<br>`q`（この段階の書き手あり）<br>`special_flags`（この段階の書き手あり）<br>`special_notes`（この段階の書き手あり）<br>`upc_prereorg_zero_profit`（この段階の書き手あり） | 残す（2026-10-21、Koichiさんの判断） |
 | 経営者実行力評価（参考指標、[[HYPECORE-EXPECTATION-FRAMEWORK-EPIC-1]]④、2026-09-23） | `period_end`（この段階の書き手あり）<br>`prior_4q_avg_yoy`（この段階の書き手あり）<br>`reason`（この段階の書き手あり）<br>`recent_4q_avg_yoy`（この段階の書き手あり）<br>`revenue_growth_acceleration`（この段階の書き手あり）<br>`roic_trend`（この段階の書き手あり）<br>`roic_wacc_ratio`（この段階の書き手あり）<br>`sbc_ratio`（この段階の書き手あり）<br>`value`（この段階の書き手あり）<br>`year`（この段階の書き手あり）<br>`years`（この段階の書き手あり） | 残す（2026-10-21、Koichiさんの判断） |
 | ROTCE・P/TBV（[[ROTCE-PTBV-1]]、2026-10-10、参考表示） | `current`（この段階の書き手あり）<br>`history`（この段階の書き手あり）<br>`missing_components`（この段階の書き手あり）<br>`net_income_source`（この段階の書き手あり）<br>`notes`（この段階の書き手あり）<br>`percentile`（この段階の書き手あり）<br>`prev_quarter_end`（この段階の書き手あり）<br>`price`（この段階の書き手あり）<br>`price_date`（この段階の書き手あり）<br>`ptbv`（この段階の書き手あり）<br>`quarter_end`（この段階の書き手あり）<br>`reason`（この段階の書き手あり）<br>`rotce`（この段階の書き手あり）<br>`rotce_basis`（この段階の書き手あり）<br>`rotce_ttm`（この段階の書き手あり）<br>`shares_quarter_end`（ほかの書き手あり）<br>`signal`（この段階の書き手あり） | 残す（2026-10-21、Koichiさんの判断） |
 | 会社発表のROTCE（[[ROTCE-QUARTERLY-ANNUALIZED-1]]、config/company_reported_metrics.jsonに登録した銘柄だけ） | `company_reported`（この段階の書き手あり）<br>`computed`（この段階の書き手あり）<br>`definition`（この段階の書き手あり）<br>`diff`（この段階の書き手あり）<br>`end`（この段階の書き手あり）<br>`excluded_from_percentile`（この段階の書き手あり）<br>`filled_components`（この段階の書き手あり）<br>`filled_from_annual`（この段階の書き手あり）<br>`guidance`（この段階の書き手あり）<br>`high`（この段階の書き手あり）<br>`label`（この段階の書き手あり）<br>`last_registered_quarter_end`（この段階の書き手あり）<br>`latest_quarter_end`（この段階の書き手あり）<br>`latest_registered`（この段階の書き手あり）<br>`long_term_target`（この段階の書き手あり）<br>`low`（この段階の書き手あり）<br>`n_excluded_assumed_zero`（この段階の書き手あり）<br>`n_quarters`（この段階の書き手あり）<br>`period`（この段階の書き手あり）<br>`ptbv`（この段階の書き手あり）<br>`quarter_end`（この段階の書き手あり）<br>`reason`（この段階の書き手あり）<br>`rotce`（この段階の書き手あり）<br>`signal`（この段階の書き手あり）<br>`source`（この段階の書き手あり）<br>`value`（この段階の書き手あり）<br>`values`（この段階の書き手あり） | 残す（2026-10-21、Koichiさんの判断） |
@@ -322,6 +326,7 @@ HTMLの`<!-- 見出し -->`の行で区切った区画ごとに、画面が読�
 | AI分析 | `comment`（この段階の書き手あり）<br>`confidence`（この段階の書き手あり）<br>`health`（この段階の書き手あり）<br>`item`（この段階の書き手あり）<br>`snippet`（この段階の書き手あり）<br>`sources`（この段階の書き手あり） | 残す（2026-10-21、Koichiさんの判断） |
 | ウォーターフォール図 | `adjusted_net_income`（この段階の書き手あり）<br>`adjustments`（この段階の書き手あり）<br>`diluted_shares_used`（この段階の書き手あり）<br>`gaap_net_income`（この段階の書き手あり）<br>`item_id`（この段階の書き手あり）<br>`item_name`（この段階の書き手あり）<br>`net_adjustment_total`（この段階の書き手あり）<br>`net_amount`（この段階の書き手あり）<br>`raw`（この段階の書き手あり） | 残す（2026-10-21、Koichiさんの判断） |
 | 調整内訳 | `adjustments`（この段階の書き手あり）<br>`ai_analysis`（この段階の書き手あり）<br>`confidence`（この段階の書き手あり）<br>`extracted_from`（この段階の書き手あり）<br>`filing_date`（この段階の書き手あり）<br>`item`（この段階の書き手あり）<br>`item_id`（この段階の書き手あり）<br>`item_name`（この段階の書き手あり）<br>`net_amount`（この段階の書き手あり）<br>`period`（この段階の書き手あり）<br>`quarters`（この段階の書き手あり）<br>`reason`（この段階の書き手あり）<br>`sources`（この段階の書き手あり）<br>`special_flags`（この段階の書き手あり）<br>`special_notes`（この段階の書き手あり）<br>`ttm`（この段階の書き手あり）<br>`upc_prereorg_zero_profit`（この段階の書き手あり） | 残す（2026-10-21、Koichiさんの判断） |
+| （区画を決められない） | `filing_date`（この段階の書き手あり）<br>`period_end`（この段階の書き手あり） | 残す（2026-10-21、Koichiさんの判断） |
 
 ### `docs/value-monitor/adjusted_eps_analyzer/tickers.html`
 
@@ -356,7 +361,7 @@ HTMLの`<!-- 見出し -->`の行で区切った区画ごとに、画面が読�
 
 候補: 段階のフォルダの.pyのうち、ワークフロー・ほかのコード・同じフォルダのどれからも呼ばれないもの（名前を挙げた候補は無い）
 
-候補は0件。見たファイル（11ファイル・3,508行）はどれも、ワークフロー・ほかのコード・同じフォルダのどれかから呼ばれる:
+候補は0件。見たファイル（11ファイル・3,521行）はどれも、ワークフロー・ほかのコード・同じフォルダのどれかから呼ばれる:
 
 | ファイル | 行数 | ワークフロー | ほかのコード | 同じフォルダ | テスト |
 |---|---|---|---|---|---|
@@ -368,7 +373,7 @@ HTMLの`<!-- 見出し -->`の行で区切った区画ごとに、画面が読�
 | `extract_key_facts.py` | 1,231 | — | — | `src/value/adjusted_eps_analyzer/pipeline.py` | 10件 |
 | `fair_value_detector.py` | 440 | — | — | `src/value/adjusted_eps_analyzer/pipeline.py` | 2件 |
 | `maturity_monitor.py` | 84 | — | — | `src/value/adjusted_eps_analyzer/pipeline.py` | 0件 |
-| `pipeline.py` | 1,087 | `.github/workflows/Adjusted_Eps_Analyzer_update.yml` | `common/registration/register_ticker.py`<br>`common/sec_data/report_consistency_check.py` | — | 12件 |
+| `pipeline.py` | 1,100 | `.github/workflows/Adjusted_Eps_Analyzer_update.yml` | `common/registration/register_ticker.py`<br>`common/sec_data/report_consistency_check.py`<br>`tools/sim/sim.py` | — | 12件 |
 | `sector_classifier_v2.py` | 54 | — | — | `src/value/adjusted_eps_analyzer/pipeline.py` | 1件 |
 | `tax_adjuster.py` | 58 | — | — | `src/value/adjusted_eps_analyzer/pipeline.py` | 0件 |
 

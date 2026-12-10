@@ -90,3 +90,14 @@ class TestCalculateTtmPeriodLabel:
             _make_quarter("2025-10-01", 1.0), _make_quarter("2026-01-01", 1.0),
         ]
         assert aea_pipeline.build_ttm_results(quarters) == []
+
+
+class TestLayer3StartIsUsed:
+    def test_real_start_keeps_window_that_assumed_start_would_drop(self):
+        """Layer3 の開始日がある期は、91日前とみなさず開始日を使う。13週より長い四半期でも連続なら窓ができる"""
+        ends = ["2025-03-31", "2025-06-30", "2025-09-30", "2025-12-31"]
+        quarters = [dict(_make_quarter(e, 1.0), period_end=e) for e in ends]
+        starts = {"2025-03-31": "2025-01-01", "2025-06-30": "2025-04-01", "2025-09-30": "2025-07-01", "2025-12-31": "2025-10-01"}
+        assert len(aea_pipeline.build_ttm_results(quarters, starts)) == 1
+        gap = {**starts, "2025-09-30": "2025-08-15"}   # 開始日が次の期の穴を示す
+        assert aea_pipeline.build_ttm_results(quarters, gap) == []

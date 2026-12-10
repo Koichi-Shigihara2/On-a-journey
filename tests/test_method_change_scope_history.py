@@ -29,3 +29,16 @@ def test_latest_month_keeps_old_field_name(tmp_path):
     _write(after, [{"date": "2024-01", "fundamental_score": 1.0}, {"date": "2024-02", "fundamental_score": 3.0}])
     scope = mcs.build_scope(mcs.load_snapshot(before), mcs.load_snapshot(after))
     assert scope[0]["fields"] == ["hype.fundamental_score"]
+
+
+def test_eps_ttm_windows_are_compared(tmp_path):
+    def w(root, rows):
+        d = os.path.join(root, "eps", "AAA")
+        os.makedirs(d, exist_ok=True)
+        with open(os.path.join(d, "ttm.json"), "w", encoding="utf-8") as f:
+            json.dump({"ttm": rows}, f)
+    before, after = str(tmp_path / "b"), str(tmp_path / "a")
+    w(before, [{"period": "TTM A to B", "net_income": 1.0, "eps": 2.0}, {"period": "TTM C to D", "net_income": 3.0, "eps": 4.0}])
+    w(after, [{"period": "TTM A to B", "net_income": 1.0, "eps": 2.0}])   # 窓が消えた
+    scope = mcs.build_scope(mcs.load_snapshot(before), mcs.load_snapshot(after))
+    assert scope[0]["fields"] == ["eps.ttm.TTM C to D.eps", "eps.ttm.TTM C to D.net_income"]

@@ -18,6 +18,7 @@ config/method_change.json の scope は手で書かない。
   stonks/results.json                              … Stonksの各銘柄（項目は "stonks.<キー>"）
   rotce/{T}.json                                   … ROTCEの各銘柄（項目は "rotce.<キー>"）
   eps/{T}/quarterly.json                           … EPS ANALYZERの四半期（項目は "eps.<期末日>.<gaap_net_income|gaap_eps|adjusted_eps>"）
+  eps/{T}/ttm.json                                 … EPS ANALYZERのTTM（項目は "eps.ttm.<期間>.<net_income|diluted_shares|eps|adjusted_eps>"）
   無いものは比べない。dictは1段だけ "<キー>.<キー>" に開き、listは比べない。時刻・印のキーは比べない
 """
 
@@ -42,6 +43,7 @@ SOURCES = {
     "eps": os.path.join(REPO_ROOT, "docs", "value-monitor", "adjusted_eps_analyzer", "data"),
 }
 EPS_QUARTER_FIELDS = ("gaap_net_income", "gaap_eps", "adjusted_eps")
+EPS_TTM_FIELDS = ("net_income", "diluted_shares", "eps", "adjusted_eps")
 # 時刻・印のキー（比べない）。updated_at・fetched_at は Stonks の financial_vectors・valuation の取得時刻
 # （[[FCF-DEFINITION-SINGLE-SOURCE-1]] 段5b、2026-11-04 に足した。無いと実行のたびに Stonks の全銘柄が scope に入る）
 IGNORE = {"calculation_date", "generated", "generated_at", "checked_at", "updated_at", "fetched_at",
@@ -116,6 +118,13 @@ def load_snapshot(root: str) -> dict[str, dict[str, Any]]:
                     end = q.get("period_end")
                     if end:
                         put(t, {f"eps.{end}.{k}": q.get(k) for k in EPS_QUARTER_FIELDS if k in q})
+            # TTM（ttm.json）も、全期間の窓を比べる（項目は "eps.ttm.<期間>.<キー>"。窓が消えた期間は「無くなった」で scope に入る）
+            tp = os.path.join(edir, t, "ttm.json")
+            if os.path.isfile(tp):
+                for r in (_read(tp) or {}).get("ttm") or []:
+                    per = r.get("period")
+                    if per:
+                        put(t, {f"eps.ttm.{per}.{k}": r.get(k) for k in EPS_TTM_FIELDS if k in r})
     return snap
 
 
@@ -184,10 +193,11 @@ def snapshot(dest: str) -> None:
                     shutil.copy2(os.path.join(SOURCES[key], n), os.path.join(dest, key, n))
     if os.path.isdir(SOURCES["eps"]):
         for t in sorted(os.listdir(SOURCES["eps"])):
-            p = os.path.join(SOURCES["eps"], t, "quarterly.json")
-            if os.path.isfile(p):
-                os.makedirs(os.path.join(dest, "eps", t), exist_ok=True)
-                shutil.copy2(p, os.path.join(dest, "eps", t, "quarterly.json"))
+            for fn in ("quarterly.json", "ttm.json"):
+                p = os.path.join(SOURCES["eps"], t, fn)
+                if os.path.isfile(p):
+                    os.makedirs(os.path.join(dest, "eps", t), exist_ok=True)
+                    shutil.copy2(p, os.path.join(dest, "eps", t, fn))
     if os.path.isfile(SOURCES["stonks"]):
         os.makedirs(os.path.join(dest, "stonks"), exist_ok=True)
         shutil.copy2(SOURCES["stonks"], os.path.join(dest, "stonks", "results.json"))

@@ -1091,7 +1091,16 @@
         if (Math.abs(prev.adjusted_eps) > 0.0001)
           return (latest.adjusted_eps - prev.adjusted_eps) / Math.abs(prev.adjusted_eps);
       }
-      // 前年同期が見つからないときは出さない（行の位置で4つ前を取らない。DUPLICATE-RULES-ZERO-EPIC-1）
+      // 上で見つからないとき: 期末の差350〜380日の四半期を前年同期とする（行の位置で4つ前を取らない。
+      // common/sec_data/utils.py::prior_year_by_end と同じ規則。DUPLICATE-RULES-ZERO-EPIC-1）
+      const endOf = q => new Date(q.period_end || q.filing_date);
+      const DAY = 86400000;
+      const near = allQuarters
+        .map(q => ({q, d: (endOf(latest) - endOf(q)) / DAY}))
+        .filter(x => x.d >= 350 && x.d <= 380)
+        .sort((a, b) => Math.abs(a.d - 365) - Math.abs(b.d - 365))[0];
+      if (near && Math.abs(near.q.adjusted_eps) > 0.0001)
+        return (latest.adjusted_eps - near.q.adjusted_eps) / Math.abs(near.q.adjusted_eps);
       return null;
     }
 

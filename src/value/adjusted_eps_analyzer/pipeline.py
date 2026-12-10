@@ -31,6 +31,7 @@ if PROJECT_ROOT not in sys.path:
     sys.path.insert(0, PROJECT_ROOT)
 from common.sec_data.tickers import get_eps_tickers, get_registrable_tickers
 from common.sec_data.split_adjust import unadjusted_indices  # noqa: E402
+from common.sec_data.layer3_builder import build_ticker_store, get_quarterly_series  # noqa: E402
 from common.sec_data.ttm_calculator import prior_year_by_end, ttm_windows  # noqa: E402  共通のTTMの窓・前年同期の探し方（DUPLICATE-RULES-ZERO-EPIC-1）
 
 # ============================================
@@ -400,11 +401,23 @@ def load_cik_data() -> List[Dict]:
         print(f"Warning: Could not load cik_lookup.csv: {e}")
     return data
 
-def build_ttm_results(quarterly_results: List[Dict]) -> List[Dict]:
+def layer3_quarter_starts(ticker: str) -> Dict[str, str]:
+    """Layer3 の四半期（純利益）の {期末: 開始日}。TTM の窓の連続の検査に使う（EPS の記録には開始日が無い）。取れなければ空"""
+    try:
+        store = build_ticker_store(ticker)
+        return {e["end"]: e["start"] for e in get_quarterly_series(store, "net_income") if e.get("start")} if store else {}
+    except Exception:
+        return {}
+
+
+def build_ttm_results(quarterly_results: List[Dict], starts: Optional[Dict[str, str]] = None) -> List[Dict]:
     """TTM（直近4四半期の合計）の一覧（四半期の並びと同じ順＝新しい順）。
     4四半期の窓は共通の TTM の規則（common/sec_data/ttm_calculator.ttm_windows。期末が連続した4四半期だけ）で作る
-    （[[DUPLICATE-RULES-ZERO-EPIC-1]] 最後の束。以前は行の位置で4つ並べるだけで、欠けた四半期をまたぐ窓も合計していた）。"""
-    entries = [{"end": q.get("period_end", q.get("filing_date", "")), "q": q, "i": i}
+    （[[DUPLICATE-RULES-ZERO-EPIC-1]] 最後の束。以前は行の位置で4つ並べるだけで、欠けた四半期をまたぐ窓も合計していた）。
+    starts: Layer3 の {期末: 開始日}。ある期はその開始日を使い、無い期だけ「期末の91日前」とみなす（ttm_windows）。"""
+    starts = starts or {}
+    entries = [{"end": q.get("period_end", q.get("filing_date", "")), "q": q, "i": i,
+                "start": starts.get(q.get("period_end", q.get("filing_date", "")))}
                for i, q in enumerate(quarterly_results) if q.get("period_end", q.get("filing_date"))]
     results = []
     # 窓の並びと窓の中の並びは、渡された四半期の並び（本番は新しい順）のまま
@@ -807,7 +820,7 @@ def process_one_ticker(ticker, adjustment_config, classifier, ticker_to_name,
         quarterly_results = apply_upc_prereorg_filter(ticker, quarterly_results)
 
         # TTM・年次集計・AI分析
-        ttm_results = build_ttm_results(quarterly_results)
+        ttm_results = build_ttm_results(quarterly_results, layer3_quarter_starts(ticker))
 
         annual_results = aggregate_annual(quarterly_results)
 
