@@ -1,15 +1,15 @@
 {
   "intrinsic_value_per_share": 34.699809386574714,
   "intrinsic_value_beta": 42.35,
-  "upside_percent_beta": 240.7,
-  "intrinsic_value_rf": 159.42,
-  "upside_percent_rf": 1182.5,
+  "upside_percent_beta": 247.1,
+  "intrinsic_value_rf": 157.87,
+  "upside_percent_rf": 1194.0,
   "reverse_growth": {
     "status": "ok",
-    "reverse_g": -0.035286898607455416,
+    "reverse_g": -0.03986362048867703,
     "reason": null
   },
-  "intrinsic_value_rf_rate": 0.04936999797821045,
+  "intrinsic_value_rf_rate": 0.04950999736785889,
   "v0": 10584377028.032001,
   "v0_note": "v0はβ込みCAPMベース（intrinsic_value_betaの参考値）。メインの理論株価計算根拠はdcf_components.v0_rm（market_return 10%固定・βなし）を参照すること。",
   "alpha": 0.0,
@@ -25,31 +25,31 @@
     "1年後": {
       "future_value": 41.92,
       "value_growth_pct": 20.8,
-      "expected_return_pct": 237.2
+      "expected_return_pct": 243.6
     },
     "2年後": {
       "future_value": 50.65,
       "value_growth_pct": 46.0,
-      "expected_return_pct": 307.5
+      "expected_return_pct": 315.2
     },
     "3年後": {
       "future_value": 61.2,
       "value_growth_pct": 76.4,
-      "expected_return_pct": 392.4
+      "expected_return_pct": 401.6
     },
     "4年後": {
       "future_value": 73.94,
       "value_growth_pct": 113.1,
-      "expected_return_pct": 494.9
+      "expected_return_pct": 506.1
     },
     "5年後": {
       "future_value": 89.33,
       "value_growth_pct": 157.4,
-      "expected_return_pct": 618.7
+      "expected_return_pct": 632.2
     }
   },
-  "upside_percent": 179.2,
-  "calculation_date": "2026-12-10T13:34:43+09:00",
+  "upside_percent": 184.4,
+  "calculation_date": "2026-12-11T00:48:14+09:00",
   "formula": "Koichi式 v8.2.0（動的WACC + two_stage DCF + FCFベース自動判定 + 成長オプション）",
   "dcf_type": "two_stage",
   "growth": {
@@ -214,7 +214,7 @@
       "total_transient_amount": 7032000,
       "ai_assessment": {
         "assessment": "transient",
-        "reasoning": "理由欄に「一過性の事業再編費用」と明記されており、事業運営上の一時的な費用と判断される。"
+        "reasoning": "両項目とも理由に一過性の事業再編費用と明記されており、事業運営上の一時的な問題と判断される。"
       }
     },
     "action": "flagged",
@@ -305,19 +305,19 @@
     "bear": {
       "growth_rate": 0.146,
       "rice": 0.123,
-      "rice_per_ratio": 0.0077,
+      "rice_per_ratio": 0.0079,
       "rice_adj": 4.671
     },
     "base": {
       "growth_rate": 0.208,
       "rice": 0.175,
-      "rice_per_ratio": 0.011,
+      "rice_per_ratio": 0.0112,
       "rice_adj": 6.655
     },
     "bull": {
       "growth_rate": 0.25,
       "rice": 0.211,
-      "rice_per_ratio": 0.0132,
+      "rice_per_ratio": 0.0135,
       "rice_adj": 7.999
     }
   },
@@ -344,7 +344,7 @@
     "roe_10yr_avg": -0.08196893590374056,
     "roe_years_used": 5,
     "roe_outlier_adj": false,
-    "current_price": 12.430000305175781,
+    "current_price": 12.199999809265137,
     "latest_revenue": 838809000.0,
     "rpo": 699800000,
     "beta": 0.796,
@@ -376,22 +376,22 @@
     "rpo_pv": 1323262.8010045048,
     "growth_option_pv": 0,
     "alpha_uncapped": 0.0,
-    "per_gaap_ttm_sec": 15.906645792630133,
+    "per_gaap_ttm_sec": 15.612314631668173,
     "per_forward_yf": 14.640649,
-    "market_cap_sec": 3311302361.2976074,
+    "market_cap_sec": 3250031149.1889954,
     "market_cap_source": "sec",
-    "market_cap_yf_gap": 0.009287919781007403,
+    "market_cap_yf_gap": 0.028315520247850223,
     "shares_wd": 266396000.0,
     "shares_issued": 0.0,
     "shares_note": "no_cover",
     "shares_cover": null,
     "shares_cover_date": null,
     "outstanding_gap_pct": null,
-    "per_adjusted_ttm": 20.27,
+    "per_adjusted_ttm": 19.9,
     "peg": 0.4902,
-    "ps_ttm_sec": 3.544616080979864,
+    "ps_ttm_sec": 3.479027711195292,
     "ev_ebitda": 27.975,
-    "ma200": 10.867724978923798,
+    "ma200": 10.892324976921081,
     "forward_eps": 0.87018,
     "next_quarter_eps": 0.21,
     "analyst_target_median": 16.0,
@@ -410,7 +410,7 @@
     "revenue_ttm_end": "2026-09-30",
     "analyst_vs_iv": -53.9,
     "max_eps": 0.7458,
-    "per_max_eps_ttm": 16.7,
+    "per_max_eps_ttm": 16.4,
     "max_eps_reliability": "MED",
     "max_eps_ttm_end": "2026-09-30",
     "max_eps_shares": 279122250.0,
@@ -440,14 +440,14 @@
     "ai_comment": null
   },
   "phase1_growth": 0.2081974920254343,
-  "required_growth_rf_base": -0.3580716407690029,
-  "risk_free_rate_live": 0.04936999797821045,
-  "risk_free_rate_live_date": "2026-12-09",
+  "required_growth_rf_base": -0.3604650262801511,
+  "risk_free_rate_live": 0.04950999736785889,
+  "risk_free_rate_live_date": "2026-12-10",
   "risk_free_rate_live_source": "tnx",
-  "required_growth_rf_live": -0.27829468036908356,
+  "required_growth_rf_live": -0.279589940157725,
   "tanuki_score": "BUY",
   "funda_score": 80,
-  "score_comment": "割安圏(179%)で買い余地大、FCF黒字、売上安定成長",
+  "score_comment": "割安圏(184%)で買い余地大、FCF黒字、売上安定成長",
   "timing_score": 80,
   "upside_band": {
     "key": "strong",
@@ -466,7 +466,6 @@
     "qx": true,
     "qy": false
   },
-  "method_change": "DUPLICATE-RULES-ZERO-EPIC-1-5",
   "method_change_applied": [
     "FCF-DEFINITION-SINGLE-SOURCE-1",
     "FCF-DEFINITION-SINGLE-SOURCE-1-2",
@@ -493,7 +492,8 @@
     "DUPLICATE-RULES-ZERO-EPIC-1-2",
     "DUPLICATE-RULES-ZERO-EPIC-1-3",
     "DUPLICATE-RULES-ZERO-EPIC-1-4",
-    "DUPLICATE-RULES-ZERO-EPIC-1-5"
+    "DUPLICATE-RULES-ZERO-EPIC-1-5",
+    "DUPLICATE-RULES-ZERO-EPIC-1-6"
   ],
   "fcf_history": [
     {
@@ -561,7 +561,7 @@
   },
   "computed_runway_basis": "ttm",
   "computed_runway_ttm_end": "2026-09-30",
-  "net_current_assets_ratio": 0.1218,
+  "net_current_assets_ratio": 0.1241,
   "dupont": {
     "ni_ttm": 208171000,
     "revenue_ttm": 934178000,
@@ -601,12 +601,12 @@
     "estimates_fetched_at": "2026-12-06T21:29:48.161735+00:00"
   },
   "upside_context": {
-    "upside_percent_beta": 240.7,
-    "reverse_g": -0.035286898607455416,
+    "upside_percent_beta": 247.1,
+    "reverse_g": -0.03986362048867703,
     "tanuki_growth": 0.2082,
     "analyst_revenue_growth": 0.1396,
-    "gap_tanuki_pt": 24.3,
-    "gap_analyst_pt": 17.5,
+    "gap_tanuki_pt": 24.8,
+    "gap_analyst_pt": 17.9,
     "status": "ok",
     "reason": null
   },
@@ -643,7 +643,7 @@
     "fcf_margin_bear_multiplier": 1.0,
     "fcf_margin_note": null
   },
-  "erp": 0.0206,
+  "erp": 0.0218,
   "dilution_severity": "positive",
   "dilution_comment": "自社株買いによる株主還元 ✅"
 }

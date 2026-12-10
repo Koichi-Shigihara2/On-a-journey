@@ -2,14 +2,14 @@
   "intrinsic_value_per_share": 35.49701520456304,
   "intrinsic_value_beta": 15.74,
   "upside_percent_beta": -93.5,
-  "intrinsic_value_rf": 142.23,
-  "upside_percent_rf": -40.9,
+  "intrinsic_value_rf": 141.17,
+  "upside_percent_rf": -41.4,
   "reverse_growth": {
     "status": "ok",
-    "reverse_g": 0.8608301530854531,
+    "reverse_g": 0.8611529597569186,
     "reason": null
   },
-  "intrinsic_value_rf_rate": 0.04936999797821045,
+  "intrinsic_value_rf_rate": 0.04950999736785889,
   "v0": 3984035046.4526486,
   "v0_note": "v0はβ込みCAPMベース（intrinsic_value_betaの参考値）。メインの理論株価計算根拠はdcf_components.v0_rm（market_return 10%固定・βなし）を参照すること。",
   "alpha": 0.17100861622311322,
@@ -49,7 +49,7 @@
     }
   },
   "upside_percent": -85.3,
-  "calculation_date": "2026-12-10T13:27:16+09:00",
+  "calculation_date": "2026-12-11T00:42:10+09:00",
   "formula": "Koichi式 v8.2.0（動的WACC + two_stage DCF + FCFベース自動判定 + 成長オプション）",
   "dcf_type": "two_stage",
   "growth": {
@@ -214,7 +214,7 @@
       "total_transient_amount": 52694000,
       "ai_assessment": {
         "assessment": "transient",
-        "reasoning": "理由欄にすべて「一過性の事業再編費用」と明記されており、事業運営上の一時的なリストラ費用と判断される。"
+        "reasoning": "すべての項目の理由が『一過性の事業再編費用』と明記されており、リストラ費用は事業運営上の一時的な問題と判断される。"
       }
     },
     "action": "excluded",
@@ -346,7 +346,7 @@
     "roe_10yr_avg": 0.04071633719597934,
     "roe_years_used": 10,
     "roe_outlier_adj": false,
-    "current_price": 240.75999450683594,
+    "current_price": 240.9250030517578,
     "latest_revenue": 7118181000.0,
     "rpo": 161000000,
     "beta": 2.164,
@@ -378,22 +378,22 @@
     "rpo_pv": 0.0,
     "growth_option_pv": 0,
     "alpha_uncapped": 0.17100861622311322,
-    "per_gaap_ttm_sec": 50.68359757538641,
+    "per_gaap_ttm_sec": 50.718334354245584,
     "per_forward_yf": 15.509742,
-    "market_cap_sec": 48824624583.51639,
+    "market_cap_sec": 48858087286.80057,
     "market_cap_source": "sec",
-    "market_cap_yf_gap": -0.01449314458744011,
+    "market_cap_yf_gap": -0.01516811418446129,
     "shares_wd": 202026000.0,
     "shares_issued": 745669.0,
     "shares_note": null,
     "shares_cover": 196958669.0,
     "shares_cover_date": "2026-11-02",
     "outstanding_gap_pct": -2.9,
-    "per_adjusted_ttm": 32.43,
+    "per_adjusted_ttm": 32.45,
     "peg": 0.3912,
-    "ps_ttm_sec": 6.174761652812252,
+    "ps_ttm_sec": 6.178993620160719,
     "ev_ebitda": 30.705,
-    "ma200": 296.74955070495605,
+    "ma200": 296.61467575073243,
     "forward_eps": 15.75139,
     "next_quarter_eps": 2.4,
     "analyst_target_median": 350.0,
@@ -405,7 +405,7 @@
     "dividend_yield": 0.0,
     "payout_ratio": 0.0,
     "insider_buy_count": 36,
-    "insider_sell_count": 4,
+    "insider_sell_count": 3,
     "insider_net_direction": "Buy優勢",
     "insider_latest_date": "2026-12-04",
     "revenue_ttm": 7907127000,
@@ -442,11 +442,11 @@
     "overall": "PASS",
     "ai_comment": null
   },
-  "required_growth_rf_base": 0.11391828794179504,
-  "risk_free_rate_live": 0.04936999797821045,
-  "risk_free_rate_live_date": "2026-12-09",
+  "required_growth_rf_base": 0.11407093428757298,
+  "risk_free_rate_live": 0.04950999736785889,
+  "risk_free_rate_live_date": "2026-12-10",
   "risk_free_rate_live_source": "tnx",
-  "required_growth_rf_live": 0.20639791717303102,
+  "required_growth_rf_live": 0.20830233707439683,
   "tanuki_score": "WATCH",
   "funda_score": 100,
   "score_comment": "DCF信頼性LOW(実績FCF赤字)のためupside依存判定を抑制→WATCH",
@@ -468,7 +468,6 @@
     "qx": false,
     "qy": false
   },
-  "method_change": "DUPLICATE-RULES-ZERO-EPIC-1-5",
   "method_change_applied": [
     "FCF-DEFINITION-SINGLE-SOURCE-1",
     "FCF-DEFINITION-SINGLE-SOURCE-1-2",
@@ -495,7 +494,8 @@
     "DUPLICATE-RULES-ZERO-EPIC-1-2",
     "DUPLICATE-RULES-ZERO-EPIC-1-3",
     "DUPLICATE-RULES-ZERO-EPIC-1-4",
-    "DUPLICATE-RULES-ZERO-EPIC-1-5"
+    "DUPLICATE-RULES-ZERO-EPIC-1-5",
+    "DUPLICATE-RULES-ZERO-EPIC-1-6"
   ],
   "fcf_history": [
     {
@@ -625,10 +625,10 @@
   },
   "upside_context": {
     "upside_percent_beta": -93.5,
-    "reverse_g": 0.8608301530854531,
+    "reverse_g": 0.8611529597569186,
     "tanuki_growth": 0.1526,
     "analyst_revenue_growth": 0.3877,
-    "gap_tanuki_pt": -70.8,
+    "gap_tanuki_pt": -70.9,
     "gap_analyst_pt": -47.3,
     "status": "ok",
     "reason": null
@@ -636,7 +636,7 @@
   "handset_growth_age": {
     "status": "fresh",
     "updated": "2026-07-02",
-    "age_days": 161,
+    "age_days": 162,
     "label": null
   },
   "growth_sanity": {
@@ -667,7 +667,7 @@
     "fcf_margin_bear_multiplier": 1.0,
     "fcf_margin_note": null
   },
-  "erp": 0.0161,
+  "erp": 0.0159,
   "dilution_severity": "high",
   "dilution_comment": "高い希薄化 ⚠️ SBC・増資を確認"
 }
