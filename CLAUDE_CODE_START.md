@@ -54,6 +54,11 @@
    - 期限: 2026-12-16（台帳 `M:CEG` の review_by。12-07 に 12-09→12-16 へ延長。再確認は 12-13 の SEC_Data_Update の後。なお [M] は提出から30日〔12-09〕で CRITICAL＝🔴になる）
    - ⑫**CEG の9月期が Layer3 に入ったか（未反映。12-06 の SEC_Data_Update の取り込みで再確認）**: 11-30 の時点で `_freshness.json` の CEG は `SEC_LAG`（case b、提出 0001868275-26-000119・11-09）、`quarterly_2026Q3.json` 無し、TANUKI の `fcf_ttm_end` 2026-06-30・`earnings_pending` あり〔理論株価 $28.06・割安度 −88.2%・funda 65・timing 40 のまま〕。**台帳 `M:CEG`（review_by 2026-12-09）は外さない**（12-09 で CRITICAL＝台帳があっても🔴）。入っていれば、`quarterly_2026Q3.json` ができ `CEG_ttm_series.json` の最新の `ttm_end` が 2026-09-30・`fcf_ttm_end`＝2026-09-30・`earnings_pending` が無いことを確かめ、**理論株価・判定の前後を書き**、台帳 `M:CEG` を外す。合格: 入っている・前後を記録・台帳から外した
 
+61. **DUPLICATE-RULES-ZERO-EPIC-1 最後の束（前年同期の1か所化・EPS の TTM を共通の窓に）の公開の確認**（ID `DUPLICATE-RULES-ZERO-EPIC-1-5`、scope 25銘柄、試算は `.sim_out/e1cur`→`e2new`）
+   - 日時: HypeCore を手で1回・EPS（Adjusted_EPS_Data_Update）を手で1回動かした後（2026-12-10）
+   - 期限: 2026-12-11
+   - 確認の手順: ①HypeCore の月次（過去の月）の変化が4銘柄だけ（BROS 2か月・FRSH 2・GTLB 3・RCAT 33）で試算と一致、stage の変化0 ②EPS の `ttm.json` の変化が24銘柄の古い窓だけ（欠けた窓の消失。最新の窓は82銘柄とも不変）③TANUKI の理論株価・判定・funda の変化0 ④rcc NG 0 ⑤印は scope どおり
+
 ## 決まりへの参照（本文は `CLAUDE_CODE_PROCEDURES.md` の同名の節）
 
 | 知りたいこと | 節 |
