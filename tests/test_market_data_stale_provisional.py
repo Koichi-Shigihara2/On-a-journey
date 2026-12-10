@@ -145,6 +145,18 @@ class TestNoYahooBarMark:
                      [_bar("2026-09-04", 90.0), dict(_bar("2026-09-07", 92.59), _no_yahoo_bar=True)])
         assert [r["date"] for r in rotce._load_prices(root, "AAA")] == ["2026-09-04"]
 
+    def test_daily_guard_does_not_count_provisional_rows_as_complete(self, tmp_path):
+        """確定前（取引時間中）に取った暫定の行だけの日は「終値がそろっている」にならず、引けの後の起動が取り直す（2026-12-10 の事故）"""
+        from common.market_data import daily_guard
+        base = str(tmp_path)
+        for sym, prov in (("AAA", True), ("BBB", False)):
+            rec = {"date": "2026-12-10", "open": 1.0, "high": 2.0, "low": 1.0, "close": 1.5, "volume": 10}
+            if prov:
+                rec["_provisional"] = True
+            with open(os.path.join(base, f"{sym}.json"), "w", encoding="utf-8") as f:
+                json.dump({"symbol": sym, "records": [rec]}, f)
+        assert daily_guard.completeness("2026-12-10", base=base) == (1, 2)
+
     def test_daily_guard_ignores_marked_rows(self, tmp_path):
         from common.market_data import daily_guard
         base = str(tmp_path)

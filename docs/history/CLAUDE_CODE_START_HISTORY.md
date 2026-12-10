@@ -3483,4 +3483,5 @@ Update workflows実装・本番消費者8ファイル中3/8切替完了〉へ既
 62. **`profitability.ttm_series`・`rotce.py` の窓を共通の `ttm_windows` に（公開 `6c4b871d4a`、ID `DUPLICATE-RULES-ZERO-EPIC-1-6`、scope IONQ・RCAT・SOUN）**
    - 公開前の試算（全84銘柄、前後を同じ日に作り直し）: TANUKI の latest.json は calculation_date だけ・理論株価と判定の変化0／profitability は RCAT の黒字化の回帰の基準だけ（R² 0.001→0.04、stage は「赤字」のまま）／rotce の履歴は IONQ・SOUN の 2021-06-30 の TTM が欠けに・IONQ・RCAT の 2025-06-30 が増え、ほかの銘柄は同じ
    - 確認（Market Data Daily 48580776212〔rotce〕・Market Data Weekly 48580781763〔profitability〕を手で1回ずつ→TANUKI 連鎖、全て success）: rotce の history の ttm_net_income・基準は試算と全銘柄一致、profitability も RCAT 以外は試算と一致（RCAT r2 0.04）、TANUKI は82銘柄で理論株価・判定・funda の変化0（97d91b6d44→11f80b45d5）、3銘柄に印
+   - **記録（2026-12-11 の事故）**: この確認で Market Data Daily を 12-10 15:30Z（米国の取引時間中）に手で動かしたため、12-10 の日足 577行が途中の値（`_provisional`）のまま保存され、起動ガードが暫定の行を「そろっている」に数えて引けの後の定時・手動の実行をすべて取り消した。12-11 に `--repair-provisional` で確定値に置き換え、ガードを直した（運用の決まりは CLAUDE_CODE_START.md）。下流（TANUKI の12-10 の判定の元の株価）は途中の値から作られていたため、確定後に作り直した
    - 同時に scope の道具へ rotce の履歴と profitability の比較を足した（`scripts/method_change_scope.py`、これが無いと list の履歴の変化は scope から漏れる）

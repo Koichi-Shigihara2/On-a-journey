@@ -5,7 +5,7 @@ Market_Data_Daily_Update.ymlは20:47〜23:17 UTCの間に30分おきに起動す
   (1) NYSEのその日の引けから20分経っていなければ、何もせず終了する（夏時間・冬時間・短縮取引日は
       calendar_universe.py〈pandas_market_calendarsのXNYS〉で自動判定。休場日も何もしない）
   (2) その日の終値が既にdaily/にそろっていれば、何もせず終了する
-      （直近10日に行がある銘柄のうち、その日の終値つきの行を持つ銘柄が95%以上）
+      （直近10日に行がある銘柄のうち、その日の終値つきの確定した行〈_provisional でない〉を持つ銘柄が95%以上）
   (3) 例外（2026-11-27、[[MARKETPULSE-REVIEW-EPIC-1]] 順1）: ^N225 は区切りが違い(2)の数に入れないが、Yahooの日足の終値が引けの約39時間後に
       なって入る（common/value_freshness.py の JPX_CONFIRM_LAG）。米国の終値がそろっていても、期待する日本の取引日の行が未保存なら取り直す
       （NYSEの休場日も。以前は米国の休場〈感謝祭等〉と(2)で取り直しが止まり、日経の行が翌営業日以降まで入らなかった）。
@@ -58,7 +58,9 @@ def completeness(day: str, base: str = BASE) -> tuple:
         if not recent:
             continue
         active += 1
-        if any(r.get("date") == day and _valid_close(r) and not r.get("_no_yahoo_bar") for r in recent):
+        # 暫定の行（_provisional。取引時間中などの確定前の値）は「そろっている」に数えない
+        # （数えると、確定前に1回取った日は引けの後の起動がすべて止まり、暫定の値のまま残る。2026-12-10 の事故）
+        if any(r.get("date") == day and _valid_close(r) and not r.get("_no_yahoo_bar") and not r.get("_provisional") for r in recent):
             have += 1
     return have, active
 
