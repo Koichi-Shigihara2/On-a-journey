@@ -3469,3 +3469,7 @@ Update workflows実装・本番消費者8ファイル中3/8切替完了〉へ既
    - ②TANUKI: 値の変化は AVAV の `components.per_adjusted_ttm` だけ。理論株価・判定の変化0
    - ③rcc NG 0
 - 結果: 合格（12-08 夜）。EPS の変化は27セル＝試算と全部一致、10銘柄の外は0。TANUKI は同じ株価（$99.59）で AVAV の PER 38.75→88.03（試算と同じ値）、計算方法の変更の印は10銘柄。rcc NG 0・WARN 173（175 から減った2件は「Q4の逆算の二重」の行〔SEC層・EPS の一覧〕）
+
+## 2026-12-10 済んだ手順（60。DUPLICATE-RULES-ZERO-EPIC-1 規則4 の公開の後の確認に合格）
+60. **規則4（HypeCore の売上TTMを共通のTTMへ）の公開の確認**（ID `DUPLICATE-RULES-ZERO-EPIC-1-4`、ブランチ `method-change/hypecore-rev-ttm-shared`、公開 `d315defe4d`、HypeCore を手で1回〔run 48454422025〕→TANUKI へ連鎖〔48454736388〕）
+   - 結果（2026-12-10 11:13〜11:26 JST、全て success）: ①HypeCore の過去の月（最新の月を除く）の変化は8銘柄だけ。試算の7銘柄（BROS 11・CART・ESTC 3・FRSH 11・GTLB 12・RCAT・SOUN 23）は変化の中身が試算と一致、8つ目の RKLB は試算の銘柄に入っておらず（sim は82銘柄）、`fundamental_score` が11か月動いた（原因は同じ。`rolling(4)` が 2021-09-30 の欠けた四半期をまたぐ1点を、`ttm_by_end` は欠けにする）。ほかの銘柄の過去の月の変化は0 ②stage の過去の月の変化0 ③TANUKI は82銘柄で理論株価・判定・funda の変化0 ④rcc NG 0・WARN 167 ⑤印は scope どおり RCAT の `hype.fundamental_score`（scope は最新の月だけを比べる機械出力。ほかの銘柄は最新の月が変わらないので印なし）
