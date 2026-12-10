@@ -10,6 +10,7 @@
 - **未公開のコードの置き場所**: **無し**。段4a（EPS ANALYZER の純利益を Layer3 に、`fe79423c62`）と段4b（Q4 の逆算を `q4_implied.py` の1か所に、`5d6cd6cf60`）は 12-08 に公開し、手順58・59 に合格。PARSER-LAYER3は段3（年次）以降が残る
 - 2026-12-10: DUPLICATE-RULES-ZERO-EPIC-1 の規則2（残りの bs_lines・cf_lines も）・4・8・9 を片付けた。規則4（HypeCore の売上TTMを共通の TTM `ttm_by_end`・`ttm_prior_year` から読む）は ID `DUPLICATE-RULES-ZERO-EPIC-1-4` で公開し、手順60 に合格（履歴へ移した）。二重の規則は **1**（4 TTM。残りは EPS ANALYZER の `calculate_ttm`〔位置で4つ前の窓〕）。EPIC の終わりの条件は未達
 - 2026-12-10（夜）: DUPLICATE-RULES-ZERO-EPIC-1 の最後の束（前年同期の `prior_year_by_end` 1か所化・EPS の TTM を共通の `ttm_windows` に・stock.html の前年同期）を ID `DUPLICATE-RULES-ZERO-EPIC-1-5`（scope 25銘柄）で公開し、手順61 に合格（履歴へ移した）。**2026-12-10 時点の検出式の二重は 0**。続きの `profitability.ttm_series`・`rotce.py` の窓も 2026-12-11 に ID `DUPLICATE-RULES-ZERO-EPIC-1-6`（scope IONQ・RCAT・SOUN）で公開し手順62 に合格（履歴へ移した）。TANUKI VALUATION の Pipeline の47分止まり（12-10 03:34 UTC）は BACKLOG の TANUKI-PIPELINE-HANG-1 に登録のみ
+- 2026-12-11: 保有を始めた2銘柄を反映。portfolio.json（Moomoo に ONDS 500株・AVGO 3株）、**ONDS を登録に戻した**（UNIVERSE-REBALANCE-2026Q4-1 の削除の一覧から外した）、**AVGO を登録**（旧 CIK は 1649338→1441634 の2段。以前の 1054374 は別の会社で誤り）、TANUKI TAIL に satellite で追加（テーゼは「（仮）」。最新の10-Q を pending でキューへ。次の RSS Monitor でレビューが出る）。手順33 済（履歴へ）。CEG の9月期は SEC の遅れではなく合同提出が子会社 CIK 側に載る件（⑫・FINDINGS）。AVGO の β は yfinance が None のためセクターの既定 1.2 のまま（週次の属性の取り直しで取れたら `beta_fetcher.py AVGO`）
 - 2026-12-10: 手順41・43・44・45 合格（読み取り。履歴へ移した）。POINT-IN-TIME-HISTORY-INTEGRITY-1・EARNINGS-REFLECTION-LAG-1・TANUKI-GUIDANCE-REVISION-BLIND-1 を BACKLOG_DONE.md へ移設。UNIVERSE-REBALANCE-2026Q4-1 は登録の工程が残るため BACKLOG に残す
 - 2026-12-10: 手順57 合格（②の2回目・②b。履歴へ移した）。DAILY-BAR-REFRESH-1 を BACKLOG_DONE.md へ移設。台帳 `auto_refresh` 0行、12-09 の足577本に `_fetched_at`、12-08 の足は値が動いた574本だけ更新
 - 2026-12-09: 手順57 ② の2回目は565行で不合格→台帳の判定を直した（前の値を取った時刻で判定・`_fetched_at`・台帳1,133行を削除）。②は12-10 にもう一度
@@ -46,15 +47,10 @@
    - 期限: 起きた回（10-16・10-22の実行はRSS 取得エラー0件で、この経路は通っていない）
    - 確認の手順: 「RSS 取得エラー」が出た回のログで、その銘柄に「★ 新規提出」が出ず「新規提出の判定をしない」が出ている。確かめたら、BACKLOG_DONE.mdの2件の「確認」の欄に書き足す
 
-33. **TANUKI-SHARES-SINGLE-SOURCE-1 の原本の確認（SECの取得）の残り**（TSLAの412Mは2026-11-23にチャット側で確認済み＝2025 CEO報酬の未確定の株423,743,904株・決定2のまま〈`TANUKI_SHARES_STEP0.md`末尾〉。公開の前提から外した）
-   - 日時: 環境変数に`SEC_USER_AGENT_EMAIL`（定時と同じ連絡先。値は会話・文書・commitに書かない）を置いた回
-   - 期限: なし（公開の後でよい）
-   - 確認の手順: ASTS・PLTR・SOUNの表紙の発行済（クラスごと）、IONQ（yfinanceの implied 464.7 が表紙432.5より+7.5%の理由）。読み取りだけ・10件/秒以下。結果は`TANUKI_SHARES_STEP0.md`末尾に書く
-
 55b. **残りの確認（⑫ CEG だけ）**（STONKS-DEFICIT-REALITY-EPIC-1 ② は 12-01 に済。⑤⑦ は 12-01、⑪ は 12-02 に合格・記録は履歴）
    - 日時: 2026-12-07（月）06:30 JST ごろ（12-06〈日〉の SEC_Data_Update〔cron 19:30 UTC〕とその後の連鎖の後。手順56と同じ朝に確かめる）
    - 期限: 2026-12-16（台帳 `M:CEG` の review_by。12-07 に 12-09→12-16 へ延長。再確認は 12-13 の SEC_Data_Update の後。なお [M] は提出から30日〔12-09〕で CRITICAL＝🔴になる）
-   - ⑫**CEG の9月期が Layer3 に入ったか（未反映。12-06 の SEC_Data_Update の取り込みで再確認）**: 11-30 の時点で `_freshness.json` の CEG は `SEC_LAG`（case b、提出 0001868275-26-000119・11-09）、`quarterly_2026Q3.json` 無し、TANUKI の `fcf_ttm_end` 2026-06-30・`earnings_pending` あり〔理論株価 $28.06・割安度 −88.2%・funda 65・timing 40 のまま〕。**台帳 `M:CEG`（review_by 2026-12-09）は外さない**（12-09 で CRITICAL＝台帳があっても🔴）。入っていれば、`quarterly_2026Q3.json` ができ `CEG_ttm_series.json` の最新の `ttm_end` が 2026-09-30・`fcf_ttm_end`＝2026-09-30・`earnings_pending` が無いことを確かめ、**理論株価・判定の前後を書き**、台帳 `M:CEG` を外す。合格: 入っている・前後を記録・台帳から外した
+   - ⑫**CEG の9月期が Layer3 に入ったか（未反映。12-06 の SEC_Data_Update の取り込みで再確認）**〔**2026-12-11 の読み取り: これは SEC の遅れではない**。9月期の10-Q は form 10-Q・accn 0001868275-26-000119（11-09）の1本で、Constellation Energy Generation LLC（CIK 1168165）との合同の提出。SEC の companyfacts は**この accn の事実を子会社の CIK 1168165 の側にだけ載せ**、CEG（1868275）の側には 12-11 になっても入っていない（6月期は 1868275 側にある）。別の accn・10-Q/A は無い。12-13 の取り込みでも入らない見込み。対応（1168165 を旧 CIK に足すと子会社の昔の別の数字が混ざる）は FINDINGS・要判断〕: 11-30 の時点で `_freshness.json` の CEG は `SEC_LAG`（case b、提出 0001868275-26-000119・11-09）、`quarterly_2026Q3.json` 無し、TANUKI の `fcf_ttm_end` 2026-06-30・`earnings_pending` あり〔理論株価 $28.06・割安度 −88.2%・funda 65・timing 40 のまま〕。**台帳 `M:CEG`（review_by 2026-12-09）は外さない**（12-09 で CRITICAL＝台帳があっても🔴）。入っていれば、`quarterly_2026Q3.json` ができ `CEG_ttm_series.json` の最新の `ttm_end` が 2026-09-30・`fcf_ttm_end`＝2026-09-30・`earnings_pending` が無いことを確かめ、**理論株価・判定の前後を書き**、台帳 `M:CEG` を外す。合格: 入っている・前後を記録・台帳から外した
 
 ## 決まりへの参照（本文は `CLAUDE_CODE_PROCEDURES.md` の同名の節）
 
