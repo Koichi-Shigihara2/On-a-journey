@@ -3473,3 +3473,8 @@ Update workflows実装・本番消費者8ファイル中3/8切替完了〉へ既
 ## 2026-12-10 済んだ手順（60。DUPLICATE-RULES-ZERO-EPIC-1 規則4 の公開の後の確認に合格）
 60. **規則4（HypeCore の売上TTMを共通のTTMへ）の公開の確認**（ID `DUPLICATE-RULES-ZERO-EPIC-1-4`、ブランチ `method-change/hypecore-rev-ttm-shared`、公開 `d315defe4d`、HypeCore を手で1回〔run 48454422025〕→TANUKI へ連鎖〔48454736388〕）
    - 結果（2026-12-10 11:13〜11:26 JST、全て success）: ①HypeCore の過去の月（最新の月を除く）の変化は8銘柄だけ。試算の7銘柄（BROS 11・CART・ESTC 3・FRSH 11・GTLB 12・RCAT・SOUN 23）は変化の中身が試算と一致、8つ目の RKLB は試算の銘柄に入っておらず（sim は82銘柄）、`fundamental_score` が11か月動いた（原因は同じ。`rolling(4)` が 2021-09-30 の欠けた四半期をまたぐ1点を、`ttm_by_end` は欠けにする）。ほかの銘柄の過去の月の変化は0 ②stage の過去の月の変化0 ③TANUKI は82銘柄で理論株価・判定・funda の変化0 ④rcc NG 0・WARN 167 ⑤印は scope どおり RCAT の `hype.fundamental_score`（scope は最新の月だけを比べる機械出力。ほかの銘柄は最新の月が変わらないので印なし）
+
+## 2026-12-10 済んだ手順（61。DUPLICATE-RULES-ZERO-EPIC-1 最後の束の公開の後の確認に合格）
+61. **最後の束（前年同期の1か所化・EPS の TTM を共通の窓に）の公開の確認**（ID `DUPLICATE-RULES-ZERO-EPIC-1-5`、公開 `af3bfbed09`、HypeCore〔run 48465079713〕・EPS〔run 48465094155〕を手で1回ずつ→TANUKI〔48466378815〕）
+   - 結果（2026-12-10 夜、全て success）: ①HypeCore の過去の月の変化は4銘柄だけ（BROS 2か月・FRSH 2・GTLB 3・RCAT 33〔項目では53〕）で試算と一致、stage の変化0 ②EPS の `ttm.json` の消えた窓は55件（欠けた四半期をまたぐ窓。試算の56件と同じ組）、新しい窓5・値が変わった窓18は新しい提出の取り込み（DELL・IOT・NVDA は試算に無い3銘柄、最新の窓が変わったのは AVAV・CPRT・DELL・IOT・NVDA）③TANUKI は82銘柄で理論株価・判定・funda の変化0、印は scope の25銘柄 ④rcc NG 0・WARN 166
+   - 記録: 12-10 03:34 UTC に HypeCore の後で起動した TANUKI が「Run TANUKI VALUATION Pipeline」で47分止まり failure（04:23）、次の起動〔03:42〕が04:25から11分で success。原因は未調査（変更とは別の可能性。再発したら調べる）
