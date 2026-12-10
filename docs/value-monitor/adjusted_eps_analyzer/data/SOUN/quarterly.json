@@ -1,6 +1,6 @@
 {
   "ticker": "SOUN",
-  "last_updated": "2026-12-08T12:17:31.024594",
+  "last_updated": "2026-12-10T03:37:17.965034",
   "quarters": [
     {
       "gaap_eps": -0.10081358439342965,
@@ -83,28 +83,28 @@
         }
       },
       "ai_analysis": {
-        "health": "調整中",
-        "comment": "調整項目には恒常的なSBC・無形資産償却と一時的な貸倒引当異常分・偶発対価FV変動が混在。GAAP EPSは非現金・非経常項目により実態より悪化して表示されており、市場がGAAPのみで判断する場合、SOUNの事業実力（特にAIコア事業の進捗）を過小評価するリスクが高い。投資家は調整後EPSを基にSBCの希薄化効果や買収関連償却の継続性を注視すべきであり、過小評価の可能性がある一方で恒常的SBCを無視した過大評価リスクも存在する。",
+        "health": "調整大",
+        "comment": "調整項目に恒常的なSBC（株式報酬）と無形資産償却が大半を占め、Adjusted EPSをGAAPより改善させている。市場がGAAP EPS（-0.1008）で判断する場合、非現金・非経常項目の影響で企業の実力（コア運用力）が過小評価される可能性が高い。ただしSBCは継続的なコストであり希薄化リスクを伴うため、過大調整の懸念もあり投資家はキャッシュフローとSBCの今後の推移を注視すべき。偶発対価FV変動と異常貸倒は一過性が高いが全体として調整依存度が大きい。",
         "sources": [
           {
             "item": "sbc",
-            "snippet": "非現金費用。株式報酬関連で恒常的に発生するコスト。",
+            "snippet": "非現金費用である株式報酬費用をadd_back、毎期発生する恒常的コスト",
             "confidence": 0.2
           },
           {
             "item": "amortization_intangibles",
-            "snippet": "買収関連無形資産の償却。継続的に発生する非現金費用。",
+            "snippet": "買収関連無形資産の償却をadd_back、継続発生する非現金項目",
             "confidence": 0.2
           },
           {
             "item": "loan_loss_provision_abnormal",
-            "snippet": "マクロ変動による一時的影響。異常変動分として一過性。",
+            "snippet": "マクロ変動による一時的影響の異常貸倒引当金をadd_back",
             "confidence": 0.75
           },
           {
             "item": "contingent_consideration_fv",
-            "snippet": "非現金・非経常の買収偶発対価時価変動。",
-            "confidence": 0.65
+            "snippet": "非現金・非経常の買収偶発対価公正価値変動をadd_back",
+            "confidence": 0.7
           }
         ]
       }

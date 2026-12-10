@@ -5,9 +5,10 @@
 
 ## 今の状態（2026-12-08 終業）
 
-- BACKLOG.md のアクティブは **23件**（`^### [` の機械カウント）。rcc NG 0・WARN 173〔12-08 の実測〕、pytest 3296件通過・失敗0・skip 4（段4b の公開の前の kaihatsu、12-08）。二重の規則（CHECK-INV-3 の検出器）は **1**（4 TTM。12-10 の実測）。コマンド: `env -u DISCORD_WEB_HOOK python -m pytest tests/ src/subport/day_trade/test_logic.py -q -p no:cacheprovider`（`PYTHONUTF8=1`。約5〜7分。長いので分けるときは`-k`で絞る）＋`common/sec_data/audit.py`＋`report_consistency_check.py --fail-on-ng`
+- BACKLOG.md のアクティブは **22件**（`^### [` の機械カウント）。rcc NG 0・WARN 173〔12-08 の実測〕、pytest 3296件通過・失敗0・skip 4（段4b の公開の前の kaihatsu、12-08）。二重の規則（CHECK-INV-3 の検出器）は **1**（4 TTM。12-10 の実測）。コマンド: `env -u DISCORD_WEB_HOOK python -m pytest tests/ src/subport/day_trade/test_logic.py -q -p no:cacheprovider`（`PYTHONUTF8=1`。約5〜7分。長いので分けるときは`-k`で絞る）＋`common/sec_data/audit.py`＋`report_consistency_check.py --fail-on-ng`
 - **未公開のコードの置き場所**: **無し**。段4a（EPS ANALYZER の純利益を Layer3 に、`fe79423c62`）と段4b（Q4 の逆算を `q4_implied.py` の1か所に、`5d6cd6cf60`）は 12-08 に公開し、手順58・59 に合格。PARSER-LAYER3は段3（年次）以降が残る
 - 2026-12-10: DUPLICATE-RULES-ZERO-EPIC-1 の規則2（残りの bs_lines・cf_lines も）・4・8・9 を片付けた。規則4（HypeCore の売上TTMを共通の TTM `ttm_by_end`・`ttm_prior_year` から読む）は ID `DUPLICATE-RULES-ZERO-EPIC-1-4` で公開し、手順60 に合格（履歴へ移した）。二重の規則は **1**（4 TTM。残りは EPS ANALYZER の `calculate_ttm`〔位置で4つ前の窓〕）。EPIC の終わりの条件は未達
+- 2026-12-10（夜）: DUPLICATE-RULES-ZERO-EPIC-1 の最後の束（前年同期の `prior_year_by_end` 1か所化・EPS の TTM を共通の `ttm_windows` に・stock.html の前年同期）を ID `DUPLICATE-RULES-ZERO-EPIC-1-5`（scope 25銘柄）で公開し、手順61 に合格（履歴へ移した）。**2026-12-10 時点の検出式の二重は 0**。続き（`common/profitability.py::ttm_series`・`rotce.py` の窓を共通の `ttm_windows` に）はブランチ `method-change/ttm-windows-profitability-rotce` に試算まで済み・未公開（BACKLOG の EPIC の進捗）
 - 2026-12-10: 手順41・43・44・45 合格（読み取り。履歴へ移した）。POINT-IN-TIME-HISTORY-INTEGRITY-1・EARNINGS-REFLECTION-LAG-1・TANUKI-GUIDANCE-REVISION-BLIND-1 を BACKLOG_DONE.md へ移設。UNIVERSE-REBALANCE-2026Q4-1 は登録の工程が残るため BACKLOG に残す
 - 2026-12-10: 手順57 合格（②の2回目・②b。履歴へ移した）。DAILY-BAR-REFRESH-1 を BACKLOG_DONE.md へ移設。台帳 `auto_refresh` 0行、12-09 の足577本に `_fetched_at`、12-08 の足は値が動いた574本だけ更新
 - 2026-12-09: 手順57 ② の2回目は565行で不合格→台帳の判定を直した（前の値を取った時刻で判定・`_fetched_at`・台帳1,133行を削除）。②は12-10 にもう一度
@@ -53,11 +54,6 @@
    - 日時: 2026-12-07（月）06:30 JST ごろ（12-06〈日〉の SEC_Data_Update〔cron 19:30 UTC〕とその後の連鎖の後。手順56と同じ朝に確かめる）
    - 期限: 2026-12-16（台帳 `M:CEG` の review_by。12-07 に 12-09→12-16 へ延長。再確認は 12-13 の SEC_Data_Update の後。なお [M] は提出から30日〔12-09〕で CRITICAL＝🔴になる）
    - ⑫**CEG の9月期が Layer3 に入ったか（未反映。12-06 の SEC_Data_Update の取り込みで再確認）**: 11-30 の時点で `_freshness.json` の CEG は `SEC_LAG`（case b、提出 0001868275-26-000119・11-09）、`quarterly_2026Q3.json` 無し、TANUKI の `fcf_ttm_end` 2026-06-30・`earnings_pending` あり〔理論株価 $28.06・割安度 −88.2%・funda 65・timing 40 のまま〕。**台帳 `M:CEG`（review_by 2026-12-09）は外さない**（12-09 で CRITICAL＝台帳があっても🔴）。入っていれば、`quarterly_2026Q3.json` ができ `CEG_ttm_series.json` の最新の `ttm_end` が 2026-09-30・`fcf_ttm_end`＝2026-09-30・`earnings_pending` が無いことを確かめ、**理論株価・判定の前後を書き**、台帳 `M:CEG` を外す。合格: 入っている・前後を記録・台帳から外した
-
-61. **DUPLICATE-RULES-ZERO-EPIC-1 最後の束（前年同期の1か所化・EPS の TTM を共通の窓に）の公開の確認**（ID `DUPLICATE-RULES-ZERO-EPIC-1-5`、scope 25銘柄、試算は `.sim_out/e1cur`→`e2new`）
-   - 日時: HypeCore を手で1回・EPS（Adjusted_EPS_Data_Update）を手で1回動かした後（2026-12-10）
-   - 期限: 2026-12-11
-   - 確認の手順: ①HypeCore の月次（過去の月）の変化が4銘柄だけ（BROS 2か月・FRSH 2・GTLB 3・RCAT 33）で試算と一致、stage の変化0 ②EPS の `ttm.json` の変化が24銘柄の古い窓だけ（欠けた窓の消失。最新の窓は82銘柄とも不変）③TANUKI の理論株価・判定・funda の変化0 ④rcc NG 0 ⑤印は scope どおり
 
 ## 決まりへの参照（本文は `CLAUDE_CODE_PROCEDURES.md` の同名の節）
 

@@ -1,14 +1,89 @@
 {
   "ticker": "DELL",
-  "last_updated": "2026-12-08T12:19:22.072145",
+  "last_updated": "2026-12-10T03:38:45.441954",
   "quarters": [
     {
+      "gaap_eps": 8.822706065318817,
+      "adjusted_eps": 9.17626166325173,
+      "gaap_net_income": 5673000000.0,
+      "adjusted_net_income": 5900336249.470862,
+      "diluted_shares_used": 643000000.0,
+      "adjustments": [
+        {
+          "item_id": "sbc",
+          "item_name": "株式報酬費用",
+          "amount": 184000000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "非現金費用",
+          "extracted_from": "us-gaap:ShareBasedCompensation",
+          "category": "株式報酬関連",
+          "net_amount": 147288274.3050656,
+          "tax_rate_applied": 0.19952024834203472
+        },
+        {
+          "item_id": "amortization_intangibles",
+          "item_name": "無形資産償却費",
+          "amount": 100000000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "買収関連無形資産の償却",
+          "extracted_from": "us-gaap:AmortizationOfIntangibleAssets",
+          "category": "買収・統合関連",
+          "net_amount": 80047975.16579652,
+          "tax_rate_applied": 0.19952024834203472
+        }
+      ],
+      "net_adjustment_total": 227336249.47086212,
+      "filing_date": "2026-10-30",
+      "form": "10-Q",
+      "sector": "Technology",
+      "revenue": 54937000000.0,
+      "diluted_shares": 643000000.0,
+      "period_end": "2026-10-30",
+      "fiscal_year": 2027,
+      "quarter": 3,
+      "tax_expense": 1414000000.0,
+      "pretax_income": 7087000000.0,
+      "ai_analysis": {
+        "health": "調整中",
+        "comment": "調整項目であるSBCと無形資産償却はともに恒常的な性質が強く、毎期継続して発生するコストです。市場がGAAP EPS（8.82）のみで判断する場合、非現金費用を控除した保守的な数字に注目するため企業の実力（Adjusted EPS 9.18）が十分に見えにくくなり、過小評価の可能性があります。ただしSBCは実質的な株主希薄化を伴う報酬コスト、無形資産償却も買収の経済的対価を反映するため、調整を過度に信頼すると過大評価リスクが生じます。投資家はキャッシュフローや希薄化影響を総合的に検証すべきです。",
+        "sources": [
+          {
+            "item": "sbc",
+            "snippet": "株式報酬費用は非現金費用としてadd_backされているが、毎期発生する恒常的な従業員報酬コストであり一過性ではない。",
+            "confidence": 0.2
+          },
+          {
+            "item": "amortization_intangibles",
+            "snippet": "無形資産償却費は買収関連の継続的な非現金償却であり、恒常的な調整項目として扱われている。",
+            "confidence": 0.2
+          }
+        ]
+      }
+    },
+    {
       "gaap_eps": 6.338957055214724,
-      "adjusted_eps": 6.462499387220468,
+      "adjusted_eps": 6.689817278111037,
       "gaap_net_income": 4133000000.0,
-      "adjusted_net_income": 4213549600.4677453,
+      "adjusted_net_income": 4361760865.328396,
       "diluted_shares_used": 652000000.0,
       "adjustments": [
+        {
+          "item_id": "sbc",
+          "item_name": "株式報酬費用",
+          "amount": 184000000.0,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "非現金費用",
+          "extracted_from": "us-gaap:ShareBasedCompensation",
+          "category": "株式報酬関連",
+          "net_amount": 148211264.86065093,
+          "tax_rate_applied": 0.19450399532254922
+        },
         {
           "item_id": "amortization_intangibles",
           "item_name": "無形資産償却費",
@@ -23,7 +98,7 @@
           "tax_rate_applied": 0.19450399532254922
         }
       ],
-      "net_adjustment_total": 80549600.46774508,
+      "net_adjustment_total": 228760865.32839602,
       "filing_date": "2026-07-31",
       "form": "10-Q",
       "sector": "Technology",
@@ -33,18 +108,7 @@
       "fiscal_year": 2027,
       "quarter": 2,
       "tax_expense": 998000000.0,
-      "pretax_income": 5131000000.0,
-      "ai_analysis": {
-        "health": "調整中",
-        "comment": "無形資産償却費は買収関連で毎期発生する非現金費用であり恒常的性質が強いため、調整によりAdjusted EPSがGAAPを上回っている。市場がGAAP EPSで判断する場合、非現金償却の影響で企業の実力（特にキャッシュ生成力）が過小評価される可能性がある。投資家は過小評価リスクに注目すべきだが、継続的なM&A戦略下では償却が実質的な経済コストを反映している点も考慮し、過大評価を避ける必要がある。",
-        "sources": [
-          {
-            "item": "amortization_intangibles",
-            "snippet": "買収関連無形資産の償却は定期的に発生する非現金項目であり、調整で加算されているが恒常的な可能性が高い。",
-            "confidence": 0.2
-          }
-        ]
-      }
+      "pretax_income": 5131000000.0
     },
     {
       "gaap_eps": 5.240853658536586,
@@ -1504,9 +1568,9 @@
     },
     {
       "gaap_eps": 0.5432756324900133,
-      "adjusted_eps": -7.1904127829560585,
+      "adjusted_eps": -7.191078561917443,
       "gaap_net_income": 408000000.0,
-      "adjusted_net_income": -5400000000.0,
+      "adjusted_net_income": -5400500000.0,
       "diluted_shares_used": 751000000.0,
       "adjustments": [
         {
@@ -1551,12 +1615,12 @@
         {
           "item_id": "tax_one_time_dta",
           "item_name": "DTA認識（繰延税金資産）除外",
-          "amount": -5808000000.0,
-          "net_amount": -5808000000.0,
-          "note": "tax_expense=-5,533,000,000, median_normal_tax=275,000,000"
+          "amount": -5808500000.0,
+          "net_amount": -5808500000.0,
+          "note": "tax_expense=-5,533,000,000, median_normal_tax=275,500,000"
         }
       ],
-      "net_adjustment_total": -5808000000.0,
+      "net_adjustment_total": -5808500000.0,
       "filing_date": "2020-01-31",
       "form": "10-K",
       "sector": "Technology",
@@ -1570,9 +1634,9 @@
     },
     {
       "gaap_eps": 0.6653333333333333,
-      "adjusted_eps": -0.22533333333333333,
+      "adjusted_eps": -0.226,
       "gaap_net_income": 499000000.0,
-      "adjusted_net_income": -169000000.0,
+      "adjusted_net_income": -169500000.0,
       "diluted_shares_used": 750000000.0,
       "adjustments": [
         {
@@ -1617,12 +1681,12 @@
         {
           "item_id": "tax_one_time_dta",
           "item_name": "DTA認識（繰延税金資産）除外",
-          "amount": -668000000.0,
-          "net_amount": -668000000.0,
-          "note": "tax_expense=-393,000,000, median_normal_tax=275,000,000"
+          "amount": -668500000.0,
+          "net_amount": -668500000.0,
+          "note": "tax_expense=-393,000,000, median_normal_tax=275,500,000"
         }
       ],
-      "net_adjustment_total": -668000000.0,
+      "net_adjustment_total": -668500000.0,
       "filing_date": "2019-11-01",
       "form": "10-Q",
       "sector": "Technology",
@@ -1636,9 +1700,9 @@
     },
     {
       "gaap_eps": 4.548601864181092,
-      "adjusted_eps": -1.600532623169108,
+      "adjusted_eps": -1.6011984021304926,
       "gaap_net_income": 3416000000.0,
-      "adjusted_net_income": -1202000000.0,
+      "adjusted_net_income": -1202500000.0,
       "diluted_shares_used": 751000000.0,
       "adjustments": [
         {
@@ -1683,12 +1747,12 @@
         {
           "item_id": "tax_one_time_dta",
           "item_name": "DTA認識（繰延税金資産）除外",
-          "amount": -4618000000.0,
-          "net_amount": -4618000000.0,
-          "note": "tax_expense=-4,343,000,000, median_normal_tax=275,000,000"
+          "amount": -4618500000.0,
+          "net_amount": -4618500000.0,
+          "note": "tax_expense=-4,343,000,000, median_normal_tax=275,500,000"
         }
       ],
-      "net_adjustment_total": -4618000000.0,
+      "net_adjustment_total": -4618500000.0,
       "filing_date": "2019-08-02",
       "form": "10-Q",
       "sector": "Technology",
@@ -1702,9 +1766,9 @@
     },
     {
       "gaap_eps": 0.39014647137150466,
-      "adjusted_eps": -0.6045272969374168,
+      "adjusted_eps": -0.6051930758988016,
       "gaap_net_income": 293000000.0,
-      "adjusted_net_income": -454000000.0,
+      "adjusted_net_income": -454500000.0,
       "diluted_shares_used": 751000000.0,
       "adjustments": [
         {
@@ -1749,12 +1813,12 @@
         {
           "item_id": "tax_one_time_dta",
           "item_name": "DTA認識（繰延税金資産）除外",
-          "amount": -747000000.0,
-          "net_amount": -747000000.0,
-          "note": "tax_expense=-472,000,000, median_normal_tax=275,000,000"
+          "amount": -747500000.0,
+          "net_amount": -747500000.0,
+          "note": "tax_expense=-472,000,000, median_normal_tax=275,500,000"
         }
       ],
-      "net_adjustment_total": -747000000.0,
+      "net_adjustment_total": -747500000.0,
       "filing_date": "2019-05-03",
       "form": "10-Q",
       "sector": "Technology",
@@ -2254,11 +2318,11 @@
   ],
   "execution_metrics": {
     "revenue_growth_acceleration": {
-      "value": 0.3869579316641859,
+      "value": 0.6151493243220634,
       "reason": "ok",
       "method": "avg4q_yoy_diff",
-      "recent_4q_avg_yoy": 0.48898494512442076,
-      "prior_4q_avg_yoy": 0.10202701346023484
+      "recent_4q_avg_yoy": 0.7204900250416608,
+      "prior_4q_avg_yoy": 0.10534070071959742
     },
     "roic_trend": {
       "years": [
@@ -2286,9 +2350,9 @@
       "reason": "ok"
     },
     "sbc_ratio": {
-      "value": null,
-      "reason": "no_sbc_data",
-      "period_end": "2026-07-31"
+      "value": 0.0033492910060614885,
+      "reason": "ok",
+      "period_end": "2026-10-30"
     }
   }
 }

@@ -4,6 +4,53 @@
 
 ## 2026-12-10（完了）
 
+### ✅ [DUPLICATE-RULES-ZERO-EPIC-1] 二重実装の規則を0にする（本線。0になったら機能の追加に入る）
+**完了（2026-12-10）:** 終わりの条件を満たした（2026-12-10 時点の検出式で二重 0・読み手の決まっていない出力は12層とも 0。最後の束は手順61 に合格）。検出式を広げて見つかった写し（`profitability.ttm_series`・`rotce.py` の窓）は FINDINGS に移した。
+**型・処置（2026-11-28）:** 型—（開発の大義：`CHAT_RULES.md` 冒頭）・本線（EPIC。1件だけ登録。下の段ごとの作業は新しいBACKLOG項目にせず、この項目の進捗に書く）
+**優先度:** 高
+**分類:** 全体（二重実装の規則14件の一本化と、古い経路・デッドコードの削除）
+**登録日:** 2026-11-28
+**着手条件:** 段0〜3 は今から（ただし `parser-layer3-stage2a` のブランチと触るファイルが重ならない・計算の値が変わらない・MACRO PULSE に触らない）。**計算方法を変える段（4〜6）は、段2a の公開（12-01）とその確認の後**。**MAC-11・MAC-20 は手順55c（MARKETPULSE-REVIEW-EPIC-1 の移設）の後**
+**終わりの条件:** 二重実装の規則 0（出力の一覧の CHECK-INV-3 の種類 ＋ SYSTEM_MAP の【二重】の MAC-11・MAC-20 が0）。**「2026-12-10 の時点の検出式で 0」を満たした時点で閉じる**（2026-12-10 に決定。これより後に検出式を広げて見つかった写しは `FINDINGS.md` に書き、この終わりの条件には足さない）。その時点で機能の追加に入る（`CHAT_RULES.md`「開発の大義」）
+**この EPIC の間の決まり（2026-11-28、Koichi）:** 新しい機能・改善・ゲートや手順の改善は行わない（事故が起きたときを除く）。依頼を受けたら報告に「終業の数を増やす変更か」を書く
+**資料:** `docs/architecture/DUPLICATE_RULES_AND_OLD_PATHS_2026-11-28.md`（14件の表・+7,616行の内訳・古い経路・デッドコード・順番の案。§5 に 2026-11-28 の追記）
+
+#### 内容
+- **14件**（#は資料の表の番号。正にする案は資料）: 1 Q4の逆算／2 提出日が最新の選び方／3 データの古さの判定（**済 2026-11-28**）／4 TTM／~~5 会計年度（数え方から外した 2026-11-28）~~／6 期の名前（**済 2026-11-28**）／7 upside のしきい値／8 β・WACC／9 FCF の基準の選び方／10 JSON の書き込み／11 景気後退リスクの点数／12 段階の信号／13 MAC-11／14 MAC-20
+- **段（終業の数の見込み）**:
+  - 段0（11-29〜30）: 手順55a・b・c の確認だけ。二重 14・Python 変わらず
+  - 段1（12-01）: 段2a の公開。二重 14のまま・Python は**増える**（ブランチの分）
+  - 段2（段2a の確認の後、目安12-08）: 確実な古い側とデッドコードを**まとめて消す**（一覧は資料 §5）。Python −400〜−700
+  - 段3: 小さい種（6 期の名前〔済〕・5 会計年度〔外した〕・3 古さの判定〔済〕・10 JSON の書き込み〔MACRO の後〕・13・14〔MACRO の後〕）。二重 14→11（今日）→9（10・13・14 の後）。Python 小
+  - 段4（12月中旬、計算方法の変更の手順）: 2→1→4。二重 9→6
+  - 段5（MARKETPULSE-REVIEW-EPIC-1 の移設後）: 画面の写し 7・11・12。二重 6→3
+  - 段6（最後、全銘柄の試算）: 8・9。二重 3→0
+- **今日（2026-11-28）済**:
+  - 昼: `tools/sim/parser_l3/val_guard_proto.py` 削除・6 の一本化（`common/sec_data/utils.py::quarter_label`、32,872件の入力で前後同じ）。二重 14→13
+  - 夜: ① **5 会計年度を数え方から外した**（parser は `utils.py` を呼ぶ薄いラッパー、TAIL の `get_fiscal_year_end` は SEC の `fiscalYearEnd` を取る別の関数で、一本化する対象が無い。検出式〔`fiscal_year`〕と既知の一覧から削除）。二重 13→12
+    ② **3 古さの判定を一本化した**（判定は `common/sec_data/freshness.py::is_stale_period` の1か所。STONKS の `is_stale` はそれを呼び、EPS ANALYZER は実行時に Python で `stale`・`stale_days`・`stale_limit_days` を `summary.json` の各行に書き、画面〔`index.html`〕は読むだけ。基準が変わる銘柄は0〈EPS 82銘柄・STONKS 17銘柄で前後同じ。EPS で印が付くのは CEG 1銘柄〉。検出式は「判定の定義」だけに絞り、既知の一覧から削除）。二重 12→**11**
+    ③ **デッドコードの削除**（関数19件・約190行＋`newfield_q4_cutoff_check.py` 217行。parser・MACRO PULSE に関係しないもの。テストだけが呼ぶ3件はテストと一緒に）。`migrate_market_data_*` の2本は、移行が済んでいる〈`--check` が0件〉が、MARKETPULSE-REVIEW-EPIC-1 の確認〔手順55c〕とテストが絡むので手順55c の後に回した。`tools/sim/parser_l3` の3本は段2a の確認の後
+  - Python 78,939行・179ファイル → **78,362行・177ファイル**（−577行・−2ファイル。数え方は終業の数と同じ）。ワークフロー 21本（変わらず）。読み手の決まっていない出力 0
+- **今日（2026-11-29）済（MACRO PULSE の分、資料 §7）**: 10 JSON の書き込み（`common/json_io.py`）・12 段階の信号の表（`common/step_rules.py::MACRO_SIGNAL_STEPS`、画面は `data/05_signal_steps.json` を読む）・13 MAC-11（ティッカーの境目も同じ JSON）・14 MAC-20（`fetchLatestFedContext()` の1か所）。デッドコード3件・`migrate_market_data_*` 2本を削除。画面の前後比較は差0。**11 景気後退リスクの点数は止めた**（下）。二重 11→7
+- **11 景気後退リスクの点数（2026-11-29 Koichi決定「案a」、実装済み。夜に全期間の線を戻して完了）**: Python（`05_main.py::update_score_history`）が `data/05_score_history.json` を書き、画面は計算せず読むだけ。`points`＝当時の判定の記録（基準変更の線〈2026-11-28〉より前は当時の週次の記録・後は STEP-RULES-1。作り直さない）、`recomputed`＝今の基準で全日を再計算した参考値（線、11,273点）、`current`＝現在の8指標（カード）。画面は線＝再計算・点＝記録で凡例・ツールチップに区別を出し、比較バー・カスタム比較は記録があれば記録・無ければ再計算で、どちらかを表示する。前の画面（lerp）の線との差は `docs/architecture/SCORE_RECOMPUTED_VS_OLD_LINE_2026-11-29.csv`（8,440日。平均2.24pt・最大9pt・局面が変わる日13.8%）。`computeCurrentScore()` も廃止。二重 7→6
+- **残る二重（6）**: 1 Q4の逆算・2 提出日が最新の選び方・4 TTM・7 upside のしきい値・8 β・WACC・9 FCF の基準の選び方（資料の表の番号）
+- **規則2・3・5 の確認（資料 §5・§6）**: 2 は一部が同じ規則（`normalizer.py` と `layer3_builder.py` の写し）で残す＝段4。3 は上のとおり済。5 は外した
+- **段2 の進捗（2026-12-07、手順56 合格）**: ⑥ [M] の確認済みの台帳は、CEG が Layer3 に入って `M:CEG` を外した時点で完了とする（`M:CEG` は WARN-60 へ移さない。12-09 の 🔴 は本当の異常として出す）
+- **段4a 済（2026-12-08、公開 `fe79423c62`・手順58 合格）**: EPS ANALYZER の純利益は Layer3 の値を読む（31銘柄・420セル）。ただし EPS の Q4 の逆算のコード（`extract_key_facts.py`、Layer3 に値が無いときの純利益と、調整項目の Q4）は残っているので、規則1（Q4 の逆算）は3ファイルのまま・二重の規則は5
+- **段4b 済（2026-12-08、公開 `5d6cd6cf60`・手順59 合格）**: Q4 の逆算は `common/sec_data/q4_implied.py` の1か所（EPS ANALYZER の純利益と調整項目・parser の裏付けの判定が呼ぶ）。10銘柄・27セル。二重の規則は **4**（残りは 2 提出日の選び方・4 TTM・8 β/WACC・9 FCF の基準）
+- **規則2 済（2026-12-10）**: 提出日が最新の選び方は `fact_selection.select_latest_filed` の1か所（`filed_of` を足して、layer3_builder 2か所・bs_lines 2か所・cf_lines 2か所の `max(...key=filed)` を呼び出しに）。Layer3 84銘柄の前後の差0、TANUKI→HypeCore→TANUKI 82銘柄の全キーの差0（時刻だけ除く）。`>=`・`>` の比較の形（走査して後勝ち・新旧の比べ・RSS）と、同着を accn で決める share_unit_fix・出所ごとの split_adjust は別の規則として検出式から外した（同着の扱いが違うので呼び出しに替えない）。二重の規則は **3**（残りは 4 TTM・8 β/WACC・9 FCF の基準）
+- **規則8・9 済（2026-12-10）**: βの範囲は `calculator/wacc.py` の定数（BETA_FLOOR/CAP・YF_BETA_MIN/MAX）の1か所、override が無いときの決め方は `wacc.resolve_beta`（data_fetcher・beta_fetcher は読むだけ）。FCF の平均は data_fetcher の1行（系列の選びの後に1回。年次・TTM の2か所の代入を1つに）。表は12-02 に1つになっていた。検出式は定義と範囲の数字の直書き・平均の写しだけにし、β・WACC・FCF の段（calc_capped_beta・_determine_beta・_select_fcf_source・determine_fcf_base・_calc_fcf_2yr_avg）は規則の写しではないので数えない。TANUKI→HypeCore→TANUKI 82銘柄の全キーの差0（時刻だけ除く）。全銘柄がβの override を持つので resolve_beta には本番で届かない→`tests/test_beta_fcf_single_source.py` で整理の前の優先順位と全組み合わせで同じ答えを確認
+- **規則4 は止めた（2026-12-10）**: HypeCore の `rev.rolling(4).sum()` を `ttm_calculator` の期末ごとの TTM（連続・点に届く期末だけ）に替える試作で、**HypeCore の月次が7銘柄で変わる**（BROS 11か月・CART 24・ESTC 3・FRSH 11・GTLB 12・RCAT 36〔最新の月まで〕・SOUN 23。`rev_yoy`・`rule40_yoy_netmargin` が欠け、`fundamental_score` が動く）。原因は、`rolling(4)` が欠けた四半期を飛ばして合計する22点（AVAV 2・BROS・CART・ESTC・FRSH・GTLB・RCAT 8・RKLB・SOUN 3・TER 2）を、`ttm_calculator` は連続でないとして欠けにするため。理論株価・判定の変化は0だが HypeCore の表示と stage の基礎の値が動くので、計算方法の変更の手順（scope・印・読み合い）に回す。試作は戻した。ttm_calculator の `rolling` 相当の期末ごとの関数（`_flow_node`・`ttm_flow_by_end`）の案は `.sim_out` に残っていない（この項目に書いた形のとおり）。二重の規則は **1**（4 TTM）
+- **規則4 は公開した（2026-12-10、手順60 合格）**: `common/sec_data/ttm_calculator.py` に `ttm_by_end`（期末ごとの TTM。連続でない窓は欠け）と `ttm_prior_year`（1年前の TTM を期末の差350〜380日で探す）を足し、HypeCore の `rolling(4)` をやめてそれを読む。ID `DUPLICATE-RULES-ZERO-EPIC-1-4`・scope は RCAT の `hype.fundamental_score`（最新の月だけを比べる機械出力）。過去の月の変化は8銘柄（試算の7銘柄＋RKLB）の `fundamental_score`・`rev_yoy` だけ・stage の変化0・TANUKI の理論株価・判定の変化0。**この項目の終わりの条件は未達**: 検出式の二重は **1**（4 TTM）のまま。残りは `src/value/adjusted_eps_analyzer/pipeline.py::calculate_ttm`（EPS ANALYZER の四半期の記録を「位置で4つ前」の窓で合計。連続の検査なし。調整後 EPS の入力が Layer3 の flow と別なので、共通の TTM に寄せるかは STEP 0 から）。ほかに「行の位置で4つ前」を取る箇所（直していない）: `hypecore.py` の `ni.pct_change(4)`（純利益の前年同期比）・`adjusted_eps_analyzer/pipeline.py:529` の `_quarters[4]`・`common/sec_data/quarterly.py:1063` の `q_only[i-4]`（yoy急変の検査）
+- **最後の束を公開した（2026-12-10 夜、手順61 合格、ID `DUPLICATE-RULES-ZERO-EPIC-1-5`・scope 25銘柄）**: 前年同期は `common/sec_data/utils.py::prior_year_by_end` の1か所（hypecore の `ni.pct_change(4)`・基準混在の `ends[i-4]`、EPS の `_quarters[4]`、`quarterly.py` の `q_only[i-4]`、`stock.html` の `idx-4` を替えた）。EPS の `calculate_ttm` は `build_ttm_results`（共通の `ttm_windows`＋Layer3 の四半期の開始日）に。消えた窓56件は全部、連続する期末の間が70〜110日の外（本当の欠け。開始日の仮定によるものは0件）。`stock.html` は前年同期の代替を「期末の差350〜380日」に替えた（旧は降順の配列で4つ新しい期を指していた。350画面〈82銘柄・最新の四半期は0〉のうち20は値が変わり330は前年同期が無く表示が消える）。**2026-12-10 時点の検出式の二重は 0**、読み手の決まっていない出力は12層とも0 → **この EPIC は閉じる**（BACKLOG_DONE.md へ移設）。続き（検出式を広げて見つかった `common/profitability.py::ttm_series`・`rotce.py` の窓）は FINDINGS に書き、ブランチ `method-change/ttm-windows-profitability-rotce`（`261f93443d`）に試算まで済み・未公開（窓の差: profitability 11,203窓のうち7〔IONQ 2021-06-30 が消える・RCAT 2025-06-30 が増える〕、rotce 1,952窓のうち3〔IONQ・SOUN の 2021-06-30 が消える・RCAT 2025-06-30 が増える〕。scope の案は IONQ・RCAT・SOUN の3銘柄）
+- **段2 ②の残り（2026-12-07）**: normalizer 側は `break_on_restating=False`（基準が混ざる四半期を欠けにしない。HON SBC 3期・RCAT OCF 5期）。段4 で Layer3 の規則（案4）に揃えるときに値が変わる
+
+#### 投資判断への影響
+段3まではなし（値は変わらない）。段4〜6 は IV・判定・EPS に効くので、計算方法の変更の手順（scope・派生ファイル・印）で行う
+
+#### 規模の見込み
+大（段ごとに分ける）
+
 ### ✅ [POINT-IN-TIME-HISTORY-INTEGRITY-1] 過去の時点の値の基準が混ざる: 日足の分割の調整の経路が無い・HONの併合と分社・Q4のfirst_filedが翌年の10-Kの日付
 **完了（2026-12-10）:** 手順43に合格（12-10、読み取り）。倍率の履歴の直近12か月の株数は公開直後（5cde1fe3f3）から84銘柄1008か月で差0、stage_v2のラベルの変化0（SOUNの`raw`欄だけ）、NVDAの2021-01は25.2B・CRWVの2025-11〜2026-02は497.886M。(1)〜(4)が全部済み。
 **型・処置（2026-11-11 束ね）:** 型C・型X・根治策
