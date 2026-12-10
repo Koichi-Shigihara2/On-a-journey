@@ -2671,7 +2671,7 @@ Layer3の保持期間（[[LAYER3-RETENTION-PERIOD-1]]）・日足の履歴（[[M
 - 削除（Koichi決定）: KULR・QBTS・SPIR・BBAI・RDW（投資対象の水準に達していない。ONDS も当初は削除の一覧にあったが、2026-12-11 保有のため登録に戻した〈2026-12-03 に500株取得〉）、RXRX・FCX・SCCO・XOM（機能が構造的に働かない）、PEP・PM・MO・VZ（守り株のうち役割が重なる。KO・JNJ・CAKE・WMTは景気後退期の指標として残す）
 - データを直して残す: HON（分社。[[POINT-IN-TIME-HISTORY-INTEGRITY-1]]と一緒に）、ASTS（profitabilityのTTMの期末が2021-03-31で止まっている。複数の種類の株は[[TANUKI-SHARES-SINGLE-SOURCE-1]]の決定に合わせる）
 - 登録の順: 銀行（[[BANK-ACL-MACRO-SIGNAL-1]]）とAI投資の確認用 → 景気指標を兼ねる銘柄 → その他。数銘柄ずつ、定時の実行の合間に
-  - AI投資の確認用: ORCL・AVGO・ANET・MU・SMCI・CRDO・PWR・ETN・MPWR・BE・FIX・MTZ・POWL・NVT・CIEN・WDC・SMTC・APLD
+  - AI投資の確認用: ORCL・ANET・MU・SMCI・CRDO・PWR・ETN・MPWR・BE・FIX・MTZ・POWL・NVT・CIEN・WDC・SMTC・APLD
   - 景気指標を兼ねる: ADP・LOW・WYNN
   - 質の高い成長株: CRWD・PANW・SNOW・MDB・WDAY・TEAM・HUBS・TTD・NFLX・UBER・DASH・ABNB・DUOL・MELI・VEEV・FIG・PATH
   - 金融: MA・AXP・PYPL・HOOD・COIN・AFRM・UPST・IBKR・SCHW・CHYM・HNGE・OSCR
@@ -2679,6 +2679,7 @@ Layer3の保持期間（[[LAYER3-RETENTION-PERIOD-1]]）・日足の履歴（[[M
   - STONKS向け: OKLO・SMR・ACHR・TEM・RGTI・LUNR・RIVN・AUR・SYM・SERV・OUST
   - 最初の決算書類の後: ANT・SPCX・AMBQ
   - 20-Fの可能性があり要確認: SHOP・NBIS・ARM・CLS・MNDY・GLBE・ONON・BLSH
+- 2026-12-11 に登録した（保有のため）: ONDS（登録に戻した）・AVGO（旧CIKは 1649338〔FY2016・17〕・1441634〔FY2009〜15〕の2段で `cik_history.json` に登録。以前の 1054374 は別の会社〔Broadcom Corp〕で誤り）
 - 登録しない: TSM・ASML・NVO・SPOT・NU・PONY・RZLV・GRRR・POET（20-F等）、EDIT（創薬）、SHEL（資源）、VWAV・ASPI・BLND
 
 #### 規模の見込み

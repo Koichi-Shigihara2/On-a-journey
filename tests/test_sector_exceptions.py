@@ -101,11 +101,12 @@ def test_mega_tech_is_a_rule_on_market_cap_and_industry():
     assert not sm.is_mega_tech(None, 2e12) and not sm.is_mega_tech("Software - Application", None)
 
 
-def test_mega_tech_rule_gives_the_same_six_tickers_as_the_old_hand_list():
-    """今の登録銘柄では、規則で出る銘柄が以前の手書きの6銘柄（_mega_tech_tickers）と同じ"""
+def test_mega_tech_rule_gives_the_old_hand_list_plus_avgo():
+    """今の登録銘柄では、規則で出る銘柄が以前の手書きの6銘柄（_mega_tech_tickers）に AVGO を足した7銘柄
+    （AVGO は 2026-12-11 に保有のため登録に戻した。時価総額の規則で mega_tech になる）"""
     import maturity_config as mc
     master = json.load(open(os.path.join(REPO, "config", "sector_master.json"), encoding="utf-8"))["tickers"]
-    assert {t for t, e in master.items() if e.get("mega_tech")} == {"MSFT", "AMZN", "GOOGL", "AAPL", "META", "NVDA"}
+    assert {t for t, e in master.items() if e.get("mega_tech")} == {"MSFT", "AMZN", "GOOGL", "AAPL", "META", "NVDA", "AVGO"}
     assert mc.is_mega_tech_ticker("NVDA") and not mc.is_mega_tech_ticker("TSLA") and not mc.is_mega_tech_ticker("LLY")
     cfg = json.load(open(os.path.join(REPO, "config", "maturity_config.json"), encoding="utf-8"))
     assert "_mega_tech_tickers" not in cfg["_sector_caps"] and cfg["_sector_caps"]["_mega_tech_cap"] == 0.15

@@ -7,6 +7,10 @@
     "legacy_ciks": ["1288776"],
     "transition_note": "2015年Alphabet Inc.持株会社体制移行に伴うCIK切替（旧CIK 1288776「Google Inc.」→新CIK 1652044「Alphabet Inc.」）。同一事業継続のため旧CIKのCompany Factsデータを統合する。旧CIK自身がFY2014 10-K（accn 0001288776-15-000008）でMotorola Mobile分離等に伴う過去年度revenueの遡及修正を行っている点に留意（本人データ優先ロジックの動作検証対象）。"
   },
+  "AVGO": {
+    "legacy_ciks": ["1649338", "1441634"],
+    "transition_note": "2段の切替。FY2009〜FY2015は CIK 1441634「Avago Technologies LTD」（2016-02 に Form 15 で消滅）、FY2016・FY2017は CIK 1649338「Broadcom Ltd」（現 Broadcom Pte. Ltd.）、FY2018以降は現CIK 1730168「Broadcom Inc.」。いずれも10月末〜11月初の決算で同一事業が続く（売上は 2009 1.48B・2015 6.82B・2016 13.24B・2017 17.64B・2018 20.85B と切れ目なし）。以前の登録の旧CIK 1054374「Broadcom Corp」（12月決算、2016年にAvagoが買収した別の会社）は誤りで、使わない（[[AVGO-CIK-HISTORY-WRONG-LEGACY-CIK-1]]、2026-12-11 に SEC の submissions・company_facts で確認）。"
+  },
   "DELL": {
     "legacy_ciks": ["826083"],
     "transition_note": "旧CIK 826083「Dell Inc.」は2013年のLBOにより非公開化（最終自社10-KはFY2012、期末2013-02-01、filed 2013-03-12）。新CIK 1571996「Dell Technologies Inc.」の最初の自社10-KはFY2017（filed 2017-03-31）で、2016年のEMC統合完了(2016年9月)後の初回申告にあたる。実データで検証した結果、FY2013〜FY2016の4年間は旧CIK・新CIKいずれの自社10-Kも存在しない完全な申告ギャップであることを確認した。ただしannual_2015.json/annual_2016.jsonにはFY2017 10-K（accn 0001571996-17-000004）の比較年度再掲データ（is_own_data=False）が入る一方、FY2014のみ比較年度ウィンドウにも含まれず値が完全に欠落する。同一事業継続のため旧CIKのCompany Factsデータを統合するが、上記の申告ギャップ自体は旧CIK統合では埋まらない（フロントエンドに注記を別途表示）。"
