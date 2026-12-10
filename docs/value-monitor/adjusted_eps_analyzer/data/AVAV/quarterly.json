@@ -1,7 +1,51 @@
 {
   "ticker": "AVAV",
-  "last_updated": "2026-12-08T12:15:13.032537",
+  "last_updated": "2026-12-10T03:35:17.391839",
   "quarters": [
+    {
+      "gaap_eps": 0.2523010050321137,
+      "adjusted_eps": 0.36093365115605147,
+      "gaap_net_income": 12827000.0,
+      "adjusted_net_income": 18349891.007328283,
+      "diluted_shares_used": 50840067.0,
+      "adjustments": [
+        {
+          "item_id": "ma_integration",
+          "item_name": "M&A統合費用",
+          "amount": 6933000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "一過性の買収統合コスト",
+          "extracted_from": "us-gaap:BusinessCombinationAcquisitionRelatedCosts",
+          "category": "買収・統合関連",
+          "net_amount": 5522891.007328282,
+          "tax_rate_applied": 0.2033908831201093
+        }
+      ],
+      "net_adjustment_total": 5522891.007328282,
+      "filing_date": "2026-10-31",
+      "form": "10-Q",
+      "sector": "宇宙・航空",
+      "revenue": 549470000.0,
+      "diluted_shares": 50840067.0,
+      "period_end": "2026-10-31",
+      "fiscal_year": 2027,
+      "quarter": 2,
+      "tax_expense": 3275000.0,
+      "pretax_income": 16102000.0,
+      "ai_analysis": {
+        "health": "調整大",
+        "comment": "M&A統合費用は典型的な一過性項目であり、GAAP EPSに織り込まれることで企業の本業収益力が低く表示されるため、市場がGAAPベースで判断している場合に実力が見えにくくなり過小評価の可能性がある。Adjusted EPSは0.36とGAAPの0.25を大幅に上回っており、投資家は今後のM&A頻度や統合効果の持続性を注視すべき。過大調整の兆候は見られないが、買収依存のビジネスモデルであれば調整の再発リスクあり。",
+        "sources": [
+          {
+            "item": "ma_integration",
+            "snippet": "一過性の買収統合コスト",
+            "confidence": 0.8
+          }
+        ]
+      }
+    },
     {
       "gaap_eps": -0.10168077355264213,
       "adjusted_eps": 0.06454858551721819,
@@ -59,28 +103,7 @@
       "fiscal_year": 2027,
       "quarter": 1,
       "tax_expense": -397000.0,
-      "pretax_income": -5463000.0,
-      "ai_analysis": {
-        "health": "調整大",
-        "comment": "調整項目はM&A統合費用、異常変動の貸倒引当金、在庫評価損と主に一過性の性質を持つが、合計でEPSを約0.17押し上げており赤字から黒字化している。市場がGAAP EPSのマイナス値で判断する場合、AVAVの本業収益力を実質的に過小評価している可能性が高い。投資家はこれら非経常項目の再発リスクを注視し、過小評価による投資機会がある一方で、調整の恣意性による過大評価リスクにも留意すべき。",
-        "sources": [
-          {
-            "item": "ma_integration",
-            "snippet": "一過性の買収統合コスト",
-            "confidence": 0.8
-          },
-          {
-            "item": "loan_loss_provision_abnormal",
-            "snippet": "マクロ変動による一時的影響",
-            "confidence": 0.65
-          },
-          {
-            "item": "inventory_writeoff",
-            "snippet": "一過性の在庫評価損",
-            "confidence": 0.7
-          }
-        ]
-      }
+      "pretax_income": -5463000.0
     },
     {
       "gaap_eps": 1.2869711880532306,
@@ -1096,9 +1119,9 @@
     },
     {
       "gaap_eps": 0.29401835099050316,
-      "adjusted_eps": -0.17925478136304446,
+      "adjusted_eps": -0.18271834832497447,
       "gaap_net_income": 7258000.0,
-      "adjusted_net_income": -4425000.0,
+      "adjusted_net_income": -4510500.0,
       "diluted_shares_used": 24685534.0,
       "adjustments": [
         {
@@ -1117,12 +1140,12 @@
         {
           "item_id": "tax_one_time_dta",
           "item_name": "DTA認識（繰延税金資産）除外",
-          "amount": -11683000.0,
-          "net_amount": -11683000.0,
-          "note": "tax_expense=-10,369,000, median_normal_tax=1,314,000"
+          "amount": -11768500.0,
+          "net_amount": -11768500.0,
+          "note": "tax_expense=-10,369,000, median_normal_tax=1,399,500"
         }
       ],
-      "net_adjustment_total": -11683000.0,
+      "net_adjustment_total": -11768500.0,
       "filing_date": "2022-04-30",
       "form": "10-K",
       "sector": "宇宙・航空",
@@ -1136,9 +1159,9 @@
     },
     {
       "gaap_eps": 0.00040193502776547077,
-      "adjusted_eps": -0.6712314963683361,
+      "adjusted_eps": -0.674668040855731,
       "gaap_net_income": 10000.0,
-      "adjusted_net_income": -16700000.0,
+      "adjusted_net_income": -16785500.0,
       "diluted_shares_used": 24879643.0,
       "adjustments": [
         {
@@ -1157,12 +1180,12 @@
         {
           "item_id": "tax_one_time_dta",
           "item_name": "DTA認識（繰延税金資産）除外",
-          "amount": -16710000.0,
-          "net_amount": -16710000.0,
-          "note": "tax_expense=-15,396,000, median_normal_tax=1,314,000"
+          "amount": -16795500.0,
+          "net_amount": -16795500.0,
+          "note": "tax_expense=-15,396,000, median_normal_tax=1,399,500"
         }
       ],
-      "net_adjustment_total": -16710000.0,
+      "net_adjustment_total": -16795500.0,
       "filing_date": "2022-01-29",
       "form": "10-Q",
       "sector": "宇宙・航空",
@@ -1176,9 +1199,9 @@
     },
     {
       "gaap_eps": 0.1014631997997257,
-      "adjusted_eps": -0.3335225973614746,
+      "adjusted_eps": -0.33695828194875244,
       "gaap_net_income": 2525000.0,
-      "adjusted_net_income": -8300000.0,
+      "adjusted_net_income": -8385500.0,
       "diluted_shares_used": 24885870.0,
       "adjustments": [
         {
@@ -1197,12 +1220,12 @@
         {
           "item_id": "tax_one_time_dta",
           "item_name": "DTA認識（繰延税金資産）除外",
-          "amount": -10825000.0,
-          "net_amount": -10825000.0,
-          "note": "tax_expense=-9,511,000, median_normal_tax=1,314,000"
+          "amount": -10910500.0,
+          "net_amount": -10910500.0,
+          "note": "tax_expense=-9,511,000, median_normal_tax=1,399,500"
         }
       ],
-      "net_adjustment_total": -10825000.0,
+      "net_adjustment_total": -10910500.0,
       "filing_date": "2021-10-30",
       "form": "10-Q",
       "sector": "宇宙・航空",
@@ -1283,20 +1306,20 @@
     },
     {
       "gaap_eps": 0.01063440665822674,
-      "adjusted_eps": -0.0816128883073215,
+      "adjusted_eps": -0.08513708121150128,
       "gaap_net_income": 258000.0,
-      "adjusted_net_income": -1980000.0,
+      "adjusted_net_income": -2065500.0,
       "diluted_shares_used": 24260874.0,
       "adjustments": [
         {
           "item_id": "tax_one_time_dta",
           "item_name": "DTA認識（繰延税金資産）除外",
-          "amount": -2238000.0,
-          "net_amount": -2238000.0,
-          "note": "tax_expense=-924,000, median_normal_tax=1,314,000"
+          "amount": -2323500.0,
+          "net_amount": -2323500.0,
+          "note": "tax_expense=-924,000, median_normal_tax=1,399,500"
         }
       ],
-      "net_adjustment_total": -2238000.0,
+      "net_adjustment_total": -2323500.0,
       "filing_date": "2021-01-31",
       "form": "10-Q",
       "sector": "宇宙・航空",
@@ -1831,11 +1854,11 @@
   ],
   "execution_metrics": {
     "revenue_growth_acceleration": {
-      "value": 0.6485504109736494,
+      "value": -0.05377984415332271,
       "reason": "ok",
       "method": "avg4q_yoy_diff",
-      "recent_4q_avg_yoy": 1.082711257948918,
-      "prior_4q_avg_yoy": 0.4341608469752686
+      "recent_4q_avg_yoy": 0.7466231082589233,
+      "prior_4q_avg_yoy": 0.800402952412246
     },
     "roic_trend": {
       "years": [
@@ -1865,7 +1888,7 @@
     "sbc_ratio": {
       "value": null,
       "reason": "no_sbc_data",
-      "period_end": "2026-08-01"
+      "period_end": "2026-10-31"
     }
   }
 }

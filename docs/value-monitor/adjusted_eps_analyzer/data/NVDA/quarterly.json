@@ -1,25 +1,87 @@
 {
   "ticker": "NVDA",
-  "last_updated": "2026-12-08T12:17:05.843292",
+  "last_updated": "2026-12-10T03:36:57.992711",
   "quarters": [
     {
+      "gaap_eps": 2.699371537252956,
+      "adjusted_eps": 2.7797545083497606,
+      "gaap_net_income": 65287000000.0,
+      "adjusted_net_income": 67231142538.94731,
+      "diluted_shares_used": 24186000000.0,
+      "adjustments": [
+        {
+          "item_id": "sbc",
+          "item_name": "株式報酬費用",
+          "amount": 2088000000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "非現金費用",
+          "extracted_from": "us-gaap:ShareBasedCompensation",
+          "category": "株式報酬関連",
+          "net_amount": 1725188959.337864,
+          "tax_rate_applied": 0.17376007694546744
+        },
+        {
+          "item_id": "amortization_intangibles",
+          "item_name": "無形資産償却費",
+          "amount": 265000000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "買収関連無形資産の償却",
+          "extracted_from": "us-gaap:AmortizationOfIntangibleAssets",
+          "category": "買収・統合関連",
+          "net_amount": 218953579.60945112,
+          "tax_rate_applied": 0.17376007694546744
+        }
+      ],
+      "net_adjustment_total": 1944142538.947315,
+      "filing_date": "2026-10-25",
+      "form": "10-Q",
+      "sector": "Technology",
+      "revenue": 115844000000.0,
+      "diluted_shares": 24186000000.0,
+      "period_end": "2026-10-25",
+      "fiscal_year": 2027,
+      "quarter": 3,
+      "tax_expense": 13730000000.0,
+      "pretax_income": 79017000000.0,
+      "ai_analysis": {
+        "health": "調整中",
+        "comment": "調整項目のSBCと無形資産償却費を加回すことでAdjusted EPSがGAAP EPSを上回っていますが、両者とも恒常的に発生する項目です。市場がGAAP EPSで判断する場合、非現金費用を反映した保守的な数値のみを見ており、NVDAの現金生成力や成長実力を過小評価している可能性があります。ただしSBCは実質的な株主希薄化コストであるため、これを無視した調整は過大評価リスクを伴い、投資家は非GAAPの持続可能性と希薄化影響を慎重に検証すべきです。",
+        "sources": [
+          {
+            "item": "sbc",
+            "snippet": "非現金費用として毎期発生する株式報酬費用であり、テック企業では恒常的な運用コストである。",
+            "confidence": 0.2
+          },
+          {
+            "item": "amortization_intangibles",
+            "snippet": "買収関連無形資産の償却で、買収後も複数期にわたって継続的に計上される傾向がある。",
+            "confidence": 0.2
+          }
+        ]
+      }
+    },
+    {
       "gaap_eps": 2.4578134651019146,
-      "adjusted_eps": 2.5356308771733307,
+      "adjusted_eps": 2.5355965055248895,
       "gaap_net_income": 59688000000.0,
-      "adjusted_net_income": 61577795852.154335,
+      "adjusted_net_income": 61576961136.671936,
       "diluted_shares_used": 24285000000.0,
       "adjustments": [
         {
           "item_id": "sbc",
           "item_name": "株式報酬費用",
-          "amount": 2027000000,
+          "amount": 2026000000.0,
           "unit": "USD",
           "direction": "add_back",
           "pre_tax": true,
           "reason": "非現金費用",
-          "extracted_from": "us-gaap:AllocatedShareBasedCompensationExpense",
+          "extracted_from": "us-gaap:ShareBasedCompensation",
           "category": "株式報酬関連",
-          "net_amount": 1691968282.8254576,
+          "net_amount": 1691133567.3430574,
           "tax_rate_applied": 0.16528451759967555
         },
         {
@@ -36,7 +98,7 @@
           "tax_rate_applied": 0.16528451759967555
         }
       ],
-      "net_adjustment_total": 1889795852.1543345,
+      "net_adjustment_total": 1888961136.6719344,
       "filing_date": "2026-07-26",
       "form": "10-Q",
       "sector": "Technology",
@@ -46,23 +108,7 @@
       "fiscal_year": 2027,
       "quarter": 2,
       "tax_expense": 11819000000.0,
-      "pretax_income": 71507000000.0,
-      "ai_analysis": {
-        "health": "調整中",
-        "comment": "SBCと無形資産償却はともに恒常的に発生する非現金費用であり、特にSBCはNVDAの事業モデル上避けられない継続コストです。市場がGAAP EPSで判断する場合、これらの費用によりキャッシュ生成力や真の実力がやや過小評価される可能性がありますが、調整後EPSは持続可能性を過大評価するリスクが高いため、投資家は希薄化効果や長期的な現金流出を慎重に考慮すべきです。全体として過小評価リスクは中程度ですが、過大調整の懸念もあります。",
-        "sources": [
-          {
-            "item": "sbc",
-            "snippet": "株式報酬費用は非現金費用だが、テック企業で毎期発生する恒常的なコスト",
-            "confidence": 0.2
-          },
-          {
-            "item": "amortization_intangibles",
-            "snippet": "買収関連無形資産の償却は定期的に発生する非現金費用で恒常的",
-            "confidence": 0.2
-          }
-        ]
-      }
+      "pretax_income": 71507000000.0
     },
     {
       "gaap_eps": 2.3910868763068347,
@@ -1769,11 +1815,11 @@
   ],
   "execution_metrics": {
     "revenue_growth_acceleration": {
-      "value": 0.07611995821828221,
+      "value": 0.2557094467628819,
       "reason": "ok",
       "method": "avg4q_yoy_diff",
-      "recent_4q_avg_yoy": 0.8169671911385018,
-      "prior_4q_avg_yoy": 0.7408472329202196
+      "recent_4q_avg_yoy": 0.9187674670116347,
+      "prior_4q_avg_yoy": 0.6630580202487528
     },
     "roic_trend": {
       "years": [
@@ -1801,9 +1847,9 @@
       "reason": "ok"
     },
     "sbc_ratio": {
-      "value": 0.02106608744452874,
+      "value": 0.018024239494492594,
       "reason": "ok",
-      "period_end": "2026-07-26"
+      "period_end": "2026-10-25"
     }
   }
 }

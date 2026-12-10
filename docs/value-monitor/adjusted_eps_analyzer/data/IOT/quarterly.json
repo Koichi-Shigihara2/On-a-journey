@@ -1,7 +1,69 @@
 {
   "ticker": "IOT",
-  "last_updated": "2026-12-08T12:16:23.847184",
+  "last_updated": "2026-12-10T03:36:13.212184",
   "quarters": [
+    {
+      "gaap_eps": 0.0903317355852344,
+      "adjusted_eps": 0.22684387630161,
+      "gaap_net_income": 53810000.0,
+      "adjusted_net_income": 135129352.98660308,
+      "diluted_shares_used": 595693193.0,
+      "adjustments": [
+        {
+          "item_id": "sbc",
+          "item_name": "株式報酬費用",
+          "amount": 84818000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "非現金費用",
+          "extracted_from": "us-gaap:ShareBasedCompensation",
+          "category": "株式報酬関連",
+          "net_amount": 76621840.98311117,
+          "tax_rate_applied": 0.09663230702078367
+        },
+        {
+          "item_id": "loan_loss_provision_abnormal",
+          "item_name": "貸倒引当金繰入（異常変動分）",
+          "amount": 5200000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "マクロ変動による一時的影響",
+          "extracted_from": "us-gaap:ProvisionForDoubtfulAccounts",
+          "category": "金融関連",
+          "net_amount": 4697512.003491925,
+          "tax_rate_applied": 0.09663230702078367
+        }
+      ],
+      "net_adjustment_total": 81319352.9866031,
+      "filing_date": "2026-10-31",
+      "form": "10-Q",
+      "sector": "Technology",
+      "revenue": 541164000.0,
+      "diluted_shares": 595693193.0,
+      "period_end": "2026-10-31",
+      "fiscal_year": 2027,
+      "quarter": 3,
+      "tax_expense": 5756000.0,
+      "pretax_income": 59566000.0,
+      "ai_analysis": {
+        "health": "過大調整",
+        "comment": "調整の大部分を占めるSBC（株式報酬費用）は恒常的な非現金コストであり、毎期発生する性質上、一過性調整として加算するのは過大調整のリスクが高い。GAAP EPSが0.09に対してAdjusted EPSが0.23と大幅に上方修正されているが、市場がGAAPベースで判断する場合でも企業の実力（特に株主希薄化効果を含む真の収益力）はむしろ過大に見せかけられている可能性があり、過小評価ではなく過大評価リスクが大きい。貸倒引当金の異常変動分は一時的と判断できるが影響額は小さい。投資家はSBCの継続性と将来の希薄化効果、キャッシュフロー実態に特に注目すべき。",
+        "sources": [
+          {
+            "item": "sbc",
+            "snippet": "株式報酬費用は非現金費用として毎期継続的に発生する恒常的コストであり、株主希薄化を伴う実質的な負担である（調整根拠: us-gaap:ShareBasedCompensation、category:株式報酬関連）。",
+            "confidence": 0.2
+          },
+          {
+            "item": "loan_loss_provision_abnormal",
+            "snippet": "貸倒引当金繰入の異常変動分はマクロ変動による一時的影響とされ、非経常的調整として扱える（調整根拠: us-gaap:ProvisionForDoubtfulAccounts、reason:マクロ変動による一時的影響）。",
+            "confidence": 0.75
+          }
+        ]
+      }
+    },
     {
       "gaap_eps": 0.027507149813952032,
       "adjusted_eps": 0.1845642032185609,
@@ -12,12 +74,12 @@
         {
           "item_id": "sbc",
           "item_name": "株式報酬費用",
-          "amount": 96385000,
+          "amount": 96385000.0,
           "unit": "USD",
           "direction": "add_back",
           "pre_tax": true,
           "reason": "非現金費用",
-          "extracted_from": "us-gaap:AllocatedShareBasedCompensationExpense",
+          "extracted_from": "us-gaap:ShareBasedCompensation",
           "category": "株式報酬関連",
           "net_amount": 89308298.81909977,
           "tax_rate_applied": 0.07342118774602088
@@ -46,23 +108,7 @@
       "fiscal_year": 2027,
       "quarter": 2,
       "tax_expense": 1287000.0,
-      "pretax_income": 17529000.0,
-      "ai_analysis": {
-        "health": "過大調整",
-        "comment": "主な調整項目であるSBC（株式報酬費用）は恒常的に発生する非現金コストであり、毎期同様の支出が見込まれるため一過性とは言えず、調整により実力値が過大に見える可能性が高い。異常貸倒引当金はマクロ要因による一時的項目と判断されるが、全体として調整幅が大きく（GAAP EPSの約6.7倍）、市場がGAAP EPSで判断している場合でも企業の実力は過小評価されているとは言い難い。投資家はSBCによる株式希薄化効果を考慮すべきであり、調整後EPSを過信すると過大評価リスクが生じる。",
-        "sources": [
-          {
-            "item": "sbc",
-            "snippet": "非現金費用だが恒常的な株式報酬関連コストであり、毎期発生する可能性が高い",
-            "confidence": 0.2
-          },
-          {
-            "item": "loan_loss_provision_abnormal",
-            "snippet": "マクロ変動による一時的影響として異常変動分を調整。一過性の性質が強い",
-            "confidence": 0.75
-          }
-        ]
-      }
+      "pretax_income": 17529000.0
     },
     {
       "gaap_eps": 0.07573581033108091,
@@ -929,11 +975,11 @@
   ],
   "execution_metrics": {
     "revenue_growth_acceleration": {
-      "value": -0.010262465546706068,
+      "value": 0.007892656446142343,
       "reason": "ok",
       "method": "avg4q_yoy_diff",
-      "recent_4q_avg_yoy": 0.2947154400115667,
-      "prior_4q_avg_yoy": 0.30497790555827275
+      "recent_4q_avg_yoy": 0.29697272117453155,
+      "prior_4q_avg_yoy": 0.2890800647283892
     },
     "roic_trend": {
       "years": [
@@ -961,9 +1007,9 @@
       "reason": "insufficient_data"
     },
     "sbc_ratio": {
-      "value": 0.18957117597657133,
+      "value": 0.1567325247060041,
       "reason": "ok",
-      "period_end": "2026-08-01"
+      "period_end": "2026-10-31"
     }
   }
 }

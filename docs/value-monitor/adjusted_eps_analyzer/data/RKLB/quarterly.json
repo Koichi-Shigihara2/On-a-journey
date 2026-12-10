@@ -1,6 +1,6 @@
 {
   "ticker": "RKLB",
-  "last_updated": "2026-12-08T12:17:08.181874",
+  "last_updated": "2026-12-10T03:36:51.362103",
   "quarters": [
     {
       "gaap_eps": -0.12215458556788208,
@@ -36,12 +36,12 @@
       "pretax_income": -76174000.0,
       "ai_analysis": {
         "health": "調整小",
-        "comment": "調整項目は一過性の在庫評価損と明記されており、恒常的コストではなく非経常的と判断される。市場がGAAP EPS（-0.122）で判断する場合、Adjusted EPS（-0.120）より悪化した数値によりRocket Labの運用実力が見えにくくなり、企業の実力を過小評価するリスクがある。ただし調整額は小さく影響は限定的。投資家として注目すべきは今後の在庫管理効率と同様の書き下げ再発リスクであり、過小評価の可能性はあるが過大調整の懸念は低い。",
+        "comment": "調整項目は一過性の在庫評価損とされ、GAAP EPS(-0.122)とAdjusted EPS(-0.120)の差は僅か0.002程度と小さいため、市場がGAAPベースで判断していても企業の実力が見えにくくなる影響は限定的です。在庫評価損が真に非経常的な場合、わずかに業績が良好である可能性を示唆しますが、調整幅が小さいため過小評価リスクは低く、投資家は今後の決算で同様の在庫減損が恒常化しないかを注視すべきです。恒常化すれば調整依存の過大評価リスクが生じる可能性があります。",
         "sources": [
           {
             "item": "inventory_writeoff",
-            "snippet": "一過性の在庫評価損としてadd_back調整。reason: 一過性の在庫評価損、extracted_from: us-gaap:InventoryWriteDown。非経常的な在庫減損のため調整対象。",
-            "confidence": 0.75
+            "snippet": "一過性の在庫評価損としてadd_back調整。reason: 一過性の在庫評価損、category: 在庫・サプライチェーン関連、extracted_from: us-gaap:InventoryWriteDown",
+            "confidence": 0.6
           }
         ]
       }
