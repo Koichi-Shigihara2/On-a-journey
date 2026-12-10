@@ -227,6 +227,25 @@ def ttm_by_end(entries: list[dict]) -> dict[str, float]:
     return out
 
 
+PRIOR_YEAR_GAP_DAYS = (350, 380)  # 1年前のTTMの期末の差（52週決算の371日までを含む）
+
+
+def ttm_prior_year(ttm: dict[str, float]) -> dict[str, float]:
+    """
+    [[DUPLICATE-RULES-ZERO-EPIC-1]] 規則4: ttm_by_end の結果から、各期末の「1年前のTTM」を返す。
+    行の位置で4つ前を取らず、期末の差が PRIOR_YEAR_GAP_DAYS の TTM を探す（欠けた四半期があっても別の期と取り違えない）。
+    1年前が無い期末は結果に入れない＝欠け。
+    """
+    lo, hi = PRIOR_YEAR_GAP_DAYS
+    ends = {date.fromisoformat(k): v for k, v in ttm.items()}
+    out: dict[str, float] = {}
+    for d, _v in ends.items():
+        cand = [(abs((d - p).days - 365), pv) for p, pv in ends.items() if lo <= (d - p).days <= hi]
+        if cand:
+            out[d.isoformat()] = min(cand, key=lambda x: x[0])[1]
+    return out
+
+
 # [[LAYER3-RETENTION-PERIOD-1]]（2026-10-14、Koichi了承）: TANUKI VALUATIONのFCFの
 # 平均（「5年平均」）・方式・外れ値・CAGRに使うTTMの点数。4四半期がそろう点のうち
 # 直近の5点。年次の経路（get_fcf_list_with_dates(years=5)）・FCFのCAGR（fcf_list[:5]）と揃える。

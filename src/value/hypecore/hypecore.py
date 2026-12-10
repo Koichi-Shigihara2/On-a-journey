@@ -36,7 +36,7 @@ if str(_REPO_ROOT) not in sys.path:
 from common.sec_data.layer3_builder import (  # noqa: E402
     build_ticker_store, get_quarterly_series,
 )
-from common.sec_data.ttm_calculator import ttm_by_end  # noqa: E402  共通のTTM（規則4）
+from common.sec_data.ttm_calculator import ttm_by_end, ttm_prior_year  # noqa: E402  共通のTTM（規則4）
 from common import method_change as _method_change  # noqa: E402  計算方法の変更の印（[[METHOD-CHANGE-PUBLISH-TIMING-1]]）
 from common.sec_data.basis_mix import from_store as _basis_mix_from_store  # noqa: E402  [[QUARTERLY-BASIS-MIX-1]]
 
@@ -296,12 +296,11 @@ def fetch_quarterly_fundamentals(ticker: str) -> pd.DataFrame:
 
     # TTM売上は共通のTTM（common/sec_data/ttm_calculator.ttm_by_end）を読む。欠けた四半期をまたぐ窓は欠け
     # （[[DUPLICATE-RULES-ZERO-EPIC-1]] 規則4。以前は rolling(4) で欠けた四半期を飛ばして合計していた）。
-    # 1年前のTTMは「期末が約1年前」のものだけ（行の位置で4つ前ではなく、期末の差で見る）
+    # 1年前のTTMも共通側（ttm_prior_year。期末の差で探す）
     _ttm = ttm_by_end(_entries("Revenue"))
     rev_ttm = pd.Series({pd.Timestamp(k): v for k, v in _ttm.items()}, dtype=float).reindex(rev.index)
-    _ends = pd.Series(rev.index, index=rev.index)
-    _gap = (_ends - _ends.shift(4)).dt.days
-    rev_ttm_prior = rev_ttm.shift(4).where(_gap.between(350, 380)).replace(0, np.nan)
+    rev_ttm_prior = pd.Series({pd.Timestamp(k): v for k, v in ttm_prior_year(_ttm).items()},
+                              dtype=float).reindex(rev.index).replace(0, np.nan)
     rev_yoy       = (rev_ttm / rev_ttm_prior - 1) * 100
     ni_yoy      = ni.pct_change(4) * 100 if not ni.empty else pd.Series(dtype=float)
     # [[RULE40-DEFINITION-MISMATCH-1]]: 旧変数名"op_margin"はNetIncome/Revenue

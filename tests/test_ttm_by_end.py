@@ -24,3 +24,9 @@ def test_window_across_missing_quarter_is_absent():
 
 def test_fewer_than_four_quarters():
     assert ttm_by_end(QS[:3]) == {}
+
+
+def test_prior_year_is_found_by_end_date_not_position():
+    from common.sec_data.ttm_calculator import ttm_prior_year
+    ttm = {"2023-12-31": 10, "2024-03-31": 14, "2024-12-31": 30}
+    assert ttm_prior_year(ttm) == {"2024-12-31": 10}
