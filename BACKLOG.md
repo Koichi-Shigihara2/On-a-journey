@@ -1873,7 +1873,7 @@ Phase 2の説明も「取得時検証6項目の実装」から「複数ソース
 
 ## 優先度：高
 
-（[[DUPLICATE-RULES-ZERO-EPIC-1]]は2026-12-10、終わりの条件〈2026-12-10 時点の検出式で二重0・読み手の決まっていない出力0〉を満たして完了、BACKLOG_DONE.md「2026-12-10（完了）」参照。続きは FINDINGS.md の TTM の窓の行とブランチ method-change/ttm-windows-profitability-rotce）
+（[[DUPLICATE-RULES-ZERO-EPIC-1]]は2026-12-10、終わりの条件〈2026-12-10 時点の検出式で二重0・読み手の決まっていない出力0〉を満たして完了、BACKLOG_DONE.md「2026-12-10（完了）」参照。続きの TTM の窓〈profitability・rotce〉は 2026-12-11 に ID -6 で公開済み、FINDINGS.md の行は「済」）
 
 ### [PORTFOLIO-PRICE-WEEKLY-STALE-1] ポートフォリオの株価が週1回しか更新されず、損益が止まる
 **型・処置:** 型A（入力の時点のずれ）・不具合
@@ -2860,6 +2860,21 @@ EPS 予想の改定（上方・下方）を、見通しの悪化の印として�
 ## 優先度：低（アイデア段階）
 
 （[[MARKETDATA-DAILY-ROW-WRITE-1]]は2026-11-04、次回の確認手順24の本番の確認で完了、BACKLOG_DONE.md「2026-11-04（完了）」参照）
+
+### [TANUKI-PIPELINE-HANG-1] TANUKI VALUATION の Pipeline の段が47分止まり、終わらないまま failure になった（12-10 03:34 UTC）
+**型・処置:** 型B（原因不明の止まり）・不具合（登録だけ。実装は許可されていない）
+**優先度:** 低
+**分類:** TANUKI VALUATION / `.github/workflows/TANUKI_VALUATION_Update.yml`
+**登録日:** 2026-12-11
+**発見:** 2026-12-10 DUPLICATE-RULES-ZERO-EPIC-1-5 の手順61（HypeCore の後の連鎖の起動）
+
+#### 内容
+- run 48465437293（03:34:46 UTC 起動）の「Run TANUKI VALUATION Pipeline」の段が 03:36:34 に始まり、終了の記録（conclusion・completedAt）が無いまま 04:23:50 にジョブが failure（約47分）。後ろの段（Consistency Check Gate 等）は未実行
+- 次の起動 run 48466378815（03:42 起動。concurrency `tanuki-valuation` で待ち、前の run の終了直後の 04:25:50 に Pipeline の段を始め）は同じ段が約11分で success。同じ変更・同じデータで再現しなかった
+- ワークフローに `timeout-minutes` が無く、止まっても既定の上限（360分）まで待つ。今回は47分でジョブが落ちたため、ランナー側の事情（GitHub の障害・ランナーの消失）の可能性があり、原因は未調査
+- 調べること: 失敗 run の生ログ（取得できれば）、同時刻の GitHub Status、Pipeline の段の通常の所要時間（過去の run の startedAt〜completedAt）、外部 API（yfinance 等）の待ちの有無
+- 直し方の案（着手時に決める）: Pipeline の段に `timeout-minutes`（通常の所要の3倍程度）を付け、止まったら早く落として再実行する／外部呼び出しの待ち時間の上限を確かめる
+- 再発しなければ放置でよい。2回目が出たら優先度を上げる
 
 ---
 

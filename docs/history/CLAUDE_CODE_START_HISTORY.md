@@ -3478,3 +3478,9 @@ Update workflows実装・本番消費者8ファイル中3/8切替完了〉へ既
 61. **最後の束（前年同期の1か所化・EPS の TTM を共通の窓に）の公開の確認**（ID `DUPLICATE-RULES-ZERO-EPIC-1-5`、公開 `af3bfbed09`、HypeCore〔run 48465079713〕・EPS〔run 48465094155〕を手で1回ずつ→TANUKI〔48466378815〕）
    - 結果（2026-12-10 夜、全て success）: ①HypeCore の過去の月の変化は4銘柄だけ（BROS 2か月・FRSH 2・GTLB 3・RCAT 33〔項目では53〕）で試算と一致、stage の変化0 ②EPS の `ttm.json` の消えた窓は55件（欠けた四半期をまたぐ窓。試算の56件と同じ組）、新しい窓5・値が変わった窓18は新しい提出の取り込み（DELL・IOT・NVDA は試算に無い3銘柄、最新の窓が変わったのは AVAV・CPRT・DELL・IOT・NVDA）③TANUKI は82銘柄で理論株価・判定・funda の変化0、印は scope の25銘柄 ④rcc NG 0・WARN 166
    - 記録: 12-10 03:34 UTC に HypeCore の後で起動した TANUKI が「Run TANUKI VALUATION Pipeline」で47分止まり failure（04:23）、次の起動〔03:42〕が04:25から11分で success。原因は未調査（変更とは別の可能性。再発したら調べる）
+
+## 2026-12-11 済んだ手順（62。profitability・rotce の窓の公開の確認に合格）
+62. **`profitability.ttm_series`・`rotce.py` の窓を共通の `ttm_windows` に（公開 `6c4b871d4a`、ID `DUPLICATE-RULES-ZERO-EPIC-1-6`、scope IONQ・RCAT・SOUN）**
+   - 公開前の試算（全84銘柄、前後を同じ日に作り直し）: TANUKI の latest.json は calculation_date だけ・理論株価と判定の変化0／profitability は RCAT の黒字化の回帰の基準だけ（R² 0.001→0.04、stage は「赤字」のまま）／rotce の履歴は IONQ・SOUN の 2021-06-30 の TTM が欠けに・IONQ・RCAT の 2025-06-30 が増え、ほかの銘柄は同じ
+   - 確認（Market Data Daily 48580776212〔rotce〕・Market Data Weekly 48580781763〔profitability〕を手で1回ずつ→TANUKI 連鎖、全て success）: rotce の history の ttm_net_income・基準は試算と全銘柄一致、profitability も RCAT 以外は試算と一致（RCAT r2 0.04）、TANUKI は82銘柄で理論株価・判定・funda の変化0（97d91b6d44→11f80b45d5）、3銘柄に印
+   - 同時に scope の道具へ rotce の履歴と profitability の比較を足した（`scripts/method_change_scope.py`、これが無いと list の履歴の変化は scope から漏れる）
