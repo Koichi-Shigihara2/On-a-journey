@@ -16,7 +16,8 @@ config/method_change.json の scope は手で書かない。
   tanuki/{T}.json または tanuki/{T}/latest.json   … TANUKI VALUATIONのlatest.json（項目はキーのまま）
   hypecore/{T}_poc.json                            … HypeCoreの最新の月（項目は "hype.<キー>"）と、過去の全部の月（"hype.<月>.<キー>"）
   stonks/results.json                              … Stonksの各銘柄（項目は "stonks.<キー>"）
-  rotce/{T}.json                                   … ROTCEの各銘柄（項目は "rotce.<キー>"）
+  rotce/{T}.json                                   … ROTCEの各銘柄（項目は "rotce.<キー>"）と、全期間の history（項目は "rotce.hist.<期末日>.<キー>"。窓が消えた期は「無くなった」）
+  profitability/profitability.json                 … 収益の段階（項目は "profit.<キー>"。breakeven の basis_ends・margins は列ごと1つの値。as_of は比べない）
   eps/{T}/quarterly.json                           … EPS ANALYZERの四半期（項目は "eps.<期末日>.<gaap_net_income|gaap_eps|adjusted_eps>"）
   eps/{T}/ttm.json                                 … EPS ANALYZERのTTM（項目は "eps.ttm.<期間>.<net_income|diluted_shares|eps|adjusted_eps>"）
   無いものは比べない。dictは1段だけ "<キー>.<キー>" に開き、listは比べない。時刻・印のキーは比べない
@@ -41,6 +42,7 @@ SOURCES = {
     "stonks": os.path.join(REPO_ROOT, "docs", "value-monitor", "stonks-silo", "data", "results.json"),
     "rotce": os.path.join(REPO_ROOT, "docs", "common", "sec_data", "rotce"),
     "eps": os.path.join(REPO_ROOT, "docs", "value-monitor", "adjusted_eps_analyzer", "data"),
+    "profitability": os.path.join(REPO_ROOT, "docs", "common", "profitability.json"),
 }
 EPS_QUARTER_FIELDS = ("gaap_net_income", "gaap_eps", "adjusted_eps")
 EPS_TTM_FIELDS = ("net_income", "diluted_shares", "eps", "adjusted_eps")
@@ -108,7 +110,21 @@ def load_snapshot(root: str) -> dict[str, dict[str, Any]]:
     if os.path.isdir(rdir):
         for name in sorted(os.listdir(rdir)):
             if name.endswith(".json") and not name.startswith("_"):
-                put(name[:-5], flatten(_read(os.path.join(rdir, name)), "rotce."))
+                r = _read(os.path.join(rdir, name))
+                put(name[:-5], flatten(r, "rotce."))
+                # 履歴（四半期ごとの TTM・TCE。list）は期末日ごとに比べる。TTM の窓の規則が変わると過去の期だけが変わる
+                for row in (r or {}).get("history") or []:
+                    if row.get("end"):
+                        put(name[:-5], flatten(row, f"rotce.hist.{row['end']}."))
+    ppath = os.path.join(root, "profitability", "profitability.json")
+    if os.path.isfile(ppath):
+        for t, row in ((_read(ppath) or {}).get("tickers") or {}).items():
+            f = flatten({k: v for k, v in row.items() if k != "as_of"}, "profit.")
+            for k in ("basis_ends", "margins"):          # 黒字化の回帰の基準の期末と率（list）は列ごと1つの値として比べる
+                v = (row.get("breakeven") or {}).get(k)
+                if isinstance(v, list):
+                    f[f"profit.breakeven.{k}"] = json.dumps(v)
+            put(t, f)
     edir = os.path.join(root, "eps")
     if os.path.isdir(edir):
         for t in sorted(os.listdir(edir)):
@@ -198,6 +214,9 @@ def snapshot(dest: str) -> None:
                 if os.path.isfile(p):
                     os.makedirs(os.path.join(dest, "eps", t), exist_ok=True)
                     shutil.copy2(p, os.path.join(dest, "eps", t, fn))
+    if os.path.isfile(SOURCES["profitability"]):
+        os.makedirs(os.path.join(dest, "profitability"), exist_ok=True)
+        shutil.copy2(SOURCES["profitability"], os.path.join(dest, "profitability", "profitability.json"))
     if os.path.isfile(SOURCES["stonks"]):
         os.makedirs(os.path.join(dest, "stonks"), exist_ok=True)
         shutil.copy2(SOURCES["stonks"], os.path.join(dest, "stonks", "results.json"))

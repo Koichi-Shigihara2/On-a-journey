@@ -47457,6 +47457,88 @@
         }
       ],
       "reason": "前年同期・TTMの窓を共通の規則へ（欠けた四半期をまたぐ窓を欠けに。HypeCore の純利益の前年比・EPS の TTM）"
+    },
+    {
+      "id": "DUPLICATE-RULES-ZERO-EPIC-1-6",
+      "committed_at": "2026-12-11T00:10:46+09:00",
+      "scope": [
+        {
+          "ticker": "IONQ",
+          "fields": [
+            "rotce.hist.2021-06-30.rotce_ttm",
+            "rotce.hist.2021-06-30.rotce_ttm_basis",
+            "rotce.hist.2021-06-30.rotce_ttm_tce_avg",
+            "rotce.hist.2021-06-30.ttm_net_income",
+            "rotce.percentile.first_quarter",
+            "rotce.percentile.n_quarters",
+            "rotce.percentile.ptbv",
+            "rotce.percentile.rotce"
+          ],
+          "before": {
+            "rotce.hist.2021-06-30.rotce_ttm": -1.0681665402570004,
+            "rotce.hist.2021-06-30.rotce_ttm_basis": "avg4",
+            "rotce.hist.2021-06-30.rotce_ttm_tce_avg": 34732971.5,
+            "rotce.hist.2021-06-30.ttm_net_income": -37100598,
+            "rotce.percentile.first_quarter": "2021-06-30",
+            "rotce.percentile.n_quarters": 21,
+            "rotce.percentile.ptbv": 80.95238095238095,
+            "rotce.percentile.rotce": 92.85714285714286
+          },
+          "after": {
+            "rotce.hist.2021-06-30.rotce_ttm": null,
+            "rotce.hist.2021-06-30.rotce_ttm_basis": null,
+            "rotce.hist.2021-06-30.rotce_ttm_tce_avg": null,
+            "rotce.hist.2021-06-30.ttm_net_income": null,
+            "rotce.percentile.first_quarter": "2021-09-30",
+            "rotce.percentile.n_quarters": 20,
+            "rotce.percentile.ptbv": 85.0,
+            "rotce.percentile.rotce": 92.5
+          }
+        },
+        {
+          "ticker": "RCAT",
+          "fields": [
+            "profit.breakeven.basis_ends",
+            "profit.breakeven.margins",
+            "profit.breakeven.r2",
+            "profit.breakeven.slope_per_quarter",
+            "profit.stage_reason",
+            "rotce.hist.2025-06-30.ttm_net_income",
+            "rotce.percentile.n_quarters"
+          ],
+          "before": {
+            "profit.breakeven.basis_ends": "[\"2023-07-31\", \"2023-10-31\", \"2024-01-31\", \"2025-09-30\", \"2025-12-31\", \"2026-03-31\", \"2026-06-30\", \"2026-09-30\"]",
+            "profit.breakeven.margins": "[-1.6739, -1.6169, -1.2405, -2.3158, -1.5553, -1.437, -1.4589, -1.7581]",
+            "profit.breakeven.r2": 0.001,
+            "profit.breakeven.slope_per_quarter": 0.00442,
+            "profit.stage_reason": "見込み不明（TTMの営業利益率が直線に乗らない、R² 0.001 < 0.5）",
+            "rotce.hist.2025-06-30.ttm_net_income": null,
+            "rotce.percentile.n_quarters": 9
+          },
+          "after": {
+            "profit.breakeven.basis_ends": "[\"2023-10-31\", \"2024-01-31\", \"2025-06-30\", \"2025-09-30\", \"2025-12-31\", \"2026-03-31\", \"2026-06-30\", \"2026-09-30\"]",
+            "profit.breakeven.margins": "[-1.6169, -1.2405, -3.7258, -2.3158, -1.5553, -1.437, -1.4589, -1.7581]",
+            "profit.breakeven.r2": 0.04,
+            "profit.breakeven.slope_per_quarter": 0.06603,
+            "profit.stage_reason": "見込み不明（TTMの営業利益率が直線に乗らない、R² 0.04 < 0.5）",
+            "rotce.hist.2025-06-30.ttm_net_income": -67599624,
+            "rotce.percentile.n_quarters": 10
+          }
+        },
+        {
+          "ticker": "SOUN",
+          "fields": [
+            "rotce.hist.2021-06-30.ttm_net_income"
+          ],
+          "before": {
+            "rotce.hist.2021-06-30.ttm_net_income": -14737465
+          },
+          "after": {
+            "rotce.hist.2021-06-30.ttm_net_income": null
+          }
+        }
+      ],
+      "reason": "TTM の窓を共通の規則へ（欠けた四半期をまたぐ窓を欠けに。収益の段階の黒字化の回帰・ROTCE の履歴の TTM）"
     }
   ]
 }
