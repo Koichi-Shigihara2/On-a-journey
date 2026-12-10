@@ -1,17 +1,17 @@
 AVGO INTEGRATED INVESTMENT REPORT
-Generated: 2026-12-11T07:57:23+09:00
+Generated: 2026-12-11T08:36:04+09:00
 Price: $322.66
 Validation_Status: PASS (品質ゲート: 全チェック通過)
 
 [1. TANUKI SCORE]
-Classification: HOLD
-Funda_Score: 25/100
+Classification: TRIM
+Funda_Score: 100/100
 Timing_Score (components):
   Deviation_Rate: -40.0%
   MA200_Deviation: -12.1%
-  HypeCore_Phase: N/A
+  HypeCore_Phase: Phase4 (期待剥落期)
   Analyst_Consensus: Strong Buy | Target: $500 median ($350-$660) | 47 analysts | vs IV: +158.1%
-Comment: 割高(-40%超)、FCF黒字
+Comment: 割高(-40%超)、FCF黒字、売上成長加速
 Definition:
 
 Funda_Score: Composite score of financial health,
@@ -67,13 +67,15 @@ BULL: Growth=21.5%, IV=$235.46, Deviation=-27.0%
 Return_Outlook(BASE): 1年後: $228.36 (-29.2%) / 3年後: $317.43 (-1.6%) / 5年後: $441.24 (+36.8%)
   5yr_Annualized_Return: +6.5%/yr
 Growth_Rate_Rec: 22.5% (recommended)
+TTM_YoY_Growth: 48.7%
+(DCF Base vs TTM actual: -30.8pt discount)
 Discount_Rate_Primary: 10.00% (DCF discount rate used)
-WACC_CAPM_Reference: 11.14%
-  参考①β込みWACC_IV: $160.61 (Deviation: -50.2%)
+WACC_CAPM_Reference: 12.33%
+  参考①β込みWACC_IV: $135.44 (Deviation: -58.0%)
   参考②Rf理論上限_IV（Rf 4.93%、^TNX 2026-12-10）: $992.97 (Deviation: +207.7%)
   金利感応度チェック: 10年国債利回りが基準4.30%→現在4.93%（^TNX 2026-12-10）に変化すると、Rf基準の必要成長率は-15.3%→-4.8%（+10.4pt、金利環境のみに起因し企業側の材料変化ではない。参考②と同じRf基準の割引率体系だが、Rm=10%基準の主計算とは別のため単純比較不可）
 Terminal_Growth_Rate: 3.5%
-Beta: 1.2
+Beta: 1.408
 FCF_TTM_End: 2026-08-02 (FCF/RICE算出に用いたTTM期末日)
 FCF_Base: $27,938.91M (5yr平均 + R&D補正) [ボトムアップ: OCF-CapEx]
 FCF_Breakdown（TTM 2026-08-02）: OCF=$40,653M / CapEx=$1,250M / SBC(非現金)=$8,482M / D&A=$8,626M
@@ -82,8 +84,8 @@ FCF_Breakdown（TTM 2026-08-02）: OCF=$40,653M / CapEx=$1,250M / SBC(非現金)
    直接算出が困難なため見送り、OCF自体の年次推移で代替してください。]
 DCF_Reliability: NORMAL  (通常判定適用)
 Earnings_Pending: ⚠️ 最新の決算（12-09 発表）は未反映。次の取り込みは日曜（Layer3の最新の期末 2026-08-02）
-Guidance_Gap: 空欄（アナリストの売上予想（次の会計年度）が取れていない）
-Upside_Context: β込みWACCの上昇余地 -50%／逆算した成長率 27.4%・TANUKI 17.9%との差 -9.5pt
+Guidance_Gap: 成長率 17.9% − アナリストの売上予想の伸び（次の会計年度・43人）54.7% = -36.8pt／EPS予想の改定（次の会計年度・30日）引き上げ1・引き下げ1
+Upside_Context: β込みWACCの上昇余地 -58%／逆算した成長率 27.4%・TANUKI 17.9%との差 -9.5pt・アナリストの売上予想 54.7%との差 +27.3pt
 DCF_FCF_PV: $260.59B (7yr discounted FCF sum, pre-alpha, Rm=10%)
 DCF_TV_PV:  $722.91B (terminal value present value, pre-alpha, Rm=10%)
 DCF_v0:     $983.50B (= FCF_PV + TV_PV, Rm=10% enterprise value)
@@ -170,7 +172,7 @@ market-priced future potential.
 
 [4. 成長率根拠]
 Phase1成長率 : 17.9%
-成長モデル: セグメント加重モデル（Layer 1）
+成長モデル: セグメント加重モデル（Layer 1）  HypePhase=4
 DCF適用値:  17.9%（セグメント加重平均 → DCF G として直接使用）
 推奨成長率: 22.5%（Layer 2 参考値・DCF未適用）
 推奨成長率の候補: 今の伸び(TTM売上の前年比) 48.7%
@@ -239,12 +241,15 @@ for unconfigured segments.
 
 
 [6. EPS ANALYZER]
-Latest_Adjusted_EPS: N/A
-Latest_GAAP_EPS: N/A
-Adjustment_Delta: N/A
-YoY_Growth: N/A%
+Latest_Adjusted_EPS: $3.3838 (直近四半期値)
+Latest_GAAP_EPS: $2.6781
+Adjustment_Delta: $0.7057 (sbc/amortization_intangibles)
+YoY_Growth: 114.6%
 Recent Surprises (Adjusted EPS):
-  N/A
+  2026 Q3: Actual=$3.3838 vs Est=N/A -> N/A%
+  2026 Q2: Actual=$2.6744 vs Est=N/A -> N/A%
+  2026 Q1: Actual=$2.2643 vs Est=N/A -> N/A%
+  2025 Q4: Actual=$2.5899 vs Est=N/A -> N/A%
 Definition:
 
 EPS_Source: SEC EDGAR XBRL (EPS Basic/Diluted tags). May differ from
@@ -259,7 +264,8 @@ Positive surprise historically correlates with
 short-term price appreciation (PEAD effect)
 PER_Comparison:
   Market_PER_GAAP: 41.3x
-  Adjusted_EPS_PER: N/A
+  Adjusted_EPS_PER: 29.6x (TTM調整後EPS: $10.9124)
+  Delta: -11.7x (cheaper on adjusted basis)
 Forward_Estimates:
   Next_Earnings_Date: 2027-03-04
   Next_Quarter_EPS: $4.26 (yfinance analyst estimate)
@@ -274,11 +280,16 @@ Compare with TANUKI G scenario for cross-validation
 
 
 [7. HYPECORE]
-Current_Phase: N/A
+Current_Phase: Phase4 (期待剥落期)
 Alpha_Premium: 1.0
-HYPE_Signal: N/A
+HYPE_Signal: 実体維持・期待崩壊中 — 売上・EPSは強い。期待の過熱訂正が続いているが、実体が下支え。
 Phase_History (recent 6 months):
-N/A
+2026-07: Phase2 (期待拡大期)
+2026-08: Phase4 (期待剥落期)
+2026-09: Phase4 (期待剥落期)
+2026-10: Phase4 (期待剥落期)
+2026-11: Phase4 (期待剥落期)
+2026-12: Phase4 (期待剥落期)
 Valuation_Multiples (PER・PS: 倍率の部品〈SEC〉、PEG・EV_EBITDA・Forward PER: yfinance):
   PER: 41.3x
   PER_Forward_yf: 16.7x
@@ -329,13 +340,13 @@ Note: Uses ForwardEPS from yfinance (analyst consensus).
 
 [8. STONKS SILO]
 Short_Report_Target: no
-Short_Interest: N/A%
+Short_Interest: 1.3%
 Institutional_Ownership: N/A (not in data source)
 Analyst_Consensus: Strong Buy | Target: $500 median ($350-$660) | 47 analysts | vs IV: +158.1%
 Insider_Activity: Sell優勢 | 買い0件 / 売り16件 | 直近90日
 Runway_Months: N/A (profitable or not in STONKS)
 Runway_Basis: 直近4四半期（営業CF−設備投資）・期末 2026-08-02
-Revenue_Growth_YoY: N/A%
+Revenue_Growth_YoY: 48.7%
 Next_Earnings_Date: 2027-03-04
 Breakeven_Estimate: 営業黒字：達成済み（TTM営業利益）
 Definition:
