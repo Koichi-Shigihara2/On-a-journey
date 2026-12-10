@@ -1,7 +1,7 @@
 {
  "_schema_version": "1.0",
  "_description": "収益の段階・黒字化の見込み・構造的赤字・赤字の質の点数（common/profitability.py が機械で作る）。読み手は [[DEFICIT-QUALITY-ADOPT-1]] で寄せる（今は読む処理なし）",
- "generated_at": "2026-12-10T15:38:20+00:00",
+ "generated_at": "2026-12-10T22:40:16+00:00",
  "rules": {
   "revenue_stage": "TTMの営業利益（GAAP）",
   "breakeven_method": "ttm_operating_margin_ols_8q",
@@ -4918,6 +4918,106 @@
     "score": 75.0,
     "reason": "売上CAGR +100% (超高成長) / R&D+SM 9% (低投資) / 粗利率 71% (高収益構造) / 純利益黒字",
     "fiscal_year_end": "2026-01-25"
+   }
+  },
+  "ONDS": {
+   "as_of": "2026-12-10",
+   "ttm_end": "2026-09-30",
+   "ttm_operating_income": -418443908.0,
+   "ttm_revenue": 331494120.0,
+   "operating_margin": -1.2623,
+   "revenue_stage": "near_profit",
+   "revenue_stage_label": "黒字化目前",
+   "stage_reason": "最新のTTMの営業利益率から直近8点の回帰の傾きで2.51四半期後に0（2027年、R² 0.752）",
+   "breakeven": {
+    "method": "ttm_operating_margin_ols_8q",
+    "basis_ends": [
+     "2024-12-31",
+     "2025-03-31",
+     "2025-06-30",
+     "2025-09-30",
+     "2025-12-31",
+     "2026-03-31",
+     "2026-06-30",
+     "2026-09-30"
+    ],
+    "margins": [
+     -4.8117,
+     -3.3093,
+     -2.2774,
+     -1.7609,
+     -1.1509,
+     -0.9393,
+     -1.2935,
+     -1.195
+    ],
+    "slope_per_quarter": 0.47643,
+    "r2": 0.752,
+    "quarters_to_zero": 2.51,
+    "year": 2027,
+    "reason": "PREDICTED"
+   },
+   "ttm_operating_income_adjusted": -396119908.0,
+   "noncash_adjustment": {
+    "status": "applied",
+    "ttm_addback": 22324000.0,
+    "share_of_ttm_operating_income": 0.0534,
+    "by_kind": {
+     "fair_value_change": 22324000.0
+    },
+    "candidates": [
+     {
+      "tag": "FairValueAdjustmentOfWarrants",
+      "ttm_sum": -447681000
+     }
+    ]
+   },
+   "operating_state_history": [
+    [
+     "2026-08-31",
+     "loss",
+     "ttm"
+    ],
+    [
+     "2026-09-30",
+     "loss",
+     "ttm"
+    ],
+    [
+     "2026-10-31",
+     "loss",
+     "ttm"
+    ],
+    [
+     "2026-11-30",
+     "loss",
+     "ttm"
+    ]
+   ],
+   "structural_deficit": {
+    "value": true,
+    "fcf_points": [
+     [
+      "2026-09-30",
+      -311574164.0
+     ],
+     [
+      "2025-09-30",
+      -34655209.0
+     ],
+     [
+      "2024-09-30",
+      -33009483.0
+     ]
+    ],
+    "fcf_5yr_avg": -126412952.0,
+    "fcf_2yr_avg": -173114686.5
+   },
+   "deficit_quality": {
+    "verdict": "GOOD_DEFICIT",
+    "score": 83.0,
+    "reason": "売上CAGR +188% (超高成長) / R&D+SM 67% (積極投資) / 粗利率 40% (普通)",
+    "fiscal_year_end": "2025-12-31"
    }
   },
   "PAYS": {

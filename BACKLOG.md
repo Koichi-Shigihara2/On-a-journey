@@ -2665,10 +2665,10 @@ Layer3の保持期間（[[LAYER3-RETENTION-PERIOD-1]]）・日足の履歴（[[M
 **分類:** 全サブシステム（CLAUDE_CODE_START.md Step 8.5）
 **登録日:** 2026-11-22
 **着手条件:** 上の行列の後。削除は[[STONKS-DEFICIT-REALITY-EPIC-1]]の①より前
-**削除済み（2026-11-23）:** 削除の14銘柄（KULR・QBTS・SPIR・BBAI・RDW・ONDS・RXRX・FCX・SCCO・XOM・PEP・PM・MO・VZ）を`cik_lookup.csv`の`status=retired`にし、専用のデータ・設定のキーを消した（試算: 残る82銘柄の理論株価・判定の変化0）。市場データ（`common/market_data/`）はFCX・MO・PEP・PM・VZ・XOMがS&P500の構成銘柄で全S&P500が取得対象のため残す。STONKSの対象は24→17（BBAI・KULR・ONDS・QBTS・RDW・RXRX・SPIR）。**修正（HON・ASTS）・登録は残る**ので本件は閉じない。確認は`CLAUDE_CODE_START.md`手順41
+**削除済み（2026-11-23）:** 削除の14銘柄（KULR・QBTS・SPIR・BBAI・RDW・RXRX・FCX・SCCO・XOM・PEP・PM・MO・VZ。**ONDS は 2026-12-11 保有のため登録に戻した**〈下記〉）を`cik_lookup.csv`の`status=retired`にし、専用のデータ・設定のキーを消した（試算: 残る82銘柄の理論株価・判定の変化0）。市場データ（`common/market_data/`）はFCX・MO・PEP・PM・VZ・XOMがS&P500の構成銘柄で全S&P500が取得対象のため残す。STONKSの対象は24→17（BBAI・KULR・ONDS・QBTS・RDW・RXRX・SPIR）。**修正（HON・ASTS）・登録は残る**ので本件は閉じない。確認は`CLAUDE_CODE_START.md`手順41
 
 #### 内容
-- 削除（Koichi決定）: KULR・QBTS・SPIR・BBAI・RDW・ONDS（投資対象の水準に達していない）、RXRX・FCX・SCCO・XOM（機能が構造的に働かない）、PEP・PM・MO・VZ（守り株のうち役割が重なる。KO・JNJ・CAKE・WMTは景気後退期の指標として残す）
+- 削除（Koichi決定）: KULR・QBTS・SPIR・BBAI・RDW（投資対象の水準に達していない。ONDS も当初は削除の一覧にあったが、2026-12-11 保有のため登録に戻した〈2026-12-03 に500株取得〉）、RXRX・FCX・SCCO・XOM（機能が構造的に働かない）、PEP・PM・MO・VZ（守り株のうち役割が重なる。KO・JNJ・CAKE・WMTは景気後退期の指標として残す）
 - データを直して残す: HON（分社。[[POINT-IN-TIME-HISTORY-INTEGRITY-1]]と一緒に）、ASTS（profitabilityのTTMの期末が2021-03-31で止まっている。複数の種類の株は[[TANUKI-SHARES-SINGLE-SOURCE-1]]の決定に合わせる）
 - 登録の順: 銀行（[[BANK-ACL-MACRO-SIGNAL-1]]）とAI投資の確認用 → 景気指標を兼ねる銘柄 → その他。数銘柄ずつ、定時の実行の合間に
   - AI投資の確認用: ORCL・AVGO・ANET・MU・SMCI・CRDO・PWR・ETN・MPWR・BE・FIX・MTZ・POWL・NVT・CIEN・WDC・SMTC・APLD

@@ -1,7 +1,7 @@
 {
  "_schema_version": "1.0",
  "_description": "業種のマスター（common/sector_master.py が機械で作る。手で書かない）。主は yfinance の sector・industry、SIC・社名は控え。区分と写像は本モジュールの定数（業種の名前の規則）で決める。読み手は [[SECTOR-MASTER-ADOPT-1]] で寄せる",
- "generated_at": "2026-11-28T05:11:20+00:00",
+ "generated_at": "2026-12-10T22:40:15+00:00",
  "tickers": {
   "AAPL": {
    "sector": "Technology",
@@ -1072,6 +1072,23 @@
    "unclassified": null,
    "eps_category": "Technology",
    "damodaran_industry": "Semiconductor",
+   "etf": "XLK"
+  },
+  "ONDS": {
+   "sector": "Technology",
+   "industry": "Communication Equipment",
+   "sic": 3663,
+   "sic_description": "Radio & Tv Broadcasting & Communications Equipment",
+   "entity_name": "Ondas Inc.",
+   "cyclical": false,
+   "mega_tech": false,
+   "financial": {
+    "value": false,
+    "basis": "sector+sic"
+   },
+   "unclassified": null,
+   "eps_category": "通信・インフラ",
+   "damodaran_industry": "Telecom. Equipment",
    "etf": "XLK"
   },
   "PAYS": {
