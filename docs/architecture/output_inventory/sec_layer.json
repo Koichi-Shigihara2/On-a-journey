@@ -1892,7 +1892,7 @@
     },
     {
      "file": "src/value/adjusted_eps_analyzer/pipeline.py",
-     "line": 831,
+     "line": 844,
      "func": "process_one_ticker",
      "how": "保存済みファイル",
      "via": "common/sec_data/roic.py::calc_roic_wacc_ratio",
@@ -3523,7 +3523,7 @@
     },
     {
      "key": "form",
-     "reader_files": 18
+     "reader_files": 19
     },
     {
      "key": "lines",
@@ -3531,7 +3531,7 @@
     },
     {
      "key": "reason",
-     "reader_files": 14
+     "reader_files": 15
     },
     {
      "key": "role",
@@ -3557,7 +3557,7 @@
     },
     {
      "file": "common/profitability.py",
-     "line": 574,
+     "line": 585,
      "func": "_default_store",
      "how": "保存済みファイル",
      "via": "common/sec_data/bs_lines.py::load_records",
@@ -3685,7 +3685,7 @@
     },
     {
      "file": "common/sec_data/rotce.py",
-     "line": 424,
+     "line": 425,
      "func": "compute_ticker",
      "how": "保存済みファイル",
      "via": "common/sec_data/bs_lines.py::load_records",
@@ -3775,6 +3775,14 @@
      "file": "src/value/adjusted_eps_analyzer/extract_key_facts.py",
      "line": 386,
      "func": "_layer3_net_income_by_end",
+     "how": "保存済みファイル",
+     "via": "common/sec_data/bs_lines.py::load_records",
+     "type": "Python"
+    },
+    {
+     "file": "src/value/adjusted_eps_analyzer/pipeline.py",
+     "line": 407,
+     "func": "layer3_quarter_starts",
      "how": "保存済みファイル",
      "via": "common/sec_data/bs_lines.py::load_records",
      "type": "Python"
@@ -4097,11 +4105,15 @@
     },
     {
      "page": "docs/value-monitor/adjusted_eps_analyzer/index.html",
-     "how": "経由（src/value/tanuki_valuation/pipeline.py → docs/value-monitor/tanuki_valuation/data/{T}/latest.json）"
+     "how": "経由（src/value/adjusted_eps_analyzer/pipeline.py → docs/value-monitor/adjusted_eps_analyzer/data/summary.json）"
     },
     {
      "page": "docs/value-monitor/adjusted_eps_analyzer/stock.html",
      "how": "経由（common/sec_data/rotce.py → docs/common/sec_data/rotce/{T}.json）"
+    },
+    {
+     "page": "docs/value-monitor/adjusted_eps_analyzer/tickers.html",
+     "how": "経由（src/value/adjusted_eps_analyzer/pipeline.py → docs/value-monitor/adjusted_eps_analyzer/data/summary.json）"
     },
     {
      "page": "docs/value-monitor/hypecore/detail.html",
@@ -4113,7 +4125,7 @@
     },
     {
      "page": "docs/value-monitor/stonks-silo/index.html",
-     "how": "経由（src/value/stonks_silo/pipeline.py → docs/value-monitor/stonks-silo/data/results.json）"
+     "how": "経由（src/value/adjusted_eps_analyzer/pipeline.py → docs/value-monitor/adjusted_eps_analyzer/data/{T}/quarterly.json）"
     },
     {
      "page": "docs/value-monitor/tanuki_score/index.html",
@@ -4134,7 +4146,7 @@
     "HypeCore（TANUKI のtiming・判定の入力）",
     "保有銘柄の監視（TANUKI TAIL）"
    ],
-   "reader_count": 25,
+   "reader_count": 26,
    "reader_count_test": 9,
    "reader_count_compute": 0,
    "group": "2件以上",
@@ -4168,7 +4180,7 @@
     },
     {
      "key": "form",
-     "reader_files": 14
+     "reader_files": 15
     },
     {
      "key": "lines",
@@ -4176,7 +4188,7 @@
     },
     {
      "key": "reason",
-     "reader_files": 10
+     "reader_files": 11
     },
     {
      "key": "role",
@@ -4202,7 +4214,7 @@
     },
     {
      "file": "common/profitability.py",
-     "line": 574,
+     "line": 585,
      "func": "_default_store",
      "how": "保存済みファイル",
      "via": "common/sec_data/cf_lines.py::load_records",
@@ -4298,7 +4310,7 @@
     },
     {
      "file": "common/sec_data/rotce.py",
-     "line": 424,
+     "line": 425,
      "func": "compute_ticker",
      "how": "保存済みファイル",
      "via": "common/sec_data/cf_lines.py::load_records",
@@ -4388,6 +4400,14 @@
      "file": "src/value/adjusted_eps_analyzer/extract_key_facts.py",
      "line": 386,
      "func": "_layer3_net_income_by_end",
+     "how": "保存済みファイル",
+     "via": "common/sec_data/cf_lines.py::load_records",
+     "type": "Python"
+    },
+    {
+     "file": "src/value/adjusted_eps_analyzer/pipeline.py",
+     "line": 407,
+     "func": "layer3_quarter_starts",
      "how": "保存済みファイル",
      "via": "common/sec_data/cf_lines.py::load_records",
      "type": "Python"
@@ -4632,11 +4652,15 @@
     },
     {
      "page": "docs/value-monitor/adjusted_eps_analyzer/index.html",
-     "how": "経由（src/value/tanuki_valuation/pipeline.py → docs/value-monitor/tanuki_valuation/data/{T}/latest.json）"
+     "how": "経由（src/value/adjusted_eps_analyzer/pipeline.py → docs/value-monitor/adjusted_eps_analyzer/data/summary.json）"
     },
     {
      "page": "docs/value-monitor/adjusted_eps_analyzer/stock.html",
      "how": "経由（common/sec_data/rotce.py → docs/common/sec_data/rotce/{T}.json）"
+    },
+    {
+     "page": "docs/value-monitor/adjusted_eps_analyzer/tickers.html",
+     "how": "経由（src/value/adjusted_eps_analyzer/pipeline.py → docs/value-monitor/adjusted_eps_analyzer/data/summary.json）"
     },
     {
      "page": "docs/value-monitor/hypecore/detail.html",
@@ -4648,7 +4672,7 @@
     },
     {
      "page": "docs/value-monitor/stonks-silo/index.html",
-     "how": "経由（src/value/stonks_silo/pipeline.py → docs/value-monitor/stonks-silo/data/results.json）"
+     "how": "経由（src/value/adjusted_eps_analyzer/pipeline.py → docs/value-monitor/adjusted_eps_analyzer/data/{T}/quarterly.json）"
     },
     {
      "page": "docs/value-monitor/tanuki_score/index.html",
@@ -4669,7 +4693,7 @@
     "HypeCore（TANUKI のtiming・判定の入力）",
     "保有銘柄の監視（TANUKI TAIL）"
    ],
-   "reader_count": 23,
+   "reader_count": 24,
    "reader_count_test": 4,
    "reader_count_compute": 0,
    "group": "2件以上",
@@ -4749,7 +4773,7 @@
     },
     {
      "file": "common/profitability.py",
-     "line": 574,
+     "line": 585,
      "func": "_default_store",
      "how": "保存済みファイル",
      "via": "common/sec_data/layer3_builder.py::load_company_facts",
@@ -4757,7 +4781,7 @@
     },
     {
      "file": "common/profitability.py",
-     "line": 582,
+     "line": 593,
      "func": "_default_facts",
      "how": "保存済みファイル",
      "via": "common/sec_data/layer3_builder.py::load_company_facts",
@@ -5181,7 +5205,7 @@
     },
     {
      "file": "common/sec_data/rotce.py",
-     "line": 424,
+     "line": 425,
      "func": "compute_ticker",
      "how": "保存済みファイル",
      "via": "common/sec_data/layer3_builder.py::load_company_facts",
@@ -5189,7 +5213,7 @@
     },
     {
      "file": "common/sec_data/rotce.py",
-     "line": 430,
+     "line": 431,
      "func": "compute_ticker",
      "how": "保存済みファイル",
      "via": "common/sec_data/layer3_builder.py::load_company_facts",
@@ -5197,7 +5221,7 @@
     },
     {
      "file": "common/sec_data/rotce.py",
-     "line": 703,
+     "line": 705,
      "func": "build_all",
      "how": "保存済みファイル",
      "via": "common/sec_data/layer3_builder.py::load_company_facts",
@@ -5205,7 +5229,7 @@
     },
     {
      "file": "common/sec_data/rotce.py",
-     "line": 743,
+     "line": 745,
      "func": "main",
      "how": "保存済みファイル",
      "via": "common/sec_data/layer3_builder.py::load_company_facts",
@@ -5463,6 +5487,22 @@
      "file": "src/value/adjusted_eps_analyzer/extract_key_facts.py",
      "line": 753,
      "func": "extract_quarterly_facts",
+     "how": "保存済みファイル",
+     "via": "common/sec_data/layer3_builder.py::load_company_facts",
+     "type": "Python"
+    },
+    {
+     "file": "src/value/adjusted_eps_analyzer/pipeline.py",
+     "line": 407,
+     "func": "layer3_quarter_starts",
+     "how": "保存済みファイル",
+     "via": "common/sec_data/layer3_builder.py::load_company_facts",
+     "type": "Python"
+    },
+    {
+     "file": "src/value/adjusted_eps_analyzer/pipeline.py",
+     "line": 823,
+     "func": "process_one_ticker",
      "how": "保存済みファイル",
      "via": "common/sec_data/layer3_builder.py::load_company_facts",
      "type": "Python"
@@ -7018,6 +7058,14 @@
      "how": "保存済みファイル",
      "via": "common/sec_data/fetcher.py::load_company_facts",
      "type": "Python"
+    },
+    {
+     "file": "tools/sim/sim.py",
+     "line": 183,
+     "func": "cmd_eps",
+     "how": "保存済みファイル",
+     "via": "common/sec_data/layer3_builder.py::load_company_facts",
+     "type": "Python"
     }
    ],
    "readers_compute": [],
@@ -7041,11 +7089,15 @@
     },
     {
      "page": "docs/value-monitor/adjusted_eps_analyzer/index.html",
-     "how": "経由（src/value/tanuki_valuation/pipeline.py → docs/value-monitor/tanuki_valuation/data/{T}/latest.json）"
+     "how": "経由（src/value/adjusted_eps_analyzer/pipeline.py → docs/value-monitor/adjusted_eps_analyzer/data/summary.json）"
     },
     {
      "page": "docs/value-monitor/adjusted_eps_analyzer/stock.html",
      "how": "経由（common/sec_data/rotce.py → docs/common/sec_data/rotce/{T}.json）"
+    },
+    {
+     "page": "docs/value-monitor/adjusted_eps_analyzer/tickers.html",
+     "how": "経由（src/value/adjusted_eps_analyzer/pipeline.py → docs/value-monitor/adjusted_eps_analyzer/data/summary.json）"
     },
     {
      "page": "docs/value-monitor/hypecore/detail.html",
@@ -7057,7 +7109,7 @@
     },
     {
      "page": "docs/value-monitor/stonks-silo/index.html",
-     "how": "経由（src/value/stonks_silo/pipeline.py → docs/value-monitor/stonks-silo/data/results.json）"
+     "how": "経由（src/value/adjusted_eps_analyzer/pipeline.py → docs/value-monitor/adjusted_eps_analyzer/data/{T}/quarterly.json）"
     },
     {
      "page": "docs/value-monitor/tanuki_score/index.html",
@@ -7078,7 +7130,7 @@
     "HypeCore（TANUKI のtiming・判定の入力）",
     "保有銘柄の監視（TANUKI TAIL）"
    ],
-   "reader_count": 32,
+   "reader_count": 34,
    "reader_count_test": 26,
    "reader_count_compute": 0,
    "group": "2件以上",
@@ -8042,7 +8094,7 @@
     },
     {
      "file": "common/profitability.py",
-     "line": 596,
+     "line": 607,
      "func": "build",
      "how": "保存済みファイル",
      "via": "common/sector_master.py::_load_json",
@@ -8050,7 +8102,7 @@
     },
     {
      "file": "common/profitability.py",
-     "line": 657,
+     "line": 668,
      "func": "main",
      "how": "保存済みファイル",
      "via": "common/sector_master.py::_load_json",
@@ -8330,7 +8382,7 @@
     },
     {
      "file": "src/value/adjusted_eps_analyzer/pipeline.py",
-     "line": 671,
+     "line": 684,
      "func": "process_one_ticker",
      "how": "保存済みファイル",
      "via": "common/sector_master.py::build_entry",
@@ -8338,7 +8390,7 @@
     },
     {
      "file": "src/value/adjusted_eps_analyzer/pipeline.py",
-     "line": 1023,
+     "line": 1036,
      "func": "run",
      "how": "保存済みファイル",
      "via": "common/sector_master.py::build_entry",
@@ -12114,7 +12166,7 @@
     },
     {
      "file": "common/profitability.py",
-     "line": 597,
+     "line": 608,
      "func": "build",
      "how": "保存済みファイル",
      "via": "common/sec_data/tickers.py::_load",
@@ -12370,7 +12422,7 @@
     },
     {
      "file": "common/sec_data/rotce.py",
-     "line": 742,
+     "line": 744,
      "func": "main",
      "how": "保存済みファイル",
      "via": "common/sec_data/tickers.py::_load",
@@ -12706,7 +12758,7 @@
     },
     {
      "file": "src/value/adjusted_eps_analyzer/pipeline.py",
-     "line": 392,
+     "line": 393,
      "func": "load_cik_data",
      "how": "保存済みファイル",
      "via": "grep",
@@ -12714,7 +12766,7 @@
     },
     {
      "file": "src/value/adjusted_eps_analyzer/pipeline.py",
-     "line": 395,
+     "line": 396,
      "func": "load_cik_data",
      "how": "保存済みファイル",
      "via": "AST",
@@ -12722,7 +12774,7 @@
     },
     {
      "file": "src/value/adjusted_eps_analyzer/pipeline.py",
-     "line": 663,
+     "line": 676,
      "func": "process_one_ticker",
      "how": "保存済みファイル",
      "via": "common/sec_data/tickers.py::_load",
@@ -12730,7 +12782,7 @@
     },
     {
      "file": "src/value/adjusted_eps_analyzer/pipeline.py",
-     "line": 973,
+     "line": 986,
      "func": "run",
      "how": "保存済みファイル",
      "via": "common/sec_data/tickers.py::_load",
@@ -12738,7 +12790,7 @@
     },
     {
      "file": "src/value/adjusted_eps_analyzer/pipeline.py",
-     "line": 990,
+     "line": 1003,
      "func": "run",
      "how": "保存済みファイル",
      "via": "common/sec_data/tickers.py::_load",
@@ -12746,7 +12798,7 @@
     },
     {
      "file": "src/value/adjusted_eps_analyzer/pipeline.py",
-     "line": 997,
+     "line": 1010,
      "func": "run",
      "how": "保存済みファイル",
      "via": "src/value/adjusted_eps_analyzer/pipeline.py::load_cik_data",
@@ -12754,7 +12806,7 @@
     },
     {
      "file": "src/value/adjusted_eps_analyzer/pipeline.py",
-     "line": 1066,
+     "line": 1079,
      "func": "run",
      "how": "保存済みファイル",
      "via": "common/sec_data/tickers.py::_load",
@@ -12762,7 +12814,7 @@
     },
     {
      "file": "src/value/adjusted_eps_analyzer/pipeline.py",
-     "line": 1067,
+     "line": 1080,
      "func": "run",
      "how": "保存済みファイル",
      "via": "common/sec_data/tickers.py::_load",
@@ -12770,7 +12822,7 @@
     },
     {
      "file": "src/value/adjusted_eps_analyzer/pipeline.py",
-     "line": 1087,
+     "line": 1100,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "src/value/adjusted_eps_analyzer/pipeline.py::load_cik_data",
@@ -13679,7 +13731,7 @@
     {
      "file": "common/sec_data/rotce.py",
      "func": "build_all",
-     "line": 735
+     "line": 737
     }
    ],
    "writers_outside_layer": [],
@@ -13713,7 +13765,7 @@
    "readers": [
     {
      "file": "common/sec_data/rotce.py",
-     "line": 685,
+     "line": 687,
      "func": "_previous_summary",
      "how": "保存済みファイル",
      "via": "AST",
@@ -13756,7 +13808,7 @@
     {
      "file": "common/sec_data/rotce.py",
      "func": "build_all",
-     "line": 714
+     "line": 716
     }
    ],
    "writers_outside_layer": [],
@@ -13834,7 +13886,7 @@
     },
     {
      "file": "common/sec_data/rotce.py",
-     "line": 653,
+     "line": 655,
      "func": "unregistered_latest_quarters",
      "how": "保存済みファイル",
      "via": "grep",
@@ -13842,7 +13894,7 @@
     },
     {
      "file": "common/sec_data/rotce.py",
-     "line": 657,
+     "line": 659,
      "func": "unregistered_latest_quarters",
      "how": "保存済みファイル",
      "via": "AST",
@@ -14068,28 +14120,16 @@
    ],
    "sites": [
     {
-     "file": "common/profitability.py",
-     "line": 215,
-     "text": "chain = ends[i - 3:i + 1]"
-    },
-    {
-     "file": "common/sec_data/rotce.py",
-     "line": 482,
-     "text": "window = ends[i - 3:i + 1] if i >= 3 else []"
-    },
-    {
      "file": "common/sec_data/ttm_calculator.py",
      "line": 276,
      "text": "def calc_ttm_series("
     }
    ],
    "files": [
-    "common/profitability.py",
-    "common/sec_data/rotce.py",
     "common/sec_data/ttm_calculator.py"
    ],
    "in_layer": true,
-   "duplicated": true
+   "duplicated": false
   },
   {
    "id": "prior_year_position",
@@ -14605,6 +14645,7 @@
     "src/tail/tail_dcf_bridge.py",
     "src/tail/xbrl_segment_fetcher.py",
     "src/value/adjusted_eps_analyzer/extract_key_facts.py",
+    "src/value/adjusted_eps_analyzer/pipeline.py",
     "src/value/hypecore/hypecore.py",
     "src/value/stonks_silo/financial_trend_calculator.py",
     "src/value/stonks_silo/pipeline.py",
@@ -14936,7 +14977,7 @@
    "dir": "common/sec_data",
    "file": "common/sec_data/rotce.py",
    "decision": "残す（2026-10-20）",
-   "lines": 752,
+   "lines": 754,
    "workflows": [
     ".github/workflows/Market_Data_Daily_Update.yml"
    ],
@@ -15093,6 +15134,7 @@
    "lines": 450,
    "workflows": [],
    "code": [
+    "common/profitability.py",
     "src/value/adjusted_eps_analyzer/pipeline.py",
     "src/value/hypecore/hypecore.py",
     "src/value/stonks_silo/financial_as_of.py",
@@ -15101,6 +15143,7 @@
    ],
    "same_dir": [
     "common/sec_data/reader.py",
+    "common/sec_data/rotce.py",
     "common/sec_data/update.py"
    ],
    "tests": [

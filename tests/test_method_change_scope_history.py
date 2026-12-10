@@ -42,3 +42,20 @@ def test_eps_ttm_windows_are_compared(tmp_path):
     w(after, [{"period": "TTM A to B", "net_income": 1.0, "eps": 2.0}])   # 窓が消えた
     scope = mcs.build_scope(mcs.load_snapshot(before), mcs.load_snapshot(after))
     assert scope[0]["fields"] == ["eps.ttm.TTM C to D.eps", "eps.ttm.TTM C to D.net_income"]
+
+
+def test_rotce_history_and_profitability_are_compared(tmp_path):
+    def w(root, hist, margins):
+        d = os.path.join(root, "rotce")
+        os.makedirs(d, exist_ok=True)
+        with open(os.path.join(d, "AAA.json"), "w", encoding="utf-8") as f:
+            json.dump({"history": hist}, f)
+        d = os.path.join(root, "profitability")
+        os.makedirs(d, exist_ok=True)
+        with open(os.path.join(d, "profitability.json"), "w", encoding="utf-8") as f:
+            json.dump({"tickers": {"BBB": {"as_of": root, "breakeven": {"margins": margins, "r2": 0.1}}}}, f)
+    before, after = str(tmp_path / "b"), str(tmp_path / "a")
+    w(before, [{"end": "2021-06-30", "rotce_ttm": 1.0}, {"end": "2021-09-30", "rotce_ttm": 2.0}], [1, 2])
+    w(after, [{"end": "2021-09-30", "rotce_ttm": 2.0}], [1, 3])      # 過去の期の窓が消え、BBB の回帰の基準が変わる。as_of は比べない
+    scope = {s["ticker"]: s["fields"] for s in mcs.build_scope(mcs.load_snapshot(before), mcs.load_snapshot(after))}
+    assert scope == {"AAA": ["rotce.hist.2021-06-30.end", "rotce.hist.2021-06-30.rotce_ttm"], "BBB": ["profit.breakeven.margins"]}
