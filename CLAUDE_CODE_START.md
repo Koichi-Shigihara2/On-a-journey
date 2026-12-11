@@ -37,6 +37,12 @@
 
 済んだ手順・日付つきの確認の記録は `docs/history/CLAUDE_CODE_START_HISTORY.md`。各項目は「日時｜期限｜確認の手順」。
 
+63. **浅い段（S&P500）の最初の定時の実行の確認**（`[[UNIVERSE-TWO-TIER-1]]`、2026-12-11 公開。`docs/architecture/UNIVERSE_TWO_TIER_STEP0.md`）
+   - 日時: 2026-12-13（日）の Market Data Weekly（13:20 UTC＝22:20 JST）の後（scheduleは遅れるので `gh run list --workflow "Market Data Weekly Update"` で先に確かめる）
+   - 期限: 2026-12-14
+   - 確認の手順: ① Weekly が success で、ステップ「Shallow screen」も success ② `docs/value-monitor/universe_screen/data/shallow_run.json` の `generated_at` がその日・`ok` が約456・`failed` が少数・**`deep_unchanged: true`**・`elapsed_sec` が約1,400（2,400以内）③ その bot の commit が、Weekly 本体の出力と浅い段の3ファイル（`config/universe_shallow.json`・`docs/value-monitor/universe_screen/data/` の2つ）以外の深い段の出力を変えていない ④ 一覧ページ（ナビ「浅い段（S&P500）」）が開き、欠けの理由と「判定できない」の欄が出る
+   - 中型株（MDY の397銘柄）は、S&P500 で役に立つと分かってから足す（先に足さない）。結果は BACKLOG の UNIVERSE-TWO-TIER-1 に書き、履歴へ移す
+
 29. **定義v2の後の段階（S3・S4）の12か月の並びの評価**（`[[STAGE-V2-ROLLOUT-1]]` ②、2026-11-06 記録開始 `common/stage_v2.py`）
    - 日時: 2027-11ごろ（並行計算の記録が12か月たまった後）
    - 期限: 2027-12-31

@@ -21,6 +21,7 @@
     { key: 'stonks',       label: 'STONKS SILO',       href: BASE + '/value-monitor/stonks-silo/' },
     { key: 'mp',           label: 'Market Pulse',      href: BASE + '/market-monitor/market-pulse/' },
     { key: 'macro',        label: 'MACRO PULSE',       href: BASE + '/market-monitor/macro-pulse/' },
+    { key: 'universe',     label: '浅い段（S&P500）',   href: BASE + '/value-monitor/universe_screen/' },
     { key: 'hype',         label: 'HYPE CORE',         href: BASE + '/value-monitor/hypecore/' },
     { key: 'portfolio',    label: 'PORTFOLIO',         href: BASE + '/portfolio/' },
     { key: 'tail',         label: 'TANUKI TAIL',       href: BASE + '/portfolio/tail/' }

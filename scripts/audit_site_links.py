@@ -31,9 +31,7 @@ DOCS = os.path.join(REPO, "docs")
 BASE = "/On-a-journey"
 
 # 意図的にどこからもリンクしないページ（docs/ からの相対パス → 理由）。今は無し
-ORPHAN_ALLOWED: Dict[str, str] = {
-    "value-monitor/universe_screen/index.html": "公開前（UNIVERSE-TWO-TIER-1。結果を見てから nav に載せる。ブランチ universe-shallow）",
-}
+ORPHAN_ALLOWED: Dict[str, str] = {}
 
 _ATTR_RE = re.compile(r"""\b(?:href|src)\s*=\s*(["'])(.*?)\1""", re.S)
 _JS_BASE_RE = re.compile(r"""\bBASE\s*\+\s*'([^']*)'""")

@@ -13,7 +13,9 @@
     input,select{background:var(--sur);border:1px solid var(--bdr);color:var(--txt);padding:5px 8px;font-size:12px}
     table{border-collapse:collapse;width:100%} th,td{border-bottom:1px solid var(--bdr);padding:4px 8px;text-align:right;white-space:nowrap}
     th{cursor:pointer;color:var(--mut);position:sticky;top:0;background:var(--bg)} td:first-child,th:first-child,td:nth-child(2),th:nth-child(2){text-align:left}
-    .flag{color:#f59e0b;font-size:11px} .wrap{overflow-x:auto}
+    .flag{color:#f59e0b;font-size:11px} .wrap{overflow-x:auto} h2{font-size:14px;margin:14px 0 6px}
+    .k{font-size:11px;padding:1px 6px;border-radius:3px;border:1px solid var(--bdr);cursor:help}
+    .k-invalid{color:#94a3b8}.k-na_industry{color:#a78bfa}.k-unavailable{color:#f59e0b}
   </style>
 </head>
 <body>
@@ -24,37 +26,82 @@
   <div class="bar">
     <input id="q" placeholder="銘柄・社名で絞る" oninput="draw()">
     <label><input type="checkbox" id="onlyok" checked onchange="draw()"> 取れた銘柄だけ</label>
-    <label>倍率の自分比（PER）が <input id="pmax" type="number" value="" style="width:60px" oninput="draw()"> 以下</label>
-    <label>希薄化（年率%）が <input id="dmax" type="number" value="" style="width:60px" oninput="draw()"> 以下</label>
     <span id="meta" class="note" style="margin:0"></span>
   </div>
+  <div class="bar" id="conds"></div>
+  <p class="note">条件を入れると、<b>条件に合う銘柄</b>と、<b>判定できない銘柄</b>（その指標が欠けていて、合うかどうか分からない。欠けた理由つき）に分けて出します。条件に合わないと分かった銘柄だけを外します。
+    セルの「—」は欠けです。理由は <span class="k k-invalid">定義上</span>（計算できないのが正しい）・<span class="k k-na_industry">対象外</span>（銀行・証券・保険の営業利益率・FCF）・<span class="k k-unavailable">取れない</span>（タグが無い等）の3種で、セルに重ねると文章が出ます。</p>
+  <h2 id="h-pass">条件に合う銘柄</h2>
   <div class="wrap"><table id="t"></table></div>
+  <h2 id="h-unk" style="display:none">判定できない銘柄（条件に使った指標が欠けている）</h2>
+  <div class="wrap"><table id="tu"></table></div>
+  <h2 id="h-stat">欠けの理由の件数（指標ごと）</h2>
+  <div class="wrap"><table id="tm"></table></div>
 <script>
 const COLS = [
   ['ticker','銘柄'],['name','社名'],['price','株価'],['per','PER'],['per_own_pctl','PER自分比'],['ev_sales','EV/売上'],['ev_sales_own_pctl','EV/売上自分比'],
   ['p_tbv','P/TBV'],['rotce_ttm','ROTCE(TTM)'],['rotce_pctl','ROTCE自分比'],['revenue_growth_pct','売上成長%'],['op_margin_pct','営業利益率%'],
   ['fcf_yield_pct','FCF利回り%'],['dilution_annual_pct','希薄化%/年'],['flags','印・取れなかった理由']];
-let rows = [], sortKey = 'ticker', sortDir = 1;
+const METRIC_NAME = Object.fromEntries(COLS.map(c => [c[0], c[1]]));
+// 条件（指標・向き・値）。向き le は「以下が合う」、ge は「以上が合う」
+const CONDS = [['per_own_pctl','le','PER自分比'],['ev_sales_own_pctl','le','EV/売上自分比'],['rotce_pctl','ge','ROTCE自分比'],
+               ['revenue_growth_pct','ge','売上成長%'],['fcf_yield_pct','ge','FCF利回り%'],['dilution_annual_pct','le','希薄化%/年']];
+const KJ = {invalid:'定義上', na_industry:'対象外', unavailable:'取れない'};
+let rows = [], labels = {}, sortKey = 'ticker', sortDir = 1;
+document.getElementById('conds').innerHTML = CONDS.map(c =>
+  `<label>${c[2]} が <input id="c_${c[0]}" type="number" style="width:64px" oninput="draw()"> ${c[1]==='le'?'以下':'以上'}</label>`).join('');
+function esc(x) { return String(x).replace(/[&<>"]/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m])); }
 function fmt(k, v, r) {
-  if (k === 'flags') return '<span class="flag">' + [r.reason].concat(v || []).filter(Boolean).join(' / ') + '</span>';
-  if (v == null) return '—';
+  if (k === 'flags') return '<span class="flag">' + esc([r.reason].concat(v || []).filter(Boolean).join(' / ')) + '</span>';
+  if (v == null) {
+    const m = (r.missing || {})[k];
+    return m ? `<span class="k k-${m.kind}" title="${esc((labels[m.kind]||'') + '：' + m.text)}">${KJ[m.kind]}</span>` : '—';
+  }
   if (typeof v === 'number') return k === 'rotce_ttm' ? (v * 100).toFixed(1) + '%' : (Math.abs(v) >= 1e6 ? v.toExponential(2) : v.toLocaleString('en-US', {maximumFractionDigits: 2}));
-  return v;
+  return esc(v);
+}
+// 行ごとに条件を判定: 合わない(fail)があれば外す。欠け(unknown)があれば「判定できない」。それ以外は合う(pass)
+function judge(r, active) {
+  const unk = [];
+  for (const [k, dir, v] of active) {
+    const x = r[k];
+    if (x == null) { unk.push(k); continue; }
+    if (dir === 'le' ? x > v : x < v) return {res: 'fail'};
+  }
+  return unk.length ? {res: 'unknown', unk} : {res: 'pass'};
+}
+function table(el, list, withWhy) {
+  const cols = withWhy ? COLS.slice(0, -1).concat([['why','判定できない理由']]) : COLS;
+  el.innerHTML = '<tr>' + cols.map(c => `<th onclick="sortBy('${c[0]}')">${c[1]}</th>`).join('') + '</tr>' +
+    list.map(r => '<tr>' + cols.map(c => c[0] === 'why'
+      ? `<td style="text-align:left;white-space:normal">${esc((r._unk || []).map(k => METRIC_NAME[k] + '：' + ((r.missing || {})[k] || {}).text).join(' ／ '))}</td>`
+      : `<td>${fmt(c[0], r[c[0]], r)}</td>`).join('') + '</tr>').join('');
 }
 function draw() {
   const q = document.getElementById('q').value.toLowerCase(), ok = document.getElementById('onlyok').checked;
-  const pmax = parseFloat(document.getElementById('pmax').value), dmax = parseFloat(document.getElementById('dmax').value);
-  let v = rows.filter(r => (!ok || r.status === 'ok') && (!q || (r.ticker + ' ' + (r.name || '')).toLowerCase().includes(q))
-    && (isNaN(pmax) || (r.per_own_pctl != null && r.per_own_pctl <= pmax)) && (isNaN(dmax) || (r.dilution_annual_pct != null && r.dilution_annual_pct <= dmax)));
-  v.sort((a, b) => { const x = a[sortKey], y = b[sortKey]; if (x == null) return 1; if (y == null) return -1; return (x > y ? 1 : x < y ? -1 : 0) * sortDir; });
-  document.getElementById('t').innerHTML = '<tr>' + COLS.map(c => `<th onclick="sortBy('${c[0]}')">${c[1]}</th>`).join('') + '</tr>' +
-    v.map(r => '<tr>' + COLS.map(c => `<td>${fmt(c[0], r[c[0]], r)}</td>`).join('') + '</tr>').join('');
-  document.getElementById('meta').textContent = v.length + ' / ' + rows.length + ' 件';
+  const active = CONDS.map(c => [c[0], c[1], parseFloat(document.getElementById('c_' + c[0]).value)]).filter(a => !isNaN(a[2]));
+  const base = rows.filter(r => (!ok || r.status === 'ok') && (!q || (r.ticker + ' ' + (r.name || '')).toLowerCase().includes(q)));
+  const pass = [], unk = [];
+  base.forEach(r => { const j = judge(r, active); if (j.res === 'pass') pass.push(r); else if (j.res === 'unknown') unk.push(Object.assign({}, r, {_unk: j.unk})); });
+  const srt = l => l.sort((a, b) => { const x = a[sortKey], y = b[sortKey]; if (x == null) return 1; if (y == null) return -1; return (x > y ? 1 : x < y ? -1 : 0) * sortDir; });
+  table(document.getElementById('t'), srt(pass), false);
+  const hasUnk = active.length > 0;
+  document.getElementById('h-unk').style.display = hasUnk ? '' : 'none';
+  table(document.getElementById('tu'), hasUnk ? srt(unk) : [], true);
+  document.getElementById('meta').textContent = `合う ${pass.length}` + (hasUnk ? ` / 判定できない ${unk.length}` : '') + ` / 全 ${rows.length} 件`;
 }
 function sortBy(k) { sortDir = (sortKey === k) ? -sortDir : 1; sortKey = k; draw(); }
+function stat() {
+  const cnt = {};
+  rows.forEach(r => Object.entries(r.missing || {}).forEach(([m, v]) => { const key = v.kind + '|' + v.code + '|' + v.text; ((cnt[m] = cnt[m] || {})[key] = (cnt[m][key] || 0) + 1); }));
+  document.getElementById('tm').innerHTML = '<tr><th>指標</th><th>種類</th><th>理由</th><th>件数</th></tr>' +
+    Object.entries(cnt).flatMap(([m, d]) => Object.entries(d).sort((a, b) => b[1] - a[1]).map(([key, n]) => {
+      const [kind, , text] = key.split('|'); return `<tr><td style="text-align:left">${esc(METRIC_NAME[m] || m)}</td><td><span class="k k-${kind}">${KJ[kind]}</span></td><td style="text-align:left;white-space:normal">${esc(text)}</td><td>${n}</td></tr>`; })).join('');
+}
 fetch('data/shallow_summary.json?t=' + Date.now()).then(r => r.json()).then(d => {
-  rows = d.rows; document.getElementById('meta').dataset.at = d.generated_at; draw();
+  rows = d.rows; labels = d.kind_labels || {}; draw(); stat();
 }).catch(() => { document.getElementById('meta').textContent = 'データを取得できませんでした'; });
 </script>
+  <script src="../../common/site-nav.js"></script>
 </body>
 </html>

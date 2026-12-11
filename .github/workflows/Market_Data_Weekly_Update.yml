@@ -85,6 +85,15 @@ jobs:
         continue-on-error: true
         run: python common/stage_v2.py --all
 
+      - name: Shallow screen (S&P500, 浅い段)
+        # 浅い段（広く浅く見る段）のスクリーン（[[UNIVERSE-TWO-TIER-1]]）。深い段の後、commit の前。銘柄ごとのデータは残さず、
+        # 要約1ファイル・構成銘柄の一覧・実行の要約だけを書く。深い段の出力のハッシュが前後で変わったら要約を書かず失敗にする。
+        # 失敗しても週次の本体を止めない
+        continue-on-error: true
+        env:
+          SEC_USER_AGENT_EMAIL: ${{ secrets.SEC_USER_AGENT_EMAIL }}
+        run: python src/universe/shallow_screen.py --cf-lines
+
       - name: Commit and push changes
         run: |
           git config user.name "github-actions[bot]"
@@ -101,6 +110,7 @@ jobs:
           git add docs/common/profitability.json || true
           git add common/market_data/valuation_history/ docs/common/multiples/ config/split_price_ledger.json || true
           git add docs/common/stage_v2/ || true
+          git add config/universe_shallow.json docs/value-monitor/universe_screen/data/ || true
           if git diff --staged --quiet; then
             echo "No changes to commit"
           else

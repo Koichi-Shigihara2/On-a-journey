@@ -2702,6 +2702,10 @@ Layer3の保持期間（[[LAYER3-RETENTION-PERIOD-1]]）・日足の履歴（[[M
 - 影響の洗い出し: SECの取得の量（10件/秒以下）、GitHub Actionsの実行時間、リポジトリの容量、出力の一覧（CHECK-INV）とrccの範囲。対象の一覧はMarket Pulseの`sp500_tickers.json`が使える
 - [[FEAR-REGIME-CANDIDATE-SCREEN-1]]（Extreme Fearのときの候補抽出）は浅い段を対象にすると効果が大きいので、組で設計する
 
+#### 進捗（2026-12-11）
+- STEP 0（`docs/architecture/UNIVERSE_TWO_TIER_STEP0.md`）→ 決定（銘柄ごとのデータを残さない・まず S&P500・Weekly の後段・案A・検査3つ）→ 実装して S&P500 の456銘柄で公開（`src/universe/shallow_screen.py`・`docs/value-monitor/universe_screen/`・Market Data Weekly の後段に `continue-on-error`）。欠けた指標には理由（定義上・業種として対象外・取れない）を付け、一覧ページは条件で絞るとき「判定できない」の欄に分ける。FCF 利回りの欠けは cf_lines の追加取得で 64 銘柄中 30 が埋まる（+7分）
+- **残り**: 手順63（最初の定時の実行の確認）／中型株（MDY の397銘柄。S&P500 で役に立つと分かってから）／FEAR-REGIME の条件を浅い段の一覧の絞り込みとして出す（funda・IV は昇格後）／〈済〉CHAT_RULES に「浅い段にはバグ0を適用しない」を明記（2026-12-11）
+
 #### 投資判断への影響
 あり（候補の母集団が広がる）
 
