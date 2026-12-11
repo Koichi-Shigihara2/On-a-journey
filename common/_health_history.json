@@ -1,27 +1,67 @@
 {
   "_comment": "System Health の問題ごとの継続日数（common/health_history.py）。System_Health.yml が毎日書く。days＝日ごとの問題のキーと重大度、problems＝最新の日の問題ごとの最初に出た日・連続の日数・🆕・昇格。朝の確認では、🔴・🆕・3日以上続く ⚠️ を読んで報告する（CLAUDE_CODE_START.md「毎朝の確認」）",
-  "last_run": "2026-12-10",
-  "overall": 2,
+  "last_run": "2026-12-11",
+  "overall": 1,
   "problems": {
-    "M:CEG": {
-      "item": "M",
-      "text": "CEG 84銘柄（REFRESHED 8・SEC_LAG 1・FETCH_FAILED 0・FAILED 0） / SEC_LAG 30日超1件: CEG(31日)",
-      "severity": 2,
-      "first_seen": "2026-11-24",
-      "streak_days": 17,
-      "new": false,
+    "F": {
+      "item": "F",
+      "text": "9/11件 ctrl/latest.js",
+      "severity": 1,
+      "first_seen": "2026-12-11",
+      "streak_days": 1,
+      "new": true,
       "escalated": false,
       "acknowledged": false
     },
-    "R": {
-      "item": "R",
-      "text": "新しい印1件",
-      "severity": 0,
-      "first_seen": "2026-12-04",
-      "streak_days": 7,
-      "new": false,
+    "N": {
+      "item": "N",
+      "text": "最新の取得 12-10 23:32 UTC（12.7時間前・scheduled）",
+      "severity": 1,
+      "first_seen": "2026-12-11",
+      "streak_days": 1,
+      "new": true,
       "escalated": false,
-      "acknowledged": true
+      "acknowledged": false
+    },
+    "P:tag_switch:APLD:net_income ProfitLossAttributableToParentDerived→NetIncomeLoss": {
+      "item": "P",
+      "text": "tag_switch APLD net_income ProfitLossAttributableToParentDerived→NetIncomeLoss",
+      "severity": 1,
+      "first_seen": "2026-12-11",
+      "streak_days": 1,
+      "new": true,
+      "escalated": false,
+      "acknowledged": false
+    },
+    "P:tag_switch:ONDS:depreciation_and_amortization Depreciation+AmortizationOfIntangibleAssets→DepreciationDepletionAndAmortization": {
+      "item": "P",
+      "text": "tag_switch ONDS depreciation_and_amortization Depreciation+AmortizationOfIntangibleAssets→DepreciationDepletionAndAmortization",
+      "severity": 1,
+      "first_seen": "2026-12-11",
+      "streak_days": 1,
+      "new": true,
+      "escalated": false,
+      "acknowledged": false
+    },
+    "P:tag_switch:SMTC:depreciation_and_amortization DepreciationDepletionAndAmortization→AmortizationOfIntangibleAssets": {
+      "item": "P",
+      "text": "tag_switch SMTC depreciation_and_amortization DepreciationDepletionAndAmortization→AmortizationOfIntangibleAssets",
+      "severity": 1,
+      "first_seen": "2026-12-11",
+      "streak_days": 1,
+      "new": true,
+      "escalated": false,
+      "acknowledged": false
+    },
+    "P:tag_switch:WDC:depreciation_and_amortization DepreciationAndAmortization→DepreciationDepletionAndAmortization": {
+      "item": "P",
+      "text": "tag_switch WDC depreciation_and_amortization DepreciationAndAmortization→DepreciationDepletionAndAmortization",
+      "severity": 1,
+      "first_seen": "2026-12-11",
+      "streak_days": 1,
+      "new": true,
+      "escalated": false,
+      "acknowledged": false
     }
   },
   "days": [
@@ -174,6 +214,18 @@
       "keys": {
         "M:CEG": 2,
         "R": 1
+      }
+    },
+    {
+      "date": "2026-12-11",
+      "overall": 1,
+      "keys": {
+        "F": 1,
+        "N": 1,
+        "P:tag_switch:APLD:net_income ProfitLossAttributableToParentDerived→NetIncomeLoss": 1,
+        "P:tag_switch:ONDS:depreciation_and_amortization Depreciation+AmortizationOfIntangibleAssets→DepreciationDepletionAndAmortization": 1,
+        "P:tag_switch:SMTC:depreciation_and_amortization DepreciationDepletionAndAmortization→AmortizationOfIntangibleAssets": 1,
+        "P:tag_switch:WDC:depreciation_and_amortization DepreciationAndAmortization→DepreciationDepletionAndAmortization": 1
       }
     }
   ]
