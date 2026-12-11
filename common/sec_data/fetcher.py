@@ -183,6 +183,17 @@ class SECFetcher:
                     if legacy_data:
                         data = self._merge_us_gaap_facts(data, legacy_data)
 
+                # [[SEC-JOINT-FILING-PARENT-FACTS-1]]・[[SEC-COVER-MULTI-CLASS-STALE-1]]: companyfacts に入らない提出・
+                # 種類株の表紙は、提出の instance（XBRL の本体）から足す。失敗しても companyfacts の取得は続ける
+                try:
+                    from common.sec_data import instance_reader
+                    sub = self._get(f"https://data.sec.gov/submissions/CIK{cik}.json", timeout=30).json()["filings"]["recent"]
+                    added = instance_reader.augment_company_facts(cik, data, sub, ticker_dir, gap=False)
+                    if added["gap"] or added["cover"]:
+                        print(f"   [{ticker}] instance から追加: 入らない提出 {added['gap']}・種類株の表紙 {added['cover']}")
+                except Exception as e:
+                    print(f"   [{ticker}] instance の追加をスキップ: {e}")
+
                 # 保存
                 with open(raw_path, "w", encoding="utf-8") as f:
                     json.dump(data, f, ensure_ascii=False, indent=2)

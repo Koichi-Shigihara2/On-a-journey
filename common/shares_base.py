@@ -78,6 +78,37 @@ def cover_series(cf: Dict[str, Any]) -> Dict[str, Optional[float]]:
     return out
 
 
+PART_RATIO = 0.10               # 加重平均が表紙の合計から10%を超えて離れ、一部のクラスの和には10%以内で合う → 一部のクラスだけの分母（Up-C 型）
+
+
+def cover_classes(cf: Dict[str, Any]) -> Dict[str, List[float]]:
+    """期末（表紙の日付）ごとの、クラスごとの表紙の株数（instance から読んだ行だけ）。無ければ空"""
+    arr = (((cf or {}).get("facts") or {}).get("dei") or {}).get(COVER_KEY, {}).get("units", {}).get("shares", [])
+    out: Dict[str, List[float]] = {}
+    lf: Dict[str, str] = {}
+    for x in arr:
+        if x.get("classes") and x.get("end") and x.get("filed", "") >= lf.get(x["end"], ""):
+            lf[x["end"]] = x.get("filed", "")
+            out[x["end"]] = [float(v) for v in x["classes"]]
+    return out
+
+
+def wd_covers_part_of_classes(wd: Optional[float], classes: List[float]) -> bool:
+    """加重平均（wd）が、表紙のクラスのうち一部だけの和に合うか（Up-C 型: 1株利益は Class A だけ）。銘柄名は見ない。
+    条件: クラスが2つ以上・合計との差が PART_RATIO 超・一部のクラスの和（空でない真部分集合）に PART_RATIO 以内で合う"""
+    if not wd or len(classes) < 2:
+        return False
+    total = sum(classes)
+    if abs(total / wd - 1) <= PART_RATIO:
+        return False
+    n = len(classes)
+    for mask in range(1, (1 << n) - 1):
+        s = sum(c for i, c in enumerate(classes) if mask >> i & 1)
+        if abs(s / wd - 1) <= PART_RATIO:
+            return True
+    return False
+
+
 def base_shares(wd: Optional[float], period_end: Optional[str], wd_source: Optional[str],
                 cf: Optional[Dict[str, Any]], splits: Optional[List[dict]] = None) -> Dict[str, Any]:
     """分母にする株数と、その印。補正できない時は Wd のまま（shares_note に理由）。
@@ -98,6 +129,10 @@ def base_shares(wd: Optional[float], period_end: Optional[str], wd_source: Optio
     if cover_fresh:
         out.update(cover_shares=ser[latest], cover_date=latest)
         out["outstanding_gap_pct"] = gap_pct(ser[latest], wd)
+    if cover_fresh and wd_covers_part_of_classes(wd, cover_classes(cf).get(latest, [])):
+        out["outstanding_gap_pct"] = None                             # 分母は一部のクラスだけ。合計との差は出さず、理由を出す（補正もしない）
+        out["shares_note"] = "wd_covers_part_of_classes"
+        return out
     if wd_source != "quarterly_weighted":
         out["shares_note"] = f"wd_not_quarterly:{wd_source}"          # 年度の平均・Q4が無い銘柄は印だけ（決定3）
         return out
