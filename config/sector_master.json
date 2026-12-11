@@ -1,7 +1,7 @@
 {
  "_schema_version": "1.0",
  "_description": "業種のマスター（common/sector_master.py が機械で作る。手で書かない）。主は yfinance の sector・industry、SIC・社名は控え。区分と写像は本モジュールの定数（業種の名前の規則）で決める。読み手は [[SECTOR-MASTER-ADOPT-1]] で寄せる",
- "generated_at": "2026-12-11T10:48:25+00:00",
+ "generated_at": "2026-12-11T11:23:10+00:00",
  "tickers": {
   "AAPL": {
    "sector": "Technology",
@@ -154,6 +154,23 @@
    "unclassified": null,
    "eps_category": "Technology",
    "damodaran_industry": "Computers/Peripherals",
+   "etf": "XLK"
+  },
+  "APLD": {
+   "sector": "Technology",
+   "industry": "Information Technology Services",
+   "sic": 7374,
+   "sic_description": "Services-Computer Processing & Data Preparation",
+   "entity_name": "Applied Digital Corp.",
+   "cyclical": false,
+   "mega_tech": false,
+   "financial": {
+    "value": false,
+    "basis": "sector+sic"
+   },
+   "unclassified": null,
+   "eps_category": "Technology",
+   "damodaran_industry": "Computer Services",
    "etf": "XLK"
   },
   "APP": {
@@ -393,6 +410,23 @@
    "eps_category": "一般消費財 / 製造 / EV",
    "damodaran_industry": "Beverage (Soft)",
    "etf": "XLP"
+  },
+  "CIEN": {
+   "sector": "Technology",
+   "industry": "Communication Equipment",
+   "sic": 3661,
+   "sic_description": "Telephone & Telegraph Apparatus",
+   "entity_name": "CIENA CORP",
+   "cyclical": false,
+   "mega_tech": false,
+   "financial": {
+    "value": false,
+    "basis": "sector+sic"
+   },
+   "unclassified": null,
+   "eps_category": "通信・インフラ",
+   "damodaran_industry": "Telecom. Equipment",
+   "etf": "XLK"
   },
   "CIX": {
    "sector": "Industrials",
@@ -1227,6 +1261,23 @@
    "damodaran_industry": "Semiconductor",
    "etf": "XLK"
   },
+  "NVT": {
+   "sector": "Industrials",
+   "industry": "Electrical Equipment & Parts",
+   "sic": 3550,
+   "sic_description": "Special Industry Machinery (No Metalworking Machinery)",
+   "entity_name": "nVent Electric plc",
+   "cyclical": false,
+   "mega_tech": false,
+   "financial": {
+    "value": false,
+    "basis": "sector+sic"
+   },
+   "unclassified": null,
+   "eps_category": "一般消費財 / 製造 / EV",
+   "damodaran_industry": "Electrical Equipment",
+   "etf": "XLI"
+  },
   "ONDS": {
    "sector": "Technology",
    "industry": "Communication Equipment",
@@ -1448,6 +1499,23 @@
    "damodaran_industry": "Computers/Peripherals",
    "etf": "XLK"
   },
+  "SMTC": {
+   "sector": "Technology",
+   "industry": "Semiconductors",
+   "sic": 3674,
+   "sic_description": "Semiconductors & Related Devices",
+   "entity_name": "SEMTECH CORP",
+   "cyclical": false,
+   "mega_tech": false,
+   "financial": {
+    "value": false,
+    "basis": "sector+sic"
+   },
+   "unclassified": null,
+   "eps_category": "Technology",
+   "damodaran_industry": "Semiconductor",
+   "etf": "XLK"
+  },
   "SNPS": {
    "sector": "Technology",
    "industry": "Software - Infrastructure",
@@ -1617,6 +1685,23 @@
    "eps_category": "通信・インフラ",
    "damodaran_industry": "Power",
    "etf": "XLU"
+  },
+  "WDC": {
+   "sector": "Technology",
+   "industry": "Computer Hardware",
+   "sic": 3572,
+   "sic_description": "Computer Storage Devices",
+   "entity_name": "WESTERN DIGITAL CORP",
+   "cyclical": false,
+   "mega_tech": false,
+   "financial": {
+    "value": false,
+    "basis": "sector+sic"
+   },
+   "unclassified": null,
+   "eps_category": "Technology",
+   "damodaran_industry": "Computers/Peripherals",
+   "etf": "XLK"
   },
   "WMT": {
    "sector": "Consumer Defensive",

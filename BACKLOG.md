@@ -2659,7 +2659,7 @@ Layer3の保持期間（[[LAYER3-RETENTION-PERIOD-1]]）・日足の履歴（[[M
   - 最初の決算書類の後: ANT・SPCX・AMBQ
   - 20-Fの可能性があり要確認: SHOP・NBIS・ARM・CLS・MNDY・GLBE・ONON・BLSH
 - 2026-12-11 に登録した（保有のため）: ONDS（登録に戻した）・AVGO（旧CIKは 1649338〔FY2016・17〕・1441634〔FY2009〜15〕の2段で `cik_history.json` に登録。以前の 1054374 は別の会社〔Broadcom Corp〕で誤り）
-- 2026-12-11 に登録した（AI投資の確認用、1回目〔6銘柄〕）: ORCL（3セグメント）・ANET・MU（4セグメント。FY2026 の売上が前年の3.6倍のため暫定の成長率は0.10）・SMCI・CRDO・PWR（2セグメント）。セグメントの成長率は直近の通期の実績の伸び（0.20上限）の暫定値で、Koichi の見直し待ち。既存84銘柄の理論株価・判定の変化0、浅い段の要約から5銘柄を外した（CRDO は S&P500 外）。2回目（登録済み）: ETN（5セグメント）・MPWR・BE・FIX（2）・MTZ（5〔Other を除く4で設定〕）・POWL。BE は TTM の営業利益が黒字（567百万ドル）のため STONKS SILO の規則（赤字の持続）では対象外。3回目: NVT・CIEN・WDC・SMTC・APLD
+- 2026-12-11 に登録した（AI投資の確認用、1回目〔6銘柄〕）: ORCL（3セグメント）・ANET・MU（4セグメント。FY2026 の売上が前年の3.6倍のため暫定の成長率は0.10）・SMCI・CRDO・PWR（2セグメント）。セグメントの成長率は直近の通期の実績の伸び（0.20上限）の暫定値で、Koichi の見直し待ち。既存84銘柄の理論株価・判定の変化0、浅い段の要約から5銘柄を外した（CRDO は S&P500 外）。2回目（登録済み）: ETN（5セグメント）・MPWR・BE・FIX（2）・MTZ（5〔Other を除く4で設定〕）・POWL。BE は TTM の営業利益が黒字（567百万ドル）のため STONKS SILO の規則（赤字の持続）では対象外。3回目（登録済み。AI投資の確認用の17銘柄は完了）: NVT（2セグメント）・CIEN（4）・WDC（1）・SMTC（3）・APLD（2。HPC は前年がほぼ0で成長率は暫定0.20）。APLD は赤字（TTM営業利益 −58百万ドル）で STONKS SILO の対象。**要確認**: SMTC は最新期の営業CF・設備投資が未取得（WARN-63、DCF信頼性LOW→WATCH）・fyキー競合（WARN-22/23）、APLD は会計恒等式（WARN-29・2025）・株式数の単位（WARN-59・2021）・PS（WARN-10）の WARN が未確認のまま
 - 登録しない: TSM・ASML・NVO・SPOT・NU・PONY・RZLV・GRRR・POET（20-F等）、EDIT（創薬）、SHEL（資源）、VWAV・ASPI・BLND
 
 #### 規模の見込み
