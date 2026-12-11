@@ -23,6 +23,21 @@
   <p class="note">SEC の標準の項目と株価だけで機械的に出した数字の一覧です。<b>判定（BUY など）・理論株価・ファンダ点は出しません</b>（これらは深い段＝登録銘柄だけ）。
     「自分比」は、その銘柄自身の月末の倍率の履歴の中での現在の位置（0〜100、低いほど自分の過去より低い倍率）。異常な値は直さず「印」に出します。
     気になる銘柄は、登録の手順（register_ticker.py）で深い段に入れて確かめます。</p>
+  <section id="fear" style="display:none;margin-bottom:18px;border:1px solid var(--bdr);padding:10px 12px;border-radius:6px">
+    <h2 style="margin-top:0">恐怖の局面</h2>
+    <p id="fear-notice" style="color:#f59e0b;font-weight:700;margin-bottom:6px"></p>
+    <p id="fear-state" class="note" style="margin-bottom:6px"></p>
+    <details id="fear-rules" class="note"><summary>規則（<code>src/universe/fear_regime.py</code> の定数。この画面は読むだけ）</summary><div id="fear-rules-body"></div></details>
+    <details id="fear-body">
+      <summary id="fear-summary" style="cursor:pointer"></summary>
+      <h3 style="font-size:13px;margin:10px 0 4px">深い段の候補（登録銘柄。条件 A＋EPS 改定の印）</h3>
+      <div class="wrap"><table id="ft-deep"></table></div>
+      <h3 style="font-size:13px;margin:10px 0 4px">浅い段の昇格の候補（funda・理論株価は昇格の後に確かめる）</h3>
+      <div class="wrap"><table id="ft-shallow"></table></div>
+      <h3 style="font-size:13px;margin:10px 0 4px">判定できない（指標が欠けていて、合うかどうか分からない。理由つき）</h3>
+      <div class="wrap"><table id="ft-unk"></table></div>
+    </details>
+  </section>
   <div class="bar">
     <input id="q" placeholder="銘柄・社名で絞る" oninput="draw()">
     <label><input type="checkbox" id="onlyok" checked onchange="draw()"> 取れた銘柄だけ</label>
@@ -98,6 +113,35 @@ function stat() {
     Object.entries(cnt).flatMap(([m, d]) => Object.entries(d).sort((a, b) => b[1] - a[1]).map(([key, n]) => {
       const [kind, , text] = key.split('|'); return `<tr><td style="text-align:left">${esc(METRIC_NAME[m] || m)}</td><td><span class="k k-${kind}">${KJ[kind]}</span></td><td style="text-align:left;white-space:normal">${esc(text)}</td><td>${n}</td></tr>`; })).join('');
 }
+
+// ── 恐怖の局面（規則は読み込んだ JSON の rules。ここには持たない）──
+function eps(m) {
+  if (!m) return '<span class="k k-unavailable" title="EPS 予想の記録が無い（深い段だけ取っている）">確認できない</span>';
+  return m.marked ? `<span class="k" style="color:#f43f5e;border-color:#f43f5e" title="予想 EPS 30日 ${m.eps_change_pct}%・正味の改定 ${m.net_revisions}件">見通し悪化の印</span>` : `<span style="color:var(--mut)">印なし（${m.eps_change_pct}%）</span>`;
+}
+function ftable(el, head, rowsHtml) {
+  el.innerHTML = '<tr>' + head.map(h => `<th>${h}</th>`).join('') + '</tr>' + (rowsHtml.length ? rowsHtml.join('') : `<tr><td colspan="${head.length}" style="text-align:left;color:var(--mut)">該当なし</td></tr>`);
+}
+function drawFear(f) {
+  const box = document.getElementById('fear'); box.style.display = '';
+  document.getElementById('fear-notice').textContent = f.notice;
+  const st = f.state, on = st.on;
+  document.getElementById('fear-state').innerHTML = `F&amp;G <b>${st.fg}</b>（${esc(st.date)}）— ` + (on
+    ? `<b style="color:#f43f5e">恐怖の局面${st.strong ? '（強い）' : ''}</b>（${esc(st.since)} から）`
+    : `<b>いまは局面ではありません</b>（${f.rules.regime.split('／')[0]}。いま 25以下は ${st.streak_low} 日目）`);
+  document.getElementById('fear-rules-body').innerHTML = '<ul style="margin:4px 0 0 18px"><li>局面: ' + esc(f.rules.regime) + '</li><li>深い段: ' + f.rules.deep.map(esc).join(' ／ ') +
+    '</li><li>浅い段: ' + f.rules.shallow.map(esc).join(' ／ ') + '</li><li>EPS 改定の印: ' + esc(f.rules.eps_mark) + '</li></ul>';
+  const d = document.getElementById('fear-body'); d.open = on;
+  document.getElementById('fear-summary').textContent = (on ? '' : '参考: 今日のデータで条件に合う銘柄　') + `深い段 ${f.deep.length}・浅い段 ${f.shallow.length}・判定できない ${f.shallow_unknown.length}`;
+  const nm = c => esc(c.name || '');
+  ftable(document.getElementById('ft-deep'), ['銘柄','社名','上振れ余地の自分比(%)','理論株価30日(%)','funda','希薄化%/年','EPS改定'],
+    f.deep.map(c => `<tr><td>${esc(c.ticker)}</td><td>${nm(c)}</td><td>${c.upside_pctl}</td><td>${c.iv_change_pct}</td><td>${c.funda}</td><td>${c.dilution_pct ?? '—'}</td><td>${eps(c.eps_mark)}</td></tr>`));
+  ftable(document.getElementById('ft-shallow'), ['銘柄','社名','PER自分比','売上成長%','FCF利回り%','希薄化%/年','EPS改定'],
+    f.shallow.map(c => `<tr><td>${esc(c.ticker)}</td><td>${nm(c)}</td><td>${c.per_own_pctl}</td><td>${c.revenue_growth_pct}</td><td>${c.fcf_yield_pct}</td><td>${c.dilution_annual_pct ?? '—'}</td><td>${eps(c.eps_mark)}</td></tr>`));
+  ftable(document.getElementById('ft-unk'), ['銘柄','社名','欠けた指標と理由'],
+    f.shallow_unknown.map(c => `<tr><td>${esc(c.ticker)}</td><td>${nm(c)}</td><td style="text-align:left;white-space:normal">${c.unknown.map(u => esc((METRIC_NAME[u.metric] || u.metric) + '：' + (u.text || ''))).join(' ／ ')}</td></tr>`));
+}
+fetch('data/fear_regime.json?t=' + Date.now()).then(r => r.ok ? r.json() : null).then(f => { if (f) drawFear(f); }).catch(() => {});
 fetch('data/shallow_summary.json?t=' + Date.now()).then(r => r.json()).then(d => {
   rows = d.rows; labels = d.kind_labels || {}; draw(); stat();
 }).catch(() => { document.getElementById('meta').textContent = 'データを取得できませんでした'; });

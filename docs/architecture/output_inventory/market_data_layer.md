@@ -9,9 +9,9 @@
 
 **件数**: 出力 10（ファイル 10・人が見るもの 0）／読み手0件 0／テストだけ 0／1件 3／2件以上 7／規則の二重 0（検出式 3種のうち。市場データ層のファイルを含むもの 0）
 
-**誰も読まないキー**: **29**（この段階のJSONのキーで今の書き手のコードにある 126 のうち。下の「誰も読まないキー」。今の書き手のコードに無いキー 4 は数えない）
+**誰も読まないキー**: **28**（この段階のJSONのキーで今の書き手のコードにある 126 のうち。下の「誰も読まないキー」。今の書き手のコードに無いキー 4 は数えない）
 
-**止める条件**（1割）: 書き手が外にもある・書き手のパスを決めきれない 0＋1件（9.1%）、読み方を決めきれない読み込み 1件＋ファイル名で当たった行 4件／解決できた読み込み 26件＋ファイル名で当たった行 44件（6.7%）→ 当たらない
+**止める条件**（1割）: 書き手が外にもある・書き手のパスを決めきれない 0＋1件（9.1%）、読み方を決めきれない読み込み 1件＋ファイル名で当たった行 4件／解決できた読み込み 29件＋ファイル名で当たった行 48件（6.1%）→ 当たらない
 
 読み手の照合（2026-10-21から）: ファイル名で当たった行は、その行のパスを組み立て（os.path.join・f文字列・Path の /・モジュールの定数・JS の + と定数・ワークフローの代入）までたどって解決し、出力のパスの型と全体で照合する。同じ名前の別のフォルダのファイルを読む行・ファイル名を比べるだけの行は読み手にしない。ワークフローの cp・rsync で写したファイルを読む行は、元の出力の読み手とする
 
@@ -35,10 +35,10 @@
 | 1件 | `common/market_data/estimates_history/{T}.json`<br>（83ファイル） | アナリストのEPS予想の改定の週1回の履歴（追記だけ。4期間〔0q・+1q・0y・+1y〕の期末日・改定の件数〔7日・30日の上げ・下げ〕・予想EPS〔現在・7・30・60・90日前〕）。見通しの悪化の確認の印〔遅れて追う印。予測ではない〕を出すための元で、表示は履歴が回り始めた後（[[EPS-REVISION-OUTLOOK-MARK-1]]）。market_data.json には入れない | `estimates_history.py:_dump` | 1・テスト1 | — | — | — | 残す（2026-10-22） |
 | 1件 | `common/market_data/valuation_history/{T}.json`<br>（90ファイル） | yfinanceの倍率（forward_pe等）の週1回の値を日付つきで積む履歴（追記だけ、[[HYPECORE-STAGE-TIMESCALE-1]] 段B-4）。読み手は倍率の部品（common/multiples.py） | `valuation_history.py:append` | 1 | — | — | — | 残す（2026-10-22） |
 | 2件以上 | `common/market_data/_daily_rejected_overwrites.json`<br>（1ファイル） | 確定の日足の行に違う値が来て上書きを拒んだ記録（どの行・どの項目・前と新しい値・経路・回数、90日分。fetcher.write_daily_rows、[[MARKETDATA-DAILY-ROW-WRITE-1]]、2026-11-03）。Market_Data_Daily_Updateが commit し、その実行の分を Step Summary に出す | `fetcher.py:_log_rejected` | 2 | — | — | — | 残す（2026-10-22） |
-| 2件以上 | `common/market_data/_sp500_constituents_cache.json`<br>（1ファイル） | S&P500の構成銘柄の一覧の控え（正。calendar_universe.sp500_constituents が7日以内なら取り直さずに使う）。市場データ層の取得の銘柄の範囲（fetcher）・reader・Market Pulseのブレッス（写しを data/sp500_tickers.json に書く）が使う | `calendar_universe.py:sp500_constituents` | 2・テスト1 | market-monitor/market-pulse/index.html（経由） | — | — | 残す（2026-10-22） |
+| 2件以上 | `common/market_data/_sp500_constituents_cache.json`<br>（1ファイル） | S&P500の構成銘柄の一覧の控え（正。calendar_universe.sp500_constituents が7日以内なら取り直さずに使う）。市場データ層の取得の銘柄の範囲（fetcher）・reader・Market Pulseのブレッス（写しを data/sp500_tickers.json に書く）が使う | `calendar_universe.py:sp500_constituents` | 3・テスト2 | market-monitor/market-pulse/index.html（経由）<br>value-monitor/universe_screen/index.html（経由） | — | — | 残す（2026-10-22） |
 | 2件以上 | `common/market_data/analyst_history/{T}.json`<br>（584ファイル） | 銘柄ごとのアナリストのイベント（格付け・目標株価の変更）、EPSの実績と予想、推奨の内訳の推移。3系統とも追記型の履歴（Yahooが返すのは直近の分だけで、過去の分はこのファイルにしか残らない） | `fetcher.py:fetch_analyst_events` | 3・テスト2 | index.html（経由）<br>portfolio/index.html（経由）<br>value-monitor/hypecore/detail.html（経由）<br>value-monitor/hypecore/index.html（経由）<br>value-monitor/tanuki_score/index.html（経由）<br>value-monitor/tanuki_valuation/stock.html（経由） | 効く: HypeCore（TANUKI のtiming・判定の入力） | — | 残す（2026-10-22） |
-| 2件以上 | `common/market_data/attributes/{T}.json`<br>（585ファイル） | 銘柄ごとの週次の属性（yfinanceの.infoのスナップショット: β・時価総額・PER・セクター・アナリストの目標株価・次の決算のEPSの予想等） | `fetcher.py:fetch_weekly_attributes` | 19・テスト19 | index.html（経由）<br>portfolio/index.html（経由）<br>portfolio/tail/detail.html（経由）<br>portfolio/tail/index.html（経由）<br>value-monitor/adjusted_eps_analyzer/index.html（経由）<br>value-monitor/adjusted_eps_analyzer/stock.html（経由）<br>value-monitor/adjusted_eps_analyzer/tickers.html（経由）<br>value-monitor/hypecore/detail.html（経由）<br>value-monitor/hypecore/index.html（経由）<br>value-monitor/stonks-silo/index.html（経由）<br>value-monitor/tanuki_score/index.html（経由）<br>value-monitor/tanuki_valuation/index.html（経由）<br>value-monitor/tanuki_valuation/stock.html（経由） | 効く: 理論株価・判定（TANUKI VALUATION）・HypeCore（TANUKI のtiming・判定の入力） | — | 残す（2026-10-22） |
-| 2件以上 | `common/market_data/daily/{T}.json`<br>（585ファイル） | 銘柄・指数・先物・ETFごとの日次の株価（始値・高値・安値・終値・出来高）。暫定の足・Yahooに足の無い日の印を含む。TANUKI・HypeCore・STONKS・Market Pulse・Score Verifier等が読む | `fetcher.py:write_daily_rows` | 26・テスト20（1） | index.html（経由）<br>market-monitor/market-pulse/index.html（経由）<br>portfolio/index.html（経由）<br>portfolio/tail/detail.html（経由）<br>portfolio/tail/index.html（経由）<br>value-monitor/adjusted_eps_analyzer/index.html（経由）<br>value-monitor/adjusted_eps_analyzer/stock.html（経由）<br>value-monitor/hypecore/detail.html（経由）<br>value-monitor/hypecore/index.html（経由）<br>value-monitor/stonks-silo/index.html（経由）<br>value-monitor/tanuki_score/index.html（経由）<br>value-monitor/tanuki_valuation/index.html（経由）<br>value-monitor/tanuki_valuation/stock.html（経由） | 効く: 理論株価・判定（TANUKI VALUATION）・HypeCore（TANUKI のtiming・判定の入力） | AS-IS-258・AS-IS-285・AS-IS-286・AS-IS-287・AS-IS-297・AS-IS-298・AS-IS-299 | 残す（2026-10-22） |
+| 2件以上 | `common/market_data/attributes/{T}.json`<br>（585ファイル） | 銘柄ごとの週次の属性（yfinanceの.infoのスナップショット: β・時価総額・PER・セクター・アナリストの目標株価・次の決算のEPSの予想等） | `fetcher.py:fetch_weekly_attributes` | 20・テスト20 | index.html（経由）<br>portfolio/index.html（経由）<br>portfolio/tail/detail.html（経由）<br>portfolio/tail/index.html（経由）<br>value-monitor/adjusted_eps_analyzer/index.html（経由）<br>value-monitor/adjusted_eps_analyzer/stock.html（経由）<br>value-monitor/adjusted_eps_analyzer/tickers.html（経由）<br>value-monitor/hypecore/detail.html（経由）<br>value-monitor/hypecore/index.html（経由）<br>value-monitor/stonks-silo/index.html（経由）<br>value-monitor/tanuki_score/index.html（経由）<br>value-monitor/tanuki_valuation/index.html（経由）<br>value-monitor/tanuki_valuation/stock.html（経由） | 効く: 理論株価・判定（TANUKI VALUATION）・HypeCore（TANUKI のtiming・判定の入力） | — | 残す（2026-10-22） |
+| 2件以上 | `common/market_data/daily/{T}.json`<br>（585ファイル） | 銘柄・指数・先物・ETFごとの日次の株価（始値・高値・安値・終値・出来高）。暫定の足・Yahooに足の無い日の印を含む。TANUKI・HypeCore・STONKS・Market Pulse・Score Verifier等が読む | `fetcher.py:write_daily_rows` | 28・テスト20（1） | index.html（経由）<br>market-monitor/market-pulse/index.html（経由）<br>portfolio/index.html（経由）<br>portfolio/tail/detail.html（経由）<br>portfolio/tail/index.html（経由）<br>value-monitor/adjusted_eps_analyzer/index.html（経由）<br>value-monitor/adjusted_eps_analyzer/stock.html（経由）<br>value-monitor/hypecore/detail.html（経由）<br>value-monitor/hypecore/index.html（経由）<br>value-monitor/stonks-silo/index.html（経由）<br>value-monitor/tanuki_score/index.html（経由）<br>value-monitor/tanuki_valuation/index.html（経由）<br>value-monitor/tanuki_valuation/stock.html（経由）<br>value-monitor/universe_screen/index.html（経由） | 効く: 理論株価・判定（TANUKI VALUATION）・HypeCore（TANUKI のtiming・判定の入力） | AS-IS-258・AS-IS-285・AS-IS-286・AS-IS-287・AS-IS-297・AS-IS-298・AS-IS-299 | 残す（2026-10-22） |
 | 2件以上 | `docs/market-monitor/market-pulse/data/nyse_holidays.json`<br>（1ファイル） | 前年〜翌年のNYSEの休場日（土日以外、XNYS）。Market Pulse（collect_and_send.py）が毎晩 calendar_universe.write_nyse_holidays で書き、画面（market-pulse/index.html）が休場の行に使う（2026-10-23に書き手を calendar_universe.py へ移した） | `calendar_universe.py:write_nyse_holidays` | 4 | market-monitor/market-pulse/index.html（直接）<br>value-monitor/tanuki_score/index.html（経由） | — | — | 残す（2026-10-22） |
 | 2件以上 | `docs/market-monitor/market-pulse/data/sp500_tickers.json`<br>（1ファイル） | S&P500の構成銘柄の写し（正は common/market_data/_sp500_constituents_cache.json）。Market Pulseの breadth_calculator.py が calendar_universe.write_sp500_copy で書き、browser_checks/market_pulse_elements.py が読む（2026-10-23に書き手を calendar_universe.py へ移した） | `calendar_universe.py:write_sp500_copy` | 3 | — | — | — | 残す（2026-10-22） |
 
@@ -72,18 +72,21 @@
 
 ### `common/market_data/_sp500_constituents_cache.json`（2件以上）
 - 起動元: .github/workflows/Beta_Config_Update.yml・.github/workflows/Market_Data_Daily_Update.yml・.github/workflows/Market_Data_Weekly_Update.yml・.github/workflows/Market_Pulse_Update.yml・.github/workflows/SEC_Data_Audit.yml・.github/workflows/Score_Verifier.yml・.github/workflows/TANUKI_VALUATION_Update.yml
-- 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `count`(2)・`fetched_at`(2)・`tickers`(2)
+- 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `count`(2)・`fetched_at`(2)・`tickers`(3)
 - Python・保存済みファイル: `common/market_data/calendar_universe.py` 行 294・358
 - Python・保存済みファイル: `src/market/market_pulse/breadth_calculator.py` 行 71・434（経由 `common/market_data/calendar_universe.py::write_sp500_copy`）
+- Python・保存済みファイル: `src/universe/shallow_screen.py` 行 36・54・357・430・438（経由 `src/universe/shallow_screen.py::sp500_list`）
 - テスト・保存済みファイル: `tests/test_calendar_universe.py` 行 44（経由 `common/market_data/calendar_universe.py::write_sp500_copy`）
+- テスト・保存済みファイル: `tests/test_shallow_screen.py` 行 25・67（経由 `src/universe/shallow_screen.py::sp500_list`）
 - 画面（経由（common/market_data/calendar_universe.py → docs/market-monitor/market-pulse/data/nyse_holidays.json））: `docs/market-monitor/market-pulse/index.html`
+- 画面（経由（src/universe/shallow_screen.py → docs/value-monitor/universe_screen/data/shallow_summary.json））: `docs/value-monitor/universe_screen/index.html`
 
 ### `common/market_data/analyst_history/{T}.json`（2件以上）
 - 起動元: .github/workflows/Market_Data_Daily_Update.yml・.github/workflows/Market_Data_Weekly_Update.yml
 - 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `earnings_history`(2)・`events`(2)・`recommendations_history`(2)・`symbol`(2)
 - Python・保存済みファイル: `common/market_data/reader.py` 行 301・302・322・323・346・347（経由 `common/market_data/reader.py::_load_json`）
 - Python・保存済みファイル: `src/value/hypecore/hypecore.py` 行 433・470・529・561・1100（経由 `common/market_data/reader.py::get_analyst_events`、`common/market_data/reader.py::get_earnings_history`、`common/market_data/reader.py::get_recommendations_history`）
-- ワークフロー・保存済みファイル: `.github/workflows/Market_Data_Weekly_Update.yml` 行 116
+- ワークフロー・保存済みファイル: `.github/workflows/Market_Data_Weekly_Update.yml` 行 126
 - テスト・保存済みファイル: `tests/test_market_data_reader.py` 行 330・338・347・358・367・378・389・397・400・411・423・433 ほか2（経由 `common/market_data/reader.py::get_analyst_events`、`common/market_data/reader.py::get_earnings_history`、`common/market_data/reader.py::get_recommendations_history`）
 - テスト・保存済みファイル: `tests/test_output_inventory_check.py` 行 424
 - 画面（経由（src/value/hypecore/hypecore.py → docs/value-monitor/hypecore/data/tickers.json））: `docs/index.html`
@@ -95,7 +98,7 @@
 
 ### `common/market_data/attributes/{T}.json`（2件以上）
 - 起動元: .github/workflows/Market_Data_Daily_Update.yml・.github/workflows/Market_Data_Weekly_Update.yml
-- 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `_validation_warnings`(2)・`analyst_count`(5)・`analyst_recommendation_key`(2)・`average_volume`(1)・`beta`(9)・`calendar`(4)・`country`(2)・`current_price`(8)・`dividend_yield`(2)・`earnings_growth`(1)・`enterprise_value`(4)・`estimates`(3)・`ev_to_ebitda`(4)・`fetched_at`(11)・`forward_eps`(4)・`forward_pe`(6)・`gross_margins`(1)・`implied_shares_outstanding`(3)・`industry`(9)・`market_cap`(8)・`next_quarter_eps_date`(0)・`next_quarter_eps_estimate`(1)・`payout_ratio`(2)・`peg_ratio`(3)・`price_to_sales`(2)・`recommendation_mean`(3)・`revenue_growth`(2)・`sector`(12)・`shares_outstanding`(5)・`short_pct_float`(3)・`short_ratio`(1)・`symbol`(8)・`target_high_price`(2)・`target_low_price`(2)・`target_mean_price`(2)・`target_median_price`(2)・`total_debt`(5)・`trailing_pe`(5)
+- 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `_validation_warnings`(2)・`analyst_count`(5)・`analyst_recommendation_key`(2)・`average_volume`(1)・`beta`(9)・`calendar`(4)・`country`(2)・`current_price`(8)・`dividend_yield`(2)・`earnings_growth`(1)・`enterprise_value`(4)・`estimates`(5)・`ev_to_ebitda`(4)・`fetched_at`(11)・`forward_eps`(4)・`forward_pe`(6)・`gross_margins`(1)・`implied_shares_outstanding`(3)・`industry`(9)・`market_cap`(8)・`next_quarter_eps_date`(0)・`next_quarter_eps_estimate`(1)・`payout_ratio`(2)・`peg_ratio`(3)・`price_to_sales`(2)・`recommendation_mean`(3)・`revenue_growth`(2)・`sector`(12)・`shares_outstanding`(5)・`short_pct_float`(3)・`short_ratio`(1)・`symbol`(8)・`target_high_price`(2)・`target_low_price`(2)・`target_mean_price`(2)・`target_median_price`(2)・`total_debt`(5)・`trailing_pe`(5)
 - Python・保存済みファイル: `common/earnings_pending.py` 行 117（経由 `common/market_data/reader.py::get_attributes`）
 - Python・保存済みファイル: `common/guidance_gap.py` 行 49（経由 `common/market_data/reader.py::get_attributes`）
 - Python・保存済みファイル: `common/market_data/estimates_history.py` 行 85・102・105・107・114（経由 `common/market_data/estimates_history.py::_load`、`common/market_data/estimates_history.py::append`、`common/market_data/estimates_history.py::main`）
@@ -105,6 +108,7 @@
 - Python・保存済みファイル: `common/sector_master.py` 行 206・291・350・363（経由 `common/sector_master.py::_load_json`、`common/sector_master.py::build_entry`）
 - Python・保存済みファイル: `common/system_health.py` 行 89（経由 `common/market_data/reader.py::get_attributes`）
 - Python・保存済みファイル: `scripts/analysis/market_pulse_redesign.py` 行 404・478（経由 `common/market_data/reader.py::get_attributes`）
+- Python・保存済みファイル: `src/universe/fear_regime.py` 行 157・188・250・252・262・276（経由 `src/universe/fear_regime.py::_jl`、`src/universe/fear_regime.py::deep_candidates`、`src/universe/fear_regime.py::shallow_candidates`）
 - Python・保存済みファイル: `src/value/adjusted_eps_analyzer/extract_key_facts.py` 行 1083・1208・1231（経由 `common/market_data/reader.py::get_attributes`）
 - Python・保存済みファイル: `src/value/adjusted_eps_analyzer/pipeline.py` 行 670・684・1036（経由 `common/market_data/reader.py::get_attributes`、`common/sector_master.py::build_entry`）
 - Python・保存済みファイル: `src/value/adjusted_eps_analyzer/sector_classifier_v2.py` 行 47（経由 `common/sector_master.py::build_entry`）
@@ -114,7 +118,7 @@
 - Python・保存済みファイル: `src/value/tanuki_valuation/beta_fetcher.py` 行 107・217・219・311・342（経由 `common/market_data/reader.py::get_attributes`）
 - Python・保存済みファイル: `src/value/tanuki_valuation/data_fetcher.py` 行 789（経由 `common/market_data/reader.py::get_attributes`）
 - Python・保存済みファイル: `src/value/tanuki_valuation/pipeline.py` 行 465・528・1057・1142・1203・1244・3462・3485・4046（経由 `common/market_data/reader.py::get_attributes`）
-- ワークフロー・保存済みファイル: `.github/workflows/Market_Data_Weekly_Update.yml` 行 115
+- ワークフロー・保存済みファイル: `.github/workflows/Market_Data_Weekly_Update.yml` 行 125
 - テスト・保存済みファイル: `tests/test_audit_market_data_switch.py` 行 42・66・71・78・87・95・99・104・111（経由 `common/market_data/reader.py::get_attributes`）
 - テスト・保存済みファイル: `tests/test_beta_fetcher.py` 行 59・67・71（経由 `common/market_data/reader.py::get_attributes`）
 - テスト・保存済みファイル: `tests/test_data_fetcher_market_data_switch.py` 行 73・81・88・96・120・130・139・150・158・187・199・206 ほか1（経由 `common/market_data/reader.py::get_attributes`）
@@ -128,6 +132,7 @@
 - テスト・保存済みファイル: `tests/test_extract_key_facts_net_income_selection.py` 行 107・154（経由 `common/market_data/reader.py::get_attributes`）
 - テスト・保存済みファイル: `tests/test_extract_key_facts_share_fallback.py` 行 88・122・149・190（経由 `common/market_data/reader.py::get_attributes`）
 - テスト・保存済みファイル: `tests/test_extract_key_facts_split.py` 行 100・124・149・176（経由 `common/market_data/reader.py::get_attributes`）
+- テスト・保存済みファイル: `tests/test_fear_regime.py` 行 76（経由 `src/universe/fear_regime.py::shallow_candidates`）
 - テスト・保存済みファイル: `tests/test_market_data_reader.py` 行 286・294・301・313・325・469・471（経由 `common/market_data/reader.py::get_attributes`）
 - テスト・保存済みファイル: `tests/test_multiples.py` 行 110・111・113（経由 `common/market_data/valuation_history.py::append`）
 - テスト・保存済みファイル: `tests/test_pipeline_logic.py` 行 461・500・522・2290・2307・2350・2375・2404・2427・2439・2452・2463 ほか12（経由 `common/market_data/reader.py::get_attributes`）
@@ -150,7 +155,7 @@
 
 ### `common/market_data/daily/{T}.json`（2件以上）
 - 起動元: .github/workflows/Market_Data_Daily_Update.yml・.github/workflows/Market_Data_Weekly_Update.yml
-- 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `records`(21)・`symbol`(15)
+- 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `records`(22)・`symbol`(15)
 - Python・その場で計算: `common/market_data/split_reconcile.py` 行 62・175・196・217（経由 `common/market_data/fetcher.py::_resolve_base_dir`）
 - Python・保存済みファイル: `browser_checks/check_dependency_map.py` 行 193・411（経由 `common/market_data/reader.py::_load_daily_payload`）
 - Python・保存済みファイル: `browser_checks/market_pulse_elements.py` 行 799・820・837・864・941（経由 `common/market_data/reader.py::_load_daily_payload`）
@@ -169,6 +174,8 @@
 - Python・保存済みファイル: `src/portfolio/backfill_history_prices.py` 行 30・37・78（経由 `src/portfolio/price_source.py::_load_daily_payload`）
 - Python・保存済みファイル: `src/portfolio/price_source.py` 行 22・24・39・62（経由 `src/portfolio/price_source.py::_load_daily_payload`）
 - Python・保存済みファイル: `src/portfolio/snapshot.py` 行 43・49・162（経由 `src/portfolio/price_source.py::_load_daily_payload`）
+- Python・保存済みファイル: `src/universe/fear_regime.py` 行 202・205（経由 `src/universe/fear_regime.py::_jl`）
+- Python・保存済みファイル: `src/universe/shallow_screen.py` 行 151・153・194・321・330・381（経由 `common/multiples.py::_daily_rows`、`common/sec_data/rotce.py::_load_prices`）
 - Python・保存済みファイル: `src/value/hypecore/hypecore.py` 行 160・239・552・564（経由 `common/market_data/reader.py::_load_daily_payload`）
 - Python・保存済みファイル: `src/value/stonks_silo/pipeline.py` 行 115（経由 `common/market_data/reader.py::_load_daily_payload`）
 - Python・保存済みファイル: `src/value/stonks_silo/valuation_fetcher.py` 行 87（経由 `common/market_data/reader.py::_load_daily_payload`）
@@ -211,6 +218,7 @@
 - 画面（経由（common/sec_data/rotce.py → docs/common/sec_data/rotce/_summary.json））: `docs/value-monitor/tanuki_score/index.html`
 - 画面（経由（src/value/tanuki_valuation/pipeline.py → docs/value-monitor/tanuki_valuation/data/tickers.json））: `docs/value-monitor/tanuki_valuation/index.html`
 - 画面（経由（src/value/hypecore/hypecore.py → docs/value-monitor/hypecore/data/{T}_poc.json））: `docs/value-monitor/tanuki_valuation/stock.html`
+- 画面（経由（src/universe/shallow_screen.py → docs/value-monitor/universe_screen/data/shallow_summary.json））: `docs/value-monitor/universe_screen/index.html`
 
 ### `docs/market-monitor/market-pulse/data/nyse_holidays.json`（2件以上）
 - 起動元: .github/workflows/Market_Pulse_Update.yml
@@ -218,7 +226,7 @@
 - Python・保存済みファイル: `browser_checks/check_dependency_map.py` 行 398・408（経由 `browser_checks/market_pulse_elements.py::expected_holiday_rows`）
 - Python・保存済みファイル: `browser_checks/market_pulse_elements.py` 行 211・214・532（経由 `browser_checks/market_pulse_elements.py::expected_holiday_rows`）
 - Python・保存済みファイル: `src/market/market_pulse/collect_and_send.py` 行 2050
-- JS・HTML・保存済みファイル: `docs/market-monitor/market-pulse/index.html` 行 1422
+- JS・HTML・保存済みファイル: `docs/market-monitor/market-pulse/index.html` 行 1423
 - 画面（経由（src/market/market_pulse/collect_and_send.py → docs/market-monitor/market-pulse/data/latest.json））: `docs/value-monitor/tanuki_score/index.html`
 
 ### `docs/market-monitor/market-pulse/data/sp500_tickers.json`（2件以上）
@@ -234,7 +242,6 @@
 
 - `_contract_roll`（`common/market_data/daily/{T}.json`）: 残す（動的な読み）: 先物の限月の切り替えの印。fetcher が既存の行の印を上書きしないために自分で読む（_MARK_KEYS）
 - `_fetched_at`（`common/market_data/daily/{T}.json`）
-- `ago_30d`（`common/market_data/attributes/{T}.json`）: これから作る: [[EPS-REVISION-OUTLOOK-MARK-1]]（EPS予想の改定の履歴〈estimates_history/〉の元。見通しの悪化の確認の印〔遅れて追う印。予測ではない〕を、履歴が回り始めた後に stock.html の GUIDANCE のブロックの下の行と TANUKI SCORE の1列に出す。BUY チェックリストには出さない。読み手は画面）
 - `ago_60d`（`common/market_data/attributes/{T}.json`）: これから作る: [[EPS-REVISION-OUTLOOK-MARK-1]]（EPS予想の改定の履歴〈estimates_history/〉の元。見通しの悪化の確認の印〔遅れて追う印。予測ではない〕を、履歴が回り始めた後に stock.html の GUIDANCE のブロックの下の行と TANUKI SCORE の1列に出す。BUY チェックリストには出さない。読み手は画面）
 - `ago_7d`（`common/market_data/attributes/{T}.json`）: これから作る: [[EPS-REVISION-OUTLOOK-MARK-1]]（EPS予想の改定の履歴〈estimates_history/〉の元。見通しの悪化の確認の印〔遅れて追う印。予測ではない〕を、履歴が回り始めた後に stock.html の GUIDANCE のブロックの下の行と TANUKI SCORE の1列に出す。BUY チェックリストには出さない。読み手は画面）
 - `ago_90d`（`common/market_data/attributes/{T}.json`）: これから作る: [[EPS-REVISION-OUTLOOK-MARK-1]]（EPS予想の改定の履歴〈estimates_history/〉の元。見通しの悪化の確認の印〔遅れて追う印。予測ではない〕を、履歴が回り始めた後に stock.html の GUIDANCE のブロックの下の行と TANUKI SCORE の1列に出す。BUY チェックリストには出さない。読み手は画面）
@@ -276,7 +283,7 @@
 段階の.pyを動かすワークフローの中で、`$GITHUB_STEP_SUMMARY`に書く段。`.get()`で読むキーが、この段階のJSON（全ファイル）にあるか。
 
 - `.github/workflows/Market_Data_Daily_Update.yml`（行 135・136・137・138・140・142）: `entries`（ある）
-- `.github/workflows/Market_Data_Weekly_Update.yml`（行 113・114・117・118）: 
+- `.github/workflows/Market_Data_Weekly_Update.yml`（行 123・124・127・128）: 
 - `.github/workflows/TANUKI_VALUATION_Update.yml`（行 104・105・106・107・112）: `intrinsic_value_per_share`（**無い**）・`overall`（**無い**）・`validation`（**無い**）
 
 ## FINDINGS 2026-10-15 の読み手0件の6種（F3）

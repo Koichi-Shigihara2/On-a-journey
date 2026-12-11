@@ -319,6 +319,7 @@
 <div class="last-updated" id="last-updated"></div>
 <div class="shell">
   <div id="dqBanner"></div>
+  <div id="fearLine" style="display:none;font-size:12px;padding:6px 10px;margin-bottom:8px;border:1px solid #f43f5e;border-radius:4px"></div>
   <div class="mp-layout">
   <main>
     <section class="stage" id="stage0">
@@ -1440,6 +1441,15 @@ async function init(){
     }catch(e){}
   }
 }
+// 恐怖の局面の案内（1行）。規則・候補は浅い段の一覧ページ（data/fear_regime.json）にあり、ここでは持たない
+fetch('../../value-monitor/universe_screen/data/fear_regime.json?t='+Date.now()).then(r=>r.ok?r.json():null).then(f=>{
+  if(!f||!f.state||!f.state.on)return;
+  const el=document.getElementById('fearLine'); if(!el)return;
+  const a=document.createElement('a'); a.href='../../value-monitor/universe_screen/'; a.textContent='候補の一覧へ →';
+  el.textContent='恐怖の局面（F&G '+f.state.fg+'・'+f.state.since+' から）: 検証中の候補 深い段 '+f.deep.length+'・浅い段 '+f.shallow.length+'　';
+  el.appendChild(a); el.style.display='';
+}).catch(()=>{});
+
 init();
 </script>
   <script src="../../common/site-nav.js"></script>

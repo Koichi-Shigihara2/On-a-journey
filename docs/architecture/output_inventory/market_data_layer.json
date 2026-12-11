@@ -321,7 +321,7 @@
     },
     {
      "key": "tickers",
-     "reader_files": 2
+     "reader_files": 3
     }
    ],
    "readers": [
@@ -358,11 +358,67 @@
      "type": "Python"
     },
     {
+     "file": "src/universe/shallow_screen.py",
+     "line": 36,
+     "func": "<module>",
+     "how": "保存済みファイル",
+     "via": "grep",
+     "type": "Python"
+    },
+    {
+     "file": "src/universe/shallow_screen.py",
+     "line": 54,
+     "func": "sp500_list",
+     "how": "保存済みファイル",
+     "via": "AST",
+     "type": "Python"
+    },
+    {
+     "file": "src/universe/shallow_screen.py",
+     "line": 357,
+     "func": "run",
+     "how": "保存済みファイル",
+     "via": "src/universe/shallow_screen.py::sp500_list",
+     "type": "Python"
+    },
+    {
+     "file": "src/universe/shallow_screen.py",
+     "line": 430,
+     "func": "main",
+     "how": "保存済みファイル",
+     "via": "src/universe/shallow_screen.py::sp500_list",
+     "type": "Python"
+    },
+    {
+     "file": "src/universe/shallow_screen.py",
+     "line": 438,
+     "func": "<module>",
+     "how": "保存済みファイル",
+     "via": "src/universe/shallow_screen.py::sp500_list",
+     "type": "Python"
+    },
+    {
      "file": "tests/test_calendar_universe.py",
      "line": 44,
      "func": "test_write_sp500_copy_copies_the_cache",
      "how": "保存済みファイル",
      "via": "common/market_data/calendar_universe.py::write_sp500_copy",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_shallow_screen.py",
+     "line": 25,
+     "func": "test_real_universe_has_no_deep_ticker_in_shallow_targets",
+     "how": "保存済みファイル",
+     "via": "src/universe/shallow_screen.py::sp500_list",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_shallow_screen.py",
+     "line": 67,
+     "func": "test_run_writes_only_its_outputs_and_records_failures",
+     "how": "保存済みファイル",
+     "via": "src/universe/shallow_screen.py::sp500_list",
      "type": "テスト"
     }
    ],
@@ -372,12 +428,16 @@
     {
      "page": "docs/market-monitor/market-pulse/index.html",
      "how": "経由（common/market_data/calendar_universe.py → docs/market-monitor/market-pulse/data/nyse_holidays.json）"
+    },
+    {
+     "page": "docs/value-monitor/universe_screen/index.html",
+     "how": "経由（src/universe/shallow_screen.py → docs/value-monitor/universe_screen/data/shallow_summary.json）"
     }
    ],
    "definitions": [],
    "decision_effect": [],
-   "reader_count": 2,
-   "reader_count_test": 1,
+   "reader_count": 3,
+   "reader_count_test": 2,
    "reader_count_compute": 0,
    "group": "2件以上",
    "note": "S&P500の構成銘柄の一覧の控え（正。calendar_universe.sp500_constituents が7日以内なら取り直さずに使う）。市場データ層の取得の銘柄の範囲（fetcher）・reader・Market Pulseのブレッス（写しを data/sp500_tickers.json に書く）が使う",
@@ -421,7 +481,7 @@
    "readers": [
     {
      "file": ".github/workflows/Market_Data_Weekly_Update.yml",
-     "line": 116,
+     "line": 126,
      "func": "",
      "how": "保存済みファイル",
      "via": "grep",
@@ -739,7 +799,7 @@
     },
     {
      "key": "estimates",
-     "reader_files": 3
+     "reader_files": 5
     },
     {
      "key": "ev_to_ebitda",
@@ -849,7 +909,7 @@
    "readers": [
     {
      "file": ".github/workflows/Market_Data_Weekly_Update.yml",
-     "line": 115,
+     "line": 125,
      "func": "",
      "how": "保存済みファイル",
      "via": "grep",
@@ -1061,6 +1121,54 @@
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "common/market_data/reader.py::get_attributes",
+     "type": "Python"
+    },
+    {
+     "file": "src/universe/fear_regime.py",
+     "line": 157,
+     "func": "deep_candidates",
+     "how": "保存済みファイル",
+     "via": "src/universe/fear_regime.py::_jl",
+     "type": "Python"
+    },
+    {
+     "file": "src/universe/fear_regime.py",
+     "line": 188,
+     "func": "shallow_candidates",
+     "how": "保存済みファイル",
+     "via": "src/universe/fear_regime.py::_jl",
+     "type": "Python"
+    },
+    {
+     "file": "src/universe/fear_regime.py",
+     "line": 250,
+     "func": "build",
+     "how": "保存済みファイル",
+     "via": "src/universe/fear_regime.py::deep_candidates",
+     "type": "Python"
+    },
+    {
+     "file": "src/universe/fear_regime.py",
+     "line": 252,
+     "func": "build",
+     "how": "保存済みファイル",
+     "via": "src/universe/fear_regime.py::shallow_candidates",
+     "type": "Python"
+    },
+    {
+     "file": "src/universe/fear_regime.py",
+     "line": 262,
+     "func": "main",
+     "how": "保存済みファイル",
+     "via": "src/universe/fear_regime.py::deep_candidates",
+     "type": "Python"
+    },
+    {
+     "file": "src/universe/fear_regime.py",
+     "line": 276,
+     "func": "<module>",
+     "how": "保存済みファイル",
+     "via": "src/universe/fear_regime.py::deep_candidates",
      "type": "Python"
     },
     {
@@ -1792,6 +1900,14 @@
      "type": "テスト"
     },
     {
+     "file": "tests/test_fear_regime.py",
+     "line": 76,
+     "func": "test_shallow_candidates_split_pass_fail_unknown",
+     "how": "保存済みファイル",
+     "via": "src/universe/fear_regime.py::shallow_candidates",
+     "type": "テスト"
+    },
+    {
      "file": "tests/test_market_data_reader.py",
      "line": 286,
      "func": "TestGetAttributes.test_missing_symbol_returns_none",
@@ -2269,8 +2385,8 @@
     "理論株価・判定（TANUKI VALUATION）",
     "HypeCore（TANUKI のtiming・判定の入力）"
    ],
-   "reader_count": 19,
-   "reader_count_test": 19,
+   "reader_count": 20,
+   "reader_count_test": 20,
    "reader_count_compute": 0,
    "group": "2件以上",
    "note": "銘柄ごとの週次の属性（yfinanceの.infoのスナップショット: β・時価総額・PER・セクター・アナリストの目標株価・次の決算のEPSの予想等）",
@@ -2296,7 +2412,7 @@
    "top_keys": [
     {
      "key": "records",
-     "reader_files": 21
+     "reader_files": 22
     },
     {
      "key": "symbol",
@@ -3390,6 +3506,70 @@
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "src/portfolio/price_source.py::_load_daily_payload",
+     "type": "Python"
+    },
+    {
+     "file": "src/universe/fear_regime.py",
+     "line": 202,
+     "func": "_price_on_or_before",
+     "how": "保存済みファイル",
+     "via": "grep",
+     "type": "Python"
+    },
+    {
+     "file": "src/universe/fear_regime.py",
+     "line": 205,
+     "func": "_price_on_or_before",
+     "how": "保存済みファイル",
+     "via": "src/universe/fear_regime.py::_jl",
+     "type": "Python"
+    },
+    {
+     "file": "src/universe/shallow_screen.py",
+     "line": 151,
+     "func": "compute_row",
+     "how": "保存済みファイル",
+     "via": "common/multiples.py::_daily_rows",
+     "type": "Python"
+    },
+    {
+     "file": "src/universe/shallow_screen.py",
+     "line": 153,
+     "func": "compute_row",
+     "how": "保存済みファイル",
+     "via": "common/multiples.py::_daily_rows",
+     "type": "Python"
+    },
+    {
+     "file": "src/universe/shallow_screen.py",
+     "line": 194,
+     "func": "compute_row",
+     "how": "保存済みファイル",
+     "via": "common/sec_data/rotce.py::_load_prices",
+     "type": "Python"
+    },
+    {
+     "file": "src/universe/shallow_screen.py",
+     "line": 321,
+     "func": "_one",
+     "how": "保存済みファイル",
+     "via": "common/multiples.py::_daily_rows",
+     "type": "Python"
+    },
+    {
+     "file": "src/universe/shallow_screen.py",
+     "line": 330,
+     "func": "_one",
+     "how": "保存済みファイル",
+     "via": "common/multiples.py::_daily_rows",
+     "type": "Python"
+    },
+    {
+     "file": "src/universe/shallow_screen.py",
+     "line": 381,
+     "func": "run",
+     "how": "保存済みファイル",
+     "via": "common/multiples.py::_daily_rows",
      "type": "Python"
     },
     {
@@ -5394,6 +5574,10 @@
     {
      "page": "docs/value-monitor/tanuki_valuation/stock.html",
      "how": "経由（src/value/hypecore/hypecore.py → docs/value-monitor/hypecore/data/{T}_poc.json）"
+    },
+    {
+     "page": "docs/value-monitor/universe_screen/index.html",
+     "how": "経由（src/universe/shallow_screen.py → docs/value-monitor/universe_screen/data/shallow_summary.json）"
     }
    ],
    "definitions": [
@@ -5409,7 +5593,7 @@
     "理論株価・判定（TANUKI VALUATION）",
     "HypeCore（TANUKI のtiming・判定の入力）"
    ],
-   "reader_count": 26,
+   "reader_count": 28,
    "reader_count_test": 20,
    "reader_count_compute": 1,
    "group": "2件以上",
@@ -5493,7 +5677,7 @@
     },
     {
      "file": "docs/market-monitor/market-pulse/index.html",
-     "line": 1422,
+     "line": 1423,
      "func": "",
      "how": "保存済みファイル",
      "via": "grep",
@@ -6023,7 +6207,7 @@
     "path": "<?>/_split_reconcile_skips.json"
    }
   ],
-  "python_read_sites_into_layer_resolved": 26,
+  "python_read_sites_into_layer_resolved": 29,
   "python_read_sites_unresolved_in_files_mentioning_sec_data": [
    {
     "file": "common/market_data/fetcher.py",
@@ -6032,7 +6216,7 @@
     "path": "<?>"
    }
   ],
-  "name_hit_sites_resolved": 44,
+  "name_hit_sites_resolved": 48,
   "name_hit_sites_undetermined": [
    {
     "file": "common/market_data/split_reconcile.py",
@@ -6060,7 +6244,7 @@
    }
   ],
   "ratio_writer": 0.091,
-  "ratio_reader": 0.067,
+  "ratio_reader": 0.061,
   "threshold": 0.1,
   "hit": false
  },
@@ -6085,10 +6269,10 @@
   {
    "workflow": ".github/workflows/Market_Data_Weekly_Update.yml",
    "lines": [
-    113,
-    114,
-    117,
-    118
+    123,
+    124,
+    127,
+    128
    ],
    "keys": []
   },
@@ -6132,13 +6316,6 @@
      "common/market_data/daily/{T}.json"
     ],
     "note": ""
-   },
-   {
-    "key": "ago_30d",
-    "sources": [
-     "common/market_data/attributes/{T}.json"
-    ],
-    "note": "これから作る: [[EPS-REVISION-OUTLOOK-MARK-1]]（EPS予想の改定の履歴〈estimates_history/〉の元。見通しの悪化の確認の印〔遅れて追う印。予測ではない〕を、履歴が回り始めた後に stock.html の GUIDANCE のブロックの下の行と TANUKI SCORE の1列に出す。BUY チェックリストには出さない。読み手は画面）"
    },
    {
     "key": "ago_60d",

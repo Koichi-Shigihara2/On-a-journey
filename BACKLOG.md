@@ -2160,6 +2160,8 @@ Phase 2の説明も「取得時検証6項目の実装」から「複数ソース
 **発見:** 2026-11-22 チャット（F&G 9.6のExtreme Fearで週明けに買う株を検討し、On-a-journeyの出力を外部の決算・ニュースと突き合わせた）
 **着手条件:** 上の行列の後
 
+**進捗（2026-12-11）:** 案1で実装（ブランチ fear-regime）。規則は src/universe/fear_regime.py の定数1か所、出力は universe_screen/data/fear_regime.json（画面）と fear_regime_log.json（毎週の記録・HUMAN-JUDGMENT-LOG-1 と同じ形）。Portfolio Snapshot Update に continue-on-error で追加。表示は浅い段の一覧の「恐怖の局面」と Market Pulse の1行。経緯: docs/architecture/FEAR_REGIME_SCREEN_STEP0.md。前向きの評価は記録がたまってから（30・60・90日後のS&P500超過）
+
 #### 内容
 - 2026-11-21（F&G 9.6）のBUYは19銘柄で、確認するとソフトウェアの多くは見通しの悪化による下落だった
 - 試算（チャット側、手元）: 割安度が5月以降の自分の推移の上位10% ＋ IVの30日の変化±10%以内 ＋ ファンダ70以上 ＋ 希薄化high未満 → 11銘柄（VRT・RMBS・SCCO・KLAC・TER・ALAB・NET・NVDA・AMAT・ADBE・INTU）。TRIMの半導体装置・AIインフラが自分の過去で最も安い水準に出た

@@ -98,7 +98,8 @@ def test_shallow_does_not_persist_per_ticker_data():
     assert "tempfile.mkdtemp" in src and "shutil.rmtree(tmp" in src
     out = ROOT / "docs/value-monitor/universe_screen/data"
     if out.exists():
-        assert sorted(p.name for p in out.iterdir()) == [ss.RUN_NAME, ss.SUMMARY_NAME]
+        # fear_regime*.json は恐怖の局面の出力（銘柄ごとの深い記録ではない）
+        assert sorted(p.name for p in out.iterdir() if not p.name.startswith("fear_regime")) == [ss.RUN_NAME, ss.SUMMARY_NAME]
         assert (out / ss.SUMMARY_NAME).stat().st_size < 2_000_000
 
 

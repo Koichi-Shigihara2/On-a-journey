@@ -40,12 +40,19 @@ jobs:
       - name: Portfolio snapshot
         run: python src/portfolio/snapshot.py
 
+      - name: Fear regime candidates
+        # 恐怖の局面の候補（F&G ≤25 が2営業日続けば出す・30超が3営業日続けばしまう。[[FEAR-REGIME-CANDIDATE-SCREEN-1]]）。規則は
+        # src/universe/fear_regime.py の定数の1か所。結果は浅い段の一覧ページと Market Pulse の1行が読む。失敗しても Portfolio を止めない
+        continue-on-error: true
+        run: python src/universe/fear_regime.py
+
       - name: Commit and push
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git config merge.ours.driver true
           git add docs/portfolio/data/history.json
+          git add docs/value-monitor/universe_screen/data/fear_regime.json docs/value-monitor/universe_screen/data/fear_regime_log.json || true
           git diff --staged --quiet || git commit -m \
             "chore: auto-update portfolio snapshot $(date -u '+%Y-%m-%d %H:%M') UTC"
           bash .github/scripts/push_with_retry.sh kaihatsu

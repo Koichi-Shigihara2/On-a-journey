@@ -107,11 +107,13 @@
         "TANUKI_VALUATION_Update"
       ],
       "outputs": [
-        "docs/portfolio/data/history.json"
+        "docs/portfolio/data/history.json",
+        "docs/value-monitor/universe_screen/data/fear_regime.json"
       ],
       "name": "Portfolio Snapshot Update",
       "scripts": [
-        "src/portfolio/snapshot.py"
+        "src/portfolio/snapshot.py",
+        "src/universe/fear_regime.py"
       ]
     }
   },
