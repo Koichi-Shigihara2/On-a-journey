@@ -2231,6 +2231,7 @@ Phase 2の説明も「取得時検証6項目の実装」から「複数ソース
 **着手条件:** 上の行列の後
 
 #### 内容
+- **統合（2026-12-11）: IDEAS の `BANK-CREDIT-ALLOWANCE-OUTLOOK-1`（2026-10-19、Koichi の希望）を本項目に統合した。** 目的: 銀行を何銘柄か登録し、貸倒引当金の残高の推移から銀行の景気の見方（先行き6か月〜1年）を読む。Layer3には貸倒引当金の残高・繰入額・償却額・貸出残高の項目が無く（parser.py には満期保有債券の引当後の簿価のタグだけ）、SEC層に足す。2020年からの CECL で引当金は将来の予想損失を見込んで積むので目的に合う。銀行は DCF に向かないため理論株価の対象とは別の組として持ち、結果は MACRO PULSE の指標の1つとして出す。新しい銘柄の登録の前に [[MARKETDATA-DAILY-HISTORY-POLICY-1]]（済）が必要だった
 - 2026-10-19の希望（基盤の整備の後）。登録: JPM・BAC・WFC・C・USB・PNC（[[UNIVERSE-REBALANCE-2026Q4-1]]）
 - Layer3に貸倒引当金の残高・繰入額・正味貸倒額を追加（XBRLのタグは登録前に確認）
 - MACRO PULSEの整理し直し（3か月後の景気後退を予測する画面）の先行指標に組み込む
@@ -2688,22 +2689,6 @@ Layer3の保持期間（[[LAYER3-RETENTION-PERIOD-1]]）・日足の履歴（[[M
 ---
 
 
-### [SCORE-WATCHER-IV-NONPOSITIVE-1] 理論株価が0以下の判定不能への変化を通知する（score_watcher）
-**型・処置:** 通知の取りこぼし（直す。登録してから同日に実装）
-**優先度:** 低
-**分類:** `src/value/tanuki_valuation/score_watcher.py`
-**登録日:** 2026-12-11
-**着手条件:** なし（Koichi の指示 2026-12-11）
-
-#### 内容
-- 今の `detect_changes` は tanuki_score が UNDETERMINED なら理由を問わず通知しない（株価の欠けの誤通知を防ぐため）。理論株価が0以下（`undetermined_reason == "iv_nonpositive"`、CEG が 2026-12-11 から該当）の WATCH→UNDETERMINED などが通知されない
-- 直し方: 株価の欠け（`price_missing`・理由なし）は今どおり通知せず前回状態も更新しない。`iv_nonpositive` は通常の変化として扱う（前→UNDETERMINED、UNDETERMINED→後も通知）
-
-#### 規模の見込み
-小
-
----
-
 ### [SEC-COVER-MULTI-CLASS-STALE-1] 種類株の銘柄の表紙の株数が止まる・取れない（SOUN ほか）
 **型・処置:** 取り込みの取りこぼし
 **優先度:** 中（SOUN は保有。分母は加重平均なので理論株価は動かないが、表示 `outstanding_gap_pct` が −96.2% と誤る）
@@ -2829,6 +2814,28 @@ Layer3の保持期間（[[LAYER3-RETENTION-PERIOD-1]]）・日足の履歴（[[M
 - 会合ごとの確率の取得元: CME FedWatch は無料 API なし。候補は yfinance の FF 金利先物の各限月だけ（Kalshi は規約上使えない。決定 2026-11-28）。**過去に ZQ 先物をやめた理由を先に確かめる**
 - 影響の範囲（着手時に洗い出す）: `05_fed_context.csv` の regime を読む流動性の判定（stealthLayer1）、`05_events.csv` の regime・`cuts_implied`、`fomc_calendar.py` と声明の AI 分析
 - 負荷: ワークフローと System Health の監視が1つ増える。最初は読み取りの調査（取得元・データの流れ）から
+
+#### 規模の見込み
+中〜大
+
+---
+
+### [MACROPULSE-INDICATOR-BACKTEST-1] MACRO PULSE の指標ごとのバックテスト（どの指標が景気後退・株価の動きを先に示したか）
+**型・処置:** 新機能（登録のみ。実装しない）
+**優先度:** 中
+**分類:** MACRO PULSE / `src/market/macro_pulse/`・`common/macro_data/`
+**登録日:** 2026-12-11
+**発見:** Koichi の希望（プロジェクト文書 `claude/2026-12-10-duplicate-rules-epic-closed-note.md` の末尾。**この環境では原文を読めなかったため、下は関連する既存の記述〈MACRO-PULSE-THRESHOLD-PERCENTILE-1・MACROPULSE-RECESSION-SCORE-STEPS-1〉からの要約。原文と突き合わせて直す**）
+**着手条件:** 順番（FEATURE_WISHLIST_2026-12.md「決めた順番」）の 2 の先頭。他の MACRO PULSE の項目より先
+
+#### 内容（要約。原文と要照合）
+- MACRO PULSE の指標（HY・Claims・Permits・Michigan・イールドカーブ・FRB の局面など）ごとに、過去のデータで「その指標が動いたあと、景気後退・株価の下落がどれだけ先に・どれだけの確かさで来たか」を測る
+- 結果を、景気後退リスクのスコアの段の境目・重み（MACROPULSE-RECESSION-SCORE-STEPS-1）と、局面の判定（MACROPULSE-DATA-LAG-AND-REGIME-DRIFT-1）の根拠にする。指標の入れ替え・除外の判断材料にもする
+- 過去のデータの取り込みの範囲は MARKETDATA-DAILY-HISTORY-POLICY-1・`common/macro_data` の FRED の履歴の範囲に従う（足りなければ範囲を決める）
+- 関連: [[MACRO-PULSE-THRESHOLD-PERCENTILE-1]]（BACKLOG_DONE。過去10年のパーセンタイルで段の境目を決める案は試算で不採用）・[[MACROPULSE-RECESSION-SCORE-STEPS-1]]・[[BANK-ACL-MACRO-SIGNAL-1]]
+
+#### 投資判断への影響
+あり（MACRO PULSE の景気後退リスクの根拠になる）
 
 #### 規模の見込み
 中〜大

@@ -24,6 +24,22 @@
 
 **完了（2026-12-11）:** `common/sec_data/instance_reader.py` が companyfacts に無い提出の親会社の事実（次元の無い context）を instance から取り込む（method_change `SEC-JOINT-FILING-PARENT-FACTS-1-1`）。CEG: 理論株価 28.06→-38.62・WATCH→UNDETERMINED（理論株価0以下は判定不能・iv_nonpositive）、ほかの84銘柄の変化0。ワークフロー（HypeCore→TANUKI）の結果は試算と一致。
 
+### ✅ [SCORE-WATCHER-IV-NONPOSITIVE-1] 理論株価が0以下の判定不能への変化を通知する（score_watcher）
+**型・処置:** 通知の取りこぼし（直す。登録してから同日に実装）
+**優先度:** 低
+**分類:** `src/value/tanuki_valuation/score_watcher.py`
+**登録日:** 2026-12-11
+**着手条件:** なし（Koichi の指示 2026-12-11）
+
+#### 内容
+- 今の `detect_changes` は tanuki_score が UNDETERMINED なら理由を問わず通知しない（株価の欠けの誤通知を防ぐため）。理論株価が0以下（`undetermined_reason == "iv_nonpositive"`、CEG が 2026-12-11 から該当）の WATCH→UNDETERMINED などが通知されない
+- 直し方: 株価の欠け（`price_missing`・理由なし）は今どおり通知せず前回状態も更新しない。`iv_nonpositive` は通常の変化として扱う（前→UNDETERMINED、UNDETERMINED→後も通知）
+
+#### 規模の見込み
+小
+
+**完了（2026-12-11）:** `score_watcher.detect_changes` は `undetermined_reason == "iv_nonpositive"` の UNDETERMINED を通常の変化として通知する（株価の欠けは今どおり通知しない・前回状態も更新しない）。テスト2件（`tests/test_close_missing_price.py`）。
+
 ## 2026-12-10（完了）
 
 ### ✅ [DUPLICATE-RULES-ZERO-EPIC-1] 二重実装の規則を0にする（本線。0になったら機能の追加に入る）
