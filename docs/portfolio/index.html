@@ -794,8 +794,8 @@ function renderHistoryChart() {
   }
 
   // null の日（株価・ドル円が取れなかった日）は飛ばして描く。0 や前日の値で埋めない
-  const _pick = (k) => { const xs = [], ys = []; snaps.forEach(s => { if (s[k] != null) { xs.push(s.date); ys.push(s[k]); } }); return { xs, ys }; };
-  const A = _pick('total_assets_usd'), J = _pick('total_assets_jpy'), P = _pick('total_pnl_usd');
+  const _pick = (f) => { const xs = [], ys = []; snaps.forEach(s => { const v = f(s); if (v != null) { xs.push(s.date); ys.push(v); } }); return { xs, ys }; };
+  const A = _pick(s => s.total_assets_usd), J = _pick(s => s.total_assets_jpy), P = _pick(s => s.total_pnl_usd);
 
   const LAYOUT_BASE = {
     paper_bgcolor: '#0d1117',

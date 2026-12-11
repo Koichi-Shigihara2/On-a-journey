@@ -82,7 +82,7 @@ def test_snapshot_has_no_default_usdjpy_and_no_hypecore_price():
 def test_portfolio_page_has_no_default_rate_and_skips_null_days():
     html = (ROOT / "docs/portfolio/index.html").read_text(encoding="utf-8")
     assert "let _usdJpy    = null" in html and "= 150;" not in html
-    assert "_pick('total_assets_usd')" in html and "price-date-note" in html
+    assert "_pick(s => s.total_assets_usd)" in html and "price-date-note" in html
 
 
 def test_history_prices_match_daily_closes():
