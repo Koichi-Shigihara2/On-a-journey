@@ -1,5 +1,5 @@
 HEI INTEGRATED INVESTMENT REPORT
-Generated: 2026-12-11T09:06:49+09:00
+Generated: 2026-12-11T10:31:01+09:00
 Price: $353.90
 Validation_Status: PASS (品質ゲート: 全チェック通過)
 
@@ -10,7 +10,7 @@ Timing_Score (components):
   Deviation_Rate: -77.8%
   MA200_Deviation: +10.6%
   HypeCore_Phase: Phase3 (陶酔期)
-  Analyst_Consensus: Buy | Target: $398 median ($294-$491) | 20 analysts | vs IV: +406.5%
+  Analyst_Consensus: Buy | Target: $398 median ($294-$491) | 20 analysts | vs IV: +406.7%
 Comment: 割高(-78%超)、FCF黒字、売上成長加速
 Definition:
 
@@ -58,21 +58,21 @@ Positive deviation = undervalued (intrinsic > current)
 
 [3. TANUKI VALUATION]
 Current_Price: $353.90
-Intrinsic_Value_BASE: $78.58
+Intrinsic_Value_BASE: $78.55
 Deviation_BASE: -77.8%
 Scenarios:
-BEAR: Growth=7.0%, IV=$65.77, Deviation=-81.4%
-BASE: Growth=10.0%, IV=$78.58, Deviation=-77.8%
-BULL: Growth=12.0%, IV=$88.08, Deviation=-75.1%
-Return_Outlook(BASE): 1年後: $86.44 (-75.6%) / 3年後: $104.59 (-70.4%) / 5年後: $126.55 (-64.2%)
+BEAR: Growth=7.0%, IV=$65.75, Deviation=-81.4%
+BASE: Growth=10.0%, IV=$78.55, Deviation=-77.8%
+BULL: Growth=12.0%, IV=$88.04, Deviation=-75.1%
+Return_Outlook(BASE): 1年後: $86.41 (-75.6%) / 3年後: $104.55 (-70.5%) / 5年後: $126.51 (-64.3%)
   5yr_Annualized_Return: -18.6%/yr
 Growth_Rate_Rec: 19.6% (recommended)
 TTM_YoY_Growth: 20.7%
 (DCF Base vs TTM actual: -10.7pt discount)
 Discount_Rate_Primary: 10.00% (DCF discount rate used)
 WACC_CAPM_Reference: 10.34%
-  参考①β込みWACC_IV: $74.03 (Deviation: -79.1%)
-  参考②Rf理論上限_IV（Rf 4.93%、^TNX 2026-12-10）: $340.81 (Deviation: -3.7%)
+  参考①β込みWACC_IV: $74.00 (Deviation: -79.1%)
+  参考②Rf理論上限_IV（Rf 4.93%、^TNX 2026-12-10）: $340.67 (Deviation: -3.7%)
   金利感応度チェック: 10年国債利回りが基準4.30%→現在4.93%（^TNX 2026-12-10）に変化すると、Rf基準の必要成長率は-0.5%→+7.7%（+8.2pt、金利環境のみに起因し企業側の材料変化ではない。参考②と同じRf基準の割引率体系だが、Rm=10%基準の主計算とは別のため単純比較不可）
 Terminal_Growth_Rate: 3.0%
 Beta: 1.059
@@ -80,7 +80,7 @@ Valuation_Gap_Analysis:
   DCF_IV:           $79 (保守的FCFベース・現在実力値)
   Market_Price:     $354
   Gap:              -78% (市場が将来成長を先取り)
-  Implied_FCF_2030: $3.55B (現在株価を正当化するために必要な5年後FCF)
+  Implied_FCF_2030: $3.56B (現在株価を正当化するために必要な5年後FCF)
   Current_FCF:      $0.65B
   Required_Growth:  41%/yr (現在FCFから必要成長率を逆算)
 FCF_TTM_End: 2026-07-31 (FCF/RICE算出に用いたTTM期末日)
@@ -100,13 +100,13 @@ Alpha_Premium: 0.6562 (HypeCore expectation premium; Rm basis)
 RPO_PV: $0
 Growth_Option_PV: $0
 Equity_Value: $11.10B (= v0 + RPO_PV + GO_PV + Net_Cash $-2.30B)
-Shares_Used: 141.3M (source: sec_weighted)
-→ Intrinsic_Value: $78.58 (= Equity_Value ÷ Shares_Used)
+Shares_Used: 141.3M (source: sec_weighted_plus_issuance)
+→ Intrinsic_Value: $78.55 (= Equity_Value ÷ Shares_Used)
 Sensitivity_Matrix (WACC×成長期間 → IV/share):
   WACC\Years  3yr  6yr  9yr
-  9.0%       $78.51  $95.13  $112.22
-  10.0%       $64.84  $78.58  $92.32
-  11.0%       $54.59  $66.19  $77.47
+  9.0%       $78.48  $95.10  $112.18
+  10.0%       $64.82  $78.55  $92.28
+  11.0%       $54.57  $66.16  $77.44
 Financial_Health:
   Net_Debt: $+2.30B (negative=net cash)
   Total_Debt: $2.54B  Cash: $0.24B
@@ -300,7 +300,7 @@ Valuation_Multiples (PER・PS: 倍率の部品〈SEC〉、PEG・EV_EBITDA・Forw
   PEG: 2.54
   PS:  9.7x
   EV_EBITDA: 36.1x
-  Shares_Basis: sec_weighted  加重平均希薄化後 141,269,000・期末後の発行（買い戻しは負） +0  印: cover_not_after_period_end:2015-12-15
+  Shares_Basis: sec_weighted_plus_issuance  加重平均希薄化後 141,269,000・期末後の発行（買い戻しは負） +55,405
   PEG_Signal: 割高水準（成長率対比でPEG>2.0）
   PS_Signal: 適正水準
 Definition:
@@ -346,7 +346,7 @@ Note: Uses ForwardEPS from yfinance (analyst consensus).
 Short_Report_Target: no
 Short_Interest: 2.5%
 Institutional_Ownership: N/A (not in data source)
-Analyst_Consensus: Buy | Target: $398 median ($294-$491) | 20 analysts | vs IV: +406.5%
+Analyst_Consensus: Buy | Target: $398 median ($294-$491) | 20 analysts | vs IV: +406.7%
 Insider_Activity: Buy優勢 | 買い8件 / 売り0件 | 直近90日
 Runway_Months: N/A (profitable or not in STONKS)
 Runway_Basis: 直近4四半期（営業CF−設備投資）・期末 2026-07-31
