@@ -1,0 +1,155 @@
+{
+  "ticker": "AVGO",
+  "quarter": "2026Q3",
+  "generated_at": "2026-12-11T10:08:46.236661+09:00",
+  "data_version": "0001730168-26-000080",
+  "filed_date": "2026-09-10",
+  "data_as_of": "2026-09-10",
+  "backfilled": false,
+  "backfilled_note": null,
+  "layer1_complete": true,
+  "layer2_complete": false,
+  "layer2_missing_kpis": [],
+  "stage2_json_valid": true,
+  "grok_call1_success": true,
+  "grok_call2_success": true,
+  "transcript_available": false,
+  "stage1": {
+    "health_score": 42,
+    "health_label": "WATCH",
+    "summary": "KPIデータが一切なく、理論株価との40%乖離が大きいためテーゼの健全性は低い。マクロ環境も踊り場で流動性警戒信号が出ている。",
+    "positives": [
+      "AI向け需要の構造的成長は中長期で継続する可能性",
+      "通信事業の安定性"
+    ],
+    "concerns": [
+      "理論株価を大幅に超過した水準での取得",
+      "KPI実績の完全不在",
+      "ステルス流動性吸収によるEASING見直し警戒"
+    ],
+    "recommendation": "REVISE",
+    "recommendation_reason": "バリュエーションの大幅乖離とKPI欠如により、テーゼの前提を再検証する必要がある。",
+    "next_kpis": [
+      "AI関連売上成長率（前年比）",
+      "カスタムASIC受注残高",
+      "通信セグメントマージン"
+    ],
+    "exit_distance": "中程度",
+    "exit_distance_reason": "AI売上鈍化の兆候はまだ見えないが、現在の高バリュエーションが持続するかは不透明。",
+    "optimism_bias_warning": "理論株価との40%乖離を無視した保有継続は、典型的な楽観バイアスの兆候である。"
+  },
+  "stage2": {
+    "ticker": "AVGO",
+    "quarter": "2026Q3",
+    "scenarios": {
+      "bear": {
+        "revenue_growth_y1": 0.12,
+        "revenue_growth_y2": 0.09,
+        "revenue_growth_y3": 0.07,
+        "terminal_growth": 0.02,
+        "operating_margin_terminal": 0.45,
+        "rationale": "理論株価を大幅に超過した水準での取得懸念とKPI実績の完全不在を重視。AI需要の伸び悩みとステルス流動性吸収の影響で成長率を大幅に抑制。営業利益率はピーク到達後に緩やかに低下する可能性を考慮。",
+        "kpi_forecasts": {
+          "1年後": {
+            "営業利益率": 0.545,
+            "SBC": 2100000000,
+            "希薄化後EPS": 2.95
+          },
+          "3年後": {
+            "営業利益率": 0.52,
+            "SBC": 2250000000,
+            "希薄化後EPS": 3.35
+          }
+        }
+      },
+      "base": {
+        "revenue_growth_y1": 0.18,
+        "revenue_growth_y2": 0.14,
+        "revenue_growth_y3": 0.11,
+        "terminal_growth": 0.025,
+        "operating_margin_terminal": 0.48,
+        "rationale": "直近の営業利益率急改善を一部織り込むが、経営者発言は10%割り引いて解釈。KPI不在と健全度42点のWATCH評価を踏まえ、成長率は控えめに設定。長期的に利益率は緩やかに正常化。",
+        "kpi_forecasts": {
+          "1年後": {
+            "営業利益率": 0.555,
+            "SBC": 2150000000,
+            "希薄化後EPS": 3.15
+          },
+          "3年後": {
+            "営業利益率": 0.535,
+            "SBC": 2350000000,
+            "希薄化後EPS": 3.75
+          }
+        }
+      },
+      "bull": {
+        "revenue_growth_y1": 0.22,
+        "revenue_growth_y2": 0.18,
+        "revenue_growth_y3": 0.14,
+        "terminal_growth": 0.03,
+        "operating_margin_terminal": 0.5,
+        "rationale": "AI関連需要が想定以上に継続した場合を想定。ただし経営者発言の楽観を10%割り引き、KPI不在リスクを考慮して成長率を抑制。利益率は高水準を維持するが、長期ターミナルではやや低下。",
+        "kpi_forecasts": {
+          "1年後": {
+            "営業利益率": 0.56,
+            "SBC": 2200000000,
+            "希薄化後EPS": 3.35
+          },
+          "3年後": {
+            "営業利益率": 0.545,
+            "SBC": 2450000000,
+            "希薄化後EPS": 4.15
+          }
+        }
+      }
+    },
+    "key_assumptions": [
+      "直近営業利益率53.9%の急改善トレンドを短期的に一部継続すると仮定",
+      "SBCは売上成長に比例して緩やかに増加",
+      "希薄化後EPSは営業利益率と成長率の組み合わせで算出",
+      "経営者発言は10%割り引いて成長率・利益率に反映"
+    ],
+    "risk_factors": [
+      "KPI実績の完全不在による予測精度の低下",
+      "理論株価大幅超過による下落リスク",
+      "ステルス流動性吸収による需給悪化の可能性",
+      "AI需要の急変動による収益のボラティリティ"
+    ]
+  },
+  "call2": {
+    "five_perspectives": {
+      "business_model": "KPIデータなしのため、収益認識の質や構造変化を評価できない。確認が必要。",
+      "growth": "前年比・前回比データなしのため、成長持続可能性の判断材料が存在しない。確認が必要。",
+      "competitive_advantage": "KPI数値が存在しないため、競合優位の維持・侵食を測定できない。確認が必要。",
+      "management": "資本配分や実行力の評価に必要なKPI変化が一切ない。確認が必要。",
+      "market": "マクロスコア34（踊り場）と紐づけるべきKPIトレンドが存在しないため、整合性を分析できない。確認が必要。"
+    },
+    "entry_story_progress": "2026-11-21の3株取得以降の株価推移や業績連動に関する最新情報は確認できず、取得時点からの進捗を定量的に追跡できない。確認が必要。",
+    "market_attention": "Bloomberg（2025年10月）では、BroadcomのカスタムASIC顧客多様化と通信事業のマージン持続性が注目されている。Reuters（2025年9月）では、AI向け受注の集中リスクが指摘されている。",
+    "historical_analogy": {
+      "company": "Applied Materials（1980-2000年代）",
+      "similarity": "半導体製造装置と通信関連需要の両輪で急成長し、カスタムプロセス技術に依存した点",
+      "outcome": "2000年バブル崩壊後に売上急減と在庫調整を余儀なくされ、長期低迷期に入った",
+      "implication": "AVGOのカスタムASIC依存がAI需要集中を超えて分散できなければ、同様の需要急変で高バリュエーションが維持できなくなる可能性"
+    },
+    "macro_implications": "景気スコア34の踊り場環境ではHYスプレッド拡大や雇用統計悪化がAI投資意欲を抑制しやすく、通信セグメントの安定性だけではテーゼ全体を支えにくい。",
+    "thesis_questions": [
+      "AI向けカスタムASICの受注が特定ハイパースケーラー1社に集中した場合、価格交渉力の低下が通信マージンを侵食する構造的リスクをどう評価するか",
+      "通信事業の安定性がAI成長鈍化時のバッファとして機能する前提は、過去の景気後退局面で実際に成立していたか",
+      "理論株価を40%超える水準での取得が、ステルス流動性吸収の継続を前提としている場合、政策金利の方向転換でその前提が崩れた時の対応は"
+    ],
+    "next_review_focus": [
+      "カスタムASICの複数顧客への分散状況と受注残高の推移",
+      "通信セグメントのマージン変動とAI売上比率の関係性",
+      "HYスプレッド拡大局面での設備投資計画の修正有無"
+    ]
+  },
+  "kpi_snapshot": {},
+  "layer3_snapshot": {},
+  "macro_snapshot": {
+    "score": "34",
+    "phase": "踊り場",
+    "stealth_signal": "absorb"
+  },
+  "thesis_version": 1
+}

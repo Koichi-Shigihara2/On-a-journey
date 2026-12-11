@@ -1,0 +1,150 @@
+{
+  "ticker": "ONDS",
+  "quarter": "2026Q3",
+  "generated_at": "2026-12-11T10:07:57.810088+09:00",
+  "data_version": "0001193125-26-458517",
+  "filed_date": "2026-11-12",
+  "data_as_of": "2026-11-12",
+  "backfilled": false,
+  "backfilled_note": null,
+  "layer1_complete": true,
+  "layer2_complete": false,
+  "layer2_missing_kpis": [],
+  "stage2_json_valid": true,
+  "grok_call1_success": true,
+  "grok_call2_success": true,
+  "transcript_available": false,
+  "stage1": {
+    "health_score": 20,
+    "health_label": "EXIT",
+    "summary": "KPIデータが一切なく、理論株価との乖離が-62%と極めて大きい。テーゼの方向性を裏付ける根拠が欠如している。",
+    "positives": [],
+    "concerns": [
+      "理論株価$1.56に対し現在$4.11と大幅に過大評価",
+      "KPI実績なしで成長テーゼの進捗確認不可",
+      "エグジット条件である希薄化・資金悪化の監視データが不在"
+    ],
+    "recommendation": "EXIT",
+    "recommendation_reason": "テーゼの前提となる業績・財務データが確認できず、継続する根拠が薄弱。",
+    "next_kpis": [
+      "希薄化率（新株発行履歴）",
+      "キャッシュ残高とバーン率",
+      "防衛・ドローン関連受注残高"
+    ],
+    "exit_distance": "近い",
+    "exit_distance_reason": "理論株価との乖離が既に大きく、取得単価を大幅に下回る水準で推移。",
+    "optimism_bias_warning": "理論株価を無視した高値取得は典型的な楽観バイアスの兆候。証拠に基づく再評価を強く推奨"
+  },
+  "stage2": {
+    "ticker": "ONDS",
+    "quarter": "2026Q3",
+    "scenarios": {
+      "bear": {
+        "revenue_growth_y1": 0.05,
+        "revenue_growth_y2": 0.03,
+        "revenue_growth_y3": 0.02,
+        "terminal_growth": 0.01,
+        "operating_margin_terminal": -0.1,
+        "rationale": "KPIデータが一切存在せず、4四半期連続で大幅赤字が継続。理論株価に対し2.6倍超の過大評価状態を考慮し、売上成長は極めて低水準に留め、最終営業利益率も黒字化に至らない水準に設定。経営者発言は10%割り引いて解釈。",
+        "kpi_forecasts": {
+          "1年後": {
+            "営業利益率": -0.95,
+            "SBC": 55000000,
+            "希薄化後EPS": -0.09
+          },
+          "3年後": {
+            "営業利益率": -0.5,
+            "SBC": 50000000,
+            "希薄化後EPS": -0.05
+          }
+        }
+      },
+      "base": {
+        "revenue_growth_y1": 0.1,
+        "revenue_growth_y2": 0.08,
+        "revenue_growth_y3": 0.06,
+        "terminal_growth": 0.02,
+        "operating_margin_terminal": 0.0,
+        "rationale": "KPI実績ゼロかつEXIT判定を踏まえ、売上成長は控えめに設定。営業利益率は-113.1%から緩やかに改善するが、黒字化は3年後でも達成せず。希薄化リスクを考慮した保守的シナリオ。",
+        "kpi_forecasts": {
+          "1年後": {
+            "営業利益率": -0.85,
+            "SBC": 59846000,
+            "希薄化後EPS": -0.08
+          },
+          "3年後": {
+            "営業利益率": -0.25,
+            "SBC": 55000000,
+            "希薄化後EPS": -0.03
+          }
+        }
+      },
+      "bull": {
+        "revenue_growth_y1": 0.18,
+        "revenue_growth_y2": 0.15,
+        "revenue_growth_y3": 0.12,
+        "terminal_growth": 0.025,
+        "operating_margin_terminal": 0.1,
+        "rationale": "最も楽観的なケースでも、KPI不在と大幅赤字継続を考慮し成長率を抑制。最終営業利益率は黒字化するが、到達は長期を要する前提。経営者発言は10%割り引いて反映。",
+        "kpi_forecasts": {
+          "1年後": {
+            "営業利益率": -0.75,
+            "SBC": 65000000,
+            "希薄化後EPS": -0.07
+          },
+          "3年後": {
+            "営業利益率": 0.0,
+            "SBC": 60000000,
+            "希薄化後EPS": -0.01
+          }
+        }
+      }
+    },
+    "key_assumptions": [
+      "KPIデータが一切存在しないため全社財務指標のみで予測",
+      "営業利益率は-113.1%を起点に改善するが、黒字化は限定的",
+      "SBCは希薄化進行により高水準で推移"
+    ],
+    "risk_factors": [
+      "KPI実績なしによる成長テーゼの不確実性",
+      "大幅な過大評価とEXIT判定による下落リスク",
+      "継続的な資金悪化・希薄化の可能性"
+    ]
+  },
+  "call2": {
+    "five_perspectives": {
+      "business_model": "KPI実績データが存在しないため、収益構造の変化や収益認識の質を分析できません。確認が必要です。",
+      "growth": "前年同期比・前回比データなしのため、成長持続可能性の評価は不可能です。",
+      "competitive_advantage": "KPI数値がないため、競合優位の状況を判断できません。競合動向の確認もデータ不足です。",
+      "management": "KPIデータなしのため、経営陣の実行力評価はできません。",
+      "market": "マクロ環境スコア34とKPIトレンドの紐付けがデータ不足でできません。"
+    },
+    "entry_story_progress": "取得日が2026-12-03のため、進捗は未確認。最新情報検索でも関連データが見つかりませんでした。",
+    "market_attention": "ONDSに関する最新の市場注目点は確認できませんでした。データ不足です。",
+    "historical_analogy": {
+      "company": "具体的な類似企業として、データに基づく適切な例が見つかりません。",
+      "similarity": "テーゼ固有の課題に対応した類比がデータ不足で選定できません。",
+      "outcome": "N/A",
+      "implication": "N/A"
+    },
+    "macro_implications": "マクロスコア34の踊り場環境下で、KPIデータなしのため影響分析はできません。",
+    "thesis_questions": [
+      "防衛受注の具体的な進捗がなくてもテーゼは成立するのか？",
+      "希薄化リスクが顕在化した場合の資本政策の選択肢は何か？",
+      "ドローン市場の構造変化がONDSのポジションに与える影響は？"
+    ],
+    "next_review_focus": [
+      "受注残高の有無と内容",
+      "キャッシュバーン率の推移",
+      "新株発行の有無"
+    ]
+  },
+  "kpi_snapshot": {},
+  "layer3_snapshot": {},
+  "macro_snapshot": {
+    "score": "34",
+    "phase": "踊り場",
+    "stealth_signal": "absorb"
+  },
+  "thesis_version": 1
+}
