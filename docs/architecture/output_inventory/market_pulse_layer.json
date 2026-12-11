@@ -339,8 +339,8 @@
     ".github/workflows/Market_Pulse_Headlines.yml",
     ".github/workflows/Market_Pulse_Update.yml"
    ],
-   "files_tracked": 43,
-   "top_keys_sampled_files": 43,
+   "files_tracked": 44,
+   "top_keys_sampled_files": 44,
    "top_keys": [
     {
      "key": "date_et",
@@ -521,8 +521,8 @@
    "launched_by": [
     ".github/workflows/Market_Pulse_Update.yml"
    ],
-   "files_tracked": 83,
-   "top_keys_sampled_files": 83,
+   "files_tracked": 84,
+   "top_keys_sampled_files": 84,
    "top_keys": [
     {
      "key": "date_et",
@@ -760,7 +760,7 @@
     },
     {
      "key": "date",
-     "reader_files": 9
+     "reader_files": 8
     },
     {
      "key": "fear_greed",
@@ -784,7 +784,7 @@
     },
     {
      "key": "indicators",
-     "reader_files": 3
+     "reader_files": 2
     },
     {
      "key": "judgment",
@@ -941,24 +941,8 @@
      "type": "JS・HTML"
     },
     {
-     "file": "src/portfolio/snapshot.py",
-     "line": 40,
-     "func": "main",
-     "how": "保存済みファイル",
-     "via": "common/market_pulse_data.py::load_latest",
-     "type": "Python"
-    },
-    {
-     "file": "src/portfolio/snapshot.py",
-     "line": 144,
-     "func": "<module>",
-     "how": "保存済みファイル",
-     "via": "common/market_pulse_data.py::load_latest",
-     "type": "Python"
-    },
-    {
      "file": "src/value/tanuki_valuation/pipeline.py",
-     "line": 629,
+     "line": 645,
      "func": "TanukiValuationPipeline._load_live_fg",
      "how": "保存済みファイル",
      "via": "common/market_pulse_data.py::load_latest",
@@ -966,7 +950,7 @@
     },
     {
      "file": "src/value/tanuki_valuation/pipeline.py",
-     "line": 900,
+     "line": 916,
      "func": "TanukiValuationPipeline._compute_tanuki_score",
      "how": "保存済みファイル",
      "via": "common/market_pulse_data.py::load_latest",
@@ -974,7 +958,7 @@
     },
     {
      "file": "src/value/tanuki_valuation/pipeline.py",
-     "line": 1248,
+     "line": 1266,
      "func": "TanukiValuationPipeline._save_result",
      "how": "保存済みファイル",
      "via": "common/market_pulse_data.py::load_latest",
@@ -1189,6 +1173,38 @@
      "type": "テスト"
     },
     {
+     "file": "tests/test_pipeline_logic.py",
+     "line": 4122,
+     "func": "TestNonPositiveIvIsUndetermined.test_negative_iv",
+     "how": "保存済みファイル",
+     "via": "common/market_pulse_data.py::load_latest",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_pipeline_logic.py",
+     "line": 4129,
+     "func": "TestNonPositiveIvIsUndetermined.test_zero_iv_and_positive_iv",
+     "how": "保存済みファイル",
+     "via": "common/market_pulse_data.py::load_latest",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_pipeline_logic.py",
+     "line": 4130,
+     "func": "TestNonPositiveIvIsUndetermined.test_zero_iv_and_positive_iv",
+     "how": "保存済みファイル",
+     "via": "common/market_pulse_data.py::load_latest",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_pipeline_logic.py",
+     "line": 4137,
+     "func": "TestNonPositiveIvIsUndetermined.test_price_missing_keeps_its_own_reason",
+     "how": "保存済みファイル",
+     "via": "common/market_pulse_data.py::load_latest",
+     "type": "テスト"
+    },
+    {
      "file": "tests/test_sec_freshness.py",
      "line": 505,
      "func": "test_main_exits_one_when_m_is_critical",
@@ -1274,7 +1290,7 @@
    "screens": [
     {
      "page": "docs/portfolio/index.html",
-     "how": "経由（src/portfolio/snapshot.py → docs/portfolio/data/history.json）"
+     "how": "経由（src/value/tanuki_valuation/pipeline.py → docs/value-monitor/tanuki_valuation/data/tickers.json）"
     },
     {
      "page": "docs/portfolio/tail/detail.html",
@@ -1320,7 +1336,7 @@
    "decision_effect": [
     "理論株価・判定（TANUKI VALUATION）"
    ],
-   "reader_count": 6,
+   "reader_count": 5,
    "reader_count_test": 5,
    "reader_count_compute": 0,
    "group": "2件以上",
@@ -1618,24 +1634,8 @@
      "type": "Python"
     },
     {
-     "file": "src/portfolio/snapshot.py",
-     "line": 40,
-     "func": "main",
-     "how": "保存済みファイル",
-     "via": "common/market_pulse_data.py::load_latest",
-     "type": "Python"
-    },
-    {
-     "file": "src/portfolio/snapshot.py",
-     "line": 144,
-     "func": "<module>",
-     "how": "保存済みファイル",
-     "via": "common/market_pulse_data.py::load_latest",
-     "type": "Python"
-    },
-    {
      "file": "src/value/tanuki_valuation/pipeline.py",
-     "line": 629,
+     "line": 645,
      "func": "TanukiValuationPipeline._load_live_fg",
      "how": "保存済みファイル",
      "via": "common/market_pulse_data.py::load_latest",
@@ -1643,7 +1643,7 @@
     },
     {
      "file": "src/value/tanuki_valuation/pipeline.py",
-     "line": 900,
+     "line": 916,
      "func": "TanukiValuationPipeline._compute_tanuki_score",
      "how": "保存済みファイル",
      "via": "common/market_pulse_data.py::load_latest",
@@ -1651,7 +1651,7 @@
     },
     {
      "file": "src/value/tanuki_valuation/pipeline.py",
-     "line": 1248,
+     "line": 1266,
      "func": "TanukiValuationPipeline._save_result",
      "how": "保存済みファイル",
      "via": "common/market_pulse_data.py::load_latest",
@@ -1882,6 +1882,38 @@
      "type": "テスト"
     },
     {
+     "file": "tests/test_pipeline_logic.py",
+     "line": 4122,
+     "func": "TestNonPositiveIvIsUndetermined.test_negative_iv",
+     "how": "保存済みファイル",
+     "via": "common/market_pulse_data.py::load_latest",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_pipeline_logic.py",
+     "line": 4129,
+     "func": "TestNonPositiveIvIsUndetermined.test_zero_iv_and_positive_iv",
+     "how": "保存済みファイル",
+     "via": "common/market_pulse_data.py::load_latest",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_pipeline_logic.py",
+     "line": 4130,
+     "func": "TestNonPositiveIvIsUndetermined.test_zero_iv_and_positive_iv",
+     "how": "保存済みファイル",
+     "via": "common/market_pulse_data.py::load_latest",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_pipeline_logic.py",
+     "line": 4137,
+     "func": "TestNonPositiveIvIsUndetermined.test_price_missing_keeps_its_own_reason",
+     "how": "保存済みファイル",
+     "via": "common/market_pulse_data.py::load_latest",
+     "type": "テスト"
+    },
+    {
      "file": "tests/test_sec_freshness.py",
      "line": 505,
      "func": "test_main_exits_one_when_m_is_critical",
@@ -1931,7 +1963,7 @@
     },
     {
      "page": "docs/portfolio/index.html",
-     "how": "経由（src/portfolio/snapshot.py → docs/portfolio/data/history.json）"
+     "how": "経由（src/value/tanuki_valuation/pipeline.py → docs/value-monitor/tanuki_valuation/data/tickers.json）"
     },
     {
      "page": "docs/portfolio/tail/detail.html",
@@ -1980,7 +2012,7 @@
     "Market Pulse（市況の判定・8段階の結論・天気）",
     "Market Pulseの画面"
    ],
-   "reader_count": 9,
+   "reader_count": 8,
    "reader_count_test": 5,
    "reader_count_compute": 0,
    "group": "2件以上",
@@ -2095,34 +2127,46 @@
    "id": "ttm_sum",
    "name": "TTM（直近4四半期の合計）の作り方",
    "patterns": [
-    "def\\s+_?\\w*(calc|calculate|compute|build)_ttm\\w*\\s*\\(",
+    "def\\s+_?\\w*(calc|calculate|compute)_ttm\\w*\\s*\\(",
     "rolling\\(\\s*4\\s*\\)\\.sum\\(",
-    "function\\s+\\w*(ttm|Ttm|TTM)\\w*\\s*\\("
+    "function\\s+\\w*(ttm|Ttm|TTM)\\w*\\s*\\(",
+    "\\[\\s*[A-Za-z_]\\w*\\s*-\\s*3\\s*:\\s*[A-Za-z_]\\w*\\s*\\+\\s*1\\s*\\]"
    ],
    "sites": [
     {
      "file": "common/sec_data/ttm_calculator.py",
-     "line": 242,
+     "line": 276,
      "text": "def calc_ttm_series("
-    },
-    {
-     "file": "src/value/adjusted_eps_analyzer/pipeline.py",
-     "line": 402,
-     "text": "def calculate_ttm(quarterly_results: List[Dict], end_idx: int) -> Optional[Dict]:"
-    },
-    {
-     "file": "src/value/hypecore/hypecore.py",
-     "line": 293,
-     "text": "rev_ttm       = rev.rolling(4).sum()"
     }
    ],
    "files": [
-    "common/sec_data/ttm_calculator.py",
-    "src/value/adjusted_eps_analyzer/pipeline.py",
-    "src/value/hypecore/hypecore.py"
+    "common/sec_data/ttm_calculator.py"
    ],
    "in_layer": false,
-   "duplicated": true
+   "duplicated": false
+  },
+  {
+   "id": "prior_year_position",
+   "name": "前年同期の探し方（期末の差で探す。行の位置で4つ前を取らない）",
+   "patterns": [
+    "\\.shift\\(\\s*4\\s*\\)",
+    "pct_change\\(\\s*4\\s*\\)",
+    "\\[\\s*[A-Za-z_]\\w*\\s*-\\s*4\\s*\\]",
+    "_quarters\\[\\s*4\\s*\\]",
+    "def\\s+prior_year_by_end\\s*\\("
+   ],
+   "sites": [
+    {
+     "file": "common/sec_data/utils.py",
+     "line": 85,
+     "text": "def prior_year_by_end(values: Dict[str, Any]) -> Dict[str, Any]:"
+    }
+   ],
+   "files": [
+    "common/sec_data/utils.py"
+   ],
+   "in_layer": false,
+   "duplicated": false
   },
   {
    "id": "quarter_label",
@@ -2134,7 +2178,7 @@
    "sites": [
     {
      "file": "common/sec_data/utils.py",
-     "line": 454,
+     "line": 474,
      "text": "def quarter_label(period_end: str, strict: bool = False) -> str:"
     }
    ],
@@ -2154,22 +2198,22 @@
    "sites": [
     {
      "file": "src/value/tanuki_valuation/pipeline.py",
-     "line": 925,
+     "line": 942,
      "text": "if upside is not None and upside < UPSIDE_GATES[\"trim_premium\"] and stage is not None and stage >= 3:"
     },
     {
      "file": "src/value/tanuki_valuation/pipeline.py",
-     "line": 945,
+     "line": 962,
      "text": "elif upside is not None and upside > UPSIDE_GATES[\"buy_min\"] and timing >= 50:"
     },
     {
      "file": "src/value/tanuki_valuation/pipeline.py",
-     "line": 1876,
+     "line": 1896,
      "text": "L.append(\"WATCH: Funda>=50 AND upside>=0% (not BUY)\")"
     },
     {
      "file": "src/value/tanuki_valuation/pipeline.py",
-     "line": 2053,
+     "line": 2073,
      "text": "if upside is not None and upside <= UPSIDE_GATES[\"reverse_dcf_premium\"] and current_price > 0 and base_iv > 0:"
     }
    ],
@@ -2743,11 +2787,11 @@
    "sites": [
     {
      "file": "src/value/hypecore/hypecore.py",
-     "line": 1074
+     "line": 1090
     },
     {
      "file": "src/value/hypecore/hypecore.py",
-     "line": 1119
+     "line": 1135
     }
    ]
   },
@@ -2803,7 +2847,7 @@
    },
    {
     "file": "scripts/method_change_scope.py",
-    "line": 167,
+    "line": 199,
     "output": "docs/market-monitor/market-pulse/data/latest.json",
     "text": "p = os.path.join(src, t, \"latest.json\")"
    },

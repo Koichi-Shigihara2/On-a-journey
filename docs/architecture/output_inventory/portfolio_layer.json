@@ -8,9 +8,14 @@
    "kind": "ファイル",
    "writers": [
     {
+     "file": "src/portfolio/backfill_history_prices.py",
+     "func": "main",
+     "line": 98
+    },
+    {
      "file": "src/portfolio/snapshot.py",
      "func": "main",
-     "line": 135
+     "line": 148
     }
    ],
    "writers_outside_layer": [],
@@ -21,8 +26,12 @@
    "top_keys_sampled_files": 1,
    "top_keys": [
     {
+     "key": "notes",
+     "reader_files": 2
+    },
+    {
      "key": "snapshots",
-     "reader_files": 1
+     "reader_files": 3
     }
    ],
    "readers": [
@@ -33,6 +42,22 @@
      "how": "保存済みファイル",
      "via": "grep",
      "type": "JS・HTML"
+    },
+    {
+     "file": "src/portfolio/backfill_history_prices.py",
+     "line": 19,
+     "func": "<module>",
+     "how": "保存済みファイル",
+     "via": "grep",
+     "type": "Python"
+    },
+    {
+     "file": "tests/test_portfolio_price_source.py",
+     "line": 90,
+     "func": "test_history_prices_match_daily_closes",
+     "how": "保存済みファイル",
+     "via": "AST",
+     "type": "テスト"
     }
    ],
    "readers_compute": [],
@@ -47,11 +72,11 @@
    "decision_effect": [
     "Portfolioの画面"
    ],
-   "reader_count": 1,
-   "reader_count_test": 0,
+   "reader_count": 2,
+   "reader_count_test": 1,
    "reader_count_compute": 0,
-   "group": "1件",
-   "note": "日ごとの資産のスナップショット（snapshot.py が portfolio.json と株価・為替から作って追記）。Portfolioの画面の推移が読む",
+   "group": "2件以上",
+   "note": "日ごとの資産のスナップショット（snapshot.py が portfolio.json と common/market_data/daily の確定した終値〔株価・JPY=X〕から作って追記。株価の日付 price_date・古さ stale_days を持ち、取れない日の合計は null）。Portfolioの画面の推移が読む",
    "decision": "残す（2026-10-23）"
   },
   {
@@ -228,7 +253,7 @@
     },
     {
      "file": "src/portfolio/snapshot.py",
-     "line": 144,
+     "line": 162,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "src/portfolio/snapshot.py::main",
@@ -556,7 +581,7 @@
     },
     {
      "file": "tools/sim/sim.py",
-     "line": 173,
+     "line": 213,
      "func": "compare",
      "how": "保存済みファイル",
      "via": "tools/sim/sim.py::holdings",
@@ -564,7 +589,7 @@
     },
     {
      "file": "tools/sim/sim.py",
-     "line": 205,
+     "line": 245,
      "func": "cmd_compare",
      "how": "保存済みファイル",
      "via": "tools/sim/sim.py::holdings",
@@ -572,7 +597,7 @@
     },
     {
      "file": "tools/sim/sim.py",
-     "line": 253,
+     "line": 303,
      "func": "main",
      "how": "保存済みファイル",
      "via": "tools/sim/sim.py::holdings",
@@ -693,34 +718,46 @@
    "id": "ttm_sum",
    "name": "TTM（直近4四半期の合計）の作り方",
    "patterns": [
-    "def\\s+_?\\w*(calc|calculate|compute|build)_ttm\\w*\\s*\\(",
+    "def\\s+_?\\w*(calc|calculate|compute)_ttm\\w*\\s*\\(",
     "rolling\\(\\s*4\\s*\\)\\.sum\\(",
-    "function\\s+\\w*(ttm|Ttm|TTM)\\w*\\s*\\("
+    "function\\s+\\w*(ttm|Ttm|TTM)\\w*\\s*\\(",
+    "\\[\\s*[A-Za-z_]\\w*\\s*-\\s*3\\s*:\\s*[A-Za-z_]\\w*\\s*\\+\\s*1\\s*\\]"
    ],
    "sites": [
     {
      "file": "common/sec_data/ttm_calculator.py",
-     "line": 242,
+     "line": 276,
      "text": "def calc_ttm_series("
-    },
-    {
-     "file": "src/value/adjusted_eps_analyzer/pipeline.py",
-     "line": 402,
-     "text": "def calculate_ttm(quarterly_results: List[Dict], end_idx: int) -> Optional[Dict]:"
-    },
-    {
-     "file": "src/value/hypecore/hypecore.py",
-     "line": 293,
-     "text": "rev_ttm       = rev.rolling(4).sum()"
     }
    ],
    "files": [
-    "common/sec_data/ttm_calculator.py",
-    "src/value/adjusted_eps_analyzer/pipeline.py",
-    "src/value/hypecore/hypecore.py"
+    "common/sec_data/ttm_calculator.py"
    ],
    "in_layer": false,
-   "duplicated": true
+   "duplicated": false
+  },
+  {
+   "id": "prior_year_position",
+   "name": "前年同期の探し方（期末の差で探す。行の位置で4つ前を取らない）",
+   "patterns": [
+    "\\.shift\\(\\s*4\\s*\\)",
+    "pct_change\\(\\s*4\\s*\\)",
+    "\\[\\s*[A-Za-z_]\\w*\\s*-\\s*4\\s*\\]",
+    "_quarters\\[\\s*4\\s*\\]",
+    "def\\s+prior_year_by_end\\s*\\("
+   ],
+   "sites": [
+    {
+     "file": "common/sec_data/utils.py",
+     "line": 85,
+     "text": "def prior_year_by_end(values: Dict[str, Any]) -> Dict[str, Any]:"
+    }
+   ],
+   "files": [
+    "common/sec_data/utils.py"
+   ],
+   "in_layer": false,
+   "duplicated": false
   },
   {
    "id": "quarter_label",
@@ -732,7 +769,7 @@
    "sites": [
     {
      "file": "common/sec_data/utils.py",
-     "line": 454,
+     "line": 474,
      "text": "def quarter_label(period_end: str, strict: bool = False) -> str:"
     }
    ],
@@ -752,22 +789,22 @@
    "sites": [
     {
      "file": "src/value/tanuki_valuation/pipeline.py",
-     "line": 925,
+     "line": 942,
      "text": "if upside is not None and upside < UPSIDE_GATES[\"trim_premium\"] and stage is not None and stage >= 3:"
     },
     {
      "file": "src/value/tanuki_valuation/pipeline.py",
-     "line": 945,
+     "line": 962,
      "text": "elif upside is not None and upside > UPSIDE_GATES[\"buy_min\"] and timing >= 50:"
     },
     {
      "file": "src/value/tanuki_valuation/pipeline.py",
-     "line": 1876,
+     "line": 1896,
      "text": "L.append(\"WATCH: Funda>=50 AND upside>=0% (not BUY)\")"
     },
     {
      "file": "src/value/tanuki_valuation/pipeline.py",
-     "line": 2053,
+     "line": 2073,
      "text": "if upside is not None and upside <= UPSIDE_GATES[\"reverse_dcf_premium\"] and current_price > 0 and base_iv > 0:"
     }
    ],
@@ -895,13 +932,54 @@
    "duplicated": false
   }
  ],
- "non_production_code": [],
+ "non_production_code": [
+  {
+   "dir": "src/portfolio",
+   "file": "src/portfolio/backfill_history_prices.py",
+   "decision": "残す（2026-10-23）",
+   "lines": 104,
+   "workflows": [],
+   "code": [],
+   "same_dir": [],
+   "tests": [
+    "tests/test_portfolio_price_source.py"
+   ],
+   "found_by": "どこからも呼ばれない"
+  }
+ ],
  "non_production_scanned": [
+  {
+   "dir": "src/portfolio",
+   "file": "src/portfolio/backfill_history_prices.py",
+   "decision": "残す（2026-10-23）",
+   "lines": 104,
+   "workflows": [],
+   "code": [],
+   "same_dir": [],
+   "tests": [
+    "tests/test_portfolio_price_source.py"
+   ]
+  },
+  {
+   "dir": "src/portfolio",
+   "file": "src/portfolio/price_source.py",
+   "decision": "残す（2026-10-23）",
+   "lines": 42,
+   "workflows": [],
+   "code": [],
+   "same_dir": [
+    "src/portfolio/backfill_history_prices.py",
+    "src/portfolio/snapshot.py"
+   ],
+   "tests": [
+    "tests/test_portfolio_price_source.py"
+   ]
+  },
   {
    "dir": "src/portfolio",
    "file": "src/portfolio/snapshot.py",
    "decision": "残す（2026-10-23）",
-   "lines": 144,
+   "lines": 162,
    "workflows": [
     ".github/workflows/TANUKI_Score_Update.yml"
    ],
@@ -909,6 +987,7 @@
    "same_dir": [],
    "tests": [
     "tests/test_market_pulse_latest.py",
+    "tests/test_portfolio_price_source.py",
     "tests/test_reference_check.py"
    ]
   }
@@ -933,11 +1012,11 @@
    "sites": [
     {
      "file": "src/value/hypecore/hypecore.py",
-     "line": 1074
+     "line": 1090
     },
     {
      "file": "src/value/hypecore/hypecore.py",
-     "line": 1119
+     "line": 1135
     }
    ]
   },
@@ -979,9 +1058,9 @@
   "outputs": 2,
   "outputs_with_writer_outside_layer": [],
   "unresolved_write_sites": [],
-  "python_read_sites_into_layer_resolved": 7,
+  "python_read_sites_into_layer_resolved": 8,
   "python_read_sites_unresolved_in_files_mentioning_sec_data": [],
-  "name_hit_sites_resolved": 9,
+  "name_hit_sites_resolved": 10,
   "name_hit_sites_undetermined": [
    {
     "file": "scripts/analysis/market_pulse_redesign.py",
@@ -991,7 +1070,7 @@
    }
   ],
   "ratio_writer": 0.0,
-  "ratio_reader": 0.059,
+  "ratio_reader": 0.053,
   "threshold": 0.1,
   "hit": false
  },
@@ -1010,7 +1089,21 @@
     ],
     "label": "",
     "lines": [
-     332
+     349
+    ],
+    "decision": "残す（2026-10-23）"
+   },
+   {
+    "page": "docs/portfolio/index.html",
+    "key": "at",
+    "has_writer": true,
+    "status": "この段階の書き手あり",
+    "sources": [
+     "docs/portfolio/data/history.json"
+    ],
+    "label": "",
+    "lines": [
+     296
     ],
     "decision": "残す（2026-10-23）"
    },
@@ -1024,8 +1117,8 @@
     ],
     "label": "",
     "lines": [
-     309,
-     405
+     326,
+     422
     ],
     "decision": "残す（2026-10-23）"
    },
@@ -1041,7 +1134,7 @@
     ],
     "label": "",
     "lines": [
-     366
+     383
     ],
     "decision": "残す（2026-10-23）"
    },
@@ -1056,7 +1149,7 @@
     ],
     "label": "",
     "lines": [
-     293
+     310
     ],
     "decision": "残す（2026-10-23）"
    },
@@ -1070,10 +1163,10 @@
     ],
     "label": "",
     "lines": [
-     302,
-     411,
-     412,
-     477
+     319,
+     428,
+     429,
+     494
     ],
     "decision": "残す（2026-10-23）"
    },
@@ -1089,8 +1182,8 @@
     ],
     "label": "",
     "lines": [
-     365,
-     407
+     382,
+     424
     ],
     "decision": "残す（2026-10-23）"
    },
@@ -1098,15 +1191,13 @@
     "page": "docs/portfolio/index.html",
     "key": "count",
     "has_writer": true,
-    "status": "ほかの書き手あり",
+    "status": "この段階の書き手あり",
     "sources": [
-     "docs/value-monitor/hypecore/data/tickers.json",
-     "docs/value-monitor/tanuki_valuation/data/AAPL/latest.json",
-     "docs/value-monitor/tanuki_valuation/data/ABBV/latest.json"
+     "docs/portfolio/data/history.json"
     ],
     "label": "",
     "lines": [
-     725
+     742
     ],
     "decision": "残す（2026-10-23）"
    },
@@ -1114,16 +1205,14 @@
     "page": "docs/portfolio/index.html",
     "key": "current_price",
     "has_writer": true,
-    "status": "ほかの書き手あり",
+    "status": "この段階の書き手あり",
     "sources": [
-     "docs/value-monitor/tanuki_valuation/data/AAPL/latest.json",
-     "docs/value-monitor/tanuki_valuation/data/ABBV/latest.json",
-     "docs/value-monitor/tanuki_valuation/data/ADBE/latest.json"
+     "docs/portfolio/data/history.json"
     ],
     "label": "",
     "lines": [
-     365,
-     407
+     382,
+     424
     ],
     "decision": "残す（2026-10-23）"
    },
@@ -1137,7 +1226,38 @@
     ],
     "label": "",
     "lines": [
-     779
+     797
+    ],
+    "decision": "残す（2026-10-23）"
+   },
+   {
+    "page": "docs/portfolio/index.html",
+    "key": "entries",
+    "has_writer": true,
+    "status": "この段階の書き手あり",
+    "sources": [
+     "docs/portfolio/data/history.json"
+    ],
+    "label": "",
+    "lines": [
+     318,
+     324,
+     423,
+     442
+    ],
+    "decision": "残す（2026-10-23）"
+   },
+   {
+    "page": "docs/portfolio/index.html",
+    "key": "from",
+    "has_writer": true,
+    "status": "この段階の書き手あり",
+    "sources": [
+     "docs/portfolio/data/history.json"
+    ],
+    "label": "",
+    "lines": [
+     180
     ],
     "decision": "残す（2026-10-23）"
    },
@@ -1153,8 +1273,8 @@
     ],
     "label": "",
     "lines": [
-     387,
-     566
+     404,
+     583
     ],
     "decision": "残す（2026-10-23）"
    },
@@ -1170,8 +1290,8 @@
     ],
     "label": "",
     "lines": [
-     366,
-     367
+     383,
+     384
     ],
     "decision": "残す（2026-10-23）"
    },
@@ -1203,20 +1323,20 @@
     ],
     "label": "陶酔期",
     "lines": [
-     505,
-     585,
-     594,
-     594,
-     600,
-     601,
+     522,
      602,
+     611,
+     611,
+     617,
+     618,
      619,
-     624,
-     625,
-     627,
-     685,
-     701,
-     705
+     636,
+     641,
+     642,
+     644,
+     702,
+     718,
+     722
     ],
     "decision": "残す（2026-10-23）"
    },
@@ -1230,8 +1350,8 @@
     ],
     "label": "",
     "lines": [
-     290,
-     290
+     307,
+     307
     ],
     "decision": "残す（2026-10-23）"
    },
@@ -1245,10 +1365,24 @@
     ],
     "label": "メモ",
     "lines": [
-     314,
-     314,
-     506,
-     506
+     331,
+     331,
+     523,
+     523
+    ],
+    "decision": "残す（2026-10-23）"
+   },
+   {
+    "page": "docs/portfolio/index.html",
+    "key": "mode",
+    "has_writer": true,
+    "status": "この段階の書き手あり",
+    "sources": [
+     "docs/portfolio/data/history.json"
+    ],
+    "label": "",
+    "lines": [
+     266
     ],
     "decision": "残す（2026-10-23）"
    },
@@ -1264,12 +1398,12 @@
     ],
     "label": "",
     "lines": [
-     364,
-     364,
-     560,
-     560,
-     592,
-     592
+     381,
+     381,
+     577,
+     577,
+     609,
+     609
     ],
     "decision": "残す（2026-10-23）"
    },
@@ -1285,8 +1419,8 @@
     ],
     "label": "",
     "lines": [
-     412,
-     474
+     429,
+     491
     ],
     "decision": "残す（2026-10-23）"
    },
@@ -1301,9 +1435,39 @@
     ],
     "label": "",
     "lines": [
-     306,
-     405,
-     406
+     323,
+     422,
+     423
+    ],
+    "decision": "残す（2026-10-23）"
+   },
+   {
+    "page": "docs/portfolio/index.html",
+    "key": "price_date",
+    "has_writer": true,
+    "status": "この段階の書き手あり",
+    "sources": [
+     "docs/portfolio/data/history.json"
+    ],
+    "label": "株価の日付: 不明（取得できず）",
+    "lines": [
+     258,
+     259
+    ],
+    "decision": "残す（2026-10-23）"
+   },
+   {
+    "page": "docs/portfolio/index.html",
+    "key": "price_missing",
+    "has_writer": true,
+    "status": "この段階の書き手あり",
+    "sources": [
+     "docs/portfolio/data/history.json"
+    ],
+    "label": "株価が取れない銘柄:",
+    "lines": [
+     261,
+     261
     ],
     "decision": "残す（2026-10-23）"
    },
@@ -1319,7 +1483,7 @@
     ],
     "label": "",
     "lines": [
-     366
+     383
     ],
     "decision": "残す（2026-10-23）"
    },
@@ -1334,9 +1498,9 @@
     ],
     "label": "",
     "lines": [
-     308,
-     405,
-     408
+     325,
+     422,
+     425
     ],
     "decision": "残す（2026-10-23）"
    },
@@ -1350,8 +1514,8 @@
     ],
     "label": "",
     "lines": [
-     280,
-     770
+     296,
+     787
     ],
     "decision": "残す（2026-10-23）"
    },
@@ -1367,9 +1531,24 @@
     ],
     "label": "",
     "lines": [
-     369,
-     561,
-     593
+     386,
+     578,
+     610
+    ],
+    "decision": "残す（2026-10-23）"
+   },
+   {
+    "page": "docs/portfolio/index.html",
+    "key": "stale_days",
+    "has_writer": true,
+    "status": "この段階の書き手あり",
+    "sources": [
+     "docs/portfolio/data/history.json"
+    ],
+    "label": "株価:",
+    "lines": [
+     259,
+     259
     ],
     "decision": "残す（2026-10-23）"
    },
@@ -1377,17 +1556,15 @@
     "page": "docs/portfolio/index.html",
     "key": "status",
     "has_writer": true,
-    "status": "ほかの書き手あり",
+    "status": "この段階の書き手あり",
     "sources": [
-     "docs/market-monitor/market-pulse/data/latest.json",
-     "docs/value-monitor/tanuki_valuation/data/AAPL/latest.json",
-     "docs/value-monitor/tanuki_valuation/data/ABBV/latest.json"
+     "docs/portfolio/data/history.json"
     ],
     "label": "",
     "lines": [
-     275,
-     277,
-     278
+     291,
+     293,
+     294
     ],
     "decision": "残す（2026-10-23）"
    },
@@ -1403,7 +1580,7 @@
     ],
     "label": "",
     "lines": [
-     370
+     387
     ],
     "decision": "残す（2026-10-23）"
    },
@@ -1419,8 +1596,8 @@
     ],
     "label": "",
     "lines": [
-     386,
-     558
+     403,
+     575
     ],
     "decision": "残す（2026-10-23）"
    },
@@ -1436,10 +1613,10 @@
     ],
     "label": "仕込みゾーン候補（TANUKI SCORE BUY判定 × 早期フェーズ・未保有",
     "lines": [
-     493,
-     493,
-     648,
-     649
+     510,
+     510,
+     665,
+     666
     ],
     "decision": "残す（2026-10-23）"
    },
@@ -1447,15 +1624,13 @@
     "page": "docs/portfolio/index.html",
     "key": "tickers",
     "has_writer": true,
-    "status": "ほかの書き手あり",
+    "status": "この段階の書き手あり",
     "sources": [
-     "docs/market-monitor/market-pulse/data/latest.json",
-     "docs/value-monitor/hypecore/data/tickers.json",
-     "docs/value-monitor/tanuki_valuation/data/tickers.json"
+     "docs/portfolio/data/history.json"
     ],
     "label": "",
     "lines": [
-     277
+     293
     ],
     "decision": "残す（2026-10-23）"
    },
@@ -1471,50 +1646,8 @@
     ],
     "label": "",
     "lines": [
-     388,
-     567
-    ],
-    "decision": "残す（2026-10-23）"
-   },
-   {
-    "page": "docs/portfolio/index.html",
-    "key": "total_assets_jpy",
-    "has_writer": true,
-    "status": "この段階の書き手あり",
-    "sources": [
-     "docs/portfolio/data/history.json"
-    ],
-    "label": "",
-    "lines": [
-     781
-    ],
-    "decision": "残す（2026-10-23）"
-   },
-   {
-    "page": "docs/portfolio/index.html",
-    "key": "total_assets_usd",
-    "has_writer": true,
-    "status": "この段階の書き手あり",
-    "sources": [
-     "docs/portfolio/data/history.json"
-    ],
-    "label": "",
-    "lines": [
-     780
-    ],
-    "decision": "残す（2026-10-23）"
-   },
-   {
-    "page": "docs/portfolio/index.html",
-    "key": "total_pnl_usd",
-    "has_writer": true,
-    "status": "この段階の書き手あり",
-    "sources": [
-     "docs/portfolio/data/history.json"
-    ],
-    "label": "",
-    "lines": [
-     782
+     405,
+     584
     ],
     "decision": "残す（2026-10-23）"
    },
@@ -1530,8 +1663,8 @@
     ],
     "label": "",
     "lines": [
-     368,
-     565
+     385,
+     582
     ],
     "decision": "残す（2026-10-23）"
    },
@@ -1545,8 +1678,23 @@
     ],
     "label": "",
     "lines": [
-     281,
-     281
+     297,
+     297
+    ],
+    "decision": "残す（2026-10-23）"
+   },
+   {
+    "page": "docs/portfolio/index.html",
+    "key": "usdjpy_date",
+    "has_writer": true,
+    "status": "この段階の書き手あり",
+    "sources": [
+     "docs/portfolio/data/history.json"
+    ],
+    "label": "ドル円:",
+    "lines": [
+     260,
+     260
     ],
     "decision": "残す（2026-10-23）"
    },
@@ -1561,11 +1709,11 @@
     "label": "",
     "lines": [
      184,
-     275,
-     277,
-     278,
-     339,
-     347
+     291,
+     293,
+     294,
+     356,
+     364
     ],
     "decision": "残す（2026-10-23）"
    }
@@ -1614,17 +1762,17 @@
     "note": "残す（記録）: 作り直せない。日ごとの資産の合計（snapshot.py がその日の株価・為替・保有で作る）"
    },
    {
-    "key": "total_cash_jpy",
+    "key": "total_assets_jpy",
     "sources": [
      "docs/portfolio/data/history.json"
     ],
     "parents": [
      "snapshots"
     ],
-    "note": "残す（記録）: 作り直せない。日ごとの資産の合計（snapshot.py がその日の株価・為替・保有で作る）"
+    "note": ""
    },
    {
-    "key": "total_cash_usd",
+    "key": "total_cash_jpy",
     "sources": [
      "docs/portfolio/data/history.json"
     ],
@@ -1644,16 +1792,6 @@
     "note": "残す（記録）: 作り直せない。日ごとの資産の合計（snapshot.py がその日の株価・為替・保有で作る）"
    },
    {
-    "key": "total_equity_usd",
-    "sources": [
-     "docs/portfolio/data/history.json"
-    ],
-    "parents": [
-     "snapshots"
-    ],
-    "note": "残す（記録）: 作り直せない。日ごとの資産の合計（snapshot.py がその日の株価・為替・保有で作る）"
-   },
-   {
     "key": "total_pnl_jpy",
     "sources": [
      "docs/portfolio/data/history.json"
@@ -1664,23 +1802,30 @@
     "note": "残す（記録）: 作り直せない。日ごとの資産の合計（snapshot.py がその日の株価・為替・保有で作る）"
    },
    {
-    "key": "total_pnl_pct",
+    "key": "total_pnl_usd",
     "sources": [
      "docs/portfolio/data/history.json"
     ],
     "parents": [
      "snapshots"
     ],
-    "note": "残す（記録）: 作り直せない。日ごとの資産の合計（snapshot.py がその日の株価・為替・保有で作る）"
+    "note": ""
    }
   ],
-  "written_key_count": 40,
+  "written_key_count": 47,
   "stale_keys": [],
   "sections": [
    {
     "page": "docs/portfolio/index.html",
     "section": "── Auth screen ──",
     "keys": [
+     {
+      "key": "from",
+      "status": "この段階の書き手あり",
+      "lines": [
+       180
+      ]
+     },
      {
       "key": "key",
       "status": "ほかの書き手あり",
@@ -1705,253 +1850,309 @@
       "key": "all",
       "status": "ほかの書き手あり",
       "lines": [
-       332
+       349
+      ]
+     },
+     {
+      "key": "at",
+      "status": "この段階の書き手あり",
+      "lines": [
+       296
       ]
      },
      {
       "key": "avg_cost",
       "status": "この段階の書き手あり",
       "lines": [
-       309,
-       405
+       326,
+       422
       ]
      },
      {
       "key": "base",
       "status": "ほかの書き手あり",
       "lines": [
-       366
+       383
       ]
      },
      {
       "key": "brokers",
       "status": "この段階の書き手あり",
       "lines": [
-       293
+       310
       ]
      },
      {
       "key": "cash",
       "status": "この段階の書き手あり",
       "lines": [
-       302,
-       411,
-       412,
-       477
+       319,
+       428,
+       429,
+       494
       ]
      },
      {
       "key": "components",
       "status": "ほかの書き手あり",
       "lines": [
-       365,
-       407
+       382,
+       424
       ]
      },
      {
       "key": "count",
-      "status": "ほかの書き手あり",
+      "status": "この段階の書き手あり",
       "lines": [
-       725
+       742
       ]
      },
      {
       "key": "current_price",
-      "status": "ほかの書き手あり",
+      "status": "この段階の書き手あり",
       "lines": [
-       365,
-       407
+       382,
+       424
+      ]
+     },
+     {
+      "key": "entries",
+      "status": "この段階の書き手あり",
+      "lines": [
+       318,
+       324,
+       423,
+       442
       ]
      },
      {
       "key": "funda_score",
       "status": "ほかの書き手あり",
       "lines": [
-       387,
-       566
+       404,
+       583
       ]
      },
      {
       "key": "intrinsic_value_per_share",
       "status": "ほかの書き手あり",
       "lines": [
-       366,
-       367
+       383,
+       384
       ]
      },
      {
       "key": "label",
       "status": "ほかの書き手あり",
       "lines": [
-       505,
-       585,
-       594,
-       594,
-       600,
-       601,
+       522,
        602,
+       611,
+       611,
+       617,
+       618,
        619,
-       624,
-       625,
-       627,
-       685,
-       701,
-       705
+       636,
+       641,
+       642,
+       644,
+       702,
+       718,
+       722
       ]
      },
      {
       "key": "last_updated",
       "status": "この段階の書き手あり",
       "lines": [
-       290,
-       290
+       307,
+       307
       ]
      },
      {
       "key": "memo",
       "status": "この段階の書き手あり",
       "lines": [
-       314,
-       314,
-       506,
-       506
+       331,
+       331,
+       523,
+       523
+      ]
+     },
+     {
+      "key": "mode",
+      "status": "この段階の書き手あり",
+      "lines": [
+       266
       ]
      },
      {
       "key": "monthly",
       "status": "ほかの書き手あり",
       "lines": [
-       364,
-       364,
-       560,
-       560,
-       592,
-       592
+       381,
+       381,
+       577,
+       577,
+       609,
+       609
       ]
      },
      {
       "key": "name",
       "status": "ほかの書き手あり",
       "lines": [
-       412,
-       474
+       429,
+       491
       ]
      },
      {
       "key": "positions",
       "status": "この段階の書き手あり",
       "lines": [
-       306,
-       405,
-       406
+       323,
+       422,
+       423
+      ]
+     },
+     {
+      "key": "price_date",
+      "status": "この段階の書き手あり",
+      "lines": [
+       258,
+       259
+      ]
+     },
+     {
+      "key": "price_missing",
+      "status": "この段階の書き手あり",
+      "lines": [
+       261,
+       261
       ]
      },
      {
       "key": "scenario_valuations",
       "status": "ほかの書き手あり",
       "lines": [
-       366
+       383
       ]
      },
      {
       "key": "shares",
       "status": "この段階の書き手あり",
       "lines": [
-       308,
-       405,
-       408
+       325,
+       422,
+       425
       ]
      },
      {
       "key": "snapshots",
       "status": "この段階の書き手あり",
       "lines": [
-       280
+       296
       ]
      },
      {
       "key": "stage_label",
       "status": "ほかの書き手あり",
       "lines": [
-       369,
-       561,
-       593
+       386,
+       578,
+       610
+      ]
+     },
+     {
+      "key": "stale_days",
+      "status": "この段階の書き手あり",
+      "lines": [
+       259,
+       259
       ]
      },
      {
       "key": "status",
-      "status": "ほかの書き手あり",
+      "status": "この段階の書き手あり",
       "lines": [
-       275,
-       277,
-       278
+       291,
+       293,
+       294
       ]
      },
      {
       "key": "substage_label",
       "status": "ほかの書き手あり",
       "lines": [
-       370
+       387
       ]
      },
      {
       "key": "tanuki_score",
       "status": "ほかの書き手あり",
       "lines": [
-       386,
-       558
+       403,
+       575
       ]
      },
      {
       "key": "ticker",
       "status": "ほかの書き手あり",
       "lines": [
-       493,
-       493,
-       648,
-       649
+       510,
+       510,
+       665,
+       666
       ]
      },
      {
       "key": "tickers",
-      "status": "ほかの書き手あり",
+      "status": "この段階の書き手あり",
       "lines": [
-       277
+       293
       ]
      },
      {
       "key": "timing_score",
       "status": "ほかの書き手あり",
       "lines": [
-       388,
-       567
+       405,
+       584
       ]
      },
      {
       "key": "upside_percent",
       "status": "ほかの書き手あり",
       "lines": [
-       368,
-       565
+       385,
+       582
       ]
      },
      {
       "key": "usdjpy",
       "status": "この段階の書き手あり",
       "lines": [
-       281,
-       281
+       297,
+       297
+      ]
+     },
+     {
+      "key": "usdjpy_date",
+      "status": "この段階の書き手あり",
+      "lines": [
+       260,
+       260
       ]
      },
      {
       "key": "value",
       "status": "この段階の書き手あり",
       "lines": [
-       275,
-       277,
-       278,
-       339,
-       347
+       291,
+       293,
+       294,
+       356,
+       364
       ]
      }
     ]
@@ -1964,35 +2165,14 @@
       "key": "date",
       "status": "この段階の書き手あり",
       "lines": [
-       779
+       797
       ]
      },
      {
       "key": "snapshots",
       "status": "この段階の書き手あり",
       "lines": [
-       770
-      ]
-     },
-     {
-      "key": "total_assets_jpy",
-      "status": "この段階の書き手あり",
-      "lines": [
-       781
-      ]
-     },
-     {
-      "key": "total_assets_usd",
-      "status": "この段階の書き手あり",
-      "lines": [
-       780
-      ]
-     },
-     {
-      "key": "total_pnl_usd",
-      "status": "この段階の書き手あり",
-      "lines": [
-       782
+       787
       ]
      }
     ]

@@ -236,14 +236,30 @@ function fmtPct(v, dec=1) {
   return `<span class="${v>=0?'pos':'neg'}">${s}</span>`;
 }
 
-let _usdJpy    = 150;
+let _usdJpy    = null;   // 取れなければ null（150 などの既定値で円に直さない。[[PORTFOLIO-PRICE-WEEKLY-STALE-1]]）
 let _currMode2 = 'usd';
 let _pfState   = null;
 
 function fmtC(v) {
   if (v == null) return '—';
-  if (_currMode2 === 'jpy') return '¥' + Math.round(v * _usdJpy).toLocaleString('ja-JP');
+  if (_currMode2 === 'jpy') return _usdJpy == null ? '取得できず' : '¥' + Math.round(v * _usdJpy).toLocaleString('ja-JP');
   return fmt$(v);
+}
+// 株価の日付と古さ（snapshot の price_date・stale_days）。2日より古い・取れない銘柄・ドル円が無いときは注記を出す
+function _renderPriceDateNote(snap) {
+  let el = document.getElementById('price-date-note');
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'price-date-note';
+    el.style.cssText = 'font-family:var(--mono);font-size:11px;color:var(--mut);padding:4px 0';
+    const host = document.getElementById('summary-section');
+    if (host && host.parentNode) host.parentNode.insertBefore(el, host);
+  }
+  if (!snap || !snap.price_date) { el.textContent = '株価の日付: 不明（取得できず）'; return; }
+  const parts = ['株価: ' + snap.price_date + ' の終値' + (snap.stale_days >= 2 ? '（' + snap.stale_days + '日前）' : '')];
+  parts.push(snap.usdjpy_date ? 'ドル円: ' + snap.usdjpy_date + ' の終値' : 'ドル円: 取得できず');
+  if ((snap.price_missing || []).length) parts.push('株価が取れない銘柄: ' + snap.price_missing.join('・'));
+  el.textContent = parts.join(' ／ ');
 }
 function switchCurr(mode) {
   _currMode2 = mode;
@@ -279,6 +295,7 @@ async function loadData() {
   _histData = _histPre ?? { snapshots: [] };
   const _latestSnap = _histData.snapshots?.at?.(-1) ?? null;
   if (_latestSnap?.usdjpy) _usdJpy = _latestSnap.usdjpy;
+  _renderPriceDateNote(_latestSnap);
 
   if (!pf) {
     document.getElementById('summary-section').innerHTML =
@@ -776,10 +793,9 @@ function renderHistoryChart() {
     return;
   }
 
-  const dates    = snaps.map(s => s.date);
-  const assetsUsd = snaps.map(s => s.total_assets_usd);
-  const assetsJpy = snaps.map(s => s.total_assets_jpy);
-  const pnlUsd   = snaps.map(s => s.total_pnl_usd);
+  // null の日（株価・ドル円が取れなかった日）は飛ばして描く。0 や前日の値で埋めない
+  const _pick = (k) => { const xs = [], ys = []; snaps.forEach(s => { if (s[k] != null) { xs.push(s.date); ys.push(s[k]); } }); return { xs, ys }; };
+  const A = _pick('total_assets_usd'), J = _pick('total_assets_jpy'), P = _pick('total_pnl_usd');
 
   const LAYOUT_BASE = {
     paper_bgcolor: '#0d1117',
@@ -809,22 +825,22 @@ function renderHistoryChart() {
   let traces, layout;
   if (_chartMode === 'usd') {
     traces = [
-      { x: dates, y: assetsUsd, name: '総資産(USD)',   type:'scatter', mode:'lines+markers', line:{color:'#f97316',width:2}, marker:{size:4} },
-      { x: dates, y: pnlUsd,   name: '評価損益(USD)', type:'scatter', mode:'lines',          line:{color:'#10b981',width:1.5,dash:'dash'} },
+      { x: A.xs, y: A.ys, name: '総資産(USD)',   type:'scatter', mode:'lines+markers', line:{color:'#f97316',width:2}, marker:{size:4} },
+      { x: P.xs, y: P.ys,   name: '評価損益(USD)', type:'scatter', mode:'lines',          line:{color:'#10b981',width:1.5,dash:'dash'} },
     ];
     layout = { ...LAYOUT_BASE, yaxis: { ...AXIS_COMMON, tickprefix:'$' }, yaxis2: { visible: false } };
 
   } else if (_chartMode === 'jpy') {
     traces = [
-      { x: dates, y: assetsJpy, name: '総資産(JPY)', type:'scatter', mode:'lines+markers', line:{color:'#3b82f6',width:2}, marker:{size:4} },
+      { x: J.xs, y: J.ys, name: '総資産(JPY)', type:'scatter', mode:'lines+markers', line:{color:'#3b82f6',width:2}, marker:{size:4} },
     ];
     layout = { ...LAYOUT_BASE, yaxis: { ...AXIS_COMMON, tickprefix:'¥' }, yaxis2: { visible: false } };
 
   } else {
     traces = [
-      { x: dates, y: assetsUsd, name: '総資産(USD)',   type:'scatter', mode:'lines+markers', line:{color:'#f97316',width:2}, marker:{size:4}, yaxis:'y' },
-      { x: dates, y: pnlUsd,   name: '評価損益(USD)', type:'scatter', mode:'lines',          line:{color:'#10b981',width:1.5,dash:'dash'},    yaxis:'y' },
-      { x: dates, y: assetsJpy, name: '総資産(JPY)',  type:'scatter', mode:'lines+markers', line:{color:'#3b82f6',width:2}, marker:{size:4}, yaxis:'y2' },
+      { x: A.xs, y: A.ys, name: '総資産(USD)',   type:'scatter', mode:'lines+markers', line:{color:'#f97316',width:2}, marker:{size:4}, yaxis:'y' },
+      { x: P.xs, y: P.ys,   name: '評価損益(USD)', type:'scatter', mode:'lines',          line:{color:'#10b981',width:1.5,dash:'dash'},    yaxis:'y' },
+      { x: J.xs, y: J.ys, name: '総資産(JPY)',  type:'scatter', mode:'lines+markers', line:{color:'#3b82f6',width:2}, marker:{size:4}, yaxis:'y2' },
     ];
     layout = LAYOUT_BASE;
   }

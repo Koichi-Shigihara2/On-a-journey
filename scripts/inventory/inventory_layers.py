@@ -683,7 +683,7 @@ _PORTFOLIO.update(
             "証券会社ごとの保有（銘柄・株数・取得単価・現金）。**コードの書き手は無い（人の入力）**: 管理のページ（2026-10-21に削除）の代わりに、"
             "CLAUDE_CODE_START.md「管理の操作の手順」の「ポートフォリオを変えて」でClaude Codeが直接編集する。最後の更新は2026-06-03。"
             "Portfolioの画面・snapshot.py・TAIL（取得単価・画面）・System Health（保有の無い監視銘柄）・Market Pulse（監視銘柄）が読む",
-        "docs/portfolio/data/history.json": "日ごとの資産のスナップショット（snapshot.py が portfolio.json と株価・為替から作って追記）。Portfolioの画面の推移が読む",
+        "docs/portfolio/data/history.json": "日ごとの資産のスナップショット（snapshot.py が portfolio.json と common/market_data/daily の確定した終値〔株価・JPY=X〕から作って追記。株価の日付 price_date・古さ stale_days を持ち、取れない日の合計は null）。Portfolioの画面の推移が読む",
     },
     DECISION_DEFAULT="残す（2026-10-23）",
     DECISIONS={},

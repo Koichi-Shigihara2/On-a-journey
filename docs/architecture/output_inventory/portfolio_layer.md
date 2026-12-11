@@ -7,11 +7,11 @@
 - 投資判断: 読み手（その場で計算を含む、テストを除く）に`src/value/tanuki_valuation/`・`src/value/tanuki_score/`・`src/value/hypecore/`・`src/tail/`・`docs/portfolio/index.html`・`docs/portfolio/tail/`があれば「効く」
 - 残す／消す: 段階2の判断（2026-10-23、Koichiさんの判断）。theme_config.json（config/・docs/）を消し、discover_config.json の各銘柄の themes を消した。history.json・portfolio.json・discover_config.json は残す（discover_config.json は後の [[HOLDINGS-SINGLE-SOURCE-1]] で削除）。history.json の合計9キーは日ごとの記録で作り直せないため残す（下の注記）。スクリプトの`DECISIONS`に写す。消したものは下の「消したもの」に記録だけ残す
 
-**件数**: 出力 2（ファイル 2・人が見るもの 0）／読み手0件 0／テストだけ 0／1件 1／2件以上 1／規則の二重 1（検出式 10種のうち。Portfolioのファイルを含むもの 0）
+**件数**: 出力 2（ファイル 2・人が見るもの 0）／読み手0件 0／テストだけ 0／1件 0／2件以上 2／規則の二重 0（検出式 11種のうち。Portfolioのファイルを含むもの 0）
 
-**画面の項目**: 画面が読むキー 34（この段階の書き手あり 14・ほかの書き手あり 20・画面の中で作る値 0・**書き手なし 0**）／書き手があるのに誰も読まないキー **9**（今の書き手のコードに無いキー 0 は数えない）
+**画面の項目**: 画面が読むキー 39（この段階の書き手あり 23・ほかの書き手あり 16・画面の中で作る値 0・**書き手なし 0**）／書き手があるのに誰も読まないキー **8**（今の書き手のコードに無いキー 0 は数えない）
 
-**止める条件**（1割）: 書き手が外にもある・書き手のパスを決めきれない 0＋0件（0.0%）、読み方を決めきれない読み込み 0件＋ファイル名で当たった行 1件／解決できた読み込み 7件＋ファイル名で当たった行 9件（5.9%）→ 当たらない
+**止める条件**（1割）: 書き手が外にもある・書き手のパスを決めきれない 0＋0件（0.0%）、読み方を決めきれない読み込み 0件＋ファイル名で当たった行 1件／解決できた読み込み 8件＋ファイル名で当たった行 10件（5.3%）→ 当たらない
 
 読み手の照合（2026-10-21から）: ファイル名で当たった行は、その行のパスを組み立て（os.path.join・f文字列・Path の /・モジュールの定数・JS の + と定数・ワークフローの代入）までたどって解決し、出力のパスの型と全体で照合する。同じ名前の別のフォルダのファイルを読む行・ファイル名を比べるだけの行は読み手にしない。ワークフローの cp・rsync で写したファイルを読む行は、元の出力の読み手とする
 
@@ -27,7 +27,7 @@
 
 | 区分 | 出力（パスの型） | 何か | 書き手 | 読み手の数（その場で計算） | 画面 | 投資判断 | 定義 | 残す／消す |
 |---|---|---|---|---|---|---|---|---|
-| 1件 | `docs/portfolio/data/history.json`<br>（1ファイル） | 日ごとの資産のスナップショット（snapshot.py が portfolio.json と株価・為替から作って追記）。Portfolioの画面の推移が読む | `snapshot.py:main` | 1 | portfolio/index.html（直接） | 効く: Portfolioの画面 | — | 残す（2026-10-23） |
+| 2件以上 | `docs/portfolio/data/history.json`<br>（1ファイル） | 日ごとの資産のスナップショット（snapshot.py が portfolio.json と common/market_data/daily の確定した終値〔株価・JPY=X〕から作って追記。株価の日付 price_date・古さ stale_days を持ち、取れない日の合計は null）。Portfolioの画面の推移が読む | `backfill_history_prices.py:main`<br>`snapshot.py:main` | 2・テスト1 | portfolio/index.html（直接） | 効く: Portfolioの画面 | — | 残す（2026-10-23） |
 | 2件以上 | `docs/portfolio/data/portfolio.json`<br>（1ファイル） | 証券会社ごとの保有（銘柄・株数・取得単価・現金）。**コードの書き手は無い（人の入力）**: 管理のページ（2026-10-21に削除）の代わりに、CLAUDE_CODE_START.md「管理の操作の手順」の「ポートフォリオを変えて」でClaude Codeが直接編集する。最後の更新は2026-06-03。Portfolioの画面・snapshot.py・TAIL（取得単価・画面）・System Health（保有の無い監視銘柄）・Market Pulse（監視銘柄）が読む |  | 9・テスト9 | market-monitor/market-pulse/index.html（経由）<br>portfolio/index.html（直接）<br>portfolio/tail/detail.html（経由）<br>portfolio/tail/index.html（直接）<br>value-monitor/tanuki_score/index.html（経由） | 効く: 保有銘柄の監視（TANUKI TAIL）・Portfolioの画面・TANUKI TAILの画面（保有銘柄の監視） | AS-IS-264・AS-IS-391・AS-IS-393・AS-IS-469 | 残す（2026-10-23） |
 
 ### 人が見るもの（Step Summary・Discord）
@@ -37,10 +37,12 @@
 
 ## 読み手の内訳
 
-### `docs/portfolio/data/history.json`（1件）
+### `docs/portfolio/data/history.json`（2件以上）
 - 起動元: .github/workflows/TANUKI_Score_Update.yml
-- 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `snapshots`(1)
+- 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `notes`(2)・`snapshots`(3)
+- Python・保存済みファイル: `src/portfolio/backfill_history_prices.py` 行 19
 - JS・HTML・保存済みファイル: `docs/portfolio/index.html` 行 215
+- テスト・保存済みファイル: `tests/test_portfolio_price_source.py` 行 90
 
 ### `docs/portfolio/data/portfolio.json`（2件以上）
 - 起動元: ワークフローから書き手を呼ぶ参照が見つからない
@@ -49,9 +51,9 @@
 - Python・保存済みファイル: `common/system_health.py` 行 54・727・774・1394・1500（経由 `common/system_health.py::_portfolio_tickers`）
 - Python・保存済みファイル: `src/market/market_pulse/collect_and_send.py` 行 1615・1649・2031・2033（経由 `src/market/market_pulse/sector_rotation.py::watch_tickers`）
 - Python・保存済みファイル: `src/market/market_pulse/sector_rotation.py` 行 229・272（経由 `src/market/market_pulse/sector_rotation.py::watch_tickers`）
-- Python・保存済みファイル: `src/portfolio/snapshot.py` 行 29・34・144（経由 `src/portfolio/snapshot.py::main`）
+- Python・保存済みファイル: `src/portfolio/snapshot.py` 行 29・34・162（経由 `src/portfolio/snapshot.py::main`）
 - Python・保存済みファイル: `src/tail/quarterly_review_generator.py` 行 61・375・1631・1828・1864（経由 `src/tail/quarterly_review_generator.py::get_avg_cost`）
-- Python・保存済みファイル: `tools/sim/sim.py` 行 32・66・173・205・253（経由 `tools/sim/sim.py::holdings`）
+- Python・保存済みファイル: `tools/sim/sim.py` 行 32・66・213・245・303（経由 `tools/sim/sim.py::holdings`）
 - JS・HTML・保存済みファイル: `docs/portfolio/index.html` 行 212
 - JS・HTML・保存済みファイル: `docs/portfolio/tail/index.html` 行 982
 - テスト・保存済みファイル: `tests/test_check41_registration_ng.py` 行 89（経由 `common/sec_data/report_consistency_check.py::_check_holdings_vs_theses`）
@@ -79,12 +81,11 @@
 - `cash_usd`（`docs/portfolio/data/history.json`）: 残す（記録）: 作り直せない。日ごとの資産の合計（snapshot.py がその日の株価・為替・保有で作る）
 - `cost_usd`（`docs/portfolio/data/history.json`）: 残す（記録）: 作り直せない。日ごとの資産の合計（snapshot.py がその日の株価・為替・保有で作る）
 - `equity_usd`（`docs/portfolio/data/history.json`）: 残す（記録）: 作り直せない。日ごとの資産の合計（snapshot.py がその日の株価・為替・保有で作る）
+- `total_assets_jpy`（`docs/portfolio/data/history.json`）
 - `total_cash_jpy`（`docs/portfolio/data/history.json`）: 残す（記録）: 作り直せない。日ごとの資産の合計（snapshot.py がその日の株価・為替・保有で作る）
-- `total_cash_usd`（`docs/portfolio/data/history.json`）: 残す（記録）: 作り直せない。日ごとの資産の合計（snapshot.py がその日の株価・為替・保有で作る）
 - `total_equity_jpy`（`docs/portfolio/data/history.json`）: 残す（記録）: 作り直せない。日ごとの資産の合計（snapshot.py がその日の株価・為替・保有で作る）
-- `total_equity_usd`（`docs/portfolio/data/history.json`）: 残す（記録）: 作り直せない。日ごとの資産の合計（snapshot.py がその日の株価・為替・保有で作る）
 - `total_pnl_jpy`（`docs/portfolio/data/history.json`）: 残す（記録）: 作り直せない。日ごとの資産の合計（snapshot.py がその日の株価・為替・保有で作る）
-- `total_pnl_pct`（`docs/portfolio/data/history.json`）: 残す（記録）: 作り直せない。日ごとの資産の合計（snapshot.py がその日の株価・為替・保有で作る）
+- `total_pnl_usd`（`docs/portfolio/data/history.json`）
 
 ### 今の書き手のコードに無いキー（古いファイル・古いエントリに残るだけ。誰も読まないキーに数えない）
 
@@ -92,44 +93,49 @@
 
 なし
 
-### `docs/portfolio/index.html`（34項目）
+### `docs/portfolio/index.html`（39項目）
 
 | 項目（画面の言葉、推定） | 元のキー | 書き手 | 行 | 投資判断に使っているか（残す／消す） |
 |---|---|---|---|---|
-| — | `all` | ほかの書き手あり<br>`docs/market-monitor/market-pulse/data/latest.json` | 332 | 残す（2026-10-23） |
-| — | `avg_cost` | この段階の書き手あり<br>`docs/portfolio/data/portfolio.json` | 309・405 | 残す（2026-10-23） |
-| — | `base` | ほかの書き手あり<br>`docs/value-monitor/tanuki_valuation/data/AAPL/latest.json`<br>`docs/value-monitor/tanuki_valuation/data/ABBV/latest.json` | 366 | 残す（2026-10-23） |
-| — | `brokers` | この段階の書き手あり<br>`docs/portfolio/data/history.json`<br>`docs/portfolio/data/portfolio.json` | 293 | 残す（2026-10-23） |
-| — | `cash` | この段階の書き手あり<br>`docs/portfolio/data/portfolio.json` | 302・411・412・477 | 残す（2026-10-23） |
-| — | `components` | ほかの書き手あり<br>`docs/market-monitor/market-pulse/data/latest.json`<br>`docs/value-monitor/tanuki_valuation/data/AAPL/latest.json` | 365・407 | 残す（2026-10-23） |
-| — | `count` | ほかの書き手あり<br>`docs/value-monitor/hypecore/data/tickers.json`<br>`docs/value-monitor/tanuki_valuation/data/AAPL/latest.json` | 725 | 残す（2026-10-23） |
-| — | `current_price` | ほかの書き手あり<br>`docs/value-monitor/tanuki_valuation/data/AAPL/latest.json`<br>`docs/value-monitor/tanuki_valuation/data/ABBV/latest.json` | 365・407 | 残す（2026-10-23） |
-| — | `date` | この段階の書き手あり<br>`docs/portfolio/data/history.json` | 779 | 残す（2026-10-23） |
-| — | `funda_score` | ほかの書き手あり<br>`docs/value-monitor/tanuki_valuation/data/AAPL/latest.json`<br>`docs/value-monitor/tanuki_valuation/data/ABBV/latest.json` | 387・566 | 残す（2026-10-23） |
-| — | `intrinsic_value_per_share` | ほかの書き手あり<br>`docs/value-monitor/tanuki_valuation/data/AAPL/latest.json`<br>`docs/value-monitor/tanuki_valuation/data/ABBV/latest.json` | 366・367 | 残す（2026-10-23） |
+| — | `all` | ほかの書き手あり<br>`docs/market-monitor/market-pulse/data/latest.json` | 349 | 残す（2026-10-23） |
+| — | `at` | この段階の書き手あり<br>`docs/portfolio/data/history.json` | 296 | 残す（2026-10-23） |
+| — | `avg_cost` | この段階の書き手あり<br>`docs/portfolio/data/portfolio.json` | 326・422 | 残す（2026-10-23） |
+| — | `base` | ほかの書き手あり<br>`docs/value-monitor/tanuki_valuation/data/AAPL/latest.json`<br>`docs/value-monitor/tanuki_valuation/data/ABBV/latest.json` | 383 | 残す（2026-10-23） |
+| — | `brokers` | この段階の書き手あり<br>`docs/portfolio/data/history.json`<br>`docs/portfolio/data/portfolio.json` | 310 | 残す（2026-10-23） |
+| — | `cash` | この段階の書き手あり<br>`docs/portfolio/data/portfolio.json` | 319・428・429・494 | 残す（2026-10-23） |
+| — | `components` | ほかの書き手あり<br>`docs/market-monitor/market-pulse/data/latest.json`<br>`docs/value-monitor/tanuki_valuation/data/AAPL/latest.json` | 382・424 | 残す（2026-10-23） |
+| — | `count` | この段階の書き手あり<br>`docs/portfolio/data/history.json` | 742 | 残す（2026-10-23） |
+| — | `current_price` | この段階の書き手あり<br>`docs/portfolio/data/history.json` | 382・424 | 残す（2026-10-23） |
+| — | `date` | この段階の書き手あり<br>`docs/portfolio/data/history.json` | 797 | 残す（2026-10-23） |
+| — | `entries` | この段階の書き手あり<br>`docs/portfolio/data/history.json` | 318・324・423・442 | 残す（2026-10-23） |
+| — | `from` | この段階の書き手あり<br>`docs/portfolio/data/history.json` | 180 | 残す（2026-10-23） |
+| — | `funda_score` | ほかの書き手あり<br>`docs/value-monitor/tanuki_valuation/data/AAPL/latest.json`<br>`docs/value-monitor/tanuki_valuation/data/ABBV/latest.json` | 404・583 | 残す（2026-10-23） |
+| — | `intrinsic_value_per_share` | ほかの書き手あり<br>`docs/value-monitor/tanuki_valuation/data/AAPL/latest.json`<br>`docs/value-monitor/tanuki_valuation/data/ABBV/latest.json` | 383・384 | 残す（2026-10-23） |
 | — | `key` | ほかの書き手あり<br>`docs/market-monitor/market-pulse/data/latest.json`<br>`docs/value-monitor/tanuki_valuation/data/AAPL/latest.json` | 200 | 残す（2026-10-23） |
-| 陶酔期 | `label` | ほかの書き手あり<br>`docs/market-monitor/market-pulse/data/latest.json`<br>`docs/value-monitor/tanuki_valuation/data/AAPL/latest.json` | 505・585・594・594 | 残す（2026-10-23） |
-| — | `last_updated` | この段階の書き手あり<br>`docs/portfolio/data/portfolio.json` | 290・290 | 残す（2026-10-23） |
-| メモ | `memo` | この段階の書き手あり<br>`docs/portfolio/data/portfolio.json` | 314・314・506・506 | 残す（2026-10-23） |
-| — | `monthly` | ほかの書き手あり<br>`docs/value-monitor/hypecore/data/AAPL_poc.json`<br>`docs/value-monitor/hypecore/data/ABBV_poc.json` | 364・364・560・560 | 残す（2026-10-23） |
-| — | `name` | ほかの書き手あり<br>`docs/market-monitor/market-pulse/data/latest.json`<br>`docs/portfolio/tail/data/mda/ADBE/latest.json` | 412・474 | 残す（2026-10-23） |
-| — | `positions` | この段階の書き手あり<br>`docs/portfolio/data/history.json`<br>`docs/portfolio/data/portfolio.json` | 306・405・406 | 残す（2026-10-23） |
-| — | `scenario_valuations` | ほかの書き手あり<br>`docs/value-monitor/tanuki_valuation/data/AAPL/latest.json`<br>`docs/value-monitor/tanuki_valuation/data/ABBV/latest.json` | 366 | 残す（2026-10-23） |
-| — | `shares` | この段階の書き手あり<br>`docs/portfolio/data/history.json`<br>`docs/portfolio/data/portfolio.json` | 308・405・408 | 残す（2026-10-23） |
-| — | `snapshots` | この段階の書き手あり<br>`docs/portfolio/data/history.json` | 280・770 | 残す（2026-10-23） |
-| — | `stage_label` | ほかの書き手あり<br>`docs/value-monitor/hypecore/data/AAPL_poc.json`<br>`docs/value-monitor/hypecore/data/ABBV_poc.json` | 369・561・593 | 残す（2026-10-23） |
-| — | `status` | ほかの書き手あり<br>`docs/market-monitor/market-pulse/data/latest.json`<br>`docs/value-monitor/tanuki_valuation/data/AAPL/latest.json` | 275・277・278 | 残す（2026-10-23） |
-| — | `substage_label` | ほかの書き手あり<br>`docs/value-monitor/hypecore/data/AAPL_poc.json`<br>`docs/value-monitor/hypecore/data/ABBV_poc.json` | 370 | 残す（2026-10-23） |
-| — | `tanuki_score` | ほかの書き手あり<br>`docs/market-monitor/market-pulse/data/latest.json`<br>`docs/value-monitor/tanuki_valuation/data/AAPL/latest.json` | 386・558 | 残す（2026-10-23） |
-| 仕込みゾーン候補（TANUKI SCORE BUY判定 × 早期フェーズ・未保有 | `ticker` | ほかの書き手あり<br>`docs/market-monitor/market-pulse/data/latest.json`<br>`docs/portfolio/tail/data/ctrl/ADBE/latest.json` | 493・493・648・649 | 残す（2026-10-23） |
-| — | `tickers` | ほかの書き手あり<br>`docs/market-monitor/market-pulse/data/latest.json`<br>`docs/value-monitor/hypecore/data/tickers.json` | 277 | 残す（2026-10-23） |
-| — | `timing_score` | ほかの書き手あり<br>`docs/value-monitor/tanuki_valuation/data/AAPL/latest.json`<br>`docs/value-monitor/tanuki_valuation/data/ABBV/latest.json` | 388・567 | 残す（2026-10-23） |
-| — | `total_assets_jpy` | この段階の書き手あり<br>`docs/portfolio/data/history.json` | 781 | 残す（2026-10-23） |
-| — | `total_assets_usd` | この段階の書き手あり<br>`docs/portfolio/data/history.json` | 780 | 残す（2026-10-23） |
-| — | `total_pnl_usd` | この段階の書き手あり<br>`docs/portfolio/data/history.json` | 782 | 残す（2026-10-23） |
-| — | `upside_percent` | ほかの書き手あり<br>`docs/value-monitor/tanuki_valuation/data/AAPL/latest.json`<br>`docs/value-monitor/tanuki_valuation/data/ABBV/latest.json` | 368・565 | 残す（2026-10-23） |
-| — | `usdjpy` | この段階の書き手あり<br>`docs/portfolio/data/history.json` | 281・281 | 残す（2026-10-23） |
-| — | `value` | この段階の書き手あり<br>`docs/portfolio/data/history.json` | 184・275・277・278 | 残す（2026-10-23） |
+| 陶酔期 | `label` | ほかの書き手あり<br>`docs/market-monitor/market-pulse/data/latest.json`<br>`docs/value-monitor/tanuki_valuation/data/AAPL/latest.json` | 522・602・611・611 | 残す（2026-10-23） |
+| — | `last_updated` | この段階の書き手あり<br>`docs/portfolio/data/portfolio.json` | 307・307 | 残す（2026-10-23） |
+| メモ | `memo` | この段階の書き手あり<br>`docs/portfolio/data/portfolio.json` | 331・331・523・523 | 残す（2026-10-23） |
+| — | `mode` | この段階の書き手あり<br>`docs/portfolio/data/history.json` | 266 | 残す（2026-10-23） |
+| — | `monthly` | ほかの書き手あり<br>`docs/value-monitor/hypecore/data/AAPL_poc.json`<br>`docs/value-monitor/hypecore/data/ABBV_poc.json` | 381・381・577・577 | 残す（2026-10-23） |
+| — | `name` | ほかの書き手あり<br>`docs/market-monitor/market-pulse/data/latest.json`<br>`docs/portfolio/tail/data/mda/ADBE/latest.json` | 429・491 | 残す（2026-10-23） |
+| — | `positions` | この段階の書き手あり<br>`docs/portfolio/data/history.json`<br>`docs/portfolio/data/portfolio.json` | 323・422・423 | 残す（2026-10-23） |
+| 株価の日付: 不明（取得できず） | `price_date` | この段階の書き手あり<br>`docs/portfolio/data/history.json` | 258・259 | 残す（2026-10-23） |
+| 株価が取れない銘柄: | `price_missing` | この段階の書き手あり<br>`docs/portfolio/data/history.json` | 261・261 | 残す（2026-10-23） |
+| — | `scenario_valuations` | ほかの書き手あり<br>`docs/value-monitor/tanuki_valuation/data/AAPL/latest.json`<br>`docs/value-monitor/tanuki_valuation/data/ABBV/latest.json` | 383 | 残す（2026-10-23） |
+| — | `shares` | この段階の書き手あり<br>`docs/portfolio/data/history.json`<br>`docs/portfolio/data/portfolio.json` | 325・422・425 | 残す（2026-10-23） |
+| — | `snapshots` | この段階の書き手あり<br>`docs/portfolio/data/history.json` | 296・787 | 残す（2026-10-23） |
+| — | `stage_label` | ほかの書き手あり<br>`docs/value-monitor/hypecore/data/AAPL_poc.json`<br>`docs/value-monitor/hypecore/data/ABBV_poc.json` | 386・578・610 | 残す（2026-10-23） |
+| 株価: | `stale_days` | この段階の書き手あり<br>`docs/portfolio/data/history.json` | 259・259 | 残す（2026-10-23） |
+| — | `status` | この段階の書き手あり<br>`docs/portfolio/data/history.json` | 291・293・294 | 残す（2026-10-23） |
+| — | `substage_label` | ほかの書き手あり<br>`docs/value-monitor/hypecore/data/AAPL_poc.json`<br>`docs/value-monitor/hypecore/data/ABBV_poc.json` | 387 | 残す（2026-10-23） |
+| — | `tanuki_score` | ほかの書き手あり<br>`docs/market-monitor/market-pulse/data/latest.json`<br>`docs/value-monitor/tanuki_valuation/data/AAPL/latest.json` | 403・575 | 残す（2026-10-23） |
+| 仕込みゾーン候補（TANUKI SCORE BUY判定 × 早期フェーズ・未保有 | `ticker` | ほかの書き手あり<br>`docs/market-monitor/market-pulse/data/latest.json`<br>`docs/portfolio/tail/data/ctrl/ADBE/latest.json` | 510・510・665・666 | 残す（2026-10-23） |
+| — | `tickers` | この段階の書き手あり<br>`docs/portfolio/data/history.json` | 293 | 残す（2026-10-23） |
+| — | `timing_score` | ほかの書き手あり<br>`docs/value-monitor/tanuki_valuation/data/AAPL/latest.json`<br>`docs/value-monitor/tanuki_valuation/data/ABBV/latest.json` | 405・584 | 残す（2026-10-23） |
+| — | `upside_percent` | ほかの書き手あり<br>`docs/value-monitor/tanuki_valuation/data/AAPL/latest.json`<br>`docs/value-monitor/tanuki_valuation/data/ABBV/latest.json` | 385・582 | 残す（2026-10-23） |
+| — | `usdjpy` | この段階の書き手あり<br>`docs/portfolio/data/history.json` | 297・297 | 残す（2026-10-23） |
+| ドル円: | `usdjpy_date` | この段階の書き手あり<br>`docs/portfolio/data/history.json` | 260・260 | 残す（2026-10-23） |
+| — | `value` | この段階の書き手あり<br>`docs/portfolio/data/history.json` | 184・291・293・294 | 残す（2026-10-23） |
 
 ## 画面の区画
 
@@ -139,9 +145,9 @@ HTMLの`<!-- 見出し -->`の行で区切った区画ごとに、画面が読�
 
 | 区画 | 元のキー（書き手の有無） | 投資判断に使っているか |
 |---|---|---|
-| ── Auth screen ── | `key`（ほかの書き手あり）<br>`value`（この段階の書き手あり） |  |
-| ── Main content ── | `all`（ほかの書き手あり）<br>`avg_cost`（この段階の書き手あり）<br>`base`（ほかの書き手あり）<br>`brokers`（この段階の書き手あり）<br>`cash`（この段階の書き手あり）<br>`components`（ほかの書き手あり）<br>`count`（ほかの書き手あり）<br>`current_price`（ほかの書き手あり）<br>`funda_score`（ほかの書き手あり）<br>`intrinsic_value_per_share`（ほかの書き手あり）<br>`label`（ほかの書き手あり）<br>`last_updated`（この段階の書き手あり）<br>`memo`（この段階の書き手あり）<br>`monthly`（ほかの書き手あり）<br>`name`（ほかの書き手あり）<br>`positions`（この段階の書き手あり）<br>`scenario_valuations`（ほかの書き手あり）<br>`shares`（この段階の書き手あり）<br>`snapshots`（この段階の書き手あり）<br>`stage_label`（ほかの書き手あり）<br>`status`（ほかの書き手あり）<br>`substage_label`（ほかの書き手あり）<br>`tanuki_score`（ほかの書き手あり）<br>`ticker`（ほかの書き手あり）<br>`tickers`（ほかの書き手あり）<br>`timing_score`（ほかの書き手あり）<br>`upside_percent`（ほかの書き手あり）<br>`usdjpy`（この段階の書き手あり）<br>`value`（この段階の書き手あり） |  |
-| （JSで作る要素 #history-plotly） | `date`（この段階の書き手あり）<br>`snapshots`（この段階の書き手あり）<br>`total_assets_jpy`（この段階の書き手あり）<br>`total_assets_usd`（この段階の書き手あり）<br>`total_pnl_usd`（この段階の書き手あり） |  |
+| ── Auth screen ── | `from`（この段階の書き手あり）<br>`key`（ほかの書き手あり）<br>`value`（この段階の書き手あり） |  |
+| ── Main content ── | `all`（ほかの書き手あり）<br>`at`（この段階の書き手あり）<br>`avg_cost`（この段階の書き手あり）<br>`base`（ほかの書き手あり）<br>`brokers`（この段階の書き手あり）<br>`cash`（この段階の書き手あり）<br>`components`（ほかの書き手あり）<br>`count`（この段階の書き手あり）<br>`current_price`（この段階の書き手あり）<br>`entries`（この段階の書き手あり）<br>`funda_score`（ほかの書き手あり）<br>`intrinsic_value_per_share`（ほかの書き手あり）<br>`label`（ほかの書き手あり）<br>`last_updated`（この段階の書き手あり）<br>`memo`（この段階の書き手あり）<br>`mode`（この段階の書き手あり）<br>`monthly`（ほかの書き手あり）<br>`name`（ほかの書き手あり）<br>`positions`（この段階の書き手あり）<br>`price_date`（この段階の書き手あり）<br>`price_missing`（この段階の書き手あり）<br>`scenario_valuations`（ほかの書き手あり）<br>`shares`（この段階の書き手あり）<br>`snapshots`（この段階の書き手あり）<br>`stage_label`（ほかの書き手あり）<br>`stale_days`（この段階の書き手あり）<br>`status`（この段階の書き手あり）<br>`substage_label`（ほかの書き手あり）<br>`tanuki_score`（ほかの書き手あり）<br>`ticker`（ほかの書き手あり）<br>`tickers`（この段階の書き手あり）<br>`timing_score`（ほかの書き手あり）<br>`upside_percent`（ほかの書き手あり）<br>`usdjpy`（この段階の書き手あり）<br>`usdjpy_date`（この段階の書き手あり）<br>`value`（この段階の書き手あり） |  |
+| （JSで作る要素 #history-plotly） | `date`（この段階の書き手あり）<br>`snapshots`（この段階の書き手あり） |  |
 
 ## FINDINGS 2026-10-15 の読み手0件の6種（F3）
 
@@ -149,7 +155,7 @@ HTMLの`<!-- 見出し -->`の行で区切った区画ごとに、画面が読�
 |---|---|---|---|
 | `spac_shell_detection_log` | いいえ（後の段階） | — | — |
 | `share_unit_fix_log` | いいえ（後の段階） | — | — |
-| `low_base_effect` | いいえ（後の段階） | — | `src/value/hypecore/hypecore.py:1074`<br>`src/value/hypecore/hypecore.py:1119` |
+| `low_base_effect` | いいえ（後の段階） | — | `src/value/hypecore/hypecore.py:1090`<br>`src/value/hypecore/hypecore.py:1135` |
 | `fields_missing` | いいえ（後の段階） | — | — |
 | `maturity_monitor` | いいえ（後の段階） | — | `src/value/adjusted_eps_analyzer/pipeline.py:21` |
 | `market_data_violations_log` | いいえ（後の段階） | — | — |
@@ -160,9 +166,8 @@ HTMLの`<!-- 見出し -->`の行で区切った区画ごとに、画面が読�
 
 | 規則 | ファイル数 | 場所 | Portfolioを含む |
 |---|---|---|---|
-| TTM（直近4四半期の合計）の作り方 | 3 | `common/sec_data/ttm_calculator.py:242`<br>`src/value/adjusted_eps_analyzer/pipeline.py:402`<br>`src/value/hypecore/hypecore.py:293` | いいえ |
 
-1か所だけのもの: Q4の逆算（年次−Q1〜Q3）（1）・同じ期の値が複数あるときの選び方（提出日が最新のもの）（1）・データの古さ・遅れの判定（期末からの日数が上限を超えたか）（1）・期の名前（四半期のラベル）の付け方（1）・理論株価の割安・割高の判定のしきい値（upsideの比較）（1）・成長率の上限・下限（1）・β・WACCの作り方（表・範囲・決め方・式の定義）（1）・FCFの平均の取り方（採用した系列の平均）（1）・EPSの分母の株式数（期間の利益＝期間の加重平均の株式数〈最大EPSはEPS ANALYZERのTTMの値、無ければ今の株式数〉・1株あたりの理論株価・時価総額＝今の完全希薄化後の株式数）（1）
+1か所だけのもの: Q4の逆算（年次−Q1〜Q3）（1）・同じ期の値が複数あるときの選び方（提出日が最新のもの）（1）・データの古さ・遅れの判定（期末からの日数が上限を超えたか）（1）・TTM（直近4四半期の合計）の作り方（1）・前年同期の探し方（期末の差で探す。行の位置で4つ前を取らない）（1）・期の名前（四半期のラベル）の付け方（1）・理論株価の割安・割高の判定のしきい値（upsideの比較）（1）・成長率の上限・下限（1）・β・WACCの作り方（表・範囲・決め方・式の定義）（1）・FCFの平均の取り方（採用した系列の平均）（1）・EPSの分母の株式数（期間の利益＝期間の加重平均の株式数〈最大EPSはEPS ANALYZERのTTMの値、無ければ今の株式数〉・1株あたりの理論株価・時価総額＝今の完全希薄化後の株式数）（1）
 
 ## 本番外のコード（src/portfolio）
 
@@ -170,11 +175,11 @@ HTMLの`<!-- 見出し -->`の行で区切った区画ごとに、画面が読�
 
 候補: 段階のフォルダの.pyのうち、ワークフロー・ほかのコード・同じフォルダのどれからも呼ばれないもの（名前を挙げた候補は無い）
 
-候補は0件。見たファイル（1ファイル・144行）はどれも、ワークフロー・ほかのコード・同じフォルダのどれかから呼ばれる:
+### `src/portfolio`（1ファイル・104行）
 
-| ファイル | 行数 | ワークフロー | ほかのコード | 同じフォルダ | テスト |
-|---|---|---|---|---|---|
-| `snapshot.py` | 144 | `.github/workflows/TANUKI_Score_Update.yml` | — | — | 2件 |
+| ファイル | 行数 | ワークフロー | ほかのコード | 同じフォルダ | テスト | 残す／消す／移す |
+|---|---|---|---|---|---|---|
+| `backfill_history_prices.py` | 104 | — | — | — | `tests/test_portfolio_price_source.py` | 残す（2026-10-23） |
 
 ## 止める条件の内訳
 

@@ -2820,19 +2820,22 @@ Layer3の保持期間（[[LAYER3-RETENTION-PERIOD-1]]）・日足の履歴（[[M
 
 ---
 
-### [MACROPULSE-INDICATOR-BACKTEST-1] MACRO PULSE の指標ごとのバックテスト（どの指標が景気後退・株価の動きを先に示したか）
+### [MACROPULSE-INDICATOR-BACKTEST-1] MACRO PULSE の指標ごとのバックテスト（指標の特異値と、その後の景気後退・株価暴落の関連）
 **型・処置:** 新機能（登録のみ。実装しない）
 **優先度:** 中
 **分類:** MACRO PULSE / `src/market/macro_pulse/`・`common/macro_data/`
 **登録日:** 2026-12-11
-**発見:** Koichi の希望（プロジェクト文書 `claude/2026-12-10-duplicate-rules-epic-closed-note.md` の末尾。**この環境では原文を読めなかったため、下は関連する既存の記述〈MACRO-PULSE-THRESHOLD-PERCENTILE-1・MACROPULSE-RECESSION-SCORE-STEPS-1〉からの要約。原文と突き合わせて直す**）
+**発見:** Koichi の希望（2026-12-11。原文は下。Koichi が示した文面に直した〔2026-12-11〕）
 **着手条件:** 順番（FEATURE_WISHLIST_2026-12.md「決めた順番」）の 2 の先頭。他の MACRO PULSE の項目より先
 
-#### 内容（要約。原文と要照合）
-- MACRO PULSE の指標（HY・Claims・Permits・Michigan・イールドカーブ・FRB の局面など）ごとに、過去のデータで「その指標が動いたあと、景気後退・株価の下落がどれだけ先に・どれだけの確かさで来たか」を測る
-- 結果を、景気後退リスクのスコアの段の境目・重み（MACROPULSE-RECESSION-SCORE-STEPS-1）と、局面の判定（MACROPULSE-DATA-LAG-AND-REGIME-DRIFT-1）の根拠にする。指標の入れ替え・除外の判断材料にもする
-- 過去のデータの取り込みの範囲は MARKETDATA-DAILY-HISTORY-POLICY-1・`common/macro_data` の FRED の履歴の範囲に従う（足りなければ範囲を決める）
-- 関連: [[MACRO-PULSE-THRESHOLD-PERCENTILE-1]]（BACKLOG_DONE。過去10年のパーセンタイルで段の境目を決める案は試算で不採用）・[[MACROPULSE-RECESSION-SCORE-STEPS-1]]・[[BANK-ACL-MACRO-SIGNAL-1]]
+#### 内容（Koichi の原文）
+MACRO PULSE の採用指標ごとに、指標単独で特異値を示した時点と、その後の景気後退入り・株価暴落の時期との関連をバックテストして表示したい（Koichi、2026-12-11）。
+
+設計のときに決めること: 特異値の定義（しきい値を越えた時点か、過去分布での外れか）、景気後退の日付（NBER）、暴落の定義（下落率と期間）、見る先の期間、当たり・空振り・見逃しの数と先行期間の分布の出し方、データが取れる期間が指標ごとに違うことの扱い。
+
+MACRO PULSE を景気後退の予測に特化させる方針（2026-11-22）と同じ方向なので、その整理と組で考える。
+
+- 関連: [[MACRO-PULSE-THRESHOLD-PERCENTILE-1]]（BACKLOG_DONE）・[[MACROPULSE-RECESSION-SCORE-STEPS-1]]・[[MACROPULSE-DATA-LAG-AND-REGIME-DRIFT-1]]・[[BANK-ACL-MACRO-SIGNAL-1]]
 
 #### 投資判断への影響
 あり（MACRO PULSE の景気後退リスクの根拠になる）

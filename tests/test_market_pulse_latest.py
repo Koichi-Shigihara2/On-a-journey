@@ -84,7 +84,7 @@ def test_pipeline_live_fg_reads_latest_json(tmp_path):
 
 def test_readers_do_not_read_the_history_for_the_latest_entry():
     """最新だけを読む所が market_data.json（履歴）を読み直していない（latest.json か共通の load_latest を使う）"""
-    for rel, must in (("src/portfolio/snapshot.py", "load_latest"), ("src/value/tanuki_valuation/pipeline.py", "load_latest"),
+    for rel, must in (("src/value/tanuki_valuation/pipeline.py", "load_latest"),
                       ("browser_checks/check_dependency_map.py", "load_latest")):
         src = (ROOT / rel).read_text(encoding="utf-8")
         assert must in src, rel
