@@ -139,3 +139,9 @@ def test_weekly_workflow_runs_shallow_screen_with_continue_on_error():
     assert "continue-on-error: true" in step and "SEC_USER_AGENT_EMAIL" in step
     assert y.index("Rebuild multiples") < y.index("Shallow screen") < y.index("Commit and push changes")
     assert "docs/value-monitor/universe_screen/data/" in y
+
+
+def test_committed_summary_has_no_deep_ticker():
+    """登録で深い段に入った銘柄は、浅い段の要約から外れている（次の Weekly で作り直されるまでの間も）"""
+    s = json.loads((ROOT / "docs/value-monitor/universe_screen/data/shallow_summary.json").read_text(encoding="utf-8"))
+    assert not ({r["ticker"] for r in s["rows"]} & ss.deep_tickers())

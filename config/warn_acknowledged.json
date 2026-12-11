@@ -296,6 +296,11 @@
     },
  {"check": "WARN-59", "ticker": "LOAR", "acknowledged_date": "2026-10-10", "comment": "annual_2023・quarterly_2024Q1のshares=204は上場（2024年4月）前の株数（LOAR Holdingsの上場前の発行済株式）で、単位誤りではない。上場後の千株単位の申告はfact_overrides.jsonの\"share_unit\"で×1000補正済み（[[LAYER2-SHARES-UNIT-THOUSANDS-1]]）。"},
  {"check": "WARN-59", "ticker": "SOUN", "acknowledged_date": "2026-10-10", "comment": "quarterly_2022Q1のshares_basic=4,161,000はSPAC合併（2022年4月）前の株数で、単位誤りではない（[[LAYER2-SHARES-UNIT-THOUSANDS-1]]の調査で確認）。"},
- {"check": "WARN-45", "ticker": "APP", "match": "2024(5M)→2025(0M)", "acknowledged_date": "2026-11-04", "comment": "2023〜2025年の10-KのCF計算書にCapExの行が無く、cf_linesの規則で0（FCF-DEFINITION-SINGLE-SOURCE-1 段5b、2026-11-04）"}
+ {"check": "WARN-45", "ticker": "APP", "match": "2024(5M)→2025(0M)", "acknowledged_date": "2026-11-04", "comment": "2023〜2025年の10-KのCF計算書にCapExの行が無く、cf_linesの規則で0（FCF-DEFINITION-SINGLE-SOURCE-1 段5b、2026-11-04）"},
+ {"check": "WARN-21", "ticker": "MU", "acknowledged_date": "2026-12-11", "comment": "Revenue段差型急変。FY2026 10-K で売上 133,188百万ドル（前年 37,378）を確認。メモリの価格主導の急上昇で、タグ誤りなし。"},
+ {"check": "WARN-44", "ticker": "MU", "acknowledged_date": "2026-12-11", "comment": "売上総利益段差型急変。FY2023 の粗利益 −1,416百万ドル（赤字）・FY2026 の 107,504百万ドルは10-Kの値。メモリの循環で、タグ誤りなし。"},
+ {"check": "WARN-21", "ticker": "SMCI", "acknowledged_date": "2026-12-11", "comment": "Revenue段差型急変。FY2023 7,123→FY2024 14,989百万ドルは10-Kの値（AIサーバーの急成長）。タグ誤りなし。"},
+ {"check": "WARN-50", "ticker": "SMCI", "acknowledged_date": "2026-12-11", "comment": "IV過大の疑い。単一セグメント（LLY型）で成長率は直近の実績の伸びから出る（43%）。理論株価 $141.9 は株価 $22.4 の6.3倍だが、モデルの出力で、データの誤りではない。"},
+ {"check": "WARN-21", "ticker": "CRDO", "acknowledged_date": "2026-12-11", "comment": "Revenue段差型急変。FY2025 437→FY2026 1,335百万ドルは10-Kの値（AIデータセンター向けの急成長）。タグ誤りなし。"}
 ]
 }

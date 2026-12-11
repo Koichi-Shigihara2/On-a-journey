@@ -1,7 +1,7 @@
 {
  "_schema_version": "1.0",
  "_description": "業種のマスター（common/sector_master.py が機械で作る。手で書かない）。主は yfinance の sector・industry、SIC・社名は控え。区分と写像は本モジュールの定数（業種の名前の規則）で決める。読み手は [[SECTOR-MASTER-ADOPT-1]] で寄せる",
- "generated_at": "2026-12-10T22:56:55+00:00",
+ "generated_at": "2026-12-11T09:57:09+00:00",
  "tickers": {
   "AAPL": {
    "sector": "Technology",
@@ -138,6 +138,23 @@
    "eps_category": "一般消費財 / 製造 / EV",
    "damodaran_industry": "Retail (General)",
    "etf": "XLY"
+  },
+  "ANET": {
+   "sector": "Technology",
+   "industry": "Computer Hardware",
+   "sic": 3576,
+   "sic_description": "Computer Communications Equipment",
+   "entity_name": "Arista Networks, Inc.",
+   "cyclical": false,
+   "mega_tech": false,
+   "financial": {
+    "value": false,
+    "basis": "sector+sic"
+   },
+   "unclassified": null,
+   "eps_category": "Technology",
+   "damodaran_industry": "Computers/Peripherals",
+   "etf": "XLK"
   },
   "APP": {
    "sector": "Communication Services",
@@ -410,6 +427,23 @@
    "eps_category": "一般消費財 / 製造 / EV",
    "damodaran_industry": "Business & Consumer Services",
    "etf": "XLI"
+  },
+  "CRDO": {
+   "sector": "Technology",
+   "industry": "Semiconductors",
+   "sic": 3674,
+   "sic_description": "Semiconductors & Related Devices",
+   "entity_name": "Credo Technology Group Holding Ltd",
+   "cyclical": false,
+   "mega_tech": false,
+   "financial": {
+    "value": false,
+    "basis": "sector+sic"
+   },
+   "unclassified": null,
+   "eps_category": "Technology",
+   "damodaran_industry": "Semiconductor",
+   "etf": "XLK"
   },
   "CRM": {
    "sector": "Technology",
@@ -1040,6 +1074,23 @@
    "damodaran_industry": "Software (System & Application)",
    "etf": "XLK"
   },
+  "MU": {
+   "sector": "Technology",
+   "industry": "Semiconductors",
+   "sic": 3674,
+   "sic_description": "Semiconductors & Related Devices",
+   "entity_name": "MICRON TECHNOLOGY INC",
+   "cyclical": false,
+   "mega_tech": false,
+   "financial": {
+    "value": false,
+    "basis": "sector+sic"
+   },
+   "unclassified": null,
+   "eps_category": "Technology",
+   "damodaran_industry": "Semiconductor",
+   "etf": "XLK"
+  },
   "NET": {
    "sector": "Technology",
    "industry": "Software - Infrastructure",
@@ -1108,6 +1159,23 @@
    "damodaran_industry": "Telecom. Equipment",
    "etf": "XLK"
   },
+  "ORCL": {
+   "sector": "Technology",
+   "industry": "Software - Infrastructure",
+   "sic": 7372,
+   "sic_description": "Services-Prepackaged Software",
+   "entity_name": "ORACLE CORP",
+   "cyclical": false,
+   "mega_tech": false,
+   "financial": {
+    "value": false,
+    "basis": "sector+sic"
+   },
+   "unclassified": null,
+   "eps_category": "Technology",
+   "damodaran_industry": "Software (System & Application)",
+   "etf": "XLK"
+  },
   "PAYS": {
    "sector": "Technology",
    "industry": "Software - Infrastructure",
@@ -1141,6 +1209,23 @@
    "eps_category": "Technology",
    "damodaran_industry": "Software (System & Application)",
    "etf": "XLK"
+  },
+  "PWR": {
+   "sector": "Industrials",
+   "industry": "Engineering & Construction",
+   "sic": 1731,
+   "sic_description": "Electrical Work",
+   "entity_name": "QUANTA SERVICES, INC.",
+   "cyclical": false,
+   "mega_tech": false,
+   "financial": {
+    "value": false,
+    "basis": "sector+sic"
+   },
+   "unclassified": null,
+   "eps_category": "一般消費財 / 製造 / EV",
+   "damodaran_industry": null,
+   "etf": "XLI"
   },
   "RBRK": {
    "sector": "Technology",
@@ -1242,6 +1327,23 @@
    "unclassified": null,
    "eps_category": "Technology",
    "damodaran_industry": "Semiconductor",
+   "etf": "XLK"
+  },
+  "SMCI": {
+   "sector": "Technology",
+   "industry": "Computer Hardware",
+   "sic": 3571,
+   "sic_description": "Electronic Computers",
+   "entity_name": "Super Micro Computer, Inc.",
+   "cyclical": false,
+   "mega_tech": false,
+   "financial": {
+    "value": false,
+    "basis": "sector+sic"
+   },
+   "unclassified": null,
+   "eps_category": "Technology",
+   "damodaran_industry": "Computers/Peripherals",
    "etf": "XLK"
   },
   "SNPS": {
