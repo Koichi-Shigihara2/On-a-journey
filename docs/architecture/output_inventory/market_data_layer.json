@@ -799,7 +799,7 @@
     },
     {
      "key": "estimates",
-     "reader_files": 5
+     "reader_files": 6
     },
     {
      "key": "ev_to_ebitda",
@@ -807,7 +807,7 @@
     },
     {
      "key": "fetched_at",
-     "reader_files": 11
+     "reader_files": 12
     },
     {
      "key": "forward_eps",
@@ -918,6 +918,14 @@
     {
      "file": "common/earnings_pending.py",
      "line": 117,
+     "func": "build",
+     "how": "保存済みファイル",
+     "via": "common/market_data/reader.py::get_attributes",
+     "type": "Python"
+    },
+    {
+     "file": "common/eps_revision_mark.py",
+     "line": 45,
      "func": "build",
      "how": "保存済みファイル",
      "via": "common/market_data/reader.py::get_attributes",
@@ -1125,7 +1133,7 @@
     },
     {
      "file": "src/universe/fear_regime.py",
-     "line": 157,
+     "line": 143,
      "func": "deep_candidates",
      "how": "保存済みファイル",
      "via": "src/universe/fear_regime.py::_jl",
@@ -1133,7 +1141,7 @@
     },
     {
      "file": "src/universe/fear_regime.py",
-     "line": 188,
+     "line": 174,
      "func": "shallow_candidates",
      "how": "保存済みファイル",
      "via": "src/universe/fear_regime.py::_jl",
@@ -1141,7 +1149,7 @@
     },
     {
      "file": "src/universe/fear_regime.py",
-     "line": 250,
+     "line": 236,
      "func": "build",
      "how": "保存済みファイル",
      "via": "src/universe/fear_regime.py::deep_candidates",
@@ -1149,7 +1157,7 @@
     },
     {
      "file": "src/universe/fear_regime.py",
-     "line": 252,
+     "line": 238,
      "func": "build",
      "how": "保存済みファイル",
      "via": "src/universe/fear_regime.py::shallow_candidates",
@@ -1157,7 +1165,7 @@
     },
     {
      "file": "src/universe/fear_regime.py",
-     "line": 262,
+     "line": 248,
      "func": "main",
      "how": "保存済みファイル",
      "via": "src/universe/fear_regime.py::deep_candidates",
@@ -1165,7 +1173,7 @@
     },
     {
      "file": "src/universe/fear_regime.py",
-     "line": 276,
+     "line": 262,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "src/universe/fear_regime.py::deep_candidates",
@@ -1389,7 +1397,15 @@
     },
     {
      "file": "src/value/tanuki_valuation/pipeline.py",
-     "line": 3462,
+     "line": 1250,
+     "func": "TanukiValuationPipeline._save_result",
+     "how": "保存済みファイル",
+     "via": "common/market_data/reader.py::get_attributes",
+     "type": "Python"
+    },
+    {
+     "file": "src/value/tanuki_valuation/pipeline.py",
+     "line": 3468,
      "func": "TanukiValuationPipeline._load_extra_data",
      "how": "保存済みファイル",
      "via": "common/market_data/reader.py::get_attributes",
@@ -1397,7 +1413,7 @@
     },
     {
      "file": "src/value/tanuki_valuation/pipeline.py",
-     "line": 3485,
+     "line": 3491,
      "func": "TanukiValuationPipeline._load_extra_data",
      "how": "保存済みファイル",
      "via": "common/market_data/reader.py::get_attributes",
@@ -1405,7 +1421,7 @@
     },
     {
      "file": "src/value/tanuki_valuation/pipeline.py",
-     "line": 4046,
+     "line": 4052,
      "func": "TanukiValuationPipeline.run_single",
      "how": "保存済みファイル",
      "via": "common/market_data/reader.py::get_attributes",
@@ -2385,7 +2401,7 @@
     "理論株価・判定（TANUKI VALUATION）",
     "HypeCore（TANUKI のtiming・判定の入力）"
    ],
-   "reader_count": 20,
+   "reader_count": 21,
    "reader_count_test": 20,
    "reader_count_compute": 0,
    "group": "2件以上",
@@ -3510,7 +3526,7 @@
     },
     {
      "file": "src/universe/fear_regime.py",
-     "line": 202,
+     "line": 188,
      "func": "_price_on_or_before",
      "how": "保存済みファイル",
      "via": "grep",
@@ -3518,7 +3534,7 @@
     },
     {
      "file": "src/universe/fear_regime.py",
-     "line": 205,
+     "line": 191,
      "func": "_price_on_or_before",
      "how": "保存済みファイル",
      "via": "src/universe/fear_regime.py::_jl",
@@ -6073,6 +6089,7 @@
     "browser_checks/check_dependency_map.py",
     "browser_checks/market_pulse_elements.py",
     "common/earnings_pending.py",
+    "common/eps_revision_mark.py",
     "common/guidance_gap.py",
     "common/sec_data/audit.py",
     "scripts/analysis/market_pulse_redesign.py",

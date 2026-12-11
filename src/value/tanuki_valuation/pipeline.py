@@ -1244,6 +1244,12 @@ class TanukiValuationPipeline:
             extra["guidance_gap"] = _build_guidance_gap(ticker, _gg_rate)
         except Exception as _e_gg:
             print(f"   [{ticker}] 成長率と予想の差の計算エラー: {_e_gg}")
+        # EPS 予想の改定の印（[[EPS-REVISION-OUTLOOK-MARK-1]]。表示だけ。判定は common/eps_revision_mark.py の1か所）
+        try:
+            from common.eps_revision_mark import build as _build_eps_mark
+            extra["eps_revision_mark"] = _build_eps_mark(ticker)
+        except Exception as _e_em:
+            print(f"   [{ticker}] EPS 改定の印の計算エラー: {_e_em}")
         # 上昇余地の横に出す値（[[TANUKI-UPSIDE-MAGNITUDE-INFLATED-1]] 6-2・6-1。表示だけ。計算は common/reverse_growth.py・common/handset_growth.py の1か所）
         try:
             from common.reverse_growth import context as _rg_context

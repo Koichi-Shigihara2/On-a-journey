@@ -1098,6 +1098,15 @@ function render(d) {
       <div id="guidance-gap-row" style="margin-bottom:16px;padding:8px 16px;border:1px dashed rgba(148,163,184,0.35);border-radius:8px;font-size:12px;color:var(--text-dim,#94a3b8)">
         📐 成長率と予想の差は空欄（${d.guidance_gap.reason || '予想が取れていない'}）
       </div>`) : ''}
+      ${d.eps_revision_mark !== undefined ? (d.eps_revision_mark ? `
+      <div id="eps-revision-row" style="margin-bottom:16px;padding:8px 16px;border:1px solid ${d.eps_revision_mark.marked ? 'rgba(244,63,94,0.5)' : 'rgba(148,163,184,0.35)'};border-radius:8px;font-size:13px;line-height:1.6">
+        📉 <strong>EPS 予想の改定（当四半期）:</strong>
+        ${d.eps_revision_mark.marked ? '<span style="color:#f43f5e;font-weight:700">見通し悪化の印</span>' : '<span style="color:var(--text-dim,#94a3b8)">印なし</span>'}
+        <span style="font-size:12px;color:var(--text-dim,#94a3b8)">（予想 EPS 30日 ${d.eps_revision_mark.eps_change_pct > 0 ? '+' : ''}${d.eps_revision_mark.eps_change_pct}%・改定 上方${d.eps_revision_mark.up_30d}件／下方${d.eps_revision_mark.down_30d}件。見通しの悪化の確認で、予測ではない。理論株価・判定は変えない）</span>
+      </div>` : `
+      <div id="eps-revision-row" style="margin-bottom:16px;padding:8px 16px;border:1px dashed rgba(148,163,184,0.35);border-radius:8px;font-size:12px;color:var(--text-dim,#94a3b8)">
+        📉 EPS 予想の改定は確認できない（予想の記録が無い）
+      </div>`) : ''}
       ${d.handset_growth_age && (d.handset_growth_age.status === 'stale' || d.handset_growth_age.status === 'unknown') ? `
       <div id="handset-age-banner" style="margin-bottom:16px;padding:12px 16px;background:rgba(251,191,36,0.08);border:1px solid rgba(251,191,36,0.4);border-radius:8px;font-size:13px;color:var(--yellow);line-height:1.6">
         🕰 <strong>${d.handset_growth_age.label}</strong><br>

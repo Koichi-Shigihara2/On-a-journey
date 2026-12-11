@@ -248,6 +248,9 @@ const SC_PATH = '../../common/sector_class.json';  // 業種のマスターの�
 function scClass(v) {
   return v >= 75 ? 'sc-hi' : v >= 50 ? 'sc-mid' : v >= 25 ? 'sc-lo' : 'sc-no';
 }
+function epsMarkHtml(m) { return !m ? '<span class="neu">—</span>' : (m.marked ? '<span style="color:#f43f5e;font-weight:700">悪化</span>' : '<span class="neu">なし</span>'); }
+function epsMarkChip(m) { return m && m.marked ? '<span class="csc" style="color:#f43f5e;font-weight:700" title="EPS 予想の改定: 見通し悪化の印（予想 EPS 30日 ' + m.eps_change_pct + '%）。確認の印で、判定は変えない">📉EPS見通し悪化</span>' : (m ? '' : '<span class="csc" style="opacity:.6" title="EPS 予想の記録が無い">EPS改定: 確認できない</span>'); }
+
 function pct(v, dec = 1) {
   if (v == null || typeof v !== 'number' || !isFinite(v)) return '<span class="neu">—</span>';
   const s = (v >= 0 ? '+' : '') + v.toFixed(dec) + '%';
@@ -355,6 +358,7 @@ function renderDetailTable() {
       <td class="num" style="font-family:var(--mono);${s.maxEpsRel === 'LOW' ? 'opacity:.45' : ''}">${s.maxEpsPer != null ? (s.maxEpsSharesInfo ? `<span data-info-text="${escAttr(s.maxEpsSharesInfo)}">${s.maxEpsPer.toFixed(1)}x</span>` : s.maxEpsPer.toFixed(1) + 'x') : '<span class="neu">—</span>'}</td>
       <td class="num" style="font-family:var(--mono);${s.perGap != null && s.perGap > 0 ? 'color:#f97316' : ''}">${s.perGap != null ? (s.perGap > 0 ? '+' : '') + s.perGap.toFixed(1) : '<span class="neu">—</span>'}</td>
       <td class="num" style="font-family:var(--mono)" title="${s.gapRev ? (s.growthGap != null ? 'アナリストの売上予想の伸び（次の会計年度）' + (s.gapRev.growth * 100).toFixed(1) + '%／EPS予想の改定（30日）引き上げ' + (s.gapRev.up ?? '—') + '・引き下げ' + (s.gapRev.down ?? '—') : '空欄: ' + (s.gapRev.reason || '予想が取れていない')) : ''}">${s.growthGap != null ? (s.growthGap > 0 ? '+' : '') + s.growthGap.toFixed(1) : '<span class="neu">—</span>'}${s.gapRev && s.growthGap != null && (s.gapRev.up != null || s.gapRev.down != null) ? ` <span style="font-size:10px;opacity:.7">↑${s.gapRev.up ?? '—'}↓${s.gapRev.down ?? '—'}</span>` : ''}</td>
+      <td style="text-align:center" title="${s.epsMark ? '予想 EPS 30日 ' + s.epsMark.eps_change_pct + '%・改定 上方' + s.epsMark.up_30d + '／下方' + s.epsMark.down_30d : '予想の記録が無い（確認できない）'}">${epsMarkHtml(s.epsMark)}</td>
       <td class="num" style="font-family:var(--mono)" title="β込みWACCで割り引いた上昇余地（参考。メインの上昇余地は割引率10%固定）">${s.upsideBeta != null ? (s.upsideBeta > 0 ? '+' : '') + s.upsideBeta.toFixed(0) + '%' : '<span class="neu">—</span>'}</td>
       <td class="num" style="font-family:var(--mono)" title="${s.revInfo ? (s.revGap != null ? '逆算した成長率（今の株価に理論株価が一致する成長率）' + (s.revInfo.g * 100).toFixed(1) + '%／TANUKIの成長率' + (s.revInfo.tg * 100).toFixed(1) + '%' + (s.revInfo.gapA != null ? '／アナリストとの差' + (s.revInfo.gapA > 0 ? '+' : '') + s.revInfo.gapA.toFixed(1) + 'pt' : '') : '空欄: ' + (s.revInfo.reason || '解けていない')) : ''}">${s.revGap != null ? (s.revGap > 0 ? '+' : '') + s.revGap.toFixed(1) : '<span class="neu">—</span>'}</td>
       <td>${stageLabel(s.stage, s.stageL)}</td>
@@ -380,6 +384,7 @@ function renderDetailTable() {
           ${thArr('maxEpsPer','PER（最大EPS）')}
           ${thArr('perGap','乖離')}
           ${thArr('growthGap','成長率−予想(pt)')}
+          <th title="EPS 予想の改定（当四半期）。印は見通しの悪化の確認で、予測ではない。判定は変えない">EPS改定</th>
           ${thArr('upsideBeta','上昇余地（β込み）')}
           ${thArr('revGap','成長率−逆算(pt)')}
           ${thArr('stage','フェーズ')}
@@ -538,6 +543,7 @@ function renderDetailTable() {
     const revGap = tk?.upside_context?.gap_tanuki_pt ?? null;                // TANUKIの成長率 − 逆算した成長率（pt。参考）
     const revInfo = tk?.upside_context ? { g: tk.upside_context.reverse_g, tg: tk.upside_context.tanuki_growth, ag: tk.upside_context.analyst_revenue_growth, gapA: tk.upside_context.gap_analyst_pt, reason: tk.upside_context.reason } : null;
     const handsetStale = (tk?.handset_growth_age?.status === 'stale' || tk?.handset_growth_age?.status === 'unknown') ? tk.handset_growth_age : null;
+    const epsMark = tk?.eps_revision_mark ?? null;   // EPS 予想の改定の印（判定は common/eps_revision_mark.py。ここは読むだけ）
     const growthGap = tk?.guidance_gap?.growth_gap_pt ?? null;   // 成長率 − アナリストの売上予想の伸び（pt。参考表示）
     const gapRev = tk?.guidance_gap ? { up: tk.guidance_gap.revisions_up_30d, down: tk.guidance_gap.revisions_down_30d, growth: tk.guidance_gap.analyst_revenue_growth, reason: tk.guidance_gap.reason } : null;
     const dividendYield       = tk?.components?.dividend_yield ?? 0.0;
@@ -549,7 +555,7 @@ function renderDetailTable() {
     return { ticker, cat, funda, timing, revYoy, rule40, epsYoy, fcf: fcfBase, fcfDeficit, fcfDeficitKind, fcfFloor,
              upside: rawUp, upsideBand: tk?.upside_band ?? null, stage, stageL: stageLabel, substage, stageLabel, sellReason, undeterminedLabel: tk?.undetermined_label ?? null,
              matrixInfo, riceVal, riceAvailable, roe, per, perFwd, peg, ps, maxEpsPer, maxEpsRel, maxEpsFallback, maxEpsSharesInfo, perGap, dupont,
-             growthRate, dilutionPct, roicWacc, industry, cyclical, fcfHistory, fcfOutlier, latestMissing, earningsPending, growthGap, gapRev, upsideBeta, revGap, revInfo, handsetStale,
+             growthRate, dilutionPct, roicWacc, industry, cyclical, fcfHistory, fcfOutlier, latestMissing, earningsPending, epsMark, growthGap, gapRev, upsideBeta, revGap, revInfo, handsetStale,
              dividendYield, payoutRatio, netCurrentAssetsRatio, buybackTtm, netDebt };
   });
 
@@ -640,6 +646,7 @@ function renderDetailTable() {
           ${chipTag(key, s)}
           ${matrixBadge(s)}
           ${multBadge(s)}
+          ${key === 'BUY' ? epsMarkChip(s.epsMark) : ''}
         </a>`).join('');
     return `<div class="cat-card ${m.cls}">
       <div class="cat-head">
@@ -662,6 +669,7 @@ function renderDetailTable() {
           ${chipTag(key, s)}
           ${matrixBadge(s)}
           ${multBadge(s)}
+          ${key === 'BUY' ? epsMarkChip(s.epsMark) : ''}
         </a>`).join('');
     return `<div class="cat-card ${m.cls}">
       <div class="cat-head ronogai-toggle" id="${id}-toggle" onclick="toggleCat('${id}')">

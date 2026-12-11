@@ -22,6 +22,8 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPO))
+from common.eps_revision_mark import RULE_TEXT as _EPS_RULE, evaluate as _eps_evaluate  # noqa: E402
 
 # ━━━ 規則の定数（ここだけ。画面・文書はここから読む）━━━
 FG_ON_MAX = 25            # F&G がこの値以下
@@ -41,12 +43,6 @@ SHALLOW_PER_OWN_PCTL_MAX = 10.0  # PER の自分比（0〜100）がこれ以下
 SHALLOW_REVENUE_GROWTH_MIN = 10.0
 SHALLOW_FCF_YIELD_MIN = 0.0      # これより大きい
 SHALLOW_DILUTION_MAX = 10.0
-
-# EPS 予想の改定の印（[[EPS-REVISION-OUTLOOK-MARK-1]] の規則B、2026-11-28 決定）。見通しの悪化の確認（遅れて追う印。予測ではない）
-EPS_PERIOD = "0q"
-EPS_DROP_MAX = -0.05             # 当四半期の予想 EPS が30日前比 −5%以下
-EPS_NET_REV_MAX = -3             # または、正味の改定（上−下）が −3件以下
-EPS_DROP_WITH_NET_MAX = -0.02    # かつ予想 EPS が −2%以下
 
 NOTICE = "検証中の候補（過去の検証は3局面だけ。高ベータに偏る）。買いの判断ではなく、確認の出発点"
 
@@ -68,8 +64,7 @@ def rules_text() -> dict:
         "shallow": [f"PER の自分比が下位 {SHALLOW_PER_OWN_PCTL_MAX:g}%（0〜100）以下", f"売上成長 {SHALLOW_REVENUE_GROWTH_MIN:g}% 以上",
                     f"FCF 利回り {SHALLOW_FCF_YIELD_MIN:g}% 超", f"希薄化 年率 {SHALLOW_DILUTION_MAX:g}% 未満",
                     "funda・理論株価の確認は、深い段に昇格した後"],
-        "eps_mark": (f"当四半期の予想 EPS が30日前比 {round(EPS_DROP_MAX * 100)}% 以下、または、正味の改定が {EPS_NET_REV_MAX} 件以下かつ "
-                     f"{round(EPS_DROP_WITH_NET_MAX * 100)}% 以下。印は除外ではなく「見通しの悪化の確認」"),
+        "eps_mark": _EPS_RULE,
     }
 
 
@@ -108,17 +103,8 @@ def fear_state(series: dict) -> dict:
 
 # ━━━ 深い段の候補（条件 A）━━━
 def eps_mark(attr: dict):
-    """EPS 予想の改定の印。取れなければ None（確認できない）"""
-    est = (attr or {}).get("estimates") or {}
-    tr = (est.get("eps_trend") or {}).get(EPS_PERIOD) or {}
-    rv = (est.get("eps_revisions") or {}).get(EPS_PERIOD) or {}
-    cur, old = tr.get("current"), tr.get("ago_30d")
-    if not cur or not old:
-        return None
-    chg = cur / old - 1
-    net = (rv.get("up_30d") or 0) - (rv.get("down_30d") or 0)
-    return {"marked": bool(chg <= EPS_DROP_MAX or (net <= EPS_NET_REV_MAX and chg <= EPS_DROP_WITH_NET_MAX)),
-            "eps_change_pct": round(chg * 100, 1), "net_revisions": net}
+    """EPS 予想の改定の印。判定は common/eps_revision_mark.py の1か所（TANUKI の画面と同じ）。取れなければ None（確認できない）"""
+    return _eps_evaluate((attr or {}).get("estimates"))
 
 
 def _last_le(rows, d):
