@@ -72,8 +72,8 @@
    "launched_by": [
     ".github/workflows/SEC_Data_Update.yml"
    ],
-   "files_tracked": 84,
-   "top_keys_sampled_files": 84,
+   "files_tracked": 86,
+   "top_keys_sampled_files": 86,
    "top_keys": [
     {
      "key": "ticker",
@@ -185,15 +185,15 @@
     {
      "file": "common/sec_data/fetcher.py",
      "func": "SECFetcher._fetch_legacy_company_facts",
-     "line": 226
+     "line": 237
     }
    ],
    "writers_outside_layer": [],
    "launched_by": [
     ".github/workflows/SEC_Data_Update.yml"
    ],
-   "files_tracked": 3,
-   "top_keys_sampled_files": 3,
+   "files_tracked": 5,
+   "top_keys_sampled_files": 5,
    "top_keys": [
     {
      "key": "cik",
@@ -211,7 +211,7 @@
    "readers": [
     {
      "file": "common/sec_data/fetcher.py",
-     "line": 241,
+     "line": 252,
      "func": "SECFetcher._read_json_or_none",
      "how": "保存済みファイル",
      "via": "AST",
@@ -219,7 +219,7 @@
     },
     {
      "file": "common/sec_data/fetcher.py",
-     "line": 440,
+     "line": 451,
      "func": "SECFetcher._fetch_legacy_submissions._local",
      "how": "保存済みファイル",
      "via": "common/sec_data/fetcher.py::SECFetcher._read_json_or_none",
@@ -252,8 +252,8 @@
    "launched_by": [
     ".github/workflows/SEC_Data_Update.yml"
    ],
-   "files_tracked": 84,
-   "top_keys_sampled_files": 84,
+   "files_tracked": 86,
+   "top_keys_sampled_files": 86,
    "top_keys": [
     {
      "key": "collisions",
@@ -372,8 +372,8 @@
    "launched_by": [
     ".github/workflows/SEC_Data_Update.yml"
    ],
-   "files_tracked": 84,
-   "top_keys_sampled_files": 84,
+   "files_tracked": 86,
+   "top_keys_sampled_files": 86,
    "top_keys": [
     {
      "key": "mismatches",
@@ -492,8 +492,8 @@
    "launched_by": [
     ".github/workflows/SEC_Data_Update.yml"
    ],
-   "files_tracked": 84,
-   "top_keys_sampled_files": 84,
+   "files_tracked": 86,
+   "top_keys_sampled_files": 86,
    "top_keys": [
     {
      "key": "collisions",
@@ -599,6 +599,65 @@
    "decision": "残す（2026-10-20）"
   },
   {
+   "path": "{T}/instance_facts.json",
+   "kind": "ファイル",
+   "writers": [
+    {
+     "file": "common/sec_data/instance_reader.py",
+     "func": "augment_company_facts",
+     "line": 286
+    }
+   ],
+   "writers_outside_layer": [],
+   "launched_by": [
+    ".github/workflows/SEC_Data_Update.yml"
+   ],
+   "files_tracked": 0,
+   "top_keys_sampled_files": 0,
+   "top_keys": [],
+   "readers": [
+    {
+     "file": "common/sec_data/instance_reader.py",
+     "line": 221,
+     "func": "<module>",
+     "how": "保存済みファイル",
+     "via": "grep",
+     "type": "Python"
+    },
+    {
+     "file": "common/sec_data/instance_reader.py",
+     "line": 229,
+     "func": "_load_sidecar",
+     "how": "保存済みファイル",
+     "via": "AST",
+     "type": "Python"
+    }
+   ],
+   "readers_compute": [
+    {
+     "file": "tests/test_eps_cik_history_merge.py",
+     "line": 101,
+     "func": "test_merge_function_is_shared_with_sec_data_layer",
+     "how": "その場で計算",
+     "via": "common/sec_data/fetcher.py::SECFetcher._merge_us_gaap_facts",
+     "type": "テスト"
+    }
+   ],
+   "producers": [
+    "common/sec_data/fetcher.py::SECFetcher._merge_us_gaap_facts",
+    "common/sec_data/fetcher.py::SECFetcher.get_cik"
+   ],
+   "screens": [],
+   "definitions": [],
+   "decision_effect": [],
+   "reader_count": 1,
+   "reader_count_test": 0,
+   "reader_count_compute": 0,
+   "group": "1件",
+   "note": "XBRL の instance（申告の本体）から読んだ種類株の表紙のクラス別の株数のキャッシュ（accn ごと）。companyfacts に足し、SEC を2回目から呼ばない",
+   "decision": "残す（2026-10-20）"
+  },
+  {
    "path": "${RUNNER_TEMP}/sec_update_result.json",
    "kind": "一時ファイル",
    "writers": [
@@ -651,7 +710,7 @@
    "readers_compute": [
     {
      "file": "common/sec_data/fetcher.py",
-     "line": 583,
+     "line": 594,
      "func": "<module>",
      "how": "その場で計算",
      "via": "common/sec_data/fetcher.py::SECFetcher",
@@ -721,6 +780,10 @@
     {
      "key": "generated_at",
      "reader_files": 5
+    },
+    {
+     "key": "last_partial_run_at",
+     "reader_files": 2
     },
     {
      "key": "tickers",
@@ -1209,8 +1272,8 @@
    "launched_by": [
     ".github/workflows/SEC_Data_Update.yml"
    ],
-   "files_tracked": 1195,
-   "top_keys_sampled_files": 1195,
+   "files_tracked": 1225,
+   "top_keys_sampled_files": 1225,
    "top_keys": [
     {
      "key": "bs",
@@ -3506,8 +3569,8 @@
    "launched_by": [
     ".github/workflows/SEC_Data_Update.yml"
    ],
-   "files_tracked": 1933,
-   "top_keys_sampled_files": 1933,
+   "files_tracked": 1980,
+   "top_keys_sampled_files": 1980,
    "top_keys": [
     {
      "key": "accn",
@@ -4167,8 +4230,8 @@
    "launched_by": [
     ".github/workflows/SEC_Data_Update.yml"
    ],
-   "files_tracked": 1933,
-   "top_keys_sampled_files": 1933,
+   "files_tracked": 1980,
+   "top_keys_sampled_files": 1980,
    "top_keys": [
     {
      "key": "accn",
@@ -4707,15 +4770,15 @@
     {
      "file": "common/sec_data/fetcher.py",
      "func": "SECFetcher.fetch_company_facts",
-     "line": 187
+     "line": 198
     }
    ],
    "writers_outside_layer": [],
    "launched_by": [
     ".github/workflows/SEC_Data_Update.yml"
    ],
-   "files_tracked": 84,
-   "top_keys_sampled_files": 84,
+   "files_tracked": 86,
+   "top_keys_sampled_files": 86,
    "top_keys": [
     {
      "key": "cik",
@@ -4861,7 +4924,7 @@
     },
     {
      "file": "common/sec_data/fetcher.py",
-     "line": 512,
+     "line": 523,
      "func": "load_company_facts",
      "how": "保存済みファイル",
      "via": "grep",
@@ -4869,7 +4932,7 @@
     },
     {
      "file": "common/sec_data/fetcher.py",
-     "line": 516,
+     "line": 527,
      "func": "load_company_facts",
      "how": "保存済みファイル",
      "via": "AST",
@@ -7151,8 +7214,8 @@
    "launched_by": [
     ".github/workflows/SEC_Data_Update.yml"
    ],
-   "files_tracked": 2995,
-   "top_keys_sampled_files": 2995,
+   "files_tracked": 3073,
+   "top_keys_sampled_files": 3073,
    "top_keys": [
     {
      "key": "bs",
@@ -8028,15 +8091,15 @@
     {
      "file": "common/sec_data/fetcher.py",
      "func": "SECFetcher.fetch_submissions",
-     "line": 340
+     "line": 351
     }
    ],
    "writers_outside_layer": [],
    "launched_by": [
     ".github/workflows/SEC_Data_Update.yml"
    ],
-   "files_tracked": 84,
-   "top_keys_sampled_files": 84,
+   "files_tracked": 86,
+   "top_keys_sampled_files": 86,
    "top_keys": [
     {
      "key": "accn_to_filingdate",
@@ -8110,7 +8173,7 @@
     },
     {
      "file": "common/sec_data/fetcher.py",
-     "line": 532,
+     "line": 543,
      "func": "load_submissions",
      "how": "保存済みファイル",
      "via": "grep",
@@ -8118,7 +8181,7 @@
     },
     {
      "file": "common/sec_data/fetcher.py",
-     "line": 536,
+     "line": 547,
      "func": "load_submissions",
      "how": "保存済みファイル",
      "via": "AST",
@@ -8126,7 +8189,7 @@
     },
     {
      "file": "common/sec_data/fetcher.py",
-     "line": 554,
+     "line": 565,
      "func": "load_former_names",
      "how": "保存済みファイル",
      "via": "grep",
@@ -8134,7 +8197,7 @@
     },
     {
      "file": "common/sec_data/fetcher.py",
-     "line": 558,
+     "line": 569,
      "func": "load_former_names",
      "how": "保存済みファイル",
      "via": "AST",
@@ -9135,15 +9198,15 @@
     {
      "file": "common/sec_data/fetcher.py",
      "func": "SECFetcher._fetch_legacy_submissions",
-     "line": 461
+     "line": 472
     }
    ],
    "writers_outside_layer": [],
    "launched_by": [
     ".github/workflows/SEC_Data_Update.yml"
    ],
-   "files_tracked": 3,
-   "top_keys_sampled_files": 3,
+   "files_tracked": 5,
+   "top_keys_sampled_files": 5,
    "top_keys": [
     {
      "key": "accn_to_filingdate",
@@ -9173,7 +9236,7 @@
     },
     {
      "file": "common/sec_data/fetcher.py",
-     "line": 234,
+     "line": 245,
      "func": "SECFetcher._fetch_legacy_company_facts",
      "how": "保存済みファイル",
      "via": "common/sec_data/fetcher.py::SECFetcher._read_json_or_none",
@@ -9181,7 +9244,7 @@
     },
     {
      "file": "common/sec_data/fetcher.py",
-     "line": 241,
+     "line": 252,
      "func": "SECFetcher._read_json_or_none",
      "how": "保存済みファイル",
      "via": "AST",
@@ -9189,7 +9252,7 @@
     },
     {
      "file": "common/sec_data/fetcher.py",
-     "line": 491,
+     "line": 502,
      "func": "SECFetcher.fetch_all",
      "how": "保存済みファイル",
      "via": "common/sec_data/fetcher.py::SECFetcher._read_json_or_none",
@@ -9197,7 +9260,7 @@
     },
     {
      "file": "common/sec_data/fetcher.py",
-     "line": 586,
+     "line": 597,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "common/sec_data/fetcher.py::SECFetcher._read_json_or_none",
@@ -9403,8 +9466,8 @@
    "launched_by": [
     ".github/workflows/SEC_Data_Update.yml"
    ],
-   "files_tracked": 84,
-   "top_keys_sampled_files": 84,
+   "files_tracked": 86,
+   "top_keys_sampled_files": 86,
    "top_keys": [
     {
      "key": "basis_mix",
@@ -10854,8 +10917,8 @@
    "launched_by": [
     ".github/workflows/SEC_Data_Update.yml"
    ],
-   "files_tracked": 84,
-   "top_keys_sampled_files": 84,
+   "files_tracked": 86,
+   "top_keys_sampled_files": 86,
    "top_keys": [
     {
      "key": "basis_mix",
@@ -12286,7 +12349,7 @@
     },
     {
      "file": "common/sec_data/fetcher.py",
-     "line": 477,
+     "line": 488,
      "func": "SECFetcher.fetch_all",
      "how": "保存済みファイル",
      "via": "common/sec_data/tickers.py::_load",
@@ -13746,6 +13809,10 @@
      "reader_files": 2
     },
     {
+     "key": "method_change",
+     "reader_files": 0
+    },
+    {
      "key": "method_change_applied",
      "reader_files": 0
     },
@@ -13833,6 +13900,10 @@
     {
      "key": "history",
      "reader_files": 3
+    },
+    {
+     "key": "method_change",
+     "reader_files": 0
     },
     {
      "key": "method_change_applied",
@@ -14560,7 +14631,7 @@
    "dir": "common/sec_data",
    "file": "common/sec_data/fetcher.py",
    "decision": "残す（2026-10-20）",
-   "lines": 588,
+   "lines": 599,
    "workflows": [],
    "code": [
     "src/tail/kpi_proposer.py",
@@ -14629,6 +14700,20 @@
    "code": [],
    "same_dir": [],
    "tests": []
+  },
+  {
+   "dir": "common/sec_data",
+   "file": "common/sec_data/instance_reader.py",
+   "decision": "残す（2026-10-20）",
+   "lines": 301,
+   "workflows": [],
+   "code": [],
+   "same_dir": [
+    "common/sec_data/fetcher.py"
+   ],
+   "tests": [
+    "tests/test_instance_reader.py"
+   ]
   },
   {
    "dir": "common/sec_data",
@@ -15328,7 +15413,7 @@
   }
  ],
  "stop_condition": {
-  "outputs": 23,
+  "outputs": 24,
   "outputs_with_writer_outside_layer": [],
   "unresolved_write_sites": [
    {
@@ -15347,7 +15432,7 @@
     "path": "docs/common/sec_data/rotce/<?>"
    }
   ],
-  "name_hit_sites_resolved": 86,
+  "name_hit_sites_resolved": 87,
   "name_hit_sites_undetermined": [
    {
     "file": ".github/workflows/SEC_Data_Update.yml",
@@ -15368,7 +15453,7 @@
     "text": "tickers = tickers or sorted(os.path.basename(d) for d in glob.glob(os.path.join(data_dir, \"*\")) if glob.glob(os.path.joi"
    }
   ],
-  "ratio_writer": 0.042,
+  "ratio_writer": 0.04,
   "ratio_reader": 0.025,
   "threshold": 0.1,
   "hit": false
@@ -15665,6 +15750,13 @@
     "note": "残す（監査用）: 貸借・CF の行の出所（どの申告のどの行〈lab・role〉から作ったか）。TCE・CapEx の値が疑わしいとき、人（Claude Code）が bs_lines・cf_lines を開いて元の行を辿る"
    },
    {
+    "key": "last_partial_run_at",
+    "sources": [
+     "common/sec_data/data/_freshness.json"
+    ],
+    "note": ""
+   },
+   {
     "key": "last_quarter",
     "sources": [
      "docs/common/sec_data/rotce/{T}.json"
@@ -15904,7 +15996,7 @@
     "note": "残す（監査用）: dimension_aggregate_registry の登録の検証コマンド。新しい銘柄を登録する手順（register_ticker）や登録の見直しのとき、人（Claude Code）がこのコマンドをそのまま実行して確かめる"
    }
   ],
-  "written_key_count": 487,
+  "written_key_count": 491,
   "stale_keys": [
    {
     "key": "acquisition",
@@ -15927,7 +16019,8 @@
    {
     "key": "business",
     "sources": [
-     "common/sec_data/data/{T}/company_facts.json"
+     "common/sec_data/data/{T}/company_facts.json",
+     "common/sec_data/data/{T}/company_facts_legacy_{CIK}.json"
     ]
    },
    {
@@ -16040,6 +16133,13 @@
    },
    {
     "key": "employee",
+    "sources": [
+     "common/sec_data/data/{T}/company_facts.json",
+     "common/sec_data/data/{T}/company_facts_legacy_{CIK}.json"
+    ]
+   },
+   {
+    "key": "employees",
     "sources": [
      "common/sec_data/data/{T}/company_facts.json",
      "common/sec_data/data/{T}/company_facts_legacy_{CIK}.json"
@@ -16305,6 +16405,12 @@
     ]
    },
    {
+    "key": "sqm",
+    "sources": [
+     "common/sec_data/data/{T}/company_facts.json"
+    ]
+   },
+   {
     "key": "srt",
     "sources": [
      "common/sec_data/data/{T}/company_facts.json"
@@ -16367,7 +16473,8 @@
    {
     "key": "years",
     "sources": [
-     "common/sec_data/data/{T}/company_facts.json"
+     "common/sec_data/data/{T}/company_facts.json",
+     "common/sec_data/data/{T}/company_facts_legacy_{CIK}.json"
     ]
    }
   ]

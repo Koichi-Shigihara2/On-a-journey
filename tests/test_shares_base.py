@@ -158,3 +158,25 @@ def test_recent_cover_still_shown_before_or_after_period_end():
     assert r["cover_shares"] == 1010.0 and abs(r["outstanding_gap_pct"] - 1.0) < 1e-9
     cf = _cf_with_covers([("2026-08-11", 1010.0)])           # 期末の前（49日）
     assert SB.base_shares(1000.0, "2026-09-30", "quarterly_weighted", cf)["cover_shares"] == 1010.0
+
+
+def _cf_classes(rows):
+    return {"facts": {"dei": {"EntityCommonStockSharesOutstanding": {"units": {"shares": rows}}}}}
+
+
+def test_wd_covers_part_of_classes_is_decided_by_numbers_only():
+    from common.shares_base import wd_covers_part_of_classes as f
+    assert f(300.1, [300.7, 11.2, 78.2]) is True          # Up-C 型: A だけに合う（銘柄名は見ない）
+    assert f(138.2, [137.95, 35.18, 1.56]) is True
+    assert f(12368, [5800, 900, 5594]) is False            # 合計に合う（GOOGL 型）
+    assert f(100, [100]) is False                          # クラスが1つ
+    assert f(None, [1, 2]) is False
+
+
+def test_base_shares_part_of_classes_hides_gap_and_gives_reason():
+    cf = _cf_classes([{"end": "2026-10-31", "val": 390, "accn": "a", "form": "10-Q", "filed": "2026-11-07",
+                       "classes": [301, 11, 78]}])
+    from common.shares_base import base_shares
+    r = base_shares(300.0, "2026-09-30", "quarterly_weighted", cf)
+    assert r["outstanding_gap_pct"] is None and r["shares_note"] == "wd_covers_part_of_classes"
+    assert r["shares"] == 300.0 and r["cover_shares"] == 390          # 補正しない・表紙の合計は出す

@@ -91,6 +91,7 @@ F3_NAMES = ["spac_shell_detection_log", "share_unit_fix_log", "low_base_effect",
 # 人・AIの注記（ふつうの言葉の1文）。機械の一覧とは別の欄。キーはパスの型
 ANNOTATIONS: Dict[str, str] = {
     "common/sec_data/data/{T}/company_facts.json": "SECから取った、その銘柄の全XBRLの申告の生データ",
+    "{T}/instance_facts.json": "XBRL の instance（申告の本体）から読んだ種類株の表紙のクラス別の株数のキャッシュ（accn ごと）。companyfacts に足し、SEC を2回目から呼ばない",
     "common/sec_data/data/{T}/submissions.json": "SECから取った、その銘柄の提出書類の一覧（提出日・対象期末）",
     "common/sec_data/data/{T}/submissions_legacy_{CIK}.json": "社名・CIKが変わった銘柄の、旧CIKの提出書類の一覧",
     "common/sec_data/data/{T}/company_facts_legacy_{CIK}.json": "社名・CIKが変わった銘柄の、旧CIKのXBRLの生データ",

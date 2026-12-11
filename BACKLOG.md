@@ -2719,7 +2719,8 @@ Layer3の保持期間（[[LAYER3-RETENTION-PERIOD-1]]）・日足の履歴（[[M
 - `base_shares` は先に `cover_shares`・`outstanding_gap_pct` を埋めてから期末との距離（120日）を見るので、古い値でも gap が出る（補正は `cover_not_after_period_end` で止まるため**分母は動かない**）
 - 全銘柄の数え（active 86、手元の company_facts）: **止まっている3**（SOUN 2022-03-09・HEI 2015-12-15〔26,905,966〕・V 2010-01-27〔469,280,842〕）、**表紙がまったく無い18**（APP・ASTS・BSY・CRWV・DDOG・GOOGL・IOT・META・NET・PLTR・RBRK・S・ZETA・FRSH・TASK・BROS・DELL・FLYW。種類株）、正常 65。計21銘柄（約24%）で種類株の表紙が取れていない
 - 案: ①（小）`base_shares` で表紙の日付が期末から `COVER_MAX_DAYS` 以内でなければ `cover_shares`・`outstanding_gap_pct` を None にする（古い値を出さない。SOUN・HEI・V の誤表示が消える）。②（中）種類株の表紙は提出の instance（`*_htm.xml`）の `EntityCommonStockSharesOutstanding` を次元ごとに読み、クラスの合計を表紙とする（[[SEC-JOINT-FILING-PARENT-FACTS-1]] と同じ読み取り器）。クラスをどう数えるか（ASTS は分母が Class A だけ＝1株利益の定義、B・C は別の判断）は決めてから
-- 影響: ①は表示だけ。②は21銘柄の `shares_issued`（表紙の補正）が新しく動き得る＝**計算方法の変更の手順**（scope・前後の試算）が要る
+- 影響: ①は表示だけ。②は21銘柄の `shares_issued`（表紙の補正）が新しく動き得る＝**計算方法の変更の手順**（scope・前後の試算）が要る
+- 対処（2026-12-11）: ①は kaihatsu に反映済み。②は `common/sec_data/instance_reader.py`（instance から種類株の表紙をクラスごとに読み、合計を表紙の行にする）＋`shares_base.wd_covers_part_of_classes`（加重平均が一部のクラスだけに合う Up-C 型〔ASTS・BROS〕は gap を None にし理由 `wd_covers_part_of_classes` を表示。数字だけで判定）。method_change `SEC-COVER-MULTI-CLASS-1-1`（21銘柄）。ワークフロー確認後に完了へ移す。V は部品に株数が無く対象外のまま
 
 #### 規模の見込み
 ①小・②中
