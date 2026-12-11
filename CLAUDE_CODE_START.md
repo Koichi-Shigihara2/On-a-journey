@@ -3,7 +3,7 @@
 > 2026-11-06 から細くした。**今の状態・未済の確認手順・決まりへの参照だけ**を置く（行数の上限は `tests/test_claude_code_start_thin.py`）。
 > 日付つきの記録・件数の推移・済んだ手順は `docs/history/CLAUDE_CODE_START_HISTORY.md`。終業のまとめは `PROJECT_STATUS.md`。
 
-## 今の状態（2026-12-11 終業）
+## 今の状態（2026-12-11 終業。夜の追加: 恐怖の局面〈手順64〉）
 
 - BACKLOG.md のアクティブは **24件**（`^### [` の機械カウント）。rcc NG 0・WARN 172〔12-11 の実測。M:CEG を外し、手順55b は合格・履歴へ〕、pytest 3338件通過・失敗0・skip 4（kaihatsu `133bde4dc0`、12-11）。二重の規則（CHECK-INV-3 の検出器）は **1**（4 TTM。12-10 の実測）。コマンド: `env -u DISCORD_WEB_HOOK python -m pytest tests/ src/subport/day_trade/test_logic.py -q -p no:cacheprovider`（`PYTHONUTF8=1`。約5〜7分。長いので分けるときは`-k`で絞る）＋`common/sec_data/audit.py`＋`report_consistency_check.py --fail-on-ng`
 - 2026-12-11: 公開した（kaihatsu）: ①ONDS・AVGO を保有・登録・TAIL に追加（AVGO β 1.421 は beta_fetcher の回帰〔yfinance の beta が None のとき〕）②`SEC-COVER-MULTI-CLASS-1-1`（種類株の表紙を instance からクラスごとに合計・Up-C 型 ASTS・BROS は gap を出さず理由表示。21銘柄）③`SEC-JOINT-FILING-PARENT-FACTS-1-1`（CEG の9月期を instance から取り込み。理論株価 28.06→-38.62・理論株価0以下は UNDETERMINED〔iv_nonpositive〕）。手順55b 合格・台帳 M:CEG を外した。④score_watcher は iv_nonpositive への変化を通知（`SCORE-WATCHER-IV-NONPOSITIVE-1`）。どれもワークフローの結果は試算と一致。未公開のコードの置き場所は無し
@@ -42,6 +42,13 @@
    - 期限: 2026-12-14
    - 確認の手順: ① Weekly が success で、ステップ「Shallow screen」も success ② `docs/value-monitor/universe_screen/data/shallow_run.json` の `generated_at` がその日・`ok` が約456・`failed` が少数・**`deep_unchanged: true`**・`elapsed_sec` が約1,400（2,400以内）③ その bot の commit が、Weekly 本体の出力と浅い段の3ファイル（`config/universe_shallow.json`・`docs/value-monitor/universe_screen/data/` の2つ）以外の深い段の出力を変えていない ④ 一覧ページ（ナビ「浅い段（S&P500）」）が開き、欠けの理由と「判定できない」の欄が出る
    - 中型株（MDY の397銘柄）は、S&P500 で役に立つと分かってから足す（先に足さない）。結果は BACKLOG の UNIVERSE-TWO-TIER-1 に書き、履歴へ移す
+
+64. **恐怖の局面のステップの最初の週末の実行の確認**（`[[FEAR-REGIME-CANDIDATE-SCREEN-1]]`、2026-12-11 公開。`docs/architecture/FEAR_REGIME_SCREEN_STEP0.md`）
+   - 日時: 手順63 と同じ日（2026-12-13〈日〉の Weekly の後）。12-13（土）・12-14（日）の Portfolio Snapshot Update（13:30 UTC の独立cron）の後。`gh run list --workflow "Portfolio Snapshot Update"` で先に確かめる
+   - 期限: 2026-12-14
+   - 確認の手順: ① 12-13・12-14 の Portfolio Snapshot Update が success で、ステップ「Fear regime candidates」も success ② `docs/value-monitor/universe_screen/data/fear_regime.json` の `generated_at`・`as_of` がその日 ③ `fear_regime_log.json` の `weeks` にその週（2026-W50）の行がある（局面でなければ `judgments` は増えない）④ 週末は新しい F&G が無いので `state.date` は金曜（12-11）のまま・`state.on` は金曜までの値（12-11 の 24.1 は25以下の1日目なので false）で正しい ⑤ 浅い段の一覧の「恐怖の局面」が開く（Playwright: `python browser_checks/check_fear_regime.py`）
+   - 平日の確認（局面が出た日に）: 起動は TANUKI VALUATION の完了＝Market Pulse の更新の後なので、`state.date` がその日の営業日になっていること
+   - 結果は BACKLOG の FEAR-REGIME-CANDIDATE-SCREEN-1 に書く。前向きの評価（30・60・90日後の S&P500 超過）は `judgments` がたまってから
 
 29. **定義v2の後の段階（S3・S4）の12か月の並びの評価**（`[[STAGE-V2-ROLLOUT-1]]` ②、2026-11-06 記録開始 `common/stage_v2.py`）
    - 日時: 2027-11ごろ（並行計算の記録が12か月たまった後）
