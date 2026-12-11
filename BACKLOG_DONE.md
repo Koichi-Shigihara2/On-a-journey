@@ -2,6 +2,28 @@
 
 ---
 
+## 2026-12-11（完了）
+
+### ✅ [SEC-JOINT-FILING-PARENT-FACTS-1] 合同の提出（親と子会社）の事実が親の companyfacts に入らない（CEG の9月期）
+**型・処置:** 取り込みの取りこぼし・設計
+**優先度:** 中（CEG は保有ではないが、理論株価が6月期のまま）
+**分類:** SEC 取り込み（`common/sec_data/fetcher.py`・`_freshness`）
+**登録日:** 2026-12-11
+**着手条件:** Koichi の判断（登録のみ。実装しない）
+
+#### 内容
+- CEG の9月期の10-Q（accn 0001868275-26-000119、11-09）は Constellation Energy Corp（1868275）と Constellation Energy Generation LLC（1168165）の合同の提出。SEC の companyfacts はこの accn を **1168165 の側にだけ**載せ、1868275 の側に12-11 になっても無い（6月期は 1868275 側）。`_freshness` は SEC_LAG（case b）のまま、Layer3・TANUKI は6月期のまま（`M:CEG`）
+- **不採用**: 1168165 の companyfacts を使う案。子会社単体の数字で親会社とは別（昔の別の数字も混ざる）。旧 CIK 統合（`cik_history.json`）にも足さない（FINDINGS の案は不採用）
+- 読み取りの確認（2026-12-11）: accn の XBRL の本体（`ceg-20260930_htm.xml`）は context の entity が全て 1868275、`dei:LegalEntityAxis` の無い context（18個）が親会社。そこから Q3（7-1〜9-30）売上 9,550百万ドル・純利益 1,835百万ドル・株数（加重 354M・表紙 351,608,504〔10-31〕）、YTD（1-1〜9-30）営業CF 4,979百万ドル・CapEx（PaymentsToAcquirePropertyPlantAndEquipment）3,461百万ドル、売上 28,176百万ドルが取れる。子会社の分は `LegalEntityAxis=ceg:ConstellationEnergyGenerationLLCMember` で別
+- 案（銘柄を直書きしない）: `_freshness` が case b（submissions に accn があり companyfacts に無い）を検知したら、その accn の `index.json` から `*_htm.xml` を読み、**context の entity identifier がその銘柄の CIK で、次元の無い context だけ**を companyfacts と同じ形（tag・start・end・val・accn・form・fp・filed）に直して Layer3 の入力へ足す（companyfacts にその accn が入ったら捨てる）。次元つき（セグメント・種類株）は足さない
+- 登録銘柄で合同の提出をしているのは **CEG だけ**（active 86銘柄の直近の10-K/10-Q の提出の書類の filer を読んだ。2026-12-11）。なお SEC_LAG は今 CEG の1件だけ
+- 関連: [[SEC-COVER-MULTI-CLASS-STALE-1]]（同じ「instance を直接読む」道具で種類株の表紙も取れる）
+
+#### 規模の見込み
+中（instance の読み取り器＋Layer3 への合流＋試算。CEG 以外は動かない）
+
+**完了（2026-12-11）:** `common/sec_data/instance_reader.py` が companyfacts に無い提出の親会社の事実（次元の無い context）を instance から取り込む（method_change `SEC-JOINT-FILING-PARENT-FACTS-1-1`）。CEG: 理論株価 28.06→-38.62・WATCH→UNDETERMINED（理論株価0以下は判定不能・iv_nonpositive）、ほかの84銘柄の変化0。ワークフロー（HypeCore→TANUKI）の結果は試算と一致。
+
 ## 2026-12-10（完了）
 
 ### ✅ [DUPLICATE-RULES-ZERO-EPIC-1] 二重実装の規則を0にする（本線。0になったら機能の追加に入る）

@@ -211,6 +211,7 @@ def test_check_m_reports_its_targets_per_ticker(tmp_path):
     assert r["targets"] == {"CEG": 1, "KO": 2}                          # CEG は20日（⚠️）、KO は59日（30日超で🔴）
 
 
-def test_the_repo_ledger_registers_ceg_only():
-    ack = hh.load_ack("2026-11-29")
-    assert "M:CEG" in ack and "M" not in ack
+def test_the_repo_ledger_has_no_blanket_m_entry():
+    """M:CEG は 2026-12-11 に外した（CEG の9月期が入った）。銘柄を付けない M（全銘柄を止める）は台帳に無い"""
+    ack = hh.load_ack("2026-12-11")
+    assert "M" not in ack and "M:CEG" not in ack

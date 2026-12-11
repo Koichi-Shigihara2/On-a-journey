@@ -3489,3 +3489,10 @@ Update workflows実装・本番消費者8ファイル中3/8切替完了〉へ既
 ## 2026-12-11 済んだ手順（33。TANUKI-SHARES-SINGLE-SOURCE-1 の原本の確認の残り）
 
 - ASTS・PLTR・SOUN の表紙（クラスごと）と IONQ の +7.5% の理由を SEC の原本で確認（読み取りだけ）。IONQ の yfinance implied 464.7M ＝ 表紙 432.46M ＋ 11-03 の Elisity 買収の発行 32.23M。結果は `docs/architecture/TANUKI_SHARES_STEP0.md` 末尾「手順33の記録（2026-12-11）」。SOUN の表紙の値が古い（2022-03-09）点は FINDINGS
+
+2026-12-11 手順55b 合格（⑫ CEG の9月期）。SEC-JOINT-FILING-PARENT-FACTS-1-1 で instance から親会社の事実を取り込み、TANUKI の fcf_ttm_end が 2026-09-30、earnings_pending が消えた。理論株価 28.06→-38.62・WATCH→UNDETERMINED（iv_nonpositive）、ほかの84銘柄の変化0（試算と一致）。台帳 M:CEG を外した。
+（元の記述）
+55b. **残りの確認（⑫ CEG だけ）**（STONKS-DEFICIT-REALITY-EPIC-1 ② は 12-01 に済。⑤⑦ は 12-01、⑪ は 12-02 に合格・記録は履歴）
+   - 日時: 2026-12-07（月）06:30 JST ごろ（12-06〈日〉の SEC_Data_Update〔cron 19:30 UTC〕とその後の連鎖の後。手順56と同じ朝に確かめる）
+   - 期限: 2026-12-16（台帳 `M:CEG` の review_by。12-07 に 12-09→12-16 へ延長。再確認は 12-13 の SEC_Data_Update の後。なお [M] は提出から30日〔12-09〕で CRITICAL＝🔴になる）
+   - ⑫**CEG の9月期が Layer3 に入ったか（未反映。12-06 の SEC_Data_Update の取り込みで再確認）**〔**2026-12-11 の読み取り: これは SEC の遅れではない**。9月期の10-Q は form 10-Q・accn 0001868275-26-000119（11-09）の1本で、Constellation Energy Generation LLC（CIK 1168165）との合同の提出。SEC の companyfacts は**この accn の事実を子会社の CIK 1168165 の側にだけ載せ**、CEG（1868275）の側には 12-11 になっても入っていない（6月期は 1868275 側にある）。別の accn・10-Q/A は無い。12-13 の取り込みでも入らない見込み。1168165 を使う案は不採用。親会社の instance から取る案を BACKLOG `[[SEC-JOINT-FILING-PARENT-FACTS-1]]` に登録〕: 11-30 の時点で `_freshness.json` の CEG は `SEC_LAG`（case b、提出 0001868275-26-000119・11-09）、`quarterly_2026Q3.json` 無し、TANUKI の `fcf_ttm_end` 2026-06-30・`earnings_pending` あり〔理論株価 $28.06・割安度 −88.2%・funda 65・timing 40 のまま〕。**台帳 `M:CEG`（review_by 2026-12-09）は外さない**（12-09 で CRITICAL＝台帳があっても🔴）。入っていれば、`quarterly_2026Q3.json` ができ `CEG_ttm_series.json` の最新の `ttm_end` が 2026-09-30・`fcf_ttm_end`＝2026-09-30・`earnings_pending` が無いことを確かめ、**理論株価・判定の前後を書き**、台帳 `M:CEG` を外す。合格: 入っている・前後を記録・台帳から外した
