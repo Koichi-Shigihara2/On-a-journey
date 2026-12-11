@@ -964,7 +964,7 @@
    "dir": "src/portfolio",
    "file": "src/portfolio/price_source.py",
    "decision": "残す（2026-10-23）",
-   "lines": 42,
+   "lines": 62,
    "workflows": [],
    "code": [],
    "same_dir": [
@@ -986,7 +986,6 @@
    "code": [],
    "same_dir": [],
    "tests": [
-    "tests/test_market_pulse_latest.py",
     "tests/test_portfolio_price_source.py",
     "tests/test_reference_check.py"
    ]
@@ -1095,20 +1094,6 @@
    },
    {
     "page": "docs/portfolio/index.html",
-    "key": "at",
-    "has_writer": true,
-    "status": "この段階の書き手あり",
-    "sources": [
-     "docs/portfolio/data/history.json"
-    ],
-    "label": "",
-    "lines": [
-     296
-    ],
-    "decision": "残す（2026-10-23）"
-   },
-   {
-    "page": "docs/portfolio/index.html",
     "key": "avg_cost",
     "has_writer": true,
     "status": "この段階の書き手あり",
@@ -1191,9 +1176,11 @@
     "page": "docs/portfolio/index.html",
     "key": "count",
     "has_writer": true,
-    "status": "この段階の書き手あり",
+    "status": "ほかの書き手あり",
     "sources": [
-     "docs/portfolio/data/history.json"
+     "docs/value-monitor/hypecore/data/tickers.json",
+     "docs/value-monitor/tanuki_valuation/data/AAPL/latest.json",
+     "docs/value-monitor/tanuki_valuation/data/ABBV/latest.json"
     ],
     "label": "",
     "lines": [
@@ -1205,9 +1192,11 @@
     "page": "docs/portfolio/index.html",
     "key": "current_price",
     "has_writer": true,
-    "status": "この段階の書き手あり",
+    "status": "ほかの書き手あり",
     "sources": [
-     "docs/portfolio/data/history.json"
+     "docs/value-monitor/tanuki_valuation/data/AAPL/latest.json",
+     "docs/value-monitor/tanuki_valuation/data/ABBV/latest.json",
+     "docs/value-monitor/tanuki_valuation/data/ADBE/latest.json"
     ],
     "label": "",
     "lines": [
@@ -1227,37 +1216,6 @@
     "label": "",
     "lines": [
      797
-    ],
-    "decision": "残す（2026-10-23）"
-   },
-   {
-    "page": "docs/portfolio/index.html",
-    "key": "entries",
-    "has_writer": true,
-    "status": "この段階の書き手あり",
-    "sources": [
-     "docs/portfolio/data/history.json"
-    ],
-    "label": "",
-    "lines": [
-     318,
-     324,
-     423,
-     442
-    ],
-    "decision": "残す（2026-10-23）"
-   },
-   {
-    "page": "docs/portfolio/index.html",
-    "key": "from",
-    "has_writer": true,
-    "status": "この段階の書き手あり",
-    "sources": [
-     "docs/portfolio/data/history.json"
-    ],
-    "label": "",
-    "lines": [
-     180
     ],
     "decision": "残す（2026-10-23）"
    },
@@ -1369,20 +1327,6 @@
      331,
      523,
      523
-    ],
-    "decision": "残す（2026-10-23）"
-   },
-   {
-    "page": "docs/portfolio/index.html",
-    "key": "mode",
-    "has_writer": true,
-    "status": "この段階の書き手あり",
-    "sources": [
-     "docs/portfolio/data/history.json"
-    ],
-    "label": "",
-    "lines": [
-     266
     ],
     "decision": "残す（2026-10-23）"
    },
@@ -1556,9 +1500,11 @@
     "page": "docs/portfolio/index.html",
     "key": "status",
     "has_writer": true,
-    "status": "この段階の書き手あり",
+    "status": "ほかの書き手あり",
     "sources": [
-     "docs/portfolio/data/history.json"
+     "docs/market-monitor/market-pulse/data/latest.json",
+     "docs/value-monitor/tanuki_valuation/data/AAPL/latest.json",
+     "docs/value-monitor/tanuki_valuation/data/ABBV/latest.json"
     ],
     "label": "",
     "lines": [
@@ -1624,9 +1570,11 @@
     "page": "docs/portfolio/index.html",
     "key": "tickers",
     "has_writer": true,
-    "status": "この段階の書き手あり",
+    "status": "ほかの書き手あり",
     "sources": [
-     "docs/portfolio/data/history.json"
+     "docs/market-monitor/market-pulse/data/latest.json",
+     "docs/value-monitor/hypecore/data/tickers.json",
+     "docs/value-monitor/tanuki_valuation/data/tickers.json"
     ],
     "label": "",
     "lines": [
@@ -1820,13 +1768,6 @@
     "section": "── Auth screen ──",
     "keys": [
      {
-      "key": "from",
-      "status": "この段階の書き手あり",
-      "lines": [
-       180
-      ]
-     },
-     {
       "key": "key",
       "status": "ほかの書き手あり",
       "lines": [
@@ -1851,13 +1792,6 @@
       "status": "ほかの書き手あり",
       "lines": [
        349
-      ]
-     },
-     {
-      "key": "at",
-      "status": "この段階の書き手あり",
-      "lines": [
-       296
       ]
      },
      {
@@ -1902,27 +1836,17 @@
      },
      {
       "key": "count",
-      "status": "この段階の書き手あり",
+      "status": "ほかの書き手あり",
       "lines": [
        742
       ]
      },
      {
       "key": "current_price",
-      "status": "この段階の書き手あり",
+      "status": "ほかの書き手あり",
       "lines": [
        382,
        424
-      ]
-     },
-     {
-      "key": "entries",
-      "status": "この段階の書き手あり",
-      "lines": [
-       318,
-       324,
-       423,
-       442
       ]
      },
      {
@@ -1977,13 +1901,6 @@
        331,
        523,
        523
-      ]
-     },
-     {
-      "key": "mode",
-      "status": "この段階の書き手あり",
-      "lines": [
-       266
       ]
      },
      {
@@ -2073,7 +1990,7 @@
      },
      {
       "key": "status",
-      "status": "この段階の書き手あり",
+      "status": "ほかの書き手あり",
       "lines": [
        291,
        293,
@@ -2107,7 +2024,7 @@
      },
      {
       "key": "tickers",
-      "status": "この段階の書き手あり",
+      "status": "ほかの書き手あり",
       "lines": [
        293
       ]

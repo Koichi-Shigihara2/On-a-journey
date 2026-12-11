@@ -3317,7 +3317,7 @@
      "line": 30,
      "func": "fix_snapshot",
      "how": "保存済みファイル",
-     "via": "common/market_data/reader.py::_load_daily_payload",
+     "via": "src/portfolio/price_source.py::_load_daily_payload",
      "type": "Python"
     },
     {
@@ -3325,7 +3325,7 @@
      "line": 37,
      "func": "fix_snapshot",
      "how": "保存済みファイル",
-     "via": "common/market_data/reader.py::_load_daily_payload",
+     "via": "src/portfolio/price_source.py::_load_daily_payload",
      "type": "Python"
     },
     {
@@ -3333,23 +3333,39 @@
      "line": 78,
      "func": "main",
      "how": "保存済みファイル",
-     "via": "common/market_data/reader.py::_load_daily_payload",
+     "via": "src/portfolio/price_source.py::_load_daily_payload",
      "type": "Python"
     },
     {
      "file": "src/portfolio/price_source.py",
-     "line": 19,
+     "line": 22,
+     "func": "_load_daily_payload",
+     "how": "保存済みファイル",
+     "via": "grep",
+     "type": "Python"
+    },
+    {
+     "file": "src/portfolio/price_source.py",
+     "line": 24,
+     "func": "_load_daily_payload",
+     "how": "保存済みファイル",
+     "via": "AST",
+     "type": "Python"
+    },
+    {
+     "file": "src/portfolio/price_source.py",
+     "line": 39,
      "func": "confirmed_close",
      "how": "保存済みファイル",
-     "via": "common/market_data/reader.py::_load_daily_payload",
+     "via": "src/portfolio/price_source.py::_load_daily_payload",
      "type": "Python"
     },
     {
      "file": "src/portfolio/price_source.py",
-     "line": 42,
+     "line": 62,
      "func": "usdjpy_close",
      "how": "保存済みファイル",
-     "via": "common/market_data/reader.py::_load_daily_payload",
+     "via": "src/portfolio/price_source.py::_load_daily_payload",
      "type": "Python"
     },
     {
@@ -3357,7 +3373,7 @@
      "line": 43,
      "func": "main",
      "how": "保存済みファイル",
-     "via": "common/market_data/reader.py::_load_daily_payload",
+     "via": "src/portfolio/price_source.py::_load_daily_payload",
      "type": "Python"
     },
     {
@@ -3365,7 +3381,7 @@
      "line": 49,
      "func": "main",
      "how": "保存済みファイル",
-     "via": "common/market_data/reader.py::_load_daily_payload",
+     "via": "src/portfolio/price_source.py::_load_daily_payload",
      "type": "Python"
     },
     {
@@ -3373,7 +3389,7 @@
      "line": 162,
      "func": "<module>",
      "how": "保存済みファイル",
-     "via": "common/market_data/reader.py::_load_daily_payload",
+     "via": "src/portfolio/price_source.py::_load_daily_payload",
      "type": "Python"
     },
     {
@@ -4645,7 +4661,7 @@
      "line": 28,
      "func": "test_provisional_and_no_close_rows_are_not_used",
      "how": "保存済みファイル",
-     "via": "common/market_data/reader.py::_load_daily_payload",
+     "via": "src/portfolio/price_source.py::_load_daily_payload",
      "type": "テスト"
     },
     {
@@ -4653,7 +4669,7 @@
      "line": 33,
      "func": "test_as_of_limits_to_that_day_and_before",
      "how": "保存済みファイル",
-     "via": "common/market_data/reader.py::_load_daily_payload",
+     "via": "src/portfolio/price_source.py::_load_daily_payload",
      "type": "テスト"
     },
     {
@@ -4661,7 +4677,7 @@
      "line": 34,
      "func": "test_as_of_limits_to_that_day_and_before",
      "how": "保存済みファイル",
-     "via": "common/market_data/reader.py::_load_daily_payload",
+     "via": "src/portfolio/price_source.py::_load_daily_payload",
      "type": "テスト"
     },
     {
@@ -4669,7 +4685,7 @@
      "line": 35,
      "func": "test_as_of_limits_to_that_day_and_before",
      "how": "保存済みファイル",
-     "via": "common/market_data/reader.py::_load_daily_payload",
+     "via": "src/portfolio/price_source.py::_load_daily_payload",
      "type": "テスト"
     },
     {
@@ -4677,7 +4693,7 @@
      "line": 54,
      "func": "test_backfill_recomputes_from_confirmed_closes",
      "how": "保存済みファイル",
-     "via": "common/market_data/reader.py::_load_daily_payload",
+     "via": "src/portfolio/price_source.py::_load_daily_payload",
      "type": "テスト"
     },
     {
@@ -4685,7 +4701,7 @@
      "line": 63,
      "func": "test_backfill_missing_price_or_fx_gives_null_not_default",
      "how": "保存済みファイル",
-     "via": "common/market_data/reader.py::_load_daily_payload",
+     "via": "src/portfolio/price_source.py::_load_daily_payload",
      "type": "テスト"
     },
     {
@@ -4693,7 +4709,7 @@
      "line": 73,
      "func": "test_backfill_is_idempotent",
      "how": "保存済みファイル",
-     "via": "common/market_data/reader.py::_load_daily_payload",
+     "via": "src/portfolio/price_source.py::_load_daily_payload",
      "type": "テスト"
     },
     {
@@ -4701,7 +4717,7 @@
      "line": 74,
      "func": "test_backfill_is_idempotent",
      "how": "保存済みファイル",
-     "via": "common/market_data/reader.py::_load_daily_payload",
+     "via": "src/portfolio/price_source.py::_load_daily_payload",
      "type": "テスト"
     },
     {
@@ -4709,7 +4725,7 @@
      "line": 93,
      "func": "test_history_prices_match_daily_closes",
      "how": "保存済みファイル",
-     "via": "common/market_data/reader.py::_load_daily_payload",
+     "via": "src/portfolio/price_source.py::_load_daily_payload",
      "type": "テスト"
     },
     {
@@ -5878,7 +5894,6 @@
     "scripts/analysis/market_pulse_redesign.py",
     "src/market/market_pulse/breadth_calculator.py",
     "src/market/market_pulse/collect_and_send.py",
-    "src/portfolio/price_source.py",
     "src/value/adjusted_eps_analyzer/extract_key_facts.py",
     "src/value/hypecore/hypecore.py",
     "src/value/stonks_silo/valuation_fetcher.py",
@@ -6008,7 +6023,7 @@
     "path": "<?>/_split_reconcile_skips.json"
    }
   ],
-  "python_read_sites_into_layer_resolved": 25,
+  "python_read_sites_into_layer_resolved": 26,
   "python_read_sites_unresolved_in_files_mentioning_sec_data": [
    {
     "file": "common/market_data/fetcher.py",
@@ -6017,7 +6032,7 @@
     "path": "<?>"
    }
   ],
-  "name_hit_sites_resolved": 43,
+  "name_hit_sites_resolved": 44,
   "name_hit_sites_undetermined": [
    {
     "file": "common/market_data/split_reconcile.py",
@@ -6045,7 +6060,7 @@
    }
   ],
   "ratio_writer": 0.091,
-  "ratio_reader": 0.068,
+  "ratio_reader": 0.067,
   "threshold": 0.1,
   "hit": false
  },

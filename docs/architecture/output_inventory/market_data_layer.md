@@ -11,7 +11,7 @@
 
 **誰も読まないキー**: **29**（この段階のJSONのキーで今の書き手のコードにある 126 のうち。下の「誰も読まないキー」。今の書き手のコードに無いキー 4 は数えない）
 
-**止める条件**（1割）: 書き手が外にもある・書き手のパスを決めきれない 0＋1件（9.1%）、読み方を決めきれない読み込み 1件＋ファイル名で当たった行 4件／解決できた読み込み 25件＋ファイル名で当たった行 43件（6.8%）→ 当たらない
+**止める条件**（1割）: 書き手が外にもある・書き手のパスを決めきれない 0＋1件（9.1%）、読み方を決めきれない読み込み 1件＋ファイル名で当たった行 4件／解決できた読み込み 26件＋ファイル名で当たった行 44件（6.7%）→ 当たらない
 
 読み手の照合（2026-10-21から）: ファイル名で当たった行は、その行のパスを組み立て（os.path.join・f文字列・Path の /・モジュールの定数・JS の + と定数・ワークフローの代入）までたどって解決し、出力のパスの型と全体で照合する。同じ名前の別のフォルダのファイルを読む行・ファイル名を比べるだけの行は読み手にしない。ワークフローの cp・rsync で写したファイルを読む行は、元の出力の読み手とする
 
@@ -166,9 +166,9 @@
 - Python・保存済みファイル: `common/system_health.py` 行 1108・1318・1406・1500（経由 `common/market_data/futures_roll.py::_load`、`common/system_health.py::_check_r`）
 - Python・保存済みファイル: `src/market/market_pulse/breadth_calculator.py` 行 144・304・305・435・437（経由 `common/market_data/reader.py::_load_daily_payload`）
 - Python・保存済みファイル: `src/market/market_pulse/collect_and_send.py` 行 142・248・412・413・418・456・463・464・780・781・871・896 ほか18（経由 `common/market_data/reader.py::_load_daily_payload`）
-- Python・保存済みファイル: `src/portfolio/backfill_history_prices.py` 行 30・37・78（経由 `common/market_data/reader.py::_load_daily_payload`）
-- Python・保存済みファイル: `src/portfolio/price_source.py` 行 19・42（経由 `common/market_data/reader.py::_load_daily_payload`）
-- Python・保存済みファイル: `src/portfolio/snapshot.py` 行 43・49・162（経由 `common/market_data/reader.py::_load_daily_payload`）
+- Python・保存済みファイル: `src/portfolio/backfill_history_prices.py` 行 30・37・78（経由 `src/portfolio/price_source.py::_load_daily_payload`）
+- Python・保存済みファイル: `src/portfolio/price_source.py` 行 22・24・39・62（経由 `src/portfolio/price_source.py::_load_daily_payload`）
+- Python・保存済みファイル: `src/portfolio/snapshot.py` 行 43・49・162（経由 `src/portfolio/price_source.py::_load_daily_payload`）
 - Python・保存済みファイル: `src/value/hypecore/hypecore.py` 行 160・239・552・564（経由 `common/market_data/reader.py::_load_daily_payload`）
 - Python・保存済みファイル: `src/value/stonks_silo/pipeline.py` 行 115（経由 `common/market_data/reader.py::_load_daily_payload`）
 - Python・保存済みファイル: `src/value/stonks_silo/valuation_fetcher.py` 行 87（経由 `common/market_data/reader.py::_load_daily_payload`）
@@ -189,7 +189,7 @@
 - テスト・保存済みファイル: `tests/test_market_data_refresh.py` 行 46・55・66・72・80・89・96・106・114・122・131・133 ほか13（経由 `common/market_data/fetcher.py::fetch_daily_prices`、`common/market_data/fetcher.py::refresh_recent_daily_rows`、`common/market_data/reader.py::_load_daily_payload`）
 - テスト・保存済みファイル: `tests/test_market_data_stale_provisional.py` 行 67・79・89・107・121・129・136・137・138・176・187・197 ほか7（経由 `common/market_data/fetcher.py::fetch_daily_prices`、`common/market_data/fetcher.py::find_missing_trading_days`、`common/market_data/reader.py::_load_daily_payload`）
 - テスト・保存済みファイル: `tests/test_output_inventory_check.py` 行 428
-- テスト・保存済みファイル: `tests/test_portfolio_price_source.py` 行 28・33・34・35・54・63・73・74・93（経由 `common/market_data/reader.py::_load_daily_payload`）
+- テスト・保存済みファイル: `tests/test_portfolio_price_source.py` 行 28・33・34・35・54・63・73・74・93（経由 `src/portfolio/price_source.py::_load_daily_payload`）
 - テスト・保存済みファイル: `tests/test_registration_consistency_gate.py` 行 65・72・78・83（経由 `common/market_data/fetcher.py::find_missing_trading_days`）
 - テスト・保存済みファイル: `tests/test_rotce.py` 行 64・70・81・94・96・101・110・119・130・138・145・153 ほか20（経由 `common/sec_data/rotce.py::_load_prices`）
 - テスト・保存済みファイル: `tests/test_sec_freshness.py` 行 505（経由 `common/system_health.py::_check_r`）
@@ -315,7 +315,7 @@
 | `estimates_history.py` | 114 | `.github/workflows/Market_Data_Weekly_Update.yml` | — | — | 2件 |
 | `fetcher.py` | 1,719 | `.github/workflows/Market_Data_Daily_Update.yml`<br>`.github/workflows/Market_Data_Weekly_Update.yml` | `common/macro_data/fetcher.py`<br>`common/registration/register_ticker.py`<br>`common/sec_data/report_consistency_check.py` | `common/market_data/__init__.py`<br>`common/market_data/calendar_universe.py`<br>`common/market_data/futures_roll.py`<br>`common/market_data/reader.py`<br>ほか1 | 12件 |
 | `futures_roll.py` | 127 | `.github/workflows/Market_Data_Daily_Update.yml` | `common/external_watch.py`<br>`src/market/market_pulse/collect_and_send.py` | — | 1件 |
-| `reader.py` | 384 | — | `browser_checks/check_dependency_map.py`<br>`browser_checks/market_pulse_elements.py`<br>`common/earnings_pending.py`<br>`common/guidance_gap.py`<br>ほか12 | `common/market_data/__init__.py` | 8件 |
+| `reader.py` | 384 | — | `browser_checks/check_dependency_map.py`<br>`browser_checks/market_pulse_elements.py`<br>`common/earnings_pending.py`<br>`common/guidance_gap.py`<br>ほか11 | `common/market_data/__init__.py` | 8件 |
 | `split_reconcile.py` | 264 | `.github/workflows/Market_Data_Weekly_Update.yml` | — | — | 2件 |
 | `valuation_history.py` | 70 | `.github/workflows/Market_Data_Weekly_Update.yml` | — | — | 1件 |
 

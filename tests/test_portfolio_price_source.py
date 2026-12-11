@@ -91,3 +91,11 @@ def test_history_prices_match_daily_closes():
     assert h.get("notes"), "修正の注記がある"
     for s in h["snapshots"][-5:]:
         assert bf.fix_snapshot(s)["total_equity_usd"] == pytest.approx(s["total_equity_usd"], rel=1e-9) or s["date"] >= "2026-12-11"
+
+
+def test_price_source_does_not_import_pandas_chain():
+    """Portfolio Snapshot のワークフローには pandas が無い。common.market_data（fetcher→pandas）を import しない。"""
+    src = (ROOT / "src/portfolio/price_source.py").read_text(encoding="utf-8")
+    assert "from common" not in src and "import common" not in src
+    code = "import sys; sys.modules['pandas']=None; sys.path.insert(0, %r); import src.portfolio.price_source, src.portfolio.backfill_history_prices" % str(ROOT)
+    assert subprocess.run([sys.executable, "-c", code], capture_output=True).returncode == 0
