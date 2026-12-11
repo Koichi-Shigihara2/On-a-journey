@@ -39,7 +39,7 @@
 - `bs_lines` の記録（`bs_lines/0001628280-26-072823.json`）は3行（現金・無形・のれん）だけで、この行を短期投資に分類できていない（`short_term_investments` の正規表現は `AvailableForSaleSecuritiesDebtSecurities` と `MarketableSecurities` を含まない）
 
 ### 1.6 NIY=F
-- `common/market_data/daily/NIY=F.json` 2026-11-09: `contract: NIY.CME`・`_provisional`、`contract_close`・`contract_prev_*` なし。11-10 の `contract_prev_close` = 60,935 = 11-09 の `close`。検知は `futures_roll.contract_anomalies`（日足から毎回作る）
+- `common/market_data/daily/NIY=F.json` 2026-11-09: `contract: NIY.CME`・`_provisional`、`contract_close`・`contract_prev_*` なし。11-10 の `contract_prev_close` = 60,935 = 11-09 の `close`。検知は `futures_roll.contract_anomalies`（日足から毎回作る）（2026-12-11 注: 例: ファイル名に `=` を含むので `NIY` までしか読めない。ファイルは `NIY=F.json` として在る）
 
 ## 2. 効き方（`tools/sim`、前＝今の kaihatsu `ffc3d07d44` の上、後＝正しい値にした場合）
 

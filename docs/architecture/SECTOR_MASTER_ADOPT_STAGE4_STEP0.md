@@ -31,7 +31,7 @@ EPS ANALYZERの区分（`sector_classifier_v2.py`・`config/sectors.yaml`の9区
 
 ## 3. 全銘柄の試算（EPS ANALYZERを全95銘柄回し、TANUKIへ波及）
 
-手順: `scratchpad/eps_run.py`（SEC・Grok・Alpha Vantageを呼ばず、手元のcompany_facts・submissionsで回す。`before`は今の分類器）。前提の確認: `before`の調整後EPSは公開の`docs/.../adjusted_eps_analyzer/data`と95銘柄中93銘柄で完全に一致（差の2銘柄はAlpha VantageのEPS差分の検知〈SOUN・CELH〉を試算で切ったため）。TANUKIは`tools/sim`のchain＋`eps_redirect.py`（EPSの置き場だけを試算の出力に差し替え）。出力は`%TEMP%\epssim\`・`%TEMP%insim\`（`eps_cmp.json`・`cmp_e4_*.txt`）。
+手順（2026-12-11 注: 例: `docs/.../` は省略の書き方）: `scratchpad/eps_run.py`（SEC・Grok・Alpha Vantageを呼ばず、手元のcompany_facts・submissionsで回す。`before`は今の分類器）。前提の確認: `before`の調整後EPSは公開の`docs/.../adjusted_eps_analyzer/data`と95銘柄中93銘柄で完全に一致（差の2銘柄はAlpha VantageのEPS差分の検知〈SOUN・CELH〉を試算で切ったため）。TANUKIは`tools/sim`のchain＋`eps_redirect.py`（EPSの置き場だけを試算の出力に差し替え）。出力は`%TEMP%\epssim\`・`%TEMP%insim\`（`eps_cmp.json`・`cmp_e4_*.txt`）。
 
 - **区分が付く・変わる: 44銘柄**（今の「出ない」41 ＋ RCAT・SPIR・VRTの3）。写像後の内訳: Technology 50・一般消費財/製造/EV 21・宇宙・航空 9・通信・インフラ 6・ヘルスケア/バイオ 5・フィンテック/銀行 3（SOFI・V・MSCI）・不動産 1（CSGP）
 - **調整後EPSが変わる: 16銘柄**（44のうち、足し戻す項目が実際にある銘柄）。TTM調整後EPSが変わるのは14銘柄。**保有銘柄は0**（ADBE・APP・CELH・CRWV・NVDA・PLTR・SOFI・SOUN・TSLA）

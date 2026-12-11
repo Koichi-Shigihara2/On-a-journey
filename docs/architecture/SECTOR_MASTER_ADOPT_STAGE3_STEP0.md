@@ -6,7 +6,7 @@
 
 | # | 場所 | 判定の中身 | 効くもの | 読む処理 |
 |---|---|---|---|---|
-| 1 | `calculator/fcfe.py:75 is_financial_institution_ticker` ← `config/financial_institution_config.json`（`tickers:["SOFI"]`の手書き） | 手書きの1銘柄 | FCFEエクイティDCF（参考表示。判定・理論株価に不使用） | TANUKI（`pipeline.py:3322`） |
+| 1 | `calculator/fcfe.py:75 is_financial_institution_ticker` ← `config/financial_institution_config.json`（`tickers:["SOFI"]`の手書き） | 手書きの1銘柄 | FCFEエクイティDCF（参考表示。判定・理論株価に不使用） | TANUKI（`pipeline.py:3322`） |（2026-12-11 注: `config/financial_institution_config.json` は削除済み）
 | 2 | `common/sec_data/reader.py:757-764 get_net_cash`の金融ガード | 保険（industryに"insurance"・ticker 20本・sector=="Insurance"）→ 負債0、`sector=="Financial Services"`→ 短期負債0（`fintech_st_debt_excluded`）。金融ガードの銘柄はファイナンス・リースも足さない | 純現金・純負債（理論株価のEV→株主価値、runway、画面の純負債） | TANUKI（`data_fetcher.py:929`）・STONKS（`stonks_silo/pipeline.py:121`）・rcc CHECK-49（`ttm`ではなく直接呼ぶ） |
 | 3 | `calculator/rice.py:324-331 RICE_EXCLUDED_SECTORS`（`Financial Services`・`Insurance`・`Real Estate`ほか） | sectorの文字列 | RICE（理論株価・判定には不使用。画面とTANUKI SCOREに出る） | TANUKI（`core_calculator.py:755`） |
 | 4 | `calculator/adjustments.py:478`（RPOの適用率: 保険0%、`Financial Services`→Fintech 50%） | sectorの文字列 | RPOの現在価値（理論株価に足される） | TANUKI（`core_calculator.py:480`） |
@@ -55,7 +55,7 @@
 - RICEが出るようになるのは見た目の変化（TANUKI SCOREに載る項目）。判定・理論株価の計算には使わない
 - 前後比較の再現: `%TEMP%\finsim\fin_before`・`fin_after`、hookは scratchpad `fin_hook.py`（実装の段では`common/sector_master.py`の関数で置き換える）
 
-## 4. `config/financial_institution_config.json`の今後
+## 4. `config/financial_institution_config.json`の今後（2026-12-11 注: このファイルは削除済み）
 
 - **廃止にする**（1を寄せた後）。理由: 持っていた責務は「対象ティッカーの列挙」だけ（`_meta`にも計算式を持たないと書いてある）で、マスターの`financial`（保険を除く）で決まる。`fcfe.resolve_financial_institution_config_path`・`_load_financial_institution_config`・`__init__.py`のexport・関連テスト・`workflow_dependencies.json`等の参照は実装の段で一緒に消す
 - 「JPM/GSは追加予定だが`cik_lookup.csv`未登録。登録後にこのリストへ追加」の注記の移し先: `[[SECTOR-MASTER-ADOPT-1]]`の本文（段3の行）に「JPM・GSを登録するとマスターの`financial`で自動的にFCFEの対象になる（`register_ticker`のStep 1.6がマスターを作る）。登録後、FCFEの結果とマスターの区分を目視する」と書く。コード・設定には残さない

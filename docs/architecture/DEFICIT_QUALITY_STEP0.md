@@ -20,7 +20,7 @@
 | # | 判定 | 値・期間・閾値 | 書き手 | 読み手 | 何に効くか |
 |---|---|---|---|---|---|
 | A | 収益の段階（部品） | TTMの営業利益>0で黒字、<0で赤字、回帰で2年以内に0なら黒字化目前。区分なし・金融は別 | `common/profitability.py::compute` → `docs/common/profitability.json` | なし（定義v2の並行計算は`common/stage_v2.py`が自分の部品を使う。`profitability.json`を読む実行コードは無い） | 今は何にも効かない |
-| B | STONKSの対象 | TTM営業利益<0 または TTM売上=0（プレレベニュー）。SOFI（金融）は適用外 | `common/sec_data/stonks_flag_rule.py::judge_stonks_silo`（rcc CHECK-51・登録の検証P7が呼ぶ）。実際のフラグは手で書く`config/cik_lookup.csv`の`stonks_silo` | `src/value/stonks_silo/pipeline.py`（`get_stonks_silo_tickers`）、TANUKIが`results.json`を読む（下の4か所） | **STONKSに載る24銘柄**、TANUKIの`short_target`表示 |
+| B | STONKSの対象 | TTM営業利益<0 または TTM売上=0（プレレベニュー）。SOFI（金融）は適用外 | `common/sec_data/stonks_flag_rule.py::judge_stonks_silo`（rcc CHECK-51・登録の検証P7が呼ぶ）。実際のフラグは手で書く`config/cik_lookup.csv`の`stonks_silo` | `src/value/stonks_silo/pipeline.py`（`get_stonks_silo_tickers`）、TANUKIが`results.json`を読む（下の4か所） | **STONKSに載る24銘柄**、TANUKIの`short_target`表示 |（2026-12-11 注: `stonks_flag_rule.py` は削除済み）
 | C | STONKSの赤字の質 | 直近年度。純利益>0なら黒字、それ以外は点数（成長40・R&D+販売費30・粗利率20・黒字10）で65以上 良い赤字・35以上 要観察・未満 悪い赤字 | `stonks_silo/analyzer.py::_analyze_deficit_quality` → 点数の関数は部品の`deficit_quality_verdict` | STONKSの画面、TANUKIが`revenue_growth_pct`を読む（funda点の売上成長・report） | STONKSの画面の判定、TANUKIの**funda点**（売上成長の加点） |
 | D | TANUKIの構造的赤字（FCF） | FCFの5点平均・2点平均がともに0以下 | `calculator/adjustments.py::is_structural_deficit`（定義は1か所。部品が呼ぶ） | `core_calculator.py`（売上×8%の下限・`fcf_floor_used_in_base`）、`pipeline.py`のPolicy A（DCF信頼性LOW→WATCH）、`components.structural_deficit`（画面・`tanuki_score/index.html`） | **理論株価・判定**（18銘柄に下限、Policy A） |
 | E | STONKSのRunway | 現金÷月間の消費（年次のOCF・設備投資） | `analyzer.py::_analyze_runway` | STONKSの画面、TANUKIの**funda点**（12か月未満で−30）・report | TANUKIのfunda点 |
@@ -203,7 +203,7 @@ kaihatsuには入っていない（`origin/deficit-quality-adopt-1`に控え。P
 
 - 月末ごとの履歴の行は `[月末, 状態, 根拠]`（根拠 = `ttm`・`annual`・`none`）。印は`stonks_target.marks()`・`explain()`・登録の検証P7（情報）に出る
 - **規則のあとの対象は今の24銘柄と同じ**（入る銘柄・外れる銘柄とも無し）。ASTSは手書きの固定をやめても入る（Layer3でTTMの営業利益が取れるようになっていて、赤字と判定される。印なし）。SOFIは金融で除かれる。全98銘柄で印が付くのは**XOM（`no_data`、営業利益が取れない大型の黒字株で、元から対象外）の1銘柄だけ**
-- テスト: 金融は除く／TTMが欠けても出入りしない（`held`）／最初から取れない銘柄は年次の符号（`annual`）／どちらも無ければ対象外（`no_data`）／手書きの例外が残っていない（`config/stonks_target.json`が無い）
+- テスト: 金融は除く／TTMが欠けても出入りしない（`held`）／最初から取れない銘柄は年次の符号（`annual`）／どちらも無ければ対象外（`no_data`）／手書きの例外が残っていない（`config/stonks_target.json`が無い）（2026-12-11 注: `config/stonks_target.json` は削除済み）
 
 ### 公開の手順への追記
 
