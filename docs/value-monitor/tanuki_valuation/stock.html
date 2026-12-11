@@ -1047,7 +1047,7 @@ function render(d) {
     TRIM:           { icon: '🟠', label: 'TRIM' },
     SELL:           { icon: '🔴', label: 'SELL' },
     PASS:           { icon: '⬛', label: 'PASS' },
-    UNDETERMINED:   { icon: '⚪', label: '判定不能（株価なし）' },
+    UNDETERMINED:   { icon: '⚪', label: '判定不能' },   // 理由は d.undetermined_label（pipeline.py UNDETERMINED_REASONS）
   };
   const clsMeta = d.tanuki_score ? CLS_META[d.tanuki_score] : null;
 
@@ -1077,7 +1077,7 @@ function render(d) {
       <div class="ticker-header">
         <span class="ticker-symbol">${ticker}${companyNames[ticker] ? ` — ${companyNames[ticker]}` : ''}</span>
         <div class="ticker-tags">
-          ${clsMeta ? `<span class="tag cls-${d.tanuki_score}" title="${d.score_comment ? d.score_comment.replace(/"/g, '&quot;') : ''}">${clsMeta.icon} ${clsMeta.label}</span>` : ''}
+          ${clsMeta ? `<span class="tag cls-${d.tanuki_score}" title="${d.score_comment ? d.score_comment.replace(/"/g, '&quot;') : ''}">${clsMeta.icon} ${clsMeta.label}${d.tanuki_score==='UNDETERMINED'&&d.undetermined_label?'（'+d.undetermined_label+'）':''}</span>` : ''}
           <span class="tag dcf">${dcfTag}</span>
           <span class="tag fcf">${fcfTag}</span>
           ${goCount > 0 ? `<span class="tag go">成長OPT ${goCount}件</span>` : ''}

@@ -363,7 +363,23 @@ UPSIDE_GATES = {
     "buy_min": 20,                # BUY: upside がこれを超え、かつ timing >= 50
     "trim_premium": -30,          # TRIM・GROWTH_PREMIUM の候補: upside がこれを下回り、かつ stage >= 3
     "reverse_dcf_premium": -50,   # report.txt の割高の逆算（Valuation Gap Analysis）: upside がこれ以下
+    "iv_min": 0,                  # 理論株価がこれ以下なら判定しない（UNDETERMINED・理由 iv_nonpositive。FCF の基準では評価できない）
 }
+
+# 判定不能（UNDETERMINED）の理由ごとの表示文。画面（stock.html・tanuki_score）は latest.json の undetermined_label を読むだけ
+UNDETERMINED_REASONS = {
+    "price_missing": "株価（有効な終値）が取れないため判定不能",
+    "iv_nonpositive": "理論株価が0以下（FCF の基準では評価できない）ため判定なし",
+}
+
+
+def undetermined_reason(price_missing, intrinsic_value):
+    """判定不能の理由の符号（無ければ None）。株価の欠け→理論株価が0以下の順"""
+    if price_missing:
+        return "price_missing"
+    if isinstance(intrinsic_value, (int, float)) and intrinsic_value <= UPSIDE_GATES["iv_min"]:
+        return "iv_nonpositive"
+    return None
 
 
 def upside_is_positive(upside):
@@ -914,7 +930,8 @@ class TanukiValuationPipeline:
             and funda < 50
         )
         sell_reason = None
-        if price_missing:
+        _undet = undetermined_reason(price_missing, valuation.get("intrinsic_value_per_share"))
+        if _undet:
             score = Classification.UNDETERMINED
         elif funda < 25:
             score = Classification.PASS
@@ -952,8 +969,8 @@ class TanukiValuationPipeline:
             score = Classification.HOLD
 
         comment = (
-            "株価（有効な終値）が取れないため判定不能"
-            if price_missing else
+            UNDETERMINED_REASONS[_undet]
+            if _undet else
             self._generate_score_comment(score, upside, rev_yoy, rule40_yoy_netmargin, fcf_base, funda, fcf_latest)
         )
 
@@ -1008,6 +1025,7 @@ class TanukiValuationPipeline:
             "pre_rounding_score": _pre_rounding_score if _rounded_by_policy else None,
             "pre_rounding_comment": _pre_rounding_comment if _rounded_by_policy else None,
             "rounded_by_policy": _rounded_by_policy,
+            "undetermined_reason": _undet,
         }
 
     def _generate_score_comment(self, score, upside, rev_yoy, rule40_yoy_netmargin, fcf_base, funda, fcf_latest=None) -> str:
@@ -1295,6 +1313,8 @@ class TanukiValuationPipeline:
         latest_data["pre_rounding_score"]   = score_data.get("pre_rounding_score")
         latest_data["pre_rounding_comment"] = score_data.get("pre_rounding_comment")
         latest_data["rounded_by_policy"]    = score_data.get("rounded_by_policy")
+        latest_data["undetermined_reason"]  = score_data.get("undetermined_reason")
+        latest_data["undetermined_label"]   = UNDETERMINED_REASONS.get(score_data.get("undetermined_reason"))
         latest_data["matrix"] = self._compute_matrix_position(
             ticker, valuation, extra.get("fcf_history", [])
         )
