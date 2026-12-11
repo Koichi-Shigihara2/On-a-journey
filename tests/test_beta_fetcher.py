@@ -237,3 +237,54 @@ class TestDamodaranOverridesProtection:
         assert len(updated) == 1
         assert updated[0]["new"] == 0.74
         assert skipped == []
+
+
+# ── yfinance の beta が None のとき: 月次の回帰（regression_beta） ──
+
+def _fake_series(monkeypatch, stock_closes, index_closes):
+    """月ごとに1日だけの日次系列を返す差し替え（_get_price_series）"""
+    def fake(symbol, days=30, base_dir=None):
+        closes = index_closes if symbol == bf.REGRESSION_INDEX else stock_closes
+        return [{"date": f"{2021 + i // 12}-{i % 12 + 1:02d}-15", "close": c, "_gap": False}
+                for i, c in enumerate(closes)]
+    monkeypatch.setattr(bf, "_get_price_series", fake)
+
+
+def test_regression_beta_is_covariance_over_variance(monkeypatch):
+    idx = [100.0 * (1.01 + 0.02 * ((i * 7) % 5 - 2) / 2) ** i for i in range(70)]
+    # 銘柄のリターン＝指数のリターンの2倍 → β=2（月次の単純リターン近似ではなく、実際の系列で計算）
+    stock = [100.0]
+    for i in range(1, 70):
+        stock.append(stock[-1] * (1 + 2 * (idx[i] / idx[i - 1] - 1)))
+    _fake_series(monkeypatch, stock, idx)
+    assert bf.regression_beta("XXX") == pytest.approx(2.0, abs=1e-6)
+
+
+def test_regression_beta_none_when_history_short(monkeypatch):
+    _fake_series(monkeypatch, [100.0 + i for i in range(40)], [100.0 + i for i in range(40)])
+    assert bf.regression_beta("XXX") is None
+
+
+def test_regression_beta_uses_last_60_monthly_closes(monkeypatch):
+    idx = [100.0 + (i * 37 % 11) for i in range(80)]
+    stock = [50.0 + (i * 53 % 17) for i in range(80)]
+    _fake_series(monkeypatch, stock, idx)
+    full = bf.regression_beta("XXX")
+    _fake_series(monkeypatch, stock[-60:], idx[-60:])      # 最後の60本だけでも同じ値
+    assert full == pytest.approx(bf.regression_beta("XXX"), abs=1e-12)
+
+
+def test_refresh_uses_regression_only_when_yfinance_beta_is_none(isolated_config, monkeypatch):
+    monkeypatch.setattr(bf, "_get_market_data_attributes", lambda t: {"beta": None} if t == "NONE" else {"beta": 1.2345})
+    monkeypatch.setattr(bf, "regression_beta", lambda t: 1.4206)
+    updated, skipped = bf.refresh_tickers(["NONE", "HAS"])
+    got = {u["ticker"]: u for u in updated}
+    assert got["NONE"]["new"] == 1.421 and got["NONE"]["source"] == bf.REGRESSION_SOURCE
+    assert got["HAS"]["new"] == 1.234 and got["HAS"]["source"] == "yfinance_5yr"     # 値を返す銘柄は今までどおり
+
+
+def test_refresh_skips_when_no_attributes_even_if_regression_possible(isolated_config, monkeypatch):
+    monkeypatch.setattr(bf, "_get_market_data_attributes", lambda t: None)
+    monkeypatch.setattr(bf, "regression_beta", lambda t: 1.4)
+    updated, skipped = bf.refresh_tickers(["NOATTR"])
+    assert not updated and skipped and skipped[0]["ticker"] == "NOATTR"

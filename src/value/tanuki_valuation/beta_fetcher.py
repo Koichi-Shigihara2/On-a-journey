@@ -24,6 +24,8 @@ src/value/tanuki_valuation/beta_fetcher.py
       Market_Data_Weekly_Update.yml（毎週日曜）が生成する。対象銘柄の
       attributes/{TICKER}.jsonが未生成の場合はスキップされる
       （yfinanceへの直接フォールバックは行わない・市場データ層専任）
+    - yfinance の beta が None の銘柄（属性はある）は、直近60か月の月次リターン対 S&P500 の回帰で求める
+      （regression_beta。source は calc_5y_monthly_vs_GSPC）
     - 上限 2.5 / 下限 0.3
     - source が "damodaran_*" の銘柄は上書きしない（手動設定を保護）
     - DISCORD_WEB_HOOK が設定されていれば大きな変化を通知
@@ -52,6 +54,7 @@ if _repo_str not in sys.path:
 # （取得の実体はfetcher.py::fetch_weekly_attributes()に一本化済み、
 # そちらが同等のリトライ機構=safe_yf_ticker経由を持つ）。
 from common.market_data.reader import get_attributes as _get_market_data_attributes
+from common.market_data.reader import get_price_series as _get_price_series
 
 # βの範囲は calculator/wacc.py の1か所（[[DUPLICATE-RULES-ZERO-EPIC-1]] 規則8）。sys.path[0] はこのスクリプトのフォルダ
 from calculator.wacc import BETA_CAP, BETA_FLOOR  # noqa: E402,F401
@@ -107,7 +110,44 @@ def fetch_market_data_beta(ticker: str) -> Optional[float]:
     return attrs.get("beta")
 
 
-def calc_capped_beta(raw_beta: float, ticker: str) -> tuple[float, str]:
+REGRESSION_MONTHS = 60   # 月次の終値の本数（Yahoo の 5y・1mo と同じ＝リターンは59個）
+REGRESSION_INDEX = "^GSPC"
+REGRESSION_SOURCE = "calc_5y_monthly_vs_GSPC"
+
+
+def _month_end_closes(symbol: str, days: int = 1600) -> dict[str, float]:
+    """daily/ の日次の終値から、月ごとの最後の営業日の終値（当月は最新の日）を返す（{"YYYY-MM": close}）。"""
+    last: dict[str, tuple[str, float]] = {}
+    for r in _get_price_series(symbol, days=days):
+        c = r.get("close")
+        if r.get("_gap") or c is None:
+            continue
+        m = r["date"][:7]
+        if m not in last or r["date"] > last[m][0]:
+            last[m] = (r["date"], float(c))
+    return {m: v[1] for m, v in last.items()}
+
+
+def regression_beta(ticker: str, months: int = REGRESSION_MONTHS) -> Optional[float]:
+    """yfinance の beta が None のときの求め方（1か所）。直近 months 本の月次の終値（当月は最新の日まで）の
+    リターンの共分散 ÷ S&P500（^GSPC）の分散。Yahoo の 5年・月次（60本→リターン59個）と同じ定義。
+    市場データ層（daily/）だけを読む。終値が months 本そろわなければ None。"""
+    a, b = _month_end_closes(ticker), _month_end_closes(REGRESSION_INDEX)
+    ms = sorted(set(a) & set(b))
+    if len(ms) < months:
+        return None
+    ms = ms[-months:]
+    ra = [a[ms[i]] / a[ms[i - 1]] - 1 for i in range(1, len(ms))]
+    rb = [b[ms[i]] / b[ms[i - 1]] - 1 for i in range(1, len(ms))]
+    n = len(ra)
+    ma, mb = sum(ra) / n, sum(rb) / n
+    var = sum((x - mb) ** 2 for x in rb)
+    if var == 0:
+        return None
+    return sum((x - ma) * (y - mb) for x, y in zip(ra, rb)) / var
+
+
+def calc_capped_beta(raw_beta: float, ticker: str, base_source: str = "yfinance_5yr") -> tuple[float, str]:
     """上限・下限を適用し (capped_beta, source_string) を返す。
 
     [[BETA-FALLBACK-DESIGN-GAPS-1]]: raw_beta<=0は、data_fetcher.py::
@@ -124,9 +164,10 @@ def calc_capped_beta(raw_beta: float, ticker: str) -> tuple[float, str]:
               f"下限{BETA_FLOOR}へクリップして書き込みますが、取得元データ"
               f"（common/market_data/attributes/）の異常の可能性があるため"
               f"確認してください。")
+    raw_beta = round(raw_beta, 3)
     capped = max(BETA_FLOOR, min(BETA_CAP, raw_beta))
-    src = "yfinance_5yr"
-    if capped != round(raw_beta, 3):
+    src = base_source
+    if capped != raw_beta:
         src += f"_capped_from_{round(raw_beta, 2)}"
     return round(capped, 3), src
 
@@ -174,6 +215,11 @@ def refresh_tickers(
             continue
 
         raw_beta = fetch_market_data_beta(ticker)
+        base_source = "yfinance_5yr"
+        if raw_beta is None and _get_market_data_attributes(ticker) is not None:
+            # 属性はあるが yfinance の beta が None（例: AVGO）→ 月次の回帰で求める
+            raw_beta = regression_beta(ticker)
+            base_source = REGRESSION_SOURCE
         if raw_beta is None:
             skipped.append({
                 "ticker": ticker,
@@ -182,7 +228,7 @@ def refresh_tickers(
             })
             continue
 
-        new_beta, src = calc_capped_beta(raw_beta, ticker)
+        new_beta, src = calc_capped_beta(raw_beta, ticker, base_source)
         old_beta = cur.get("beta")
 
         if old_beta is not None and abs(new_beta - old_beta) < 0.01:
