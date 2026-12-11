@@ -1,15 +1,15 @@
 {
   "intrinsic_value_per_share": 23.665030777502487,
   "intrinsic_value_beta": 4.03,
-  "upside_percent_beta": -95.8,
-  "intrinsic_value_rf": 191.44,
-  "upside_percent_rf": 97.9,
+  "upside_percent_beta": -95.9,
+  "intrinsic_value_rf": 198.6,
+  "upside_percent_rf": 104.4,
   "reverse_growth": {
     "status": "ok",
-    "reverse_g": 0.6322324785904582,
+    "reverse_g": 0.6342008186426481,
     "reason": null
   },
-  "intrinsic_value_rf_rate": 0.04928999900817871,
+  "intrinsic_value_rf_rate": 0.04883000373840332,
   "v0": 81711043434.17242,
   "v0_note": "v0はβ込みCAPMベース（intrinsic_value_betaの参考値）。メインの理論株価計算根拠はdcf_components.v0_rm（market_return 10%固定・βなし）を参照すること。",
   "alpha": 0.8,
@@ -25,31 +25,31 @@
     "1年後": {
       "future_value": 27.83,
       "value_growth_pct": 17.6,
-      "expected_return_pct": -71.2
+      "expected_return_pct": -71.4
     },
     "2年後": {
       "future_value": 32.73,
       "value_growth_pct": 38.3,
-      "expected_return_pct": -66.2
+      "expected_return_pct": -66.3
     },
     "3年後": {
       "future_value": 38.49,
       "value_growth_pct": 62.6,
-      "expected_return_pct": -60.2
+      "expected_return_pct": -60.4
     },
     "4年後": {
       "future_value": 39.83,
       "value_growth_pct": 68.3,
-      "expected_return_pct": -58.8
+      "expected_return_pct": -59.0
     },
     "5年後": {
       "future_value": 41.23,
       "value_growth_pct": 74.2,
-      "expected_return_pct": -57.4
+      "expected_return_pct": -57.6
     }
   },
-  "upside_percent": -75.5,
-  "calculation_date": "2026-12-11T19:10:19+09:00",
+  "upside_percent": -75.6,
+  "calculation_date": "2026-12-12T06:47:57+09:00",
   "formula": "Koichi式 v8.2.0（動的WACC + two_stage DCF + FCFベース自動判定 + 成長オプション）",
   "dcf_type": "two_stage",
   "growth": {
@@ -208,7 +208,7 @@
       "total_transient_amount": 1542000000,
       "ai_assessment": {
         "assessment": "transient",
-        "reasoning": "すべての項目が一過性の事業再編費用と明記されており、事業運営上の一時的なリストラ関連費用と判断される。"
+        "reasoning": "すべての項目の理由が『一過性の事業再編費用』と明記されており、事業運営上の一時的なリストラ費用と判断される。"
       }
     },
     "action": "excluded",
@@ -302,19 +302,19 @@
     "bear": {
       "growth_rate": 0.123,
       "rice": 0.422,
-      "rice_per_ratio": 0.027,
+      "rice_per_ratio": 0.0269,
       "rice_adj": 1.045
     },
     "base": {
       "growth_rate": 0.176,
       "rice": 0.604,
-      "rice_per_ratio": 0.0386,
+      "rice_per_ratio": 0.0385,
       "rice_adj": 1.496
     },
     "bull": {
       "growth_rate": 0.211,
       "rice": 0.724,
-      "rice_per_ratio": 0.0463,
+      "rice_per_ratio": 0.0461,
       "rice_adj": 1.793
     }
   },
@@ -341,7 +341,7 @@
     "roe_10yr_avg": 0.5529017784012702,
     "roe_years_used": 9,
     "roe_outlier_adj": true,
-    "current_price": 96.76000213623047,
+    "current_price": 97.18000030517578,
     "latest_revenue": 67357000000.0,
     "rpo": 664000000000,
     "beta": 1.813,
@@ -373,22 +373,22 @@
     "rpo_pv": 28725161454.037144,
     "growth_option_pv": 0,
     "alpha_uncapped": 2.3221874692853346,
-    "per_gaap_ttm_sec": 15.641151255066063,
+    "per_gaap_ttm_sec": 15.709043511600695,
     "per_forward_yf": 8.7645645,
-    "market_cap_sec": 295930581745.8499,
+    "market_cap_sec": 297215103239.48517,
     "market_cap_source": "sec",
-    "market_cap_yf_gap": 0.019392615485339437,
+    "market_cap_yf_gap": 0.014986945279579889,
     "shares_wd": 3000000000.0,
     "shares_issued": 57736000.0,
     "shares_note": null,
     "shares_cover": 3023736000.0,
     "shares_cover_date": "2026-09-07",
     "outstanding_gap_pct": -1.1,
-    "per_adjusted_ttm": 12.56,
+    "per_adjusted_ttm": 12.61,
     "peg": 2.36,
-    "ps_ttm_sec": 4.122973998911195,
+    "ps_ttm_sec": 4.1408702524449,
     "ev_ebitda": 12.489,
-    "ma200": 149.9556999206543,
+    "ma200": 149.6900499343872,
     "forward_eps": 11.03991,
     "next_quarter_eps": 1.89,
     "analyst_target_median": 225.0,
@@ -447,11 +447,11 @@
     "overall": "PASS",
     "ai_comment": null
   },
-  "required_growth_rf_base": -0.18065089703568005,
-  "risk_free_rate_live": 0.04928999900817871,
-  "risk_free_rate_live_date": "2026-12-10",
+  "required_growth_rf_base": -0.17994083258647875,
+  "risk_free_rate_live": 0.04883000373840332,
+  "risk_free_rate_live_date": "2026-12-11",
   "risk_free_rate_live_source": "tnx",
-  "required_growth_rf_live": -0.07985255422455984,
+  "required_growth_rf_live": -0.08506203249652822,
   "tanuki_score": "WATCH",
   "funda_score": 100,
   "score_comment": "DCF信頼性LOW(実績FCF赤字)のためupside依存判定を抑制→WATCH",
@@ -575,7 +575,7 @@
   "computed_runway_basis": "ttm",
   "computed_runway_ttm_end": "2026-08-31",
   "computed_runway_months": 16.35041782729805,
-  "net_current_assets_ratio": 0.0478,
+  "net_current_assets_ratio": 0.0476,
   "dupont": {
     "ni_ttm": 18920000000,
     "revenue_ttm": 71776000000,
@@ -619,7 +619,7 @@
   "segment_ttm_applied": false,
   "phase1_growth_original": 0.1759,
   "phase1_growth_auto_adjusted": false,
-  "recommended_g": 0.19535763633870748,
+  "recommended_g": 0.19535763633870745,
   "fcf_margin_bear_mult_applied": false,
   "fcf_margin_note": null,
   "guidance_gap": {
@@ -634,11 +634,11 @@
   },
   "eps_revision_mark": null,
   "upside_context": {
-    "upside_percent_beta": -95.8,
-    "reverse_g": 0.6322324785904582,
+    "upside_percent_beta": -95.9,
+    "reverse_g": 0.6342008186426481,
     "tanuki_growth": 0.1759,
     "analyst_revenue_growth": null,
-    "gap_tanuki_pt": -45.6,
+    "gap_tanuki_pt": -45.8,
     "gap_analyst_pt": null,
     "status": "ok",
     "reason": null
@@ -646,7 +646,7 @@
   "handset_growth_age": {
     "status": "fresh",
     "updated": "2026-12-11",
-    "age_days": 0,
+    "age_days": 1,
     "label": null
   },
   "growth_sanity": {
@@ -659,8 +659,8 @@
     "rev_cagr_3yr": 0.10476732816565715,
     "rev_cagr_5yr": 0.10721151086579872,
     "g_fundamental": 0.3412901392441034,
-    "recommended_g_median": 0.19535763633870748,
-    "recommended_g": 0.19535763633870748,
+    "recommended_g_median": 0.19535763633870745,
+    "recommended_g": 0.19535763633870745,
     "growth_blend_s": 0.0,
     "rec_evidence_weight": 5.0,
     "rev_cagr_2yr": null,
