@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>浅い段のスクリーン — On a Journey</title>
+  <style>
+    :root{--bg:#0a0d14;--sur:#111520;--bdr:#1e2840;--txt:#e2e8f0;--mut:#64748b;--acc:#3b82f6;--mono:'Space Mono',monospace}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{background:var(--bg);color:var(--txt);font-family:'DM Sans',sans-serif;font-size:13px;padding:20px}
+    h1{font-size:18px;margin-bottom:6px} .note{color:var(--mut);font-size:12px;margin-bottom:12px;line-height:1.6}
+    .bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px;align-items:center}
+    input,select{background:var(--sur);border:1px solid var(--bdr);color:var(--txt);padding:5px 8px;font-size:12px}
+    table{border-collapse:collapse;width:100%} th,td{border-bottom:1px solid var(--bdr);padding:4px 8px;text-align:right;white-space:nowrap}
+    th{cursor:pointer;color:var(--mut);position:sticky;top:0;background:var(--bg)} td:first-child,th:first-child,td:nth-child(2),th:nth-child(2){text-align:left}
+    .flag{color:#f59e0b;font-size:11px} .wrap{overflow-x:auto}
+  </style>
+</head>
+<body>
+  <h1>浅い段のスクリーン（S&amp;P500）</h1>
+  <p class="note">SEC の標準の項目と株価だけで機械的に出した数字の一覧です。<b>判定（BUY など）・理論株価・ファンダ点は出しません</b>（これらは深い段＝登録銘柄だけ）。
+    「自分比」は、その銘柄自身の月末の倍率の履歴の中での現在の位置（0〜100、低いほど自分の過去より低い倍率）。異常な値は直さず「印」に出します。
+    気になる銘柄は、登録の手順（register_ticker.py）で深い段に入れて確かめます。</p>
+  <div class="bar">
+    <input id="q" placeholder="銘柄・社名で絞る" oninput="draw()">
+    <label><input type="checkbox" id="onlyok" checked onchange="draw()"> 取れた銘柄だけ</label>
+    <label>倍率の自分比（PER）が <input id="pmax" type="number" value="" style="width:60px" oninput="draw()"> 以下</label>
+    <label>希薄化（年率%）が <input id="dmax" type="number" value="" style="width:60px" oninput="draw()"> 以下</label>
+    <span id="meta" class="note" style="margin:0"></span>
+  </div>
+  <div class="wrap"><table id="t"></table></div>
+<script>
+const COLS = [
+  ['ticker','銘柄'],['name','社名'],['price','株価'],['per','PER'],['per_own_pctl','PER自分比'],['ev_sales','EV/売上'],['ev_sales_own_pctl','EV/売上自分比'],
+  ['p_tbv','P/TBV'],['rotce_ttm','ROTCE(TTM)'],['rotce_pctl','ROTCE自分比'],['revenue_growth_pct','売上成長%'],['op_margin_pct','営業利益率%'],
+  ['fcf_yield_pct','FCF利回り%'],['dilution_annual_pct','希薄化%/年'],['flags','印・取れなかった理由']];
+let rows = [], sortKey = 'ticker', sortDir = 1;
+function fmt(k, v, r) {
+  if (k === 'flags') return '<span class="flag">' + [r.reason].concat(v || []).filter(Boolean).join(' / ') + '</span>';
+  if (v == null) return '—';
+  if (typeof v === 'number') return k === 'rotce_ttm' ? (v * 100).toFixed(1) + '%' : (Math.abs(v) >= 1e6 ? v.toExponential(2) : v.toLocaleString('en-US', {maximumFractionDigits: 2}));
+  return v;
+}
+function draw() {
+  const q = document.getElementById('q').value.toLowerCase(), ok = document.getElementById('onlyok').checked;
+  const pmax = parseFloat(document.getElementById('pmax').value), dmax = parseFloat(document.getElementById('dmax').value);
+  let v = rows.filter(r => (!ok || r.status === 'ok') && (!q || (r.ticker + ' ' + (r.name || '')).toLowerCase().includes(q))
+    && (isNaN(pmax) || (r.per_own_pctl != null && r.per_own_pctl <= pmax)) && (isNaN(dmax) || (r.dilution_annual_pct != null && r.dilution_annual_pct <= dmax)));
+  v.sort((a, b) => { const x = a[sortKey], y = b[sortKey]; if (x == null) return 1; if (y == null) return -1; return (x > y ? 1 : x < y ? -1 : 0) * sortDir; });
+  document.getElementById('t').innerHTML = '<tr>' + COLS.map(c => `<th onclick="sortBy('${c[0]}')">${c[1]}</th>`).join('') + '</tr>' +
+    v.map(r => '<tr>' + COLS.map(c => `<td>${fmt(c[0], r[c[0]], r)}</td>`).join('') + '</tr>').join('');
+  document.getElementById('meta').textContent = v.length + ' / ' + rows.length + ' 件';
+}
+function sortBy(k) { sortDir = (sortKey === k) ? -sortDir : 1; sortKey = k; draw(); }
+fetch('data/shallow_summary.json?t=' + Date.now()).then(r => r.json()).then(d => {
+  rows = d.rows; document.getElementById('meta').dataset.at = d.generated_at; draw();
+}).catch(() => { document.getElementById('meta').textContent = 'データを取得できませんでした'; });
+</script>
+</body>
+</html>
