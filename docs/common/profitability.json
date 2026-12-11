@@ -1,7 +1,7 @@
 {
  "_schema_version": "1.0",
  "_description": "収益の段階・黒字化の見込み・構造的赤字・赤字の質の点数（common/profitability.py が機械で作る）。読み手は [[DEFICIT-QUALITY-ADOPT-1]] で寄せる（今は読む処理なし）",
- "generated_at": "2026-12-11T09:57:09+00:00",
+ "generated_at": "2026-12-11T10:48:26+00:00",
  "rules": {
   "revenue_stage": "TTMの営業利益（GAAP）",
   "breakeven_method": "ttm_operating_margin_ols_8q",
@@ -1007,6 +1007,80 @@
     "score": 50.0,
     "reason": "売上CAGR +24% (成長中) / R&D+SM 17% (低投資) / 粗利率 68% (良好) / 純利益黒字",
     "fiscal_year_end": "2025-11-02"
+   }
+  },
+  "BE": {
+   "as_of": "2026-12-11",
+   "ttm_end": "2026-09-30",
+   "ttm_operating_income": 567405000.0,
+   "ttm_revenue": 3829939000.0,
+   "operating_margin": 0.1481,
+   "revenue_stage": "profit",
+   "revenue_stage_label": "黒字",
+   "stage_reason": "TTMの営業利益がプラス（2026-09-30）",
+   "breakeven": null,
+   "ttm_operating_income_adjusted": 567405000.0,
+   "noncash_adjustment": {
+    "status": "none",
+    "ttm_addback": 0.0,
+    "share_of_ttm_operating_income": 0.0,
+    "by_kind": {},
+    "candidates": []
+   },
+   "operating_state_history": [
+    [
+     "2026-08-31",
+     "profit",
+     "ttm"
+    ],
+    [
+     "2026-09-30",
+     "profit",
+     "ttm"
+    ],
+    [
+     "2026-10-31",
+     "profit",
+     "ttm"
+    ],
+    [
+     "2026-11-30",
+     "profit",
+     "ttm"
+    ]
+   ],
+   "structural_deficit": {
+    "value": false,
+    "fcf_points": [
+     [
+      "2026-09-30",
+      436704000.0
+     ],
+     [
+      "2025-09-30",
+      135193000.0
+     ],
+     [
+      "2024-09-30",
+      -334397000.0
+     ],
+     [
+      "2023-09-30",
+      -621035000.0
+     ],
+     [
+      "2022-09-30",
+      -207319000.0
+     ]
+    ],
+    "fcf_5yr_avg": -118170800.0,
+    "fcf_2yr_avg": 285948500.0
+   },
+   "deficit_quality": {
+    "verdict": "BAD_DEFICIT",
+    "score": 20.0,
+    "reason": "売上CAGR +19% (緩成長) / R&D+SM 9% (低投資) / 粗利率 29% (低い)",
+    "fiscal_year_end": "2025-12-31"
    }
   },
   "BKNG": {
@@ -2681,6 +2755,80 @@
     "fiscal_year_end": "2026-04-30"
    }
   },
+  "ETN": {
+   "as_of": "2026-12-11",
+   "ttm_end": "2026-09-30",
+   "ttm_operating_income": 5538000000.0,
+   "ttm_revenue": 31984000000.0,
+   "operating_margin": 0.1731,
+   "revenue_stage": "profit",
+   "revenue_stage_label": "黒字",
+   "stage_reason": "TTMの営業利益がプラス（2026-09-30）",
+   "breakeven": null,
+   "ttm_operating_income_adjusted": 5538000000.0,
+   "noncash_adjustment": {
+    "status": "none",
+    "ttm_addback": 0.0,
+    "share_of_ttm_operating_income": 0.0,
+    "by_kind": {},
+    "candidates": []
+   },
+   "operating_state_history": [
+    [
+     "2026-08-31",
+     "profit",
+     "ttm"
+    ],
+    [
+     "2026-09-30",
+     "profit",
+     "ttm"
+    ],
+    [
+     "2026-10-31",
+     "profit",
+     "ttm"
+    ],
+    [
+     "2026-11-30",
+     "profit",
+     "ttm"
+    ]
+   ],
+   "structural_deficit": {
+    "value": false,
+    "fcf_points": [
+     [
+      "2026-09-30",
+      3795000000.0
+     ],
+     [
+      "2025-09-30",
+      3322000000.0
+     ],
+     [
+      "2024-09-30",
+      3232000000.0
+     ],
+     [
+      "2023-09-30",
+      2789000000.0
+     ],
+     [
+      "2022-09-30",
+      1590000000.0
+     ]
+    ],
+    "fcf_5yr_avg": 2945600000.0,
+    "fcf_2yr_avg": 3558500000.0
+   },
+   "deficit_quality": {
+    "verdict": "PROFITABLE",
+    "score": 23.0,
+    "reason": "売上CAGR 10% (成長鈍化) / R&D+SM 3% (低投資) / 粗利率 38% (普通) / 純利益黒字",
+    "fiscal_year_end": "2025-12-31"
+   }
+  },
   "FICO": {
    "as_of": "2026-12-10",
    "ttm_end": "2026-09-30",
@@ -2753,6 +2901,82 @@
     "score": 45.0,
     "reason": "売上CAGR +19% (緩成長) / R&D+SM 10% (低投資) / 粗利率 86% (高収益構造) / 純利益黒字",
     "fiscal_year_end": "2026-09-30"
+   }
+  },
+  "FIX": {
+   "as_of": "2026-12-11",
+   "ttm_end": "2026-09-30",
+   "ttm_operating_income": 2094998000.0,
+   "ttm_revenue": 12543357000.0,
+   "operating_margin": 0.167,
+   "revenue_stage": "profit",
+   "revenue_stage_label": "黒字",
+   "stage_reason": "TTMの営業利益がプラス（2026-09-30）",
+   "breakeven": null,
+   "ttm_operating_income_adjusted": 2125247000.0,
+   "noncash_adjustment": {
+    "status": "none",
+    "ttm_addback": 30249000.0,
+    "share_of_ttm_operating_income": 0.0144,
+    "by_kind": {
+     "fair_value_change": 30249000.0
+    },
+    "candidates": []
+   },
+   "operating_state_history": [
+    [
+     "2026-08-31",
+     "profit",
+     "ttm"
+    ],
+    [
+     "2026-09-30",
+     "profit",
+     "ttm"
+    ],
+    [
+     "2026-10-31",
+     "profit",
+     "ttm"
+    ],
+    [
+     "2026-11-30",
+     "profit",
+     "ttm"
+    ]
+   ],
+   "structural_deficit": {
+    "value": false,
+    "fcf_points": [
+     [
+      "2026-09-30",
+      2441393000.0
+     ],
+     [
+      "2025-09-30",
+      798790000.0
+     ],
+     [
+      "2024-09-30",
+      715943000.0
+     ],
+     [
+      "2023-09-30",
+      515427000.0
+     ],
+     [
+      "2022-09-30",
+      155762000.0
+     ]
+    ],
+    "fcf_5yr_avg": 925463000.0,
+    "fcf_2yr_avg": 1620091500.0
+   },
+   "deficit_quality": {
+    "verdict": "PROFITABLE",
+    "score": 40.0,
+    "reason": "売上CAGR +30% (高成長) / 投資比率計算不可 / 粗利率 24% (低い) / 純利益黒字",
+    "fiscal_year_end": "2025-12-31"
    }
   },
   "FLYW": {
@@ -4669,6 +4893,80 @@
     "fiscal_year_end": "2025-12-31"
    }
   },
+  "MPWR": {
+   "as_of": "2026-12-11",
+   "ttm_end": "2026-09-30",
+   "ttm_operating_income": 1102669000.0,
+   "ttm_revenue": 3738391000.0,
+   "operating_margin": 0.295,
+   "revenue_stage": "profit",
+   "revenue_stage_label": "黒字",
+   "stage_reason": "TTMの営業利益がプラス（2026-09-30）",
+   "breakeven": null,
+   "ttm_operating_income_adjusted": 1102669000.0,
+   "noncash_adjustment": {
+    "status": "none",
+    "ttm_addback": 0.0,
+    "share_of_ttm_operating_income": 0.0,
+    "by_kind": {},
+    "candidates": []
+   },
+   "operating_state_history": [
+    [
+     "2026-08-31",
+     "profit",
+     "ttm"
+    ],
+    [
+     "2026-09-30",
+     "profit",
+     "ttm"
+    ],
+    [
+     "2026-10-31",
+     "profit",
+     "ttm"
+    ],
+    [
+     "2026-11-30",
+     "profit",
+     "ttm"
+    ]
+   ],
+   "structural_deficit": {
+    "value": false,
+    "fcf_points": [
+     [
+      "2026-09-30",
+      609362000.0
+     ],
+     [
+      "2025-09-30",
+      705171000.0
+     ],
+     [
+      "2024-09-30",
+      678920000.0
+     ],
+     [
+      "2023-09-30",
+      480490000.0
+     ],
+     [
+      "2022-09-30",
+      159079000.0
+     ]
+    ],
+    "fcf_5yr_avg": 526604400.0,
+    "fcf_2yr_avg": 657266500.0
+   },
+   "deficit_quality": {
+    "verdict": "PROFITABLE",
+    "score": 40.0,
+    "reason": "売上CAGR +16% (緩成長) / R&D+SM 14% (低投資) / 粗利率 55% (良好) / 純利益黒字",
+    "fiscal_year_end": "2025-12-31"
+   }
+  },
   "MRVL": {
    "as_of": "2026-12-10",
    "ttm_end": "2026-10-31",
@@ -4891,6 +5189,74 @@
     "score": 40.0,
     "reason": "売上CAGR +16% (緩成長) / R&D+SM 19% (低投資) / 粗利率 68% (良好) / 純利益黒字",
     "fiscal_year_end": "2026-06-30"
+   }
+  },
+  "MTZ": {
+   "as_of": "2026-12-11",
+   "ttm_end": null,
+   "ttm_operating_income": null,
+   "ttm_revenue": null,
+   "operating_margin": null,
+   "revenue_stage": "unclassified",
+   "revenue_stage_label": "区分なし",
+   "stage_reason": "TTMの営業利益・売上を作れない（4四半期がそろわない）",
+   "breakeven": null,
+   "ttm_operating_income_adjusted": null,
+   "noncash_adjustment": null,
+   "operating_state_history": [
+    [
+     "2026-08-31",
+     "unknown",
+     "none"
+    ],
+    [
+     "2026-09-30",
+     "unknown",
+     "none"
+    ],
+    [
+     "2026-10-31",
+     "unknown",
+     "none"
+    ],
+    [
+     "2026-11-30",
+     "unknown",
+     "none"
+    ]
+   ],
+   "structural_deficit": {
+    "value": false,
+    "fcf_points": [
+     [
+      "2026-09-30",
+      404619000.0
+     ],
+     [
+      "2025-09-30",
+      416511000.0
+     ],
+     [
+      "2024-09-30",
+      1004600000.0
+     ],
+     [
+      "2023-09-30",
+      222754000.0
+     ],
+     [
+      "2022-09-30",
+      161571000.0
+     ]
+    ],
+    "fcf_5yr_avg": 442011000.0,
+    "fcf_2yr_avg": 410565000.0
+   },
+   "deficit_quality": {
+    "verdict": "PROFITABLE",
+    "score": 20.0,
+    "reason": "売上CAGR +14% (緩成長) / 投資比率計算不可 / 粗利率 13% (低い) / 純利益黒字",
+    "fiscal_year_end": "2025-12-31"
    }
   },
   "MU": {
@@ -5536,6 +5902,80 @@
     "score": 70.0,
     "reason": "売上CAGR +33% (高成長) / R&D+SM 36% (標準) / 粗利率 82% (高収益構造) / 純利益黒字",
     "fiscal_year_end": "2025-12-31"
+   }
+  },
+  "POWL": {
+   "as_of": "2026-12-11",
+   "ttm_end": "2026-09-30",
+   "ttm_operating_income": 264988000.0,
+   "ttm_revenue": 1256246000.0,
+   "operating_margin": 0.2109,
+   "revenue_stage": "profit",
+   "revenue_stage_label": "黒字",
+   "stage_reason": "TTMの営業利益がプラス（2026-09-30）",
+   "breakeven": null,
+   "ttm_operating_income_adjusted": 264988000.0,
+   "noncash_adjustment": {
+    "status": "none",
+    "ttm_addback": 0.0,
+    "share_of_ttm_operating_income": 0.0,
+    "by_kind": {},
+    "candidates": []
+   },
+   "operating_state_history": [
+    [
+     "2026-08-31",
+     "profit",
+     "ttm"
+    ],
+    [
+     "2026-09-30",
+     "profit",
+     "ttm"
+    ],
+    [
+     "2026-10-31",
+     "profit",
+     "ttm"
+    ],
+    [
+     "2026-11-30",
+     "profit",
+     "ttm"
+    ]
+   ],
+   "structural_deficit": {
+    "value": false,
+    "fcf_points": [
+     [
+      "2026-09-30",
+      415229000.0
+     ],
+     [
+      "2025-09-30",
+      154788000.0
+     ],
+     [
+      "2024-09-30",
+      96678000.0
+     ],
+     [
+      "2023-09-30",
+      174734000.0
+     ],
+     [
+      "2022-09-30",
+      -6033000.0
+     ]
+    ],
+    "fcf_5yr_avg": 167079200.0,
+    "fcf_2yr_avg": 285008500.0
+   },
+   "deficit_quality": {
+    "verdict": "PROFITABLE",
+    "score": 43.0,
+    "reason": "売上CAGR +22% (成長中) / R&D+SM 1% (低投資) / 粗利率 31% (普通) / 純利益黒字",
+    "fiscal_year_end": "2026-09-30"
    }
   },
   "PWR": {

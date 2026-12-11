@@ -1,0 +1,381 @@
+ETN INTEGRATED INVESTMENT REPORT
+Generated: 2026-12-11T20:03:49+09:00
+Price: $319.93
+Validation_Status: PASS (品質ゲート: 全チェック通過)
+
+[1. TANUKI SCORE]
+Classification: TRIM
+Funda_Score: 80/100
+Timing_Score (components):
+  Deviation_Rate: -69.8%
+  MA200_Deviation: -18.8%
+  HypeCore_Phase: Phase4 (期待剥落期)
+  Analyst_Consensus: Buy | Target: $470 median ($333-$556) | 26 analysts | vs IV: +385.7%
+Comment: 割高(-70%超)、FCF黒字、売上成長加速
+Definition:
+
+Funda_Score: Composite score of financial health,
+growth, and profitability (0-100)
+Timing_Score: Reference indicators — deviation from IV,
+MA200 momentum, hype phase, analyst consensus
+(composite score requires FG index, shown as components)
+BUY: Funda>=50 AND upside>20% AND Timing>=50
+WATCH: Funda>=50 AND upside>=0% (not BUY)
+HOLD: Funda good, within tolerance range
+TRIM: Funda good, overvalued(upside<-30%), post-euphoria, required growth exceeds TTM_YoY
+GROWTH_PREMIUM: Would-be-TRIM, but TTM_YoY growth already exceeds required growth
+SELL: Funda deteriorating or long-term downtrend
+PASS: Funda<25, excluded from consideration
+
+
+[2. MATRIX POSITION]
+Matrix: ①投資効率系
+Quadrant: 左上
+Label: 割高×高効率
+Key_Metric_Y: RICE = 3.454
+Deviation_Rate: -69.8%
+Thresholds:
+  RICE_Threshold: 3.0/1.0/0 (>=3.0=high, 1.0-3.0=medium, 0-1.0=low, <0=undefined OCF-negative)
+  ROE_Threshold: 15% (above=high profitability)
+  FCFMargin_Threshold: 15% (above=high cash generation)
+  Deviation_Threshold: 0% (positive=undervalued)
+Definition:
+
+Matrix①(投資効率系): Y=RICE, X=Deviation Rate
+RICE = (G × VC_Factor × Q × CF) / WACC
+Applied to: RICE-calculable tickers
+Matrix②(収益性系): Y=ROE_10yr_avg, X=Deviation Rate
+Applied to: Sector-excluded tickers
+(Consumer/Financial/Utilities/RealEstate/Insurance)
+Matrix③(成長性系): Y=Revenue_Growth%, X=Runway(years)
+Applied to: Q-anomaly tickers (deep deficit)
+Matrix④(キャッシュ創出力系): Y=FCF_Margin%, X=Deviation Rate
+Applied to: All tickers with FCF data
+Deviation_Rate = (Intrinsic_Value - Current_Price)
+/ Current_Price x 100
+Positive deviation = undervalued (intrinsic > current)
+
+
+[3. TANUKI VALUATION]
+Current_Price: $319.93
+Intrinsic_Value_BASE: $96.76
+Deviation_BASE: -69.8%
+Scenarios:
+BEAR: Growth=7.6%, IV=$78.52, Deviation=-75.5%
+BASE: Growth=10.9%, IV=$96.76, Deviation=-69.8%
+BULL: Growth=13.1%, IV=$110.09, Deviation=-65.6%
+Return_Outlook(BASE): 1年後: $107.29 (-66.5%) / 3年後: $131.91 (-58.8%) / 5年後: $162.19 (-49.3%)
+  5yr_Annualized_Return: -12.7%/yr
+Growth_Rate_Rec: 11.7% (recommended)
+TTM_YoY_Growth: 20.1%
+(DCF Base vs TTM actual: -9.2pt discount)
+Discount_Rate_Primary: 10.00% (DCF discount rate used)
+WACC_CAPM_Reference: 10.94%
+  参考①β込みWACC_IV: $79.81 (Deviation: -75.1%)
+  参考②Rf理論上限_IV（Rf 4.93%、^TNX 2026-12-10）: $415.67 (Deviation: +29.9%)
+  金利感応度チェック: 10年国債利回りが基準4.30%→現在4.93%（^TNX 2026-12-10）に変化すると、Rf基準の必要成長率は-5.8%→+0.1%（+5.8pt、金利環境のみに起因し企業側の材料変化ではない。参考②と同じRf基準の割引率体系だが、Rm=10%基準の主計算とは別のため単純比較不可）
+Terminal_Growth_Rate: 2.5%
+Beta: 1.165
+Valuation_Gap_Analysis:
+  DCF_IV:           $97 (保守的FCFベース・現在実力値)
+  Market_Price:     $320
+  Gap:              -70% (市場が将来成長を先取り)
+  Implied_FCF_2030: $10.53B (現在株価を正当化するために必要な5年後FCF)
+  Current_FCF:      $2.95B
+  Required_Growth:  29%/yr (現在FCFから必要成長率を逆算)
+FCF_TTM_End: 2026-09-30 (FCF/RICE算出に用いたTTM期末日)
+FCF_Base: $2,945.60M (5yr平均) [ボトムアップ: OCF-CapEx]
+FCF_Breakdown（TTM 2026-09-30）: OCF=$4,908M / CapEx=$1,113M / SBC(非現金)=N/A / D&A=$1,390M
+  [SBCは非現金項目としてOCFに既に加算済みのため、FCF計算には別途
+   加減算していません（参考表示のみ）。ΔNWCの汎用開示は既存データからの
+   直接算出が困難なため見送り、OCF自体の年次推移で代替してください。]
+DCF_Reliability: NORMAL  (通常判定適用)
+Guidance_Gap: 空欄（アナリストの売上予想（次の会計年度）が取れていない）
+Upside_Context: β込みWACCの上昇余地 -75%／逆算した成長率 35.7%・TANUKI 10.9%との差 -24.8pt
+DCF_FCF_PV: $15.09B (5yr discounted FCF sum, pre-alpha, Rm=10%)
+DCF_TV_PV:  $41.90B (terminal value present value, pre-alpha, Rm=10%)
+DCF_v0:     $56.98B (= FCF_PV + TV_PV, Rm=10% enterprise value)
+Alpha_Premium: 0.6413 (HypeCore expectation premium; Rm basis)
+RPO_PV: $0
+Growth_Option_PV: $0
+Equity_Value: $37.70B (= v0 + RPO_PV + GO_PV + Net_Cash $-19.29B)
+Shares_Used: 389.6M (source: sec_weighted)
+→ Intrinsic_Value: $96.76 (= Equity_Value ÷ Shares_Used)
+Sensitivity_Matrix (WACC×成長期間 → IV/share):
+  WACC\Years  3yr  5yr  7yr
+  9.0%       $99.48  $120.19  $141.61
+  10.0%       $79.38  $96.76  $114.42
+  11.0%       $64.01  $78.87  $93.70
+一過性費用の定性評価（AI・参考情報、action判定には未使用）:
+  Assessment: 一時的な問題と判断（参考）
+  Reasoning: すべての項目の理由が『一過性の事業再編費用』と明記されており、事業運営上の一時的な問題と判断される。
+Financial_Health:
+  Net_Debt: $+19.29B (negative=net cash)
+  Total_Debt: $20.11B  Cash: $0.53B  ST_Invest: $0.29B
+  Net_Debt_Period: 2026Q3
+  Finance_Lease: 負債のタグに含まれる（LongTermDebtAndCapitalLeaseObligationsと一致、2026-09-30）
+  SBC_TTM: N/A
+  Dilution_3yr_Annual: -1.01%/yr  自社株買いによる株主還元 ✅
+  Dilution_Comment: 株式数が減少し1株あたり価値が向上している。
+  Next_Earnings_Date: 2027-02-02
+  DuPont_ROE: 純利益率12.2% × 資産回転率0.56x × 財務レバレッジ2.74x = ROE18.6%
+FCF_History:
+  2021: $1.59B (FCF_Margin: 8.1%)
+  2022: $1.94B (FCF_Margin: 9.3%)
+  2023: $2.87B (FCF_Margin: 12.4%)
+  2024: $3.52B (FCF_Margin: 14.1%)
+  2025: $3.55B (FCF_Margin: 12.9%)
+  FCF_CAGR_3yr: +22.5%
+Segment_Breakdown:
+  Electrical Americas: $13.3B (48%, YoY 16%)
+  Electrical Global: $6.8B (25%, YoY 9%)
+  Aerospace: $4.3B (16%, YoY 13%)
+  Vehicle: $2.5B (9%, YoY -10%)
+  eMobility: $0.6B (2%, YoY -9%)
+  Segment_Weighted_Growth: 10.9%
+  (= basis for TANUKI forward growth rate G)
+Definition:
+
+IV Formula (full chain):
+  DCF_v0  = sum(FCF_t / (1+Rm)^t) + TV / (1+Rm)^n  [Rm=10%]
+  P_t     = DCF_v0 + RPO_PV + Growth_Option_PV  (Alphaは参考値表示のみで計算には使用されません)
+  Equity  = P_t + Net_Cash  (= P_t - Net_Debt)
+  IV/share = Equity ÷ Shares_Used
+Discount rate: Rm=10% (market return, Beta=0 benchmark).
+This intentionally excludes market-risk beta to derive
+fundamental value independent of market sentiment.
+高β銘柄では市場WACC比でIVが高めに出る。これは市場リスクを
+意図的に除外した本源価値の設計。市場リスク調整後は
+WACC_CAPM_ReferenceでのIVを参照（割高/割安の絶対判断には両者を併用）
+WACC_CAPM_Reference: Beta-adjusted CAPM estimate (reference only).
+DCF_FCF_PV / DCF_TV_PV above use Rm=10% (sum = DCF_v0).
+Alpha: HypeCore expectation premium (ROE × retention / Rm).
+Capped per sector; MSFT-class: 1.0, SaaS: 0.8, etc.
+RPO: Remaining Performance Obligation. Added outside alpha
+to avoid double-counting (v9.0 fix). Applied only to
+profitable SaaS with RPO/Revenue > 0.3.
+Growth_Option_PV: Optional segment-level growth premium.
+Equity bridge: adds Net_Cash (= -Net_Debt) per share.
+Net_Debt: Total Debt - Cash - ST_Investments. Negative = net cash.
+Lease liabilities excluded (ASC842/IFRS16 operating leases are not
+interest-bearing debt; excluded by design. Adjusted EV approach
+must be stated explicitly if leases are included.)
+Dilution_3yr_Annual: Share count CAGR over 3 years
+Share count source: SEC EDGAR XBRL diluted shares (split-adjusted)
+3%/yr = meaningful shareholder dilution risk
+FCF_CAGR_3yr: FCF compound growth rate (3yr)
+Positive = improving cash generation trend
+Segment_Weighted_Growth: Weighted avg of segment growth rates
+For manually configured segments: used directly as DCF growth rate G
+For unconfigured segments: TTM Revenue Growth is auto-applied,
+then adjusted via recommended_g (median of historical CAGR,
+industry benchmark, RR×ROIC)
+Decay model (TTM/CAGR>50%): fixed 50% TTM + 50% Industry benchmark.
+(GROWTH-1's HypeCore-phase-weighted variant was removed
+2026-08-26; mixing a Timing-side signal into Funda-side
+growth was a design inconsistency with no backtest evidence
+of improved accuracy. See [[LAYER1-GROWTH-HYPEPHASE-DECAY-GAP-1]])
+Next_Earnings_Date: Next quarterly earnings release
+Valuation_Gap_Analysis: Reverse DCF calculation showing
+what FCF growth rate the current market price implies.
+Useful for growth stocks where DCF underestimates
+market-priced future potential.
+
+
+[4. 成長率根拠]
+Phase1成長率 : 10.9%
+成長モデル: セグメント加重モデル（Layer 1）  HypePhase=4
+DCF適用値:  10.9%（セグメント加重平均 → DCF G として直接使用）
+推奨成長率: 11.7%（Layer 2 参考値・DCF未適用）
+推奨成長率の候補: 今の伸び(TTM売上の前年比) 20.1%
+判定         : PLAUSIBLE
+業界ベンチマーク: Machinery / 8.4% (Damodaran 2025)
+signals:
+  - 業界平均Machinery(8.4%)の1.3倍以内 ✅
+  - 過去実績(3yr:9.8% / 5yr:9.0%)と整合 ✅
+Definition:
+
+Growth Rate Methodology:
+Layer 1 (Segment configured): Manual segment weighted average
+Layer 2 (Segment unconfigured): recommended_g auto-applied to DCF
+  If max(rev_cagr_3yr, rev_cagr_5yr, phase1_g) > 50%: decay model
+    recommended_g = (min(max_growth,100%) + industry_benchmark) / 2
+  Else: median of [rev_cagr_3yr, rev_cagr_5yr,
+        industry_benchmark, g_fundamental] (≥2 required)
+  (Note: CAGR_max in [4] = max of rev_cagr_3yr/5yr; distinct from TTM_YoY_Growth in [3])
+Layer 3: TTM_YoY Revenue Growth (if recommended_g unavailable)
+Layer 4: Default 15% (final fallback)
+Industry benchmark: Damodaran 2025 fundgrEB.xls
+
+
+[5. RICE METRICS]
+Available: true
+Exclusion_Reason: N/A
+BEAR: RICE=2.408
+BASE: RICE=3.454
+BULL: RICE=4.151
+Components (BASE scenario):
+G  = 10.9%  [TANUKI forward growth rate]
+Q  = 1.1246   [OCF / (NetIncome + SBC), 3yr avg]
+CF = 2.0166  [RevGrowth / InvestmentIntensity, 1yr lag, 3yr avg]
+CF_adj = 4.0485  [R&D除外・CapExのみ投資強度]
+RICE_adj = 6.935  [参考：R&D資本化想定]
+WACC = 10.0%
+VC_Factor = 1.40  [RICE-1: clamp(ROIC/WACC,0.3,2.0)]
+ROIC_WACC_Ratio = 1.40  [NOPAT/InvestedCapital / 0.10]
+SBC_Adjusted: false
+Definition:
+
+RICE measures reinvestment efficiency and compounding power
+G: Scenario-specific forward revenue growth rate
+Q: Cash conversion quality
+Q = OCF / (NetIncome + SBC), 3-year average (赤字年・利益ほぼゼロ年は除外)
+SBC added back to denominator to normalize
+for stock-based compensation distortion
+CF: Capital efficiency of growth investment
+CF = RevGrowthRate / InvestmentIntensity (1yr lag)
+InvestmentIntensity = (R&D + CapEx) / Revenue, 3yr avg
+VC_Factor (RICE-1): Value Creation Factor = clamp(ROIC/WACC, 0.3, 2.0)
+ROIC > WACC: reinvestment creates value -> G amplified (up to 2x)
+ROIC < WACC: reinvestment destroys value -> G penalized (down to 0.3x)
+ROIC unavailable (pre-profit): VC_Factor=1.0 (backward compatible)
+Discount_Rate_Primary: Actual discount rate applied in DCF (Rm=10%, Beta=0 benchmark)
+WACC_CAPM_Reference: Beta-adjusted CAPM estimate (reference only, not used in DCF)
+Interpretation: RICE>=3.0=high / 1.0-3.0=medium / 0-1.0=low / <0=undefined (OCF negative)
+Note: RICE uses Rm=10% (Beta=0) as a universal benchmark
+for cross-ticker comparability. DCF uses ticker-specific WACC.
+RICE is a proprietary screening metric inspired by
+Damodaran's reinvestment efficiency framework.
+Use as relative ranking tool, not absolute valuation.
+G used in RICE reflects the auto-adjusted recommended_g
+for unconfigured segments.
+
+
+[6. EPS ANALYZER]
+Latest_Adjusted_EPS: $2.7609 (直近四半期値)
+Latest_GAAP_EPS: $2.7669
+Adjustment_Delta: $-0.0061 (restructuring)
+YoY_Growth: 2.2%
+Recent Surprises (Adjusted EPS):
+  2026 Q3: Actual=$2.7609 vs Est=N/A -> N/A%
+  2026 Q2: Actual=$2.1521 vs Est=N/A -> N/A%
+  2026 Q1: Actual=$2.3035 vs Est=N/A -> N/A%
+  2025 Q4: Actual=$2.9439 vs Est=N/A -> N/A%
+Definition:
+
+EPS_Source: SEC EDGAR XBRL (EPS Basic/Diluted tags). May differ from
+press release figures if restatements or segment changes occurred.
+Adjusted EPS: GAAP EPS excluding SBC, one-time charges,
+M&A costs, and other non-recurring items
+Adjustment items classified as:
+SBC / Restructuring / Amortization / LegalSettlement /
+AcquisitionCost / Other
+Surprise Rate = (Actual - Estimate) / |Estimate| x 100
+Positive surprise historically correlates with
+short-term price appreciation (PEAD effect)
+PER_Comparison:
+  Market_PER_GAAP: 32.0x
+  Adjusted_EPS_PER: 31.5x (TTM調整後EPS: $10.1604)
+  Delta: -0.5x (cheaper on adjusted basis)
+Forward_Estimates:
+  Next_Earnings_Date: 2027-02-02
+  Next_Quarter_EPS: $4.14 (yfinance analyst estimate)
+  Next_FY_EPS: $16.47 (yfinance forward EPS)
+Definition:
+
+Market_PER_GAAP: Price / GAAP EPS TTM (market-provided, trailing 12M)
+Adjusted_EPS_PER: Price / Adjusted EPS TTM (self-calculated, same trailing 12M period)
+Gap between the two reveals SBC and one-time impact
+Forward_Estimates: Analyst consensus (external data)
+Compare with TANUKI G scenario for cross-validation
+
+
+[7. HYPECORE]
+Current_Phase: Phase4 (期待剥落期)
+Alpha_Premium: 0.64
+HYPE_Signal: 実体維持・期待崩壊中 — 売上・EPSは強い。期待の過熱訂正が続いているが、実体が下支え。
+Phase_History (recent 6 months):
+2026-07: Phase2 (期待拡大期)
+2026-08: Phase2 (期待拡大期)
+2026-09: Phase2 (期待拡大期)
+2026-10: Phase4 (期待剥落期)
+2026-11: Phase4 (期待剥落期)
+2026-12: Phase4 (期待剥落期)
+Valuation_Multiples (PER・PS: 倍率の部品〈SEC〉、PEG・EV_EBITDA・Forward PER: yfinance):
+  PER: 32.0x
+  PER_Forward_yf: 19.4x
+  PEG: 2.31
+  PS:  3.9x
+  EV_EBITDA: 20.5x
+  Shares_Basis: sec_weighted  加重平均希薄化後 389,600,000・期末後の発行（買い戻しは負） +0  印: cover_not_after_period_end:2026-09-30
+  PEG_Signal: 割高水準（成長率対比でPEG>2.0）
+  PS_Signal: 低水準（売上対比で低い期待）
+Definition:
+
+HypeCore measures market sentiment and hype lifecycle stage
+Phase1 (黎明期/Dawn): Early awareness, pre-euphoria,
+price below MA200, low momentum
+Phase2 (期待拡大期/Expansion): Rising expectations,
+price approaching or above MA200, momentum building
+Phase3 (陶酔期/Euphoria): Peak sentiment, price well above
+MA200, high RSI, strong volume surge
+Phase4 (期待剥落期/Deflation): Sentiment reversal,
+price falling from peak, expectation reset
+Alpha: Growth expectation premium (reference value only,
+not applied to IV calculation; see [3] Alpha_Premium)
+Higher alpha in Phase1-2, lower in Phase3-4
+HYPE_Signal: Combined judgment of Matrix quadrant
+and HypeCore phase
+ERP (Equity Risk Premium, 参考表示):
+  Forward_Earnings_Yield: 5.15%  (ForwardEPS $16.47 / Price $319.93)
+  Risk_Free_Rate (10Y):  4.93%  (^TNX 2026-12-10)
+  ERP: 0.22%
+  ERP_Signal: 期待やや過熱（成長期待が株価に織り込まれ始めている）  [Rf 4.93%, ^TNX 2026-12-10]
+Valuation_Multiples: Market-provided values (yfinance),
+NOT self-calculated. Distinct from TANUKI IV.
+PER: Price / GAAP EPS (trailing)
+PEG: PER / Forward EPS Growth Rate
+PEG<1.0 = growth not fully priced in
+PEG>2.0 = high growth expectation embedded
+PS: Price / Revenue (TTM)
+High PS = market expects significant margin expansion
+EV/EBITDA: Debt-adjusted valuation multiple
+ERP: Forward Earnings Yield - Risk Free Rate (10Y Treasury)
+ERP reflects market EXPECTATION level, not price cheapness.
+ERP<0%  = 期待過熱圏: market prices in aggressive future growth
+ERP0-2% = 期待やや過熱: growth expectations building in price
+ERP2-4% = 期待中立: moderate growth expectations
+ERP≥4%  = 期待冷却圏: little growth expectation in price
+Note: Uses ForwardEPS from yfinance (analyst consensus).
+
+
+[8. STONKS SILO]
+Short_Report_Target: no
+Short_Interest: 2.2%
+Institutional_Ownership: N/A (not in data source)
+Analyst_Consensus: Buy | Target: $470 median ($333-$556) | 26 analysts | vs IV: +385.7%
+Insider_Activity: Buy優勢 | 買い5件 / 売り0件 | 直近90日
+Runway_Months: N/A (profitable or not in STONKS)
+Runway_Basis: 直近4四半期（営業CF−設備投資）・期末 2026-09-30
+Revenue_Growth_YoY: 20.1%
+Next_Earnings_Date: 2027-02-02
+Breakeven_Estimate: 営業黒字：達成済み（TTM営業利益）
+Definition:
+
+Short_Interest: % of float sold short
+High short interest -> squeeze risk if positive catalyst
+Institutional_Ownership: % held by institutions
+High ownership -> stable shareholder base
+Runway: Cash / Annual_FCF_Burn_Rate (years)
+Critical for pre-profit companies; <1yr = distress risk
+Revenue_Growth_YoY: TTM vs prior TTM
+Note: TTM may reflect restated (continuing operations) figures for
+companies that divested business units (e.g., APP Apps segment 2024).
+Primary growth metric for RICE-excluded tickers
+Breakeven_Estimate: Projected year when TTM operating income turns positive (common/profitability.py)
+based on recent 4Q linear trend. Rough estimate only.
+
+==============================================
+DISCLAIMER: This report is generated automatically
+from financial data for reference purposes only.
+Not investment advice.
