@@ -1875,30 +1875,6 @@ Phase 2の説明も「取得時検証6項目の実装」から「複数ソース
 
 （[[DUPLICATE-RULES-ZERO-EPIC-1]]は2026-12-10、終わりの条件〈2026-12-10 時点の検出式で二重0・読み手の決まっていない出力0〉を満たして完了、BACKLOG_DONE.md「2026-12-10（完了）」参照。続きの TTM の窓〈profitability・rotce〉は 2026-12-11 に ID -6 で公開済み、FINDINGS.md の行は「済」）
 
-### [PORTFOLIO-PRICE-WEEKLY-STALE-1] ポートフォリオの株価が週1回しか更新されず、損益が止まる
-**型・処置:** 型A（入力の時点のずれ）・不具合
-**優先度:** 高
-**分類:** Portfolio / `src/portfolio/snapshot.py`・`history.json`
-**登録日:** 2026-11-22
-**発見:** 2026-11-22 チャット（F&G 9.6の極端な相場で、画面の数字を実際の終値・外部の情報と突き合わせた）
-**着手条件:** 月曜の確認の行列（手順34〜37・39 → Dailyの取り消しの原因 → 手順33 → [[TANUKI-SHARES-SINGLE-SOURCE-1]]の公開）の完了後、最初に着手
-
-#### 内容
-- `src/portfolio/snapshot.py` は株価を HypeCore の出力（`docs/value-monitor/hypecore/data/*_poc.json` の `monthly[-1].price`）から取っている。HypeCore は週1回（日曜の SEC Data Update の連鎖＋月曜04:00 UTCの安全網）で、最後の実行は 2026-11-19 19:55 JST（11/18の終値）
-- スナップショットは毎日作られるが、11/19〜11/22 の4日分が同じ株価で、損益は +37.42% のまま
-- 表示と実際（11/20終値、`common/market_data/daily`）：NVDA 150.96→125.53、SOFI 14.11→12.48、CRWV 47.83→39.51
-- 株価の日付を保存しておらず、古さが画面で分からない。ドル円は Market Pulse の値（日中の暫定値）で、取れなければ 150.0 を黙って使う
-- 直す：株価の取得元を `common/market_data/daily`（日次の終値）に変える／株価の日付を保存・表示する／ドル円の既定値 150.0 をやめて欠損を明示する
-- 影響範囲（着手時に洗い出す）：`history.json`（過去分の訂正の要否）、ポートフォリオの画面、HypeCore の出力を株価の元にしている他の読み手の有無
-
-#### 投資判断への影響
-今あり（保有の損益が実際より良く見える）
-
-#### 規模の見込み
-小〜中
-
----
-
 （[[MACRODATA-FRED-IMPORT-PATH-1]]は2026-11-01、次回の確認手順16の確認〈Macro Data Update 成功25件・System Health ✅・MACRO PULSEとMarket PulseのFREDの日付〉で完了、BACKLOG_DONE.md「2026-11-01（完了）」参照）
 
 ---

@@ -4,6 +4,13 @@
 
 ## 2026-12-11（完了）
 
+### [PORTFOLIO-PRICE-WEEKLY-STALE-1] ポートフォリオの株価が週1回しか更新されず、損益が止まる（2026-12-11 完了）
+- 株価・ドル円を `common/market_data/daily` の**確定した終値だけ**（`_provisional` は使わない）に変えた（`src/portfolio/price_source.py`。pandas の無いワークフローで動くよう JSON を直接読む）。スナップショットに `price_date`・`stale_days`・`usdjpy_date`・`price_missing` を保存。取れない銘柄がある日は合計を null、ドル円が無ければ円建てを null（150.0 は廃止）
+- 画面（`docs/portfolio/index.html`）: 推移のグラフは null の日を飛ばす・株価とドル円の日付と古さを表示・ドル円が無ければ「取得できず」
+- 過去分188件を `src/portfolio/backfill_history_prices.py`（既定 dry-run・`--apply`・冪等）で直し、`history.json` の `notes` に残した（直前: 144件で株式評価額が ±1% 超ずれていた。直後: 0件）。brokers の内訳・現金・取得額は直していない
+- 確認: Portfolio Snapshot Update を手で1回（成功。Market Data Daily は動かしていない）。テスト `tests/test_portfolio_price_source.py`（10件）
+
+
 ### ✅ [SEC-JOINT-FILING-PARENT-FACTS-1] 合同の提出（親と子会社）の事実が親の companyfacts に入らない（CEG の9月期）
 **型・処置:** 取り込みの取りこぼし・設計
 **優先度:** 中（CEG は保有ではないが、理論株価が6月期のまま）
