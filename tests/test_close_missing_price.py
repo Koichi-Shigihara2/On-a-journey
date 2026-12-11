@@ -129,6 +129,25 @@ class TestScoreWatcherIgnoresUndetermined:
         changes, state = sw.detect_changes("ADBE", prev)
         assert changes == [] and state == prev
 
+    def test_iv_nonpositive_undetermined_is_notified(self, monkeypatch):
+        """理論株価が0以下（iv_nonpositive）は評価の変化なので通知する（SCORE-WATCHER-IV-NONPOSITIVE-1）"""
+        sw = _import_score_watcher()
+        monkeypatch.setattr(sw, "load_latest", lambda t: {"tanuki_score": "UNDETERMINED", "undetermined_reason": "iv_nonpositive",
+                                                          "score_comment": "理論株価が0以下", "funda_score": 75, "upside_percent": -116.6})
+        monkeypatch.setattr(sw, "load_hype_stage", lambda t: (2, "x"))
+        prev = {"tanuki_score": "WATCH", "funda_score": 75, "upside_percent": -88.0, "hype_stage": 2, "hype_label": "x"}
+        changes, state = sw.detect_changes("CEG", prev)
+        assert [c["type"] for c in changes if c["type"] == "score"] == ["score"]
+        assert "WATCH → **UNDETERMINED**" in changes[0]["detail"] and state["tanuki_score"] == "UNDETERMINED"
+
+    def test_price_missing_undetermined_still_silent(self, monkeypatch):
+        sw = _import_score_watcher()
+        monkeypatch.setattr(sw, "load_latest", lambda t: {"tanuki_score": "UNDETERMINED", "undetermined_reason": "price_missing",
+                                                          "funda_score": 75, "upside_percent": None})
+        monkeypatch.setattr(sw, "load_hype_stage", lambda t: (2, "x"))
+        prev = {"tanuki_score": "BUY", "funda_score": 75, "upside_percent": 150.0}
+        assert sw.detect_changes("ADBE", prev) == ([], prev)
+
 
 class TestMissingTradingDays:
     """MARKETPULSE-TECHPULSE-QQQ-NULL-1（2026-09-26）: 行ごと抜けた取引日の検知と実データでの取り直し"""

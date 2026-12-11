@@ -2688,6 +2688,22 @@ Layer3の保持期間（[[LAYER3-RETENTION-PERIOD-1]]）・日足の履歴（[[M
 ---
 
 
+### [SCORE-WATCHER-IV-NONPOSITIVE-1] 理論株価が0以下の判定不能への変化を通知する（score_watcher）
+**型・処置:** 通知の取りこぼし（直す。登録してから同日に実装）
+**優先度:** 低
+**分類:** `src/value/tanuki_valuation/score_watcher.py`
+**登録日:** 2026-12-11
+**着手条件:** なし（Koichi の指示 2026-12-11）
+
+#### 内容
+- 今の `detect_changes` は tanuki_score が UNDETERMINED なら理由を問わず通知しない（株価の欠けの誤通知を防ぐため）。理論株価が0以下（`undetermined_reason == "iv_nonpositive"`、CEG が 2026-12-11 から該当）の WATCH→UNDETERMINED などが通知されない
+- 直し方: 株価の欠け（`price_missing`・理由なし）は今どおり通知せず前回状態も更新しない。`iv_nonpositive` は通常の変化として扱う（前→UNDETERMINED、UNDETERMINED→後も通知）
+
+#### 規模の見込み
+小
+
+---
+
 ### [SEC-COVER-MULTI-CLASS-STALE-1] 種類株の銘柄の表紙の株数が止まる・取れない（SOUN ほか）
 **型・処置:** 取り込みの取りこぼし
 **優先度:** 中（SOUN は保有。分母は加重平均なので理論株価は動かないが、表示 `outstanding_gap_pct` が −96.2% と誤る）

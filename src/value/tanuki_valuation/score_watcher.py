@@ -116,8 +116,9 @@ def detect_changes(ticker: str, prev_state: dict) -> tuple[list[dict], dict]:
 
     cur_score  = latest.get("tanuki_score")
     # 株価欠損による判定不能（UNDETERMINED、2026-09-26）は観測なしとして扱い、
-    # 通知せず前回状態も更新しない（翌日の「UNDETERMINED→BUY」等の誤通知を防ぐ）
-    if cur_score == "UNDETERMINED":
+    # 通知せず前回状態も更新しない（翌日の「UNDETERMINED→BUY」等の誤通知を防ぐ）。
+    # 理論株価が0以下の判定不能（undetermined_reason == iv_nonpositive）は、銘柄の評価の変化なので通常どおり通知する
+    if cur_score == "UNDETERMINED" and latest.get("undetermined_reason") != "iv_nonpositive":
         return [], prev_state
     cur_funda  = latest.get("funda_score")
     cur_upside = latest.get("upside_percent")
