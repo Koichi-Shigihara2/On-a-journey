@@ -2687,6 +2687,45 @@ Layer3の保持期間（[[LAYER3-RETENTION-PERIOD-1]]）・日足の履歴（[[M
 
 ---
 
+### [SEC-JOINT-FILING-PARENT-FACTS-1] 合同の提出（親と子会社）の事実が親の companyfacts に入らない（CEG の9月期）
+**型・処置:** 取り込みの取りこぼし・設計
+**優先度:** 中（CEG は保有ではないが、理論株価が6月期のまま）
+**分類:** SEC 取り込み（`common/sec_data/fetcher.py`・`_freshness`）
+**登録日:** 2026-12-11
+**着手条件:** Koichi の判断（登録のみ。実装しない）
+
+#### 内容
+- CEG の9月期の10-Q（accn 0001868275-26-000119、11-09）は Constellation Energy Corp（1868275）と Constellation Energy Generation LLC（1168165）の合同の提出。SEC の companyfacts はこの accn を **1168165 の側にだけ**載せ、1868275 の側に12-11 になっても無い（6月期は 1868275 側）。`_freshness` は SEC_LAG（case b）のまま、Layer3・TANUKI は6月期のまま（`M:CEG`）
+- **不採用**: 1168165 の companyfacts を使う案。子会社単体の数字で親会社とは別（昔の別の数字も混ざる）。旧 CIK 統合（`cik_history.json`）にも足さない（FINDINGS の案は不採用）
+- 読み取りの確認（2026-12-11）: accn の XBRL の本体（`ceg-20260930_htm.xml`）は context の entity が全て 1868275、`dei:LegalEntityAxis` の無い context（18個）が親会社。そこから Q3（7-1〜9-30）売上 9,550百万ドル・純利益 1,835百万ドル・株数（加重 354M・表紙 351,608,504〔10-31〕）、YTD（1-1〜9-30）営業CF 4,979百万ドル・CapEx（PaymentsToAcquirePropertyPlantAndEquipment）3,461百万ドル、売上 28,176百万ドルが取れる。子会社の分は `LegalEntityAxis=ceg:ConstellationEnergyGenerationLLCMember` で別
+- 案（銘柄を直書きしない）: `_freshness` が case b（submissions に accn があり companyfacts に無い）を検知したら、その accn の `index.json` から `*_htm.xml` を読み、**context の entity identifier がその銘柄の CIK で、次元の無い context だけ**を companyfacts と同じ形（tag・start・end・val・accn・form・fp・filed）に直して Layer3 の入力へ足す（companyfacts にその accn が入ったら捨てる）。次元つき（セグメント・種類株）は足さない
+- 登録銘柄で合同の提出をしているのは **CEG だけ**（active 86銘柄の直近の10-K/10-Q の提出の書類の filer を読んだ。2026-12-11）。なお SEC_LAG は今 CEG の1件だけ
+- 関連: [[SEC-COVER-MULTI-CLASS-STALE-1]]（同じ「instance を直接読む」道具で種類株の表紙も取れる）
+
+#### 規模の見込み
+中（instance の読み取り器＋Layer3 への合流＋試算。CEG 以外は動かない）
+
+---
+
+### [SEC-COVER-MULTI-CLASS-STALE-1] 種類株の銘柄の表紙の株数が止まる・取れない（SOUN ほか）
+**型・処置:** 取り込みの取りこぼし
+**優先度:** 中（SOUN は保有。分母は加重平均なので理論株価は動かないが、表示 `outstanding_gap_pct` が −96.2% と誤る）
+**分類:** `common/shares_base.py`・表示（stock.html の希薄化・分母の欄）
+**登録日:** 2026-12-11
+**着手条件:** Koichi の判断（登録のみ。実装しない）
+
+#### 内容
+- 原因（読み取り、2026-12-11）: companyfacts の `dei:EntityCommonStockSharesOutstanding` は**次元つき（クラス A・B の別）の値を載せない**。SOUN は2022年以降の表紙がクラス A・B の2値なので companyfacts には SPAC 時代の次元なしの値 17,461,000（2021-07〜2022-03-09、5件）だけが残り、`shares_base.cover_series` がそれを「最新の表紙」に採る。`None`（種類株）の判定は同じ申告に複数の値がある時だけで、値が丸ごと無い場合は効かない。実際の表紙は 2026-11-05 に A 455,858,001＋B 32,535,408
+- `base_shares` は先に `cover_shares`・`outstanding_gap_pct` を埋めてから期末との距離（120日）を見るので、古い値でも gap が出る（補正は `cover_not_after_period_end` で止まるため**分母は動かない**）
+- 全銘柄の数え（active 86、手元の company_facts）: **止まっている3**（SOUN 2022-03-09・HEI 2015-12-15〔26,905,966〕・V 2010-01-27〔469,280,842〕）、**表紙がまったく無い18**（APP・ASTS・BSY・CRWV・DDOG・GOOGL・IOT・META・NET・PLTR・RBRK・S・ZETA・FRSH・TASK・BROS・DELL・FLYW。種類株）、正常 65。計21銘柄（約24%）で種類株の表紙が取れていない
+- 案: ①（小）`base_shares` で表紙の日付が期末から `COVER_MAX_DAYS` 以内でなければ `cover_shares`・`outstanding_gap_pct` を None にする（古い値を出さない。SOUN・HEI・V の誤表示が消える）。②（中）種類株の表紙は提出の instance（`*_htm.xml`）の `EntityCommonStockSharesOutstanding` を次元ごとに読み、クラスの合計を表紙とする（[[SEC-JOINT-FILING-PARENT-FACTS-1]] と同じ読み取り器）。クラスをどう数えるか（ASTS は分母が Class A だけ＝1株利益の定義、B・C は別の判断）は決めてから
+- 影響: ①は表示だけ。②は21銘柄の `shares_issued`（表紙の補正）が新しく動き得る＝**計算方法の変更の手順**（scope・前後の試算）が要る
+
+#### 規模の見込み
+①小・②中
+
+---
+
 ### [UNIVERSE-TWO-TIER-1] 登録の範囲を2段に分ける（深く見る段＋広く浅く見る段）
 **型・処置:** 設計の決定・新機能
 **優先度:** 中
