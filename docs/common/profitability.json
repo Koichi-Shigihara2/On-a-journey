@@ -1,7 +1,7 @@
 {
  "_schema_version": "1.0",
  "_description": "収益の段階・黒字化の見込み・構造的赤字・赤字の質の点数（common/profitability.py が機械で作る）。読み手は [[DEFICIT-QUALITY-ADOPT-1]] で寄せる（今は読む処理なし）",
- "generated_at": "2026-12-10T22:56:55+00:00",
+ "generated_at": "2026-12-11T02:21:24+00:00",
  "rules": {
   "revenue_stage": "TTMの営業利益（GAAP）",
   "breakeven_method": "ttm_operating_margin_ols_8q",
@@ -1448,16 +1448,16 @@
    }
   },
   "CEG": {
-   "as_of": "2026-12-10",
-   "ttm_end": "2026-06-30",
-   "ttm_operating_income": 4596000000.0,
-   "ttm_revenue": 31270000000.0,
-   "operating_margin": 0.147,
+   "as_of": "2026-12-11",
+   "ttm_end": "2026-09-30",
+   "ttm_operating_income": 6002000000.0,
+   "ttm_revenue": 34250000000.0,
+   "operating_margin": 0.1752,
    "revenue_stage": "profit",
    "revenue_stage_label": "黒字",
-   "stage_reason": "TTMの営業利益がプラス（2026-06-30）",
+   "stage_reason": "TTMの営業利益がプラス（2026-09-30）",
    "breakeven": null,
-   "ttm_operating_income_adjusted": 4596000000.0,
+   "ttm_operating_income_adjusted": 6002000000.0,
    "noncash_adjustment": {
     "status": "none",
     "ttm_addback": 0.0,
@@ -1488,31 +1488,31 @@
     ]
    ],
    "structural_deficit": {
-    "value": true,
+    "value": false,
     "fcf_points": [
      [
-      "2026-06-30",
-      309000000.0
+      "2026-09-30",
+      1337000000.0
      ],
      [
-      "2025-06-30",
-      -2398000000.0
+      "2025-09-30",
+      -276000000.0
      ],
      [
-      "2024-06-30",
-      -7881000000.0
+      "2024-09-30",
+      -7153000000.0
      ],
      [
-      "2023-06-30",
-      -6967000000.0
+      "2023-09-30",
+      -6875000000.0
      ],
      [
-      "2022-06-30",
-      -1128000000.0
+      "2022-09-30",
+      -3576000000.0
      ]
     ],
-    "fcf_5yr_avg": -3613000000.0,
-    "fcf_2yr_avg": -1044500000.0
+    "fcf_5yr_avg": -3308600000.0,
+    "fcf_2yr_avg": 530500000.0
    },
    "deficit_quality": {
     "verdict": "PROFITABLE",

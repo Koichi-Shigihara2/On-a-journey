@@ -4102,3 +4102,37 @@ class TestLiveRiskFreeRate:
                                          "source": "fallback_fixed", "reason": "unavailable"})
         assert "Risk_Free_Rate (10Y):  4.30%  (固定値、^TNXの現在値が使えないため)" in report
         assert "参考②Rf理論上限_IV（Rf 4.30%、固定値）: $500.00" in report
+
+
+class TestNonPositiveIvIsUndetermined:
+    """理論株価が0以下は判定しない（UNDETERMINED・理由 iv_nonpositive。株価の欠けと区別する）。しきい値は UPSIDE_GATES['iv_min']"""
+    def _valuation(self, iv, price=20.0):
+        return {
+            "upside_percent": None if (iv is None or not price) else (iv / price - 1) * 100,
+            "intrinsic_value_per_share": iv,
+            "components": {"current_price": price, "diluted_shares": None},
+            "fcf_base": {"base_fcf": 500_000_000, "method": "recent_2yr"},
+            "financial_health": {},
+            "fcf_estimation": {},
+        }
+
+    def test_negative_iv(self, tmp_path):
+        pipe = _make_pipe(tmp_path)
+        _write_stonks_json(tmp_path, {})
+        r = pipe._compute_tanuki_score("CEG", self._valuation(-38.6))
+        assert r["score"] == "UNDETERMINED" and r["undetermined_reason"] == "iv_nonpositive"
+        assert "理論株価が0以下" in r["score_comment"] and r["timing"] is not None and r["funda_score"] >= 0
+
+    def test_zero_iv_and_positive_iv(self, tmp_path):
+        pipe = _make_pipe(tmp_path)
+        _write_stonks_json(tmp_path, {})
+        assert pipe._compute_tanuki_score("X", self._valuation(0.0))["undetermined_reason"] == "iv_nonpositive"
+        r = pipe._compute_tanuki_score("X", self._valuation(0.5))
+        assert r["score"] != "UNDETERMINED" and r["undetermined_reason"] is None
+
+    def test_price_missing_keeps_its_own_reason(self, tmp_path):
+        pipe = _make_pipe(tmp_path)
+        _write_stonks_json(tmp_path, {})
+        v = self._valuation(-5.0, price=None)
+        r = pipe._compute_tanuki_score("X", v)
+        assert r["undetermined_reason"] == "price_missing"

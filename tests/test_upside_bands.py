@@ -33,4 +33,4 @@ def test_timing_points_come_from_the_table():
 
 
 def test_gates_table():
-    assert pl.UPSIDE_GATES == {"buy_min": 20, "trim_premium": -30, "reverse_dcf_premium": -50}
+    assert pl.UPSIDE_GATES == {"buy_min": 20, "trim_premium": -30, "reverse_dcf_premium": -50, "iv_min": 0}

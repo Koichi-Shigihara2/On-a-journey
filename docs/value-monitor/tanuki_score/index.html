@@ -268,7 +268,7 @@ const CAT_META = {
   TRIM: { label:'TRIM', icon:'🟠', color:'#f97316', cls:'trim',      badge:'badge-TRIM',   desc:'ファンダ良好 · 割高(-30%超) · 陶酔期以降 — 一部利確検討' },
   SELL: { label:'SELL', icon:'🔴', color:'#ef4444', cls:'sell',      badge:'badge-SELL',   desc:'ファンダ劣化 または 長期下落トレンド — 保有再考' },
   PASS: { label:'PASS', icon:'⬛', color:'#475569', cls:'pass',      badge:'badge-PASS',   desc:'ファンダ<25 — 対象外' },
-  UNDETERMINED: { label:'判定不能', icon:'⚪', color:'#94a3b8', cls:'pass', badge:'badge-UNDETERMINED', desc:'株価（有効な終値）が取れず割安度・タイミングを計算できない — 判定しない' },
+  UNDETERMINED: { label:'判定不能', icon:'⚪', color:'#94a3b8', cls:'pass', badge:'badge-UNDETERMINED', desc:'株価が取れない、または理論株価が0以下で、割安度を判定できない — 理由は各銘柄に表示' },
 };
 
 // ─── Sortable table state ─────────────────────────────────────
@@ -547,7 +547,7 @@ function renderDetailTable() {
     const netDebt             = tk?.financial_health?.net_debt ?? null;
 
     return { ticker, cat, funda, timing, revYoy, rule40, epsYoy, fcf: fcfBase, fcfDeficit, fcfDeficitKind, fcfFloor,
-             upside: rawUp, upsideBand: tk?.upside_band ?? null, stage, stageL: stageLabel, substage, stageLabel, sellReason,
+             upside: rawUp, upsideBand: tk?.upside_band ?? null, stage, stageL: stageLabel, substage, stageLabel, sellReason, undeterminedLabel: tk?.undetermined_label ?? null,
              matrixInfo, riceVal, riceAvailable, roe, per, perFwd, peg, ps, maxEpsPer, maxEpsRel, maxEpsFallback, maxEpsSharesInfo, perGap, dupont,
              growthRate, dilutionPct, roicWacc, industry, cyclical, fcfHistory, fcfOutlier, latestMissing, earningsPending, growthGap, gapRev, upsideBeta, revGap, revInfo, handsetStale,
              dividendYield, payoutRatio, netCurrentAssetsRatio, buybackTtm, netDebt };
@@ -620,6 +620,9 @@ function renderDetailTable() {
     }
     if (key === 'TRIM' && s.upside != null) {
       return `<span class="chip-tags">割高${s.upside.toFixed(0)}% · ${s.stageLabel || ''}</span>`;
+    }
+    if (key === 'UNDETERMINED' && s.undeterminedLabel) {
+      return `<span class="chip-tags" title="${s.undeterminedLabel}">${s.undeterminedLabel}</span>`;   // 理由の文は latest.json（pipeline.py UNDETERMINED_REASONS）
     }
     if (key === 'SELL') {
       return `<span class="chip-tags">${s.sellReason === 'funda' ? '売上鈍化·FCF悪化' : '長期下落·期待剥落'}</span>`;
