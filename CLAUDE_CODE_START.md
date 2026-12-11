@@ -3,9 +3,10 @@
 > 2026-11-06 から細くした。**今の状態・未済の確認手順・決まりへの参照だけ**を置く（行数の上限は `tests/test_claude_code_start_thin.py`）。
 > 日付つきの記録・件数の推移・済んだ手順は `docs/history/CLAUDE_CODE_START_HISTORY.md`。終業のまとめは `PROJECT_STATUS.md`。
 
-## 今の状態（2026-12-08 終業）
+## 今の状態（2026-12-11 終業）
 
-- BACKLOG.md のアクティブは **24件**（`^### [` の機械カウント）。rcc NG 0・WARN 172〔12-11 の実測。M:CEG を外し、手順55b は合格・履歴へ〕、pytest 3296件通過・失敗0・skip 4（段4b の公開の前の kaihatsu、12-08）。二重の規則（CHECK-INV-3 の検出器）は **1**（4 TTM。12-10 の実測）。コマンド: `env -u DISCORD_WEB_HOOK python -m pytest tests/ src/subport/day_trade/test_logic.py -q -p no:cacheprovider`（`PYTHONUTF8=1`。約5〜7分。長いので分けるときは`-k`で絞る）＋`common/sec_data/audit.py`＋`report_consistency_check.py --fail-on-ng`
+- BACKLOG.md のアクティブは **25件**（`^### [` の機械カウント）。rcc NG 0・WARN 172〔12-11 の実測。M:CEG を外し、手順55b は合格・履歴へ〕、pytest 3338件通過・失敗0・skip 4（kaihatsu `133bde4dc0`、12-11）。二重の規則（CHECK-INV-3 の検出器）は **1**（4 TTM。12-10 の実測）。コマンド: `env -u DISCORD_WEB_HOOK python -m pytest tests/ src/subport/day_trade/test_logic.py -q -p no:cacheprovider`（`PYTHONUTF8=1`。約5〜7分。長いので分けるときは`-k`で絞る）＋`common/sec_data/audit.py`＋`report_consistency_check.py --fail-on-ng`
+- 2026-12-11: 公開した（kaihatsu）: ①ONDS・AVGO を保有・登録・TAIL に追加（AVGO β 1.421 は beta_fetcher の回帰〔yfinance の beta が None のとき〕）②`SEC-COVER-MULTI-CLASS-1-1`（種類株の表紙を instance からクラスごとに合計・Up-C 型 ASTS・BROS は gap を出さず理由表示。21銘柄）③`SEC-JOINT-FILING-PARENT-FACTS-1-1`（CEG の9月期を instance から取り込み。理論株価 28.06→-38.62・理論株価0以下は UNDETERMINED〔iv_nonpositive〕）。手順55b 合格・台帳 M:CEG を外した。④score_watcher は iv_nonpositive への変化を通知（`SCORE-WATCHER-IV-NONPOSITIVE-1`）。どれもワークフローの結果は試算と一致。未公開のコードの置き場所は無し
 - **運用の決まり（2026-12-11）: Market Data Daily を手で動かすのは米国の引け（21:00Z ごろ。冬時間。引けの20分後の21:20Z 以降）の後だけ。** 取引時間中に動かすと、その日の足が暫定（`_provisional`・途中の値）で保存される（12-10 は手順62 で 15:30Z に動かし、全577行が途中の値になった）。起動ガードは、暫定の行を「終値がそろっている」に数えていたため、引けの後の起動 3回（20:25Z 以降）がすべて cancelled になった。ガードは暫定を数えないよう直した（`common/market_data/daily_guard.py`）。暫定の行は `python scripts/analysis/daily_intraday_rows_scan.py --out X` → `python common/market_data/fetcher.py --repair-provisional X` で確定値にできる
 - **未公開のコードの置き場所**: **無し**。段4a（EPS ANALYZER の純利益を Layer3 に、`fe79423c62`）と段4b（Q4 の逆算を `q4_implied.py` の1か所に、`5d6cd6cf60`）は 12-08 に公開し、手順58・59 に合格。PARSER-LAYER3は段3（年次）以降が残る
 - 2026-12-10: DUPLICATE-RULES-ZERO-EPIC-1 の規則2（残りの bs_lines・cf_lines も）・4・8・9 を片付けた。規則4（HypeCore の売上TTMを共通の TTM `ttm_by_end`・`ttm_prior_year` から読む）は ID `DUPLICATE-RULES-ZERO-EPIC-1-4` で公開し、手順60 に合格（履歴へ移した）。二重の規則は **1**（4 TTM。残りは EPS ANALYZER の `calculate_ttm`〔位置で4つ前の窓〕）。EPIC の終わりの条件は未達
