@@ -92,7 +92,10 @@ def base_shares(wd: Optional[float], period_end: Optional[str], wd_source: Optio
     ser = cover_series(cf or {})
     ends = sorted(ser)
     latest = ends[-1] if ends else None
-    if latest and ser[latest]:
+    # 表紙の日付が期末の前後120日以内でなければ、古い値（種類株の銘柄で companyfacts に次元つきの表紙が無く、
+    # 昔の次元なしの値だけが残る場合。SOUN 2022-03-09・HEI 2015・V 2010）は出さない（SEC-COVER-MULTI-CLASS-STALE-1 案①）
+    cover_fresh = bool(latest and ser[latest] and abs((_d(latest) - _d(period_end)).days) <= COVER_MAX_DAYS)
+    if cover_fresh:
         out.update(cover_shares=ser[latest], cover_date=latest)
         out["outstanding_gap_pct"] = gap_pct(ser[latest], wd)
     if wd_source != "quarterly_weighted":

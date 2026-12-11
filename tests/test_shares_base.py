@@ -136,3 +136,25 @@ def test_outstanding_gap_pct_has_one_formula_and_one_key():
     assert "gap_pct(outstanding[1]" in d and "/ vals[now_i] - 1) * 100" not in d
     assert '_fh["outstanding_gap_pct"]' not in _src("src/value/tanuki_valuation/pipeline.py")
     assert "fh.outstanding_gap_pct" not in _src("docs/value-monitor/tanuki_valuation/stock.html")
+
+
+def _cf_with_covers(items):
+    """dei の表紙（期末の日付→値）だけを持つ company_facts"""
+    return {"facts": {"dei": {SB.COVER_KEY: {"units": {"shares": [
+        {"end": e, "val": v, "form": "10-Q", "filed": e} for e, v in items]}}}}}
+
+
+def test_stale_cover_is_not_shown():
+    """SEC-COVER-MULTI-CLASS-STALE-1 案①: 表紙の日付が期末から120日を超えて離れていたら cover・gap を出さない（SOUN型）"""
+    cf = _cf_with_covers([("2022-03-09", 17461000.0)])
+    r = SB.base_shares(454512160.0, "2026-09-30", "quarterly_weighted", cf)
+    assert r["cover_shares"] is None and r["cover_date"] is None and r["outstanding_gap_pct"] is None
+    assert r["shares"] == 454512160.0                       # 分母は動かない
+
+
+def test_recent_cover_still_shown_before_or_after_period_end():
+    cf = _cf_with_covers([("2026-09-30", 1010.0)])           # 期末と同じ日
+    r = SB.base_shares(1000.0, "2026-09-30", "quarterly_weighted", cf)
+    assert r["cover_shares"] == 1010.0 and abs(r["outstanding_gap_pct"] - 1.0) < 1e-9
+    cf = _cf_with_covers([("2026-08-11", 1010.0)])           # 期末の前（49日）
+    assert SB.base_shares(1000.0, "2026-09-30", "quarterly_weighted", cf)["cover_shares"] == 1010.0
