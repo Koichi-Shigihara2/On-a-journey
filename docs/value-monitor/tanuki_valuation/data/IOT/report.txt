@@ -1,17 +1,18 @@
 IOT INTEGRATED INVESTMENT REPORT
-Generated: 2026-12-12T06:39:30+09:00
+Generated: 2026-12-12T14:09:14+09:00
 Price: $40.85
 Validation_Status: PASS (品質ゲート: 全チェック通過)
 
 [1. TANUKI SCORE]
-Classification: TRIM
+Classification: WATCH
+Classification_Pre_Rounding: TRIM
 Funda_Score: 90/100
 Timing_Score (components):
-  Deviation_Rate: -32.3%
+  Deviation_Rate: -52.6%
   MA200_Deviation: +13.3%
   HypeCore_Phase: Phase4 (期待剥落期)
-  Analyst_Consensus: Buy | Target: $54 median ($39-$60) | 24 analysts | vs IV: +93.5%
-Comment: 割高(-32%超)、FCF黒字、売上成長加速
+  Analyst_Consensus: Buy | Target: $54 median ($39-$60) | 24 analysts | vs IV: +176.4%
+Comment: DCF信頼性LOW(最新期の営業CFが未取得)のためupside依存判定を抑制→WATCH
 Definition:
 
 Funda_Score: Composite score of financial health,
@@ -29,11 +30,11 @@ PASS: Funda<25, excluded from consideration
 
 
 [2. MATRIX POSITION]
-Matrix: ①投資効率系
+Matrix: ④キャッシュ創出力系
 Quadrant: 左下
-Label: 割高×低効率
-Key_Metric_Y: RICE = 0.966
-Deviation_Rate: -32.3%
+Label: 割高×低FCF
+Key_Metric_Y: FCF_Margin = 12.8%
+Deviation_Rate: -52.6%
 Thresholds:
   RICE_Threshold: 3.0/1.0/0 (>=3.0=high, 1.0-3.0=medium, 0-1.0=low, <0=undefined OCF-negative)
   ROE_Threshold: 15% (above=high profitability)
@@ -58,61 +59,70 @@ Positive deviation = undervalued (intrinsic > current)
 
 [3. TANUKI VALUATION]
 Current_Price: $40.85
-Intrinsic_Value_BASE: $27.65
-Deviation_BASE: -32.3%
+Intrinsic_Value_BASE: $19.35
+Deviation_BASE: -52.6%
 Growth_Rate_Original: 29.5% (TTM実績)
-Growth_Rate_Adjusted: 33.0% (推奨値・重み付き平均)
+Growth_Rate_Adjusted: 34.1% (推奨値・重み付き平均)
 Scenarios:
-BEAR: Growth=23.1%, IV=$19.70 （推奨値ベース）
-BASE: Growth=33.0%, IV=$27.65 （推奨値ベース）
-BULL: Growth=39.5%, IV=$30.95 （推奨値ベース）
-Return_Outlook(BASE): 1年後: $36.76 (-10.0%) / 3年後: $64.98 (+59.1%) / 5年後: $114.86 (+181.2%)
-  5yr_Annualized_Return: +23.0%/yr
+BEAR: Growth=23.9%, IV=$13.79 （推奨値ベース）
+BASE: Growth=34.1%, IV=$19.35 （推奨値ベース）
+BULL: Growth=40.9%, IV=$21.67 （推奨値ベース）
+Return_Outlook(BASE): 1年後: $25.95 (-36.5%) / 3年後: $46.66 (+14.2%) / 5年後: $83.91 (+105.4%)
+  5yr_Annualized_Return: +15.5%/yr
 TTM_YoY_Growth: 29.5%
-(DCF Base vs TTM actual: +3.5pt premium)
+(DCF Base vs TTM actual: +4.6pt premium)
 Discount_Rate_Primary: 10.00% (DCF discount rate used)
 WACC_CAPM_Reference: 11.91%
-  参考①β込みWACC_IV: $21.14 (Deviation: -48.2%)
-  参考②Rf理論上限_IV（Rf 4.88%、^TNX 2026-12-11）: $135.04 (Deviation: +230.6%)
-  金利感応度チェック: 10年国債利回りが基準4.30%→現在4.88%（^TNX 2026-12-11）に変化すると、Rf基準の必要成長率は-9.6%→+0.9%（+10.5pt、金利環境のみに起因し企業側の材料変化ではない。参考②と同じRf基準の割引率体系だが、Rm=10%基準の主計算とは別のため単純比較不可）
+  参考①β込みWACC_IV: $14.89 (Deviation: -63.5%)
+  参考②Rf理論上限_IV（Rf 4.88%、^TNX 2026-12-11）: $92.97 (Deviation: +127.6%)
+  金利感応度チェック: 10年国債利回りが基準4.30%→現在4.88%（^TNX 2026-12-11）に変化すると、Rf基準の必要成長率は-1.7%→+9.7%（+11.4pt、金利環境のみに起因し企業側の材料変化ではない。参考②と同じRf基準の割引率体系だが、Rm=10%基準の主計算とは別のため単純比較不可）
 Terminal_Growth_Rate: 3.5%
 Beta: 1.335
-FCF_TTM_End: 2026-08-01 (FCF/RICE算出に用いたTTM期末日)
-FCF_Base: $308.58M (直近2yr平均 + R&D補正) [ボトムアップ: OCF-CapEx]
-FCF_Breakdown（TTM 2026-08-01）: OCF=$288M / CapEx=$33M / SBC(非現金)=$331M / D&A=$30M
+Valuation_Gap_Analysis:
+  DCF_IV:           $19 (保守的FCFベース・現在実力値)
+  Market_Price:     $41
+  Gap:              -53% (市場が将来成長を先取り)
+  Implied_FCF_2030: $1.46B (現在株価を正当化するために必要な5年後FCF)
+  Current_FCF:      $0.20B
+  Required_Growth:  48%/yr (現在FCFから必要成長率を逆算)
+FCF_TTM_End: 2026-10-31 (FCF/RICE算出に用いたTTM期末日)
+FCF_Base: $202.64M (直近2yr平均 + R&D補正) [ボトムアップ: OCF-CapEx]
+FCF_Breakdown（TTM 2025-11-01）: OCF=$220M / CapEx=$26M / SBC(非現金)=$305M / D&A=$21M
   [SBCは非現金項目としてOCFに既に加算済みのため、FCF計算には別途
    加減算していません（参考表示のみ）。ΔNWCの汎用開示は既存データからの
    直接算出が困難なため見送り、OCF自体の年次推移で代替してください。]
-DCF_Reliability: NORMAL  (通常判定適用)
+DCF_Reliability: LOW ⚠️ (最新期の営業CFが未取得, IV参考値)
+  [Policy B: LOW時はBUY/TRIM/HOLD/WATCHをWATCHへ丸め。SELL/PASSは維持。
+   TTMの最新の点で営業CF・設備投資の4四半期がそろわず、古い点のFCFで評価しているため。]
 Earnings_Pending: ⚠️ 最新の決算（12-04 発表）は未反映。次の取り込みは日曜（Layer3の最新の期末 2026-08-01）
-Guidance_Gap: 成長率 33.0% − アナリストの売上予想の伸び（次の会計年度・26人）19.6% = +13.3pt／EPS予想の改定（次の会計年度・30日）引き上げ20・引き下げ1
-Upside_Context: β込みWACCの上昇余地 -48%／逆算した成長率 56.6%・TANUKI 33.0%との差 -23.7pt・アナリストの売上予想 19.6%との差 -37.0pt
-DCF_FCF_PV: $2.82B (5yr discounted FCF sum, pre-alpha, Rm=10%)
-DCF_TV_PV:  $12.67B (terminal value present value, pre-alpha, Rm=10%)
-DCF_v0:     $15.50B (= FCF_PV + TV_PV, Rm=10% enterprise value)
+Guidance_Gap: 成長率 34.1% − アナリストの売上予想の伸び（次の会計年度・26人）19.6% = +14.5pt／EPS予想の改定（次の会計年度・30日）引き上げ20・引き下げ1
+Upside_Context: β込みWACCの上昇余地 -64%／逆算した成長率 82.9%・TANUKI 34.1%との差 -48.8pt・アナリストの売上予想 19.6%との差 -63.3pt
+DCF_FCF_PV: $1.91B (5yr discounted FCF sum, pre-alpha, Rm=10%)
+DCF_TV_PV:  $8.69B (terminal value present value, pre-alpha, Rm=10%)
+DCF_v0:     $10.60B (= FCF_PV + TV_PV, Rm=10% enterprise value)
 Alpha_Premium: 0.0000 (HypeCore expectation premium; Rm basis)
 RPO_PV: $1,578,915 (Remaining Performance Obligation premium)
 Growth_Option_PV: $0
-Equity_Value: $16.33B (= v0 + RPO_PV + GO_PV + Net_Cash $0.83B)
+Equity_Value: $11.43B (= v0 + RPO_PV + GO_PV + Net_Cash $0.83B)
 Shares_Used: 590.5M (source: sec_weighted)
-→ Intrinsic_Value: $27.65 (= Equity_Value ÷ Shares_Used)
+→ Intrinsic_Value: $19.35 (= Equity_Value ÷ Shares_Used)
 Sensitivity_Matrix (WACC×成長期間 → IV/share):
   WACC\Years  3yr  5yr  7yr
-  9.0%       $21.62  $32.89  $49.66
-  10.0%       $18.42  $27.65  $41.14
-  11.0%       $16.07  $23.82  $34.94
+  9.0%       $15.01  $22.94  $34.95
+  10.0%       $12.86  $19.35  $29.01
+  11.0%       $11.28  $16.73  $24.69
 一過性費用の定性評価（AI・参考情報、action判定には未使用）:
   Assessment: 一時的な問題と判断（参考）
-  Reasoning: すべての項目がマクロ変動による一時的影響と明記されており、事業運営上の一過性問題と判断される。
+  Reasoning: 全項目の理由がマクロ変動による一時的影響と明記されており、事業運営や収益力の構造的悪化を示す内容ではない
 Financial_Health:
   Net_Debt: $-0.83B (negative=net cash)
   Total_Debt: $0.00B  Cash: $0.29B  ST_Invest: $0.54B
-  Net_Debt_Period: 2027Q2
+  Net_Debt_Period: Cash=2027Q2/Debt=FY2026
   SBC_TTM: $315M
   Dilution_3yr_Annual: +3.54%/yr  やや高い希薄化 ℹ️ 要注意
   Dilution_Comment: 継続なら1株価値を年率3.5%毀損。SBC水準を確認推奨。
   Next_Earnings_Date: 2027-03-05
-  DuPont_ROE: 純利益率4.9% × 資産回転率0.67x × 財務レバレッジ1.73x = ROE5.7%
+  DuPont_ROE: N/A (TTM純利益が取得できないため算出不能・除外)
 FCF_History:
   2022: $-0.19B (FCF_Margin: -44.6%)
   2023: $-0.14B (FCF_Margin: -20.9%)
@@ -120,8 +130,8 @@ FCF_History:
   2025: $0.11B (FCF_Margin: 8.9%)
   2026: $0.21B (FCF_Margin: 12.8%)
 Segment_Breakdown:
-  General: $1.8B (100%, YoY 33%)
-  Segment_Weighted_Growth: 33.0% (推奨値・重み付き平均を自動適用)
+  General: $1.6B (100%, YoY 34%)
+  Segment_Weighted_Growth: 34.1% (推奨値・重み付き平均を自動適用)
   (= basis for TANUKI forward growth rate G)
 Definition:
 
@@ -172,17 +182,16 @@ market-priced future potential.
 
 
 [4. 成長率根拠]
-Phase1成長率 : 33.0% (DCF適用値・推奨成長率)
+Phase1成長率 : 34.1% (DCF適用値・推奨成長率)
 元成長率      : 29.5% (推奨適用前)
 成長モデル: 重み付き平均モデル（CAGR_max=45.3%のため候補の重み付き平均モデル適用）  HypePhase=4
 推奨成長率内訳:
-  重み付き平均:          33.0%
-  最終推奨値:            33.0%
-推奨成長率の候補: 今の伸び(TTM売上の前年比) 29.5%
+  重み付き平均:          34.1%
+  最終推奨値:            34.1%
 判定         : PLAUSIBLE
 業界ベンチマーク: Software (System & Application) / 21.6% (Damodaran 2025)
 signals:
-  - 業界平均Software (System & Application)(21.6%)の1.5倍 ℹ️
+  - 業界平均Software (System & Application)(21.6%)の1.6倍 ℹ️
   - 過去実績(3yr:35.4% / 5yr:45.3%)と整合 ✅
 Definition:
 
@@ -200,19 +209,17 @@ Industry benchmark: Damodaran 2025 fundgrEB.xls
 
 
 [5. RICE METRICS]
-Available: true
-Exclusion_Reason: N/A
-BEAR: RICE=0.676
-BASE: RICE=0.966
-BULL: RICE=1.157
+Available: false
+Exclusion_Reason: Q計算不可（OCF/純利益データなし）
+BEAR: RICE=N/A
+BASE: RICE=N/A
+BULL: RICE=N/A
 Components (BASE scenario):
-G  = 33.0%  [TANUKI forward growth rate]
-Q  = 0.6847   [OCF / (NetIncome + SBC), 3yr avg]
-CF = 0.4277  [RevGrowth / InvestmentIntensity, 1yr lag, 3yr avg]
-CF_adj = 10.0000  [R&D除外・CapExのみ投資強度]
-RICE_adj = 22.595  [参考：R&D資本化想定]
+G  = N/A
+Q  = 0.0   [OCF / (NetIncome + SBC), 3yr avg]
+CF = 0.0  [RevGrowth / InvestmentIntensity, 1yr lag, 3yr avg]
 WACC = 10.0%
-SBC_Adjusted: true
+SBC_Adjusted: false
 Definition:
 
 RICE measures reinvestment efficiency and compounding power
@@ -341,10 +348,10 @@ Note: Uses ForwardEPS from yfinance (analyst consensus).
 Short_Report_Target: no
 Short_Interest: 9.3%
 Institutional_Ownership: N/A (not in data source)
-Analyst_Consensus: Buy | Target: $54 median ($39-$60) | 24 analysts | vs IV: +93.5%
+Analyst_Consensus: Buy | Target: $54 median ($39-$60) | 24 analysts | vs IV: +176.4%
 Insider_Activity: Sell優勢 | 買い0件 / 売り156件 | 直近90日
 Runway_Months: N/A (profitable or not in STONKS)
-Runway_Basis: 直近4四半期（営業CF−設備投資）・期末 2026-08-01
+Runway_Basis: 最新の年次（直近4四半期が取れない・現金の期末とずれる）・理由 営業CFの直近4四半期が揃わない
 Revenue_Growth_YoY: 29.5%
 Next_Earnings_Date: 2027-03-05
 Breakeven_Estimate: 営業黒字：達成済み（TTM営業利益）

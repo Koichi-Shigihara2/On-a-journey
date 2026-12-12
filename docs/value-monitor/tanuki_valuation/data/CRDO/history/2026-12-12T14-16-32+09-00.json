@@ -1,0 +1,470 @@
+{
+  "intrinsic_value_per_share": 180.81204792444527,
+  "intrinsic_value_beta": 70.61,
+  "upside_percent_beta": -20.1,
+  "intrinsic_value_rf": 920.66,
+  "upside_percent_rf": 941.6,
+  "reverse_growth": {
+    "status": "ok",
+    "reverse_g": 0.2264641625583409,
+    "reason": null
+  },
+  "intrinsic_value_rf_rate": 0.04883000373840332,
+  "v0": 12979257755.10699,
+  "v0_note": "v0はβ込みCAPMベース（intrinsic_value_betaの参考値）。メインの理論株価計算根拠はdcf_components.v0_rm（market_return 10%固定・βなし）を参照すること。",
+  "alpha": 0.11671331944249225,
+  "alpha_was_capped": false,
+  "future_values": {
+    "1年後": 274.05,
+    "2年後": 415.38,
+    "3年後": 629.58,
+    "4年後": 954.24,
+    "5年後": 1446.33
+  },
+  "return_metrics": {
+    "1年後": {
+      "future_value": 274.05,
+      "value_growth_pct": 51.6,
+      "expected_return_pct": 210.0
+    },
+    "2年後": {
+      "future_value": 415.38,
+      "value_growth_pct": 129.7,
+      "expected_return_pct": 369.9
+    },
+    "3年後": {
+      "future_value": 629.58,
+      "value_growth_pct": 248.2,
+      "expected_return_pct": 612.3
+    },
+    "4年後": {
+      "future_value": 954.24,
+      "value_growth_pct": 427.8,
+      "expected_return_pct": 979.6
+    },
+    "5年後": {
+      "future_value": 1446.33,
+      "value_growth_pct": 699.9,
+      "expected_return_pct": 1536.3
+    }
+  },
+  "upside_percent": 104.6,
+  "calculation_date": "2026-12-12T14:16:32+09:00",
+  "formula": "Koichi式 v8.2.0（動的WACC + tapering DCF + FCFベース自動判定 + 成長オプション）",
+  "dcf_type": "tapering",
+  "growth": {
+    "rate": 0.5157,
+    "source": "segment_weighted",
+    "phase1_years": 7
+  },
+  "wacc": {
+    "value": 0.1855,
+    "beta": 2.5,
+    "risk_free_rate": 0.043,
+    "market_return": 0.1,
+    "method": "CAPM"
+  },
+  "sensitivity": {
+    "matrix": [
+      [
+        120.0,
+        216.78,
+        385.52
+      ],
+      [
+        101.67,
+        180.81,
+        315.78
+      ],
+      [
+        88.24,
+        154.56,
+        265.22
+      ]
+    ],
+    "wacc_values": [
+      0.09,
+      0.1,
+      0.11
+    ],
+    "growth_years": [
+      4,
+      7,
+      10
+    ],
+    "base_wacc": 0.1,
+    "base_years": 7
+  },
+  "growth_scenarios": {
+    "primary": {
+      "rate": 0.5156852464186552,
+      "source": "segment_weighted"
+    },
+    "segment": {
+      "enabled": true,
+      "weighted_growth": 0.5156852464186552,
+      "fiscal_year": null,
+      "source": "growth_override"
+    }
+  },
+  "scenario_valuations": {
+    "bear": {
+      "growth_rate": 0.361,
+      "intrinsic_value_per_share": 124.55
+    },
+    "base": {
+      "growth_rate": 0.516,
+      "intrinsic_value_per_share": 180.81
+    },
+    "bull": {
+      "growth_rate": 0.619,
+      "intrinsic_value_per_share": 229.01
+    }
+  },
+  "growth_options": {
+    "total_pv": 0,
+    "count": 0,
+    "applied": false,
+    "options": []
+  },
+  "maturity_profile": null,
+  "dcf_components": {
+    "v0": 12979257755.10699,
+    "pv_high_growth": 6402699329.014211,
+    "pv_terminal": 6576558426.09278,
+    "high_growth_detail": [
+      {
+        "year": 1,
+        "growth_rate": 0.5157,
+        "fcf": 767026665.3457937,
+        "discount_factor": 1.1855,
+        "pv": 647006887.6809732
+      },
+      {
+        "year": 2,
+        "growth_rate": 0.4457,
+        "fcf": 1108928642.6218946,
+        "discount_factor": 1.40541,
+        "pv": 789042660.4060235
+      },
+      {
+        "year": 3,
+        "growth_rate": 0.3758,
+        "fcf": 1525679928.0128367,
+        "discount_factor": 1.666114,
+        "pv": 915711688.4621859
+      },
+      {
+        "year": 4,
+        "growth_rate": 0.3059,
+        "fcf": 1992353204.8714676,
+        "discount_factor": 1.975178,
+        "pv": 1008695537.4757469
+      },
+      {
+        "year": 5,
+        "growth_rate": 0.2359,
+        "fcf": 2462435858.984117,
+        "discount_factor": 2.341573,
+        "pv": 1051615879.4077873
+      },
+      {
+        "year": 6,
+        "growth_rate": 0.166,
+        "fcf": 2871219859.714742,
+        "discount_factor": 2.775935,
+        "pv": 1034325184.6375686
+      },
+      {
+        "year": 7,
+        "growth_rate": 0.0961,
+        "fcf": 3147065203.4586773,
+        "discount_factor": 3.290871,
+        "pv": 956301490.9439262
+      }
+    ],
+    "terminal_fcf": 3257212485.5797305,
+    "terminal_value": 21642607877.606182,
+    "v0_rm": 34600333238.68818,
+    "pv_fcf_rm": 8885486626.724234,
+    "pv_tv_rm": 25714846611.963947
+  },
+  "fcf_base": {
+    "base_fcf": 332778000.0,
+    "method": "recent_2yr",
+    "fcf_5yr_avg": 120608600.0,
+    "fcf_2yr_avg": 332778000.0,
+    "cv": 1.954,
+    "cv_threshold": 0.5,
+    "ratio": 1.954,
+    "threshold": 0.5
+  },
+  "fcf_outlier": {
+    "detected": true,
+    "rule": "deviation_large",
+    "fiscal_year": 2026,
+    "period_label": "TTM 2026-10-31",
+    "fcf_value": 521948000.0,
+    "threshold_pct": 0.6,
+    "deviation_pct": 332.7618428536605,
+    "transient_evidence": {
+      "found": false,
+      "source": null,
+      "items": [],
+      "total_transient_amount": 0.0,
+      "ai_assessment": null
+    },
+    "action": "flagged",
+    "note": "TTM 2026-10-31 FCF($522M)が5年平均($121M)から333%乖離。一過性費用はEPSアナライザーの同じ期の調整に無い。要確認。"
+  },
+  "fcf_estimation": {
+    "period_label": "TTM 2026-10-31",
+    "applied": false,
+    "fallback_reason": "",
+    "method": "bottom_up",
+    "estimated_fcf": 332778000.0,
+    "raw_fcf": 332778000.0,
+    "capex": 69471000.0,
+    "sbc": 291811000.0,
+    "ocf": 591419000.0,
+    "da": 42583000,
+    "note": "OCF$0.59B - CapEx$0.07B（TTM 2026-10-31。5yr/2yr平均・外れ値除外後の採用値は$0.33B）"
+  },
+  "software_system_provisional": {
+    "note": ""
+  },
+  "rd_capitalization": {
+    "applied": true,
+    "rd_current": 279381000.0,
+    "rd_avg_3yr": 106099666.66666667,
+    "capitalized_rd": 279381000.0,
+    "amortization_current": 106099666.66666667,
+    "rd_adjustment": 173281333.3333333,
+    "rd_revenue_ratio": 0.2093,
+    "threshold": 0.05,
+    "years_used": 3,
+    "note": "R&D資本化適用: 当年R&D$0.28B - 過去3年平均償却$0.11B = FCF調整$+0.17B (R&D/Rev=20.9%)"
+  },
+  "rpo_adjustment": {
+    "rpo_pv": 0.0,
+    "rpo_raw": 128000,
+    "discount_rate": 0.15,
+    "applied": false,
+    "application_rate": 0.0,
+    "sector_category": "Non-SaaS",
+    "rpo_incremental": 0.0,
+    "op_margin": 0.30605778101950026,
+    "exclusion_reason": ""
+  },
+  "bs_adjustment": {
+    "cash": 548863000.0,
+    "short_term_investments": 323713000.0,
+    "long_term_debt": 0.0,
+    "short_term_debt": 0.0,
+    "net_cash": 872576000.0,
+    "net_cash_per_share": 4.447682947798598,
+    "fiscal_year": 2026,
+    "applied": true,
+    "sector_guard": "none",
+    "net_debt_period": "2027Q2",
+    "cash_missing": false,
+    "sti_approximated": false,
+    "sti_residual_pct": null,
+    "sti_quarterly_missing": false,
+    "sti_estimated_zero": false,
+    "sti_last_confirmed_zero_year": null,
+    "ltdebt_estimated_zero": false,
+    "ltdebt_last_confirmed_zero_year": null,
+    "stdebt_estimated_zero": false,
+    "stdebt_last_confirmed_zero_year": null,
+    "finance_lease": {
+      "value": 0.0,
+      "end": null,
+      "basis": null,
+      "tags": [],
+      "debt_end": null,
+      "included_in_debt": null
+    }
+  },
+  "rice": {
+    "available": true,
+    "q": 0.591,
+    "cf_conversion": 3.0407,
+    "cf_adj": 8.1381,
+    "wacc": 0.1,
+    "q_years": 2,
+    "cf_years": 3,
+    "avg_intensity": 0.5088,
+    "warnings": true,
+    "note": "SBC補正済み（純利益+SBCを分母に使用） / Q: 2年のみ使用（3年要求） / RICE-1価値創造係数=2.00(ROIC/WACC=3.91) / 販売・マーケティング費未取得（FYTTM@2025-11-01, TTM@2024-11-02, TTM@2023-10-28）: 投資強度が過小になる可能性",
+    "vc_factor": 2.0,
+    "roic_wacc_ratio": 3.912,
+    "bear": {
+      "growth_rate": 0.361,
+      "rice": 12.975,
+      "rice_per_ratio": 0.4584,
+      "rice_adj": 34.725
+    },
+    "base": {
+      "growth_rate": 0.516,
+      "rice": 18.545,
+      "rice_per_ratio": 0.6552,
+      "rice_adj": 49.635
+    },
+    "bull": {
+      "growth_rate": 0.619,
+      "rice": 22.247,
+      "rice_per_ratio": 0.786,
+      "rice_adj": 59.542
+    }
+  },
+  "fcf_source": "ttm_series",
+  "fcf_ttm_end": "2026-10-31",
+  "fcf_ttm_periods": 5,
+  "latest_period_missing": null,
+  "rice_data_source": "ttm_series",
+  "components": {
+    "fcf_5yr_avg": 120608600.0,
+    "fcf_2yr_avg": 332778000.0,
+    "structural_deficit": false,
+    "fcf_base_used": 506059333.3333333,
+    "fcf_base_method": "recent_2yr",
+    "fcf_outlier_excl_avg": null,
+    "fcf_list_raw": [
+      521948000.0,
+      143608000.0,
+      -29936000.0,
+      -2682000.0,
+      -29895000
+    ],
+    "diluted_shares": 196186646,
+    "roe_10yr_avg": 0.027788885581545776,
+    "roe_years_used": 5,
+    "roe_outlier_adj": false,
+    "current_price": 88.38999938964844,
+    "latest_revenue": 1335116000.0,
+    "rpo": 128000,
+    "beta": 2.5,
+    "sector": "Technology",
+    "industry": "Semiconductors",
+    "financial": false,
+    "eps_data": {
+      "ticker": "CRDO"
+    },
+    "_shares_source": "sec_weighted_plus_issuance",
+    "_beta_source": "beta_config()",
+    "high_growth_rate_used": 0.5156852464186552,
+    "high_growth_years": 7,
+    "terminal_growth_used": 0.035,
+    "moat_score": 0.75,
+    "moat_score_source": "measured",
+    "moat_score_n_present": 3,
+    "moat_phase1_years": 7,
+    "moat_phase1_years_uncapped": 8,
+    "pv_high": 6402699329.014211,
+    "pv_terminal": 6576558426.09278,
+    "roe_used": 0.027788885581545776,
+    "fcf_floor_applied": 0.0,
+    "fcf_floor_used_in_base": false,
+    "fcf_growth_floor": 0.15,
+    "fcf_growth_cap": 0.5,
+    "bear_multiplier": 0.7,
+    "bull_multiplier": 1.2,
+    "rpo_pv": 0.0,
+    "growth_option_pv": 0,
+    "alpha_uncapped": 0.11671331944249225,
+    "per_gaap_ttm_sec": 28.304987811142887,
+    "per_forward_yf": 8.838255,
+    "market_cap_sec": 17340937562.545444,
+    "market_cap_source": "sec",
+    "market_cap_yf_gap": -0.05371896641606422,
+    "shares_wd": 195283000.0,
+    "shares_issued": 870968.0,
+    "shares_note": null,
+    "shares_cover": 189091968.0,
+    "shares_cover_date": "2026-11-24",
+    "outstanding_gap_pct": -3.6,
+    "per_adjusted_ttm": 18.45,
+    "peg": 0.17,
+    "ps_ttm_sec": 9.307037576901248,
+    "ev_ebitda": 25.348,
+    "ma200": 179.7364249420166,
+    "forward_eps": 9.81868,
+    "next_quarter_eps": 1.61,
+    "analyst_target_median": 200.0,
+    "analyst_target_mean": 206.59264,
+    "analyst_target_low": 125.0,
+    "analyst_target_high": 310.0,
+    "analyst_count": 19,
+    "analyst_rec_key": "strong_buy",
+    "dividend_yield": 0.0,
+    "payout_ratio": 0.0,
+    "insider_buy_count": 0,
+    "insider_sell_count": 111,
+    "insider_net_direction": "Sell優勢",
+    "insider_latest_date": "2026-12-09",
+    "revenue_ttm": 1863207000,
+    "revenue_ttm_end": "2026-10-31"
+  },
+  "validation": {
+    "model": "basic_checks_only",
+    "checks": {
+      "pt_shares_consistency": {
+        "pass": true,
+        "detail": "(V₀ $34.60B + RPO $0.00B + GO $0.00B) / 0.196B + BS $+4.45/株 = $180.81 (差異0.00%、α=0.117は参考値・P_t未乗算)"
+      },
+      "dcf_components": {
+        "pass": true,
+        "detail": "2段階: pv_high $6.40B + pv_terminal $6.58B = $12.98B (差異0.00%)"
+      },
+      "formula_verification": {
+        "pass": true,
+        "detail": "α計算: ROE 2.8% × 60% / Rm 10.00% × 0.7 = 0.1167 (実際0.1167)"
+      },
+      "anomaly_detection": {
+        "pass": true,
+        "detail": "異常値なし"
+      }
+    },
+    "overall": "PASS",
+    "ai_comment": null
+  },
+  "phase1_growth": 0.5156852464186552,
+  "required_growth_rf_base": -0.23333761769053152,
+  "risk_free_rate_live": 0.04883000373840332,
+  "risk_free_rate_live_date": "2026-12-11",
+  "risk_free_rate_live_source": "tnx",
+  "required_growth_rf_live": -0.14463669244260313,
+  "method_change_applied": [
+    "FCF-DEFINITION-SINGLE-SOURCE-1",
+    "FCF-DEFINITION-SINGLE-SOURCE-1-2",
+    "FCF-DEFINITION-SINGLE-SOURCE-1-3",
+    "FCF-DEFINITION-SINGLE-SOURCE-1-4",
+    "FCF-DEFINITION-SINGLE-SOURCE-1-5",
+    "EXTERNAL-SOURCE-CHANGE-WATCH-1-1",
+    "GROWTH-SANITY-CONTINUITY-1-1",
+    "GROWTH-SANITY-CONTINUITY-1-2",
+    "SECTOR-MASTER-ADOPT-1-1",
+    "SECTOR-MASTER-ADOPT-1-2",
+    "SECTOR-MASTER-ADOPT-1-3",
+    "SECTOR-MASTER-ADOPT-1-4",
+    "PARSER-LAYER3-SINGLE-SOURCE-1-0",
+    "PARSER-LAYER3-SINGLE-SOURCE-1-1",
+    "TANUKI-CALC-CONTINUITY-1-1",
+    "DILUTION-DEFINITION-UNIFY-1-1",
+    "TANUKI-SHARES-SINGLE-SOURCE-1-1",
+    "SEC-RETAG-RECONCILE-1-1",
+    "TANUKI-UPSIDE-MAGNITUDE-INFLATED-1-1",
+    "STONKS-DEFICIT-REALITY-EPIC-1-1",
+    "STONKS-DEFICIT-REALITY-EPIC-1-2",
+    "DUPLICATE-RULES-ZERO-EPIC-1",
+    "DUPLICATE-RULES-ZERO-EPIC-1-2",
+    "DUPLICATE-RULES-ZERO-EPIC-1-3",
+    "DUPLICATE-RULES-ZERO-EPIC-1-4",
+    "DUPLICATE-RULES-ZERO-EPIC-1-5",
+    "DUPLICATE-RULES-ZERO-EPIC-1-6",
+    "SEC-COVER-MULTI-CLASS-1-1",
+    "SEC-JOINT-FILING-PARENT-FACTS-1-1",
+    "DA-TAG-SELECTION-RULES-1"
+  ]
+}
