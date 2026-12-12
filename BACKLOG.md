@@ -1906,7 +1906,7 @@ Phase 2の説明も「取得時検証6項目の実装」から「複数ソース
 ### [INSTANCE-GAP-ANY-AGE-1] companyfacts に無い提出を instance から足す条件の拡張・TTM の窓が最新の四半期に届くかの判定の共通化
 - 優先度: 中。状態: 実装済み・ブランチ instance-gap-ttm-reach-1（未merge・データ未公開）。経緯と試算: docs/architecture/COMPANYFACTS_GAP_AND_MULTIPLES_TTM_STEP0.md 5節
 - 内容: ①instance から足す条件を報告期が保持期間の内に（companyfacts を取り直さない回も・instance の無い提出は控える・表紙だけの行は「入っている」に数えない）②届くかの判定を `ttm_calculator.latest_ttm_reaching` の1か所にして倍率も使う③Q4 の逆算で売上のタグの別名をまたぐ
-- 残り: HypeCore・Stonks・ROTCE・収益の段階の前後 → `method_change.json` の scope（`scripts/method_change_scope.py`）→ merge → SEC Data Update 手動1回 → TANUKI・HypeCore の公開。TANUKI だけの scope 案は SMTC・APLD・IOT・DELL（判定が変わるのは SMTC・IOT・DELL）
+- 残り: 前後の比較は済み（STEP 0 の6節）。scope は道具の出力で `config/method_change.json` に入れ済み（APLD・DELL・IOT・SMTC・SOUN）→ 12-13 の日曜の取り込み・手順63・64 の後に、チャット側が見て公開を決める（公開の直前に scope を作り直す）→ merge → SEC Data Update 手動1回 → TANUKI・HypeCore の公開
 - 関連: 倍率が first_val・Layer3 が今の値の差（RCAT）は設計の差として残す
 
 ---

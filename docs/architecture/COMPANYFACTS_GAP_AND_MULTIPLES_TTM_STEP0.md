@@ -31,3 +31,13 @@
 - IOT・DELL の最新の四半期の売上が無い理由: 2026-12-08 の 10-Q が companyfacts に入っておらず（SEC の取り込みの遅れ）、種類株の表紙だけが足されて「入っている」扱いだった。表紙を数えないようにし、7日後（12-15）に instance から読む。7日の待ちを外して試算すると Layer3 の売上が出て（IOT 1,972.7M・DELL 179,129M）倍率も同じになる
 - TANUKI（20銘柄、XAI 無し、前後）: scope 案（`scripts/method_change_scope.py diff`、TANUKI だけ）= APLD・SMTC・IOT・DELL の4銘柄、判定・funda・乖離率・理論株価・stage が変わるのは SMTC（IV 21.2→41.8・WATCH→割高）・IOT（19.4→28.4）・DELL（105→210）。APLD は IV −8.0 のまま（components の売上・PS だけ）。SOUN・CRWV・ASTS・PAYS・RCAT ほかは差0。IOT・DELL は新しい四半期が入るための差（公開前に7日の待ちを外して試算した値）
 - 未実施: HypeCore・Stonks・ROTCE・収益の段階の前後（倍率・TTM を読む）。公開の前に全部を回して scope を作る
+
+## 6. 残りの前後・内訳・scope（2026-12-12 夜。データは公開していない）
+- 全103銘柄の Layer3（全項目のエントリ・TTM）をコードだけ前後で比べると、変わるのは APLD・SOUN の2銘柄だけ（売上・粗利）。データで変わるのは SMTC（Q2 の穴）・IOT・DELL（12-08 の 10-Q。7日の待ちを外した試算）。倍率が変わる16銘柄のうち上の5銘柄以外（ASTS・CAKE・DOCN・FLYW・HQY・JNJ・KLAC・RCAT・S・SOFI・TASK・WDC・ZETA）は、TANUKI・HypeCore・Stonks・ROTCE・収益の段階の出力に差が出ない。この18銘柄を前後で回した（HypeCore・Stonks は yfinance の実取得、前後を続けて実行）
+- 差が出たもの: TANUKI＝APLD・SMTC・IOT・DELL（理論株価・判定が変わるのは SMTC・IOT・DELL）、HypeCore＝APLD・DELL・IOT・SMTC・SOUN（IOT は stage 4→3）、収益の段階＝APLD・DELL・IOT・SMTC（stage_reason・ttm_end だけ、stage は同じ）、Stonks・ROTCE＝差0。scope（道具の出力）は APLD・DELL・IOT・SMTC・SOUN（`config/method_change.json`）。公開の直前に、その時点のデータで道具をもう一度回して作り直す（IOT・DELL は 12-15 以降にしか読まれないため）
+- 10-Q の原本との照合（IOT・DELL・SMTC の新しい提出の instance の事実のうち売上・粗利・営業利益・純利益・営業CF・設備投資の DELL・IOT 40 値と SMTC 約20 値）: 原本の本文（`*.htm`）の数字と全部一致（DELL 第3四半期売上 54,937M・9か月営業CF 10,765M・設備投資 3,187M、IOT 第3四半期売上 541.2M、SMTC 第2四半期売上 341.9M）
+- 内訳（TANUKI の latest.json の前後）:
+  - DELL 105.1→209.5: TTM の FCF が 4.45B→11.53B（営業CF 7.10→15.44B・設備投資 2.65→3.91B。前は最新の点に営業CFが無く古い点が並んでいた〔latest_period_missing〕）。基準 5.16B（avg_5yr_recovery）→7.99B（recent_2yr＝直近2点の平均）で ×1.55。成長率 5.63→7.67%（売上の前年比 72% が入り候補の上限 CAGR_max が 15→50% になる）で v0 に ×1.10。v0 62.8→106.9B（×1.70）、純負債 22.9→24.1B、株数は変わらず。FCF の外れ値は検知（偏差 +115%・しきい値 60%）されたが、一過性の証拠が無く除かれない。成長の妥当性の判定は PLAUSIBLE→REVIEW（実績の2倍超）
+  - IOT 19.4→28.4: FCF 基準 107→225M（TTM FCF 256.6M が加わり、直近2点の平均）、成長率 34.1→33.0%、純現金 829→765M
+  - SMTC 21.2→41.8: FCF 基準 87→174M（最新の点 TTM 203.9M が加わる。前は最新の営業CF・設備投資が欠け→WATCH）、成長率・割引率は同じ。基準の倍率 ×1.99 がそのまま理論株価の倍率
+- DELL の2倍の判断: 取り込んだ値は原本と一致し、TTM の FCF の伸びは実際（第3四半期売上が前年同期の約2倍〈54.9B 対 27.0B〉）。規則どおりの結果。論点は規則の側（直近2点の平均が基準になる・外れ値を一過性の証拠が無いと除かない・成長の上限が 50% に上がる）で、取り込みの誤りではない
