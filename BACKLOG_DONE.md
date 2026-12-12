@@ -2,6 +2,15 @@
 
 ---
 
+## 2026-12-12（完了）
+
+### [DA-TAG-SELECTION-RULES-1] D&A のタグの選び方の規則1〜3（SMTC・ONDS・WDC の D&A の誤り）（2026-12-12 完了）
+- 原因は3つ: ①合計のタグが部分だけを表す（ONDS。部分の足し合わせの許容0.5%が狭い）②合計が作れない期に部分のタグだけへ落ちる（SMTC）③タグが替わった期の累計の差が2四半期分（WDC）。docs/architecture/DA_TAG_SELECTION_STEP0.md
+- 実装（`common/sec_data/layer3_builder.py`、D&A だけ）: 規則1＝合計のタグが部分の1つに5%以内で一致し部分の和の90%未満なら和に替える（`_total_tag_is_partial`）・規則2＝部分のタグだけの期で隣の期が合計のタグかつ値が隣の半分未満なら欠け・規則3＝四半期で105日超は採らない（`_apply_partial_sum_period_rules`）。テスト `tests/test_da_tag_rules.py`（9件）
+- 全103銘柄の前後: D&A のエントリ52期・21銘柄、TTM 13銘柄。TANUKI の差は `fcf_estimation.da`（表示だけ）の ONDS・SMTC のみで、理論株価・判定・funda は差0。STEP 0 の「GTLB の年次が理論株価に入る」は誤り（読み手は parser の annual_*.json）。method_change `DA-TAG-SELECTION-RULES-1`・`common/sec_data/ttm/` 13銘柄（d7363b19eb）
+- 確認: SEC Data Update 手動 run 48933385843（TTM の D&A は試算と一致・System Health [P] tag_switch の SMTC・ONDS・WDC は消えた）、TANUKI VALUATION 手動 run 48934180111（印は ONDS・SMTC だけ）。ゲート: pytest 3410 通過・rcc NG0・audit NG0
+
+
 ## 2026-12-11（完了）
 
 ### [PORTFOLIO-PRICE-WEEKLY-STALE-1] ポートフォリオの株価が週1回しか更新されず、損益が止まる（2026-12-11 完了）

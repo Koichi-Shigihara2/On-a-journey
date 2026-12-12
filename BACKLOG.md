@@ -2690,20 +2690,6 @@ Layer3の保持期間（[[LAYER3-RETENTION-PERIOD-1]]）・日足の履歴（[[M
 
 ---
 
-### [DA-TAG-SELECTION-RULES-1] D&A のタグの選び方の規則1〜3（SMTC・ONDS・WDC の D&A の誤り）
-**型・処置:** 計算方法の変更（Layer3）
-**優先度:** 中
-**分類:** SEC層（common/sec_data/layer3_builder.py）
-**登録日:** 2026-12-12
-**決定（Koichi、2026-12-12）:** docs/architecture/DA_TAG_SELECTION_STEP0.md の案のとおり実装する
-**進捗（2026-12-12）:** ブランチ da-tag-rules-1 で実装。規則1＝合計のタグが部分の1つに5%以内で一致し部分の和の90%未満なら和に替える（`_total_tag_is_partial`）、規則2＝部分のタグだけの期で隣の期（同じ区分の前後1期）が合計のタグかつ値が隣の半分未満なら欠けにする、規則3＝四半期で period_days が105日超の期は採らない（`_apply_partial_sum_period_rules`、規則3→2の順）。D&A（PARTIAL_SUM_FIELDS）だけが対象。全103銘柄の前後: D&A のエントリが変わる期は52期・21銘柄（規則1: GTLB 11〔STEP 0 の10に Q4逆算の1期が加わる〕・ONDS 3・ELF 2、規則2: 35期・19銘柄、規則3: WDC 1期）、TTM の D&A が変わる銘柄は13（最新の TTM が変わるのは ONDS 12.8M→64.6M と SMTC 30.8M→欠けだけ）。TANUKI VALUATION（変わる21銘柄を前後で手元実行、XAI なし）の差は `fcf_estimation.da`（表示だけ）の ONDS・SMTC の2銘柄のみで、理論株価・判定・funda は全項目で差0。**STEP 0 の「GTLB の年次が理論株価に入りうる」は誤り**: TANUKI の `_calc_g_fundamental`・`da_list` は parser の annual_*.json を読み、Layer3 の D&A を読まない（GTLB の annual は 3.28M のまま）。method_change `DA-TAG-SELECTION-RULES-1`（scope は scripts/method_change_scope.py の出力）。派生ファイル: common/sec_data/ttm/ の13銘柄。テスト: tests/test_da_tag_rules.py
-**公開と確認（2026-12-12）:** d7363b19eb を push、SEC Data Update 手動 run 48933385843（成功。TTM の D&A は試算と一致、[P] tag_switch の SMTC・ONDS・WDC は消えた）、TANUKI VALUATION 手動 run 48934180111（成功。method_change の印は ONDS・SMTC だけ、fcf_estimation.da は scope どおり 64,575,490・欠け）。**着手条件:** 実施済み。完了へ移してよい（次の移設の機会に）
-
-#### 規模の見込み
-小
-
----
-
 ### [SEC-COVER-MULTI-CLASS-STALE-1] 種類株の銘柄の表紙の株数が止まる・取れない（SOUN ほか）
 **型・処置:** 取り込みの取りこぼし
 **優先度:** 中（SOUN は保有。分母は加重平均なので理論株価は動かないが、表示 `outstanding_gap_pct` が −96.2% と誤る）

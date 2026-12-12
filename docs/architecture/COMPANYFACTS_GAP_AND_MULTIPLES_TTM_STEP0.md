@@ -1,0 +1,24 @@
+# companyfacts に無い申告・倍率の TTM・APLD の貸借対照表の差 — STEP 0（読み取りと試算だけ。2026-12-12。案を出して止める）
+
+きっかけ: rcc の SMTC WARN-63・APLD WARN-10・WARN-29（BACKLOG UNIVERSE-REBALANCE-2026Q4-1）。コード・データは変えていない。SEC の instance は読み取りで2か所だけ取った（SMTC 0000088941-26-000034・APLD 0001144879-25-000021、各2リクエスト）。
+
+## 1. SMTC WARN-63 — instance の仕組みが2026-07-26 の 10-Q を拾わない理由
+- 申告 0000088941-26-000034（2026-07-26 期の 10-Q、提出 2026-08-26）は submissions にあり、companyfacts に値が1件も無い。instance には全部ある（取って確かめた）: 6か月累計の営業CF 105.071M・設備投資 15.663M・DepreciationDepletionAndAmortization 18.915M・売上 Q2 341.871M／累計 632.889M。これで Q3 の単独が作れる（営業CF 170.391−105.071＝65.3M、設備投資 25.528−15.663＝9.9M、D&A 27.408−18.915＝8.5M）
+- **合同の提出に限ってはいない**。`instance_reader.augment_company_facts` の入る条件が狭い: ①`m["filed"] <= latest`（companyfacts の最新の提出日〈Revenues 等の最新の filed〉より**新しい**提出だけ。SMTC は最新が 2026-11-24 で、8-26 の提出は古いので除外）②提出から7日以上 ③companyfacts を取り直す回（`fetcher.fetch_company_facts`）でしか走らない（`update.py plan_company_facts` は「手元の最大 filed より新しい提出」があるときだけ取り直す）。サイドカー `instance_facts.json` には、表紙の対象（直近8件）として読んだこの申告の表紙だけが入り、`rows` は無い
+- 全銘柄（有効103）の数え: submissions にあって companyfacts に無い 10-K・10-Q は2907件だが、**報告期が2019年以降は12件・7銘柄**（ASTS 2025-06・SMTC 2026-07・IOT 2022-01・PAYS 3〔2019・2020・2021〕・ELF 3〔2019〕・RCAT 2021-04・VST 2〔2019〕）。直近5年（2021-12 以降）では4件・4銘柄（ASTS・SMTC・PAYS・IOT）。残りの約2,895件は2008〜2012年の XBRL 前の申告で、読み手の窓（四半期の保持7年）の外
+- **案**: ①入る条件を「companyfacts の最新の提出日より新しい」から「**報告期が保持期間（四半期7年）の内**」に替える（銘柄を問わない。条件は期の窓だけ）②companyfacts を取り直さない回でも、窓の内で rows の無い申告があれば instance だけ読む（update.py の plan に case を足す。1申告あたり SEC 2リクエスト、今は4〜7件）③読んだ rows は今の仕組みどおりサイドカーに残し次から SEC を呼ばない。計算方法の変更の手順の対象（SMTC の Q2 が埋まり、売上・営業CF・設備投資・D&A の TTM が出る）
+
+## 2. APLD WARN-10 — 倍率の TTM の作り方
+- **窓の規則は共通**: `profitability.ttm_series` → `ttm_calculator.ttm_by_end` → `ttm_windows`（連続した4四半期）。入力の四半期は Layer3 の四半期（`quarterly_points`＝その時点までに最初に申告された値 first_val・period_days 75〜100日）
+- 違い2つ: ①Layer3 の TTM 系列（`calc_ttm_series`）は採った4四半期が点（anchor＝最新の四半期）に届くかを見る（`_last4_reaches_anchor`、TTM-STALE-QUARTER-IN-WINDOW-1）が、**倍率は `_latest_ttm`（`max(series)`）で届くかを見ない**ので、最新の窓が古くてもそのまま使う ②行の `ttm_end` は純利益の窓の期末だけで、売上の窓の期末とは別（APLD は ttm_end 2026-08-31 のまま売上は 2025-02-28 の窓）
+- APLD の実際: 四半期の売上に 2025-05-31 と 2026-05-31 の Q4 が無く（年次 `Revenues`・Q1 `Revenues`・Q2/Q3 `RevenueFromContractWithCustomerExcludingAssessedTax` とタグが混在し、タグ単位の Q4 逆算が4つそろわない）、連続4四半期の窓は 2025-02-28 が最後 → TTM 売上 221.2M（実際は 126.6＋126.6＋277.2〔年次 611.3−80.9−126.6−126.6〕＋341.9＝約872M）→ PS 14.6倍（逆算を直せば約4.0倍）
+- 全銘柄の比較（有効103）: 倍率の TTM 売上が Layer3 の TTM 系列と同じ期末・同じ値は98。ずれるのは5: **APLD**（窓 2025-02-28、最新の四半期より549日前）・**SMTC**（2026-04-26、182日前。Layer3 は欠け）・**IOT**（2026-08-01、最新の点 2026-10-31 に売上が無く Layer3 は欠け）・**DELL**（2026-07-31、同 2026-10-30 に売上が無い）・**RCAT**（同じ 2026-09-30 で 75.75M 対 73.66M。倍率は first_val、Layer3 は今の値＝設計の差）。IOT・DELL の最新の四半期の売上が Layer3 に無い理由は未確認
+- 決算期が5月などの銘柄の Q4: 直近3年度の売上の Q4 が無い銘柄は**2つだけ**（APLD〔2025・2026〕・CRWV〔2023〕）。ORCL・MU 等ほかの非12月期は入っている。APLD の原因はタグの混在（上）
+- **案**: ①倍率・収益の部品も Layer3 と同じ「窓が最新の四半期に届くか」の判定を `ttm_calculator` の1か所から使い、届かなければ欠け（PS・EV/売上・粗利率が「判定できない」。APLD・SMTC・IOT・DELL の4銘柄）、行の ttm_end は系列ごと（売上・純利益・粗利）に持つ ②Q4 の逆算を、同じ項目の候補タグが年次と一致する（再タグの突き合わせ `retag_alias` の規則）ときはタグをまたいで許す（APLD の Q4 FY25・FY26 が入る）。①は計算方法の変更の手順の対象（倍率・stage_v2 が変わる）
+
+## 3. APLD WARN-29 — FY2025（2025-05-31）の貸借対照表の差 136.0M
+- 原因: 一時的持分（償還可能優先株）が**次元つき（`StatementClassOfStockAxis`）の `TemporaryEquityCarryingAmountAttributableToParent` だけ**で、非次元の合計が無く companyfacts に載らない。instance（0001144879-25-000021）の値: Series E 6.932M＋E1（`apld:SeriesE1PreferredStockMember`）57.011M＋G 72.094M（F は0）＝**136.037M**。資産 1,870.090＝負債 1,236.365＋資本 497.688＋一時的持分 136.037 で成立する（差は0）
+- 既存の仕組みでそのまま直せる: `common/sec_data/dimension_aggregate_fetcher.py`（次元分解だけの事実を、指定した軸の全メンバーの合計として instance から取り、`dimension_aggregate_registry.json` に引用つきで登録。`parser._bs_identity_extra_components` が読む）。**案**: `--ticker APLD --cik 1144879 --accn 0001144879-25-000021 --concept TemporaryEquityCarryingAmountAttributableToParent --axis StatementClassOfStockAxis --period 2025-05-31 --field temporary_equity --expect 136037000 --register`。表示・診断だけ（理論株価・判定には入らない）。WARN-29 が解消する見込み（FY2026 は拡張形ですでに解決）
+
+## 4. 台帳
+- APLD WARN-59（2021 の株式数 1,511,061）は SEC の報告値どおり（再編前の株数。FY2022 の 10-K の比較欄も同じ）・直近5年の窓の外として `config/warn_acknowledged.json` に登録（review_by 2027-06-12）
