@@ -51,7 +51,7 @@
    - 平日の確認（局面が出た日に）: 起動は TANUKI VALUATION の完了＝Market Pulse の更新の後なので、`state.date` がその日の営業日になっていること
    - 結果は BACKLOG の FEAR-REGIME-CANDIDATE-SCREEN-1 に書く。前向きの評価（30・60・90日後の S&P500 超過）は `judgments` がたまってから
 
-65. **instance-gap-ttm-reach-1 の公開後、IOT・DELL の 10-Q が入る日の確認**（`[[INSTANCE-GAP-ANY-AGE-1]]`。公開は 12-14〈手順63・64 の後〉。`docs/architecture/COMPANYFACTS_GAP_AND_MULTIPLES_TTM_STEP0.md` 5・6節）
+65. **instance-gap-ttm-reach-1 の公開後、IOT・DELL の 10-Q が入る日の確認**（`INSTANCE-GAP-ANY-AGE-1`（ブランチ `instance-gap-ttm-reach-1` の BACKLOG の項目。12-14 の merge で入る）。公開は 12-14〈手順63・64 の後〉。`docs/architecture/COMPANYFACTS_GAP_AND_MULTIPLES_TTM_STEP0.md` 5・6節）
    - 日時: 2026-12-15（火）朝。IOT・DELL の 10-Q（IOT 0001628280-26-077929・DELL 0001571996-26-000054、提出 12-08）は提出から7日たつ 12-15 に instance から読まれる（SEC が先に companyfacts へ入れていれば読まない）。`gh run list --workflow "SEC Data Update"` と TANUKI VALUATION・HypeCore の実行を先に確かめる
    - 期限: 2026-12-16
    - 確認の手順: ① SEC Data Update のログに `[IOT]`・`[DELL] instance から追加: 入らない提出` が出る（出ないときは companyfacts にその accn の売上の行がある）② `common/sec_data/ttm/` の最新が IOT 2026-10-31 売上 1,972.7M・DELL 2026-10-30 売上 179,129M ③ TANUKI の latest.json が試算どおり: IOT 理論株価 ≈28.4（FCF基準 ≈225M）・DELL ≈209.5（FCF基準 7.99B・成長率 7.7%・成長の妥当性 REVIEW）・`latest_period_missing` が消える。SMTC ≈41.8・APLD は −8.0 のまま ④ HypeCore: IOT の stage 4→3 ⑤ `config/method_change.json` の INSTANCE-GAP-ANY-AGE-1 の note どおり、IOT・DELL は 12-15 に動くため scope に入れていない（🛠 の印が付かない）。Discord の判定の変化の通知に IOT・DELL が「相場の変化」として出ることを確かめ、結果を BACKLOG の INSTANCE-GAP-ANY-AGE-1 に書いて移設する

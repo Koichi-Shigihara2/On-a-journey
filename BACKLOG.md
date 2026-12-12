@@ -1904,11 +1904,12 @@ Phase 2の説明も「取得時検証6項目の実装」から「複数ソース
 ---
 
 ### [TANUKI-FCF-BASE-SWING-1] FCF の基準の選び方が、直近の FCF の大きな振れで理論株価を一度に大きく動かす
+**STEP 0・決定（2026-12-12）:** `docs/architecture/TANUKI_FCF_BASE_SWING_STEP0.md`（規則は変えず、FCF の基準 ±30% または `CAGR_max` の段の変化の印を参考表示に出す。12-14 の公開の後・EXPECTATIONS ①の前）
 - 優先度: 中。状態: 登録だけ（着手しない。規則の見直しは全銘柄の試算から）
 - 内容: 運転資本の一時的な変動などで直近の FCF が大きく振れると、基準の選び方（`avg_5yr_recovery`／`recent_2yr`）と外れ値の除き方、成長率の上限の組み合わせで、理論株価が一度に大きく動く。
 - 実例: DELL は 2026-12-08 の 10-Q（INSTANCE-GAP-ANY-AGE-1 で取り込む）で TTM の FCF が 4.45B→11.53B になり、FCF の基準が 5.16B（avg_5yr_recovery）→7.99B（recent_2yr）。外れ値（偏差 +115%、しきい値 60%）は一過性の証拠が無く除かれない。売上の前年比 72% で成長率の上限（CAGR_max）が 15%→50% に上がり、成長率 5.6%→7.7%。理論株価 105→210（v0 ×1.70）。取り込んだ値は 10-Q の原本と一致しており、誤りではなく規則の側の論点。成長の妥当性の判定は PLAUSIBLE→REVIEW。内訳は docs/architecture/COMPANYFACTS_GAP_AND_MULTIPLES_TTM_STEP0.md 6節
 - 範囲: 規則の見直しは全銘柄の試算（基準の方式・外れ値・成長率の上限ごとの前後）から。計算方法の変更の手順の対象
-- 関係: [[TANUKI-UPSIDE-MAGNITUDE-INFLATED-1]]（移設済み）、[[INSTANCE-GAP-ANY-AGE-1]]
+- 関係: [[TANUKI-UPSIDE-MAGNITUDE-INFLATED-1]]（移設済み）、`INSTANCE-GAP-ANY-AGE-1`（ブランチ `instance-gap-ttm-reach-1` にあり、12-14 の公開〔merge〕で BACKLOG に入る。確認は手順65）
 
 ---
 
@@ -2139,6 +2140,7 @@ Phase 2の説明も「取得時検証6項目の実装」から「複数ソース
 ---
 
 ### [EXPECTATIONS-INVESTING-EPIC-1] 市場が織り込んだ期待の逆算・コンセンサスとの差・弱気シナリオがない
+**STEP 0・決定（2026-12-12）:** `docs/architecture/EXPECTATIONS_INVESTING_STEP0.md`（案A。①は WACC・10年・三段・3つの問い、`required_growth_rf`・「金利感応度チェック」は①で置き換え。実装は 12-14 の公開と TANUKI-FCF-BASE-SWING-1 の印の後）
 **型・処置:** 新機能・設計から
 **優先度:** 中
 **分類:** TANUKI VALUATION・HypeCore・TANUKI TAIL
@@ -2162,6 +2164,7 @@ Phase 2の説明も「取得時検証6項目の実装」から「複数ソース
 ---
 
 ### [FEAR-REGIME-CANDIDATE-SCREEN-1] F&Gが10未満でも候補が少ない。絶対的な割安さだけで判定するため、質の高い成長株はいつも割高と出る
+**状態（2026-12-12）: 確認待ち**（手順64 = 12-13・12-14 の Portfolio Snapshot Update の後。公開済み〔2026-12-11〕。前向きの評価は `judgments` がたまってから）
 **型・処置:** 新機能
 **優先度:** 中
 **分類:** TANUKI SCORE / Market Pulseとの連携
@@ -2700,6 +2703,7 @@ Layer3の保持期間（[[LAYER3-RETENTION-PERIOD-1]]）・日足の履歴（[[M
 ---
 
 ### [SEC-COVER-MULTI-CLASS-STALE-1] 種類株の銘柄の表紙の株数が止まる・取れない（SOUN ほか）
+**状態（2026-12-12）: 確認待ち**（公開済み〔`SEC-COVER-MULTI-CLASS-1-1`、2026-12-11〕。本番のワークフロー〔12-13 の SEC Data Update 以降〕で21銘柄の表紙の合計と ASTS・BROS の gap 表示を確かめてから完了へ移す。確認の手順番号はまだ無い）
 **型・処置:** 取り込みの取りこぼし
 **優先度:** 中（SOUN は保有。分母は加重平均なので理論株価は動かないが、表示 `outstanding_gap_pct` が −96.2% と誤る）
 **分類:** `common/shares_base.py`・表示（stock.html の希薄化・分母の欄）
@@ -2720,6 +2724,7 @@ Layer3の保持期間（[[LAYER3-RETENTION-PERIOD-1]]）・日足の履歴（[[M
 ---
 
 ### [UNIVERSE-TWO-TIER-1] 登録の範囲を2段に分ける（深く見る段＋広く浅く見る段）
+**状態（2026-12-12）: 確認待ち**（手順63 = 12-13 の Market Data Weekly の後。公開済み〔2026-12-11〕。合格したら残りの項目だけを残す）
 **型・処置:** 設計の決定・新機能
 **優先度:** 中
 **分類:** 銘柄の範囲・共通の部品・全サブシステム
@@ -2835,6 +2840,7 @@ Layer3の保持期間（[[LAYER3-RETENTION-PERIOD-1]]）・日足の履歴（[[M
 ---
 
 ### [MACROPULSE-INDICATOR-BACKTEST-1] MACRO PULSE の指標ごとのバックテスト（指標の特異値と、その後の景気後退・株価暴落の関連）
+**STEP 0・決定（2026-12-12）:** `docs/architecture/MACROPULSE_BACKTEST_STEP0.md`（後退が主・窓12か月・定義Aが主。§12 は ALFRED の再試算。次は STEP 1＝成績の1行→合成スコアの成績→境目の見直し）
 **型・処置:** 新機能（登録のみ。実装しない）
 **優先度:** 中
 **分類:** MACRO PULSE / `src/market/macro_pulse/`・`common/macro_data/`
@@ -2907,6 +2913,7 @@ STONKS 画面の黒字化予測の欄に、報告値の営業利益（TTM）と�
 **発見:** 2026-11-28 rcc の INV-6（`ttm_operating_income_adjusted` を読む所が無い）。読み手＝この項目の画面
 
 ### [EPS-REVISION-OUTLOOK-MARK-1] EPS予想の改定（上方・下方）を、見通しの悪化の印として個別銘柄の画面と BUY チェックリストに出す
+**状態（2026-12-12）: 公開済み・評価待ち**（先に効くかの評価は2027-02 の決算シーズンの後。浅い段への印は未対応）
 EPS 予想の改定（上方・下方）を、見通しの悪化の印として個別銘柄の画面と BUY チェックリストに出す。11-22 の買いの検討で、INTU・CRM・NOW の見通しの悪化が TANUKI の数字に出なかった欠点への対応。GUIDANCE（成長率−アナリスト予想の差）の表示と並べて、整合する出し方にする。
 **型・処置:** 表示の追加（判定・理論株価・funda・stage は変えない。出し方は着手時の STEP 0 で決める）
 **優先度:** 中

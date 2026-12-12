@@ -14,6 +14,7 @@
 ## 2026-12-11（完了）
 
 ### [PORTFOLIO-PRICE-WEEKLY-STALE-1] ポートフォリオの株価が週1回しか更新されず、損益が止まる（2026-12-11 完了）
+STEP 0: `docs/architecture/PORTFOLIO_PRICE_STEP0.md`（2026-12-11）
 - 株価・ドル円を `common/market_data/daily` の**確定した終値だけ**（`_provisional` は使わない）に変えた（`src/portfolio/price_source.py`。pandas の無いワークフローで動くよう JSON を直接読む）。スナップショットに `price_date`・`stale_days`・`usdjpy_date`・`price_missing` を保存。取れない銘柄がある日は合計を null、ドル円が無ければ円建てを null（150.0 は廃止）
 - 画面（`docs/portfolio/index.html`）: 推移のグラフは null の日を飛ばす・株価とドル円の日付と古さを表示・ドル円が無ければ「取得できず」
 - 過去分188件を `src/portfolio/backfill_history_prices.py`（既定 dry-run・`--apply`・冪等）で直し、`history.json` の `notes` に残した（直前: 144件で株式評価額が ±1% 超ずれていた。直後: 0件）。brokers の内訳・現金・取得額は直していない
