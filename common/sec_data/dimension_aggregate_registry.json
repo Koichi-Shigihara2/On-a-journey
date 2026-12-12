@@ -35,6 +35,26 @@
     "verification_command": "python common/sec_data/dimension_aggregate_fetcher.py --ticker INTU --cik 896878 --accn 0000896878-25-000035 --concept CostOfGoodsAndServicesSold --period 2025-07-31 --period-start 2024-08-01 --axis ProductOrServiceAxis",
     "year": 2025
   },
+  "0001144879-25-000021|2025-05-31": {
+    "axis": "StatementClassOfStockAxis",
+    "cik": 1144879,
+    "components": {
+      "apld:SeriesE1PreferredStockMember": 57011000.0,
+      "us-gaap:SeriesEPreferredStockMember": 6932000.0,
+      "us-gaap:SeriesFPreferredStockMember": 0.0,
+      "us-gaap:SeriesGPreferredStockMember": 72094000.0
+    },
+    "computed_value": 136037000.0,
+    "concept": "TemporaryEquityCarryingAmountAttributableToParent",
+    "field": "temporary_equity",
+    "instance_filename": "apld-20250531_htm.xml",
+    "period_end": "2025-05-31",
+    "period_start": null,
+    "source_citation": "10-K accn 0001144879-25-000021 balance sheet (mezzanine: Series E 6,932 + E1 57,011 + G 72,094)",
+    "ticker": "APLD",
+    "verification_command": "python common/sec_data/dimension_aggregate_fetcher.py --ticker APLD --cik 1144879 --accn 0001144879-25-000021 --concept TemporaryEquityCarryingAmountAttributableToParent --period 2025-05-31 --axis StatementClassOfStockAxis",
+    "year": null
+  },
   "0001193125-09-239249|2008-09-30": {
     "axis": null,
     "cik": 1403161,
