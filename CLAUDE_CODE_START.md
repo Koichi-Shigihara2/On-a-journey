@@ -51,6 +51,12 @@
    - 平日の確認（局面が出た日に）: 起動は TANUKI VALUATION の完了＝Market Pulse の更新の後なので、`state.date` がその日の営業日になっていること
    - 結果は BACKLOG の FEAR-REGIME-CANDIDATE-SCREEN-1 に書く。前向きの評価（30・60・90日後の S&P500 超過）は `judgments` がたまってから
 
+66. **種類株の表紙の株数（SEC-COVER-MULTI-CLASS-STALE-1）の本番の確認**（`[[SEC-COVER-MULTI-CLASS-STALE-1]]`、2026-12-11 公開、ID `SEC-COVER-MULTI-CLASS-1-1`・21銘柄）
+   - 日時: 2026-12-13（日）の SEC Data Update の後（手順63・64 と同じ日。`gh run list --workflow SEC_Data_Update.yml` で先に確かめる）
+   - 期限: 2026-12-14
+   - 確認の手順: ① 21銘柄（APP・ASTS・BSY・CRWV・DDOG・GOOGL・IOT・META・NET・PLTR・RBRK・S・ZETA・FRSH・TASK・BROS・DELL・FLYW・SOUN・HEI ほか）の `components.shares_cover` の日付が最新の表紙の日付で、古い表紙（SOUN 2022-03-09 など）が出ていない ② Up-C 型の ASTS・BROS は `outstanding_gap_pct` が None で、理由 `wd_covers_part_of_classes` が表示される ③ 理論株価・判定の変化が scope（21銘柄）の外に出ていない
+   - 合格したら BACKLOG の SEC-COVER-MULTI-CLASS-STALE-1 を BACKLOG_DONE.md へ移し、履歴へ記録する
+
 65. **instance-gap-ttm-reach-1 の公開後、IOT・DELL の 10-Q が入る日の確認**（`INSTANCE-GAP-ANY-AGE-1`（ブランチ `instance-gap-ttm-reach-1` の BACKLOG の項目。12-14 の merge で入る）。公開は 12-14〈手順63・64 の後〉。`docs/architecture/COMPANYFACTS_GAP_AND_MULTIPLES_TTM_STEP0.md` 5・6節）
    - 日時: 2026-12-15（火）朝。IOT・DELL の 10-Q（IOT 0001628280-26-077929・DELL 0001571996-26-000054、提出 12-08）は提出から7日たつ 12-15 に instance から読まれる（SEC が先に companyfacts へ入れていれば読まない）。`gh run list --workflow "SEC Data Update"` と TANUKI VALUATION・HypeCore の実行を先に確かめる
    - 期限: 2026-12-16
