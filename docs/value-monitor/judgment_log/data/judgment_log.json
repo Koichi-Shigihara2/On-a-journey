@@ -1,0 +1,98 @@
+{
+  "_schema_version": "1.0",
+  "_description": "Koichi の見立ての記録（tools/judgment_log.py が書く。HUMAN-JUDGMENT-LOG-1 案2）。形は fear_regime_log.json の judgments と同じ。direction は long（買い）・sell（売り）・avoid（見送り）。entry_price・spx_price・fg・system は記録した日の時点の値を行に固定。counts_in_eval=false は同じ銘柄で最初に数えた行から30日以内の行（評価では数えない）。評価と画面は 2027-01 上旬に作る",
+  "judgments": [
+    {
+      "date": "2026-11-21",
+      "week": "2026-W47",
+      "ticker": "AVGO",
+      "source": "human:koichi:retro",
+      "direction": "long",
+      "reason": "（遡及記録。理由の指定なし）",
+      "entry_price": 304.4100036621094,
+      "price_date": "2026-11-20",
+      "spx_price": 6910.39013671875,
+      "fg": 18.6,
+      "fg_date": "2026-11-20",
+      "system": null,
+      "recorded_at": "2026-12-12T03:16:59Z",
+      "counts_in_eval": true
+    },
+    {
+      "date": "2026-11-22",
+      "week": "2026-W47",
+      "ticker": "INTU",
+      "source": "human:koichi:retro",
+      "direction": "avoid",
+      "reason": "見通しの悪化による下落",
+      "entry_price": 270.44000244140625,
+      "price_date": "2026-11-20",
+      "spx_price": 6910.39013671875,
+      "fg": 18.6,
+      "fg_date": "2026-11-20",
+      "system": {
+        "date": "2026-11-21",
+        "tanuki_score": "BUY",
+        "funda_score": 80
+      },
+      "recorded_at": "2026-12-12T03:16:59Z",
+      "counts_in_eval": true
+    },
+    {
+      "date": "2026-11-22",
+      "week": "2026-W47",
+      "ticker": "CRM",
+      "source": "human:koichi:retro",
+      "direction": "avoid",
+      "reason": "見通しの悪化による下落",
+      "entry_price": 180.6750030517578,
+      "price_date": "2026-11-20",
+      "spx_price": 6910.39013671875,
+      "fg": 18.6,
+      "fg_date": "2026-11-20",
+      "system": {
+        "date": "2026-11-21",
+        "tanuki_score": "BUY",
+        "funda_score": 80
+      },
+      "recorded_at": "2026-12-12T03:17:00Z",
+      "counts_in_eval": true
+    },
+    {
+      "date": "2026-11-22",
+      "week": "2026-W47",
+      "ticker": "NOW",
+      "source": "human:koichi:retro",
+      "direction": "avoid",
+      "reason": "見通しの悪化による下落",
+      "entry_price": 87.66000366210938,
+      "price_date": "2026-11-20",
+      "spx_price": 6910.39013671875,
+      "fg": 18.6,
+      "fg_date": "2026-11-20",
+      "system": {
+        "date": "2026-11-21",
+        "tanuki_score": "BUY",
+        "funda_score": 80
+      },
+      "recorded_at": "2026-12-12T03:17:00Z",
+      "counts_in_eval": true
+    },
+    {
+      "date": "2026-12-03",
+      "week": "2026-W49",
+      "ticker": "ONDS",
+      "source": "human:koichi:retro",
+      "direction": "long",
+      "reason": "（遡及記録。理由の指定なし）",
+      "entry_price": 4.449999809265137,
+      "price_date": "2026-12-03",
+      "spx_price": 7405.97998046875,
+      "fg": 32.4,
+      "fg_date": "2026-12-03",
+      "system": null,
+      "recorded_at": "2026-12-12T03:17:00Z",
+      "counts_in_eval": true
+    }
+  ]
+}

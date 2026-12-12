@@ -2660,6 +2660,8 @@ Layer3の保持期間（[[LAYER3-RETENTION-PERIOD-1]]）・日足の履歴（[[M
   - 20-Fの可能性があり要確認: SHOP・NBIS・ARM・CLS・MNDY・GLBE・ONON・BLSH
 - 2026-12-11 に登録した（保有のため）: ONDS（登録に戻した）・AVGO（旧CIKは 1649338〔FY2016・17〕・1441634〔FY2009〜15〕の2段で `cik_history.json` に登録。以前の 1054374 は別の会社〔Broadcom Corp〕で誤り）
 - 2026-12-11 に登録した（AI投資の確認用、1回目〔6銘柄〕）: ORCL（3セグメント）・ANET・MU（4セグメント。FY2026 の売上が前年の3.6倍のため暫定の成長率は0.10）・SMCI・CRDO・PWR（2セグメント）。セグメントの成長率は直近の通期の実績の伸び（0.20上限）の暫定値で、Koichi の見直し待ち。既存84銘柄の理論株価・判定の変化0、浅い段の要約から5銘柄を外した（CRDO は S&P500 外）。2回目（登録済み）: ETN（5セグメント）・MPWR・BE・FIX（2）・MTZ（5〔Other を除く4で設定〕）・POWL。BE は TTM の営業利益が黒字（567百万ドル）のため STONKS SILO の規則（赤字の持続）では対象外。3回目（登録済み。AI投資の確認用の17銘柄は完了）: NVT（2セグメント）・CIEN（4）・WDC（1）・SMTC（3）・APLD（2。HPC は前年がほぼ0で成長率は暫定0.20）。APLD は赤字（TTM営業利益 −58百万ドル）で STONKS SILO の対象。**要確認**: SMTC は最新期の営業CF・設備投資が未取得（WARN-63、DCF信頼性LOW→WATCH）・fyキー競合（WARN-22/23）、APLD は会計恒等式（WARN-29・2025）・株式数の単位（WARN-59・2021）・PS（WARN-10）の WARN が未確認のまま
+- ゲート3種（2026-12-12、登録3回の後の状態＋見立ての記録の追加。kaihatsu 66f8bd4ab2 の上）: pytest 3394 通過・失敗1・skip 4（`tests/ src/subport/day_trade/test_logic.py`、915秒。失敗は BACKLOG 追加で件数の行が24のままだったこと→25に直して通過）、rcc NG 0・WARN 212、audit NG 0・WARN 212
+- BE が STONKS SILO の対象に入らない理由（2026-12-12 確認）: 対象は common/stonks_target.py の規則（TTM営業利益の符号を持続の条件に通した最後の状態が赤字、金融業種は除く）だけで決まる。BE は profitability.json の4か月末（2026-08〜11）がすべて黒字（TTM営業利益 +567百万ドル・率14.8%、ttm_end 2026-09-30）、業種は Industrials で金融ではない→規則どおり対象外。APLD・ONDS は4か月末とも赤字で対象。規則を変える話ではない
 - 登録しない: TSM・ASML・NVO・SPOT・NU・PONY・RZLV・GRRR・POET（20-F等）、EDIT（創薬）、SHEL（資源）、VWAV・ASPI・BLND
 
 #### 規模の見込み
@@ -2667,6 +2669,25 @@ Layer3の保持期間（[[LAYER3-RETENTION-PERIOD-1]]）・日足の履歴（[[M
 
 ---
 
+
+### [HUMAN-JUDGMENT-LOG-1] Koichi の短期の見立てを記録し、システムの判定と30・60・90日後のリターンで比べる
+**型・処置:** 新機能（案2＝記録だけ先に始める）
+**優先度:** 低
+**分類:** 共通の部品・記録（tools/judgment_log.py）
+**登録日:** 2026-11-06（IDEAS_AND_WATCH.md から移設 2026-12-12）
+**着手条件:** 評価と画面は**最初の30日の結果が出る 2027-01 上旬**に作る（それまで作らない）
+**決定（Koichi、2026-12-12）:** 案2（記録だけ先に始める）。向きは買い（long）・売り（sell）・見送り（avoid）の3つ。同じ銘柄・30日以内は最初の1件だけ数える。過去の見立ては `human:koichi:retro` で足す
+**進捗（2026-12-12）:** `tools/judgment_log.py`（`add`・`list`）と記録 `docs/value-monitor/judgment_log/data/judgment_log.json`（形は fear_regime_log.json の judgments と同じ）。入りの株価・S&P500・F&G・その日のシステムの判定は自動で埋め、行に固定する。数えない行は `counts_in_eval=false`（記録を足すたびに全行で付け直す）。遡及の5行: 2026-11-21 AVGO 買い・2026-11-22 INTU・CRM・NOW 見送り（見通しの悪化による下落）・2026-12-03 ONDS 買い。AVGO・ONDS は登録が 2026-12-11 のため、その日のシステムの判定は無し（system: null）。11-21・11-22 は週末で、入りの値と F&G は直前の営業日（11-20）。経緯: docs/architecture/HUMAN_JUDGMENT_LOG_STEP0.md
+
+#### 内容（作る残り、2027-01 上旬）
+- 評価: `counts_in_eval` の行ごとに 30・60・90日後の銘柄の値上がり率・S&P500 の値上がり率・その差（超過。売りは符号を反転、見送りは「持っていたら」の超過）。システムの判定と向きが違った見立てだけの成績も別に出す。恐怖の局面の候補（fear_regime:*）と同じ表に並べる。各向き 20 件未満は「参考」と明記し勝率を出さない
+- 画面: 小さい別ページ（docs/value-monitor/judgment_log/）。記録 JSON を読むだけ。評価の計算は Python の1か所（`evaluate()`）
+- 以降の見立ては Koichi が1行で言い、Claude Code が `judgment_log.py add` で記録する
+
+#### 規模の見込み
+小
+
+---
 
 ### [SEC-COVER-MULTI-CLASS-STALE-1] 種類株の銘柄の表紙の株数が止まる・取れない（SOUN ほか）
 **型・処置:** 取り込みの取りこぼし
