@@ -22,3 +22,12 @@
 
 ## 4. 台帳
 - APLD WARN-59（2021 の株式数 1,511,061）は SEC の報告値どおり（再編前の株数。FY2022 の 10-K の比較欄も同じ）・直近5年の窓の外として `config/warn_acknowledged.json` に登録（review_by 2027-06-12）
+
+## 5. 実装と試算（2026-12-12、ブランチ instance-gap-ttm-reach-1。データは公開していない）
+- 実装: ①`instance_reader`: 入る条件を「報告期が四半期の保持年数〈7年〉の内」に（提出の新しさに依らない）・companyfacts を取り直さない回も `update._augment_unchanged_company_facts` で読む・instance の無い提出は控えて次から呼ばない（`InstanceNotFound`）・一時的な失敗は控えず次の提出を続ける・種類株の表紙だけの行は「入っている」に数えない（IOT・DELL の 12-08 の 10-Q が表紙だけで「入っている」ことになり、本体を読む対象から外れていた）②`ttm_calculator.window_reaches_anchor`／`latest_ttm_reaching` を届くかの判定の1か所にし、Layer3 の系列と `common/multiples.py` が使う③`q4_implied.Q4_TAG_SYNONYMS`（売上の Revenues／RevenueFromContract… 等だけ。DA・SBC 等は許さない）
+- 穴の数（報告期が7年の内）: 7件・5銘柄（ASTS 10-Q/A・IOT・PAYS×3・RCAT・SMTC）。読めたのは SMTC だけ（486行）。PAYS×3・IOT・RCAT は instance が無い提出（XBRL を付けない小さな提出）、ASTS は 10-Q/A で事実なし。前の「12件・7銘柄」は ELF×3・VST×2 〈2019年前半、7年の外〉を含む数
+- 全銘柄の Layer3 の TTM の前後: 変わるのは SMTC（最新 2026-10-25 が欠け→売上 1,330M・営業CF 232M ほか13項目）・APLD（売上 2026-08-31 が欠け→872.3M・粗利 285.3M、2025-08-31 売上 221.1M）・SOUN（2022-09-30 売上 26.8M・粗利 18.2M）の3銘柄だけ
+- 倍率（全103銘柄・同じデータでコードだけ前後）: 現在の行が変わるのは APLD（ttm_revenue 221.2M→872.3M、EV/売上 30.1→7.6、EV/粗利 606→23.3）・ASTS（粗利 0.0→欠け）・CAKE（粗利 2,418M→欠け〈粗利の最新の四半期が無い〉）。ほかは過去の月の行だけで、古い窓を使っていた月が欠けになる（13銘柄・ttm_revenue 101行・粗利 193行・純利益 102行。例 JNJ は 2022-10-02 の窓を 2023-04〜2024-01 の10か月使っていた）。Layer3 との差は 5→**1**（RCAT のみ。倍率は申告時点の値〈first_val〉、Layer3 は今の値の設計の差）
+- IOT・DELL の最新の四半期の売上が無い理由: 2026-12-08 の 10-Q が companyfacts に入っておらず（SEC の取り込みの遅れ）、種類株の表紙だけが足されて「入っている」扱いだった。表紙を数えないようにし、7日後（12-15）に instance から読む。7日の待ちを外して試算すると Layer3 の売上が出て（IOT 1,972.7M・DELL 179,129M）倍率も同じになる
+- TANUKI（20銘柄、XAI 無し、前後）: scope 案（`scripts/method_change_scope.py diff`、TANUKI だけ）= APLD・SMTC・IOT・DELL の4銘柄、判定・funda・乖離率・理論株価・stage が変わるのは SMTC（IV 21.2→41.8・WATCH→割高）・IOT（19.4→28.4）・DELL（105→210）。APLD は IV −8.0 のまま（components の売上・PS だけ）。SOUN・CRWV・ASTS・PAYS・RCAT ほかは差0。IOT・DELL は新しい四半期が入るための差（公開前に7日の待ちを外して試算した値）
+- 未実施: HypeCore・Stonks・ROTCE・収益の段階の前後（倍率・TTM を読む）。公開の前に全部を回して scope を作る

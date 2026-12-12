@@ -256,6 +256,24 @@ FCF_AVG_POINTS = 5
 _ANCHOR_REACH_MAX_DAYS = 10
 
 
+def window_reaches_anchor(window_end: str, anchor: str) -> bool:
+    """窓（4四半期）の最新の期末 window_end が、点（最新の四半期）の期末 anchor に接しているか。
+    Layer3 の TTM 系列（calc_ttm_series）と倍率（common/multiples.py）が使う、届くかの判定の1か所
+    （[[INSTANCE-GAP-ANY-AGE-1]]、2026-12-12。以前は倍率に無く、最新の窓が古くてもそのまま使っていた〈APLD〉）"""
+    try:
+        return (date.fromisoformat(anchor) - date.fromisoformat(window_end)).days <= _ANCHOR_REACH_MAX_DAYS
+    except (TypeError, ValueError):
+        return False
+
+
+def latest_ttm_reaching(series: dict, anchor: str | None):
+    """{期末: TTM} の最新の窓が anchor に届くときだけ (期末, 値)、届かなければ（窓が古い・窓が無い）None"""
+    if not series or not anchor:
+        return None
+    e = max(series)
+    return (e, series[e]) if window_reaches_anchor(e, anchor) else None
+
+
 def _last4_reaches_anchor(last4: list[dict], anchor: str) -> bool:
     """
     [[TTM-STALE-QUARTER-IN-WINDOW-1]]: 採用した四半期（end降順、last4[0]が
@@ -267,9 +285,8 @@ def _last4_reaches_anchor(last4: list[dict], anchor: str) -> bool:
     項目にも同じく適用する（点の期末に届かない部分合計も作らない）。
     """
     try:
-        gap = (date.fromisoformat(anchor) - date.fromisoformat(last4[0]["end"])).days
-        return gap <= _ANCHOR_REACH_MAX_DAYS
-    except (KeyError, TypeError, ValueError, IndexError):
+        return window_reaches_anchor(last4[0]["end"], anchor)
+    except (KeyError, IndexError):
         return False
 
 

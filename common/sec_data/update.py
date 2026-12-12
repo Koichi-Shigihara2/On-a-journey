@@ -79,6 +79,28 @@ def plan_company_facts(fetcher: SECFetcher, ticker: str, data_dir: str, dry_run:
     }
 
 
+def _augment_unchanged_company_facts(fetcher: SECFetcher, plan: dict) -> None:
+    """新しい提出が無く companyfacts を取り直さない回でも、保持期間の内で companyfacts に無い提出（SECの取り込みの遅れ・
+    取りこぼし）の instance を読んで手元の company_facts.json に足す（[[INSTANCE-GAP-ANY-AGE-1]]）。足りた提出は
+    サイドカー instance_facts.json に残るので、次からは SEC を呼ばない。失敗しても銘柄の処理は続ける"""
+    local, payload = plan["local"], plan["payload"]
+    if not local or not payload:
+        return
+    try:
+        from common.sec_data import instance_reader
+        ticker = plan["ticker"]
+        ticker_dir = os.path.join(fetcher.data_dir, ticker)
+        added = instance_reader.augment_local_company_facts(
+            payload.get("cik") or local.get("cik"), local, payload.get("accn_to_reportdate") or {},
+            payload.get("accn_to_filingdate") or {}, ticker_dir)
+        if added["gap"]:
+            with open(os.path.join(ticker_dir, "company_facts.json"), "w", encoding="utf-8") as f:
+                json.dump(local, f, ensure_ascii=False, indent=2)
+            print(f"   [{ticker}] instance から追加: 入らない提出 {added['gap']}")
+    except Exception as e:  # noqa: BLE001
+        print(f"   [WARN] instance の追加をスキップ: {e}")
+
+
 def execute_company_facts(fetcher: SECFetcher, plan: dict):
     """plan_company_facts()の結果に従ってcompany_factsを取得し、(_freshness.jsonの1銘柄分, company_facts)を返す。
 
@@ -89,6 +111,7 @@ def execute_company_facts(fetcher: SECFetcher, plan: dict):
     latest_sub, local = plan["latest_submission"], plan["local"]
 
     if case == "c":
+        _augment_unchanged_company_facts(fetcher, plan)
         return fr.entry(fr.OK_NO_NEW, case, plan["latest_filed"], latest_sub, []), local
     if case == "submissions_failed":
         return fr.entry(fr.FETCH_FAILED, case, plan["latest_filed"], None, [],

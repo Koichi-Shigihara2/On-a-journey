@@ -1903,6 +1903,14 @@ Phase 2の説明も「取得時検証6項目の実装」から「複数ソース
 
 ---
 
+### [INSTANCE-GAP-ANY-AGE-1] companyfacts に無い提出を instance から足す条件の拡張・TTM の窓が最新の四半期に届くかの判定の共通化
+- 優先度: 中。状態: 実装済み・ブランチ instance-gap-ttm-reach-1（未merge・データ未公開）。経緯と試算: docs/architecture/COMPANYFACTS_GAP_AND_MULTIPLES_TTM_STEP0.md 5節
+- 内容: ①instance から足す条件を報告期が保持期間の内に（companyfacts を取り直さない回も・instance の無い提出は控える・表紙だけの行は「入っている」に数えない）②届くかの判定を `ttm_calculator.latest_ttm_reaching` の1か所にして倍率も使う③Q4 の逆算で売上のタグの別名をまたぐ
+- 残り: HypeCore・Stonks・ROTCE・収益の段階の前後 → `method_change.json` の scope（`scripts/method_change_scope.py`）→ merge → SEC Data Update 手動1回 → TANUKI・HypeCore の公開。TANUKI だけの scope 案は SMTC・APLD・IOT・DELL（判定が変わるのは SMTC・IOT・DELL）
+- 関連: 倍率が first_val・Layer3 が今の値の差（RCAT）は設計の差として残す
+
+---
+
 ### [MARKETPULSE-DAILY-ENTRY-GAP-1] market_data.json に欠けた日がある（2026-04-04からの146取引日のうち50日。9-21・04-08・10-05など）
 **処理の順番:** 5/8（[[MARKETPULSE-MOVE-POSTMORTEM-EPIC-1]] の流れ）
 **型・処置:** 不具合・原因を調べる
