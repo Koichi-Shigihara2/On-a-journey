@@ -106,3 +106,30 @@ STONKS-DEFICIT-REALITY-EPIC-1 ③の設計（`STONKS_DEFICIT_REALITY_STEP0.md` �
 5. ③の AI の要約（Grok の呼び出し）の費用と範囲（10-K の更新のあった銘柄だけ・年1回）を、実装の前に見積もってよいか。
 6. 銘柄の1区画の置き場（VALUATION 個別・TAIL 個別）と、HYPE CORE「期待の正体」の置き換えは、作り直しのときに決める。
 7. 実装は許可していない（UI_STORY の決定のとおり、12-14 の公開の後、決めた順番に従う）。
+
+## 7. 決定（チャット側、2026-12-12。§6 への答え）
+1. **案A**。
+2. 逆算は **WACC・10年・理論株価と同じ三段の構造・3つの問い（成長・利益の水準・年数）**。投資効率（ROIC・再投資率）は後。
+3. `required_growth_rf` は**新しい逆算に置き換える**。「金利感応度チェック」は、中身と読み手を確かめてから決める（§8）。
+4. ②は **yfinance の既存の値だけ**。ガイダンスは TANUKI-GUIDANCE-REVISION-BLIND-1。
+5. ③の AI の要約の費用は**実装の前に見積もる**。
+6. 区画の置き場と HYPE CORE「期待の正体」の置き換えは、作り直しのときに決める。
+7. **実装は 12-14 の公開の後**。**①の公開は TANUKI-FCF-BASE-SWING-1 の決着の後**。
+
+## 8. 「金利感応度チェック」の中身と読み手（2026-12-12、読み取り）
+**何を計算しているか**（`pipeline.py` 1289〜1301行・2060〜2072行）: §1-1 の式（5年後の1点だけで EV を説明する必要成長率）に、割引率を2通り入れて差を出す。
+- `required_growth_rf_base`: 割引率＝`wacc.risk_free_rate`（常に 4.3% 固定）。
+- `required_growth_rf_live`: 割引率＝10年国債利回りの最新値（`^TNX`、`risk_free_rate_live`。今日は 4.88%、2026-12-11）。`^TNX` が取れない日は None。
+- 表示は「Rf基準の必要成長率 −27.9% → −19.6%（+8.3pt、金利環境のみに起因し企業側の材料変化ではない）」の形（NVDA の例）。
+**試算の結果（100銘柄）**: 基準→現在の差は**中央値 +7.9pt（+3.9〜+13.2pt）、全銘柄が同じ向きに同じくらい動く**。割引率が 4.3%→4.88% と 0.58pt 動くだけで、`r − tv_g`（約 1%）が約 1.6% に6割増えるため、必要 FCF が6割増える、という**式の分母（§1-1 の1）の効果そのもの**。銘柄の違いも金利への本当の感応度も表さない。理論株価（主計算）は WACC を使うので、金利の変化がどう効くかを示す指標にもなっていない。
+
+**読み手**（全体を grep して確認）:
+| 読み手 | 場所 | 読むキー |
+|---|---|---|
+| TANUKI VALUATION 個別の画面 | `docs/value-monitor/tanuki_valuation/stock.html` 2344〜2360行（「金利感応度チェック（参考）」のカード） | `required_growth_rf_base`・`required_growth_rf_live`・`risk_free_rate_live`・`risk_free_rate_live_date`・`wacc.risk_free_rate` |
+| report.txt | `pipeline.py` 2060〜2072行（「金利感応度チェック」の1行） | 同上 |
+- **HYPE CORE・TANUKI SCORE・EPS・STONKS・Discord・テスト（値を検査するもの）は読まない**。`tests/test_pipeline_logic.py` の言及はコメント（Rf の現在値の共通化）だけ。判定・理論株価・funda・RICE には入っていない。
+- 同じ `risk_free_rate_live` は**ほかの表示（参考②の Rf 理論上限のラベル、ERP の Rf、`stock.html` 688・2314行）でも使う**ので、`risk_free_rate_live*` は残す。消すのは `required_growth_rf_base`・`required_growth_rf_live` の2つと、画面のカードと report の1行。
+- 文書側の言及: `FIELD_DEFINITIONS.md`（理論株価の Rf・ERP の行）、`docs/architecture/output_inventory/tanuki_layer.md`（出力のキー）、BACKLOG・BACKLOG_DONE・PROJECT_STATUS（履歴）。
+
+**置き換えの示唆**: 読み手は画面1か所と report の1行だけなので、置き換えは小さい。ただし「金利が動くと必要な成長がどれだけ変わるか」を見たい意図（HYPECORE-EXPECTATION-FRAMEWORK-EPIC-1 ③）は、**新しい逆算（WACC・割り引き込み）で割引率を ±1pt 動かした差**として残せる（銘柄ごとに差が出る。例: 成長が長く続く銘柄ほど金利に敏感）。残すか消すかは、新しい逆算ができてから決める（決定3のとおり）。
