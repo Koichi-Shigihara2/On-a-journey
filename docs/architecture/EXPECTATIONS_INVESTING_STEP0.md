@@ -64,14 +64,14 @@
 ## 3. ③ 弱気シナリオと、STONKS の MD&A の本文の保存との共通化
 
 ### 3-1. 共通にできるか — できる
-STONKS-DEFICIT-REALITY-EPIC-1 ③の設計（`STONKS_DEFICIT_REALITY_STEP0.md` §6）は、**`common/filing_text/data/{T}/{期}.json`** に MD&A の2節（Results of Operations・Liquidity and Capital Resources）を保存し、TAIL の `sec_items_fetcher.py`（今は MD&A 冒頭2,000字だけ、リスク要因・訴訟を別に3回取る）も同じ関数で1回の取得にする、というもの。弱気シナリオに必要な本文は同じ書類（10-K／10-Q）の別の節なので、**同じ置き場・同じ取り方で節を足すだけ**で足りる。
+STONKS-DEFICIT-REALITY-EPIC-1 ③の設計（`STONKS_DEFICIT_REALITY_STEP0.md` §6）は、**`common/filing_text/data/{T}/{期}.json`（これから作る・予定。STONKS ③の実装まで無い）** に MD&A の2節（Results of Operations・Liquidity and Capital Resources）を保存し、TAIL の `sec_items_fetcher.py`（今は MD&A 冒頭2,000字だけ、リスク要因・訴訟を別に3回取る）も同じ関数で1回の取得にする、というもの。弱気シナリオに必要な本文は同じ書類（10-K／10-Q）の別の節なので、**同じ置き場・同じ取り方で節を足すだけ**で足りる。
 - 足す節: Item 1A（リスク要因）・Item 3（訴訟）・Item 7 の2節（既に③で保存）・（10-K の）Item 1（事業の説明のうち競合・顧客の集中）。**10-K だけ**（年1回、直近2年）に絞れば、弱気シナリオ用の追加の取得は銘柄あたり2書類。105銘柄で約210書類、SEC のリクエストは1書類あたり1〜2回で、`common/external_api.py` の上限内。
 - **8-K の項目**（EVENT-RISK-UNMODELED-1 の役員の異動・訴訟・規制）は `submissions` の `items` から取れる（追加リクエスト0）ので、別の取得を作らず同じ `filing_text` の「8-K の印」として並べる。
 - 取り方を共通にするので、**③の実装（STONKS）が先**（本文の保存の置き場ができる）。その後、弱気シナリオは「節を足す」差分になる。
 
 ### 3-2. AI の文は参考表示に留める原則（FCF-OUTLIER-QUAL-1 と同じ）
 - AI（Grok）が書く弱気シナリオは**参考表示だけ**。理論株価・判定・funda・stage・RICE に入れない。
-- 守る仕組み（実装時）: ①AI の出力は別の置き場（`common/ai_reference/` など、`filing_text` と分ける）に書き、**理論株価・判定のコードがその置き場を読むことを禁じるテスト**（今の `INV` の読み手の検査に「判定のコードの読み手に ai_reference を含めない」を足す）。②各文に**出典の書類（accession・節）と引用の抜き出し**を必須にし、引用の無い文は表示しない。③画面に「AI の要約・参考」と明示。④AI の出力の日付・書類の版を残す。
+- 守る仕組み（実装時）: ①AI の出力は別の置き場（`common/ai_reference/`〔これから作る・予定〕など、`filing_text` と分ける）に書き、**理論株価・判定のコードがその置き場を読むことを禁じるテスト**（今の `INV` の読み手の検査に「判定のコードの読み手に ai_reference を含めない」を足す）。②各文に**出典の書類（accession・節）と引用の抜き出し**を必須にし、引用の無い文は表示しない。③画面に「AI の要約・参考」と明示。④AI の出力の日付・書類の版を残す。
 - AI を使わずに出せる部分は先に出す: 訴訟の件数・金額（XBRL の `LossContingency` 系）、リスク要因の**項目名の変化**（前年との差分の見出し）、8-K の印（Item 5.02 役員の異動・Item 8.01 重要な出来事）。これらは判定に入れない参考表示だが、規則で取れる。
 - 有料 API（Grok）を使うので、実装の前に呼び出しの数・費用を見積もって承認を得る（銘柄あたり1回、10-K の更新のあった銘柄だけ、年1回）。
 
@@ -131,5 +131,7 @@ STONKS-DEFICIT-REALITY-EPIC-1 ③の設計（`STONKS_DEFICIT_REALITY_STEP0.md` �
 - **HYPE CORE・TANUKI SCORE・EPS・STONKS・Discord・テスト（値を検査するもの）は読まない**。`tests/test_pipeline_logic.py` の言及はコメント（Rf の現在値の共通化）だけ。判定・理論株価・funda・RICE には入っていない。
 - 同じ `risk_free_rate_live` は**ほかの表示（参考②の Rf 理論上限のラベル、ERP の Rf、`stock.html` 688・2314行）でも使う**ので、`risk_free_rate_live*` は残す。消すのは `required_growth_rf_base`・`required_growth_rf_live` の2つと、画面のカードと report の1行。
 - 文書側の言及: `FIELD_DEFINITIONS.md`（理論株価の Rf・ERP の行）、`docs/architecture/output_inventory/tanuki_layer.md`（出力のキー）、BACKLOG・BACKLOG_DONE・PROJECT_STATUS（履歴）。
+
+**決定（2026-12-12、チャット側）: 「金利感応度チェック」は `required_growth_rf`（base・live）と一緒に、①の新しい逆算で置き換える**（画面のカードと report の1行も①で作り替える）。以下は置き換えの示唆。
 
 **置き換えの示唆**: 読み手は画面1か所と report の1行だけなので、置き換えは小さい。ただし「金利が動くと必要な成長がどれだけ変わるか」を見たい意図（HYPECORE-EXPECTATION-FRAMEWORK-EPIC-1 ③）は、**新しい逆算（WACC・割り引き込み）で割引率を ±1pt 動かした差**として残せる（銘柄ごとに差が出る。例: 成長が長く続く銘柄ほど金利に敏感）。残すか消すかは、新しい逆算ができてから決める（決定3のとおり）。
