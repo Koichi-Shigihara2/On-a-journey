@@ -653,6 +653,7 @@ def _merge_candidate_entries(
 
     merged = _merge_normalized_by_priority(per_tag_normalized)
     if field_name in PARTIAL_SUM_FIELDS:
+        merged = _apply_partial_sum_period_rules(merged, PARTIAL_SUM_FIELDS[field_name])   # 規則3・2（[[DA-TAG-SELECTION-RULES-1]]）
         # 合計のタグが無く部分の1つだけを採った期は、値は変えず印を付ける（過小の可能性。SEC-RETAG-RECONCILE-1）
         _pair = PARTIAL_SUM_FIELDS[field_name]
         for e in merged:
@@ -669,6 +670,44 @@ def _merge_candidate_entries(
 # 優先順位は「合計のタグ ＞ 2つの合計 ＞ 片方だけ」。片方しか無い期は今までどおり（値は変えない）
 PARTIAL_SUM_FIELDS = {"depreciation_and_amortization": ("Depreciation", "AmortizationOfIntangibleAssets")}
 PARTIAL_TOTAL_TOLERANCE = 0.005     # 合計のタグの値が部分の値と一致するとみなす幅（SEC-RETAG-RECONCILE-1）
+# [[DA-TAG-SELECTION-RULES-1]]（2026-12-12、docs/architecture/DA_TAG_SELECTION_STEP0.md）規則1: 合計のタグの値が部分の1つに
+# PARTIAL_TOTAL_LOOSE_TOLERANCE 以内で一致し、かつ（減価償却＋無形資産の償却）の PARTIAL_TOTAL_SUM_RATIO 倍未満なら、その合計のタグは
+# 部分だけを表している（ONDS: DDA は有形の減価償却だけで、部分の側が百万単位に丸められ 0.5% の許容に入らなかった）ので和に替える
+PARTIAL_TOTAL_LOOSE_TOLERANCE = 0.05
+PARTIAL_TOTAL_SUM_RATIO = 0.9
+# 規則2: 部分のタグだけを採った期（partial_concept_only）で、隣の期が合計のタグかつこの期の値が隣の値の PARTIAL_ONLY_NEIGHBOR_RATIO 倍未満なら、採らず欠けにする
+PARTIAL_ONLY_NEIGHBOR_RATIO = 0.5
+# 規則3: 四半期（年次・累計でない）の period_days がこれを超える期は採らない（タグが替わった累計の差は2四半期分になる。WDC）
+PARTIAL_SUM_MAX_QUARTER_DAYS = 105
+
+
+def _total_tag_is_partial(val: float, d: float, a: float) -> bool:
+    """合計のタグの値 val が、部分 d（減価償却）・a（無形資産の償却）の片方だけを表しているか（規則1。d・a は正）"""
+    if any(abs(val - x) <= PARTIAL_TOTAL_TOLERANCE * abs(val) for x in (d, a)):
+        return True
+    return val < PARTIAL_TOTAL_SUM_RATIO * (d + a) and any(abs(val - x) <= PARTIAL_TOTAL_LOOSE_TOLERANCE * abs(val) for x in (d, a))
+
+
+def _apply_partial_sum_period_rules(merged: list, pair: tuple) -> list:
+    """規則3→規則2（優先順位のマージの後）。値は変えず、採らない期を除く（欠けにする）。
+    規則3: 四半期で period_days が PARTIAL_SUM_MAX_QUARTER_DAYS 超（累計の差が2四半期分）。
+    規則2: 部分のタグだけの期（source_tag が pair のどちらか）で、同じ区分（年次／四半期）の隣の期が合計のタグ（pair 以外）かつ
+    値がその PARTIAL_ONLY_NEIGHBOR_RATIO 倍未満。隣は規則3の後の前後1期ずつ。"""
+    kept = [e for e in merged if e.get("is_annual") or e.get("is_ytd") or (e.get("period_days") or 0) <= PARTIAL_SUM_MAX_QUARTER_DAYS]
+    out = []
+    for is_annual in (False, True):
+        grp = [e for e in kept if bool(e.get("is_annual")) == is_annual and not e.get("is_ytd")]
+        grp.sort(key=lambda x: x["end"])
+        for i, e in enumerate(grp):
+            val = e.get("val")
+            if e.get("source_tag") in pair and not e.get("partial_sum") and val is not None:
+                nb = [grp[j] for j in (i - 1, i + 1) if 0 <= j < len(grp)]
+                if any((n.get("source_tag") or "") not in pair and n.get("val") and n["val"] > 0
+                       and val < PARTIAL_ONLY_NEIGHBOR_RATIO * n["val"] for n in nb):
+                    continue
+            out.append(e)
+    out.extend(e for e in kept if e.get("is_ytd"))
+    return sorted(out, key=lambda x: x["end"])
 
 
 def _add_partial_sum_series(per_tag_normalized: list, used_concepts: list, pair: tuple) -> tuple:
@@ -717,7 +756,7 @@ def _add_partial_sum_series(per_tag_normalized: list, used_concepts: list, pair:
         for e in per_tag_normalized[i]:
             k = (e["end"], bool(e.get("is_annual")))
             if (not e.get("is_ytd") and k in sum_by and k in comp and e.get("val") and all(x > 0 for x in comp[k])
-                    and any(abs(e["val"] - x) <= PARTIAL_TOTAL_TOLERANCE * abs(e["val"]) for x in comp[k])):
+                    and _total_tag_is_partial(e["val"], *comp[k])):
                 sum_by[k]["total_tag_was_partial"] = c
                 continue
             kept.append(e)

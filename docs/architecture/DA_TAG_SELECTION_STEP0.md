@@ -19,6 +19,9 @@ D&A の候補は `config/sec_concept_definitions.json` の順に **DepreciationA
 - 最新4四半期に誤りを含む銘柄（直近の TTM が崩れる）: SMTC・ONDS・WDC（今回の3銘柄）。ほかの銘柄の partial_tag_only（AMD・MRVL・SOUN・TSLA・LOAR・BE 等）は会社が1行だけ報告する場合が主で、誤りの確認は未了
 
 ## 3. 読み手と影響（コードの読み取り）
+
+> **訂正（2026-12-12、実装時の試算）**: 下の「理論株価に効く唯一の経路」は誤り。`_calc_g_fundamental`・`da_list` が読むのは parser の annual_*.json で、Layer3 の D&A ではない（GTLB の annual は 3.28M のまま）。Layer3 の D&A を読むのは TTM 系列（`fcf_estimation.da`、表示だけ）。実際の差は ONDS・SMTC の `fcf_estimation.da` のみ（BACKLOG の DA-TAG-SELECTION-RULES-1）。
+
 | 読み手 | 何に使うか | 影響 |
 |---|---|---|
 | `pipeline.py::_calc_g_fundamental` → `growth_sanity.calc_fundamental_growth` | **最新の年次**（annual_YYYY.json）の D&A で再投資率（設備投資−D&A）を作り、ファンダメンタルの成長率に | **理論株価に効く唯一の経路**。ただし年次だけ。①〜③の四半期の誤りは入らない。最新の年次で誤りがあるのは GTLB（①、3.28M）。部分のタグだけの最新の年次（BSY・GOOGL・TSLA・BE）は会社が1行だけ報告する可能性が高く、誤りか未確認 |
