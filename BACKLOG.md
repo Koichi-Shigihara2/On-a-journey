@@ -1903,6 +1903,15 @@ Phase 2の説明も「取得時検証6項目の実装」から「複数ソース
 
 ---
 
+### [TANUKI-FCF-BASE-SWING-1] FCF の基準の選び方が、直近の FCF の大きな振れで理論株価を一度に大きく動かす
+- 優先度: 中。状態: 登録だけ（着手しない。規則の見直しは全銘柄の試算から）
+- 内容: 運転資本の一時的な変動などで直近の FCF が大きく振れると、基準の選び方（`avg_5yr_recovery`／`recent_2yr`）と外れ値の除き方、成長率の上限の組み合わせで、理論株価が一度に大きく動く。
+- 実例: DELL は 2026-12-08 の 10-Q（INSTANCE-GAP-ANY-AGE-1 で取り込む）で TTM の FCF が 4.45B→11.53B になり、FCF の基準が 5.16B（avg_5yr_recovery）→7.99B（recent_2yr）。外れ値（偏差 +115%、しきい値 60%）は一過性の証拠が無く除かれない。売上の前年比 72% で成長率の上限（CAGR_max）が 15%→50% に上がり、成長率 5.6%→7.7%。理論株価 105→210（v0 ×1.70）。取り込んだ値は 10-Q の原本と一致しており、誤りではなく規則の側の論点。成長の妥当性の判定は PLAUSIBLE→REVIEW。内訳は docs/architecture/COMPANYFACTS_GAP_AND_MULTIPLES_TTM_STEP0.md 6節
+- 範囲: 規則の見直しは全銘柄の試算（基準の方式・外れ値・成長率の上限ごとの前後）から。計算方法の変更の手順の対象
+- 関係: [[TANUKI-UPSIDE-MAGNITUDE-INFLATED-1]]（移設済み）、[[INSTANCE-GAP-ANY-AGE-1]]
+
+---
+
 ### [MARKETPULSE-DAILY-ENTRY-GAP-1] market_data.json に欠けた日がある（2026-04-04からの146取引日のうち50日。9-21・04-08・10-05など）
 **処理の順番:** 5/8（[[MARKETPULSE-MOVE-POSTMORTEM-EPIC-1]] の流れ）
 **型・処置:** 不具合・原因を調べる

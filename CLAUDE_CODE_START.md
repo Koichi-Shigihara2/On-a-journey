@@ -5,7 +5,7 @@
 
 ## 今の状態（2026-12-11 終業。夜の追加: 恐怖の局面〈手順64〉）
 
-- BACKLOG.md のアクティブは **25件**（`^### [` の機械カウント）。rcc NG 0・WARN 172〔12-11 の実測。M:CEG を外し、手順55b は合格・履歴へ〕、pytest 3338件通過・失敗0・skip 4（kaihatsu `133bde4dc0`、12-11）。二重の規則（CHECK-INV-3 の検出器）は **1**（4 TTM。12-10 の実測）。コマンド: `env -u DISCORD_WEB_HOOK python -m pytest tests/ src/subport/day_trade/test_logic.py -q -p no:cacheprovider`（`PYTHONUTF8=1`。約5〜7分。長いので分けるときは`-k`で絞る）＋`common/sec_data/audit.py`＋`report_consistency_check.py --fail-on-ng`
+- BACKLOG.md のアクティブは **26件**（`^### [` の機械カウント）。rcc NG 0・WARN 172〔12-11 の実測。M:CEG を外し、手順55b は合格・履歴へ〕、pytest 3338件通過・失敗0・skip 4（kaihatsu `133bde4dc0`、12-11）。二重の規則（CHECK-INV-3 の検出器）は **1**（4 TTM。12-10 の実測）。コマンド: `env -u DISCORD_WEB_HOOK python -m pytest tests/ src/subport/day_trade/test_logic.py -q -p no:cacheprovider`（`PYTHONUTF8=1`。約5〜7分。長いので分けるときは`-k`で絞る）＋`common/sec_data/audit.py`＋`report_consistency_check.py --fail-on-ng`
 - 2026-12-11: 公開した（kaihatsu）: ①ONDS・AVGO を保有・登録・TAIL に追加（AVGO β 1.421 は beta_fetcher の回帰〔yfinance の beta が None のとき〕）②`SEC-COVER-MULTI-CLASS-1-1`（種類株の表紙を instance からクラスごとに合計・Up-C 型 ASTS・BROS は gap を出さず理由表示。21銘柄）③`SEC-JOINT-FILING-PARENT-FACTS-1-1`（CEG の9月期を instance から取り込み。理論株価 28.06→-38.62・理論株価0以下は UNDETERMINED〔iv_nonpositive〕）。手順55b 合格・台帳 M:CEG を外した。④score_watcher は iv_nonpositive への変化を通知（`SCORE-WATCHER-IV-NONPOSITIVE-1`）。どれもワークフローの結果は試算と一致。未公開のコードの置き場所は無し
 - **運用の決まり（2026-12-11）: Market Data Daily を手で動かすのは米国の引け（21:00Z ごろ。冬時間。引けの20分後の21:20Z 以降）の後だけ。** 取引時間中に動かすと、その日の足が暫定（`_provisional`・途中の値）で保存される（12-10 は手順62 で 15:30Z に動かし、全577行が途中の値になった）。起動ガードは、暫定の行を「終値がそろっている」に数えていたため、引けの後の起動 3回（20:25Z 以降）がすべて cancelled になった。ガードは暫定を数えないよう直した（`common/market_data/daily_guard.py`）。暫定の行は `python scripts/analysis/daily_intraday_rows_scan.py --out X` → `python common/market_data/fetcher.py --repair-provisional X` で確定値にできる
 - **未公開のコードの置き場所**: **無し**。段4a（EPS ANALYZER の純利益を Layer3 に、`fe79423c62`）と段4b（Q4 の逆算を `q4_implied.py` の1か所に、`5d6cd6cf60`）は 12-08 に公開し、手順58・59 に合格。PARSER-LAYER3は段3（年次）以降が残る
@@ -49,6 +49,12 @@
    - 確認の手順: ① 12-13・12-14 の Portfolio Snapshot Update が success で、ステップ「Fear regime candidates」も success ② `docs/value-monitor/universe_screen/data/fear_regime.json` の `generated_at`・`as_of` がその日 ③ `fear_regime_log.json` の `weeks` にその週（2026-W50）の行がある（局面でなければ `judgments` は増えない）④ 週末は新しい F&G が無いので `state.date` は金曜（12-11）のまま・`state.on` は金曜までの値（12-11 の 24.1 は25以下の1日目なので false）で正しい ⑤ 浅い段の一覧の「恐怖の局面」が開く（Playwright: `python browser_checks/check_fear_regime.py`）
    - 平日の確認（局面が出た日に）: 起動は TANUKI VALUATION の完了＝Market Pulse の更新の後なので、`state.date` がその日の営業日になっていること
    - 結果は BACKLOG の FEAR-REGIME-CANDIDATE-SCREEN-1 に書く。前向きの評価（30・60・90日後の S&P500 超過）は `judgments` がたまってから
+
+65. **instance-gap-ttm-reach-1 の公開後、IOT・DELL の 10-Q が入る日の確認**（`[[INSTANCE-GAP-ANY-AGE-1]]`。公開は 12-14〈手順63・64 の後〉。`docs/architecture/COMPANYFACTS_GAP_AND_MULTIPLES_TTM_STEP0.md` 5・6節）
+   - 日時: 2026-12-15（火）朝。IOT・DELL の 10-Q（IOT 0001628280-26-077929・DELL 0001571996-26-000054、提出 12-08）は提出から7日たつ 12-15 に instance から読まれる（SEC が先に companyfacts へ入れていれば読まない）。`gh run list --workflow "SEC Data Update"` と TANUKI VALUATION・HypeCore の実行を先に確かめる
+   - 期限: 2026-12-16
+   - 確認の手順: ① SEC Data Update のログに `[IOT]`・`[DELL] instance から追加: 入らない提出` が出る（出ないときは companyfacts にその accn の売上の行がある）② `common/sec_data/ttm/` の最新が IOT 2026-10-31 売上 1,972.7M・DELL 2026-10-30 売上 179,129M ③ TANUKI の latest.json が試算どおり: IOT 理論株価 ≈28.4（FCF基準 ≈225M）・DELL ≈209.5（FCF基準 7.99B・成長率 7.7%・成長の妥当性 REVIEW）・`latest_period_missing` が消える。SMTC ≈41.8・APLD は −8.0 のまま ④ HypeCore: IOT の stage 4→3 ⑤ `config/method_change.json` の INSTANCE-GAP-ANY-AGE-1 の note どおり、IOT・DELL は 12-15 に動くため scope に入れていない（🛠 の印が付かない）。Discord の判定の変化の通知に IOT・DELL が「相場の変化」として出ることを確かめ、結果を BACKLOG の INSTANCE-GAP-ANY-AGE-1 に書いて移設する
+   - 動かないとき: 12-15 に instance が読まれない（age が7日に届かない・SEC が既に入れた）は問題ない。理論株価が試算と違うときは、前日までの株価・新しい提出の差かを `scripts/method_change_scope.py` の前後で切り分ける
 
 29. **定義v2の後の段階（S3・S4）の12か月の並びの評価**（`[[STAGE-V2-ROLLOUT-1]]` ②、2026-11-06 記録開始 `common/stage_v2.py`）
    - 日時: 2027-11ごろ（並行計算の記録が12か月たまった後）
