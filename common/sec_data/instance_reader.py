@@ -16,6 +16,8 @@ import re
 import xml.etree.ElementTree as ET
 from typing import Any, Dict, Iterable, List, Optional
 
+from common.sec_data.retention import QUARTERLY_YEARS
+
 _NS_XBRLI = "http://www.xbrl.org/2003/instance"
 _NS_XBRLDI = "http://xbrl.org/2006/xbrldi"
 _FORMS = ("10-K", "10-K/A", "10-Q", "10-Q/A")
@@ -43,6 +45,10 @@ def instance_name(index_items: Iterable[Dict[str, Any]]) -> Optional[str]:
     return None
 
 
+class InstanceNotFound(RuntimeError):
+    """その提出に instance（XBRL の本体）が無い（XBRL 前の提出・XBRL を付けない小さな提出。何度取っても同じ）"""
+
+
 def fetch_instance(cik: Any, accn: str) -> bytes:
     """accn の instance の XML をそのまま取る（SEC へ 2 回: index.json と本体）。"""
     from common.external_api import sec_get
@@ -51,7 +57,7 @@ def fetch_instance(cik: Any, accn: str) -> bytes:
     idx = sec_get(f"{base}/index.json", "instance index", expect_json=True).json()
     name = instance_name(idx.get("directory", {}).get("item", []))
     if not name:
-        raise RuntimeError(f"{accn}: instance が見つからない")
+        raise InstanceNotFound(f"{accn}: instance が見つからない")
     return sec_get(f"{base}/{name}", f"instance {accn}").content
 
 
@@ -165,11 +171,14 @@ def _drop_combined(classes: Dict[str, float]) -> Dict[str, float]:
 
 
 def companyfacts_accns(cf: Dict[str, Any]) -> set:
+    """companyfacts に事実が入っている accn。種類株の表紙だけを足した行（source=instance_classes、表紙の合計の1行）は数えない
+    （数えると、提出が companyfacts に入る前に表紙だけ足された提出が「入っている」ことになり、本体を読む対象から外れる。
+    IOT・DELL の 2026-12-08 の 10-Q。[[INSTANCE-GAP-ANY-AGE-1]]）"""
     out = set()
     for tax in (cf.get("facts") or {}).values():
         for concept in tax.values():
             for rows in concept.get("units", {}).values():
-                out.update(r.get("accn") for r in rows if r.get("accn"))
+                out.update(r.get("accn") for r in rows if r.get("accn") and r.get("source") != "instance_classes")
     return out
 
 
@@ -220,6 +229,10 @@ def add_missing_filings(cik: Any, cf: Dict[str, Any], submissions_recent: Dict[s
 # ── 保存（銘柄のフォルダの instance_facts.json。accn ごと。companyfacts を取り直すたびに instance を読み直さないため） ──
 SIDECAR = "instance_facts.json"
 GAP_MIN_AGE_DAYS = 7        # 提出から7日たっても companyfacts に無いものだけ「入らない提出」とみなす（通常は1〜2日で入る）
+# 「入らない提出」を読む報告期の範囲＝Layer3の保持期間（四半期の保持年数。retention.py。年次だけの穴は範囲外）。条件は期の窓だけで、銘柄にも提出の新しさにも
+# 依らない（以前は「companyfacts の最新の提出日より新しい」ものだけで、後の提出が先に入った穴〈SMTC の 2026-07-26 の 10-Q〉を
+# 拾えなかった。[[INSTANCE-GAP-ANY-AGE-1]]、2026-12-12）
+GAP_WINDOW_YEARS = QUARTERLY_YEARS
 COVER_FILINGS = 4           # 種類株の表紙は直近この件数の 10-K・10-Q を見る（前の表紙 c0 に足りる）
 
 
@@ -236,20 +249,22 @@ def _cover_accns(cf: Dict[str, Any]) -> set:
     return {r.get("accn") for r in rows}
 
 
-def _latest_filed(cf: Dict[str, Any]) -> str:
-    best = ""
-    for tag in ("Revenues", "NetIncomeLoss", "Assets", "RevenueFromContractWithCustomerExcludingAssessedTax"):
-        for r in ((cf.get("facts") or {}).get("us-gaap") or {}).get(tag, {}).get("units", {}).get("USD", []):
-            if r.get("form") in _FORMS:
-                best = max(best, r.get("filed", ""))
-    return best
+def _in_gap_window(report_date: str, today: dt.date) -> bool:
+    """報告期が保持期間（GAP_WINDOW_YEARS）の内か。報告期が空の申告は提出日で見る"""
+    if not report_date:
+        return False
+    try:
+        return dt.date.fromisoformat(report_date) >= today - dt.timedelta(days=int(GAP_WINDOW_YEARS * 365.25))
+    except ValueError:
+        return False
 
 
 def augment_company_facts(cik: Any, cf: Dict[str, Any], submissions_recent: Dict[str, List[Any]], ticker_dir: str,
-                          today: Optional[dt.date] = None, fetch=fetch_instance, gap: bool = True) -> Dict[str, Any]:
+                          today: Optional[dt.date] = None, fetch=fetch_instance, gap: bool = True,
+                          cover: bool = True) -> Dict[str, Any]:
     """companyfacts（cf）に instance 由来の行を足す。足すのは次の2つだけ:
-    (a) 合同の提出などで companyfacts に入らない提出（submissions にあり、cf の最新の提出日より新しく、提出から7日以上）の、
-        その CIK の次元の無い事実
+    (a) companyfacts に入らない提出（合同の提出・SECの取り込みの遅れ・取りこぼし。submissions にあり、報告期が保持期間の内で、
+        提出から7日以上）の、その CIK の次元の無い事実。提出の新しさには依らない（[[INSTANCE-GAP-ANY-AGE-1]]）
     (b) 種類株の銘柄（instance の表紙が種類株ごと）の表紙の合計（cf に表紙の行が無い提出だけ）
     読んだ instance は ticker_dir/instance_facts.json に accn ごとに残し、次からは SEC を呼ばない。cf はその場で書き換える。
     戻り値: {"gap": [足した accn…], "cover": [足した accn…], "fetched": 読んだ instance の数}"""
@@ -257,14 +272,13 @@ def augment_company_facts(cik: Any, cf: Dict[str, Any], submissions_recent: Dict
     side = _load_sidecar(ticker_dir)
     fetched = 0
     gap_accns = []
-    latest = _latest_filed(cf)
     for m in (missing_accns(submissions_recent, cf) if gap else []):
-        if m["filed"] <= latest or (today - dt.date.fromisoformat(m["filed"])).days < GAP_MIN_AGE_DAYS:
+        if not _in_gap_window(m.get("report_date") or m["filed"], today) or (today - dt.date.fromisoformat(m["filed"])).days < GAP_MIN_AGE_DAYS:
             continue
         gap_accns.append(m)
     have_cover = _cover_accns(cf)
     cover_targets = []
-    for i, form in enumerate(submissions_recent.get("form", [])):
+    for i, form in enumerate(submissions_recent.get("form", []) if cover else []):
         if form in ("10-K", "10-Q") and len(cover_targets) < COVER_FILINGS:
             accn = submissions_recent["accessionNumber"][i]
             cover_targets.append({"accn": accn, "form": form, "filed": submissions_recent["filingDate"][i]})
@@ -272,10 +286,20 @@ def augment_company_facts(cik: Any, cf: Dict[str, Any], submissions_recent: Dict
         a = m["accn"]
         if a in side and ("rows" in side[a] or m not in gap_accns):
             continue
-        inst = parse_instance(fetch(cik, a))
+        try:
+            inst = parse_instance(fetch(cik, a))
+        except InstanceNotFound:
+            # instance の無い提出は何度取っても同じ。空の行で控え、次からは SEC を呼ばない（表紙も無い）
+            side[a] = {"form": None, "filed": m["filed"], "fp": None, "fy": None, "cover": {}, "rows": [], "no_instance": True}
+            fetched += 1
+            continue
+        except Exception as e:  # noqa: BLE001  一時的な失敗は控えず、ほかの提出は続ける（次の実行でまた試す）
+            print(f"   [WARN] instance の取得に失敗（{a}）: {type(e).__name__}: {e}")
+            continue
         info = document_info(inst)
         fy = info.get("DocumentFiscalYearFocus", "")
-        side[a] = {"form": m["form"], "filed": m["filed"], "fp": info.get("DocumentFiscalPeriodFocus"),
+        form = info.get("DocumentType") if info.get("DocumentType") in _FORMS else m["form"]   # 提出の種類は表紙の値を優先（submissions に種類が無い呼び方がある）
+        side[a] = {"form": form, "filed": m["filed"], "fp": info.get("DocumentFiscalPeriodFocus"),
                    "fy": int(fy) if fy.isdigit() else None,
                    "cover": cover_by_class(inst, cik)}
         if m in gap_accns:
@@ -299,3 +323,21 @@ def augment_company_facts(cik: Any, cf: Dict[str, Any], submissions_recent: Dict
                  "classes": [int(v) for v in c["classes"].values() if v]})
             out["cover"].append(a)
     return out
+
+
+def submissions_recent_from_payload(accn_to_reportdate: Dict[str, str], accn_to_filingdate: Dict[str, str]) -> Dict[str, List[Any]]:
+    """fetcher.fetch_submissions の保存形（accn → 報告期・提出日。10-K・10-Q 系だけ、過去分のアーカイブも含む）を、
+    missing_accns・augment_company_facts が読む形にする。種類は保存されていないので 10-Q と仮置きし、instance の表紙の
+    DocumentType で置き換える（augment_company_facts）"""
+    accns = [a for a in accn_to_filingdate if a in accn_to_reportdate]
+    return {"form": ["10-Q"] * len(accns), "accessionNumber": accns,
+            "filingDate": [accn_to_filingdate[a] for a in accns], "reportDate": [accn_to_reportdate[a] for a in accns]}
+
+
+def augment_local_company_facts(cik: Any, cf: Dict[str, Any], accn_to_reportdate: Dict[str, str], accn_to_filingdate: Dict[str, str],
+                                ticker_dir: str, today: Optional[dt.date] = None, fetch=fetch_instance) -> Dict[str, Any]:
+    """companyfacts を取り直さない回（新しい提出なし）でも、保持期間の内で companyfacts に無い提出の instance を読んで足す
+    （種類株の表紙は取り直す回だけ）。読んだ instance は augment_company_facts と同じサイドカーに残す。cf はその場で書き換える。
+    戻り値は augment_company_facts と同じ形（"gap" に足した accn）"""
+    sub = submissions_recent_from_payload(accn_to_reportdate, accn_to_filingdate)
+    return augment_company_facts(cik, cf, sub, ticker_dir, today=today, fetch=fetch, cover=False)
