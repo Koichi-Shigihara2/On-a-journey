@@ -45,9 +45,9 @@
    - 中型株（MDY の397銘柄）は、S&P500 で役に立つと分かってから足す（先に足さない）。結果は BACKLOG の UNIVERSE-TWO-TIER-1 に書き、履歴へ移す
 
 64. **恐怖の局面のステップの最初の週末の実行の確認**（`[[FEAR-REGIME-CANDIDATE-SCREEN-1]]`、2026-12-11 公開。`docs/architecture/FEAR_REGIME_SCREEN_STEP0.md`）
-   - 日時: 手順63 と同じ日（2026-12-13〈日〉の Weekly の後）。12-13（土）・12-14（日）の Portfolio Snapshot Update（13:30 UTC の独立cron）の後。`gh run list --workflow "Portfolio Snapshot Update"` で先に確かめる
+   - 日時: 手順63 と同じ日（2026-12-13〈日〉の Weekly の後）。12-12（土）・12-13（日）の Portfolio Snapshot Update（13:30 UTC の独立cron）の後。`gh run list --workflow "Portfolio Snapshot Update"` で先に確かめる
    - 期限: 2026-12-14
-   - 確認の手順: ① 12-13・12-14 の Portfolio Snapshot Update が success で、ステップ「Fear regime candidates」も success ② `docs/value-monitor/universe_screen/data/fear_regime.json` の `generated_at`・`as_of` がその日 ③ `fear_regime_log.json` の `weeks` にその週（2026-W50）の行がある（局面でなければ `judgments` は増えない）④ 週末は新しい F&G が無いので `state.date` は金曜（12-11）のまま・`state.on` は金曜までの値（12-11 の 24.1 は25以下の1日目なので false）で正しい ⑤ 浅い段の一覧の「恐怖の局面」が開く（Playwright: `python browser_checks/check_fear_regime.py`）
+   - 確認の手順: ① 12-12・12-13 の Portfolio Snapshot Update が success で、ステップ「Fear regime candidates」も success ② `docs/value-monitor/universe_screen/data/fear_regime.json` の `generated_at`・`as_of` がその日 ③ `fear_regime_log.json` の `weeks` にその週（2026-W50）の行がある（局面でなければ `judgments` は増えない）④ 週末は新しい F&G が無いので `state.date` は金曜（12-11）のまま・`state.on` は金曜までの値（12-11 の 24.1 は25以下の1日目なので false）で正しい ⑤ 浅い段の一覧の「恐怖の局面」が開く（Playwright: `python browser_checks/check_fear_regime.py`）
    - 平日の確認（局面が出た日に）: 起動は TANUKI VALUATION の完了＝Market Pulse の更新の後なので、`state.date` がその日の営業日になっていること
    - 結果は BACKLOG の FEAR-REGIME-CANDIDATE-SCREEN-1 に書く。前向きの評価（30・60・90日後の S&P500 超過）は `judgments` がたまってから
 
