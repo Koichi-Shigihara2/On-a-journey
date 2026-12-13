@@ -452,7 +452,7 @@
     },
     {
      "file": "src/value/tanuki_valuation/score_watcher.py",
-     "line": 360,
+     "line": 361,
      "func": "main",
      "how": "保存済みファイル",
      "via": "src/value/tanuki_valuation/score_watcher.py::load_state",
@@ -460,7 +460,7 @@
     },
     {
      "file": "src/value/tanuki_valuation/score_watcher.py",
-     "line": 403,
+     "line": 404,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "src/value/tanuki_valuation/score_watcher.py::load_state",
@@ -1649,7 +1649,7 @@
     },
     {
      "file": "src/value/tanuki_valuation/score_watcher.py",
-     "line": 353,
+     "line": 354,
      "func": "main",
      "how": "保存済みファイル",
      "via": "src/value/tanuki_valuation/score_watcher.py::get_tickers",
@@ -1657,7 +1657,7 @@
     },
     {
      "file": "src/value/tanuki_valuation/score_watcher.py",
-     "line": 403,
+     "line": 404,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "src/value/tanuki_valuation/score_watcher.py::get_tickers",
@@ -3874,7 +3874,7 @@
     },
     {
      "file": "src/value/tanuki_valuation/score_watcher.py",
-     "line": 124,
+     "line": 125,
      "func": "detect_changes",
      "how": "保存済みファイル",
      "via": "src/value/tanuki_valuation/score_watcher.py::load_latest",
@@ -3882,7 +3882,7 @@
     },
     {
      "file": "src/value/tanuki_valuation/score_watcher.py",
-     "line": 366,
+     "line": 367,
      "func": "main",
      "how": "保存済みファイル",
      "via": "src/value/tanuki_valuation/score_watcher.py::load_latest",
@@ -3890,7 +3890,7 @@
     },
     {
      "file": "src/value/tanuki_valuation/score_watcher.py",
-     "line": 403,
+     "line": 404,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "src/value/tanuki_valuation/score_watcher.py::load_latest",
@@ -5110,7 +5110,7 @@
     {
      "file": "src/value/tanuki_valuation/score_watcher.py",
      "func": "main",
-     "line": 393
+     "line": 394
     }
    ],
    "writers_outside_layer": [],
@@ -5325,13 +5325,19 @@
      "file": "src/value/tanuki_valuation/calculator/segment_growth_xbrl.py",
      "line": 123,
      "text": "_GROWTH_CAP = 0.50"
+    },
+    {
+     "file": "src/value/tanuki_valuation/fcf_swing.py",
+     "line": 18,
+     "text": "CAGR_MAX_SWING = 0.20    # CAGR_max が前回から何ポイント以上動いたら印（±）"
     }
    ],
    "files": [
-    "src/value/tanuki_valuation/calculator/segment_growth_xbrl.py"
+    "src/value/tanuki_valuation/calculator/segment_growth_xbrl.py",
+    "src/value/tanuki_valuation/fcf_swing.py"
    ],
    "in_layer": true,
-   "duplicated": false
+   "duplicated": true
   },
   {
    "id": "wacc_beta",
@@ -5743,7 +5749,7 @@
    "dir": "src/value/tanuki_valuation",
    "file": "src/value/tanuki_valuation/fcf_swing.py",
    "decision": "残す（2026-10-20）",
-   "lines": 67,
+   "lines": 71,
    "workflows": [],
    "code": [],
    "same_dir": [
@@ -5868,7 +5874,7 @@
    "dir": "src/value/tanuki_valuation",
    "file": "src/value/tanuki_valuation/score_watcher.py",
    "decision": "残す（2026-10-20）",
-   "lines": 403,
+   "lines": 404,
    "workflows": [
     ".github/workflows/TANUKI_VALUATION_Update.yml"
    ],
@@ -14638,7 +14644,7 @@
      "docs/value-monitor/tanuki_valuation/data/{T}/latest.json",
      "docs/value-monitor/tanuki_valuation/data/{T}/score_history.json"
     ],
-    "label": "成長の上限の段:  → （CAGR_max  → 、）` : ''}",
+    "label": "成長の上限: CAGR_max  → （段  → 、）` : ''}",
     "lines": [
      1795
     ],
@@ -14657,7 +14663,7 @@
      "docs/value-monitor/tanuki_valuation/data/{T}/latest.json",
      "docs/value-monitor/tanuki_valuation/data/{T}/score_history.json"
     ],
-    "label": "成長の上限の段:  → （CAGR_max  → 、）` : ''}",
+    "label": "成長の上限: CAGR_max  → （段  → 、）` : ''}",
     "lines": [
      1795
     ],

@@ -2,7 +2,8 @@
 
 参考表示だけ。理論株価・判定・funda・stage には使わない。判定はこのファイルの1か所。読むのは stock.html と score_watcher.py。
   - base: FCF の基準（fcf_base.base_fcf）が前回の公開から ±30% 以上動いた
-  - cagr_max: CAGR_max（growth_sanity.cagr_trigger_max）で決まる逓減モデルとの混合 s の段（0／途中／1）が前回から変わった
+  - cagr_max: 逓減モデルとの混合 s の段（0／途中／1）が前回から変わった、または CAGR_max（growth_sanity.cagr_trigger_max）が
+    前回から ±20 ポイント以上動いた（s は CAGR_max が 0.50 を超えるまで 0 なので、段だけでは 15%→50% を拾えない）
 印は、動いた後の値が変わらない間は持ち越す（同じ日の2回目の実行や翌日の実行で消えないように）。
 値が次に動けば（次の決算など）消えるか、新しい印に置き換わる。
 """
@@ -14,6 +15,7 @@ from typing import Any, Optional
 from growth_sanity import cagr_trigger_max
 
 BASE_SWING_RATIO = 0.30
+CAGR_MAX_SWING = 0.20    # CAGR_max が前回から何ポイント以上動いたら印（±）
 KEY = "fcf_swing"
 
 
@@ -57,7 +59,9 @@ def build(prev: Optional[dict], cur: dict, date: str) -> Optional[dict]:
         out["base"] = carried["base"]
 
     sb, sa = before["stage"], after["stage"]
-    if sb is not None and sa is not None and sb != sa:
+    xb, xa = before["cagr_max"], after["cagr_max"]
+    moved = xb is not None and xa is not None and abs(xa - xb) >= CAGR_MAX_SWING - 1e-9
+    if sb is not None and sa is not None and (sb != sa or moved):
         out["cagr_max"] = {"date": date, "before": before["cagr_max"], "after": after["cagr_max"],
                            "stage_before": sb, "stage_after": sa}
     else:

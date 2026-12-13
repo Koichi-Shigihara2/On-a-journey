@@ -33,3 +33,12 @@ def test_mark_carried_until_value_moves_again():
     first = fcf_swing.build(_doc(100.0), _doc(200.0), "d1")
     assert fcf_swing.build(_doc(200.0, mark=first), _doc(200.0), "d2") == first
     assert fcf_swing.build(_doc(200.0, mark=first), _doc(210.0), "d3") is None
+
+
+def test_cagr_max_move_without_stage_change():
+    # DELL の 12-15 の想定（s は前後とも 0）。基準 5.16B→7.99B・CAGR_max 15%→50%
+    m = fcf_swing.build(_doc(5.1642e9, growth=0.15), _doc(7.99e9, growth=0.50), "d")
+    assert m["base"]["after"] == 7.99e9
+    assert (m["cagr_max"]["before"], m["cagr_max"]["after"], m["cagr_max"]["stage_after"]) == (0.15, 0.50, "median")
+    assert "cagr_max" in fcf_swing.build(_doc(100.0, growth=0.15), _doc(100.0, growth=0.35), "d")
+    assert fcf_swing.build(_doc(100.0, growth=0.15), _doc(100.0, growth=0.34), "d") is None

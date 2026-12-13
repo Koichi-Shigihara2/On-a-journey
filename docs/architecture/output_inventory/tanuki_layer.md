@@ -7,7 +7,7 @@
 - 投資判断: 読み手（その場で計算を含む、テストを除く）に`src/value/tanuki_score/`・`src/value/hypecore/`・`src/tail/`・`docs/value-monitor/tanuki_valuation/`・`docs/value-monitor/tanuki_score/`があれば「効く」
 - 残す／消す: 段階2の判断（2026-10-20）。画面の区画はKoichiさんの判断で「今日の特選銘柄」だけ消し、ほかは残す。出力・キー・本番外のコードはチャット側の判断。スクリプトの`DECISIONS`に写す。消したものは下の「消したもの」に記録だけ残す
 
-**件数**: 出力 10（ファイル 9・人が見るもの 1）／読み手0件 0／テストだけ 0／1件 2／2件以上 7／規則の二重 0（検出式 11種のうち。TANUKIのファイルを含むもの 0）
+**件数**: 出力 10（ファイル 9・人が見るもの 1）／読み手0件 0／テストだけ 0／1件 2／2件以上 7／規則の二重 1（検出式 11種のうち。TANUKIのファイルを含むもの 1）
 
 **画面の項目**: 画面が読むキー 465（この段階の書き手あり 429・ほかの書き手あり 22・画面の中で作る値 6・**書き手なし 8**）／書き手があるのに誰も読まないキー **20**（今の書き手のコードに無いキー 67 は数えない）
 
@@ -59,7 +59,7 @@
 ### `docs/value-monitor/tanuki_valuation/data/.watcher_state.json`（1件）
 - 起動元: .github/workflows/TANUKI_VALUATION_Update.yml
 - 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `AAPL`(0)・`ABBV`(0)・`ADBE`(0)・`ADSK`(0)・`ALAB`(0)・`AMAT`(0)・`AMD`(0)・`AMZN`(0)・`ANET`(0)・`APLD`(0)・`APP`(0)・`ASTS`(0)・`AVAV`(0)・`AVGO`(0)・`BE`(0)・`BKNG`(0)・`BROS`(0)・`BSY`(0)・`CAKE`(0)・`CART`(0)・`CAT`(0)・`CDNS`(0)・`CEG`(0)・`CELH`(0)・`CIEN`(0)・`CIX`(0)・`COHR`(0)・`CPRT`(0)・`CRDO`(0)・`CRM`(0)・`CRWV`(0)・`CSGP`(0)・`DDOG`(0)・`DELL`(0)・`DOCN`(0)・`ELF`(0)・`ENTG`(0)・`ESTC`(0)・`ETN`(0)・`FICO`(0) ほか63
-- Python・保存済みファイル: `src/value/tanuki_valuation/score_watcher.py` 行 45・66・360・403（経由 `src/value/tanuki_valuation/score_watcher.py::load_state`）
+- Python・保存済みファイル: `src/value/tanuki_valuation/score_watcher.py` 行 45・66・361・404（経由 `src/value/tanuki_valuation/score_watcher.py::load_state`）
 
 ### `docs/value-monitor/tanuki_valuation/data/hypecore_history/{T}.json`（1件）
 - 起動元: .github/workflows/TANUKI_VALUATION_Update.yml
@@ -105,7 +105,7 @@
 - Python・保存済みファイル: `common/sec_data/audit.py` 行 56・59・372・491（経由 `common/sec_data/audit.py::get_registered_tickers`）
 - Python・保存済みファイル: `common/system_health.py` 行 162・1377・1386・1500（経由 `common/sec_data/audit.py::get_registered_tickers`、`common/system_health.py::check_d_actions`）
 - Python・保存済みファイル: `src/value/tanuki_valuation/beta_fetcher.py` 行 86・89・302・342（経由 `src/value/tanuki_valuation/beta_fetcher.py::get_registered_tickers`）
-- Python・保存済みファイル: `src/value/tanuki_valuation/score_watcher.py` 行 56・59・353・403（経由 `src/value/tanuki_valuation/score_watcher.py::get_tickers`）
+- Python・保存済みファイル: `src/value/tanuki_valuation/score_watcher.py` 行 56・59・354・404（経由 `src/value/tanuki_valuation/score_watcher.py::get_tickers`）
 - JS・HTML・保存済みファイル: `docs/common/ticker-links.js` 行 28
 - JS・HTML・保存済みファイル: `docs/portfolio/index.html` 行 287
 - JS・HTML・保存済みファイル: `docs/value-monitor/tanuki_score/index.html` 行 438
@@ -164,7 +164,7 @@
 - Python・保存済みファイル: `src/tail/tail_dcf_bridge.py` 行 73・76・159・161・194・207・337・349（経由 `src/tail/tail_dcf_bridge.py::_load_latest_valuation`、`src/tail/tail_dcf_bridge.py::_load_layer1_financials`）
 - Python・保存済みファイル: `src/value/hypecore/hypecore.py` 行 372・374・558・1100・1309（経由 `src/value/hypecore/hypecore.py::fetch_tanuki_iv`）
 - Python・保存済みファイル: `src/value/tanuki_valuation/pipeline.py` 行 556・3496・4042・4057（経由 `common/earnings_pending.py::_load_prev`、`src/value/tanuki_valuation/pipeline.py::TanukiValuationPipeline._save_tickers_index`）
-- Python・保存済みファイル: `src/value/tanuki_valuation/score_watcher.py` 行 79・82・124・366・403（経由 `src/value/tanuki_valuation/score_watcher.py::load_latest`）
+- Python・保存済みファイル: `src/value/tanuki_valuation/score_watcher.py` 行 79・82・125・367・404（経由 `src/value/tanuki_valuation/score_watcher.py::load_latest`）
 - Python・保存済みファイル: `tools/sim/sim.py` 行 121（経由 `src/value/hypecore/hypecore.py::fetch_tanuki_iv`）
 - JS・HTML・保存済みファイル: `docs/portfolio/index.html` 行 352
 - JS・HTML・保存済みファイル: `docs/portfolio/tail/detail.html` 行 365
@@ -771,8 +771,8 @@
 | — | `source` | この段階の書き手あり<br>`docs/value-monitor/tanuki_valuation/data/hypecore_history/{T}.json`<br>`docs/value-monitor/tanuki_valuation/data/tickers.json` | 981 | 残す（2026-10-20） |
 | ⚠ 未登録の分割の疑い（）。減点に使いません | `split_suspect` | この段階の書き手あり<br>`docs/value-monitor/tanuki_valuation/data/hypecore_history/{T}.json`<br>`docs/value-monitor/tanuki_valuation/data/tickers.json` | 1652・1652 | 残す（2026-10-20） |
 | — | `stage` | この段階の書き手あり<br>`docs/value-monitor/tanuki_valuation/data/hypecore_history/{T}.json`<br>`docs/value-monitor/tanuki_valuation/data/tickers.json` | 549・588・711・715 | 残す（2026-10-20） |
-| 成長の上限の段:  → （CAGR_max  → 、）` : ''} | `stage_after` | この段階の書き手あり<br>`docs/value-monitor/tanuki_valuation/data/hypecore_history/{T}.json`<br>`docs/value-monitor/tanuki_valuation/data/tickers.json` | 1795 | 残す（2026-10-20） |
-| 成長の上限の段:  → （CAGR_max  → 、）` : ''} | `stage_before` | この段階の書き手あり<br>`docs/value-monitor/tanuki_valuation/data/hypecore_history/{T}.json`<br>`docs/value-monitor/tanuki_valuation/data/tickers.json` | 1795 | 残す（2026-10-20） |
+| 成長の上限: CAGR_max  → （段  → 、）` : ''} | `stage_after` | この段階の書き手あり<br>`docs/value-monitor/tanuki_valuation/data/hypecore_history/{T}.json`<br>`docs/value-monitor/tanuki_valuation/data/tickers.json` | 1795 | 残す（2026-10-20） |
+| 成長の上限: CAGR_max  → （段  → 、）` : ''} | `stage_before` | この段階の書き手あり<br>`docs/value-monitor/tanuki_valuation/data/hypecore_history/{T}.json`<br>`docs/value-monitor/tanuki_valuation/data/tickers.json` | 1795 | 残す（2026-10-20） |
 | — | `stage_label` | この段階の書き手あり<br>`docs/value-monitor/tanuki_valuation/data/hypecore_history/{T}.json`<br>`docs/value-monitor/tanuki_valuation/data/tickers.json` | 589・711・722 | 残す（2026-10-20） |
 | — | `status` | この段階の書き手あり<br>`docs/value-monitor/tanuki_valuation/data/hypecore_history/{T}.json`<br>`docs/value-monitor/tanuki_valuation/data/tickers.json` | 1088・1110・1110・2796 | 残す（2026-10-20） |
 | — | `substituted_by_annual` | この段階の書き手あり<br>`docs/value-monitor/tanuki_valuation/data/hypecore_history/{T}.json`<br>`docs/value-monitor/tanuki_valuation/data/tickers.json` | 1126 | 残す（2026-10-20） |
@@ -874,8 +874,9 @@ HTMLの`<!-- 見出し -->`の行で区切った区画ごとに、画面が読�
 
 | 規則 | ファイル数 | 場所 | TANUKIを含む |
 |---|---|---|---|
+| 成長率の上限・下限 | 2 | `src/value/tanuki_valuation/calculator/segment_growth_xbrl.py:122`<br>`src/value/tanuki_valuation/calculator/segment_growth_xbrl.py:123`<br>`src/value/tanuki_valuation/fcf_swing.py:18` | はい |
 
-1か所だけのもの: Q4の逆算（年次−Q1〜Q3）（1）・同じ期の値が複数あるときの選び方（提出日が最新のもの）（1）・データの古さ・遅れの判定（期末からの日数が上限を超えたか）（1）・TTM（直近4四半期の合計）の作り方（1）・前年同期の探し方（期末の差で探す。行の位置で4つ前を取らない）（1）・期の名前（四半期のラベル）の付け方（1）・理論株価の割安・割高の判定のしきい値（upsideの比較）（1）・成長率の上限・下限（1）・β・WACCの作り方（表・範囲・決め方・式の定義）（1）・FCFの平均の取り方（採用した系列の平均）（1）・EPSの分母の株式数（期間の利益＝期間の加重平均の株式数〈最大EPSはEPS ANALYZERのTTMの値、無ければ今の株式数〉・1株あたりの理論株価・時価総額＝今の完全希薄化後の株式数）（1）
+1か所だけのもの: Q4の逆算（年次−Q1〜Q3）（1）・同じ期の値が複数あるときの選び方（提出日が最新のもの）（1）・データの古さ・遅れの判定（期末からの日数が上限を超えたか）（1）・TTM（直近4四半期の合計）の作り方（1）・前年同期の探し方（期末の差で探す。行の位置で4つ前を取らない）（1）・期の名前（四半期のラベル）の付け方（1）・理論株価の割安・割高の判定のしきい値（upsideの比較）（1）・β・WACCの作り方（表・範囲・決め方・式の定義）（1）・FCFの平均の取り方（採用した系列の平均）（1）・EPSの分母の株式数（期間の利益＝期間の加重平均の株式数〈最大EPSはEPS ANALYZERのTTMの値、無ければ今の株式数〉・1株あたりの理論株価・時価総額＝今の完全希薄化後の株式数）（1）
 
 ## 本番外のコード（src/value/tanuki_valuation）
 

@@ -1792,7 +1792,7 @@ function render(d) {
           const pc = v => v == null ? '—' : (v*100).toFixed(1) + '%';
           return `<div class="calc-step fcf-flagged"><p class="formula-desc">⚠️ 大きな動き（参考表示。判定には使わない）${
             b ? `<br>FCF の基準: ${fmtB(b.before)} → ${fmtB(b.after)}（方式 ${b.method_before} → ${b.method_after}、${b.date}）` : ''}${
-            c ? `<br>成長の上限の段: ${st[c.stage_before]} → ${st[c.stage_after]}（CAGR_max ${pc(c.before)} → ${pc(c.after)}、${c.date}）` : ''}</p></div>`;
+            c ? `<br>成長の上限: CAGR_max ${pc(c.before)} → ${pc(c.after)}（段 ${st[c.stage_before]} → ${st[c.stage_after]}、${c.date}）` : ''}</p></div>`;
         })() : ''}
 
         ${fcfOutlierDetected ? `

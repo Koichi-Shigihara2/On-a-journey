@@ -112,7 +112,8 @@ def _swing_note(swing: dict, seen: dict) -> str:
     if b and b != seen.get("base"):
         parts.append(f"FCFの基準 {b['before'] / 1e9:.2f}B → {b['after'] / 1e9:.2f}B（{b['method_before']} → {b['method_after']}）")
     if c and c != seen.get("cagr_max"):
-        parts.append(f"成長の上限の段 {c['stage_before']} → {c['stage_after']}")
+        x = lambda v: "—" if v is None else f"{v:.0%}"
+        parts.append(f"成長の上限 CAGR_max {x(c['before'])} → {x(c['after'])}（段 {c['stage_before']} → {c['stage_after']}）")
     return "、".join(parts)
 
 
