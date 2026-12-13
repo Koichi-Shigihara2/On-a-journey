@@ -1,7 +1,87 @@
 {
   "ticker": "CIEN",
-  "last_updated": "2026-12-11T20:27:46.863732",
+  "last_updated": "2026-12-13T22:49:21.122482",
   "quarters": [
+    {
+      "gaap_eps": 1.4626783941955577,
+      "adjusted_eps": 2.004976922367607,
+      "gaap_net_income": 213690000.0,
+      "adjusted_net_income": 292917103.4732955,
+      "diluted_shares_used": 146095000.0,
+      "adjustments": [
+        {
+          "item_id": "ma_integration",
+          "item_name": "M&A統合費用",
+          "amount": 1244000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "一過性の買収統合コスト",
+          "extracted_from": "us-gaap:BusinessCombinationAcquisitionRelatedCosts",
+          "category": "買収・統合関連",
+          "net_amount": 784058.5882658297,
+          "tax_rate_applied": 0.36972782293743583
+        },
+        {
+          "item_id": "inventory_writeoff",
+          "item_name": "在庫評価損・減損",
+          "amount": 114824000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "一過性の在庫評価損",
+          "extracted_from": "us-gaap:InventoryWriteDown",
+          "category": "在庫・サプライチェーン関連",
+          "net_amount": 72370372.45903187,
+          "tax_rate_applied": 0.36972782293743583
+        },
+        {
+          "item_id": "restructuring",
+          "item_name": "リストラ費用",
+          "amount": 9635000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "一過性の事業再編費用",
+          "extracted_from": "us-gaap:RestructuringCharges",
+          "category": "リストラ・事業再編関連",
+          "net_amount": 6072672.425997805,
+          "tax_rate_applied": 0.36972782293743583
+        }
+      ],
+      "net_adjustment_total": 79227103.47329551,
+      "filing_date": "2026-10-31",
+      "form": "10-K",
+      "sector": "通信・インフラ",
+      "revenue": 1797581000.0,
+      "diluted_shares": 146095000.0,
+      "period_end": "2026-10-31",
+      "fiscal_year": 2026,
+      "quarter": 4,
+      "tax_expense": 125354000.0,
+      "pretax_income": 339044000.0,
+      "ai_analysis": {
+        "health": "調整大",
+        "comment": "調整項目のうち在庫評価損114Mが極めて大きく、M&A統合費用・リストラ費用を加算した結果Adjusted EPSはGAAP EPSを約37%上回る水準となっています。市場がGAAP EPSで判断する場合、これら一過性費用により企業の実力（収益力）が過小評価されている可能性が高いです。特に在庫評価損の規模から、サプライチェーンや需要の見通しに潜在的な課題が隠れているリスクがあり、投資家はこれらが真に非経常的か継続的に発生しないかを慎重に検証する必要があります。過小評価の可能性が大きい一方で、調整の持続可能性次第では過大評価リスクも存在します。",
+        "sources": [
+          {
+            "item": "ma_integration",
+            "snippet": "一過性の買収統合コスト",
+            "confidence": 0.8
+          },
+          {
+            "item": "inventory_writeoff",
+            "snippet": "一過性の在庫評価損",
+            "confidence": 0.6
+          },
+          {
+            "item": "restructuring",
+            "snippet": "一過性の事業再編費用",
+            "confidence": 0.8
+          }
+        ]
+      }
+    },
     {
       "gaap_eps": 1.825193365623737,
       "adjusted_eps": 2.006372398064049,
@@ -46,23 +126,7 @@
       "fiscal_year": 2026,
       "quarter": 3,
       "tax_expense": 44203000.0,
-      "pretax_income": 310621000.0,
-      "ai_analysis": {
-        "health": "調整中",
-        "comment": "在庫評価損（約3000万ドル）とリストラ費用はともに一過性と位置づけられており、Adjusted EPSがGAAP EPSを約10%上回る水準です。市場がGAAP EPS中心に判断する場合、一時的費用により企業の実質的な収益力が過小評価されやすく、株価に反映されにくい可能性があります。投資家はinventory_writeoffの規模が相対的に大きい点に注目し、今後も同様の在庫減損が発生しないかを確認すべきです。過小評価リスクが優勢ですが、調整が繰り返されれば将来的に過大評価リスクも生じ得ます。",
-        "sources": [
-          {
-            "item": "inventory_writeoff",
-            "snippet": "一過性の在庫評価損としてadd_backされており、supply chain関連の一時的費用とみなされる",
-            "confidence": 0.65
-          },
-          {
-            "item": "restructuring",
-            "snippet": "一過性の事業再編費用としてadd_back。リストラ費用は典型的には非経常的と判断される",
-            "confidence": 0.8
-          }
-        ]
-      }
+      "pretax_income": 310621000.0
     },
     {
       "gaap_eps": 1.4914498954303759,
@@ -1864,9 +1928,9 @@
     },
     {
       "gaap_eps": 6.827111741476822,
-      "adjusted_eps": 0.1914117903236248,
+      "adjusted_eps": 0.18993167332670272,
       "gaap_net_income": 1160056000.0,
-      "adjusted_net_income": 32524500.0,
+      "adjusted_net_income": 32273000.0,
       "diluted_shares_used": 169919000.0,
       "adjustments": [
         {
@@ -1898,12 +1962,12 @@
         {
           "item_id": "tax_one_time_dta",
           "item_name": "DTA認識（繰延税金資産）除外",
-          "amount": -1127531500.0,
-          "net_amount": -1127531500.0,
-          "note": "tax_expense=-1,105,827,000, median_normal_tax=21,704,500"
+          "amount": -1127783000.0,
+          "net_amount": -1127783000.0,
+          "note": "tax_expense=-1,105,827,000, median_normal_tax=21,956,000"
         }
       ],
-      "net_adjustment_total": -1127531500.0,
+      "net_adjustment_total": -1127783000.0,
       "filing_date": "2017-10-31",
       "form": "10-K",
       "sector": "通信・インフラ",
@@ -2056,14 +2120,19 @@
   ],
   "execution_metrics": {
     "revenue_growth_acceleration": {
-      "value": 0.18512358027455983,
+      "value": 0.16497430249359035,
       "reason": "ok",
       "method": "avg4q_yoy_diff",
-      "recent_4q_avg_yoy": 0.3247945884791724,
-      "prior_4q_avg_yoy": 0.1396710082046126
+      "recent_4q_avg_yoy": 0.356513234326591,
+      "prior_4q_avg_yoy": 0.19153893183300064
     },
     "roic_trend": {
       "years": [
+        {
+          "year": 2026,
+          "roic_wacc_ratio": 1.7890206820071042,
+          "reason": "ok"
+        },
         {
           "year": 2025,
           "roic_wacc_ratio": 0.4917873605980759,
@@ -2078,11 +2147,6 @@
           "year": 2023,
           "roic_wacc_ratio": 0.8325173033046858,
           "reason": "ok"
-        },
-        {
-          "year": 2022,
-          "roic_wacc_ratio": 0.6316679609727247,
-          "reason": "ok"
         }
       ],
       "reason": "ok"
@@ -2090,7 +2154,7 @@
     "sbc_ratio": {
       "value": null,
       "reason": "no_sbc_data",
-      "period_end": "2026-08-01"
+      "period_end": "2026-10-31"
     }
   }
 }

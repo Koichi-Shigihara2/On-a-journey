@@ -1,6 +1,6 @@
 {
   "ticker": "JNJ",
-  "last_updated": "2026-12-10T03:39:13.949114",
+  "last_updated": "2026-12-13T22:48:09.306136",
   "quarters": [
     {
       "gaap_eps": 0.08576329331046312,
@@ -82,32 +82,32 @@
       "pretax_income": 34000000.0,
       "ai_analysis": {
         "health": "調整大",
-        "comment": "GAAP EPSはプラスだが、税務上のone-time DTA認識による大幅な税金利益を除外した結果、Adjusted EPSは大幅マイナスとなっている。SBCや無形資産償却は恒常的コストであり調整の正当性は中程度だが、リストラや異常貸倒引当は一過性と判断できる。市場がGAAP EPSで判断する場合、一時的税務利益により企業の実力（事業収益力の弱さ）が隠蔽され、真の実力が見えにくくなっており、過大評価のリスクが高い。過小評価の可能性は低い。",
+        "comment": "調整項目のうち、SBCや無形資産償却は恒常的コストである一方、リストラ・異常貸倒引当・DTA一時的認識は一過性と判断される。GAAP EPSが0.085とプラスなのは主に税務上のDTA認識による一時的利益によるもので、Adjusted EPSが-0.405と大幅マイナスとなるため、市場がGAAP EPSで判断する場合に企業の実力（継続的収益力）が過大評価されやすい。過小評価の可能性は低く、むしろ過大評価リスクが高い。投資家は恒常的費用を考慮した真の稼得力を注視すべき。",
         "sources": [
           {
             "item": "sbc",
-            "snippet": "非現金費用だが恒常的に発生する株式報酬費用であり、毎期のコアオペレーションに関連",
+            "snippet": "非現金費用だが恒常的に発生する株式報酬費用",
             "confidence": 0.2
           },
           {
             "item": "amortization_intangibles",
-            "snippet": "買収関連無形資産の償却で、買収後複数期にわたって継続的に発生する恒常的項目",
+            "snippet": "買収関連無形資産の償却で継続的に発生",
             "confidence": 0.2
           },
           {
             "item": "loan_loss_provision_abnormal",
-            "snippet": "マクロ変動による一時的影響の異常変動分であり非経常的",
-            "confidence": 0.7
+            "snippet": "マクロ変動による一時的影響の異常変動分",
+            "confidence": 0.8
           },
           {
             "item": "restructuring",
-            "snippet": "一過性の事業再編費用で、リストラは通常非経常的とみなされる",
+            "snippet": "一過性の事業再編費用",
             "confidence": 0.8
           },
           {
             "item": "tax_one_time_dta",
-            "snippet": "DTA認識によるone-time税務利益の除外。noteに記載のtax_expenseとmedian_normal_taxの差から一時的項目",
-            "confidence": 0.9
+            "snippet": "DTA認識（繰延税金資産）除外で一時的な税務利益を調整",
+            "confidence": 0.95
           }
         ]
       }
