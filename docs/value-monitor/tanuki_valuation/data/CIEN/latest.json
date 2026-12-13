@@ -49,7 +49,7 @@
     }
   },
   "upside_percent": -46.3,
-  "calculation_date": "2026-12-14T07:58:17+09:00",
+  "calculation_date": "2026-12-14T08:14:17+09:00",
   "formula": "Koichi式 v8.2.0（動的WACC + tapering DCF + FCFベース自動判定 + 成長オプション）",
   "dcf_type": "tapering",
   "growth": {
@@ -200,6 +200,18 @@
         {
           "category": "在庫・サプライチェーン関連",
           "item_name": "在庫評価損・減損",
+          "amount": 114824000,
+          "reason": "一過性の在庫評価損"
+        },
+        {
+          "category": "リストラ・事業再編関連",
+          "item_name": "リストラ費用",
+          "amount": 9635000,
+          "reason": "一過性の事業再編費用"
+        },
+        {
+          "category": "在庫・サプライチェーン関連",
+          "item_name": "在庫評価損・減損",
           "amount": 29947000,
           "reason": "一過性の在庫評価損"
         },
@@ -234,14 +246,14 @@
           "reason": "一過性の事業再編費用"
         }
       ],
-      "total_transient_amount": 75618000.0,
+      "total_transient_amount": 200077000.0,
       "ai_assessment": {
         "assessment": "transient",
-        "reasoning": "すべての項目の理由欄に『一過性の在庫評価損』『一過性の事業再編費用』と明記されており、事業運営上の一時的な費用と判断される。"
+        "reasoning": "すべての項目の理由欄に「一過性」と明記されており、在庫評価損・リストラ費用はいずれも典型的な一時的費用と判断されるため。"
       }
     },
     "action": "flagged",
-    "note": "TTM 2026-10-31 FCF($684M)が5年平均($306M)から123%乖離。一過性費用$76Mはあるが、上方乖離のため一過性費用では除外しない。要確認。"
+    "note": "TTM 2026-10-31 FCF($684M)が5年平均($306M)から123%乖離。一過性費用$200Mはあるが、上方乖離のため一過性費用では除外しない。要確認。"
   },
   "fcf_estimation": {
     "period_label": "TTM 2026-10-31",
@@ -412,7 +424,7 @@
     "shares_cover": 141751120.0,
     "shares_cover_date": "2026-12-04",
     "outstanding_gap_pct": -3.0,
-    "per_adjusted_ttm": 43.39,
+    "per_adjusted_ttm": 35.7,
     "peg": 6.98,
     "ps_ttm_sec": 5.490233443064592,
     "ev_ebitda": 37.179,
@@ -434,12 +446,12 @@
     "revenue_ttm": 6466491000,
     "revenue_ttm_end": "2026-10-31",
     "analyst_vs_iv": 232.0,
-    "max_eps": 7.3621,
+    "max_eps": 7.3646,
     "per_max_eps_ttm": 33.0,
     "max_eps_reliability": "HIGH",
     "max_eps_ttm_end": "2026-10-31",
-    "max_eps_shares": 146095000,
-    "max_eps_shares_basis": "current_diluted_fallback"
+    "max_eps_shares": 146043750.0,
+    "max_eps_shares_basis": "ttm_weighted_avg"
   },
   "validation": {
     "model": "basic_checks_only",
