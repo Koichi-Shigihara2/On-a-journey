@@ -25,6 +25,7 @@ from data_fetcher import TanukiDataFetcher
 from core_calculator import KoichiValuationCalculator
 from validator import validate_calculation
 from growth_sanity import check_growth_sanity, calc_fundamental_growth
+import fcf_swing as _fcf_swing  # 基準・成長の上限が大きく動いた印（参考表示。[[TANUKI-FCF-BASE-SWING-1]]）
 from growth_sanity import tapering_g_end as tapering_g_end_continuous  # GROWTH-SANITY-CONTINUITY-1
 import segment_config as _seg_cfg
 # [[TANUKI-FIN-2]]: 金融機関向けFCFEエクイティDCF（参考表示専用）
@@ -1334,6 +1335,10 @@ class TanukiValuationPipeline:
         _mc_ids, _mc_applied = _method_change.marks(_mc_prev, ticker)
         _mc_prev_missing = _mc_prev is None
         self.__dict__.setdefault("_method_change_marks", {})[ticker] = (_mc_ids, _mc_applied)
+        # FCF の基準・成長の上限が前回の公開から大きく動いた印（参考表示だけ。判定は fcf_swing.py の1か所）
+        latest_data[_fcf_swing.KEY] = _fcf_swing.build(
+            _mc_prev, {**latest_data, "growth_sanity": _growth_sanity},
+            valuation.get("calculation_date", datetime.now().strftime("%Y-%m-%d")))
         _method_change.apply(latest_data, _mc_ids, _mc_applied, prev_missing=_mc_prev_missing)
         _method_change.apply(valuation, _mc_ids, _mc_applied, prev_missing=_mc_prev_missing)
         with open(latest_path, "w", encoding="utf-8") as f:

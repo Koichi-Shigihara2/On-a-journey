@@ -1,0 +1,35 @@
+import os
+import sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src", "value", "tanuki_valuation"))
+import fcf_swing  # noqa: E402
+
+
+def _doc(base, s=0.0, method="avg_5yr", growth=0.1, mark=None):
+    d = {"fcf_base": {"base_fcf": base, "method": method}, "phase1_growth_original": growth,
+         "growth_sanity": {"growth_blend_s": s, "rev_cagr_3yr": 0.05, "rev_cagr_5yr": None}}
+    if mark is not None:
+        d["fcf_swing"] = mark
+    return d
+
+
+def test_no_previous_output():
+    assert fcf_swing.build(None, _doc(100.0), "d") is None
+
+
+def test_base_swing_threshold_both_directions():
+    assert fcf_swing.build(_doc(100.0), _doc(129.0), "d") is None
+    assert fcf_swing.build(_doc(100.0), _doc(130.0), "d")["base"]["after"] == 130.0
+    assert fcf_swing.build(_doc(100.0), _doc(70.0), "d")["base"]["before"] == 100.0
+    assert "base" in fcf_swing.build(_doc(-100.0), _doc(50.0), "d")
+
+
+def test_stage_change():
+    m = fcf_swing.build(_doc(100.0), _doc(100.0, s=1.0, growth=0.8), "d")["cagr_max"]
+    assert (m["stage_before"], m["stage_after"], m["after"]) == ("median", "decay", 0.8)
+
+
+def test_mark_carried_until_value_moves_again():
+    first = fcf_swing.build(_doc(100.0), _doc(200.0), "d1")
+    assert fcf_swing.build(_doc(200.0, mark=first), _doc(200.0), "d2") == first
+    assert fcf_swing.build(_doc(200.0, mark=first), _doc(210.0), "d3") is None
