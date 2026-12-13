@@ -63,6 +63,11 @@
    - 確認の手順: ① SEC Data Update のログに `[IOT]`・`[DELL] instance から追加: 入らない提出` が出る（出ないときは companyfacts にその accn の売上の行がある）② `common/sec_data/ttm/` の最新が IOT 2026-10-31 売上 1,972.7M・DELL 2026-10-30 売上 179,129M ③ TANUKI の latest.json が試算どおり: IOT 理論株価 ≈28.4（FCF基準 ≈225M）・DELL ≈209.5（FCF基準 7.99B・成長率 7.7%・成長の妥当性 REVIEW）・`latest_period_missing` が消える。SMTC ≈41.8・APLD は −8.0 のまま ④ HypeCore: IOT の stage 4→3 ⑤ `config/method_change.json` の INSTANCE-GAP-ANY-AGE-1 の note どおり、IOT・DELL は 12-15 に動くため scope に入れていない（🛠 の印が付かない）。Discord の判定の変化の通知に IOT・DELL が「相場の変化」として出ることを確かめ、結果を BACKLOG の INSTANCE-GAP-ANY-AGE-1 に書いて移設する
    - 動かないとき: 12-15 に instance が読まれない（age が7日に届かない・SEC が既に入れた）は問題ない。理論株価が試算と違うときは、前日までの株価・新しい提出の差かを `scripts/method_change_scope.py` の前後で切り分ける
 
+67. **FCF の基準・成長の上限の印の公開**（`[[TANUKI-FCF-BASE-SWING-1]]`。ブランチ `fcf-base-swing-mark-1`〈`866a721899`〉。印の一覧はブランチの `docs/architecture/TANUKI_FCF_BASE_SWING_MARKS.md`）
+   - 日時: 2026-12-16（水）。12-14 の instance-gap-ttm-reach-1 の公開と 12-15 の手順65 の後
+   - 期限: 2026-12-18
+   - 確認の手順: ① ブランチを kaihatsu に rebase（出力の一覧 `output_inventory/tanuki_layer.*` は衝突したら `python scripts/inventory/build_output_inventory.py --layer tanuki` で作り直す）② `tools/sim` で前後の全銘柄の変化が0（時刻を除く）③ 印の一覧を作り直す（今のデータの1回目に付く銘柄・2026-09-01 からの再生）④ 公開の前に決める: 12-15 の DELL の動きは公開の時点で前回の値になっているため、1回目の実行では印が付かない（過去の分を入れてから公開するか）⑤ ゲート3種 → merge・push ⑥ 次の TANUKI VALUATION の後、latest.json の `fcf_swing` と stock.html の表示を確かめる
+
 29. **定義v2の後の段階（S3・S4）の12か月の並びの評価**（`[[STAGE-V2-ROLLOUT-1]]` ②、2026-11-06 記録開始 `common/stage_v2.py`）
    - 日時: 2027-11ごろ（並行計算の記録が12か月たまった後）
    - 期限: 2027-12-31
