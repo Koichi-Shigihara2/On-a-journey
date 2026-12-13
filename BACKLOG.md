@@ -2164,7 +2164,7 @@ Phase 2の説明も「取得時検証6項目の実装」から「複数ソース
 ---
 
 ### [FEAR-REGIME-CANDIDATE-SCREEN-1] F&Gが10未満でも候補が少ない。絶対的な割安さだけで判定するため、質の高い成長株はいつも割高と出る
-**状態（2026-12-12）: 確認待ち**（手順64 = 12-13・12-14 の Portfolio Snapshot Update の後。公開済み〔2026-12-11〕。前向きの評価は `judgments` がたまってから）
+**状態（2026-12-14）: 手順64 合格**（最初の週末は土曜の回〔12-13 05:18Z、run 49070930834〕で判定。`as_of` 2026-12-13・W50 の行・`state` は 12-11 の F&G 24.1 で局面なし・`check_fear_regime.py` 24/24。日曜 13:30Z の定時の回は確認の時点で起動していない）。残りは局面が出た日の確認と前向きの評価（`judgments` がたまってから）
 **型・処置:** 新機能
 **優先度:** 中
 **分類:** TANUKI SCORE / Market Pulseとの連携
@@ -2702,29 +2702,8 @@ Layer3の保持期間（[[LAYER3-RETENTION-PERIOD-1]]）・日足の履歴（[[M
 
 ---
 
-### [SEC-COVER-MULTI-CLASS-STALE-1] 種類株の銘柄の表紙の株数が止まる・取れない（SOUN ほか）
-**状態（2026-12-12）: 確認待ち**（公開済み〔`SEC-COVER-MULTI-CLASS-1-1`、2026-12-11〕。本番のワークフロー〔12-13 の SEC Data Update 以降〕で21銘柄の表紙の合計と ASTS・BROS の gap 表示を確かめてから完了へ移す。確認の手順番号はまだ無い）
-**型・処置:** 取り込みの取りこぼし
-**優先度:** 中（SOUN は保有。分母は加重平均なので理論株価は動かないが、表示 `outstanding_gap_pct` が −96.2% と誤る）
-**分類:** `common/shares_base.py`・表示（stock.html の希薄化・分母の欄）
-**登録日:** 2026-12-11
-**着手条件:** Koichi の判断（登録のみ。実装しない）
-
-#### 内容
-- 原因（読み取り、2026-12-11）: companyfacts の `dei:EntityCommonStockSharesOutstanding` は**次元つき（クラス A・B の別）の値を載せない**。SOUN は2022年以降の表紙がクラス A・B の2値なので companyfacts には SPAC 時代の次元なしの値 17,461,000（2021-07〜2022-03-09、5件）だけが残り、`shares_base.cover_series` がそれを「最新の表紙」に採る。`None`（種類株）の判定は同じ申告に複数の値がある時だけで、値が丸ごと無い場合は効かない。実際の表紙は 2026-11-05 に A 455,858,001＋B 32,535,408
-- `base_shares` は先に `cover_shares`・`outstanding_gap_pct` を埋めてから期末との距離（120日）を見るので、古い値でも gap が出る（補正は `cover_not_after_period_end` で止まるため**分母は動かない**）
-- 全銘柄の数え（active 86、手元の company_facts）: **止まっている3**（SOUN 2022-03-09・HEI 2015-12-15〔26,905,966〕・V 2010-01-27〔469,280,842〕）、**表紙がまったく無い18**（APP・ASTS・BSY・CRWV・DDOG・GOOGL・IOT・META・NET・PLTR・RBRK・S・ZETA・FRSH・TASK・BROS・DELL・FLYW。種類株）、正常 65。計21銘柄（約24%）で種類株の表紙が取れていない
-- 案: ①（小）`base_shares` で表紙の日付が期末から `COVER_MAX_DAYS` 以内でなければ `cover_shares`・`outstanding_gap_pct` を None にする（古い値を出さない。SOUN・HEI・V の誤表示が消える）。②（中）種類株の表紙は提出の instance（`*_htm.xml`）の `EntityCommonStockSharesOutstanding` を次元ごとに読み、クラスの合計を表紙とする（[[SEC-JOINT-FILING-PARENT-FACTS-1]] と同じ読み取り器）。クラスをどう数えるか（ASTS は分母が Class A だけ＝1株利益の定義、B・C は別の判断）は決めてから
-- 影響: ①は表示だけ。②は21銘柄の `shares_issued`（表紙の補正）が新しく動き得る＝**計算方法の変更の手順**（scope・前後の試算）が要る
-- 対処（2026-12-11）: ①は kaihatsu に反映済み。②は `common/sec_data/instance_reader.py`（instance から種類株の表紙をクラスごとに読み、合計を表紙の行にする）＋`shares_base.wd_covers_part_of_classes`（加重平均が一部のクラスだけに合う Up-C 型〔ASTS・BROS〕は gap を None にし理由 `wd_covers_part_of_classes` を表示。数字だけで判定）。method_change `SEC-COVER-MULTI-CLASS-1-1`（21銘柄）。ワークフロー確認後に完了へ移す。V は部品に株数が無く対象外のまま
-
-#### 規模の見込み
-①小・②中
-
----
-
 ### [UNIVERSE-TWO-TIER-1] 登録の範囲を2段に分ける（深く見る段＋広く浅く見る段）
-**状態（2026-12-12）: 確認待ち**（手順63 = 12-13 の Market Data Weekly の後。公開済み〔2026-12-11〕。合格したら残りの項目だけを残す）
+**状態（2026-12-14）: 手順63 合格**（定時は schedule の遅れで起動せず、手で実行〔run 49173978620〕。浅い段は ok 445・failed 0・`deep_unchanged: true`・849秒。深い段の除外 58）。残りは中型株の追加と、進捗の「残り」の項目
 **型・処置:** 設計の決定・新機能
 **優先度:** 中
 **分類:** 銘柄の範囲・共通の部品・全サブシステム
@@ -2743,7 +2722,7 @@ Layer3の保持期間（[[LAYER3-RETENTION-PERIOD-1]]）・日足の履歴（[[M
 
 #### 進捗（2026-12-11）
 - STEP 0（`docs/architecture/UNIVERSE_TWO_TIER_STEP0.md`）→ 決定（銘柄ごとのデータを残さない・まず S&P500・Weekly の後段・案A・検査3つ）→ 実装して S&P500 の456銘柄で公開（`src/universe/shallow_screen.py`・`docs/value-monitor/universe_screen/`・Market Data Weekly の後段に `continue-on-error`）。欠けた指標には理由（定義上・業種として対象外・取れない）を付け、一覧ページは条件で絞るとき「判定できない」の欄に分ける。FCF 利回りの欠けは cf_lines の追加取得で 64 銘柄中 30 が埋まる（+7分）
-- **残り**: 手順63（最初の定時の実行の確認）／中型株（MDY の397銘柄。S&P500 で役に立つと分かってから）／FEAR-REGIME の条件を浅い段の一覧の絞り込みとして出す（funda・IV は昇格後）／〈済〉CHAT_RULES に「浅い段にはバグ0を適用しない」を明記（2026-12-11）
+- **残り**: 中型株（MDY の397銘柄。S&P500 で役に立つと分かってから）／FEAR-REGIME の条件を浅い段の一覧の絞り込みとして出す（funda・IV は昇格後）／〈済〉CHAT_RULES に「浅い段にはバグ0を適用しない」を明記（2026-12-11）
 
 #### 投資判断への影響
 あり（候補の母集団が広がる）

@@ -38,25 +38,6 @@
 
 済んだ手順・日付つきの確認の記録は `docs/history/CLAUDE_CODE_START_HISTORY.md`。各項目は「日時｜期限｜確認の手順」。
 
-63. **浅い段（S&P500）の最初の定時の実行の確認**（`[[UNIVERSE-TWO-TIER-1]]`、2026-12-11 公開。`docs/architecture/UNIVERSE_TWO_TIER_STEP0.md`）
-   - 日時: 2026-12-13（日）の Market Data Weekly（13:20 UTC＝22:20 JST）の後（scheduleは遅れるので `gh run list --workflow "Market Data Weekly Update"` で先に確かめる）
-   - 期限: 2026-12-14
-   - 確認の手順: ① Weekly が success で、ステップ「Shallow screen」も success ② `docs/value-monitor/universe_screen/data/shallow_run.json` の `generated_at` がその日・`ok` が約456・`failed` が少数・**`deep_unchanged: true`**・`elapsed_sec` が約1,400（2,400以内）③ その bot の commit が、Weekly 本体の出力と浅い段の3ファイル（`config/universe_shallow.json`・`docs/value-monitor/universe_screen/data/` の2つ）以外の深い段の出力を変えていない ④ 一覧ページ（ナビ「浅い段（S&P500）」）が開き、欠けの理由と「判定できない」の欄が出る
-   - 中型株（MDY の397銘柄）は、S&P500 で役に立つと分かってから足す（先に足さない）。結果は BACKLOG の UNIVERSE-TWO-TIER-1 に書き、履歴へ移す
-
-64. **恐怖の局面のステップの最初の週末の実行の確認**（`[[FEAR-REGIME-CANDIDATE-SCREEN-1]]`、2026-12-11 公開。`docs/architecture/FEAR_REGIME_SCREEN_STEP0.md`）
-   - 日時: 手順63 と同じ日（2026-12-13〈日〉の Weekly の後）。12-12（土）・12-13（日）の Portfolio Snapshot Update（13:30 UTC の独立cron）の後。`gh run list --workflow "Portfolio Snapshot Update"` で先に確かめる
-   - 期限: 2026-12-14
-   - 確認の手順: ① 12-12・12-13 の Portfolio Snapshot Update が success で、ステップ「Fear regime candidates」も success ② `docs/value-monitor/universe_screen/data/fear_regime.json` の `generated_at`・`as_of` がその日 ③ `fear_regime_log.json` の `weeks` にその週（2026-W50）の行がある（局面でなければ `judgments` は増えない）④ 週末は新しい F&G が無いので `state.date` は金曜（12-11）のまま・`state.on` は金曜までの値（12-11 の 24.1 は25以下の1日目なので false）で正しい ⑤ 浅い段の一覧の「恐怖の局面」が開く（Playwright: `python browser_checks/check_fear_regime.py`）
-   - 平日の確認（局面が出た日に）: 起動は TANUKI VALUATION の完了＝Market Pulse の更新の後なので、`state.date` がその日の営業日になっていること
-   - 結果は BACKLOG の FEAR-REGIME-CANDIDATE-SCREEN-1 に書く。前向きの評価（30・60・90日後の S&P500 超過）は `judgments` がたまってから
-
-66. **種類株の表紙の株数（SEC-COVER-MULTI-CLASS-STALE-1）の本番の確認**（`[[SEC-COVER-MULTI-CLASS-STALE-1]]`、2026-12-11 公開、ID `SEC-COVER-MULTI-CLASS-1-1`・21銘柄）
-   - 日時: 2026-12-13（日）の SEC Data Update の後（手順63・64 と同じ日。`gh run list --workflow SEC_Data_Update.yml` で先に確かめる）
-   - 期限: 2026-12-14
-   - 確認の手順: ① `config/method_change.json` の `SEC-COVER-MULTI-CLASS-1-1` の scope の21銘柄（APP・ASTS・BROS・BSY・CRWV・DDOG・DELL・FLYW・FRSH・GOOGL・GTLB・HEI・IOT・META・NET・PLTR・RBRK・S・SOUN・TASK・ZETA。名前は scope から取る）の `components.shares_cover` の日付が最新の表紙の日付で、古い表紙（SOUN 2022-03-09 など）が出ていない ② Up-C 型の ASTS・BROS は `outstanding_gap_pct` が None で、理由 `wd_covers_part_of_classes` が表示される ③ 理論株価・判定の変化が scope（21銘柄）の外に出ていない
-   - 合格したら BACKLOG の SEC-COVER-MULTI-CLASS-STALE-1 を BACKLOG_DONE.md へ移し、履歴へ記録する
-
 67. **FCF の基準・成長の上限の印の公開**（`[[TANUKI-FCF-BASE-SWING-1]]`。ブランチ `fcf-base-swing-mark-1`〈`e3e1bb8627`〉。印の一覧はブランチの `docs/architecture/TANUKI_FCF_BASE_SWING_MARKS.md`）
    - 日時: 2026-12-14（月）。instance-gap-ttm-reach-1 の公開の中で行う。順は「instance-gap-ttm-reach-1 の merge → **このブランチを merge** → SEC Data Update を手で1回」
    - 期限: 2026-12-14

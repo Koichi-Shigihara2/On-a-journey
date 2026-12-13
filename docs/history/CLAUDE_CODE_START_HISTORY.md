@@ -3496,3 +3496,27 @@ Update workflows実装・本番消費者8ファイル中3/8切替完了〉へ既
    - 日時: 2026-12-07（月）06:30 JST ごろ（12-06〈日〉の SEC_Data_Update〔cron 19:30 UTC〕とその後の連鎖の後。手順56と同じ朝に確かめる）
    - 期限: 2026-12-16（台帳 `M:CEG` の review_by。12-07 に 12-09→12-16 へ延長。再確認は 12-13 の SEC_Data_Update の後。なお [M] は提出から30日〔12-09〕で CRITICAL＝🔴になる）
    - ⑫**CEG の9月期が Layer3 に入ったか（未反映。12-06 の SEC_Data_Update の取り込みで再確認）**〔**2026-12-11 の読み取り: これは SEC の遅れではない**。9月期の10-Q は form 10-Q・accn 0001868275-26-000119（11-09）の1本で、Constellation Energy Generation LLC（CIK 1168165）との合同の提出。SEC の companyfacts は**この accn の事実を子会社の CIK 1168165 の側にだけ載せ**、CEG（1868275）の側には 12-11 になっても入っていない（6月期は 1868275 側にある）。別の accn・10-Q/A は無い。12-13 の取り込みでも入らない見込み。1168165 を使う案は不採用。親会社の instance から取る案を BACKLOG `[[SEC-JOINT-FILING-PARENT-FACTS-1]]` に登録〕: 11-30 の時点で `_freshness.json` の CEG は `SEC_LAG`（case b、提出 0001868275-26-000119・11-09）、`quarterly_2026Q3.json` 無し、TANUKI の `fcf_ttm_end` 2026-06-30・`earnings_pending` あり〔理論株価 $28.06・割安度 −88.2%・funda 65・timing 40 のまま〕。**台帳 `M:CEG`（review_by 2026-12-09）は外さない**（12-09 で CRITICAL＝台帳があっても🔴）。入っていれば、`quarterly_2026Q3.json` ができ `CEG_ttm_series.json` の最新の `ttm_end` が 2026-09-30・`fcf_ttm_end`＝2026-09-30・`earnings_pending` が無いことを確かめ、**理論株価・判定の前後を書き**、台帳 `M:CEG` を外す。合格: 入っている・前後を記録・台帳から外した
+
+## 2026-12-14 済んだ手順（63・64・66）
+
+63. **浅い段（S&P500）の最初の定時の実行の確認**（`[[UNIVERSE-TWO-TIER-1]]`、2026-12-11 公開。`docs/architecture/UNIVERSE_TWO_TIER_STEP0.md`）
+   - 日時: 2026-12-13（日）の Market Data Weekly（13:20 UTC＝22:20 JST）の後（scheduleは遅れるので `gh run list --workflow "Market Data Weekly Update"` で先に確かめる）
+   - 期限: 2026-12-14
+   - 確認の手順: ① Weekly が success で、ステップ「Shallow screen」も success ② `docs/value-monitor/universe_screen/data/shallow_run.json` の `generated_at` がその日・`ok` が約456・`failed` が少数・**`deep_unchanged: true`**・`elapsed_sec` が約1,400（2,400以内）③ その bot の commit が、Weekly 本体の出力と浅い段の3ファイル（`config/universe_shallow.json`・`docs/value-monitor/universe_screen/data/` の2つ）以外の深い段の出力を変えていない ④ 一覧ページ（ナビ「浅い段（S&P500）」）が開き、欠けの理由と「判定できない」の欄が出る
+   - 中型株（MDY の397銘柄）は、S&P500 で役に立つと分かってから足す（先に足さない）。結果は BACKLOG の UNIVERSE-TWO-TIER-1 に書き、履歴へ移す
+   - 結果: 合格（2026-12-14）。定時は schedule の遅れで起動せず、手で実行（07:31 JST、SEC Data Update 49172983196 → Market Data Weekly 49173978620）。①success ②`ok` 445・`failed` 0・`deep_unchanged: true`・849秒（深い段の除外58で対象445） ③bot の commit `59d9ed7b43` は Weekly 本体の出力と浅い段の3ファイルだけ ④本番のページ 200・ナビに項目・欠けの理由の件数と「判定できない」の欄を確認
+
+64. **恐怖の局面のステップの最初の週末の実行の確認**（`[[FEAR-REGIME-CANDIDATE-SCREEN-1]]`、2026-12-11 公開。`docs/architecture/FEAR_REGIME_SCREEN_STEP0.md`）
+   - 日時: 手順63 と同じ日（2026-12-13〈日〉の Weekly の後）。12-12（土）・12-13（日）の Portfolio Snapshot Update（13:30 UTC の独立cron）の後。`gh run list --workflow "Portfolio Snapshot Update"` で先に確かめる
+   - 期限: 2026-12-14
+   - 確認の手順: ① 12-12・12-13 の Portfolio Snapshot Update が success で、ステップ「Fear regime candidates」も success ② `docs/value-monitor/universe_screen/data/fear_regime.json` の `generated_at`・`as_of` がその日 ③ `fear_regime_log.json` の `weeks` にその週（2026-W50）の行がある（局面でなければ `judgments` は増えない）④ 週末は新しい F&G が無いので `state.date` は金曜（12-11）のまま・`state.on` は金曜までの値（12-11 の 24.1 は25以下の1日目なので false）で正しい ⑤ 浅い段の一覧の「恐怖の局面」が開く（Playwright: `python browser_checks/check_fear_regime.py`）
+   - 平日の確認（局面が出た日に）: 起動は TANUKI VALUATION の完了＝Market Pulse の更新の後なので、`state.date` がその日の営業日になっていること
+   - 結果は BACKLOG の FEAR-REGIME-CANDIDATE-SCREEN-1 に書く。前向きの評価（30・60・90日後の S&P500 超過）は `judgments` がたまってから
+   - 結果: 合格（2026-12-14）。日曜 13:30Z の定時の回は起動せず、土曜の回（12-13 05:18Z、run 49070930834）で判定。①success ②`as_of` 2026-12-13 ③W50 の行・`judgments` 0 ④`state.date` 12-11・`on` false（F&G 24.1） ⑤`check_fear_regime.py` 24/24
+
+66. **種類株の表紙の株数（SEC-COVER-MULTI-CLASS-STALE-1）の本番の確認**（`[[SEC-COVER-MULTI-CLASS-STALE-1]]`、2026-12-11 公開、ID `SEC-COVER-MULTI-CLASS-1-1`・21銘柄）
+   - 日時: 2026-12-13（日）の SEC Data Update の後（手順63・64 と同じ日。`gh run list --workflow SEC_Data_Update.yml` で先に確かめる）
+   - 期限: 2026-12-14
+   - 確認の手順: ① `config/method_change.json` の `SEC-COVER-MULTI-CLASS-1-1` の scope の21銘柄（APP・ASTS・BROS・BSY・CRWV・DDOG・DELL・FLYW・FRSH・GOOGL・GTLB・HEI・IOT・META・NET・PLTR・RBRK・S・SOUN・TASK・ZETA。名前は scope から取る）の `components.shares_cover` の日付が最新の表紙の日付で、古い表紙（SOUN 2022-03-09 など）が出ていない ② Up-C 型の ASTS・BROS は `outstanding_gap_pct` が None で、理由 `wd_covers_part_of_classes` が表示される ③ 理論株価・判定の変化が scope（21銘柄）の外に出ていない
+   - 合格したら BACKLOG の SEC-COVER-MULTI-CLASS-STALE-1 を BACKLOG_DONE.md へ移し、履歴へ記録する
+   - 結果: 合格（2026-12-14）。①19銘柄の表紙の日付は 2026-08-25〜11-27（SOUN 11-05） ②ASTS・BROS は `outstanding_gap_pct` None・`wd_covers_part_of_classes` ③理論株価・判定の変化は全101銘柄で0。DELL・IOT は `cover_not_after_period_end` で手順65へ
