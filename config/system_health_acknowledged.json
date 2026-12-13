@@ -12,6 +12,12 @@
       "acknowledged_date": "2026-12-12",
       "review_by": "2027-01-12",
       "comment": "見出しの取得（Market_Pulse_Headlines.yml）は cron が1日4回の設定だが、GitHub 側で scheduled の実行が抜けて1日1〜2回になり、最後の取得が12時間を超える（12-11: 12-10 23:32 UTC の次が 12-11 15:48 UTC、System Health の時点で12.7時間前）。2026-12-03 の決定（GitHub 側で cron が抜けるのは正しい警告。直さない）に従い、待つ。24時間超の 🔴 は台帳があっても🔴のまま。期限（2027-01-12）で取得の間隔の実測を見直す"
+    },
+    {
+      "key": "F",
+      "acknowledged_date": "2026-12-13",
+      "review_by": "2026-12-15",
+      "comment": "AVGO・ONDS は 12-11 に TAIL へ追加したばかりで ctrl が未作成。TANUKI_TAIL_SEC_Ctrl（月曜 01:00 UTC）で作られるのを待つ"
     }
   ]
 }
