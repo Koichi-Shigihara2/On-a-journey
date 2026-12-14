@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       series_ids:
-        description: 'Target FRED series IDs (comma-separated, blank for full 25-series set)'
+        description: 'Target FRED series IDs (comma-separated, blank for every series in series_meta.json)'
         required: false
         default: ''
 
@@ -65,6 +65,20 @@ jobs:
             echo "No changes to commit"
           else
             git commit -m "Update Macro Data - $(date +'%Y-%m-%d')"
+            bash .github/scripts/push_with_retry.sh kaihatsu
+          fi
+
+      # 金利画面（[[RATE-TURN-SCREEN-1]]）。系列の commit の後に置く（計算が失敗しても系列は保存され、失敗はジョブの失敗として見える）
+      - name: Build rates page data
+        run: python src/market/rates/rate_turn.py
+
+      - name: Commit and push rates page data
+        run: |
+          git add docs/market-monitor/rates/data/
+          if git diff --staged --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "Update Rates Page Data - $(date +'%Y-%m-%d')"
             bash .github/scripts/push_with_retry.sh kaihatsu
           fi
 

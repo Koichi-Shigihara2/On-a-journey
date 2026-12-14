@@ -190,6 +190,7 @@ AutoTrade運用実体・OpenD前提を追記、report.txt統合レポートの�
 | STONKS SILO | 赤字企業の投資適合性評価（詳細は下記セクション参照。コードは`src/value/stonks_silo/`、2026-10-21に`discover/stonks-silo/src/`から移した） | docs/value-monitor/stonks-silo/ |
 | EPS ANALYZER | GAAP/Non-GAAP乖離・割安発掘 | docs/value-monitor/adjusted_eps_analyzer/（管理のページadmin.htmlは2026-10-21に削除。操作はCLAUDE_CODE_START.md「管理の操作の手順」） |
 | MACRO PULSE | マクロ環境・景気後退リスク | docs/market-monitor/macro-pulse/ |
+| 金利（利上げ・利下げの転換） | 物価・雇用の動き・市場の予想・当局の見通しの3計器から転換の近さの段階を出す（日付の予測はしない）。`src/market/rates/rate_turn.py` が `common/macro_data/series/`（FRED）・`common/macro_data/fomc_calendar_cache.json`・`config/fomc_stance_ledger.json`（手書きの台帳）を読む。Macro_Data_Update が系列の取得の後に動かす。[[RATE-TURN-SCREEN-1]] | docs/market-monitor/rates/ |
 | Market Pulse | 市場センチメント・資金フロー | docs/market-monitor/market-pulse/ |
 | PORTFOLIO | 保有ポートフォリオ管理 | docs/portfolio/ |
 | AutoTrade | F&G×TQQQ自動売買（2026-10-26に停止。タスクスケジューラの3タスクを無効にした） | C:\Users\shigi\AutoTrade\fg_level2\（リポジトリ外。ファイルは残している。下記「AutoTrade/OpenD運用前提」参照） |

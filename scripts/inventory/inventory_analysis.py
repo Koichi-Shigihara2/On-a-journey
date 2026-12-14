@@ -30,7 +30,8 @@ def set_layer(name: str) -> None:
 # 段階のフォルダの外にあるが、その段階の書き込みを担う共通の部品（段階のフォルダの tuple → ファイル）。
 # JSONの書き込みの1か所 common/json_io.py（[[DUPLICATE-RULES-ZERO-EPIC-1]] 規則10）は、市場データ層・マクロデータ層の fetcher の書き込みの実体。
 # 部品を呼ぶ所は、その段階のファイルだけを書き手にする（別の段階の呼び出しを混ぜない）
-LAYER_EXTRA_FILES = {("common/market_data",): ("common/json_io.py",), ("common/macro_data",): ("common/json_io.py",)}
+LAYER_EXTRA_FILES = {("common/market_data",): ("common/json_io.py",), ("common/macro_data",): ("common/json_io.py",),
+                     ("src/market/rates",): ("common/json_io.py",)}
 _ALL_EXTRA_FILES = {f for fs in LAYER_EXTRA_FILES.values() for f in fs}
 
 

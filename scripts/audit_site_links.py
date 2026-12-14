@@ -31,7 +31,9 @@ DOCS = os.path.join(REPO, "docs")
 BASE = "/On-a-journey"
 
 # 意図的にどこからもリンクしないページ（docs/ からの相対パス → 理由）。今は無し
-ORPHAN_ALLOWED: Dict[str, str] = {}
+ORPHAN_ALLOWED: Dict[str, str] = {
+    "market-monitor/rates/index.html": "金利画面。ナビ・HOME へのリンクは UI の共通化のときに足す（[[RATE-TURN-SCREEN-1]]）。足したらこの行を消す",
+}
 
 _ATTR_RE = re.compile(r"""\b(?:href|src)\s*=\s*(["'])(.*?)\1""", re.S)
 _JS_BASE_RE = re.compile(r"""\bBASE\s*\+\s*'([^']*)'""")

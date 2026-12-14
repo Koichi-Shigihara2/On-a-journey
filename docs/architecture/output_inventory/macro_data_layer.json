@@ -26,7 +26,7 @@
     },
     {
      "key": "meetings",
-     "reader_files": 2
+     "reader_files": 3
     },
     {
      "key": "statements",
@@ -110,6 +110,22 @@
      "file": "src/market/macro_pulse/05_main.py",
      "line": 1302,
      "func": "update_fed_context",
+     "how": "保存済みファイル",
+     "via": "common/macro_data/fomc_calendar.py::load_cache",
+     "type": "Python"
+    },
+    {
+     "file": "src/market/rates/rate_turn.py",
+     "line": 361,
+     "func": "main",
+     "how": "保存済みファイル",
+     "via": "common/macro_data/fomc_calendar.py::load_cache",
+     "type": "Python"
+    },
+    {
+     "file": "src/market/rates/rate_turn.py",
+     "line": 368,
+     "func": "<module>",
      "how": "保存済みファイル",
      "via": "common/macro_data/fomc_calendar.py::load_cache",
      "type": "Python"
@@ -231,7 +247,7 @@
    "decision_effect": [
     "MACRO PULSE（景気後退リスクの点数・局面）"
    ],
-   "reader_count": 3,
+   "reader_count": 4,
    "reader_count_test": 2,
    "reader_count_compute": 0,
    "group": "2件以上",
@@ -268,6 +284,18 @@
      "reader_files": 1
     },
     {
+     "key": "CPIAUCSL",
+     "reader_files": 0
+    },
+    {
+     "key": "CPILFESL",
+     "reader_files": 0
+    },
+    {
+     "key": "DFEDTAR",
+     "reader_files": 0
+    },
+    {
      "key": "DFEDTARL",
      "reader_files": 1
     },
@@ -280,12 +308,24 @@
      "reader_files": 1
     },
     {
+     "key": "DGS2",
+     "reader_files": 0
+    },
+    {
      "key": "DGS3MO",
      "reader_files": 1
     },
     {
      "key": "FEDFUNDS",
      "reader_files": 1
+    },
+    {
+     "key": "FEDTARMD",
+     "reader_files": 0
+    },
+    {
+     "key": "FEDTARMDLR",
+     "reader_files": 0
     },
     {
      "key": "FTSD",
@@ -296,8 +336,16 @@
      "reader_files": 1
     },
     {
+     "key": "GS2",
+     "reader_files": 0
+    },
+    {
      "key": "IC4WSA",
      "reader_files": 1
+    },
+    {
+     "key": "JCXFEMD",
+     "reader_files": 0
     },
     {
      "key": "M2SL",
@@ -308,8 +356,20 @@
      "reader_files": 1
     },
     {
+     "key": "NROU",
+     "reader_files": 0
+    },
+    {
      "key": "PAYEMS",
      "reader_files": 1
+    },
+    {
+     "key": "PCECTPIMD",
+     "reader_files": 0
+    },
+    {
+     "key": "PCEPILFE",
+     "reader_files": 0
     },
     {
      "key": "PERMIT",
@@ -338,6 +398,18 @@
     {
      "key": "UMCSENT",
      "reader_files": 1
+    },
+    {
+     "key": "UNRATE",
+     "reader_files": 0
+    },
+    {
+     "key": "UNRATEMD",
+     "reader_files": 0
+    },
+    {
+     "key": "UNRATEMDLR",
+     "reader_files": 0
     },
     {
      "key": "VIXCLS",
@@ -490,8 +562,8 @@
    "launched_by": [
     ".github/workflows/Macro_Data_Update.yml"
    ],
-   "files_tracked": 26,
-   "top_keys_sampled_files": 26,
+   "files_tracked": 40,
+   "top_keys_sampled_files": 40,
    "top_keys": [
     {
      "key": "records",
@@ -505,7 +577,7 @@
    "readers": [
     {
      "file": ".github/workflows/Macro_Data_Update.yml",
-     "line": 75,
+     "line": 89,
      "func": "",
      "how": "保存済みファイル",
      "via": "grep",
@@ -936,6 +1008,22 @@
      "type": "Python"
     },
     {
+     "file": "src/market/rates/rate_turn.py",
+     "line": 355,
+     "func": "main",
+     "how": "保存済みファイル",
+     "via": "common/macro_data/reader.py::_load_series_payload",
+     "type": "Python"
+    },
+    {
+     "file": "src/market/rates/rate_turn.py",
+     "line": 368,
+     "func": "<module>",
+     "how": "保存済みファイル",
+     "via": "common/macro_data/reader.py::_load_series_payload",
+     "type": "Python"
+    },
+    {
      "file": "tests/test_check_macro_pulse_reference.py",
      "line": 62,
      "func": "test_store_is_read_at_csv_write_time_not_latest",
@@ -1198,6 +1286,14 @@
      "how": "保存済みファイル",
      "via": "common/macro_data/reader.py::_load_series_payload",
      "type": "テスト"
+    },
+    {
+     "file": "tests/test_rate_turn.py",
+     "line": 142,
+     "func": "stored",
+     "how": "保存済みファイル",
+     "via": "common/macro_data/reader.py::_load_series_payload",
+     "type": "テスト"
     }
    ],
    "readers_compute": [],
@@ -1223,11 +1319,11 @@
    "decision_effect": [
     "MACRO PULSE（景気後退リスクの点数・局面）"
    ],
-   "reader_count": 8,
-   "reader_count_test": 4,
+   "reader_count": 9,
+   "reader_count_test": 5,
    "reader_count_compute": 0,
    "group": "2件以上",
-   "note": "FREDの系列ごとの観測値（records）。Macro_Data_Update（毎日10:00 UTC、直近400日）が取り直す。MACRO PULSE（05_main.py）・Market Pulse（collect_and_send.py）が reader.py 経由で読む",
+   "note": "FREDの系列ごとの観測値（records）。Macro_Data_Update（毎日10:00 UTC、直近400日）が取り直す。MACRO PULSE（05_main.py）・Market Pulse（collect_and_send.py）・金利画面（rate_turn.py）が reader.py 経由で読む",
    "decision": "残す（2026-10-23）"
   },
   {
@@ -1249,6 +1345,18 @@
      "reader_files": 2
     },
     {
+     "key": "CPIAUCSL",
+     "reader_files": 0
+    },
+    {
+     "key": "CPILFESL",
+     "reader_files": 0
+    },
+    {
+     "key": "DFEDTAR",
+     "reader_files": 0
+    },
+    {
      "key": "DFEDTARL",
      "reader_files": 1
     },
@@ -1261,6 +1369,10 @@
      "reader_files": 1
     },
     {
+     "key": "DGS2",
+     "reader_files": 0
+    },
+    {
      "key": "DGS3MO",
      "reader_files": 1
     },
@@ -1269,12 +1381,28 @@
      "reader_files": 1
     },
     {
+     "key": "FEDTARMD",
+     "reader_files": 0
+    },
+    {
+     "key": "FEDTARMDLR",
+     "reader_files": 0
+    },
+    {
      "key": "GACDFSA066MSFRBPHI",
      "reader_files": 1
     },
     {
+     "key": "GS2",
+     "reader_files": 0
+    },
+    {
      "key": "IC4WSA",
      "reader_files": 2
+    },
+    {
+     "key": "JCXFEMD",
+     "reader_files": 0
     },
     {
      "key": "M2SL",
@@ -1285,8 +1413,20 @@
      "reader_files": 1
     },
     {
+     "key": "NROU",
+     "reader_files": 0
+    },
+    {
      "key": "PAYEMS",
      "reader_files": 2
+    },
+    {
+     "key": "PCECTPIMD",
+     "reader_files": 0
+    },
+    {
+     "key": "PCEPILFE",
+     "reader_files": 0
     },
     {
      "key": "PERMIT",
@@ -1315,6 +1455,18 @@
     {
      "key": "UMCSENT",
      "reader_files": 2
+    },
+    {
+     "key": "UNRATE",
+     "reader_files": 0
+    },
+    {
+     "key": "UNRATEMD",
+     "reader_files": 0
+    },
+    {
+     "key": "UNRATEMDLR",
+     "reader_files": 0
     },
     {
      "key": "VIXCLS",
@@ -1603,12 +1755,12 @@
    "sites": [
     {
      "file": "common/sec_data/q4_implied.py",
-     "line": 191,
+     "line": 214,
      "text": "q4_val = fy_val - sum(q[\"val\"] or 0 for q in quarters)"
     },
     {
      "file": "common/sec_data/q4_implied.py",
-     "line": 217,
+     "line": 240,
      "text": "def build_q4_implied_entries("
     }
    ],
@@ -1663,34 +1815,46 @@
    "id": "ttm_sum",
    "name": "TTM（直近4四半期の合計）の作り方",
    "patterns": [
-    "def\\s+_?\\w*(calc|calculate|compute|build)_ttm\\w*\\s*\\(",
+    "def\\s+_?\\w*(calc|calculate|compute)_ttm\\w*\\s*\\(",
     "rolling\\(\\s*4\\s*\\)\\.sum\\(",
-    "function\\s+\\w*(ttm|Ttm|TTM)\\w*\\s*\\("
+    "function\\s+\\w*(ttm|Ttm|TTM)\\w*\\s*\\(",
+    "\\[\\s*[A-Za-z_]\\w*\\s*-\\s*3\\s*:\\s*[A-Za-z_]\\w*\\s*\\+\\s*1\\s*\\]"
    ],
    "sites": [
     {
      "file": "common/sec_data/ttm_calculator.py",
-     "line": 242,
-     "text": "def calc_ttm_series("
-    },
-    {
-     "file": "src/value/adjusted_eps_analyzer/pipeline.py",
-     "line": 402,
-     "text": "def calculate_ttm(quarterly_results: List[Dict], end_idx: int) -> Optional[Dict]:"
-    },
-    {
-     "file": "src/value/hypecore/hypecore.py",
      "line": 293,
-     "text": "rev_ttm       = rev.rolling(4).sum()"
+     "text": "def calc_ttm_series("
     }
    ],
    "files": [
-    "common/sec_data/ttm_calculator.py",
-    "src/value/adjusted_eps_analyzer/pipeline.py",
-    "src/value/hypecore/hypecore.py"
+    "common/sec_data/ttm_calculator.py"
    ],
    "in_layer": false,
-   "duplicated": true
+   "duplicated": false
+  },
+  {
+   "id": "prior_year_position",
+   "name": "前年同期の探し方（期末の差で探す。行の位置で4つ前を取らない）",
+   "patterns": [
+    "\\.shift\\(\\s*4\\s*\\)",
+    "pct_change\\(\\s*4\\s*\\)",
+    "\\[\\s*[A-Za-z_]\\w*\\s*-\\s*4\\s*\\]",
+    "_quarters\\[\\s*4\\s*\\]",
+    "def\\s+prior_year_by_end\\s*\\("
+   ],
+   "sites": [
+    {
+     "file": "common/sec_data/utils.py",
+     "line": 85,
+     "text": "def prior_year_by_end(values: Dict[str, Any]) -> Dict[str, Any]:"
+    }
+   ],
+   "files": [
+    "common/sec_data/utils.py"
+   ],
+   "in_layer": false,
+   "duplicated": false
   },
   {
    "id": "quarter_label",
@@ -1702,7 +1866,7 @@
    "sites": [
     {
      "file": "common/sec_data/utils.py",
-     "line": 454,
+     "line": 474,
      "text": "def quarter_label(period_end: str, strict: bool = False) -> str:"
     }
    ],
@@ -1722,22 +1886,22 @@
    "sites": [
     {
      "file": "src/value/tanuki_valuation/pipeline.py",
-     "line": 925,
+     "line": 943,
      "text": "if upside is not None and upside < UPSIDE_GATES[\"trim_premium\"] and stage is not None and stage >= 3:"
     },
     {
      "file": "src/value/tanuki_valuation/pipeline.py",
-     "line": 945,
+     "line": 963,
      "text": "elif upside is not None and upside > UPSIDE_GATES[\"buy_min\"] and timing >= 50:"
     },
     {
      "file": "src/value/tanuki_valuation/pipeline.py",
-     "line": 1876,
+     "line": 1909,
      "text": "L.append(\"WATCH: Funda>=50 AND upside>=0% (not BUY)\")"
     },
     {
      "file": "src/value/tanuki_valuation/pipeline.py",
-     "line": 2053,
+     "line": 2086,
      "text": "if upside is not None and upside <= UPSIDE_GATES[\"reverse_dcf_premium\"] and current_price > 0 and base_iv > 0:"
     }
    ],
@@ -1764,13 +1928,19 @@
      "file": "src/value/tanuki_valuation/calculator/segment_growth_xbrl.py",
      "line": 123,
      "text": "_GROWTH_CAP = 0.50"
+    },
+    {
+     "file": "src/value/tanuki_valuation/fcf_swing.py",
+     "line": 18,
+     "text": "CAGR_MAX_SWING = 0.20    # CAGR_max が前回から何ポイント以上動いたら印（±）"
     }
    ],
    "files": [
-    "src/value/tanuki_valuation/calculator/segment_growth_xbrl.py"
+    "src/value/tanuki_valuation/calculator/segment_growth_xbrl.py",
+    "src/value/tanuki_valuation/fcf_swing.py"
    ],
    "in_layer": false,
-   "duplicated": false
+   "duplicated": true
   },
   {
    "id": "wacc_beta",
@@ -1854,7 +2024,7 @@
    "sites": [
     {
      "file": "src/value/tanuki_valuation/pipeline.py",
-     "line": 192,
+     "line": 193,
      "text": "def select_max_eps_shares(eps_ttm: dict | None, ttm_end: str | None, diluted_shares) -> tuple:"
     }
    ],
@@ -1982,7 +2152,8 @@
    "lines": 27,
    "workflows": [],
    "code": [
-    "src/market/macro_pulse/05_main.py"
+    "src/market/macro_pulse/05_main.py",
+    "src/market/rates/rate_turn.py"
    ],
    "same_dir": [
     "common/health_history.py",
@@ -2035,7 +2206,8 @@
    "workflows": [],
    "code": [
     "common/system_health.py",
-    "src/market/macro_pulse/05_main.py"
+    "src/market/macro_pulse/05_main.py",
+    "src/market/rates/rate_turn.py"
    ],
    "same_dir": [],
    "tests": [
@@ -2052,13 +2224,15 @@
    "code": [
     "browser_checks/market_pulse_elements.py",
     "src/market/macro_pulse/05_main.py",
-    "src/market/market_pulse/collect_and_send.py"
+    "src/market/market_pulse/collect_and_send.py",
+    "src/market/rates/rate_turn.py"
    ],
    "same_dir": [
     "common/macro_data/__init__.py"
    ],
    "tests": [
     "tests/test_macro_data_reader.py",
+    "tests/test_rate_turn.py",
     "tests/test_reference_check.py"
    ]
   }
@@ -2083,11 +2257,11 @@
    "sites": [
     {
      "file": "src/value/hypecore/hypecore.py",
-     "line": 1074
+     "line": 1090
     },
     {
      "file": "src/value/hypecore/hypecore.py",
-     "line": 1119
+     "line": 1135
     }
    ]
   },
@@ -2142,9 +2316,9 @@
   {
    "workflow": ".github/workflows/Macro_Data_Update.yml",
    "lines": [
-    73,
-    74,
-    76
+    87,
+    88,
+    90
    ],
    "keys": []
   }
@@ -2159,7 +2333,7 @@
     "note": "残す（記録）: 作り直せない。値の出所（取得した系列。BAMLH0A0HYM2 の古い6,947件は 05_events.csv から移した印 migrated_from）"
    }
   ],
-  "written_key_count": 44,
+  "written_key_count": 58,
   "stale_keys": []
  }
 }

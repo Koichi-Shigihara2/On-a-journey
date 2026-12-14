@@ -1,0 +1,21 @@
+{
+  "_about": "FOMC の会合ごとに、声明・会見から読んだ当局の姿勢と条件を手で書く台帳。金利画面（docs/market-monitor/rates/）の④が読む。書き手はコードに無い。",
+  "_how_to": {
+    "status": "draft=未記入のひな形（画面は「まだ書いていない」と出す）／done=記入済み",
+    "stance": "姿勢を一言で。例: 利上げ姿勢",
+    "summary": "声明・会見の要点を1〜2文で",
+    "conditions": "条件の配列。例: {\"indicator\": \"unemployment\", \"op\": \"<=\", \"threshold\": 4.2, \"meaning\": \"4.2%以下が続く間は利上げ姿勢\", \"source\": \"会見\"}",
+    "indicator": "unemployment（失業率・単月）／core_pce_yoy／cpi_yoy／core_cpi_yoy（前年比 %）",
+    "op": "<= ／ < ／ >= ／ >"
+  },
+  "entries": [
+    {
+      "meeting": "2026-12-09",
+      "status": "draft",
+      "statement_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+      "stance": null,
+      "summary": null,
+      "conditions": []
+    }
+  ]
+}

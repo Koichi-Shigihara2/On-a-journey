@@ -751,7 +751,7 @@ _MACRO_DATA.update(
     ANNOTATIONS={
         "common/macro_data/series/{series_id}.json":
             "FREDの系列ごとの観測値（records）。Macro_Data_Update（毎日10:00 UTC、直近400日）が取り直す。"
-            "MACRO PULSE（05_main.py）・Market Pulse（collect_and_send.py）が reader.py 経由で読む",
+            "MACRO PULSE（05_main.py）・Market Pulse（collect_and_send.py）・金利画面（rate_turn.py）が reader.py 経由で読む",
         "common/macro_data/macro_data_violations_log.json":
             "系列ごとの保存前の検証の結果（警告と取得の成否 fetch_status）。System Health の [L]（check_l_macro_data）が取得の失敗を見るのに読む",
         "common/macro_data/series_meta.json":
@@ -1021,10 +1021,45 @@ _COMMON.update(
         {"part": "common/method_change.py", "kind": "functions", "what": "計算方法の変更の印（method_change.json の scope と各出力の method_change_applied）。ファイルは config/method_change.json（人の入力）"},
     ],
 )
+# ---- 金利画面（2026-12-14、[[RATE-TURN-SCREEN-1]]）。src/market/rates と docs/market-monitor/rates
+_RATES = dict(_SEC)
+_RATES.update(
+    LAYER="src/market/rates",
+    LAYER_DIRS=("src/market/rates",), IO_HELPER_BY_CALLER=True,
+    OUT_JSON=f"{OUT_DIR}/rates_layer.json", OUT_MD=f"{OUT_DIR}/rates_layer.md",
+    DECISION_PREFIXES=DECISION_PREFIXES + [("docs/market-monitor/rates/index.html", "金利画面")],
+    NON_PRODUCTION_DIRS=[],
+    NON_PRODUCTION_FILES=[],
+    ANNOTATIONS={
+        "docs/market-monitor/rates/data/rate_turn.json":
+            "金利画面のデータ（判断月の値・3計器の点灯と段階・SEP の中央値・声明の台帳と最新値の距離・道筋と履歴・過去の転換での成績）。"
+            "Macro_Data_Update が系列の取得の後に rate_turn.py で毎日作り直す。FRED は呼ばず、保存した系列だけから作る",
+    },
+    DECISION_DEFAULT="残す（2026-12-14）",
+    DECISIONS={},
+    DELETED=[],
+    DECISION_NOTE="金利画面の新設（2026-12-14、[[RATE-TURN-SCREEN-1]]）で足した段階",
+    OUTSIDE_HINT="rates", OUTSIDE_PREFIXES=("docs/market-monitor/rates/", "src/market/rates/"),
+    READ_PREFIXES=("docs/market-monitor/rates", "src/market/rates"),
+    READ_HINT="rates", NAME_SHORT="金利画面",
+    KNOWN_DUPLICATE_RULES=[],
+    TITLE="金利画面（src/market/rates・docs/market-monitor/rates）の出力の一覧",
+    SCREEN_PAGES=("docs/market-monitor/rates",),
+    SCREEN_SECTION_DECISIONS=[],
+    UNREAD_KEY_NOTES={
+        **{k: "残す（動的な読み）: evaluate_ledger が、台帳（config/fomc_stance_ledger.json）の条件の indicator の名前で選んで読む" for k in ("cpi_yoy", "core_cpi_yoy")},
+        **{k: "残す（動的な読み）: 金利画面の renderBacktest が S[k] の形（キーを変数で渡す）で読む" for k in ("none", "one")},
+        "side": "残す（確認用）: 物価と雇用の動きの判定の言葉だけの部分。tests/test_rate_turn.py（テスト）が読む。画面は text を読む",
+    },
+    RULES=_TANUKI["RULES"],
+    HTML_COPIES=[],
+    PAGE_CHECKS=[],
+    SECTION_DECISIONS={},
+)
 LAYERS: Dict[str, dict] = {"sec": _SEC, "tanuki": _TANUKI, "hypecore": _HYPECORE, "eps": _EPS, "stonks": _STONKS, "market_data": _MARKET,
                            "tail": _TAIL, "portfolio": _PORTFOLIO, "macro_data": _MACRO_DATA, "macro_pulse": _MACRO_PULSE,
-                           "market_pulse": _MARKET_PULSE, "common": _COMMON}
+                           "market_pulse": _MARKET_PULSE, "rates": _RATES, "common": _COMMON}
 
 
 # CHECK-INV を当てる段階（段階3が済んだもの）。どの段階も同じ設定なので、呼び出しの索引は1回だけ作る
-CHECK_LAYERS = ("sec", "tanuki", "hypecore", "eps", "stonks", "market_data", "macro_data", "macro_pulse", "tail", "market_pulse", "portfolio", "common")
+CHECK_LAYERS = ("sec", "tanuki", "hypecore", "eps", "stonks", "rates", "market_data", "macro_data", "macro_pulse", "tail", "market_pulse", "portfolio", "common")

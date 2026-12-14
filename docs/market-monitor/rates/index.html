@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <title>金利 — 利上げ・利下げの転換</title>
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="/On-a-journey/favicon.ico">
+  <link rel="stylesheet" href="../../common/site-theme.css">
+  <style>
+    :root{--s1:#3987e5;--s2:#d95926;--s3:#199e70;--c:var(--mut)}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{min-height:100vh;overflow-x:hidden;line-height:1.7}
+    .shell{max-width:980px;margin:0 auto;padding:0 20px 48px}
+    header{border-bottom:1px solid var(--bdr);padding:16px 0;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+    .asof{font-size:12px;color:var(--mut);margin-bottom:12px}
+    .warn{color:var(--amb)}
+    details.about,.card{border:1px solid var(--bdr);background:var(--sur);margin-bottom:14px}
+    details.about>summary{cursor:pointer;padding:10px 16px;font-weight:600;font-size:14px}
+    details.about dl{padding:0 16px 14px;display:grid;grid-template-columns:110px 1fr;gap:8px 14px;font-size:13px}
+    details.about dt{color:var(--mut)}
+    .good{--c:var(--grn)} .mid{--c:var(--amb)} .bad{--c:var(--red)} .na{--c:var(--mut)}
+    .verdict{border:1px solid var(--bdr);border-left:4px solid var(--c);background:var(--sur);padding:16px 20px;margin-bottom:22px}
+    .verdict h1{font-size:21px;line-height:1.45;font-weight:700;margin-bottom:4px}
+    .verdict p{font-size:14px}
+    .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+    .chip{border:1px solid var(--bdr);background:var(--sur2);padding:5px 12px;font-size:12px;color:var(--mut)}
+    .chip b{color:var(--txt);font-size:14px;margin-left:6px}
+    .pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;border:1px solid var(--c);padding:1px 9px;border-radius:10px;white-space:nowrap}
+    .pill::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--c)}
+    .card{padding:16px 20px}
+    .card h2{font-size:16px;margin-bottom:2px}
+    .card h2 span{color:var(--acc);margin-right:6px}
+    .card h3{font-size:13px;margin:16px 0 6px}
+    .lead{font-size:13px;color:var(--mut);margin-bottom:10px}
+    .chart{width:100%}
+    .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+    .tile{border:1px solid var(--bdr);background:var(--sur2);padding:10px 14px}
+    .tile .k{font-size:12px;color:var(--mut)} .tile .v{font-size:22px;font-weight:700;line-height:1.4} .tile .n{font-size:12px;color:var(--mut)}
+    .scroll{overflow-x:auto}
+    table{border-collapse:collapse;width:100%;font-size:13px}
+    th,td{padding:6px 10px;border-bottom:1px solid var(--bdr);text-align:right;white-space:nowrap}
+    th:first-child,td:first-child{text-align:left}
+    th{color:var(--mut);font-weight:500;font-size:12px}
+    td.l,th.l{text-align:left;white-space:normal}
+    .btns{display:flex;gap:6px;margin-bottom:8px}
+    .btns button{font:inherit;font-size:12px;padding:3px 12px;border:1px solid var(--bdr);background:var(--sur2);color:var(--mut);cursor:pointer}
+    .btns button[aria-pressed=true]{color:var(--txt);border-color:var(--acc)}
+    .gauge{padding:10px 0;border-bottom:1px solid var(--bdr)}
+    .gauge .top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px}
+    .track{position:relative;height:10px;background:var(--sur2);border:1px solid var(--bdr);margin:8px 0 4px}
+    .zone{position:absolute;top:0;bottom:0;background:color-mix(in oklab,var(--amb) 30%,transparent)}
+    .zero{position:absolute;top:-3px;bottom:-3px;width:1px;background:var(--mut2)}
+    .mark{position:absolute;top:-5px;width:4px;height:18px;margin-left:-2px;background:var(--txt)}
+    .ends{display:flex;justify-content:space-between;font-size:11px;color:var(--mut)}
+    .small{font-size:12px;color:var(--mut)}
+    .small+.small{margin-top:4px}
+    details.tbl{margin-top:10px;font-size:13px} details.tbl summary{cursor:pointer;color:var(--mut)}
+    ul.plain{padding-left:18px;font-size:13px} ul.plain li{margin-bottom:6px}
+    .terms dt{font-weight:600;font-size:13px;margin-top:8px} .terms dd{font-size:13px;color:var(--mut)}
+    a.ext{color:var(--acc)}
+    @media(max-width:640px){.shell{padding:0 12px 40px}.card{padding:14px 12px}details.about dl{grid-template-columns:1fr;gap:2px}details.about dd{margin-bottom:8px}.verdict h1{font-size:18px}}
+  </style>
+</head>
+<body data-tool="rates">
+<div class="shell">
+  <header>
+    <a class="logo" data-title="金利" data-subtitle="利上げ・利下げの転換">金利</a>
+    <nav class="nav-links"></nav>
+  </header>
+  <div class="asof" id="asof">読み込み中…</div>
+
+  <details class="about">
+    <summary>この画面について</summary>
+    <dl>
+      <dt>問い</dt><dd>FRB の利上げ・利下げの姿勢は、そろそろ逆向きに変わりそうか。</dd>
+      <dt>考え方</dt><dd>FRB には物価の安定（2%）と雇用の最大化という2つの目標があります。物価と失業率がどちらへ動いているか、市場が何を予想しているか、当局自身が何を見込んでいるかの3つを計器にして、いまの姿勢と逆向きを指すものが何本あるかを数えます。</dd>
+      <dt>読み方</dt><dd>点灯0本は「現状維持」、1本は「兆し」、2本以上は「転換が近い」。色は、緑＝いまの姿勢が続きそう、黄＝兆しがある、赤＝転換に備える、灰＝判定しない。株価に良い・悪いという意味ではありません。</dd>
+      <dt>分からないこと</dt><dd>転換の日付は分かりません。点灯してから実際に動くまでの長さは、過去に数か月から3年とばらつきました。当たり外れの成績は⑤に載せています。</dd>
+    </dl>
+  </details>
+
+  <section class="verdict na" id="verdict"><h1>読み込み中…</h1></section>
+
+  <section class="card">
+    <h2><span>①</span>道筋の図：物価と雇用は目標からどれだけ離れているか</h2>
+    <p class="lead" id="pathLead"></p>
+    <div class="chart" id="pathChart" style="height:440px"></div>
+    <p class="small">十字の交点が目標（コアPCE 2%・失業率＝自然失業率）。2021年以降を3か月ごとに結んでいます。各点は、その月に公表済みだった期間の値（コアPCEは2か月前、失業率は前月までの3か月平均）です。</p>
+    <details class="tbl"><summary>表で見る</summary><div class="scroll" id="pathTable"></div></details>
+  </section>
+
+  <section class="card">
+    <h2><span>②</span>履歴：物価・失業率・政策金利</h2>
+    <p class="lead">縦の線は、政策金利の向きが変わった月です（▲＝利上げへ、▼＝利下げへ）。</p>
+    <div class="btns" id="rangeBtns"></div>
+    <div class="chart" id="histChart" style="height:636px"></div>
+    <details class="tbl"><summary>直近24か月を表で見る</summary><div class="scroll" id="histTable"></div></details>
+  </section>
+
+  <section class="card">
+    <h2><span>③</span>変化（ベクトル）：この6か月でどちらへ動いたか</h2>
+    <p class="lead" id="vecLead"></p>
+    <div class="tiles" id="vecTiles"></div>
+    <h3>目安の金利の6か月変化（直近24か月）</h3>
+    <div class="chart" id="vecChart" style="height:220px"></div>
+    <p class="small">目安の金利は、物価と失業率から機械的に出す金利（テイラー則）です。プラスは利上げ側、マイナスは利下げ側への動き。点線（±0.25%）を超えると、計器が点灯する強さです。</p>
+  </section>
+
+  <section class="card">
+    <h2><span>④</span>当局のスタンスと見通し</h2>
+    <p class="lead" id="sepLead"></p>
+    <div class="scroll" id="sepTable"></div>
+    <h3>最新の実績と、当局の見込みとの距離</h3>
+    <div class="scroll" id="distTable"></div>
+    <h3>声明の台帳（会合ごとの姿勢と条件）</h3>
+    <div id="ledger"></div>
+  </section>
+
+  <section class="card">
+    <h2><span>⑤</span>転換の近さ：3つの計器</h2>
+    <p class="lead" id="gaugeLead"></p>
+    <div id="gauges"></div>
+    <p class="small" id="sahm" style="margin-top:10px"></p>
+    <h3>過去の成績</h3>
+    <p class="lead" id="btLead"></p>
+    <div class="scroll" id="btTable"></div>
+    <div class="scroll" id="leadTable" style="margin-top:12px"></div>
+    <h3>分からないこと</h3>
+    <ul class="plain" id="limits"></ul>
+  </section>
+
+  <section class="card terms">
+    <h2>用語</h2>
+    <dl>
+      <dt>コアPCE</dt><dd>食品とエネルギーを除いた個人消費の物価。FRB の目標（2%）は総合の PCE で、基調を見るのにコアが使われます。</dd>
+      <dt>自然失業率</dt><dd>景気が熱すぎも冷えすぎもしないときの失業率。米議会予算局（CBO）の推計で、直接は観測できません。</dd>
+      <dt>テイラー則（目安の金利）</dt><dd>2 ＋ 物価 ＋ 0.5×（物価−2）＋ 2×（自然失業率−失業率）。水準ではなく、動いた向きと幅だけを使います。</dd>
+      <dt>2年債 − 政策金利</dt><dd>2年債の利回りには、この先2年の政策金利の予想が入ります。実効FF金利より高ければ利上げ、低ければ利下げを市場が見込んでいます。</dd>
+      <dt>SEP</dt><dd>FRB が3・6・9・12月の会合で出す経済見通し。参加者の見込みの中央値を使います。</dd>
+      <dt>サーム則</dt><dd>失業率の3か月平均が、直近12か月の最低からどれだけ上がったか。景気後退の始まりに上がります。</dd>
+    </dl>
+  </section>
+</div>
+
+<script src="../../common/site-header.js"></script>
+<script src="../../common/site-nav.js"></script>
+<script>
+(function () {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const has = v => v !== null && v !== undefined && !Number.isNaN(v);
+  const num = (v, n = 2) => has(v) ? Number(v).toFixed(n) : '—';
+  const sgn = (v, n = 2) => has(v) ? (v > 0 ? '+' : v < 0 ? '−' : '±') + Math.abs(v).toFixed(n) : '—';
+  const pct = (v, n) => has(v) ? num(v, n) + '%' : '—';
+  const ym = m => m ? m.slice(0, 4) + '年' + Number(m.slice(5, 7)) + '月' : '—';
+  const ymd = d => d ? ym(d) + Number(d.slice(8, 10)) + '日' : '—';
+  const way = d => d > 0 ? '利上げ' : '利下げ';
+  const C = {txt: '#e8edf5', mut: '#94a3b8', line: '#1f2a44', sur: '#111520', s1: '#3987e5', s2: '#d95926', s3: '#199e70'};
+  const FONT = "'DM Sans','Noto Sans JP',sans-serif";
+  const STAGE = {
+    hold: {cls: 'good', name: '現状維持', say: (a, b) => `${a}姿勢が続きそう。${b}への転換を示す計器は点いていない`},
+    sign: {cls: 'mid', name: '兆し', say: (a, b) => `${a}姿勢のまま、${b}への転換の兆しが1つ出ている`},
+    near: {cls: 'bad', name: '転換が近い', say: (a, b) => `${b}への転換が近いことを、複数の計器が示している`},
+    unknown: {cls: 'na', name: '判定しない', say: () => '材料が欠けているため、転換の近さを判定しない'}
+  };
+  const GAUGE = {
+    vector: {name: '物価と雇用の動き', desc: '目安の金利の6か月変化', range: 3},
+    market: {name: '市場の予想', desc: '2年債 − 実効FF金利（前月平均）', range: 3},
+    sep: {name: '当局の見通し', desc: '翌年末の見込み − いまの政策金利（中値）', range: 2}
+  };
+  const charts = [];
+  const tip = {backgroundColor: '#161c2d', borderColor: C.line, textStyle: {color: C.txt, fontFamily: FONT, fontSize: 12}};
+  const table = (head, rows) => '<table><thead><tr>' + head.map(h => `<th>${h}</th>`).join('') + '</tr></thead><tbody>' +
+    rows.map(r => '<tr>' + r.map(c => `<td>${c}</td>`).join('') + '</tr>').join('') + '</tbody></table>';
+  const pill = (cls, text) => `<span class="pill ${cls}">${text}</span>`;
+  function chart(id) {
+    if (!window.echarts) { $(id).innerHTML = '<p class="small">グラフの部品を読み込めませんでした。表を見てください。</p>'; return null; }
+    const c = echarts.init($(id)); charts.push(c); return c;
+  }
+
+  function renderAsof(d) {
+    const made = new Date(d.generated_at), age = (Date.now() - made) / 864e5;
+    let t = `判断月 ${ym(d.judgement_month)}・データの更新 ${d.generated_at.slice(0, 16).replace('T', ' ')}（日本時間）`;
+    if (!d.complete_for_current_month) t += '　<span class="warn">今月分の材料（雇用統計など）がまだそろわないため、前の月で判定しています</span>';
+    if (age > 4) t += `　<span class="warn">更新が${Math.floor(age)}日止まっています</span>`;
+    $('asof').innerHTML = t;
+  }
+
+  function renderVerdict(d) {
+    const s = STAGE[d.stage] || STAGE.unknown, a = way(d.stance.dir), b = way(d.stance.next_dir);
+    const today = new Date().toISOString().slice(0, 10);
+    const next = (d.meetings_ahead || []).find(x => x >= today);
+    const el = $('verdict');
+    el.className = 'verdict ' + s.cls;
+    el.innerHTML = `<h1>${s.say(a, b)}</h1><p>${esc(d.metrics.words.text)}。</p>
+      <div class="chips"><span class="chip">いまの姿勢<b>${a}</b>（${ym(d.stance.since)}から）</span>
+      <span class="chip">政策金利<b>${num(d.policy.lower)}〜${num(d.policy.upper)}%</b></span>
+      <span class="chip">${b}への転換<b>${s.name}</b>（点灯 ${d.lit_count}/3）</span>
+      <span class="chip">次のFOMC<b>${next ? ymd(next) : '不明'}</b></span></div>` +
+      (d.sahm.lit ? `<p style="margin-top:10px">${pill('bad', '確定に近い')} 失業率が直近の最低から ${num(d.sahm.value)}% 上がり、サーム則の目安（${num(d.sahm.threshold, 1)}%）を超えています。</p>` : '');
+  }
+
+  function renderPath(d) {
+    const P = d.path, L = P[P.length - 1];
+    $('pathLead').textContent = `いまは、コアPCEが目標より ${sgn(L.p - 2)}%、失業率が自然失業率より ${sgn(L.gap)}% の位置にいます。`;
+    $('pathTable').innerHTML = table(['判断月', 'コアPCE前年比', '失業率（3か月平均）', '自然失業率', '差', '転換'],
+      P.slice().reverse().map(x => [x.month, pct(x.p), pct(x.u), pct(x.ustar), sgn(x.gap), x.turn ? way(x.turn) + 'へ' : '']));
+    const c = chart('pathChart'); if (!c) return;
+    const xs = P.map(x => x.gap), ys = P.map(x => x.p);
+    const x0 = Math.floor(Math.min(-0.5, ...xs) * 2 - 1) / 2, x1 = Math.ceil(Math.max(0.5, ...xs) * 2 + 1) / 2;
+    const y0 = Math.floor(Math.min(1.5, ...ys) * 2 - 1) / 2, y1 = Math.ceil(Math.max(2.5, ...ys) * 2 + 1) / 2;
+    const narrow = $('pathChart').clientWidth < 560;
+    const corner = (text, x, y, align) => ({value: [x, y], label: {show: true, formatter: text, color: C.mut, fontSize: 12, position: align === 'left' ? 'right' : 'left', distance: 4}});
+    c.setOption({
+      textStyle: {fontFamily: FONT}, animation: false, grid: {left: 46, right: 20, top: 20, bottom: 44},
+      tooltip: {...tip, formatter: p => p.data && p.data.row ? `${ym(p.data.row.month)}<br>コアPCE ${pct(p.data.row.p)}<br>失業率 ${pct(p.data.row.u)}（自然失業率より ${sgn(p.data.row.gap)}）` : ''},
+      xAxis: {type: 'value', min: x0, max: x1, name: '失業率 − 自然失業率（%）　右ほど雇用が弱い', nameLocation: 'middle', nameGap: 28, nameTextStyle: {color: C.mut},
+        axisLabel: {color: C.mut}, axisLine: {show: false}, splitLine: {lineStyle: {color: C.line, opacity: .5}}},
+      yAxis: {type: 'value', min: y0, max: y1, axisLabel: {color: C.mut, formatter: '{value}%'}, splitLine: {lineStyle: {color: C.line, opacity: .5}}},
+      series: [
+        {type: 'line', data: P.map(x => ({value: [x.gap, x.p], row: x,
+            symbolSize: x === L ? 16 : x.turn ? 11 : 6,
+            itemStyle: {color: x === L ? C.txt : C.s1, borderColor: C.sur, borderWidth: 2},
+            label: {show: x === L || !!x.turn || x === P[0], position: x === L ? 'top' : x.turn > 0 ? 'left' : 'right', color: C.txt, fontSize: 12, textBorderColor: C.sur, textBorderWidth: 3,
+              formatter: (x === L ? 'いま ' : '') + (x.turn ? (x.turn > 0 ? '▲' : '▼') : '') + x.month + (x.turn && !narrow ? way(x.turn) + 'へ' : '')}})),
+          symbol: 'circle', showAllSymbol: true, lineStyle: {color: C.s1, width: 2, opacity: .7}, labelLayout: {moveOverlap: 'shiftY'},
+          markLine: {silent: true, symbol: 'none', lineStyle: {color: C.mut, type: 'solid', width: 1}, label: {show: false}, data: [{xAxis: 0}, {yAxis: 2}]}},
+        {type: 'scatter', silent: true, symbolSize: .1, tooltip: {show: false}, data: [
+          corner(narrow ? '利上げの圧力' : '物価高・雇用が強い → 利上げの圧力', x0, y1 - (y1 - y0) * .03, 'left'), corner(narrow ? '板ばさみ' : '物価高・雇用が弱い → 板ばさみ', x1, y1 - (y1 - y0) * .03, 'right'),
+          corner(narrow ? '' : '物価安・雇用が強い', x0, y0 + (y1 - y0) * .03, 'left'), corner(narrow ? '利下げの圧力' : '物価安・雇用が弱い → 利下げの圧力', x1, y0 + (y1 - y0) * .03, 'right')]}
+      ]
+    });
+  }
+
+  function renderHistory(d) {
+    const H = d.history, n = H.months.length, from = n - 24;
+    const rows = [];
+    for (let i = n - 1; i >= Math.max(0, from); i--) rows.push([H.months[i], pct(H.core_pce[i]), pct(H.cpi[i]), pct(H.core_cpi[i]), pct(H.unemployment[i], 1), pct(H.natural[i]), pct(H.target[i]), pct(H.gs2[i])]);
+    $('histTable').innerHTML = table(['月', 'コアPCE', 'CPI', 'コアCPI', '失業率', '自然失業率', '政策金利（上限）', '2年債'], rows);
+    const c = chart('histChart'); if (!c) return;
+    const tops = [40, 262, 464], hgt = [160, 140, 140];
+    const heads = ['物価（前年比 %）', '失業率（%）', '金利（%）'];
+    const S = [
+      ['コアPCE', H.core_pce, 0, C.s1], ['CPI（総合）', H.cpi, 0, C.s2], ['失業率', H.unemployment, 1, C.s1], ['自然失業率', H.natural, 1, C.mut, 'dashed'],
+      ['政策金利（上限）', H.target, 2, C.s1, null, 'end'], ['2年債', H.gs2, 2, C.s2]
+    ];
+    const opt = start => {
+      const turns = d.turns.filter(t => t.month >= H.months[start]);
+      const years = (n - start) / 12;
+      return {
+        textStyle: {fontFamily: FONT}, animation: false,
+        title: heads.map((t, i) => ({text: t, left: 0, top: tops[i] - 34, textStyle: {color: C.txt, fontSize: 13, fontWeight: 600, fontFamily: FONT}})),
+        legend: tops.map((t, i) => ({top: t - 36, right: 0, data: S.filter(s => s[2] === i).map(s => s[0]), textStyle: {color: C.mut, fontSize: 12}, itemWidth: 18, itemHeight: 8, icon: 'roundRect', selectedMode: false})),
+        tooltip: {...tip, trigger: 'axis', formatter: ps => ym(ps[0].axisValue) + ps.filter(p => has(p.value)).map(p => `<br>${p.marker}${p.seriesName} ${pct(p.value)}`).join('')},
+        axisPointer: {link: [{xAxisIndex: 'all'}], lineStyle: {color: C.mut}},
+        grid: tops.map((t, i) => ({left: 34, right: 12, top: t, height: hgt[i]})),
+        xAxis: tops.map((_, i) => ({type: 'category', gridIndex: i, data: H.months.slice(start), boundaryGap: false, axisLine: {lineStyle: {color: C.line}}, axisTick: {show: false},
+          axisLabel: {color: C.mut, formatter: v => v.slice(0, 4), interval: (k, v) => v.slice(5) === '01' && Number(v.slice(0, 4)) % (years > 25 ? 5 : years > 8 ? 2 : 1) === 0}})),
+        yAxis: tops.map((_, i) => ({type: 'value', gridIndex: i, scale: i === 1, axisLabel: {color: C.mut}, splitNumber: 4, splitLine: {lineStyle: {color: C.line, opacity: .6}}})),
+        series: S.map(([name, data, g, color, dash, step], i) => ({
+          name, type: 'line', xAxisIndex: g, yAxisIndex: g, data: data.slice(start), showSymbol: false, connectNulls: true, step: step || false,
+          lineStyle: {color, width: 2, type: dash || 'solid'}, itemStyle: {color},
+          markLine: i === 0 || i === 2 || i === 4 ? {silent: true, symbol: 'none', lineStyle: {color: C.mut, type: 'dotted', width: 1, opacity: .7},
+            label: {color: C.txt, fontSize: 11, distance: 2, formatter: p => g === 0 ? p.name : ''},
+            data: turns.map(t => ({xAxis: t.month, name: t.dir > 0 ? '▲' : '▼'}))} : undefined
+        }))
+      };
+    };
+    const R = [['直近5年', 60], ['10年', 120], ['全期間（1985年〜）', n]];
+    const show = k => { c.setOption(opt(Math.max(0, n - R[k][1])), true); [...$('rangeBtns').children].forEach((b, i) => b.setAttribute('aria-pressed', i === k)); };
+    R.forEach(([label], k) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = label; b.onclick = () => show(k); $('rangeBtns').appendChild(b); });
+    show(2);
+  }
+
+  function renderVector(d) {
+    const m = d.metrics, w = m.words;
+    $('vecLead').innerHTML = `<b style="color:var(--txt);font-size:15px">${esc(w.text)}</b>`;
+    const t = (k, v, n) => `<div class="tile"><div class="k">${k}</div><div class="v">${v}</div><div class="n">${n}</div></div>`;
+    $('vecTiles').innerHTML =
+      t('コアPCE前年比の変化', `${w.price} ${sgn(m.dp)}%`, `いま ${pct(m.p)}`) +
+      t('失業率（3か月平均）の変化', `${w.jobs} ${sgn(m.du)}%`, `いま ${pct(m.u)}`) +
+      t('合わせた強さ（目安の金利の変化）', `${sgn(m.dR)}%`, has(m.dR) ? (Math.abs(m.dR) > d.gauges.vector.threshold ? `${way(m.dR)}側へはっきり動いた` : 'はっきりした動きではない') : '材料が欠けている');
+    const c = chart('vecChart'); if (!c) return;
+    const X = d.changes, th = d.gauges.vector.threshold;
+    c.setOption({
+      textStyle: {fontFamily: FONT}, animation: false, grid: {left: 40, right: 12, top: 12, bottom: 24},
+      tooltip: {...tip, trigger: 'axis', axisPointer: {type: 'shadow'}, formatter: p => { const r = X[p[0].dataIndex]; return `${ym(r.month)}<br>目安の金利 ${sgn(r.dR)}%<br>物価 ${sgn(r.dp)}%・失業率 ${sgn(r.du)}%`; }},
+      xAxis: {type: 'category', data: X.map(x => x.month), axisLabel: {color: C.mut}, axisTick: {show: false}, axisLine: {onZero: true, lineStyle: {color: C.mut}}},
+      yAxis: {type: 'value', axisLabel: {color: C.mut}, splitNumber: 4, splitLine: {lineStyle: {color: C.line, opacity: .6}}},
+      series: [{type: 'bar', barMaxWidth: 18, data: X.map(x => ({value: x.dR, itemStyle: {color: x.dR >= 0 ? C.s2 : C.s1, borderRadius: x.dR >= 0 ? [4, 4, 0, 0] : [0, 0, 4, 4]}})),
+        markLine: {silent: true, symbol: 'none', label: {show: false}, lineStyle: {color: C.mut, type: 'dotted'}, data: [{yAxis: th}, {yAxis: -th}]}}]
+    });
+  }
+
+  function renderSep(d) {
+    const s = d.sep, p = d.policy;
+    $('sepLead').textContent = `${ymd(s.meeting)}の見通し（中央値）。${s.next_year}年末の政策金利は ${pct(s.next_year_ff, 1)} で、いまの中値 ${num(p.mid, 3)}% より ${sgn(s.diff)}% です。`;
+    $('sepTable').innerHTML = table(['年末', '政策金利', '失業率', 'コアPCE', 'PCE（総合）'],
+      s.rows.map(r => [r.year + '年', pct(r.ff, 1), pct(r.unemployment, 1), pct(r.core_pce, 1), pct(r.pce, 1)])
+        .concat([['長期', pct(s.longer_run.ff, 1), pct(s.longer_run.unemployment, 1), '—', '2.0%（目標）']]));
+    const L = d.latest, y = s.rows[0] || {}, rows = [];
+    const add = (name, now, label, ref, n) => { if (now && has(ref)) rows.push([name, `${pct(now.value, n)}（${now.month}）`, `${label} ${pct(ref, 1)}`, `${sgn(now.value - ref)}%`]); };
+    add('失業率', L.unemployment, '長期の見込み', s.longer_run.unemployment, 1);
+    add('失業率', L.unemployment, `${y.year}年末の見込み`, y.unemployment, 1);
+    add('コアPCE', L.core_pce_yoy, '目標', 2, 2);
+    add('コアPCE', L.core_pce_yoy, `${y.year}年末の見込み`, y.core_pce, 2);
+    $('distTable').innerHTML = table(['指標', '最新の実績', '比べる相手', '差'], rows);
+  }
+
+  function renderLedger(d) {
+    const name = {unemployment: '失業率', core_pce_yoy: 'コアPCE前年比', cpi_yoy: 'CPI前年比', core_cpi_yoy: 'コアCPI前年比'};
+    const op = {'<=': '以下', '<': '未満', '>=': '以上', '>': '超'};
+    $('ledger').innerHTML = (d.ledger || []).slice(0, 4).map(e => {
+      const link = /^https:\/\//.test(e.statement_url || '') ? ` <a class="ext" href="${esc(e.statement_url)}" target="_blank" rel="noopener">声明を読む</a>` : '';
+      let h = `<p style="font-size:13px"><b>${ymd(e.meeting)}の会合</b>　${e.stance ? esc(e.stance) : ''}${link}</p>`;
+      if (e.status !== 'done') return h + '<p class="small">姿勢と条件はまだ書いていません。「失業率が4.2%以下の間は利上げ姿勢」のような条件を台帳に書くと、ここに最新値との距離が出ます。</p>';
+      if (e.summary) h += `<p class="small">${esc(e.summary)}</p>`;
+      if (e.conditions.length) h += '<div class="scroll">' + table(['条件', '意味', '最新', '境目まで', '状態'], e.conditions.map(c => [
+        `${esc(name[c.indicator] || c.indicator)} ${num(c.threshold, 1)}%${op[c.op] || ''}`, esc(c.meaning || ''), has(c.latest) ? `${pct(c.latest)}（${c.latest_month}）` : '—',
+        has(c.distance) ? `${sgn(c.distance)}%` : '—', c.met === null ? pill('na', '判定しない') : c.met ? pill('good', '満たしている') : pill('bad', '外れた')])) + '</div>';
+      return h;
+    }).join('') || '<p class="small">まだ記録がありません。</p>';
+  }
+
+  function renderGauges(d) {
+    const b = way(d.stance.next_dir), dir = d.stance.next_dir;
+    $('gaugeLead').textContent = `${b}への転換を指す計器は ${d.lit_count}本。色のついた範囲に入ると点灯します。`;
+    $('gauges').innerHTML = Object.entries(GAUGE).map(([k, g]) => {
+      const x = d.gauges[k], R = Math.max(g.range, has(x.value) ? Math.abs(x.value) * 1.1 : 0), pos = v => 50 + 50 * Math.max(-1, Math.min(1, v / R));
+      const z = dir > 0 ? `left:${pos(x.threshold)}%;right:0` : `left:0;width:${pos(-x.threshold)}%`;
+      const st = x.lit === null ? pill('na', '判定しない') : x.lit ? pill('mid', '点灯') : pill('good', '消灯');
+      return `<div class="gauge"><div class="top"><span><b>${g.name}</b> <span class="small">${g.desc}</span></span><span>${sgn(x.value)}%　${st}</span></div>
+        <div class="track"><div class="zone" style="${z}"></div><div class="zero" style="left:50%"></div>${has(x.value) ? `<div class="mark" style="left:${pos(x.value)}%"></div>` : ''}</div>
+        <div class="ends"><span>← 利下げ側</span><span>点灯は ${sgn(dir * x.threshold, 3).replace(/0$/, '')}% を${dir > 0 ? '超えたとき' : '下回ったとき'}</span><span>利上げ側 →</span></div></div>`;
+    }).join('');
+    const s = d.sahm, md = d.market_daily;
+    $('sahm').textContent = (s.applies ? `サーム則（利下げ側の確認）は ${num(s.value)}%。${num(s.threshold, 1)}%以上になると「確定に近い」の印を付けます。` : 'サーム則は利下げ側の確認に使うもので、いまは対象外です。') +
+      (md ? ` 2年債の最新（${md.as_of}）は ${pct(md.dgs2)} で、政策金利の中値より ${sgn(md.vs_mid)}% です。` : '');
+  }
+
+  function renderBacktest(d) {
+    const B = d.backtest, S = B.signals, r = k => has(S[k].rate) ? S[k].rate + '%' : '—';
+    $('btLead').textContent = `${ym(B.start)}〜${ym(B.end)}の ${S.base.months}か月で、逆向きの転換が12か月以内に来た割合は、何も見なければ ${r('base')}、「物価と雇用の動き」と「市場の予想」がそろって点灯した月では ${r('both')} でした。`;
+    $('btTable').innerHTML = table(['状態', '月数', '12か月以内に転換', '割合'], [['両方点灯', 'both'], ['片方だけ点灯', 'one'], ['どちらも消灯', 'none'], ['物価と雇用の動きが点灯', 'vector'], ['市場の予想が点灯', 'market'], ['サーム則 0.3%以上（利下げだけ）', 'sahm'], ['何も見ない場合', 'base']]
+      .map(([n, k]) => [n, S[k].months, S[k].hits, r(k)]));
+    const A = B.lead_3_6, Z = B.lead_1_3, row = (n, k) => [n, ...['vector', 'market', 'both'].flatMap(g => [`${A[k][g]}/${A[k].turns}`, `${Z[k][g]}/${Z[k].turns}`])];
+    $('leadTable').innerHTML = table(['転換の前に点いていた回数', '動き 3〜6か月前', '1〜3か月前', '市場 3〜6か月前', '1〜3か月前', '両方 3〜6か月前', '1〜3か月前'],
+      [row('利上げへの転換', 'hike'), row('利下げへの転換', 'cut'), row('合計', 'all')]);
+    const c = A.cut, c1 = Z.cut, h = A.hike;
+    $('limits').innerHTML = [
+      `転換は ${A.all.turns}回しかなく、同じ転換の前の月を何度も数えています。点灯の境目も同じ期間を見て決めたので、これからの当たり方は上の割合より低いと考えてください。`,
+      '設計のときの試算では、両方点灯が47%、何も見ない場合が29%でした。この画面の計算とは一致せず、原因は確かめきれていません。どちらでも「点灯すると転換が増えるが、外れも多い」という結論は同じです。',
+      `利下げは早くは分かりません。3〜6か月前に点いていたのは、動きが ${c.vector}/${c.turns}回、市場が ${c.market}/${c.turns}回。1〜3か月前でも市場の ${c1.market}/${c1.turns}回が頼りで、市場が外せば一緒に外れます。利上げは、動きが ${h.vector}/${h.turns}回で先に点いていました。`,
+      '「当局の見通し」の計器は検証に入っていません。過去の会合の見通しが手元に無いためです。この計器を含む2本の点灯には、上の割合は当てはまりません。',
+      '値は改定後のデータで、当時の速報値ではありません。速報値で数えれば成績は下がるはずです。'
+    ].map(x => `<li>${x}</li>`).join('');
+  }
+
+  const STEPS = {renderAsof, renderVerdict, renderPath, renderHistory, renderVector, renderSep, renderLedger, renderGauges, renderBacktest};
+  fetch('data/rate_turn.json?t=' + Date.now()).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(d => {
+    Object.entries(STEPS).forEach(([name, f]) => { try { f(d); } catch (e) { console.error('[rates] ' + name, e); } });
+    window.addEventListener('resize', () => charts.forEach(c => c.resize()));
+  }).catch(e => {
+    console.error('[rates] load', e);
+    $('asof').textContent = '';
+    $('verdict').innerHTML = '<h1>データを読み込めませんでした</h1><p>時間をおいて開き直してください。</p>';
+  });
+})();
+</script>
+</body>
+</html>
