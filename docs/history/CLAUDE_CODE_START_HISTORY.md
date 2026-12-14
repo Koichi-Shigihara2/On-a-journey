@@ -3520,3 +3520,12 @@ Update workflows実装・本番消費者8ファイル中3/8切替完了〉へ既
    - 確認の手順: ① `config/method_change.json` の `SEC-COVER-MULTI-CLASS-1-1` の scope の21銘柄（APP・ASTS・BROS・BSY・CRWV・DDOG・DELL・FLYW・FRSH・GOOGL・GTLB・HEI・IOT・META・NET・PLTR・RBRK・S・SOUN・TASK・ZETA。名前は scope から取る）の `components.shares_cover` の日付が最新の表紙の日付で、古い表紙（SOUN 2022-03-09 など）が出ていない ② Up-C 型の ASTS・BROS は `outstanding_gap_pct` が None で、理由 `wd_covers_part_of_classes` が表示される ③ 理論株価・判定の変化が scope（21銘柄）の外に出ていない
    - 合格したら BACKLOG の SEC-COVER-MULTI-CLASS-STALE-1 を BACKLOG_DONE.md へ移し、履歴へ記録する
    - 結果: 合格（2026-12-14）。①19銘柄の表紙の日付は 2026-08-25〜11-27（SOUN 11-05） ②ASTS・BROS は `outstanding_gap_pct` None・`wd_covers_part_of_classes` ③理論株価・判定の変化は全101銘柄で0。DELL・IOT は `cover_not_after_period_end` で手順65へ
+
+## 2026-12-14 済んだ手順（67）
+
+67. **FCF の基準・成長の上限の印の公開**（`[[TANUKI-FCF-BASE-SWING-1]]`。ブランチ `fcf-base-swing-mark-1`〈`e3e1bb8627`〉。印の一覧はブランチの `docs/architecture/TANUKI_FCF_BASE_SWING_MARKS.md`）
+   - 日時: 2026-12-14（月）。instance-gap-ttm-reach-1 の公開の中で行う。順は「instance-gap-ttm-reach-1 の merge → **このブランチを merge** → SEC Data Update を手で1回」
+   - 期限: 2026-12-14
+   - **2026-12-14 朝: 公開を止めて判断待ち**。merge と scope の作り直し（APLD・SMTC・SOUN）はローカルのブランチ `publish-67-prep`（`73aa209213`、未push）。試算は SMTC 21.22→41.80（WATCH→TRIM、FCF 基準 87→174M）・APLD 理論株価 −8.02 のまま・ほかの理論株価と判定の変化0。止めた理由: 12-12 の記録に無い APLD の HypeCore stage 4→2（funda 0→20・timing 40→55。S4 が6か月続いた後の脱出の規則が、売上の前年比が取れて当たる）。再開するときは merge の後に「今の状態」の件数を26に直す
+   - 確認の手順: ① instance-gap-ttm-reach-1 を merge した kaihatsu にこのブランチを merge（出力の一覧 `output_inventory/tanuki_layer.*` が衝突したら `python scripts/inventory/build_output_inventory.py --layer tanuki` で作り直す）② `tools/sim` で、このブランチの有無の前後の全銘柄の変化が0（時刻を除く）③ ゲート3種 → push ④ SEC Data Update を手で動かす（印は本番の実行で付く。SMTC は12-14、IOT・DELL は12-15。履歴の再生の印を差し込む処理は作らない）⑤ 後続の TANUKI VALUATION の後、SMTC の latest.json の `fcf_swing`（FCF の基準 87M→174M の想定）と stock.html の表示を確かめる
+   - 結果: 合格（2026-12-14）。merge `541b3da7fb`・`f9cb75e42e`、push `78ed046124`、SEC Data Update 49257363872（103/103）→ TANUKI・HypeCore。試算との差0（SMTC 21.22→41.80 WATCH→TRIM・funda 50→100、APLD −8.02 のまま stage 4→2、ほかの理論株価と判定の変化0）。②の「前後の変化0」は合格だが、本番の最初の回は BE・DOCN・FROG・FRSH・GEV・HQY・HWM・PAYS・WDC に偽の「CAGR_max が下がった」印が付き通知が2回出た（今回の値に `phase1_growth_original` が無かった）。直して `b60ac36cc1` を push、TANUKI 49271339845 で9銘柄の印が消え、印は SMTC（FCF 基準 87→174M）だけ・通知なし。stock.html の表示は本番で確認
