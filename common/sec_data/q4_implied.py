@@ -155,6 +155,29 @@ Q4_BASIS_KEY = "q4_basis"
 Q4_BASIS_LATEST = "latest"
 
 
+# [[INSTANCE-GAP-ANY-AGE-1]]（2026-12-12）: 年次と四半期で申告のタグが違っても同じ項目なら逆算してよい形。
+# 売上は「Revenues」と「RevenueFromContractWithCustomer…」が同じ会社で年・四半期ごとに替わる（APLD: 年次と Q1 は Revenues、
+# Q2・Q3 は RevenueFromContract…。5月期の Q4 が2年分入らなかった）。同じ項目の別名として許すタグの組をここ1か所に置く
+# （項目ごと・組に入るタグだけ。組の外のタグが混ざるとこれまでどおり逆算しない。DA・SBC等は別の定義が混ざるので許さない）
+Q4_TAG_SYNONYMS = {
+    "Revenue": frozenset({
+        "Revenues",
+        "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "RevenueFromContractWithCustomerIncludingAssessedTax",
+        "SalesRevenueNet",
+    }),
+}
+
+
+def tags_compatible(canonical_field: str, tags) -> bool:
+    """逆算に使う年次と Q1〜Q3 の source_tag の集合が、逆算してよい形か（全部同じ、または同じ項目の別名の組の内）"""
+    tags = set(tags)
+    if len(tags) <= 1:
+        return True
+    group = Q4_TAG_SYNONYMS.get(canonical_field)
+    return bool(group) and all(isinstance(x, str) and x.split("@", 1)[0] in group for x in tags)
+
+
 ROUNDING_GRAIN = 1000
 Q4_ROUNDED_KEY = "q4_rounded"
 
@@ -286,7 +309,7 @@ def build_q4_implied_entries(
             continue
 
         source_tags = {annual.get("source_tag")} | {e.get("source_tag") for e in top3}
-        if len(source_tags) != 1:
+        if not tags_compatible(canonical_field_name, source_tags):
             continue
 
         q3_end = sorted(top3, key=lambda x: x["end"], reverse=True)[0]["end"]

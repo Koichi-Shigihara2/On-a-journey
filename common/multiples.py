@@ -39,6 +39,7 @@ if _REPO not in sys.path:
     sys.path.insert(0, _REPO)
 
 from common.profitability import annual_points, quarterly_points, ttm_series  # noqa: E402
+from common.sec_data.ttm_calculator import latest_ttm_reaching  # noqa: E402
 
 OUT_DIR = os.path.join(_REPO, "docs", "common", "multiples")
 LEDGER_PATH = os.path.join(_REPO, "config", "split_price_ledger.json")
@@ -189,13 +190,6 @@ def _stock_at(entries: List[dict], d: str) -> Optional[tuple]:
     return end, best[end][1]
 
 
-def _latest_ttm(series: Dict[str, float]) -> Optional[tuple]:
-    if not series:
-        return None
-    e = max(series)
-    return e, series[e]
-
-
 def snapshot_at(records: List[dict], d: str) -> Optional[dict]:
     """月末 d 以前の直近の yfinance の週1回の値（common/market_data/valuation_history.py が積む。SNAPSHOT_MAX_AGE_DAYS まで）"""
     before = [r for r in records or [] if r.get("date") and r["date"] <= d]
@@ -263,9 +257,11 @@ def compute(ticker: str, store: Dict[str, Any], prices: List[dict], months: List
         debt = sum((_stock_at(ent(f), d) or (None, 0.0))[1] for f in ("short_term_debt", "long_term_debt"))
         cash = sum((_stock_at(ent(f), d) or (None, 0.0))[1] for f in ("cash_and_equivalents", "short_term_investments"))
         ev = (mcap + debt - cash) if mcap is not None else None
-        ni = _latest_ttm(ttm_series(quarterly_points(ent("net_income"), d)))
-        rev = _latest_ttm(ttm_series(quarterly_points(ent("revenue"), d)))
-        gp = _latest_ttm(ttm_series(quarterly_points(ent("gross_profit"), d)))
+        # TTM の窓が最新の四半期に届くときだけ使う（Layer3 の TTM 系列と同じ判定、ttm_calculator.latest_ttm_reaching。
+        # 最新の四半期は売上・純利益・粗利の四半期の最新の期末。以前は届かない古い窓もそのまま使っていた〈APLD の PS 14.6倍〉）
+        _qp = {f: quarterly_points(ent(f), d) for f in ("net_income", "revenue", "gross_profit")}
+        _anchor = max((max(q) for q in _qp.values() if q), default=None)
+        ni, rev, gp = (latest_ttm_reaching(ttm_series(_qp[f]), _anchor) for f in ("net_income", "revenue", "gross_profit"))
         a_ni = list(annual_points(ent("net_income"), d).items())[-NI_AVG_YEARS:]
         ni5 = (sum(v for _, v in a_ni) / len(a_ni)) if len(a_ni) >= NI_AVG_MIN_YEARS else None
         t = tce_at_date(d) or {}
