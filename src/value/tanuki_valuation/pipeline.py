@@ -1337,7 +1337,9 @@ class TanukiValuationPipeline:
         self.__dict__.setdefault("_method_change_marks", {})[ticker] = (_mc_ids, _mc_applied)
         # FCF の基準・成長の上限が前回の公開から大きく動いた印（参考表示だけ。判定は fcf_swing.py の1か所）
         latest_data[_fcf_swing.KEY] = _fcf_swing.build(
-            _mc_prev, {**latest_data, "growth_sanity": _growth_sanity},
+            _mc_prev, {**latest_data, "growth_sanity": _growth_sanity,
+                       # 今回の値にも元の成長率を入れる（latest_data へ書くのはこの後。欠くと CAGR_max が前回より小さく見えて偽の印が付く）
+                       "phase1_growth_original": _phase1_growth_original},
             valuation.get("calculation_date", datetime.now().strftime("%Y-%m-%d")))
         _method_change.apply(latest_data, _mc_ids, _mc_applied, prev_missing=_mc_prev_missing)
         _method_change.apply(valuation, _mc_ids, _mc_applied, prev_missing=_mc_prev_missing)
