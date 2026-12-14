@@ -1,0 +1,2682 @@
+{
+ "generated_by": "scripts/inventory/build_output_inventory.py",
+ "layer": "src/market/rates",
+ "stage": "段階1（一覧の下書き。CHECK としてはまだ動かさない）",
+ "outputs": [
+  {
+   "path": "docs/market-monitor/rates/data/rate_turn.json",
+   "kind": "ファイル",
+   "writers": [
+    {
+     "file": "src/market/rates/rate_turn.py",
+     "func": "main",
+     "line": 362
+    }
+   ],
+   "writers_outside_layer": [],
+   "launched_by": [
+    ".github/workflows/Macro_Data_Update.yml"
+   ],
+   "files_tracked": 1,
+   "top_keys_sampled_files": 1,
+   "top_keys": [
+    {
+     "key": "backtest",
+     "reader_files": 2
+    },
+    {
+     "key": "changes",
+     "reader_files": 2
+    },
+    {
+     "key": "complete_for_current_month",
+     "reader_files": 2
+    },
+    {
+     "key": "gauges",
+     "reader_files": 2
+    },
+    {
+     "key": "generated_at",
+     "reader_files": 2
+    },
+    {
+     "key": "history",
+     "reader_files": 2
+    },
+    {
+     "key": "judgement_month",
+     "reader_files": 2
+    },
+    {
+     "key": "latest",
+     "reader_files": 2
+    },
+    {
+     "key": "ledger",
+     "reader_files": 2
+    },
+    {
+     "key": "lit_count",
+     "reader_files": 2
+    },
+    {
+     "key": "market_daily",
+     "reader_files": 2
+    },
+    {
+     "key": "meetings_ahead",
+     "reader_files": 2
+    },
+    {
+     "key": "metrics",
+     "reader_files": 2
+    },
+    {
+     "key": "path",
+     "reader_files": 2
+    },
+    {
+     "key": "policy",
+     "reader_files": 2
+    },
+    {
+     "key": "sahm",
+     "reader_files": 2
+    },
+    {
+     "key": "sep",
+     "reader_files": 2
+    },
+    {
+     "key": "stage",
+     "reader_files": 2
+    },
+    {
+     "key": "stance",
+     "reader_files": 2
+    },
+    {
+     "key": "turns",
+     "reader_files": 2
+    }
+   ],
+   "readers": [
+    {
+     "file": "docs/market-monitor/rates/index.html",
+     "line": 364,
+     "func": "",
+     "how": "保存済みファイル",
+     "via": "grep",
+     "type": "JS・HTML"
+    },
+    {
+     "file": "src/market/rates/rate_turn.py",
+     "line": 33,
+     "func": "<module>",
+     "how": "保存済みファイル",
+     "via": "grep",
+     "type": "Python"
+    }
+   ],
+   "readers_compute": [],
+   "producers": [],
+   "screens": [
+    {
+     "page": "docs/market-monitor/rates/index.html",
+     "how": "直接"
+    }
+   ],
+   "definitions": [],
+   "decision_effect": [
+    "金利画面"
+   ],
+   "reader_count": 2,
+   "reader_count_test": 0,
+   "reader_count_compute": 0,
+   "group": "2件以上",
+   "note": "金利画面のデータ（判断月の値・3計器の点灯と段階・SEP の中央値・声明の台帳と最新値の距離・道筋と履歴・過去の転換での成績）。Macro_Data_Update が系列の取得の後に rate_turn.py で毎日作り直す。FRED は呼ばず、保存した系列だけから作る",
+   "decision": "残す（2026-12-14）"
+  }
+ ],
+ "rules": [
+  {
+   "id": "q4_implied",
+   "name": "Q4の逆算（年次−Q1〜Q3）",
+   "patterns": [
+    "\\b\\w*q4\\w*\\s*=\\s*\\w*(annual|fy)\\w*\\s*-\\s*",
+    "def\\s+_?\\w*q4_implied\\w*\\s*\\("
+   ],
+   "sites": [
+    {
+     "file": "common/sec_data/q4_implied.py",
+     "line": 214,
+     "text": "q4_val = fy_val - sum(q[\"val\"] or 0 for q in quarters)"
+    },
+    {
+     "file": "common/sec_data/q4_implied.py",
+     "line": 240,
+     "text": "def build_q4_implied_entries("
+    }
+   ],
+   "files": [
+    "common/sec_data/q4_implied.py"
+   ],
+   "in_layer": false,
+   "duplicated": false
+  },
+  {
+   "id": "latest_filed",
+   "name": "同じ期の値が複数あるときの選び方（提出日が最新のもの）",
+   "patterns": [
+    "max\\([^)]*key\\s*=\\s*lambda[^)]*[\\\"']filed[\\\"']",
+    "sorted\\([^)]*[\\\"']filed[\\\"'][^)]*reverse\\s*=\\s*True",
+    "def\\s+select_latest_filed\\s*\\("
+   ],
+   "sites": [
+    {
+     "file": "common/sec_data/fact_selection.py",
+     "line": 19,
+     "text": "def select_latest_filed(candidates: Sequence[Any], filed_of: Optional[Callable[[Any], str]] = None) -> Any:"
+    }
+   ],
+   "files": [
+    "common/sec_data/fact_selection.py"
+   ],
+   "in_layer": false,
+   "duplicated": false
+  },
+  {
+   "id": "staleness",
+   "name": "データの古さ・遅れの判定（期末からの日数が上限を超えたか）",
+   "patterns": [
+    "def\\s+is_stale_period\\s*\\(",
+    "function\\s+\\w*[sS]talePeriod\\w*\\s*\\("
+   ],
+   "sites": [
+    {
+     "file": "common/sec_data/freshness.py",
+     "line": 94,
+     "text": "def is_stale_period(period_end: Optional[str], today: date, limit_days: int) -> Optional[bool]:"
+    }
+   ],
+   "files": [
+    "common/sec_data/freshness.py"
+   ],
+   "in_layer": false,
+   "duplicated": false
+  },
+  {
+   "id": "ttm_sum",
+   "name": "TTM（直近4四半期の合計）の作り方",
+   "patterns": [
+    "def\\s+_?\\w*(calc|calculate|compute)_ttm\\w*\\s*\\(",
+    "rolling\\(\\s*4\\s*\\)\\.sum\\(",
+    "function\\s+\\w*(ttm|Ttm|TTM)\\w*\\s*\\(",
+    "\\[\\s*[A-Za-z_]\\w*\\s*-\\s*3\\s*:\\s*[A-Za-z_]\\w*\\s*\\+\\s*1\\s*\\]"
+   ],
+   "sites": [
+    {
+     "file": "common/sec_data/ttm_calculator.py",
+     "line": 293,
+     "text": "def calc_ttm_series("
+    }
+   ],
+   "files": [
+    "common/sec_data/ttm_calculator.py"
+   ],
+   "in_layer": false,
+   "duplicated": false
+  },
+  {
+   "id": "prior_year_position",
+   "name": "前年同期の探し方（期末の差で探す。行の位置で4つ前を取らない）",
+   "patterns": [
+    "\\.shift\\(\\s*4\\s*\\)",
+    "pct_change\\(\\s*4\\s*\\)",
+    "\\[\\s*[A-Za-z_]\\w*\\s*-\\s*4\\s*\\]",
+    "_quarters\\[\\s*4\\s*\\]",
+    "def\\s+prior_year_by_end\\s*\\("
+   ],
+   "sites": [
+    {
+     "file": "common/sec_data/utils.py",
+     "line": 85,
+     "text": "def prior_year_by_end(values: Dict[str, Any]) -> Dict[str, Any]:"
+    }
+   ],
+   "files": [
+    "common/sec_data/utils.py"
+   ],
+   "in_layer": false,
+   "duplicated": false
+  },
+  {
+   "id": "quarter_label",
+   "name": "期の名前（四半期のラベル）の付け方",
+   "patterns": [
+    "def\\s+_?\\w*quarter_label\\w*\\s*\\(",
+    "function\\s+\\w*(quarterLabel|QuarterLabel|periodLabel)\\w*\\s*\\("
+   ],
+   "sites": [
+    {
+     "file": "common/sec_data/utils.py",
+     "line": 474,
+     "text": "def quarter_label(period_end: str, strict: bool = False) -> str:"
+    }
+   ],
+   "files": [
+    "common/sec_data/utils.py"
+   ],
+   "in_layer": false,
+   "duplicated": false
+  },
+  {
+   "id": "valuation_threshold",
+   "name": "理論株価の割安・割高の判定のしきい値（upsideの比較）",
+   "patterns": [
+    "\\bupside\\w*\\s*(?:>=|>|<=|<)\\s*-?\\d",
+    "\\bupside\\w*\\s*(?:>=|>|<=|<)\\s*[A-Z_]{3,}"
+   ],
+   "sites": [
+    {
+     "file": "src/value/tanuki_valuation/pipeline.py",
+     "line": 943,
+     "text": "if upside is not None and upside < UPSIDE_GATES[\"trim_premium\"] and stage is not None and stage >= 3:"
+    },
+    {
+     "file": "src/value/tanuki_valuation/pipeline.py",
+     "line": 963,
+     "text": "elif upside is not None and upside > UPSIDE_GATES[\"buy_min\"] and timing >= 50:"
+    },
+    {
+     "file": "src/value/tanuki_valuation/pipeline.py",
+     "line": 1909,
+     "text": "L.append(\"WATCH: Funda>=50 AND upside>=0% (not BUY)\")"
+    },
+    {
+     "file": "src/value/tanuki_valuation/pipeline.py",
+     "line": 2086,
+     "text": "if upside is not None and upside <= UPSIDE_GATES[\"reverse_dcf_premium\"] and current_price > 0 and base_iv > 0:"
+    }
+   ],
+   "files": [
+    "src/value/tanuki_valuation/pipeline.py"
+   ],
+   "in_layer": false,
+   "duplicated": false
+  },
+  {
+   "id": "growth_bounds",
+   "name": "成長率の上限・下限",
+   "patterns": [
+    "(?i)^\\s*(?:self\\.)?_?(?:growth|g|cagr)_(?:cap|floor|max|min|upper|lower)(?![a-z])\\w*\\s*=(?!=)",
+    "(?i)^\\s*(?:self\\.)?_?(?:cap|floor|max|min)_(?:growth|g|cagr)(?![a-z])\\w*\\s*=(?!=)"
+   ],
+   "sites": [
+    {
+     "file": "src/value/tanuki_valuation/calculator/segment_growth_xbrl.py",
+     "line": 122,
+     "text": "_GROWTH_FLOOR = 0.15"
+    },
+    {
+     "file": "src/value/tanuki_valuation/calculator/segment_growth_xbrl.py",
+     "line": 123,
+     "text": "_GROWTH_CAP = 0.50"
+    },
+    {
+     "file": "src/value/tanuki_valuation/fcf_swing.py",
+     "line": 18,
+     "text": "CAGR_MAX_SWING = 0.20    # CAGR_max が前回から何ポイント以上動いたら印（±）"
+    }
+   ],
+   "files": [
+    "src/value/tanuki_valuation/calculator/segment_growth_xbrl.py",
+    "src/value/tanuki_valuation/fcf_swing.py"
+   ],
+   "in_layer": false,
+   "duplicated": true
+  },
+  {
+   "id": "wacc_beta",
+   "name": "β・WACCの作り方（表・範囲・決め方・式の定義）",
+   "patterns": [
+    "def\\s+_?(?:calculate_wacc|calc_wacc|cost_of_equity|resolve_beta)\\s*\\(",
+    "^\\s*SECTOR_DEFAULT_BETA\\s*(?::[^=\\n]+)?=\\s*\\{",
+    "^\\s*(?:BETA_FLOOR|BETA_CAP|YF_BETA_MIN|YF_BETA_MAX)\\s*=",
+    "\\b0\\.1\\s*<=\\s*\\w*beta\\w*\\s*<=\\s*3\\.0",
+    "function\\s+\\w*(?:[Ww]acc|WACC|[Bb]eta)\\w*\\s*\\("
+   ],
+   "sites": [
+    {
+     "file": "src/value/tanuki_valuation/calculator/wacc.py",
+     "line": 32,
+     "text": "SECTOR_DEFAULT_BETA: Dict[str, float] = {"
+    },
+    {
+     "file": "src/value/tanuki_valuation/calculator/wacc.py",
+     "line": 55,
+     "text": "BETA_FLOOR = 0.3      # beta_config.json へ書くときのクリップ（beta_fetcher.calc_capped_beta）"
+    },
+    {
+     "file": "src/value/tanuki_valuation/calculator/wacc.py",
+     "line": 56,
+     "text": "BETA_CAP = 2.5"
+    },
+    {
+     "file": "src/value/tanuki_valuation/calculator/wacc.py",
+     "line": 57,
+     "text": "YF_BETA_MIN = 0.1     # override が無い銘柄で yfinance のβを採る範囲（resolve_beta）"
+    },
+    {
+     "file": "src/value/tanuki_valuation/calculator/wacc.py",
+     "line": 58,
+     "text": "YF_BETA_MAX = 3.0"
+    },
+    {
+     "file": "src/value/tanuki_valuation/calculator/wacc.py",
+     "line": 61,
+     "text": "def resolve_beta(yf_beta: Optional[float], sector: Optional[str]) -> Tuple[float, str]:"
+    },
+    {
+     "file": "src/value/tanuki_valuation/calculator/wacc.py",
+     "line": 72,
+     "text": "def calculate_wacc("
+    }
+   ],
+   "files": [
+    "src/value/tanuki_valuation/calculator/wacc.py"
+   ],
+   "in_layer": false,
+   "duplicated": false
+  },
+  {
+   "id": "fcf_fallback",
+   "name": "FCFの平均の取り方（採用した系列の平均）",
+   "patterns": [
+    "def\\s+_?get_fcf_5yr_avg\\s*\\(",
+    "\\bfcf_avg\\s*=\\s*float\\(\\s*mean\\("
+   ],
+   "sites": [
+    {
+     "file": "src/value/tanuki_valuation/data_fetcher.py",
+     "line": 667,
+     "text": "fcf_avg = float(mean(fcf_list)) if fcf_list else 0.0     # 採用した系列の平均（年次でもTTMでも同じ1本）"
+    }
+   ],
+   "files": [
+    "src/value/tanuki_valuation/data_fetcher.py"
+   ],
+   "in_layer": false,
+   "duplicated": false
+  },
+  {
+   "id": "eps_shares_basis",
+   "name": "EPSの分母の株式数（期間の利益＝期間の加重平均の株式数〈最大EPSはEPS ANALYZERのTTMの値、無ければ今の株式数〉・1株あたりの理論株価・時価総額＝今の完全希薄化後の株式数）",
+   "patterns": [
+    "def\\s+_?\\w*(?:max_eps_shares|eps_shares_basis)\\w*\\s*\\("
+   ],
+   "sites": [
+    {
+     "file": "src/value/tanuki_valuation/pipeline.py",
+     "line": 193,
+     "text": "def select_max_eps_shares(eps_ttm: dict | None, ttm_end: str | None, diluted_shares) -> tuple:"
+    }
+   ],
+   "files": [
+    "src/value/tanuki_valuation/pipeline.py"
+   ],
+   "in_layer": false,
+   "duplicated": false
+  }
+ ],
+ "non_production_code": [],
+ "non_production_scanned": [
+  {
+   "dir": "common",
+   "file": "common/json_io.py",
+   "decision": "残す（2026-12-14）",
+   "lines": 27,
+   "workflows": [],
+   "code": [
+    "src/market/macro_pulse/05_main.py",
+    "src/market/rates/rate_turn.py"
+   ],
+   "same_dir": [
+    "common/health_history.py",
+    "common/macro_data/fetcher.py",
+    "common/market_data/calendar_universe.py",
+    "common/market_data/fetcher.py",
+    "common/step_rules.py"
+   ],
+   "tests": [
+    "tests/test_output_inventory_check.py"
+   ]
+  },
+  {
+   "dir": "src/market/rates",
+   "file": "src/market/rates/rate_turn.py",
+   "decision": "残す（2026-12-14）",
+   "lines": 368,
+   "workflows": [
+    ".github/workflows/Macro_Data_Update.yml"
+   ],
+   "code": [],
+   "same_dir": [],
+   "tests": [
+    "tests/test_rate_turn.py"
+   ]
+  }
+ ],
+ "f3_zero_reader": [
+  {
+   "name": "spac_shell_detection_log",
+   "in_layer": false,
+   "output": null,
+   "sites": []
+  },
+  {
+   "name": "share_unit_fix_log",
+   "in_layer": false,
+   "output": null,
+   "sites": []
+  },
+  {
+   "name": "low_base_effect",
+   "in_layer": false,
+   "output": null,
+   "sites": [
+    {
+     "file": "src/value/hypecore/hypecore.py",
+     "line": 1090
+    },
+    {
+     "file": "src/value/hypecore/hypecore.py",
+     "line": 1135
+    }
+   ]
+  },
+  {
+   "name": "fields_missing",
+   "in_layer": false,
+   "output": null,
+   "sites": []
+  },
+  {
+   "name": "maturity_monitor",
+   "in_layer": false,
+   "output": null,
+   "sites": [
+    {
+     "file": "src/value/adjusted_eps_analyzer/pipeline.py",
+     "line": 21
+    }
+   ]
+  },
+  {
+   "name": "market_data_violations_log",
+   "in_layer": false,
+   "output": null,
+   "sites": []
+  }
+ ],
+ "deleted": [],
+ "stop_condition": {
+  "outputs": 1,
+  "outputs_with_writer_outside_layer": [],
+  "unresolved_write_sites": [],
+  "python_read_sites_into_layer_resolved": 0,
+  "python_read_sites_unresolved_in_files_mentioning_sec_data": [],
+  "name_hit_sites_resolved": 2,
+  "name_hit_sites_undetermined": [],
+  "ratio_writer": 0.0,
+  "ratio_reader": 0.0,
+  "threshold": 0.1,
+  "hit": false
+ },
+ "screen": {
+  "pages": [
+   "docs/market-monitor/rates/index.html"
+  ],
+  "items": [
+   {
+    "page": "docs/market-monitor/rates/index.html",
+    "key": "all",
+    "has_writer": true,
+    "status": "この段階の書き手あり",
+    "sources": [
+     "docs/market-monitor/rates/data/rate_turn.json"
+    ],
+    "label": "利上げへの転換",
+    "lines": [
+     355
+    ],
+    "decision": "残す（2026-12-14）"
+   },
+   {
+    "page": "docs/market-monitor/rates/index.html",
+    "key": "applies",
+    "has_writer": true,
+    "status": "この段階の書き手あり",
+    "sources": [
+     "docs/market-monitor/rates/data/rate_turn.json"
+    ],
+    "label": "← 利下げ側",
+    "lines": [
+     341
+    ],
+    "decision": "残す（2026-12-14）"
+   },
+   {
+    "page": "docs/market-monitor/rates/index.html",
+    "key": "as_of",
+    "has_writer": true,
+    "status": "この段階の書き手あり",
+    "sources": [
+     "docs/market-monitor/rates/data/rate_turn.json"
+    ],
+    "label": "",
+    "lines": [
+     342
+    ],
+    "decision": "残す（2026-12-14）"
+   },
+   {
+    "page": "docs/market-monitor/rates/index.html",
+    "key": "backtest",
+    "has_writer": true,
+    "status": "この段階の書き手あり",
+    "sources": [
+     "docs/market-monitor/rates/data/rate_turn.json"
+    ],
+    "label": "",
+    "lines": [
+     346
+    ],
+    "decision": "残す（2026-12-14）"
+   },
+   {
+    "page": "docs/market-monitor/rates/index.html",
+    "key": "base",
+    "has_writer": true,
+    "status": "この段階の書き手あり",
+    "sources": [
+     "docs/market-monitor/rates/data/rate_turn.json"
+    ],
+    "label": "",
+    "lines": [
+     347
+    ],
+    "decision": "残す（2026-12-14）"
+   },
+   {
+    "page": "docs/market-monitor/rates/index.html",
+    "key": "changes",
+    "has_writer": true,
+    "status": "この段階の書き手あり",
+    "sources": [
+     "docs/market-monitor/rates/data/rate_turn.json"
+    ],
+    "label": "合わせた強さ（目安の金利の変化）",
+    "lines": [
+     288
+    ],
+    "decision": "残す（2026-12-14）"
+   },
+   {
+    "page": "docs/market-monitor/rates/index.html",
+    "key": "complete_for_current_month",
+    "has_writer": true,
+    "status": "この段階の書き手あり",
+    "sources": [
+     "docs/market-monitor/rates/data/rate_turn.json"
+    ],
+    "label": "今月分の材料（雇用統計など）がまだそろわないため、前の月で判定しています",
+    "lines": [
+     188
+    ],
+    "decision": "残す（2026-12-14）"
+   },
+   {
+    "page": "docs/market-monitor/rates/index.html",
+    "key": "conditions",
+    "has_writer": true,
+    "status": "この段階の書き手あり",
+    "sources": [
+     "docs/market-monitor/rates/data/rate_turn.json"
+    ],
+    "label": "条件",
+    "lines": [
+     322,
+     322
+    ],
+    "decision": "残す（2026-12-14）"
+   },
+   {
+    "page": "docs/market-monitor/rates/index.html",
+    "key": "core_cpi",
+    "has_writer": true,
+    "status": "この段階の書き手あり",
+    "sources": [
+     "docs/market-monitor/rates/data/rate_turn.json"
+    ],
+    "label": "",
+    "lines": [
+     242
+    ],
+    "decision": "残す（2026-12-14）"
+   },
+   {
+    "page": "docs/market-monitor/rates/index.html",
+    "key": "core_pce",
+    "has_writer": true,
+    "status": "この段階の書き手あり",
+    "sources": [
+     "docs/market-monitor/rates/data/rate_turn.json"
+    ],
+    "label": "コアPCE",
+    "lines": [
+     242,
+     248,
+     303,
+     310
+    ],
+    "decision": "残す（2026-12-14）"
+   },
+   {
+    "page": "docs/market-monitor/rates/index.html",
+    "key": "core_pce_yoy",
+    "has_writer": true,
+    "status": "この段階の書き手あり",
+    "sources": [
+     "docs/market-monitor/rates/data/rate_turn.json"
+    ],
+    "label": "コアPCE",
+    "lines": [
+     309,
+     310
+    ],
+    "decision": "残す（2026-12-14）"
+   },
+   {
+    "page": "docs/market-monitor/rates/index.html",
+    "key": "cpi",
+    "has_writer": true,
+    "status": "この段階の書き手あり",
+    "sources": [
+     "docs/market-monitor/rates/data/rate_turn.json"
+    ],
+    "label": "コアPCE",
+    "lines": [
+     242,
+     248
+    ],
+    "decision": "残す（2026-12-14）"
+   },
+   {
+    "page": "docs/market-monitor/rates/index.html",
+    "key": "cut",
+    "has_writer": true,
+    "status": "この段階の書き手あり",
+    "sources": [
+     "docs/market-monitor/rates/data/rate_turn.json"
+    ],
+    "label": "利上げへの転換",
+    "lines": [
+     353,
+     353
+    ],
+    "decision": "残す（2026-12-14）"
+   },
+   {
+    "page": "docs/market-monitor/rates/index.html",
+    "key": "dR",
+    "has_writer": true,
+    "status": "この段階の書き手あり",
+    "sources": [
+     "docs/market-monitor/rates/data/rate_turn.json"
+    ],
+    "label": "合わせた強さ（目安の金利の変化）",
+    "lines": [
+     286,
+     286,
+     286,
+     286,
+     291,
+     294,
+     294,
+     294
+    ],
+    "decision": "残す（2026-12-14）"
+   },
+   {
+    "page": "docs/market-monitor/rates/index.html",
+    "key": "dgs2",
+    "has_writer": true,
+    "status": "この段階の書き手あり",
+    "sources": [
+     "docs/market-monitor/rates/data/rate_turn.json"
+    ],
+    "label": "",
+    "lines": [
+     342
+    ],
+    "decision": "残す（2026-12-14）"
+   },
+   {
+    "page": "docs/market-monitor/rates/index.html",
+    "key": "diff",
+    "has_writer": true,
+    "status": "この段階の書き手あり",
+    "sources": [
+     "docs/market-monitor/rates/data/rate_turn.json"
+    ],
+    "label": "",
+    "lines": [
+     301
+    ],
+    "decision": "残す（2026-12-14）"
+   },
+   {
+    "page": "docs/market-monitor/rates/index.html",
+    "key": "dir",
+    "has_writer": true,
+    "status": "この段階の書き手あり",
+    "sources": [
+     "docs/market-monitor/rates/data/rate_turn.json"
+    ],
+    "label": "",
+    "lines": [
+     194,
+     269
+    ],
+    "decision": "残す（2026-12-14）"
+   },
+   {
+    "page": "docs/market-monitor/rates/index.html",
+    "key": "distance",
+    "has_writer": true,
+    "status": "この段階の書き手あり",
+    "sources": [
+     "docs/market-monitor/rates/data/rate_turn.json"
+    ],
+    "label": "判定しない",
+    "lines": [
+     324,
+     324
+    ],
+    "decision": "残す（2026-12-14）"
+   },
+   {
+    "page": "docs/market-monitor/rates/index.html",
+    "key": "dp",
+    "has_writer": true,
+    "status": "この段階の書き手あり",
+    "sources": [
+     "docs/market-monitor/rates/data/rate_turn.json"
+    ],
+    "label": "コアPCE前年比の変化",
+    "lines": [
+     284,
+     291
+    ],
+    "decision": "残す（2026-12-14）"
+   },
+   {
+    "page": "docs/market-monitor/rates/index.html",
+    "key": "du",
+    "has_writer": true,
+    "status": "この段階の書き手あり",
+    "sources": [
+     "docs/market-monitor/rates/data/rate_turn.json"
+    ],
+    "label": "失業率（3か月平均）の変化",
+    "lines": [
+     285,
+     291
+    ],
+    "decision": "残す（2026-12-14）"
+   },
+   {
+    "page": "docs/market-monitor/rates/index.html",
+    "key": "end",
+    "has_writer": true,
+    "status": "この段階の書き手あり",
+    "sources": [
+     "docs/market-monitor/rates/data/rate_turn.json"
+    ],
+    "label": "",
+    "lines": [
+     347
+    ],
+    "decision": "残す（2026-12-14）"
+   },
+   {
+    "page": "docs/market-monitor/rates/index.html",
+    "key": "ff",
+    "has_writer": true,
+    "status": "この段階の書き手あり",
+    "sources": [
+     "docs/market-monitor/rates/data/rate_turn.json"
+    ],
+    "label": "年",
+    "lines": [
+     303,
+     304
+    ],
+    "decision": "残す（2026-12-14）"
+   },
+   {
+    "page": "docs/market-monitor/rates/index.html",
+    "key": "gap",
+    "has_writer": true,
+    "status": "この段階の書き手あり",
+    "sources": [
+     "docs/market-monitor/rates/data/rate_turn.json"
+    ],
+    "label": "へ",
+    "lines": [
+     209,
+     211,
+     213,
+     220,
+     225
+    ],
+    "decision": "残す（2026-12-14）"
+   },
+   {
+    "page": "docs/market-monitor/rates/index.html",
+    "key": "gauges",
+    "has_writer": true,
+    "status": "この段階の書き手あり",
+    "sources": [
+     "docs/market-monitor/rates/data/rate_turn.json"
+    ],
+    "label": "合わせた強さ（目安の金利の変化）",
+    "lines": [
+     286,
+     288,
+     333
+    ],
+    "decision": "残す（2026-12-14）"
+   },
+   {
+    "page": "docs/market-monitor/rates/index.html",
+    "key": "generated_at",
+    "has_writer": true,
+    "status": "この段階の書き手あり",
+    "sources": [
+     "docs/market-monitor/rates/data/rate_turn.json"
+    ],
+    "label": "",
+    "lines": [
+     186,
+     187
+    ],
+    "decision": "残す（2026-12-14）"
+   },
+   {
+    "page": "docs/market-monitor/rates/index.html",
+    "key": "gs2",
+    "has_writer": true,
+    "status": "この段階の書き手あり",
+    "sources": [
+     "docs/market-monitor/rates/data/rate_turn.json"
+    ],
+    "label": "政策金利（上限）",
+    "lines": [
+     242,
+     249
+    ],
+    "decision": "残す（2026-12-14）"
+   },
+   {
+    "page": "docs/market-monitor/rates/index.html",
+    "key": "hike",
+    "has_writer": true,
+    "status": "この段階の書き手あり",
+    "sources": [
+     "docs/market-monitor/rates/data/rate_turn.json"
+    ],
+    "label": "利上げへの転換",
+    "lines": [
+     353
+    ],
+    "decision": "残す（2026-12-14）"
+   },
+   {
+    "page": "docs/market-monitor/rates/index.html",
+    "key": "history",
+    "has_writer": true,
+    "status": "この段階の書き手あり",
+    "sources": [
+     "docs/market-monitor/rates/data/rate_turn.json"
+    ],
+    "label": "",
+    "lines": [
+     240
+    ],
+    "decision": "残す（2026-12-14）"
+   },
+   {
+    "page": "docs/market-monitor/rates/index.html",
+    "key": "hits",
+    "has_writer": true,
+    "status": "この段階の書き手あり",
+    "sources": [
+     "docs/market-monitor/rates/data/rate_turn.json"
+    ],
+    "label": "状態",
+    "lines": [
+     349
+    ],
+    "decision": "残す（2026-12-14）"
+   },
+   {
+    "page": "docs/market-monitor/rates/index.html",
+    "key": "jobs",
+    "has_writer": true,
+    "status": "この段階の書き手あり",
+    "sources": [
+     "docs/market-monitor/rates/data/rate_turn.json"
+    ],
+    "label": "失業率（3か月平均）の変化",
+    "lines": [
+     285
+    ],
+    "decision": "残す（2026-12-14）"
+   },
+   {
+    "page": "docs/market-monitor/rates/index.html",
+    "key": "judgement_month",
+    "has_writer": true,
+    "status": "この段階の書き手あり",
+    "sources": [
+     "docs/market-monitor/rates/data/rate_turn.json"
+    ],
+    "label": "",
+    "lines": [
+     187
+    ],
+    "decision": "残す（2026-12-14）"
+   },
+   {
+    "page": "docs/market-monitor/rates/index.html",
+    "key": "latest",
+    "has_writer": true,
+    "status": "この段階の書き手あり",
+    "sources": [
+     "docs/market-monitor/rates/data/rate_turn.json"
+    ],
+    "label": "長期",
+    "lines": [
+     305,
+     323,
+     323
+    ],
+    "decision": "残す（2026-12-14）"
+   },
+   {
+    "page": "docs/market-monitor/rates/index.html",
+    "key": "latest_month",
+    "has_writer": true,
+    "status": "この段階の書き手あり",
+    "sources": [
+     "docs/market-monitor/rates/data/rate_turn.json"
+    ],
+    "label": "条件",
+    "lines": [
+     323
+    ],
+    "decision": "残す（2026-12-14）"
+   },
+   {
+    "page": "docs/market-monitor/rates/index.html",
+    "key": "lead_1_3",
+    "has_writer": true,
+    "status": "この段階の書き手あり",
+    "sources": [
+     "docs/market-monitor/rates/data/rate_turn.json"
+    ],
+    "label": "状態",
+    "lines": [
+     350
+    ],
+    "decision": "残す（2026-12-14）"
+   },
+   {
+    "page": "docs/market-monitor/rates/index.html",
+    "key": "lead_3_6",
+    "has_writer": true,
+    "status": "この段階の書き手あり",
+    "sources": [
+     "docs/market-monitor/rates/data/rate_turn.json"
+    ],
+    "label": "状態",
+    "lines": [
+     350
+    ],
+    "decision": "残す（2026-12-14）"
+   },
+   {
+    "page": "docs/market-monitor/rates/index.html",
+    "key": "ledger",
+    "has_writer": true,
+    "status": "この段階の書き手あり",
+    "sources": [
+     "docs/market-monitor/rates/data/rate_turn.json"
+    ],
+    "label": "以下",
+    "lines": [
+     317
+    ],
+    "decision": "残す（2026-12-14）"
+   },
+   {
+    "page": "docs/market-monitor/rates/index.html",
+    "key": "lit",
+    "has_writer": true,
+    "status": "この段階の書き手あり",
+    "sources": [
+     "docs/market-monitor/rates/data/rate_turn.json"
+    ],
+    "label": "失業率が直近の最低から % 上がり、サーム則の目安（%）を超えています。",
+    "lines": [
+     204,
+     335,
+     335
+    ],
+    "decision": "残す（2026-12-14）"
+   },
+   {
+    "page": "docs/market-monitor/rates/index.html",
+    "key": "lit_count",
+    "has_writer": true,
+    "status": "この段階の書き手あり",
+    "sources": [
+     "docs/market-monitor/rates/data/rate_turn.json"
+    ],
+    "label": "への転換",
+    "lines": [
+     202,
+     331
+    ],
+    "decision": "残す（2026-12-14）"
+   },
+   {
+    "page": "docs/market-monitor/rates/index.html",
+    "key": "longer_run",
+    "has_writer": true,
+    "status": "この段階の書き手あり",
+    "sources": [
+     "docs/market-monitor/rates/data/rate_turn.json"
+    ],
+    "label": "長期",
+    "lines": [
+     304,
+     304,
+     307
+    ],
+    "decision": "残す（2026-12-14）"
+   },
+   {
+    "page": "docs/market-monitor/rates/index.html",
+    "key": "lower",
+    "has_writer": true,
+    "status": "この段階の書き手あり",
+    "sources": [
+     "docs/market-monitor/rates/data/rate_turn.json"
+    ],
+    "label": "政策金利",
+    "lines": [
+     201
+    ],
+    "decision": "残す（2026-12-14）"
+   },
+   {
+    "page": "docs/market-monitor/rates/index.html",
+    "key": "market",
+    "has_writer": true,
+    "status": "この段階の書き手あり",
+    "sources": [
+     "docs/market-monitor/rates/data/rate_turn.json"
+    ],
+    "label": "",
+    "lines": [
+     357,
+     357
+    ],
+    "decision": "残す（2026-12-14）"
+   },
+   {
+    "page": "docs/market-monitor/rates/index.html",
+    "key": "market_daily",
+    "has_writer": true,
+    "status": "この段階の書き手あり",
+    "sources": [
+     "docs/market-monitor/rates/data/rate_turn.json"
+    ],
+    "label": "← 利下げ側",
+    "lines": [
+     340
+    ],
+    "decision": "残す（2026-12-14）"
+   },
+   {
+    "page": "docs/market-monitor/rates/index.html",
+    "key": "meeting",
+    "has_writer": true,
+    "status": "この段階の書き手あり",
+    "sources": [
+     "docs/market-monitor/rates/data/rate_turn.json"
+    ],
+    "label": "の会合",
+    "lines": [
+     301,
+     319
+    ],
+    "decision": "残す（2026-12-14）"
+   },
+   {
+    "page": "docs/market-monitor/rates/index.html",
+    "key": "meetings_ahead",
+    "has_writer": true,
+    "status": "この段階の書き手あり",
+    "sources": [
+     "docs/market-monitor/rates/data/rate_turn.json"
+    ],
+    "label": "",
+    "lines": [
+     196
+    ],
+    "decision": "残す（2026-12-14）"
+   },
+   {
+    "page": "docs/market-monitor/rates/index.html",
+    "key": "met",
+    "has_writer": true,
+    "status": "この段階の書き手あり",
+    "sources": [
+     "docs/market-monitor/rates/data/rate_turn.json"
+    ],
+    "label": "判定しない",
+    "lines": [
+     324,
+     324
+    ],
+    "decision": "残す（2026-12-14）"
+   },
+   {
+    "page": "docs/market-monitor/rates/index.html",
+    "key": "metrics",
+    "has_writer": true,
+    "status": "この段階の書き手あり",
+    "sources": [
+     "docs/market-monitor/rates/data/rate_turn.json"
+    ],
+    "label": "",
+    "lines": [
+     199,
+     280
+    ],
+    "decision": "残す（2026-12-14）"
+   },
+   {
+    "page": "docs/market-monitor/rates/index.html",
+    "key": "mid",
+    "has_writer": true,
+    "status": "この段階の書き手あり",
+    "sources": [
+     "docs/market-monitor/rates/data/rate_turn.json"
+    ],
+    "label": "",
+    "lines": [
+     301
+    ],
+    "decision": "残す（2026-12-14）"
+   },
+   {
+    "page": "docs/market-monitor/rates/index.html",
+    "key": "month",
+    "has_writer": true,
+    "status": "この段階の書き手あり",
+    "sources": [
+     "docs/market-monitor/rates/data/rate_turn.json"
+    ],
+    "label": "へ",
+    "lines": [
+     211,
+     220,
+     229,
+     252,
+     269,
+     291,
+     292,
+     306
+    ],
+    "decision": "残す（2026-12-14）"
+   },
+   {
+    "page": "docs/market-monitor/rates/index.html",
+    "key": "months",
+    "has_writer": true,
+    "status": "この段階の書き手あり",
+    "sources": [
+     "docs/market-monitor/rates/data/rate_turn.json"
+    ],
+    "label": "政策金利（上限）",
+    "lines": [
+     240,
+     242,
+     252,
+     261,
+     347,
+     349
+    ],
+    "decision": "残す（2026-12-14）"
+   },
+   {
+    "page": "docs/market-monitor/rates/index.html",
+    "key": "natural",
+    "has_writer": true,
+    "status": "この段階の書き手あり",
+    "sources": [
+     "docs/market-monitor/rates/data/rate_turn.json"
+    ],
+    "label": "コアPCE",
+    "lines": [
+     242,
+     248
+    ],
+    "decision": "残す（2026-12-14）"
+   },
+   {
+    "page": "docs/market-monitor/rates/index.html",
+    "key": "next_dir",
+    "has_writer": true,
+    "status": "この段階の書き手あり",
+    "sources": [
+     "docs/market-monitor/rates/data/rate_turn.json"
+    ],
+    "label": "",
+    "lines": [
+     194,
+     330,
+     330
+    ],
+    "decision": "残す（2026-12-14）"
+   },
+   {
+    "page": "docs/market-monitor/rates/index.html",
+    "key": "next_year",
+    "has_writer": true,
+    "status": "この段階の書き手あり",
+    "sources": [
+     "docs/market-monitor/rates/data/rate_turn.json"
+    ],
+    "label": "",
+    "lines": [
+     301
+    ],
+    "decision": "残す（2026-12-14）"
+   },
+   {
+    "page": "docs/market-monitor/rates/index.html",
+    "key": "next_year_ff",
+    "has_writer": true,
+    "status": "この段階の書き手あり",
+    "sources": [
+     "docs/market-monitor/rates/data/rate_turn.json"
+    ],
+    "label": "",
+    "lines": [
+     301
+    ],
+    "decision": "残す（2026-12-14）"
+   },
+   {
+    "page": "docs/market-monitor/rates/index.html",
+    "key": "p",
+    "has_writer": true,
+    "status": "この段階の書き手あり",
+    "sources": [
+     "docs/market-monitor/rates/data/rate_turn.json"
+    ],
+    "label": "へ",
+    "lines": [
+     209,
+     211,
+     213,
+     220,
+     225,
+     284
+    ],
+    "decision": "残す（2026-12-14）"
+   },
+   {
+    "page": "docs/market-monitor/rates/index.html",
+    "key": "path",
+    "has_writer": true,
+    "status": "この段階の書き手あり",
+    "sources": [
+     "docs/market-monitor/rates/data/rate_turn.json"
+    ],
+    "label": "",
+    "lines": [
+     208
+    ],
+    "decision": "残す（2026-12-14）"
+   },
+   {
+    "page": "docs/market-monitor/rates/index.html",
+    "key": "pce",
+    "has_writer": true,
+    "status": "この段階の書き手あり",
+    "sources": [
+     "docs/market-monitor/rates/data/rate_turn.json"
+    ],
+    "label": "年",
+    "lines": [
+     303
+    ],
+    "decision": "残す（2026-12-14）"
+   },
+   {
+    "page": "docs/market-monitor/rates/index.html",
+    "key": "policy",
+    "has_writer": true,
+    "status": "この段階の書き手あり",
+    "sources": [
+     "docs/market-monitor/rates/data/rate_turn.json"
+    ],
+    "label": "政策金利",
+    "lines": [
+     201,
+     201,
+     300
+    ],
+    "decision": "残す（2026-12-14）"
+   },
+   {
+    "page": "docs/market-monitor/rates/index.html",
+    "key": "price",
+    "has_writer": true,
+    "status": "この段階の書き手あり",
+    "sources": [
+     "docs/market-monitor/rates/data/rate_turn.json"
+    ],
+    "label": "コアPCE前年比の変化",
+    "lines": [
+     284
+    ],
+    "decision": "残す（2026-12-14）"
+   },
+   {
+    "page": "docs/market-monitor/rates/index.html",
+    "key": "rate",
+    "has_writer": true,
+    "status": "この段階の書き手あり",
+    "sources": [
+     "docs/market-monitor/rates/data/rate_turn.json"
+    ],
+    "label": "",
+    "lines": [
+     346,
+     346
+    ],
+    "decision": "残す（2026-12-14）"
+   },
+   {
+    "page": "docs/market-monitor/rates/index.html",
+    "key": "rows",
+    "has_writer": true,
+    "status": "この段階の書き手あり",
+    "sources": [
+     "docs/market-monitor/rates/data/rate_turn.json"
+    ],
+    "label": "年",
+    "lines": [
+     303,
+     305
+    ],
+    "decision": "残す（2026-12-14）"
+   },
+   {
+    "page": "docs/market-monitor/rates/index.html",
+    "key": "sahm",
+    "has_writer": true,
+    "status": "この段階の書き手あり",
+    "sources": [
+     "docs/market-monitor/rates/data/rate_turn.json"
+    ],
+    "label": "失業率が直近の最低から % 上がり、サーム則の目安（%）を超えています。",
+    "lines": [
+     204,
+     204,
+     204,
+     340
+    ],
+    "decision": "残す（2026-12-14）"
+   },
+   {
+    "page": "docs/market-monitor/rates/index.html",
+    "key": "sep",
+    "has_writer": true,
+    "status": "この段階の書き手あり",
+    "sources": [
+     "docs/market-monitor/rates/data/rate_turn.json"
+    ],
+    "label": "",
+    "lines": [
+     300
+    ],
+    "decision": "残す（2026-12-14）"
+   },
+   {
+    "page": "docs/market-monitor/rates/index.html",
+    "key": "signals",
+    "has_writer": true,
+    "status": "この段階の書き手あり",
+    "sources": [
+     "docs/market-monitor/rates/data/rate_turn.json"
+    ],
+    "label": "",
+    "lines": [
+     346
+    ],
+    "decision": "残す（2026-12-14）"
+   },
+   {
+    "page": "docs/market-monitor/rates/index.html",
+    "key": "since",
+    "has_writer": true,
+    "status": "この段階の書き手あり",
+    "sources": [
+     "docs/market-monitor/rates/data/rate_turn.json"
+    ],
+    "label": "いまの姿勢",
+    "lines": [
+     200
+    ],
+    "decision": "残す（2026-12-14）"
+   },
+   {
+    "page": "docs/market-monitor/rates/index.html",
+    "key": "stage",
+    "has_writer": true,
+    "status": "この段階の書き手あり",
+    "sources": [
+     "docs/market-monitor/rates/data/rate_turn.json"
+    ],
+    "label": "",
+    "lines": [
+     194
+    ],
+    "decision": "残す（2026-12-14）"
+   },
+   {
+    "page": "docs/market-monitor/rates/index.html",
+    "key": "stance",
+    "has_writer": true,
+    "status": "この段階の書き手あり",
+    "sources": [
+     "docs/market-monitor/rates/data/rate_turn.json"
+    ],
+    "label": "いまの姿勢",
+    "lines": [
+     194,
+     194,
+     200,
+     319,
+     319,
+     330,
+     330
+    ],
+    "decision": "残す（2026-12-14）"
+   },
+   {
+    "page": "docs/market-monitor/rates/index.html",
+    "key": "start",
+    "has_writer": true,
+    "status": "この段階の書き手あり",
+    "sources": [
+     "docs/market-monitor/rates/data/rate_turn.json"
+    ],
+    "label": "",
+    "lines": [
+     347
+    ],
+    "decision": "残す（2026-12-14）"
+   },
+   {
+    "page": "docs/market-monitor/rates/index.html",
+    "key": "statement_url",
+    "has_writer": true,
+    "status": "ほかの書き手あり",
+    "sources": [
+     "docs/market-monitor/rates/data/rate_turn.json"
+    ],
+    "label": "声明を読む",
+    "lines": [
+     318,
+     318
+    ],
+    "decision": "残す（2026-12-14）"
+   },
+   {
+    "page": "docs/market-monitor/rates/index.html",
+    "key": "status",
+    "has_writer": true,
+    "status": "ほかの書き手あり",
+    "sources": [
+     "docs/market-monitor/rates/data/rate_turn.json"
+    ],
+    "label": "姿勢と条件はまだ書いていません。「失業率が4.2%以下の間は利上げ姿勢」のような",
+    "lines": [
+     320,
+     364
+    ],
+    "decision": "残す（2026-12-14）"
+   },
+   {
+    "page": "docs/market-monitor/rates/index.html",
+    "key": "summary",
+    "has_writer": true,
+    "status": "ほかの書き手あり",
+    "sources": [
+     "docs/market-monitor/rates/data/rate_turn.json"
+    ],
+    "label": "姿勢と条件はまだ書いていません。「失業率が4.2%以下の間は利上げ姿勢」のような",
+    "lines": [
+     321,
+     321
+    ],
+    "decision": "残す（2026-12-14）"
+   },
+   {
+    "page": "docs/market-monitor/rates/index.html",
+    "key": "target",
+    "has_writer": true,
+    "status": "この段階の書き手あり",
+    "sources": [
+     "docs/market-monitor/rates/data/rate_turn.json"
+    ],
+    "label": "政策金利（上限）",
+    "lines": [
+     242,
+     249
+    ],
+    "decision": "残す（2026-12-14）"
+   },
+   {
+    "page": "docs/market-monitor/rates/index.html",
+    "key": "text",
+    "has_writer": true,
+    "status": "この段階の書き手あり",
+    "sources": [
+     "docs/market-monitor/rates/data/rate_turn.json"
+    ],
+    "label": "",
+    "lines": [
+     199,
+     281
+    ],
+    "decision": "残す（2026-12-14）"
+   },
+   {
+    "page": "docs/market-monitor/rates/index.html",
+    "key": "threshold",
+    "has_writer": true,
+    "status": "この段階の書き手あり",
+    "sources": [
+     "docs/market-monitor/rates/data/rate_turn.json"
+    ],
+    "label": "失業率が直近の最低から % 上がり、サーム則の目安（%）を超えています。",
+    "lines": [
+     204,
+     286,
+     288,
+     323,
+     334,
+     334,
+     338,
+     341
+    ],
+    "decision": "残す（2026-12-14）"
+   },
+   {
+    "page": "docs/market-monitor/rates/index.html",
+    "key": "turn",
+    "has_writer": true,
+    "status": "この段階の書き手あり",
+    "sources": [
+     "docs/market-monitor/rates/data/rate_turn.json"
+    ],
+    "label": "へ",
+    "lines": [
+     211,
+     211,
+     226,
+     228,
+     228,
+     229,
+     229,
+     229,
+     229
+    ],
+    "decision": "残す（2026-12-14）"
+   },
+   {
+    "page": "docs/market-monitor/rates/index.html",
+    "key": "turns",
+    "has_writer": true,
+    "status": "この段階の書き手あり",
+    "sources": [
+     "docs/market-monitor/rates/data/rate_turn.json"
+    ],
+    "label": "政策金利（上限）",
+    "lines": [
+     252,
+     350,
+     350,
+     355,
+     357,
+     357,
+     357,
+     357
+    ],
+    "decision": "残す（2026-12-14）"
+   },
+   {
+    "page": "docs/market-monitor/rates/index.html",
+    "key": "u",
+    "has_writer": true,
+    "status": "この段階の書き手あり",
+    "sources": [
+     "docs/market-monitor/rates/data/rate_turn.json"
+    ],
+    "label": "へ",
+    "lines": [
+     211,
+     220,
+     285
+    ],
+    "decision": "残す（2026-12-14）"
+   },
+   {
+    "page": "docs/market-monitor/rates/index.html",
+    "key": "unemployment",
+    "has_writer": true,
+    "status": "この段階の書き手あり",
+    "sources": [
+     "docs/market-monitor/rates/data/rate_turn.json"
+    ],
+    "label": "コアPCE",
+    "lines": [
+     242,
+     248,
+     303,
+     304,
+     307,
+     307,
+     308,
+     308
+    ],
+    "decision": "残す（2026-12-14）"
+   },
+   {
+    "page": "docs/market-monitor/rates/index.html",
+    "key": "upper",
+    "has_writer": true,
+    "status": "この段階の書き手あり",
+    "sources": [
+     "docs/market-monitor/rates/data/rate_turn.json"
+    ],
+    "label": "政策金利",
+    "lines": [
+     201
+    ],
+    "decision": "残す（2026-12-14）"
+   },
+   {
+    "page": "docs/market-monitor/rates/index.html",
+    "key": "ustar",
+    "has_writer": true,
+    "status": "この段階の書き手あり",
+    "sources": [
+     "docs/market-monitor/rates/data/rate_turn.json"
+    ],
+    "label": "へ",
+    "lines": [
+     211
+    ],
+    "decision": "残す（2026-12-14）"
+   },
+   {
+    "page": "docs/market-monitor/rates/index.html",
+    "key": "value",
+    "has_writer": true,
+    "status": "この段階の書き手あり",
+    "sources": [
+     "docs/market-monitor/rates/data/rate_turn.json"
+    ],
+    "label": "失業率が直近の最低から % 上がり、サーム則の目安（%）を超えています。",
+    "lines": [
+     204,
+     258,
+     258,
+     306,
+     306,
+     333,
+     333,
+     336,
+     337,
+     337,
+     341
+    ],
+    "decision": "残す（2026-12-14）"
+   },
+   {
+    "page": "docs/market-monitor/rates/index.html",
+    "key": "vector",
+    "has_writer": true,
+    "status": "この段階の書き手あり",
+    "sources": [
+     "docs/market-monitor/rates/data/rate_turn.json"
+    ],
+    "label": "合わせた強さ（目安の金利の変化）",
+    "lines": [
+     286,
+     288,
+     357,
+     357
+    ],
+    "decision": "残す（2026-12-14）"
+   },
+   {
+    "page": "docs/market-monitor/rates/index.html",
+    "key": "vs_mid",
+    "has_writer": true,
+    "status": "この段階の書き手あり",
+    "sources": [
+     "docs/market-monitor/rates/data/rate_turn.json"
+    ],
+    "label": "",
+    "lines": [
+     342
+    ],
+    "decision": "残す（2026-12-14）"
+   },
+   {
+    "page": "docs/market-monitor/rates/index.html",
+    "key": "words",
+    "has_writer": true,
+    "status": "この段階の書き手あり",
+    "sources": [
+     "docs/market-monitor/rates/data/rate_turn.json"
+    ],
+    "label": "",
+    "lines": [
+     199,
+     280
+    ],
+    "decision": "残す（2026-12-14）"
+   },
+   {
+    "page": "docs/market-monitor/rates/index.html",
+    "key": "year",
+    "has_writer": true,
+    "status": "この段階の書き手あり",
+    "sources": [
+     "docs/market-monitor/rates/data/rate_turn.json"
+    ],
+    "label": "年",
+    "lines": [
+     303,
+     308,
+     310
+    ],
+    "decision": "残す（2026-12-14）"
+   }
+  ],
+  "unread_keys": [
+   {
+    "key": "core_cpi_yoy",
+    "sources": [
+     "docs/market-monitor/rates/data/rate_turn.json"
+    ],
+    "parents": [
+     "latest"
+    ],
+    "note": "残す（動的な読み）: evaluate_ledger が、台帳（config/fomc_stance_ledger.json）の条件の indicator の名前で選んで読む"
+   },
+   {
+    "key": "cpi_yoy",
+    "sources": [
+     "docs/market-monitor/rates/data/rate_turn.json"
+    ],
+    "parents": [
+     "latest"
+    ],
+    "note": "残す（動的な読み）: evaluate_ledger が、台帳（config/fomc_stance_ledger.json）の条件の indicator の名前で選んで読む"
+   },
+   {
+    "key": "none",
+    "sources": [
+     "docs/market-monitor/rates/data/rate_turn.json"
+    ],
+    "parents": [
+     "signals"
+    ],
+    "note": "残す（動的な読み）: 金利画面の renderBacktest が S[k] の形（キーを変数で渡す）で読む"
+   },
+   {
+    "key": "one",
+    "sources": [
+     "docs/market-monitor/rates/data/rate_turn.json"
+    ],
+    "parents": [
+     "signals"
+    ],
+    "note": "残す（動的な読み）: 金利画面の renderBacktest が S[k] の形（キーを変数で渡す）で読む"
+   },
+   {
+    "key": "side",
+    "sources": [
+     "docs/market-monitor/rates/data/rate_turn.json"
+    ],
+    "parents": [
+     "words"
+    ],
+    "note": "残す（確認用）: 物価と雇用の動きの判定の言葉だけの部分。tests/test_rate_turn.py（テスト）が読む。画面は text を読む"
+   }
+  ],
+  "written_key_count": 85,
+  "stale_keys": [
+   {
+    "key": "statement_url",
+    "sources": [
+     "docs/market-monitor/rates/data/rate_turn.json"
+    ]
+   },
+   {
+    "key": "status",
+    "sources": [
+     "docs/market-monitor/rates/data/rate_turn.json"
+    ]
+   },
+   {
+    "key": "summary",
+    "sources": [
+     "docs/market-monitor/rates/data/rate_turn.json"
+    ]
+   }
+  ],
+  "sections": [
+   {
+    "page": "docs/market-monitor/rates/index.html",
+    "section": "（ページの先頭）",
+    "keys": [
+     {
+      "key": "all",
+      "status": "この段階の書き手あり",
+      "lines": [
+       355
+      ]
+     },
+     {
+      "key": "applies",
+      "status": "この段階の書き手あり",
+      "lines": [
+       341
+      ]
+     },
+     {
+      "key": "as_of",
+      "status": "この段階の書き手あり",
+      "lines": [
+       342
+      ]
+     },
+     {
+      "key": "backtest",
+      "status": "この段階の書き手あり",
+      "lines": [
+       346
+      ]
+     },
+     {
+      "key": "base",
+      "status": "この段階の書き手あり",
+      "lines": [
+       347
+      ]
+     },
+     {
+      "key": "changes",
+      "status": "この段階の書き手あり",
+      "lines": [
+       288
+      ]
+     },
+     {
+      "key": "complete_for_current_month",
+      "status": "この段階の書き手あり",
+      "lines": [
+       188
+      ]
+     },
+     {
+      "key": "conditions",
+      "status": "この段階の書き手あり",
+      "lines": [
+       322,
+       322
+      ]
+     },
+     {
+      "key": "core_cpi",
+      "status": "この段階の書き手あり",
+      "lines": [
+       242
+      ]
+     },
+     {
+      "key": "core_pce",
+      "status": "この段階の書き手あり",
+      "lines": [
+       242,
+       248,
+       303,
+       310
+      ]
+     },
+     {
+      "key": "core_pce_yoy",
+      "status": "この段階の書き手あり",
+      "lines": [
+       309,
+       310
+      ]
+     },
+     {
+      "key": "cpi",
+      "status": "この段階の書き手あり",
+      "lines": [
+       242,
+       248
+      ]
+     },
+     {
+      "key": "cut",
+      "status": "この段階の書き手あり",
+      "lines": [
+       353,
+       353
+      ]
+     },
+     {
+      "key": "dR",
+      "status": "この段階の書き手あり",
+      "lines": [
+       286,
+       286,
+       286,
+       286,
+       291,
+       294,
+       294,
+       294
+      ]
+     },
+     {
+      "key": "dgs2",
+      "status": "この段階の書き手あり",
+      "lines": [
+       342
+      ]
+     },
+     {
+      "key": "diff",
+      "status": "この段階の書き手あり",
+      "lines": [
+       301
+      ]
+     },
+     {
+      "key": "dir",
+      "status": "この段階の書き手あり",
+      "lines": [
+       194
+      ]
+     },
+     {
+      "key": "distance",
+      "status": "この段階の書き手あり",
+      "lines": [
+       324,
+       324
+      ]
+     },
+     {
+      "key": "dp",
+      "status": "この段階の書き手あり",
+      "lines": [
+       284,
+       291
+      ]
+     },
+     {
+      "key": "du",
+      "status": "この段階の書き手あり",
+      "lines": [
+       285,
+       291
+      ]
+     },
+     {
+      "key": "end",
+      "status": "この段階の書き手あり",
+      "lines": [
+       347
+      ]
+     },
+     {
+      "key": "ff",
+      "status": "この段階の書き手あり",
+      "lines": [
+       303,
+       304
+      ]
+     },
+     {
+      "key": "gap",
+      "status": "この段階の書き手あり",
+      "lines": [
+       209,
+       211,
+       213,
+       220,
+       225
+      ]
+     },
+     {
+      "key": "gauges",
+      "status": "この段階の書き手あり",
+      "lines": [
+       286,
+       288,
+       333
+      ]
+     },
+     {
+      "key": "generated_at",
+      "status": "この段階の書き手あり",
+      "lines": [
+       186,
+       187
+      ]
+     },
+     {
+      "key": "gs2",
+      "status": "この段階の書き手あり",
+      "lines": [
+       242,
+       249
+      ]
+     },
+     {
+      "key": "hike",
+      "status": "この段階の書き手あり",
+      "lines": [
+       353
+      ]
+     },
+     {
+      "key": "history",
+      "status": "この段階の書き手あり",
+      "lines": [
+       240
+      ]
+     },
+     {
+      "key": "hits",
+      "status": "この段階の書き手あり",
+      "lines": [
+       349
+      ]
+     },
+     {
+      "key": "jobs",
+      "status": "この段階の書き手あり",
+      "lines": [
+       285
+      ]
+     },
+     {
+      "key": "judgement_month",
+      "status": "この段階の書き手あり",
+      "lines": [
+       187
+      ]
+     },
+     {
+      "key": "latest",
+      "status": "この段階の書き手あり",
+      "lines": [
+       305,
+       323,
+       323
+      ]
+     },
+     {
+      "key": "latest_month",
+      "status": "この段階の書き手あり",
+      "lines": [
+       323
+      ]
+     },
+     {
+      "key": "lead_1_3",
+      "status": "この段階の書き手あり",
+      "lines": [
+       350
+      ]
+     },
+     {
+      "key": "lead_3_6",
+      "status": "この段階の書き手あり",
+      "lines": [
+       350
+      ]
+     },
+     {
+      "key": "ledger",
+      "status": "この段階の書き手あり",
+      "lines": [
+       317
+      ]
+     },
+     {
+      "key": "lit",
+      "status": "この段階の書き手あり",
+      "lines": [
+       204,
+       335,
+       335
+      ]
+     },
+     {
+      "key": "lit_count",
+      "status": "この段階の書き手あり",
+      "lines": [
+       202,
+       331
+      ]
+     },
+     {
+      "key": "longer_run",
+      "status": "この段階の書き手あり",
+      "lines": [
+       304,
+       304,
+       307
+      ]
+     },
+     {
+      "key": "lower",
+      "status": "この段階の書き手あり",
+      "lines": [
+       201
+      ]
+     },
+     {
+      "key": "market",
+      "status": "この段階の書き手あり",
+      "lines": [
+       357,
+       357
+      ]
+     },
+     {
+      "key": "market_daily",
+      "status": "この段階の書き手あり",
+      "lines": [
+       340
+      ]
+     },
+     {
+      "key": "meeting",
+      "status": "この段階の書き手あり",
+      "lines": [
+       301,
+       319
+      ]
+     },
+     {
+      "key": "meetings_ahead",
+      "status": "この段階の書き手あり",
+      "lines": [
+       196
+      ]
+     },
+     {
+      "key": "met",
+      "status": "この段階の書き手あり",
+      "lines": [
+       324,
+       324
+      ]
+     },
+     {
+      "key": "metrics",
+      "status": "この段階の書き手あり",
+      "lines": [
+       199,
+       280
+      ]
+     },
+     {
+      "key": "mid",
+      "status": "この段階の書き手あり",
+      "lines": [
+       301
+      ]
+     },
+     {
+      "key": "month",
+      "status": "この段階の書き手あり",
+      "lines": [
+       211,
+       220,
+       229,
+       291,
+       292,
+       306
+      ]
+     },
+     {
+      "key": "months",
+      "status": "この段階の書き手あり",
+      "lines": [
+       240,
+       242,
+       347,
+       349
+      ]
+     },
+     {
+      "key": "natural",
+      "status": "この段階の書き手あり",
+      "lines": [
+       242,
+       248
+      ]
+     },
+     {
+      "key": "next_dir",
+      "status": "この段階の書き手あり",
+      "lines": [
+       194,
+       330,
+       330
+      ]
+     },
+     {
+      "key": "next_year",
+      "status": "この段階の書き手あり",
+      "lines": [
+       301
+      ]
+     },
+     {
+      "key": "next_year_ff",
+      "status": "この段階の書き手あり",
+      "lines": [
+       301
+      ]
+     },
+     {
+      "key": "p",
+      "status": "この段階の書き手あり",
+      "lines": [
+       209,
+       211,
+       213,
+       220,
+       225,
+       284
+      ]
+     },
+     {
+      "key": "path",
+      "status": "この段階の書き手あり",
+      "lines": [
+       208
+      ]
+     },
+     {
+      "key": "pce",
+      "status": "この段階の書き手あり",
+      "lines": [
+       303
+      ]
+     },
+     {
+      "key": "policy",
+      "status": "この段階の書き手あり",
+      "lines": [
+       201,
+       201,
+       300
+      ]
+     },
+     {
+      "key": "price",
+      "status": "この段階の書き手あり",
+      "lines": [
+       284
+      ]
+     },
+     {
+      "key": "rate",
+      "status": "この段階の書き手あり",
+      "lines": [
+       346,
+       346
+      ]
+     },
+     {
+      "key": "rows",
+      "status": "この段階の書き手あり",
+      "lines": [
+       303,
+       305
+      ]
+     },
+     {
+      "key": "sahm",
+      "status": "この段階の書き手あり",
+      "lines": [
+       204,
+       204,
+       204,
+       340
+      ]
+     },
+     {
+      "key": "sep",
+      "status": "この段階の書き手あり",
+      "lines": [
+       300
+      ]
+     },
+     {
+      "key": "signals",
+      "status": "この段階の書き手あり",
+      "lines": [
+       346
+      ]
+     },
+     {
+      "key": "since",
+      "status": "この段階の書き手あり",
+      "lines": [
+       200
+      ]
+     },
+     {
+      "key": "stage",
+      "status": "この段階の書き手あり",
+      "lines": [
+       194
+      ]
+     },
+     {
+      "key": "stance",
+      "status": "この段階の書き手あり",
+      "lines": [
+       194,
+       194,
+       200,
+       319,
+       319,
+       330,
+       330
+      ]
+     },
+     {
+      "key": "start",
+      "status": "この段階の書き手あり",
+      "lines": [
+       347
+      ]
+     },
+     {
+      "key": "statement_url",
+      "status": "ほかの書き手あり",
+      "lines": [
+       318,
+       318
+      ]
+     },
+     {
+      "key": "status",
+      "status": "ほかの書き手あり",
+      "lines": [
+       320,
+       364
+      ]
+     },
+     {
+      "key": "summary",
+      "status": "ほかの書き手あり",
+      "lines": [
+       321,
+       321
+      ]
+     },
+     {
+      "key": "target",
+      "status": "この段階の書き手あり",
+      "lines": [
+       242,
+       249
+      ]
+     },
+     {
+      "key": "text",
+      "status": "この段階の書き手あり",
+      "lines": [
+       199,
+       281
+      ]
+     },
+     {
+      "key": "threshold",
+      "status": "この段階の書き手あり",
+      "lines": [
+       204,
+       286,
+       288,
+       323,
+       334,
+       334,
+       338,
+       341
+      ]
+     },
+     {
+      "key": "turn",
+      "status": "この段階の書き手あり",
+      "lines": [
+       211,
+       211,
+       226,
+       228,
+       228,
+       229,
+       229,
+       229,
+       229
+      ]
+     },
+     {
+      "key": "turns",
+      "status": "この段階の書き手あり",
+      "lines": [
+       350,
+       350,
+       355,
+       357,
+       357,
+       357,
+       357
+      ]
+     },
+     {
+      "key": "u",
+      "status": "この段階の書き手あり",
+      "lines": [
+       211,
+       220,
+       285
+      ]
+     },
+     {
+      "key": "unemployment",
+      "status": "この段階の書き手あり",
+      "lines": [
+       242,
+       248,
+       303,
+       304,
+       307,
+       307,
+       308,
+       308
+      ]
+     },
+     {
+      "key": "upper",
+      "status": "この段階の書き手あり",
+      "lines": [
+       201
+      ]
+     },
+     {
+      "key": "ustar",
+      "status": "この段階の書き手あり",
+      "lines": [
+       211
+      ]
+     },
+     {
+      "key": "value",
+      "status": "この段階の書き手あり",
+      "lines": [
+       204,
+       306,
+       306,
+       333,
+       333,
+       336,
+       337,
+       337,
+       341
+      ]
+     },
+     {
+      "key": "vector",
+      "status": "この段階の書き手あり",
+      "lines": [
+       286,
+       288,
+       357,
+       357
+      ]
+     },
+     {
+      "key": "vs_mid",
+      "status": "この段階の書き手あり",
+      "lines": [
+       342
+      ]
+     },
+     {
+      "key": "words",
+      "status": "この段階の書き手あり",
+      "lines": [
+       199,
+       280
+      ]
+     },
+     {
+      "key": "year",
+      "status": "この段階の書き手あり",
+      "lines": [
+       303,
+       308,
+       310
+      ]
+     }
+    ]
+   },
+   {
+    "page": "docs/market-monitor/rates/index.html",
+    "section": "（区画を決められない）",
+    "keys": [
+     {
+      "key": "dir",
+      "status": "この段階の書き手あり",
+      "lines": [
+       269
+      ]
+     },
+     {
+      "key": "month",
+      "status": "この段階の書き手あり",
+      "lines": [
+       252,
+       269
+      ]
+     },
+     {
+      "key": "months",
+      "status": "この段階の書き手あり",
+      "lines": [
+       252,
+       261
+      ]
+     },
+     {
+      "key": "turns",
+      "status": "この段階の書き手あり",
+      "lines": [
+       252
+      ]
+     },
+     {
+      "key": "value",
+      "status": "この段階の書き手あり",
+      "lines": [
+       258,
+       258
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "workflow_outputs": [
+  {
+   "workflow": ".github/workflows/Macro_Data_Update.yml",
+   "lines": [
+    87,
+    88,
+    90
+   ],
+   "keys": []
+  }
+ ]
+}

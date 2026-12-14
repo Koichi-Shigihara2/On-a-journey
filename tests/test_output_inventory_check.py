@@ -409,7 +409,7 @@ def test_market_data_layer_settings():
     assert md["LAYER_DIRS"] == ("common/market_data",)
     assert md["IO_HELPER_BY_CALLER"] and not md["SCREEN_PAGES"]
     assert inv.CHECK_LAYERS[-7:] == ("market_data", "macro_data", "macro_pulse", "tail", "market_pulse", "portfolio", "common")
-    assert [k for k in inv.LAYERS if inv.LAYERS[k]["IO_HELPER_BY_CALLER"]] == ["market_data", "macro_data", "common"]
+    assert [k for k in inv.LAYERS if inv.LAYERS[k]["IO_HELPER_BY_CALLER"]] == ["market_data", "macro_data", "rates", "common"]   # rates は2026-12-14（[[RATE-TURN-SCREEN-1]]。common/json_io.py で書く）
     for flag in ("RESOLVE_STRICT", "FULL_SCAN", "SCREEN_SECTIONS", "WORKFLOW_SUMMARY", "NONPROD_SCAN", "DATA_UNREAD_KEYS", "CSV_COLUMNS", "JS_ID_HELPERS"):
         assert not any(flag in inv.LAYERS[k] for k in inv.LAYERS) and not hasattr(inv, flag)
     assert md["KNOWN_DUPLICATE_RULES"] == []   # 2026-10-23 [[MARKET-CALENDAR-UNIVERSE-UNIFY-1]] で取引日・暫定の足・S&P500を1か所に
