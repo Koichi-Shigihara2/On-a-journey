@@ -49,7 +49,7 @@
     }
   },
   "upside_percent": -43.7,
-  "calculation_date": "2026-12-14T08:13:09+09:00",
+  "calculation_date": "2026-12-14T12:04:10+09:00",
   "formula": "Koichi式 v8.2.0（動的WACC + two_stage DCF + FCFベース自動判定 + 成長オプション）",
   "dcf_type": "two_stage",
   "growth": {
@@ -214,7 +214,7 @@
       "total_transient_amount": 2245000,
       "ai_assessment": {
         "assessment": "transient",
-        "reasoning": "すべての項目がマクロ変動による一時的影響と明記されており、事業の構造的悪化ではなく一過性の財務調整と判断される。"
+        "reasoning": "すべての項目がマクロ変動による一時的影響と明記されており、事業運営上の一過性費用と判断される。"
       }
     },
     "action": "flagged",
@@ -377,10 +377,10 @@
     "growth_option_pv": 0,
     "alpha_uncapped": 0.4071616940715366,
     "per_gaap_ttm_sec": 54.153277486148454,
-    "per_forward_yf": 27.554552,
+    "per_forward_yf": 27.439468,
     "market_cap_sec": 91102871014.10983,
     "market_cap_source": "sec",
-    "market_cap_yf_gap": -0.010011183840392679,
+    "market_cap_yf_gap": -0.014145990260946206,
     "shares_wd": 152693000.0,
     "shares_issued": 144145.0,
     "shares_note": null,
@@ -388,9 +388,9 @@
     "shares_cover_date": "2026-10-26",
     "outstanding_gap_pct": -1.4,
     "per_adjusted_ttm": 37.7,
-    "peg": 2.37,
+    "peg": 2.27,
     "ps_ttm_sec": 2.443182340593875,
-    "ev_ebitda": 25.547,
+    "ev_ebitda": 25.446,
     "ma200": 640.9313510131836,
     "forward_eps": 21.72309,
     "next_quarter_eps": 5.21,
@@ -400,7 +400,7 @@
     "analyst_target_high": 967.0,
     "analyst_count": 30,
     "analyst_rec_key": "strong_buy",
-    "dividend_yield": 0.00068716716,
+    "dividend_yield": 0.0007350853,
     "payout_ratio": 0.0398,
     "insider_buy_count": 0,
     "insider_sell_count": 0,
@@ -606,23 +606,31 @@
   "fcf_margin_bear_mult_applied": false,
   "fcf_margin_note": null,
   "guidance_gap": {
-    "status": "no_estimate",
-    "growth_gap_pt": null,
+    "status": "ok",
+    "growth_gap_pt": 1.4,
     "tanuki_growth": 0.1942,
-    "analyst_revenue_growth": null,
-    "analyst_count": null,
-    "revisions_up_30d": null,
-    "revisions_down_30d": null,
-    "reason": "アナリストの売上予想（次の会計年度）が取れていない"
+    "analyst_revenue_growth": 0.1807,
+    "analyst_count": 28,
+    "revisions_up_30d": 25,
+    "revisions_down_30d": 0,
+    "reason": null,
+    "estimates_fetched_at": "2026-12-13T22:49:38.747512+00:00"
   },
-  "eps_revision_mark": null,
+  "eps_revision_mark": {
+    "marked": false,
+    "eps_change_pct": 7.7,
+    "net_revisions": 16,
+    "up_30d": 17,
+    "down_30d": 1,
+    "estimates_fetched_at": "2026-12-13T22:49:38.747512+00:00"
+  },
   "upside_context": {
     "upside_percent_beta": -56.0,
     "reverse_g": 0.37775081067698013,
     "tanuki_growth": 0.1942,
-    "analyst_revenue_growth": null,
+    "analyst_revenue_growth": 0.1807,
     "gap_tanuki_pt": -18.4,
-    "gap_analyst_pt": null,
+    "gap_analyst_pt": -19.7,
     "status": "ok",
     "reason": null
   },

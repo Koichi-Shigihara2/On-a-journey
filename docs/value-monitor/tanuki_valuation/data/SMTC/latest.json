@@ -49,7 +49,7 @@
     }
   },
   "upside_percent": -79.6,
-  "calculation_date": "2026-12-14T08:14:40+09:00",
+  "calculation_date": "2026-12-14T12:05:55+09:00",
   "formula": "Koichi式 v8.2.0（動的WACC + tapering DCF + FCFベース自動判定 + 成長オプション）",
   "dcf_type": "tapering",
   "growth": {
@@ -218,7 +218,7 @@
       "total_transient_amount": 3838000,
       "ai_assessment": {
         "assessment": "transient",
-        "reasoning": "理由欄にすべて「一過性の事業再編費用」と明記されており、事業運営上の一時的なリストラ費用と判断される。"
+        "reasoning": "すべての項目が『一過性の事業再編費用』と明記されており、事業運営上の一時的なリストラ費用と判断される。"
       }
     },
     "action": "flagged",
@@ -392,10 +392,10 @@
     "growth_option_pv": 0,
     "alpha_uncapped": 0.10005479345137086,
     "per_gaap_ttm_sec": null,
-    "per_forward_yf": 14.487873,
+    "per_forward_yf": 15.190545,
     "market_cap_sec": 10579224786.257715,
     "market_cap_source": "sec",
-    "market_cap_yf_gap": -0.1191285973897458,
+    "market_cap_yf_gap": -0.07640569688127852,
     "shares_wd": 101236000.0,
     "shares_issued": 269756.0,
     "shares_note": null,
@@ -403,9 +403,9 @@
     "shares_cover_date": "2026-11-20",
     "outstanding_gap_pct": -7.6,
     "per_adjusted_ttm": 50.86,
-    "peg": 4.4,
+    "peg": 4.54,
     "ps_ttm_sec": 9.706307439317568,
-    "ev_ebitda": 37.354,
+    "ev_ebitda": 39.11,
     "ma200": 128.13560035705567,
     "forward_eps": 6.85953,
     "next_quarter_eps": 1.32,
@@ -620,23 +620,31 @@
   "fcf_margin_bear_mult_applied": false,
   "fcf_margin_note": null,
   "guidance_gap": {
-    "status": "no_estimate",
-    "growth_gap_pt": null,
+    "status": "ok",
+    "growth_gap_pt": -23.0,
     "tanuki_growth": 0.1487,
-    "analyst_revenue_growth": null,
-    "analyst_count": null,
-    "revisions_up_30d": null,
-    "revisions_down_30d": null,
-    "reason": "アナリストの売上予想（次の会計年度）が取れていない"
+    "analyst_revenue_growth": 0.37849998,
+    "analyst_count": 15,
+    "revisions_up_30d": 10,
+    "revisions_down_30d": 2,
+    "reason": null,
+    "estimates_fetched_at": "2026-12-13T22:52:39.109754+00:00"
   },
-  "eps_revision_mark": null,
+  "eps_revision_mark": {
+    "marked": false,
+    "eps_change_pct": 2.3,
+    "net_revisions": 8,
+    "up_30d": 10,
+    "down_30d": 2,
+    "estimates_fetched_at": "2026-12-13T22:52:39.109754+00:00"
+  },
   "upside_context": {
     "upside_percent_beta": -92.8,
     "reverse_g": 1.343538355100327,
     "tanuki_growth": 0.1487,
-    "analyst_revenue_growth": null,
+    "analyst_revenue_growth": 0.37849998,
     "gap_tanuki_pt": -119.5,
-    "gap_analyst_pt": null,
+    "gap_analyst_pt": -96.5,
     "status": "ok",
     "reason": null
   },
