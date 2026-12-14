@@ -1,5 +1,6 @@
 """[[DA-TAG-SELECTION-RULES-1]]: D&A のタグの選び方の規則1〜3（common/sec_data/layer3_builder.py）。
 docs/architecture/DA_TAG_SELECTION_STEP0.md。値の数は合成データで、実データは手元の company_facts（ONDS・WDC・SMTC・TSLA）で確かめる。"""
+import json
 import sys
 from pathlib import Path
 
@@ -75,6 +76,13 @@ def _da(store):
     return {(x["end"], bool(x.get("is_annual"))): x for x in L.get_field_entries(store, "depreciation_and_amortization") if not x.get("is_ytd")}
 
 
+def _cumulative_dda(ticker, end):
+    """company_facts の DepreciationDepletionAndAmortization の、期末が end の累計（いちばん長い期間の値）"""
+    cf = json.loads((ROOT / "common" / "sec_data" / "data" / ticker / "company_facts.json").read_text(encoding="utf-8"))
+    rows = cf["facts"]["us-gaap"]["DepreciationDepletionAndAmortization"]["units"]["USD"]
+    return min((r for r in rows if r["end"] == end), key=lambda r: r["start"])["val"]
+
+
 def test_real_onds_uses_the_sum_after_rule1(stores):
     d = _da(stores["ONDS"])
     for end, lo in (("2026-06-30", 19e6), ("2026-09-30", 35e6)):
@@ -85,7 +93,11 @@ def test_real_onds_uses_the_sum_after_rule1(stores):
 def test_real_wdc_and_smtc_have_no_wrong_quarter_after_rules(stores):
     assert ("2026-04-03", False) not in _da(stores["WDC"])                   # 規則3（2四半期分の累計の差）
     assert _da(stores["WDC"])[("2026-10-02", False)]["val"] == 104_000_000    # 正しい最新期は残る
-    assert ("2026-10-25", False) not in _da(stores["SMTC"])                  # 規則2（無形資産の償却だけ）
+    # SMTC の 2026-10-25 のQ3は「9か月累計 − 6か月累計」（無形資産の償却だけの単独の値は使わない）。
+    # 期待値は company_facts から作る（IONQ のときと同じ方針。TEST-STALE-IONQ-STINVEST-1）
+    x = _da(stores["SMTC"])[("2026-10-25", False)]
+    assert x["source_tag"] == "DepreciationDepletionAndAmortization"
+    assert x["val"] == _cumulative_dda("SMTC", "2026-10-25") - _cumulative_dda("SMTC", "2026-07-26")
 
 
 def test_real_one_line_reporter_is_unchanged(stores):
