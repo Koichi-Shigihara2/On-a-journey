@@ -1792,7 +1792,7 @@
    "readers": [
     {
      "file": "common/multiples.py",
-     "line": 68,
+     "line": 69,
      "func": "_load",
      "how": "保存済みファイル",
      "via": "AST",
@@ -1800,7 +1800,7 @@
     },
     {
      "file": "common/multiples.py",
-     "line": 75,
+     "line": 76,
      "func": "_daily_rows",
      "how": "保存済みファイル",
      "via": "common/multiples.py::_load",
@@ -1808,7 +1808,7 @@
     },
     {
      "file": "common/multiples.py",
-     "line": 135,
+     "line": 136,
      "func": "recorded_prices",
      "how": "保存済みファイル",
      "via": "grep",
@@ -1816,7 +1816,7 @@
     },
     {
      "file": "common/multiples.py",
-     "line": 164,
+     "line": 165,
      "func": "build_ledger",
      "how": "保存済みファイル",
      "via": "common/multiples.py::recorded_prices",
@@ -1824,7 +1824,7 @@
     },
     {
      "file": "common/multiples.py",
-     "line": 172,
+     "line": 173,
      "func": "load_ledger",
      "how": "保存済みファイル",
      "via": "common/multiples.py::_load",
@@ -1832,7 +1832,7 @@
     },
     {
      "file": "common/multiples.py",
-     "line": 315,
+     "line": 311,
      "func": "load_part",
      "how": "保存済みファイル",
      "via": "common/multiples.py::_load",
@@ -1840,8 +1840,24 @@
     },
     {
      "file": "common/multiples.py",
-     "line": 358,
+     "line": 354,
      "func": "current_multiples",
+     "how": "保存済みファイル",
+     "via": "common/multiples.py::_load",
+     "type": "Python"
+    },
+    {
+     "file": "common/multiples.py",
+     "line": 414,
+     "func": "build",
+     "how": "保存済みファイル",
+     "via": "common/multiples.py::_load",
+     "type": "Python"
+    },
+    {
+     "file": "common/multiples.py",
+     "line": 415,
+     "func": "build",
      "how": "保存済みファイル",
      "via": "common/multiples.py::_load",
      "type": "Python"
@@ -1859,7 +1875,15 @@
      "line": 419,
      "func": "build",
      "how": "保存済みファイル",
-     "via": "common/multiples.py::_load",
+     "via": "common/multiples.py::recorded_prices",
+     "type": "Python"
+    },
+    {
+     "file": "common/multiples.py",
+     "line": 421,
+     "func": "build",
+     "how": "保存済みファイル",
+     "via": "common/multiples.py::recorded_prices",
      "type": "Python"
     },
     {
@@ -1875,20 +1899,12 @@
      "line": 423,
      "func": "build",
      "how": "保存済みファイル",
-     "via": "common/multiples.py::recorded_prices",
+     "via": "common/multiples.py::_load",
      "type": "Python"
     },
     {
      "file": "common/multiples.py",
-     "line": 425,
-     "func": "build",
-     "how": "保存済みファイル",
-     "via": "common/multiples.py::recorded_prices",
-     "type": "Python"
-    },
-    {
-     "file": "common/multiples.py",
-     "line": 426,
+     "line": 424,
      "func": "build",
      "how": "保存済みファイル",
      "via": "common/multiples.py::_load",
@@ -1896,7 +1912,7 @@
     },
     {
      "file": "common/multiples.py",
-     "line": 427,
+     "line": 429,
      "func": "build",
      "how": "保存済みファイル",
      "via": "common/multiples.py::_load",
@@ -1904,7 +1920,7 @@
     },
     {
      "file": "common/multiples.py",
-     "line": 428,
+     "line": 430,
      "func": "build",
      "how": "保存済みファイル",
      "via": "common/multiples.py::_load",
@@ -1920,23 +1936,7 @@
     },
     {
      "file": "common/multiples.py",
-     "line": 434,
-     "func": "build",
-     "how": "保存済みファイル",
-     "via": "common/multiples.py::_load",
-     "type": "Python"
-    },
-    {
-     "file": "common/multiples.py",
-     "line": 437,
-     "func": "build",
-     "how": "保存済みファイル",
-     "via": "common/multiples.py::_load",
-     "type": "Python"
-    },
-    {
-     "file": "common/multiples.py",
-     "line": 447,
+     "line": 443,
      "func": "_write_if_changed",
      "how": "保存済みファイル",
      "via": "common/multiples.py::_load",
@@ -1944,7 +1944,7 @@
     },
     {
      "file": "common/multiples.py",
-     "line": 462,
+     "line": 458,
      "func": "main",
      "how": "保存済みファイル",
      "via": "common/multiples.py::_load",
@@ -1952,7 +1952,7 @@
     },
     {
      "file": "common/multiples.py",
-     "line": 463,
+     "line": 459,
      "func": "main",
      "how": "保存済みファイル",
      "via": "common/multiples.py::_load",
@@ -1960,7 +1960,7 @@
     },
     {
      "file": "common/multiples.py",
-     "line": 470,
+     "line": 466,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "common/multiples.py::_load",
@@ -2129,8 +2129,8 @@
    "launched_by": [
     ".github/workflows/TANUKI_VALUATION_Update.yml"
    ],
-   "files_tracked": 35655,
-   "top_keys_sampled_files": 35655,
+   "files_tracked": 36059,
+   "top_keys_sampled_files": 36059,
    "top_keys": [
     {
      "key": "alpha",
@@ -5152,12 +5152,12 @@
    "sites": [
     {
      "file": "common/sec_data/q4_implied.py",
-     "line": 191,
+     "line": 214,
      "text": "q4_val = fy_val - sum(q[\"val\"] or 0 for q in quarters)"
     },
     {
      "file": "common/sec_data/q4_implied.py",
-     "line": 217,
+     "line": 240,
      "text": "def build_q4_implied_entries("
     }
    ],
@@ -5220,7 +5220,7 @@
    "sites": [
     {
      "file": "common/sec_data/ttm_calculator.py",
-     "line": 276,
+     "line": 293,
      "text": "def calc_ttm_series("
     }
    ],
