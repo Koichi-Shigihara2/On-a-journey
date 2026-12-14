@@ -49,7 +49,7 @@
     }
   },
   "upside_percent": -175.2,
-  "calculation_date": "2026-12-14T19:09:11+09:00",
+  "calculation_date": "2026-12-14T19:25:24+09:00",
   "formula": "Koichi式 v8.2.0（動的WACC + tapering DCF + FCFベース自動判定 + 成長オプション）",
   "dcf_type": "tapering",
   "growth": {
@@ -415,9 +415,9 @@
   "risk_free_rate_live_source": "tnx",
   "required_growth_rf_live": 0.038094839033158356,
   "tanuki_score": "UNDETERMINED",
-  "funda_score": 0,
+  "funda_score": 20,
   "score_comment": "理論株価が0以下（FCF の基準では評価できない）ため判定なし",
-  "timing_score": 40,
+  "timing_score": 55,
   "upside_band": {
     "key": "rich",
     "label": "割高",
@@ -438,7 +438,6 @@
     "qy": false
   },
   "fcf_swing": null,
-  "method_change": "INSTANCE-GAP-ANY-AGE-1",
   "method_change_applied": [
     "FCF-DEFINITION-SINGLE-SOURCE-1",
     "FCF-DEFINITION-SINGLE-SOURCE-1-2",
@@ -635,7 +634,7 @@
     "ttm_rev_yoy": 2.945163595574733,
     "growth_model": "decay",
     "growth_model_reason": "CAGR_max=100.0%と業界平均11.7%の中間値55.9%を採用（固定50:50、将来の成長減速を織り込んだ保守的推定）",
-    "hype_phase_used": 4,
+    "hype_phase_used": 2,
     "signals": [
       "業界平均Computer Services(11.7%)の1.4倍以内 ✅",
       "過去実績(3yr:122.6% / 5yr:N/A)と整合 ✅"
