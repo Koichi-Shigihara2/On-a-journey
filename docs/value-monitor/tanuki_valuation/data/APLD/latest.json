@@ -49,7 +49,7 @@
     }
   },
   "upside_percent": -175.2,
-  "calculation_date": "2026-12-14T12:21:58+09:00",
+  "calculation_date": "2026-12-14T19:09:11+09:00",
   "formula": "Koichi式 v8.2.0（動的WACC + tapering DCF + FCFベース自動判定 + 成長オプション）",
   "dcf_type": "tapering",
   "growth": {
@@ -318,7 +318,7 @@
     "high_growth_rate_used": 0.16282000000000002,
     "high_growth_years": 4,
     "terminal_growth_used": 0.03,
-    "moat_score": 0.101,
+    "moat_score": 0.1135,
     "moat_score_source": "measured",
     "moat_score_n_present": 3,
     "moat_phase1_years": 4,
@@ -348,7 +348,7 @@
     "outstanding_gap_pct": 0.0,
     "per_adjusted_ttm": null,
     "peg": null,
-    "ps_ttm_sec": 14.579775385249356,
+    "ps_ttm_sec": 3.697278809982489,
     "ev_ebitda": null,
     "ma200": 28.44280002593994,
     "forward_eps": -0.71444,
@@ -365,8 +365,8 @@
     "insider_sell_count": 2,
     "insider_net_direction": "Buy優勢",
     "insider_latest_date": "2026-12-11",
-    "revenue_ttm": null,
-    "revenue_ttm_end": null,
+    "revenue_ttm": 872252000,
+    "revenue_ttm_end": "2026-08-31",
     "structural_deficit_kind": "cash_loss",
     "analyst_vs_iv": 729.6,
     "max_eps": null,
@@ -437,6 +437,8 @@
     "qx": false,
     "qy": false
   },
+  "fcf_swing": null,
+  "method_change": "INSTANCE-GAP-ANY-AGE-1",
   "method_change_applied": [
     "FCF-DEFINITION-SINGLE-SOURCE-1",
     "FCF-DEFINITION-SINGLE-SOURCE-1-2",
@@ -467,7 +469,8 @@
     "DUPLICATE-RULES-ZERO-EPIC-1-6",
     "SEC-COVER-MULTI-CLASS-1-1",
     "SEC-JOINT-FILING-PARENT-FACTS-1-1",
-    "DA-TAG-SELECTION-RULES-1"
+    "DA-TAG-SELECTION-RULES-1",
+    "INSTANCE-GAP-ANY-AGE-1"
   ],
   "fcf_history": [
     {
@@ -540,8 +543,15 @@
   "computed_runway_months": 7.945148058136936,
   "net_current_assets_ratio": 0.7718,
   "dupont": {
-    "excluded": true,
-    "reason": "revenue_unavailable"
+    "ni_ttm": -417392000,
+    "revenue_ttm": 872252000,
+    "total_assets": 11707176000,
+    "equity": 1602472000,
+    "net_margin": -0.4785,
+    "asset_turnover": 0.0745,
+    "financial_leverage": 7.3057,
+    "roe_decomposed": -0.2605,
+    "dupont_bs_period": "2027Q1"
   },
   "next_earnings_date": "2027-01-07",
   "earnings_pending": {
@@ -581,7 +591,7 @@
     "revisions_up_30d": 1,
     "revisions_down_30d": 0,
     "reason": null,
-    "estimates_fetched_at": "2026-12-13T22:52:40.300721+00:00"
+    "estimates_fetched_at": "2026-12-14T04:33:53.409519+00:00"
   },
   "eps_revision_mark": {
     "marked": false,
@@ -589,7 +599,7 @@
     "net_revisions": 0,
     "up_30d": 0,
     "down_30d": 0,
-    "estimates_fetched_at": "2026-12-13T22:52:40.300721+00:00"
+    "estimates_fetched_at": "2026-12-14T04:33:53.409519+00:00"
   },
   "upside_context": {
     "upside_percent_beta": -193.5,
@@ -620,9 +630,9 @@
     "recommended_g_median": 0.5,
     "recommended_g": 0.5585040614081822,
     "growth_blend_s": 1.0,
-    "rec_evidence_weight": 2.0,
+    "rec_evidence_weight": 3.0,
     "rev_cagr_2yr": null,
-    "ttm_rev_yoy": null,
+    "ttm_rev_yoy": 2.945163595574733,
     "growth_model": "decay",
     "growth_model_reason": "CAGR_max=100.0%と業界平均11.7%の中間値55.9%を採用（固定50:50、将来の成長減速を織り込んだ保守的推定）",
     "hype_phase_used": 4,
