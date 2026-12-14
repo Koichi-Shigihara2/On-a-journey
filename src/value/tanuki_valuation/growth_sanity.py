@@ -352,6 +352,12 @@ def tapering_g_end(recommended_g: float, blend_s: float, industry_g: float | Non
     return recommended_g - blend_s * (recommended_g - end)
 
 
+def cagr_trigger_max(ttm_actual: float | None, cagr_3yr: float | None, cagr_5yr: float | None) -> float | None:
+    """CAGR_max: 逓減モデルとの混合 s を決める値（今の伸び・3年・5年CAGRのうち正のものの最大）。fcf_swing も読む"""
+    vals = [v for v in (ttm_actual, cagr_3yr, cagr_5yr) if v is not None and v > 0]
+    return max(vals) if vals else None
+
+
 # ─────────────────────────────────────────────
 # Revenue CAGR 計算
 # ─────────────────────────────────────────────
@@ -588,8 +594,7 @@ def check_growth_sanity(
     _cagr_vals = [v for v in [cagr.get("cagr_3yr"), cagr.get("cagr_5yr")] if v is not None and v > 0]
     _ttm_best_cagr = max(_cagr_vals) if _cagr_vals else None
     _ttm_actual_pos = ttm_actual if (ttm_actual is not None and ttm_actual > 0) else None
-    _trigger_vals = [v for v in [_ttm_actual_pos, *_cagr_vals] if v is not None]
-    _trigger_max = max(_trigger_vals) if _trigger_vals else None
+    _trigger_max = cagr_trigger_max(_ttm_actual_pos, cagr.get("cagr_3yr"), cagr.get("cagr_5yr"))
     growth_blend_s = _smoothstep(((_trigger_max or 0.0) - DECAY_BLEND_LO) / (DECAY_BLEND_HI - DECAY_BLEND_LO))
 
     # 逓減モデル: TTM/CAGRピークと業種の中間（固定50:50。GROWTH-1のフェーズ別加重は2026-08-26に廃止済み）

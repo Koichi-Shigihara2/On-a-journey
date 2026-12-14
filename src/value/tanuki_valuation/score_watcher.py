@@ -105,6 +105,18 @@ def load_hype_stage(ticker: str) -> tuple[int | None, str]:
     return last.get("stage"), last.get("stage_label", "")
 
 
+def _swing_note(swing: dict, seen: dict) -> str:
+    """latest.json の fcf_swing のうち、まだ通知していない分を1行にする"""
+    parts = []
+    b, c = swing.get("base"), swing.get("cagr_max")
+    if b and b != seen.get("base"):
+        parts.append(f"FCFの基準 {b['before'] / 1e9:.2f}B → {b['after'] / 1e9:.2f}B（{b['method_before']} → {b['method_after']}）")
+    if c and c != seen.get("cagr_max"):
+        x = lambda v: "—" if v is None else f"{v:.0%}"
+        parts.append(f"成長の上限 CAGR_max {x(c['before'])} → {x(c['after'])}（段 {c['stage_before']} → {c['stage_after']}）")
+    return "、".join(parts)
+
+
 def detect_changes(ticker: str, prev_state: dict) -> tuple[list[dict], dict]:
     """
     前回通知状態との差分を検知する。
@@ -130,6 +142,7 @@ def detect_changes(ticker: str, prev_state: dict) -> tuple[list[dict], dict]:
         "upside_percent": cur_upside,
         "hype_stage":   cur_stage,
         "hype_label":   cur_label,
+        "fcf_swing":    latest.get("fcf_swing"),
         "checked_at":   datetime.now(JST).strftime("%Y-%m-%d"),
     }
 
@@ -193,6 +206,13 @@ def detect_changes(ticker: str, prev_state: dict) -> tuple[list[dict], dict]:
         mc = mc_hype if c["type"] == "hype" else mc_latest
         if mc:
             _attach_method_change(c, ticker, mc, prev_vals[c["type"]], cur_vals[c["type"]], latest)
+
+    # FCF の基準・成長の上限の大きな動き（参考。判定は fcf_swing.py。新しい印のときだけ1回通知する）
+    swing = latest.get("fcf_swing")
+    if swing and swing != prev_state.get("fcf_swing"):
+        note = _swing_note(swing, prev_state.get("fcf_swing") or {})
+        if note:
+            changes.append({"type": "swing", "label": "大きな動き（参考）", "detail": note})
 
     return changes, new_state
 
