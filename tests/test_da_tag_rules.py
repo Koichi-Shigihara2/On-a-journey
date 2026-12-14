@@ -85,7 +85,9 @@ def test_real_onds_uses_the_sum_after_rule1(stores):
 def test_real_wdc_and_smtc_have_no_wrong_quarter_after_rules(stores):
     assert ("2026-04-03", False) not in _da(stores["WDC"])                   # 規則3（2四半期分の累計の差）
     assert _da(stores["WDC"])[("2026-10-02", False)]["val"] == 104_000_000    # 正しい最新期は残る
-    assert ("2026-10-25", False) not in _da(stores["SMTC"])                  # 規則2（無形資産の償却だけ）
+    # 2026-07-26 の 10-Q が instance から入り（INSTANCE-GAP-ANY-AGE-1、2026-12-14）Q3の単独が累計の差で作れる
+    # ようになった。無形資産の償却だけの 339,000 ではなく正しい値が入る
+    assert _da(stores["SMTC"])[("2026-10-25", False)]["val"] == 8_493_000
 
 
 def test_real_one_line_reporter_is_unchanged(stores):

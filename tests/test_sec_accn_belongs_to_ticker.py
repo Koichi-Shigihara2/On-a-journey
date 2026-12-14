@@ -42,6 +42,8 @@ def _valid_accns(tdir: Path):
     d = _load(sp) if sp.exists() else None
     if d:
         s.update(((d.get("filings") or {}).get("recent") or {}).get("accessionNumber", []))
+        # 保存している submissions.json は accn をキーにした形（instance から足した提出は company_facts に無いことがある）
+        s.update((d.get("accn_to_filingdate") or {}).keys())
     return s
 
 
