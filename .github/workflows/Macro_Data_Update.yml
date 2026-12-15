@@ -72,6 +72,10 @@ jobs:
       - name: Build rates page data
         run: python src/market/rates/rate_turn.py
 
+      # 金利画面の⑥ 物価と雇用の見通し（[[MACRO-OUTLOOK-1]]）。毎日、最新の系列で計算し直し、判定を macro_outlook_history.json に積む
+      - name: Build rates outlook data
+        run: python src/market/rates/macro_outlook.py
+
       - name: Commit and push rates page data
         run: |
           git add docs/market-monitor/rates/data/

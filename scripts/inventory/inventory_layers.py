@@ -1034,6 +1034,11 @@ _RATES.update(
         "docs/market-monitor/rates/data/rate_turn.json":
             "金利画面のデータ（判断月の値・3計器の点灯と段階・SEP の中央値・声明の台帳と最新値の距離・道筋と履歴・過去の転換での成績）。"
             "Macro_Data_Update が系列の取得の後に rate_turn.py で毎日作り直す。FRED は呼ばず、保存した系列だけから作る",
+        "docs/market-monitor/rates/data/macro_outlook.json":
+            "金利画面の⑥ 物価と雇用の見通し（コアPCE・失業率の回帰の道筋・利上げの残りの回数と利下げ条件の月の3シナリオ・失業率が上がる危険と見張り）。"
+            "Macro_Data_Update が rate_turn.py の後に macro_outlook.py で毎日作り直す。市場の予想は使わない（[[MACRO-OUTLOOK-1]]）",
+        "docs/market-monitor/rates/data/macro_outlook_history.json":
+            "⑥の毎日の判定（利上げの残りの回数・利下げ条件の月）の記録。macro_outlook.py が積み、macro_outlook.json の changes（判定の変化）を作るのに読む",
     },
     DECISION_DEFAULT="残す（2026-12-14）",
     DECISIONS={},
@@ -1050,6 +1055,7 @@ _RATES.update(
         **{k: "残す（動的な読み）: evaluate_ledger が、台帳（config/fomc_stance_ledger.json）の条件の indicator の名前で選んで読む" for k in ("cpi_yoy", "core_cpi_yoy")},
         **{k: "残す（動的な読み）: 金利画面の renderBacktest が S[k] の形（キーを変数で渡す）で読む" for k in ("none", "one")},
         "side": "残す（確認用）: 物価と雇用の動きの判定の言葉だけの部分。tests/test_rate_turn.py（テスト）が読む。画面は text を読む",
+        "cut_month": "残す（動的な読み）: macro_outlook.py の history_changes が、判定の種類の名前（hikes・cut_month）をループで渡して読む",
     },
     RULES=_TANUKI["RULES"],
     HTML_COPIES=[],
