@@ -1,5 +1,5 @@
 NET INTEGRATED INVESTMENT REPORT
-Generated: 2026-12-15T19:56:29+09:00
+Generated: 2026-12-15T22:15:57+09:00
 Price: $311.54
 Validation_Status: PASS (品質ゲート: 全チェック通過)
 
@@ -22,8 +22,7 @@ MA200 momentum, hype phase, analyst consensus
 BUY: Funda>=50 AND upside>20% AND Timing>=50
 WATCH: Funda>=50 AND upside>=0% (not BUY)
 HOLD: Funda good, within tolerance range
-TRIM: Funda good, overvalued(upside<-30%), post-euphoria, required growth exceeds TTM_YoY
-GROWTH_PREMIUM: Would-be-TRIM, but TTM_YoY growth already exceeds required growth
+TRIM: Funda good, overvalued(upside<-30%), post-euphoria (stage>=3)
 SELL: Funda deteriorating or long-term downtrend
 PASS: Funda<25, excluded from consideration
 
@@ -80,9 +79,8 @@ Valuation_Gap_Analysis:
   DCF_IV:           $99 (保守的FCFベース・現在実力値)
   Market_Price:     $312
   Gap:              -68% (市場が将来成長を先取り)
-  Implied_FCF_2030: $6.97B (現在株価を正当化するために必要な5年後FCF)
   Current_FCF:      $0.45B
-  Required_Growth:  73%/yr (現在FCFから必要成長率を逆算)
+  Implied_Growth:   101%/yr (理論株価と同じ式で、今の株価に合う phase1 の成長率)
 FCF_TTM_End: 2026-09-30 (FCF/RICE算出に用いたTTM期末日)
 FCF_Base: $451.17M (直近2yr平均 + R&D補正) [ボトムアップ: OCF-CapEx]
 FCF_Breakdown（TTM 2026-09-30）: OCF=$682M / CapEx=$322M / SBC(非現金)=$565M / D&A=$243M
@@ -108,7 +106,7 @@ Sensitivity_Matrix (WACC×成長期間 → IV/share):
   11.0%       $41.42  $84.18  $166.78
 一過性費用の定性評価（AI・参考情報、action判定には未使用）:
   Assessment: 一時的な問題と判断（参考）
-  Reasoning: すべての項目がマクロ変動による一時的影響または一過性の事業再編費用と明記されており、構造的な悪化を示す内容ではない。
+  Reasoning: 全項目の理由が「マクロ変動による一時的影響」または「一過性の事業再編費用」と明記されており、構造的悪化を示す記述はない。
 Financial_Health:
   Net_Debt: $-0.69B (negative=net cash)
   Total_Debt: $4.44B  Cash: $1.97B  ST_Invest: $3.16B
@@ -172,7 +170,7 @@ growth was a design inconsistency with no backtest evidence
 of improved accuracy. See [[LAYER1-GROWTH-HYPEPHASE-DECAY-GAP-1]])
 Next_Earnings_Date: Next quarterly earnings release
 Valuation_Gap_Analysis: Reverse DCF calculation showing
-what FCF growth rate the current market price implies.
+what growth rate the current market price implies (same formula as the IV).
 Useful for growth stocks where DCF underestimates
 market-priced future potential.
 

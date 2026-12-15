@@ -1,5 +1,5 @@
 AMD INTEGRATED INVESTMENT REPORT
-Generated: 2026-12-15T19:52:00+09:00
+Generated: 2026-12-15T22:12:06+09:00
 Price: $408.50
 Validation_Status: PASS (品質ゲート: 全チェック通過)
 
@@ -22,8 +22,7 @@ MA200 momentum, hype phase, analyst consensus
 BUY: Funda>=50 AND upside>20% AND Timing>=50
 WATCH: Funda>=50 AND upside>=0% (not BUY)
 HOLD: Funda good, within tolerance range
-TRIM: Funda good, overvalued(upside<-30%), post-euphoria, required growth exceeds TTM_YoY
-GROWTH_PREMIUM: Would-be-TRIM, but TTM_YoY growth already exceeds required growth
+TRIM: Funda good, overvalued(upside<-30%), post-euphoria (stage>=3)
 SELL: Funda deteriorating or long-term downtrend
 PASS: Funda<25, excluded from consideration
 
@@ -79,9 +78,8 @@ Valuation_Gap_Analysis:
   DCF_IV:           $179 (保守的FCFベース・現在実力値)
   Market_Price:     $408
   Gap:              -56% (市場が将来成長を先取り)
-  Implied_FCF_2030: $42.17B (現在株価を正当化するために必要な5年後FCF)
   Current_FCF:      $8.57B
-  Required_Growth:  38%/yr (現在FCFから必要成長率を逆算)
+  Implied_Growth:   72%/yr (理論株価と同じ式で、今の株価に合う phase1 の成長率)
 FCF_TTM_End: 2026-09-26 (FCF/RICE算出に用いたTTM期末日)
 FCF_Base: $8,565.33M (直近2yr平均 + R&D補正) [ボトムアップ: OCF-CapEx]
 FCF_Breakdown（TTM 2026-09-26）: OCF=$9,123M / CapEx=$2,067M / SBC(非現金)=$1,999M / D&A=$2,232M
@@ -176,7 +174,7 @@ growth was a design inconsistency with no backtest evidence
 of improved accuracy. See [[LAYER1-GROWTH-HYPEPHASE-DECAY-GAP-1]])
 Next_Earnings_Date: Next quarterly earnings release
 Valuation_Gap_Analysis: Reverse DCF calculation showing
-what FCF growth rate the current market price implies.
+what growth rate the current market price implies (same formula as the IV).
 Useful for growth stocks where DCF underestimates
 market-priced future potential.
 

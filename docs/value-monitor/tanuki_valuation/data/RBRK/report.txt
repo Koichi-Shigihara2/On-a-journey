@@ -1,5 +1,5 @@
 RBRK INTEGRATED INVESTMENT REPORT
-Generated: 2026-12-15T19:57:04+09:00
+Generated: 2026-12-15T22:16:27+09:00
 Price: $99.55
 Validation_Status: PASS (品質ゲート: 全チェック通過)
 
@@ -22,8 +22,7 @@ MA200 momentum, hype phase, analyst consensus
 BUY: Funda>=50 AND upside>20% AND Timing>=50
 WATCH: Funda>=50 AND upside>=0% (not BUY)
 HOLD: Funda good, within tolerance range
-TRIM: Funda good, overvalued(upside<-30%), post-euphoria, required growth exceeds TTM_YoY
-GROWTH_PREMIUM: Would-be-TRIM, but TTM_YoY growth already exceeds required growth
+TRIM: Funda good, overvalued(upside<-30%), post-euphoria (stage>=3)
 SELL: Funda deteriorating or long-term downtrend
 PASS: Funda<25, excluded from consideration
 
@@ -161,7 +160,7 @@ growth was a design inconsistency with no backtest evidence
 of improved accuracy. See [[LAYER1-GROWTH-HYPEPHASE-DECAY-GAP-1]])
 Next_Earnings_Date: Next quarterly earnings release
 Valuation_Gap_Analysis: Reverse DCF calculation showing
-what FCF growth rate the current market price implies.
+what growth rate the current market price implies (same formula as the IV).
 Useful for growth stocks where DCF underestimates
 market-priced future potential.
 

@@ -62,7 +62,7 @@
     }
   },
   "upside_percent": -30.5,
-  "calculation_date": "2026-12-15T19:57:23+09:00",
+  "calculation_date": "2026-12-15T22:16:45+09:00",
   "formula": "Koichi式 v8.2.0（動的WACC + tapering DCF + FCFベース自動判定 + 成長オプション）",
   "dcf_type": "tapering",
   "growth": {
@@ -238,7 +238,7 @@
       "total_transient_amount": 24523000,
       "ai_assessment": {
         "assessment": "transient",
-        "reasoning": "すべての項目が「一過性の事業再編費用」と明記されており、リストラ関連の一時的費用であるため、事業運営上の一時的な問題と判断される。"
+        "reasoning": "理由欄に「一過性の事業再編費用」と明記されており、事業再編に伴う一時的な費用と判断されるため。"
       }
     },
     "action": "flagged",
@@ -447,9 +447,9 @@
   "risk_free_rate_live": 0.04859000205993652,
   "risk_free_rate_live_date": "2026-12-14",
   "risk_free_rate_live_source": "tnx",
-  "tanuki_score": "GROWTH_PREMIUM",
+  "tanuki_score": "TRIM",
   "funda_score": 65,
-  "score_comment": "成長率が市場要求を上回る、割高(-30%超)、FCF黒字",
+  "score_comment": "割高(-30%超)、FCF黒字、売上成長加速",
   "timing_score": 45,
   "upside_band": {
     "key": "rich",
@@ -471,6 +471,7 @@
     "qy": false
   },
   "fcf_swing": null,
+  "method_change": "GROWTH-PREMIUM-REVERSE-DCF-UNIFY-1",
   "method_change_applied": [
     "FCF-DEFINITION-SINGLE-SOURCE-1",
     "FCF-DEFINITION-SINGLE-SOURCE-1-2",
@@ -502,7 +503,8 @@
     "SEC-COVER-MULTI-CLASS-1-1",
     "SEC-JOINT-FILING-PARENT-FACTS-1-1",
     "DA-TAG-SELECTION-RULES-1",
-    "INSTANCE-GAP-ANY-AGE-1"
+    "INSTANCE-GAP-ANY-AGE-1",
+    "GROWTH-PREMIUM-REVERSE-DCF-UNIFY-1"
   ],
   "fcf_history": [
     {
@@ -635,6 +637,7 @@
     "reason": null,
     "consensus_growth": 0.1835,
     "consensus_growth_raw": 0.1835,
+    "consensus_growth_clamped": false,
     "fcf_multiple": {
       "status": "ok",
       "value": 2.5571304300228803,

@@ -62,7 +62,7 @@
     }
   },
   "upside_percent": -76.0,
-  "calculation_date": "2026-12-15T20:03:06+09:00",
+  "calculation_date": "2026-12-15T22:21:45+09:00",
   "formula": "Koichi式 v8.2.0（動的WACC + two_stage DCF + FCFベース自動判定 + 成長オプション）",
   "dcf_type": "two_stage",
   "growth": {
@@ -221,7 +221,7 @@
       "total_transient_amount": 1542000000,
       "ai_assessment": {
         "assessment": "transient",
-        "reasoning": "すべての項目が「一過性の事業再編費用」と明記されており、事業再編に伴う一時的費用と判断されるため。"
+        "reasoning": "すべての項目が事業再編費用として理由欄で一過性と明記されており、通常の運営調整の範囲で構造的悪化の兆候とは言えない。"
       }
     },
     "action": "excluded",
@@ -518,7 +518,8 @@
     "SEC-COVER-MULTI-CLASS-1-1",
     "SEC-JOINT-FILING-PARENT-FACTS-1-1",
     "DA-TAG-SELECTION-RULES-1",
-    "INSTANCE-GAP-ANY-AGE-1"
+    "INSTANCE-GAP-ANY-AGE-1",
+    "GROWTH-PREMIUM-REVERSE-DCF-UNIFY-1"
   ],
   "fcf_history": [
     {
@@ -667,6 +668,7 @@
     "reason": null,
     "consensus_growth": 0.45340002,
     "consensus_growth_raw": 0.45340002,
+    "consensus_growth_clamped": false,
     "fcf_multiple": {
       "status": "ok",
       "value": 1.4223516340734932,

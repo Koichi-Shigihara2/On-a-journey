@@ -1,5 +1,5 @@
 TSLA INTEGRATED INVESTMENT REPORT
-Generated: 2026-12-15T19:57:52+09:00
+Generated: 2026-12-15T22:17:10+09:00
 Price: $362.57
 Validation_Status: PASS (品質ゲート: 全チェック通過)
 
@@ -23,8 +23,7 @@ MA200 momentum, hype phase, analyst consensus
 BUY: Funda>=50 AND upside>20% AND Timing>=50
 WATCH: Funda>=50 AND upside>=0% (not BUY)
 HOLD: Funda good, within tolerance range
-TRIM: Funda good, overvalued(upside<-30%), post-euphoria, required growth exceeds TTM_YoY
-GROWTH_PREMIUM: Would-be-TRIM, but TTM_YoY growth already exceeds required growth
+TRIM: Funda good, overvalued(upside<-30%), post-euphoria (stage>=3)
 SELL: Funda deteriorating or long-term downtrend
 PASS: Funda<25, excluded from consideration
 
@@ -82,9 +81,8 @@ Valuation_Gap_Analysis:
   DCF_IV:           $43 (保守的FCFベース・現在実力値)
   Market_Price:     $363
   Gap:              -88% (市場が将来成長を先取り)
-  Implied_FCF_2030: $84.90B (現在株価を正当化するために必要な5年後FCF)
   Current_FCF:      $5.85B
-  Required_Growth:  71%/yr (現在FCFから必要成長率を逆算)
+  Implied_Growth:   N/A (株価が成長率200%の理論株価より高い（解が範囲の外）)
 FCF_TTM_End: 2026-09-30 (FCF/RICE算出に用いたTTM期末日)
 FCF_Base: $5,852.67M (直近1yr（CAGR減少） + R&D補正) [ボトムアップ: OCF-CapEx]
 FCF_Breakdown（TTM 2026-09-30）: OCF=$18,710M / CapEx=$15,407M / SBC(非現金)=$4,300M / D&A=$5,670M
@@ -115,7 +113,7 @@ Sensitivity_Matrix (WACC×成長期間 → IV/share):
   11.0%       $35.98  $38.95  $41.95
 一過性費用の定性評価（AI・参考情報、action判定には未使用）:
   Assessment: 一時的な問題と判断（参考）
-  Reasoning: 理由欄に「一過性の事業再編費用」と明記されており、事業運営上の一時的なリストラ費用と判断される。
+  Reasoning: 理由に「一過性の事業再編費用」と明記されており、事業運営上の一時的な費用と判断される。
 Financial_Health:
   Net_Debt: $-35.92B (negative=net cash)
   Total_Debt: $9.52B  Cash: $17.85B  ST_Invest: $27.59B
@@ -181,7 +179,7 @@ growth was a design inconsistency with no backtest evidence
 of improved accuracy. See [[LAYER1-GROWTH-HYPEPHASE-DECAY-GAP-1]])
 Next_Earnings_Date: Next quarterly earnings release
 Valuation_Gap_Analysis: Reverse DCF calculation showing
-what FCF growth rate the current market price implies.
+what growth rate the current market price implies (same formula as the IV).
 Useful for growth stocks where DCF underestimates
 market-priced future potential.
 

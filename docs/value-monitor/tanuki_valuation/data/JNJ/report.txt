@@ -1,5 +1,5 @@
 JNJ INTEGRATED INVESTMENT REPORT
-Generated: 2026-12-15T20:01:51+09:00
+Generated: 2026-12-15T22:20:28+09:00
 Price: $259.54
 Validation_Status: PASS (品質ゲート: 全チェック通過)
 
@@ -22,8 +22,7 @@ MA200 momentum, hype phase, analyst consensus
 BUY: Funda>=50 AND upside>20% AND Timing>=50
 WATCH: Funda>=50 AND upside>=0% (not BUY)
 HOLD: Funda good, within tolerance range
-TRIM: Funda good, overvalued(upside<-30%), post-euphoria, required growth exceeds TTM_YoY
-GROWTH_PREMIUM: Would-be-TRIM, but TTM_YoY growth already exceeds required growth
+TRIM: Funda good, overvalued(upside<-30%), post-euphoria (stage>=3)
 SELL: Funda deteriorating or long-term downtrend
 PASS: Funda<25, excluded from consideration
 
@@ -80,9 +79,8 @@ Valuation_Gap_Analysis:
   DCF_IV:           $98 (保守的FCFベース・現在実力値)
   Market_Price:     $260
   Gap:              -62% (市場が将来成長を先取り)
-  Implied_FCF_2030: $45.01B (現在株価を正当化するために必要な5年後FCF)
   Current_FCF:      $17.91B
-  Required_Growth:  20%/yr (現在FCFから必要成長率を逆算)
+  Implied_Growth:   36%/yr (理論株価と同じ式で、今の株価に合う phase1 の成長率)
 FCF_TTM_End: 2026-09-27 (FCF/RICE算出に用いたTTM期末日)
 FCF_Base: $17,906.60M (5yr平均 + R&D補正) [ボトムアップ: OCF-CapEx]
 FCF_Breakdown（TTM 2026-09-27）: OCF=$26,159M / CapEx=$5,569M / SBC(非現金)=$1,424M / D&A=$8,091M
@@ -167,7 +165,7 @@ growth was a design inconsistency with no backtest evidence
 of improved accuracy. See [[LAYER1-GROWTH-HYPEPHASE-DECAY-GAP-1]])
 Next_Earnings_Date: Next quarterly earnings release
 Valuation_Gap_Analysis: Reverse DCF calculation showing
-what FCF growth rate the current market price implies.
+what growth rate the current market price implies (same formula as the IV).
 Useful for growth stocks where DCF underestimates
 market-priced future potential.
 

@@ -1,5 +1,5 @@
 CEG INTEGRATED INVESTMENT REPORT
-Generated: 2026-12-15T19:53:06+09:00
+Generated: 2026-12-15T22:13:04+09:00
 Price: $235.70
 Validation_Status: FAIL ⚠️ (要注意チェック: anomaly_detection)
 
@@ -24,8 +24,7 @@ MA200 momentum, hype phase, analyst consensus
 BUY: Funda>=50 AND upside>20% AND Timing>=50
 WATCH: Funda>=50 AND upside>=0% (not BUY)
 HOLD: Funda good, within tolerance range
-TRIM: Funda good, overvalued(upside<-30%), post-euphoria, required growth exceeds TTM_YoY
-GROWTH_PREMIUM: Would-be-TRIM, but TTM_YoY growth already exceeds required growth
+TRIM: Funda good, overvalued(upside<-30%), post-euphoria (stage>=3)
 SELL: Funda deteriorating or long-term downtrend
 PASS: Funda<25, excluded from consideration
 
@@ -102,7 +101,7 @@ Sensitivity_Matrix (WACC×成長期間 → IV/share):
   11.0%       $-44.01  $-41.64  $-39.32
 一過性費用の定性評価（AI・参考情報、action判定には未使用）:
   Assessment: 一時的な問題と判断（参考）
-  Reasoning: マクロ変動による一時的影響と明記されており、事業運営上の一過性費用と判断される。
+  Reasoning: マクロ変動による一時的影響と明記された貸倒引当金であり、事業運営上の一過性費用と判断。収益力の構造的悪化を示す兆候ではない。
 Financial_Health:
   Net_Debt: $+22.78B (negative=net cash)
   Total_Debt: $23.39B  Cash: $0.60B
@@ -169,7 +168,7 @@ growth was a design inconsistency with no backtest evidence
 of improved accuracy. See [[LAYER1-GROWTH-HYPEPHASE-DECAY-GAP-1]])
 Next_Earnings_Date: Next quarterly earnings release
 Valuation_Gap_Analysis: Reverse DCF calculation showing
-what FCF growth rate the current market price implies.
+what growth rate the current market price implies (same formula as the IV).
 Useful for growth stocks where DCF underestimates
 market-priced future potential.
 

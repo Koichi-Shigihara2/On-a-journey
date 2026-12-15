@@ -1,5 +1,5 @@
 IOT INTEGRATED INVESTMENT REPORT
-Generated: 2026-12-15T19:55:02+09:00
+Generated: 2026-12-15T22:14:47+09:00
 Price: $40.67
 Validation_Status: PASS (品質ゲート: 全チェック通過)
 
@@ -22,8 +22,7 @@ MA200 momentum, hype phase, analyst consensus
 BUY: Funda>=50 AND upside>20% AND Timing>=50
 WATCH: Funda>=50 AND upside>=0% (not BUY)
 HOLD: Funda good, within tolerance range
-TRIM: Funda good, overvalued(upside<-30%), post-euphoria, required growth exceeds TTM_YoY
-GROWTH_PREMIUM: Would-be-TRIM, but TTM_YoY growth already exceeds required growth
+TRIM: Funda good, overvalued(upside<-30%), post-euphoria (stage>=3)
 SELL: Funda deteriorating or long-term downtrend
 PASS: Funda<25, excluded from consideration
 
@@ -101,7 +100,7 @@ Sensitivity_Matrix (WACC×成長期間 → IV/share):
   11.0%       $16.43  $24.45  $35.96
 一過性費用の定性評価（AI・参考情報、action判定には未使用）:
   Assessment: 一時的な問題と判断（参考）
-  Reasoning: いずれもマクロ変動による一時的影響と明記されており、事業構造や収益力の持続的悪化を示す内容ではない。
+  Reasoning: すべての項目がマクロ変動による一時的影響と明記されており、事業運営上の構造的問題ではなく一過性の貸倒引当金増加と判断される。
 Financial_Health:
   Net_Debt: $-0.77B (negative=net cash)
   Total_Debt: $0.00B  Cash: $0.24B  ST_Invest: $0.52B
@@ -164,7 +163,7 @@ growth was a design inconsistency with no backtest evidence
 of improved accuracy. See [[LAYER1-GROWTH-HYPEPHASE-DECAY-GAP-1]])
 Next_Earnings_Date: Next quarterly earnings release
 Valuation_Gap_Analysis: Reverse DCF calculation showing
-what FCF growth rate the current market price implies.
+what growth rate the current market price implies (same formula as the IV).
 Useful for growth stocks where DCF underestimates
 market-priced future potential.
 

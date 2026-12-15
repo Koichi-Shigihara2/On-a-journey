@@ -62,7 +62,7 @@
     }
   },
   "upside_percent": 33.2,
-  "calculation_date": "2026-12-15T20:01:26+09:00",
+  "calculation_date": "2026-12-15T22:20:07+09:00",
   "formula": "Koichi式 v8.2.0（動的WACC + two_stage DCF + FCFベース自動判定 + 成長オプション）",
   "dcf_type": "two_stage",
   "growth": {
@@ -227,7 +227,7 @@
       "total_transient_amount": 2743000.0,
       "ai_assessment": {
         "assessment": "transient",
-        "reasoning": "すべての項目がマクロ変動による一時的な貸倒引当金の増加を示しており、事業の収益力に構造的な悪化を示す内容ではない。"
+        "reasoning": "すべての項目がマクロ変動による一時的影響と明記されており、事業運営上の構造的悪化ではなく外部要因による一過性の費用と判断される。"
       }
     },
     "action": "flagged",
@@ -511,7 +511,8 @@
     "SEC-COVER-MULTI-CLASS-1-1",
     "SEC-JOINT-FILING-PARENT-FACTS-1-1",
     "DA-TAG-SELECTION-RULES-1",
-    "INSTANCE-GAP-ANY-AGE-1"
+    "INSTANCE-GAP-ANY-AGE-1",
+    "GROWTH-PREMIUM-REVERSE-DCF-UNIFY-1"
   ],
   "fcf_history": [
     {
@@ -636,6 +637,7 @@
     "reason": null,
     "consensus_growth": 0.1504,
     "consensus_growth_raw": 0.1504,
+    "consensus_growth_clamped": false,
     "fcf_multiple": {
       "status": "ok",
       "value": 1.1265658009961044,
