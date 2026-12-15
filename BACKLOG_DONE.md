@@ -47612,7 +47612,7 @@ satellite_monitor.py自身のみが読み書きする内部状態ファイル、
 ---
 
 ### ✅ [SEC-COVER-MULTI-CLASS-STALE-1] 種類株の銘柄の表紙の株数が止まる・取れない（SOUN ほか）
-**状態（2026-12-14）: 完了**（手順66 合格。定時の SEC Data Update は起動せず手で実行〔run 49172983196〕→連鎖の TANUKI。DELL・IOT を除く19銘柄の表紙の日付は 2026-08-25〜11-27 の最新の表紙、ASTS・BROS は gap None と理由 `wd_covers_part_of_classes`、理論株価・判定の変化は全101銘柄で0。DELL・IOT は手順65）
+**状態（2026-12-14）: 完了**（手順66 合格。定時の SEC Data Update は起動せず手で実行〔run 49172983196〕→連鎖の TANUKI。DELL・IOT を除く19銘柄の表紙の日付は 2026-08-25〜11-27 の最新の表紙、ASTS・BROS は gap None と理由 `wd_covers_part_of_classes`、理論株価・判定の変化は全101銘柄で0。DELL・IOT は手順65） DELL・IOT の分も 2026-12-15（手順65）に確認: 新しい 10-Q の取り込みで `shares_cover_date` が 2026-09-01→2026-12-01 になった。
 **型・処置:** 取り込みの取りこぼし
 **優先度:** 中（SOUN は保有。分母は加重平均なので理論株価は動かないが、表示 `outstanding_gap_pct` が −96.2% と誤る）
 **分類:** `common/shares_base.py`・表示（stock.html の希薄化・分母の欄）
@@ -47640,3 +47640,11 @@ satellite_monitor.py自身のみが読み書きする内部状態ファイル、
 - 実例: DELL は 2026-12-08 の 10-Q（INSTANCE-GAP-ANY-AGE-1 で取り込む）で TTM の FCF が 4.45B→11.53B になり、FCF の基準が 5.16B（avg_5yr_recovery）→7.99B（recent_2yr）。外れ値（偏差 +115%、しきい値 60%）は一過性の証拠が無く除かれない。売上の前年比 72% で成長率の上限（CAGR_max）が 15%→50% に上がり、成長率 5.6%→7.7%。理論株価 105→210（v0 ×1.70）。取り込んだ値は 10-Q の原本と一致しており、誤りではなく規則の側の論点。成長の妥当性の判定は PLAUSIBLE→REVIEW。内訳は docs/architecture/COMPANYFACTS_GAP_AND_MULTIPLES_TTM_STEP0.md 6節
 - 範囲: 規則の見直しは全銘柄の試算（基準の方式・外れ値・成長率の上限ごとの前後）から。計算方法の変更の手順の対象
 - 関係: [[TANUKI-UPSIDE-MAGNITUDE-INFLATED-1]]（移設済み）、`INSTANCE-GAP-ANY-AGE-1`（ブランチ `instance-gap-ttm-reach-1` にあり、12-14 の公開〔merge〕で BACKLOG に入る。確認は手順65）
+
+---
+
+### ✅ [INSTANCE-GAP-ANY-AGE-1] companyfacts に無い提出を instance から足す条件の拡張・TTM の窓が最新の四半期に届くかの判定の共通化
+- 優先度: 中。状態: **完了（2026-12-15、手順65 合格）**。公開は 2026-12-14（merge `541b3da7fb`）。経緯と試算: docs/architecture/COMPANYFACTS_GAP_AND_MULTIPLES_TTM_STEP0.md 5節
+- 内容: ①instance から足す条件を報告期が保持期間の内に（companyfacts を取り直さない回も・instance の無い提出は控える・表紙だけの行は「入っている」に数えない）②届くかの判定を `ttm_calculator.latest_ttm_reaching` の1か所にして倍率も使う③Q4 の逆算で売上のタグの別名をまたぐ
+- 確認（2026-12-15、手順65）: SEC Data Update 49498267136（手で起動）→HypeCore・TANUKI。IOT・DELL の 10-Q（0001628280-26-077929・0001571996-26-000054）が instance から入り（TTM の最新は IOT 2026-10-31 売上 1,972.7M・DELL 2026-10-30 売上 179,129M）、理論株価は試算どおり IOT 28.40・DELL 209.52（SMTC 41.80・APLD −8.02 のまま）、`latest_period_missing` は消え、IOT の HypeCore stage 4→3。IOT・DELL は scope に入れておらず 🛠 は付かず、Discord に「相場の変化」（判定 IOT WATCH→TRIM・DELL WATCH→HOLD）と FCF の印として出た。scope は `config/method_change.json`（APLD・SMTC・SOUN）
+- 関連: 倍率が first_val・Layer3 が今の値の差（RCAT）は設計の差として残す

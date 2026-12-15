@@ -5,8 +5,8 @@
 
 ## 今の状態（2026-12-12 終業。12-11 の夜の追加は恐怖の局面〈手順64〉）
 
-- BACKLOG.md のアクティブは **27件**（`^### [` の機械カウント）。rcc NG 0・WARN 172〔12-11 の実測。M:CEG を外し、手順55b は合格・履歴へ〕、pytest 3338件通過・失敗0・skip 4（kaihatsu `133bde4dc0`、12-11）。二重の規則（CHECK-INV-3 の検出器）は **0**（12-13 の実測）。コマンド: `env -u DISCORD_WEB_HOOK python -m pytest tests/ src/subport/day_trade/test_logic.py -q -p no:cacheprovider`（`PYTHONUTF8=1`。約5〜7分。長いので分けるときは`-k`で絞る）＋`common/sec_data/audit.py`＋`report_consistency_check.py --fail-on-ng`
-- 2026-12-14: `INSTANCE-GAP-ANY-AGE-1`（instance から足す条件・TTM の窓・Q4 の別名）と FCF の基準・成長の上限の印（手順67）を公開。SMTC 21.22→41.80（WATCH→TRIM）・印は SMTC だけ。最初の回は9銘柄に偽の印が付き同日に直した（CHAT_RULES 事例49）。残りは手順65
+- BACKLOG.md のアクティブは **26件**（`^### [` の機械カウント）。rcc NG 0・WARN 172〔12-11 の実測。M:CEG を外し、手順55b は合格・履歴へ〕、pytest 3338件通過・失敗0・skip 4（kaihatsu `133bde4dc0`、12-11）。二重の規則（CHECK-INV-3 の検出器）は **0**（12-13 の実測）。コマンド: `env -u DISCORD_WEB_HOOK python -m pytest tests/ src/subport/day_trade/test_logic.py -q -p no:cacheprovider`（`PYTHONUTF8=1`。約5〜7分。長いので分けるときは`-k`で絞る）＋`common/sec_data/audit.py`＋`report_consistency_check.py --fail-on-ng`
+- 2026-12-14: `INSTANCE-GAP-ANY-AGE-1`（instance から足す条件・TTM の窓・Q4 の別名）と FCF の基準・成長の上限の印（手順67）を公開。SMTC 21.22→41.80（WATCH→TRIM）・印は SMTC だけ。最初の回は9銘柄に偽の印が付き同日に直した（CHAT_RULES 事例49）。2026-12-15: 手順65 合格（IOT 28.40・DELL 209.52、IOT・DELL に印、INSTANCE-GAP-ANY-AGE-1 移設）
 - 2026-12-12（土、文書と試算だけ。kaihatsu のコード・データ・ワークフローは変えていない）: **決まったこと**（記録は `docs/architecture/`）: ①`UI_STORY_DESIGN.md` §8＝案A（ナビ・HOMEの並べ替えと前段の結論の帯）、層は ①地合い②景気③金利④候補⑤個別⑥保有、金利は独立の画面、閲覧の記録は取らない ②`MACROPULSE_BACKTEST_STEP0.md` §11・§12＝後退（NBER）が主・窓12か月・定義Aが主、ALFRED の再試算で改定の偏りは結論を覆さない（評価できる後退は1〜3回）、STEP 1 は 成績の1行→合成スコアの成績→境目の見直し ③`EXPECTATIONS_INVESTING_STEP0.md` §7・§8＝案A（WACC・10年・三段・3つの問い）、`required_growth_rf` と「金利感応度チェック」は①で置き換え ④`TANUKI_FCF_BASE_SWING_STEP0.md` §7＝規則は変えず、FCF の基準 ±30% または `CAGR_max` の段の変化の印を参考表示に出す。**順番**: 12-13 手順63・64 → 12-14 instance-gap-ttm-reach-1 の公開（ブランチ `instance-gap-ttm-reach-1`、merge・scope の作り直し・method_change の note・FCF 基準の印〈手順67〉の merge・SEC Data Update を手で1回）→ 12-15 手順65 → EXPECTATIONS ①。BACKLOG に TANUKI-FCF-BASE-SWING-1 登録済み（アクティブ26件のまま）。APLD WARN-29/59 を片付けた（5952555f93・b8b7194173）。rcc NG 0・WARN 212、pytest 3410・skip 4（kaihatsu `8724b76d57`）。
 - 2026-12-11: 公開した（kaihatsu）: ①ONDS・AVGO を保有・登録・TAIL に追加（AVGO β 1.421 は beta_fetcher の回帰〔yfinance の beta が None のとき〕）②`SEC-COVER-MULTI-CLASS-1-1`（種類株の表紙を instance からクラスごとに合計・Up-C 型 ASTS・BROS は gap を出さず理由表示。21銘柄）③`SEC-JOINT-FILING-PARENT-FACTS-1-1`（CEG の9月期を instance から取り込み。理論株価 28.06→-38.62・理論株価0以下は UNDETERMINED〔iv_nonpositive〕）。手順55b 合格・台帳 M:CEG を外した。④score_watcher は iv_nonpositive への変化を通知（`SCORE-WATCHER-IV-NONPOSITIVE-1`）。どれもワークフローの結果は試算と一致。未公開のコードの置き場所は無し
 - **運用の決まり（2026-12-11）: Market Data Daily を手で動かすのは米国の引け（21:00Z ごろ。冬時間。引けの20分後の21:20Z 以降）の後だけ。** 取引時間中に動かすと、その日の足が暫定（`_provisional`・途中の値）で保存される（12-10 は手順62 で 15:30Z に動かし、全577行が途中の値になった）。起動ガードは、暫定の行を「終値がそろっている」に数えていたため、引けの後の起動 3回（20:25Z 以降）がすべて cancelled になった。ガードは暫定を数えないよう直した（`common/market_data/daily_guard.py`）。暫定の行は `python scripts/analysis/daily_intraday_rows_scan.py --out X` → `python common/market_data/fetcher.py --repair-provisional X` で確定値にできる
@@ -38,13 +38,6 @@
 ## 次回の確認手順（未済のものだけ。日時〈JST〉の順。番号は前のまま〈BACKLOGが番号を参照するため〉）
 
 済んだ手順・日付つきの確認の記録は `docs/history/CLAUDE_CODE_START_HISTORY.md`。各項目は「日時｜期限｜確認の手順」。
-
-65. **instance-gap-ttm-reach-1 の公開後、IOT・DELL の 10-Q が入る日の確認**（`INSTANCE-GAP-ANY-AGE-1`（ブランチ `instance-gap-ttm-reach-1` の BACKLOG の項目。12-14 の merge で入る）。公開は 12-14〈手順63・64 の後〉。`docs/architecture/COMPANYFACTS_GAP_AND_MULTIPLES_TTM_STEP0.md` 5・6節）
-   - 日時: 2026-12-15（火）朝。**SEC Data Update の定時は日曜だけなので、この日は手で起動してから確かめる**。IOT・DELL の 10-Q（IOT 0001628280-26-077929・DELL 0001571996-26-000054、提出 12-08）は提出から7日たつ 12-15 に instance から読まれる（SEC が先に companyfacts へ入れていれば読まない）。`gh run list --workflow "SEC Data Update"` と TANUKI VALUATION・HypeCore の実行を先に確かめる
-   - 期限: 2026-12-16
-   - 確認の手順: ① SEC Data Update のログに `[IOT]`・`[DELL] instance から追加: 入らない提出` が出る（出ないときは companyfacts にその accn の売上の行がある）② `common/sec_data/ttm/` の最新が IOT 2026-10-31 売上 1,972.7M・DELL 2026-10-30 売上 179,129M ③ TANUKI の latest.json が試算どおり: IOT 理論株価 ≈28.4（FCF基準 ≈225M）・DELL ≈209.5（FCF基準 7.99B・成長率 7.7%・成長の妥当性 REVIEW）・`latest_period_missing` が消える。SMTC ≈41.8・APLD は −8.0 のまま ④ HypeCore: IOT の stage 4→3 ⑤ `config/method_change.json` の INSTANCE-GAP-ANY-AGE-1 の note どおり、IOT・DELL は 12-15 に動くため scope に入れていない（🛠 の印が付かない）。Discord の判定の変化の通知に IOT・DELL が「相場の変化」として出ることを確かめ、結果を BACKLOG の INSTANCE-GAP-ANY-AGE-1 に書いて移設する
-   - ⑦ IOT・DELL の latest.json に `fcf_swing` の印が付き（想定: IOT は FCF の基準 107→225M、DELL は基準 5.16B→7.99B と CAGR_max 15%→50%）、Discord の通知文に「大きな動き（参考）」が出る
-   - 動かないとき: 12-15 に instance が読まれない（age が7日に届かない・SEC が既に入れた）は問題ない。理論株価が試算と違うときは、前日までの株価・新しい提出の差かを `scripts/method_change_scope.py` の前後で切り分ける
 
 29. **定義v2の後の段階（S3・S4）の12か月の並びの評価**（`[[STAGE-V2-ROLLOUT-1]]` ②、2026-11-06 記録開始 `common/stage_v2.py`）
    - 日時: 2027-11ごろ（並行計算の記録が12か月たまった後）
