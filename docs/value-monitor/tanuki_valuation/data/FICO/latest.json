@@ -7,7 +7,20 @@
   "reverse_growth": {
     "status": "ok",
     "reverse_g": 0.13561959247595043,
-    "reason": null
+    "reason": null,
+    "consensus_growth": 0.0655,
+    "consensus_growth_raw": 0.0655,
+    "consensus_growth_clamped": false,
+    "fcf_multiple": {
+      "status": "ok",
+      "value": 1.4735081265371264,
+      "reason": null
+    },
+    "years_needed": {
+      "status": "unsolved",
+      "value": null,
+      "reason": "成長が40年続いても届かない（最大でも株価の94%）"
+    }
   },
   "intrinsic_value_rf_rate": 0.04859000205993652,
   "v0": 19351958285.33461,
@@ -49,7 +62,7 @@
     }
   },
   "upside_percent": 42.2,
-  "calculation_date": "2026-12-15T18:10:06+09:00",
+  "calculation_date": "2026-12-15T19:59:57+09:00",
   "formula": "Koichi式 v8.2.0（動的WACC + two_stage DCF + FCFベース自動判定 + 成長オプション）",
   "dcf_type": "two_stage",
   "growth": {
@@ -226,7 +239,7 @@
       "total_transient_amount": 357000.0,
       "ai_assessment": {
         "assessment": "transient",
-        "reasoning": "マクロ変動による一時的影響と明記された貸倒引当金の変動であり、事業運営上の構造的悪化を示す兆候とは言えない。"
+        "reasoning": "理由欄にマクロ変動による一時的影響と明記されており、事業運営上の構造的問題ではなく一過性の外部要因による変動と判断される。"
       }
     },
     "action": "flagged",
@@ -455,11 +468,9 @@
     "ai_comment": null
   },
   "phase1_growth": 0.18546314803805589,
-  "required_growth_rf_base": -0.30953899335852675,
   "risk_free_rate_live": 0.04859000205993652,
   "risk_free_rate_live_date": "2026-12-14",
   "risk_free_rate_live_source": "tnx",
-  "required_growth_rf_live": -0.2323468007587265,
   "tanuki_score": "BUY",
   "funda_score": 100,
   "score_comment": "割安圏(42%)で買い余地大、FCF黒字、売上成長加速",
@@ -632,7 +643,19 @@
     "gap_tanuki_pt": 5.0,
     "gap_analyst_pt": -7.0,
     "status": "ok",
-    "reason": null
+    "reason": null,
+    "consensus_growth": 0.0655,
+    "consensus_growth_raw": 0.0655,
+    "fcf_multiple": {
+      "status": "ok",
+      "value": 1.4735081265371264,
+      "reason": null
+    },
+    "years_needed": {
+      "status": "unsolved",
+      "value": null,
+      "reason": "成長が40年続いても届かない（最大でも株価の94%）"
+    }
   },
   "handset_growth_age": {
     "status": "none",

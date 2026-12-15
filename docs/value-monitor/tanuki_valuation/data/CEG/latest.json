@@ -7,7 +7,20 @@
   "reverse_growth": {
     "status": "ok",
     "reverse_g": 1.7321682605580917,
-    "reason": null
+    "reason": null,
+    "consensus_growth": 0.0162,
+    "consensus_growth_raw": 0.0162,
+    "consensus_growth_clamped": false,
+    "fcf_multiple": {
+      "status": "ok",
+      "value": 15.874902909354205,
+      "reason": null
+    },
+    "years_needed": {
+      "status": "unsolved",
+      "value": null,
+      "reason": "成長が40年続いても届かない（最大でも株価の-19%）"
+    }
   },
   "intrinsic_value_rf_rate": 0.04859000205993652,
   "v0": 8261363670.935154,
@@ -49,7 +62,7 @@
     }
   },
   "upside_percent": -116.4,
-  "calculation_date": "2026-12-15T18:03:26+09:00",
+  "calculation_date": "2026-12-15T19:53:06+09:00",
   "formula": "Koichi式 v8.2.0（動的WACC + tapering DCF + FCFベース自動判定 + 成長オプション）",
   "dcf_type": "tapering",
   "growth": {
@@ -213,7 +226,7 @@
       "total_transient_amount": 27000000,
       "ai_assessment": {
         "assessment": "transient",
-        "reasoning": "マクロ変動による一時的影響と明記されており、事業運営上の構造的問題ではなく一過性の費用と判断される。"
+        "reasoning": "マクロ変動による一時的影響と明記されており、事業運営上の一過性費用と判断される。"
       }
     },
     "action": "flagged",
@@ -418,11 +431,9 @@
     "overall": "FAIL",
     "ai_comment": null
   },
-  "required_growth_rf_base": 0.28638878353433195,
   "risk_free_rate_live": 0.04859000205993652,
   "risk_free_rate_live_date": "2026-12-14",
   "risk_free_rate_live_source": "tnx",
-  "required_growth_rf_live": 0.3435985138076283,
   "tanuki_score": "UNDETERMINED",
   "funda_score": 75,
   "score_comment": "理論株価が0以下（FCF の基準では評価できない）ため判定なし",
@@ -631,7 +642,19 @@
     "gap_tanuki_pt": -163.6,
     "gap_analyst_pt": -171.6,
     "status": "ok",
-    "reason": null
+    "reason": null,
+    "consensus_growth": 0.0162,
+    "consensus_growth_raw": 0.0162,
+    "fcf_multiple": {
+      "status": "ok",
+      "value": 15.874902909354205,
+      "reason": null
+    },
+    "years_needed": {
+      "status": "unsolved",
+      "value": null,
+      "reason": "成長が40年続いても届かない（最大でも株価の-19%）"
+    }
   },
   "handset_growth_age": {
     "status": "fresh",

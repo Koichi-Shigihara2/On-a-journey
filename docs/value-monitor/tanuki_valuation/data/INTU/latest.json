@@ -7,7 +7,20 @@
   "reverse_growth": {
     "status": "ok",
     "reverse_g": -0.018267101613082544,
-    "reason": null
+    "reason": null,
+    "consensus_growth": 0.0797,
+    "consensus_growth_raw": 0.0797,
+    "consensus_growth_clamped": false,
+    "fcf_multiple": {
+      "status": "ok",
+      "value": 0.5732251805511623,
+      "reason": null
+    },
+    "years_needed": {
+      "status": "ok",
+      "value": 0,
+      "reason": null
+    }
   },
   "intrinsic_value_rf_rate": 0.04859000205993652,
   "v0": 173584077983.9599,
@@ -49,7 +62,7 @@
     }
   },
   "upside_percent": 130.2,
-  "calculation_date": "2026-12-15T18:09:21+09:00",
+  "calculation_date": "2026-12-15T19:59:09+09:00",
   "formula": "Koichi式 v8.2.0（動的WACC + two_stage DCF + FCFベース自動判定 + 成長オプション）",
   "dcf_type": "two_stage",
   "growth": {
@@ -220,7 +233,7 @@
       "total_transient_amount": 304000000,
       "ai_assessment": {
         "assessment": "transient",
-        "reasoning": "理由欄に『一過性の事業再編費用』と明記されており、事業運営上の一時的な問題と判断される。"
+        "reasoning": "理由欄に『一過性の事業再編費用』と明記されており、事業再編に伴う一時的な費用と判断されるため、収益力の構造的悪化を示す兆候とは言えない。"
       }
     },
     "action": "flagged",
@@ -445,11 +458,9 @@
     "overall": "PASS",
     "ai_comment": null
   },
-  "required_growth_rf_base": -0.38386756167877434,
   "risk_free_rate_live": 0.04859000205993652,
   "risk_free_rate_live_date": "2026-12-14",
   "risk_free_rate_live_source": "tnx",
-  "required_growth_rf_live": -0.3149851579102835,
   "tanuki_score": "BUY",
   "funda_score": 80,
   "score_comment": "割安圏(130%)で買い余地大、FCF黒字、売上安定成長",
@@ -655,7 +666,19 @@
     "gap_tanuki_pt": 14.6,
     "gap_analyst_pt": 9.8,
     "status": "ok",
-    "reason": null
+    "reason": null,
+    "consensus_growth": 0.0797,
+    "consensus_growth_raw": 0.0797,
+    "fcf_multiple": {
+      "status": "ok",
+      "value": 0.5732251805511623,
+      "reason": null
+    },
+    "years_needed": {
+      "status": "ok",
+      "value": 0,
+      "reason": null
+    }
   },
   "handset_growth_age": {
     "status": "stale",

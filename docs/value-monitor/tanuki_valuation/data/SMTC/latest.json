@@ -7,7 +7,20 @@
   "reverse_growth": {
     "status": "ok",
     "reverse_g": 0.7896346139895741,
-    "reason": null
+    "reason": null,
+    "consensus_growth": 0.37849998,
+    "consensus_growth_raw": 0.37849998,
+    "consensus_growth_clamped": false,
+    "fcf_multiple": {
+      "status": "ok",
+      "value": 1.7241891237517848,
+      "reason": null
+    },
+    "years_needed": {
+      "status": "ok",
+      "value": 8,
+      "reason": null
+    }
   },
   "intrinsic_value_rf_rate": 0.04859000205993652,
   "v0": 1875804603.4054284,
@@ -49,7 +62,7 @@
     }
   },
   "upside_percent": -60.9,
-  "calculation_date": "2026-12-15T18:15:15+09:00",
+  "calculation_date": "2026-12-15T20:05:30+09:00",
   "formula": "Koichi式 v8.2.0（動的WACC + tapering DCF + FCFベース自動判定 + 成長オプション）",
   "dcf_type": "tapering",
   "growth": {
@@ -212,7 +225,7 @@
       "total_transient_amount": 2117000,
       "ai_assessment": {
         "assessment": "transient",
-        "reasoning": "すべての項目の理由が『一過性の事業再編費用』と明記されており、事業運営上の一時的なリストラ費用と判断される。"
+        "reasoning": "すべての項目が『一過性の事業再編費用』と明記されており、事業再編に伴う一時的な費用であるため、構造的な悪化を示す兆候とは判断されない。"
       }
     },
     "action": "flagged",
@@ -437,11 +450,9 @@
     "overall": "PASS",
     "ai_comment": null
   },
-  "required_growth_rf_base": -0.15498594874090244,
   "risk_free_rate_live": 0.04859000205993652,
   "risk_free_rate_live_date": "2026-12-14",
   "risk_free_rate_live_source": "tnx",
-  "required_growth_rf_live": -0.06051502747684312,
   "tanuki_score": "TRIM",
   "funda_score": 100,
   "score_comment": "割高(-61%超)、FCF黒字、売上成長加速",
@@ -648,7 +659,19 @@
     "gap_tanuki_pt": -64.1,
     "gap_analyst_pt": -41.1,
     "status": "ok",
-    "reason": null
+    "reason": null,
+    "consensus_growth": 0.37849998,
+    "consensus_growth_raw": 0.37849998,
+    "fcf_multiple": {
+      "status": "ok",
+      "value": 1.7241891237517848,
+      "reason": null
+    },
+    "years_needed": {
+      "status": "ok",
+      "value": 8,
+      "reason": null
+    }
   },
   "handset_growth_age": {
     "status": "fresh",

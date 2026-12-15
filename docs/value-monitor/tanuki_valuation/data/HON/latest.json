@@ -7,7 +7,20 @@
   "reverse_growth": {
     "status": "ok",
     "reverse_g": 0.42053467551127144,
-    "reason": null
+    "reason": null,
+    "consensus_growth": 0.017,
+    "consensus_growth_raw": 0.017,
+    "consensus_growth_clamped": false,
+    "fcf_multiple": {
+      "status": "ok",
+      "value": 4.623166490500807,
+      "reason": null
+    },
+    "years_needed": {
+      "status": "unsolved",
+      "value": null,
+      "reason": "成長が40年続いても届かない（最大でも株価の12%）"
+    }
   },
   "intrinsic_value_rf_rate": 0.04859000205993652,
   "v0": 21037911364.480965,
@@ -49,7 +62,7 @@
     }
   },
   "upside_percent": -88.8,
-  "calculation_date": "2026-12-15T18:09:35+09:00",
+  "calculation_date": "2026-12-15T19:59:22+09:00",
   "formula": "Koichi式 v8.2.0（動的WACC + two_stage DCF + FCFベース自動判定 + 成長オプション）",
   "dcf_type": "two_stage",
   "growth": {
@@ -220,7 +233,7 @@
       "total_transient_amount": 232000000,
       "ai_assessment": {
         "assessment": "transient",
-        "reasoning": "すべての項目が「一過性の事業再編費用」と明記されており、事業運営上の典型的な一時的リストラ費用と判断されるため。"
+        "reasoning": "すべての項目の理由欄に『一過性の事業再編費用』と明記されており、事業運営上の一時的な費用と判断される。"
       }
     },
     "action": "flagged",
@@ -483,11 +496,9 @@
     "overall": "PASS",
     "ai_comment": null
   },
-  "required_growth_rf_base": -0.06649765315922107,
   "risk_free_rate_live": 0.04859000205993652,
   "risk_free_rate_live_date": "2026-12-14",
   "risk_free_rate_live_source": "tnx",
-  "required_growth_rf_live": 0.0027268200651011654,
   "tanuki_score": "WATCH",
   "funda_score": 25,
   "score_comment": "DCF信頼性LOW(ベースが混在（事業の分離・売却等による組み替え）)のためupside依存判定を抑制→WATCH",
@@ -693,7 +704,19 @@
     "gap_tanuki_pt": -39.4,
     "gap_analyst_pt": -40.4,
     "status": "ok",
-    "reason": null
+    "reason": null,
+    "consensus_growth": 0.017,
+    "consensus_growth_raw": 0.017,
+    "fcf_multiple": {
+      "status": "ok",
+      "value": 4.623166490500807,
+      "reason": null
+    },
+    "years_needed": {
+      "status": "unsolved",
+      "value": null,
+      "reason": "成長が40年続いても届かない（最大でも株価の12%）"
+    }
   },
   "handset_growth_age": {
     "status": "fresh",

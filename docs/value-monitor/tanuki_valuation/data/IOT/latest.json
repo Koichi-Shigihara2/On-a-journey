@@ -7,7 +7,20 @@
   "reverse_growth": {
     "status": "ok",
     "reverse_g": 0.5458960418827248,
-    "reason": null
+    "reason": null,
+    "consensus_growth": 0.19780001,
+    "consensus_growth_raw": 0.19780001,
+    "consensus_growth_clamped": false,
+    "fcf_multiple": {
+      "status": "ok",
+      "value": 2.3670157360811572,
+      "reason": null
+    },
+    "years_needed": {
+      "status": "ok",
+      "value": 14,
+      "reason": null
+    }
   },
   "intrinsic_value_rf_rate": 0.04859000205993652,
   "v0": 12162148052.929028,
@@ -49,7 +62,7 @@
     }
   },
   "upside_percent": -30.2,
-  "calculation_date": "2026-12-15T18:05:24+09:00",
+  "calculation_date": "2026-12-15T19:55:02+09:00",
   "formula": "Koichi式 v8.2.0（動的WACC + two_stage DCF + FCFベース自動判定 + 成長オプション）",
   "dcf_type": "two_stage",
   "growth": {
@@ -220,7 +233,7 @@
       "total_transient_amount": 17800000,
       "ai_assessment": {
         "assessment": "transient",
-        "reasoning": "すべての項目がマクロ変動による一時的影響と明記されており、事業運営上の構造的問題ではなく一過性の信用コスト増加を示す。"
+        "reasoning": "いずれもマクロ変動による一時的影響と明記されており、事業構造や収益力の持続的悪化を示す内容ではない。"
       }
     },
     "action": "flagged",
@@ -444,11 +457,9 @@
     "ai_comment": null
   },
   "phase1_growth": 0.33008188315564163,
-  "required_growth_rf_base": -0.10214129489496226,
   "risk_free_rate_live": 0.04859000205993652,
   "risk_free_rate_live_date": "2026-12-14",
   "risk_free_rate_live_source": "tnx",
-  "required_growth_rf_live": -0.0017624444961534813,
   "tanuki_score": "TRIM",
   "funda_score": 90,
   "score_comment": "割高(-30%超)、FCF黒字、売上成長加速",
@@ -641,7 +652,19 @@
     "gap_tanuki_pt": -21.6,
     "gap_analyst_pt": -34.8,
     "status": "ok",
-    "reason": null
+    "reason": null,
+    "consensus_growth": 0.19780001,
+    "consensus_growth_raw": 0.19780001,
+    "fcf_multiple": {
+      "status": "ok",
+      "value": 2.3670157360811572,
+      "reason": null
+    },
+    "years_needed": {
+      "status": "ok",
+      "value": 14,
+      "reason": null
+    }
   },
   "handset_growth_age": {
     "status": "none",

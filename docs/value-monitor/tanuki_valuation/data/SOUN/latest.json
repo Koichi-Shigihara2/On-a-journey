@@ -7,7 +7,20 @@
   "reverse_growth": {
     "status": "ok",
     "reverse_g": 0.1268032108287571,
-    "reason": null
+    "reason": null,
+    "consensus_growth": 0.4686,
+    "consensus_growth_raw": 0.4686,
+    "consensus_growth_clamped": false,
+    "fcf_multiple": {
+      "status": "ok",
+      "value": 0.5164749838968419,
+      "reason": null
+    },
+    "years_needed": {
+      "status": "ok",
+      "value": 1,
+      "reason": null
+    }
   },
   "intrinsic_value_rf_rate": 0.04859000205993652,
   "v0": 813621382.0976503,
@@ -49,7 +62,7 @@
     }
   },
   "upside_percent": 84.5,
-  "calculation_date": "2026-12-15T18:08:00+09:00",
+  "calculation_date": "2026-12-15T19:57:45+09:00",
   "formula": "Koichi式 v8.2.0（動的WACC + tapering DCF + FCFベース自動判定 + 成長オプション）",
   "dcf_type": "tapering",
   "growth": {
@@ -211,7 +224,7 @@
       "total_transient_amount": 316000,
       "ai_assessment": {
         "assessment": "transient",
-        "reasoning": "マクロ変動による一時的影響と明記されており、事業運営上の構造的問題ではなく一過性の財務調整と判断される。"
+        "reasoning": "マクロ変動による一時的影響と明記されており、事業運営上の構造的な問題や収益力悪化を示す兆候ではない。"
       }
     },
     "action": "flagged",
@@ -419,11 +432,9 @@
     "overall": "PASS",
     "ai_comment": null
   },
-  "required_growth_rf_base": -0.2727036218793846,
   "risk_free_rate_live": 0.04859000205993652,
   "risk_free_rate_live_date": "2026-12-14",
   "risk_free_rate_live_source": "tnx",
-  "required_growth_rf_live": -0.19139330665954823,
   "tanuki_score": "WATCH",
   "funda_score": 46,
   "score_comment": "DCF信頼性LOW(実績FCF赤字)のためupside依存判定を抑制→WATCH",
@@ -621,7 +632,19 @@
     "gap_tanuki_pt": 37.3,
     "gap_analyst_pt": 34.2,
     "status": "ok",
-    "reason": null
+    "reason": null,
+    "consensus_growth": 0.4686,
+    "consensus_growth_raw": 0.4686,
+    "fcf_multiple": {
+      "status": "ok",
+      "value": 0.5164749838968419,
+      "reason": null
+    },
+    "years_needed": {
+      "status": "ok",
+      "value": 1,
+      "reason": null
+    }
   },
   "handset_growth_age": {
     "status": "none",

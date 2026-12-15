@@ -7,7 +7,20 @@
   "reverse_growth": {
     "status": "ok",
     "reverse_g": 0.10485044710362676,
-    "reason": null
+    "reason": null,
+    "consensus_growth": 0.268,
+    "consensus_growth_raw": 0.268,
+    "consensus_growth_clamped": false,
+    "fcf_multiple": {
+      "status": "ok",
+      "value": 0.4234573173107492,
+      "reason": null
+    },
+    "years_needed": {
+      "status": "ok",
+      "value": 3,
+      "reason": null
+    }
   },
   "intrinsic_value_rf_rate": 0.04859000205993652,
   "v0": 36650927949.75618,
@@ -49,7 +62,7 @@
     }
   },
   "upside_percent": 62.8,
-  "calculation_date": "2026-12-15T18:14:01+09:00",
+  "calculation_date": "2026-12-15T20:04:06+09:00",
   "formula": "Koichi式 v8.2.0（動的WACC + two_stage DCF + FCFベース自動判定 + 成長オプション）",
   "dcf_type": "two_stage",
   "growth": {
@@ -232,7 +245,7 @@
       "total_transient_amount": 7294000.0,
       "ai_assessment": {
         "assessment": "transient",
-        "reasoning": "すべての項目がマクロ変動による一時的影響と明記された貸倒引当金繰入であり、事業の構造的悪化を示す内容ではない。"
+        "reasoning": "すべての項目の理由がマクロ変動による一時的影響と明記されており、事業運営上の一過性費用で構造的な収益力悪化を示すものではない。"
       }
     },
     "action": "flagged",
@@ -457,11 +470,9 @@
     "overall": "PASS",
     "ai_comment": null
   },
-  "required_growth_rf_base": -0.2151158206200975,
   "risk_free_rate_live": 0.04859000205993652,
   "risk_free_rate_live_date": "2026-12-14",
   "risk_free_rate_live_source": "tnx",
-  "required_growth_rf_live": -0.1569122241925618,
   "tanuki_score": "BUY",
   "funda_score": 100,
   "score_comment": "割安圏(63%)で買い余地大、FCF黒字、売上成長加速",
@@ -653,7 +664,19 @@
     "gap_tanuki_pt": 9.5,
     "gap_analyst_pt": 16.3,
     "status": "ok",
-    "reason": null
+    "reason": null,
+    "consensus_growth": 0.268,
+    "consensus_growth_raw": 0.268,
+    "fcf_multiple": {
+      "status": "ok",
+      "value": 0.4234573173107492,
+      "reason": null
+    },
+    "years_needed": {
+      "status": "ok",
+      "value": 3,
+      "reason": null
+    }
   },
   "handset_growth_age": {
     "status": "fresh",

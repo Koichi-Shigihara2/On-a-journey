@@ -7,7 +7,20 @@
   "reverse_growth": {
     "status": "ok",
     "reverse_g": 0.35510518478499753,
-    "reason": null
+    "reason": null,
+    "consensus_growth": 0.120799996,
+    "consensus_growth_raw": 0.120799996,
+    "consensus_growth_clamped": false,
+    "fcf_multiple": {
+      "status": "ok",
+      "value": 2.3909790449124557,
+      "reason": null
+    },
+    "years_needed": {
+      "status": "ok",
+      "value": 23,
+      "reason": null
+    }
   },
   "intrinsic_value_rf_rate": 0.04859000205993652,
   "v0": 50383378674.90418,
@@ -49,7 +62,7 @@
     }
   },
   "upside_percent": -69.5,
-  "calculation_date": "2026-12-15T18:13:47+09:00",
+  "calculation_date": "2026-12-15T20:03:52+09:00",
   "formula": "Koichi式 v8.2.0（動的WACC + two_stage DCF + FCFベース自動判定 + 成長オプション）",
   "dcf_type": "two_stage",
   "growth": {
@@ -220,7 +233,7 @@
       "total_transient_amount": 99000000,
       "ai_assessment": {
         "assessment": "transient",
-        "reasoning": "すべての項目の理由が「一過性の事業再編費用」と明記されており、事業運営上の一時的な費用と判断される。"
+        "reasoning": "すべての項目が『一過性の事業再編費用』と明記されており、事業運営上の一時的なリストラ費用と判断される。"
       }
     },
     "action": "flagged",
@@ -445,11 +458,9 @@
     "overall": "PASS",
     "ai_comment": null
   },
-  "required_growth_rf_base": -0.059120875228776626,
   "risk_free_rate_live": 0.04859000205993652,
   "risk_free_rate_live_date": "2026-12-14",
   "risk_free_rate_live_source": "tnx",
-  "required_growth_rf_live": -0.00682694688465324,
   "tanuki_score": "TRIM",
   "funda_score": 80,
   "score_comment": "割高(-70%超)、FCF黒字、売上成長加速",
@@ -659,7 +670,19 @@
     "gap_tanuki_pt": -24.6,
     "gap_analyst_pt": -23.4,
     "status": "ok",
-    "reason": null
+    "reason": null,
+    "consensus_growth": 0.120799996,
+    "consensus_growth_raw": 0.120799996,
+    "fcf_multiple": {
+      "status": "ok",
+      "value": 2.3909790449124557,
+      "reason": null
+    },
+    "years_needed": {
+      "status": "ok",
+      "value": 23,
+      "reason": null
+    }
   },
   "handset_growth_age": {
     "status": "fresh",

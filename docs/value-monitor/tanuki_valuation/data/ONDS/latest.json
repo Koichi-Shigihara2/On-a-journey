@@ -7,7 +7,20 @@
   "reverse_growth": {
     "status": "unsolved",
     "reverse_g": null,
-    "reason": "株価が成長率200%の理論株価より高い（解が範囲の外）"
+    "reason": "株価が成長率200%の理論株価より高い（解が範囲の外）",
+    "consensus_growth": 0.6,
+    "consensus_growth_raw": 0.9763,
+    "consensus_growth_clamped": true,
+    "fcf_multiple": {
+      "status": "ok",
+      "value": 5.569737689938847,
+      "reason": null
+    },
+    "years_needed": {
+      "status": "ok",
+      "value": 12,
+      "reason": null
+    }
   },
   "intrinsic_value_rf_rate": 0.04859000205993652,
   "v0": 79885290.64630774,
@@ -49,7 +62,7 @@
     }
   },
   "upside_percent": -58.2,
-  "calculation_date": "2026-12-15T18:07:15+09:00",
+  "calculation_date": "2026-12-15T19:56:54+09:00",
   "formula": "Koichi式 v8.2.0（動的WACC + tapering DCF + FCFベース自動判定 + 成長オプション）",
   "dcf_type": "tapering",
   "growth": {
@@ -206,7 +219,7 @@
       "total_transient_amount": 140400000,
       "ai_assessment": {
         "assessment": "transient",
-        "reasoning": "市場金利変動によるローン公正価値評価損益は、金融市場要因による一時的評価替えであり、事業運営上の問題や構造的悪化を示すものではない。"
+        "reasoning": "市場金利変動によるローン公正価値の評価損益で、事業運営とは無関係の一時的な財務調整であるため、transientと判断。"
       }
     },
     "action": "excluded",
@@ -448,11 +461,9 @@
     "overall": "PASS",
     "ai_comment": null
   },
-  "required_growth_rf_base": 0.4177173310726432,
   "risk_free_rate_live": 0.04859000205993652,
   "risk_free_rate_live_date": "2026-12-14",
   "risk_free_rate_live_source": "tnx",
-  "required_growth_rf_live": 0.49651385931038194,
   "tanuki_score": "WATCH",
   "funda_score": 50,
   "score_comment": "DCF信頼性LOW(実績FCF赤字)のためupside依存判定を抑制→WATCH",
@@ -646,7 +657,19 @@
     "gap_tanuki_pt": null,
     "gap_analyst_pt": null,
     "status": "unsolved",
-    "reason": "株価が成長率200%の理論株価より高い（解が範囲の外）"
+    "reason": "株価が成長率200%の理論株価より高い（解が範囲の外）",
+    "consensus_growth": 0.6,
+    "consensus_growth_raw": 0.9763,
+    "fcf_multiple": {
+      "status": "ok",
+      "value": 5.569737689938847,
+      "reason": null
+    },
+    "years_needed": {
+      "status": "ok",
+      "value": 12,
+      "reason": null
+    }
   },
   "handset_growth_age": {
     "status": "fresh",

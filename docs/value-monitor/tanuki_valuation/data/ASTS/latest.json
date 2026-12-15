@@ -7,7 +7,20 @@
   "reverse_growth": {
     "status": "unsolved",
     "reverse_g": null,
-    "reason": "株価が成長率200%の理論株価より高い（解が範囲の外）"
+    "reason": "株価が成長率200%の理論株価より高い（解が範囲の外）",
+    "consensus_growth": 0.6,
+    "consensus_growth_raw": 2.4136,
+    "consensus_growth_clamped": true,
+    "fcf_multiple": {
+      "status": "unsolved",
+      "value": null,
+      "reason": "基準のFCFが0以下（倍率が意味を持たない）"
+    },
+    "years_needed": {
+      "status": "unsolved",
+      "value": null,
+      "reason": "成長が40年続いても届かない（最大でも株価の16%）"
+    }
   },
   "intrinsic_value_rf_rate": 0.04859000205993652,
   "v0": -96403187.81418698,
@@ -49,7 +62,7 @@
     }
   },
   "upside_percent": -85.9,
-  "calculation_date": "2026-12-15T18:02:34+09:00",
+  "calculation_date": "2026-12-15T19:52:10+09:00",
   "formula": "Koichi式 v8.2.0（動的WACC + tapering DCF + FCFベース自動判定 + 成長オプション）",
   "dcf_type": "tapering",
   "growth": {
@@ -397,11 +410,9 @@
     "ai_comment": null
   },
   "phase1_growth": 0.4534022248291063,
-  "required_growth_rf_base": null,
   "risk_free_rate_live": 0.04859000205993652,
   "risk_free_rate_live_date": "2026-12-14",
   "risk_free_rate_live_source": "tnx",
-  "required_growth_rf_live": null,
   "tanuki_score": "WATCH",
   "funda_score": 90,
   "score_comment": "DCF信頼性LOW(実績FCF赤字)のためupside依存判定を抑制→WATCH",
@@ -579,7 +590,19 @@
     "gap_tanuki_pt": null,
     "gap_analyst_pt": null,
     "status": "unsolved",
-    "reason": "株価が成長率200%の理論株価より高い（解が範囲の外）"
+    "reason": "株価が成長率200%の理論株価より高い（解が範囲の外）",
+    "consensus_growth": 0.6,
+    "consensus_growth_raw": 2.4136,
+    "fcf_multiple": {
+      "status": "unsolved",
+      "value": null,
+      "reason": "基準のFCFが0以下（倍率が意味を持たない）"
+    },
+    "years_needed": {
+      "status": "unsolved",
+      "value": null,
+      "reason": "成長が40年続いても届かない（最大でも株価の16%）"
+    }
   },
   "handset_growth_age": {
     "status": "none",
