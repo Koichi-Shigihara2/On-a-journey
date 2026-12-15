@@ -49,7 +49,7 @@
     }
   },
   "upside_percent": -76.0,
-  "calculation_date": "2026-12-15T06:47:31+09:00",
+  "calculation_date": "2026-12-15T17:54:14+09:00",
   "formula": "Koichi式 v8.2.0（動的WACC + two_stage DCF + FCFベース自動判定 + 成長オプション）",
   "dcf_type": "two_stage",
   "growth": {
@@ -208,7 +208,7 @@
       "total_transient_amount": 1542000000,
       "ai_assessment": {
         "assessment": "transient",
-        "reasoning": "理由欄に「一過性の事業再編費用」と明記されており、事業運営上の一時的な問題と判断される。"
+        "reasoning": "理由欄にすべて「一過性の事業再編費用」と明記されており、事業運営上の一時的な費用と判断される。"
       }
     },
     "action": "excluded",
@@ -592,11 +592,12 @@
   },
   "next_earnings_date": "2026-12-15",
   "earnings_pending": {
-    "status": "none",
-    "earnings_date": "2026-09-10",
+    "status": "pending",
+    "earnings_date": "2026-12-15",
     "earnings_source": "yahoo_calendar",
     "layer3_period_end": "2026-08-31",
-    "note": "今以前の一番新しい発表日が90日より古い（取り込みの遅れとは見ない）"
+    "announced_period_end_est": "2026-11-30",
+    "label": "最新の決算（12-15 発表）は未反映。次の取り込みは日曜"
   },
   "segments": [
     {
