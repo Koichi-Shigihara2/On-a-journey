@@ -272,6 +272,10 @@
    "top_keys_sampled_files": 1,
    "top_keys": [
     {
+     "key": "BAA10Y",
+     "reader_files": 0
+    },
+    {
      "key": "BAMLH0A0HYM2",
      "reader_files": 2
     },
@@ -302,6 +306,10 @@
     {
      "key": "DFEDTARU",
      "reader_files": 1
+    },
+    {
+     "key": "DFF",
+     "reader_files": 0
     },
     {
      "key": "DGS1",
@@ -390,6 +398,10 @@
     {
      "key": "T10Y2Y",
      "reader_files": 1
+    },
+    {
+     "key": "T10Y3M",
+     "reader_files": 0
     },
     {
      "key": "T5YIE",
@@ -562,8 +574,8 @@
    "launched_by": [
     ".github/workflows/Macro_Data_Update.yml"
    ],
-   "files_tracked": 40,
-   "top_keys_sampled_files": 40,
+   "files_tracked": 43,
+   "top_keys_sampled_files": 43,
    "top_keys": [
     {
      "key": "records",
@@ -577,7 +589,7 @@
    "readers": [
     {
      "file": ".github/workflows/Macro_Data_Update.yml",
-     "line": 89,
+     "line": 93,
      "func": "",
      "how": "保存済みファイル",
      "via": "grep",
@@ -1008,6 +1020,22 @@
      "type": "Python"
     },
     {
+     "file": "src/market/rates/macro_outlook.py",
+     "line": 399,
+     "func": "main",
+     "how": "保存済みファイル",
+     "via": "common/macro_data/reader.py::_load_series_payload",
+     "type": "Python"
+    },
+    {
+     "file": "src/market/rates/macro_outlook.py",
+     "line": 417,
+     "func": "<module>",
+     "how": "保存済みファイル",
+     "via": "common/macro_data/reader.py::_load_series_payload",
+     "type": "Python"
+    },
+    {
      "file": "src/market/rates/rate_turn.py",
      "line": 355,
      "func": "main",
@@ -1216,6 +1244,14 @@
      "type": "テスト"
     },
     {
+     "file": "tests/test_macro_outlook.py",
+     "line": 111,
+     "func": "stored",
+     "how": "保存済みファイル",
+     "via": "common/macro_data/reader.py::_load_series_payload",
+     "type": "テスト"
+    },
+    {
      "file": "tests/test_macro_pulse_accuracy.py",
      "line": 218,
      "func": "TestWeeklyLiquidityState.test_update_liquidity_csv_counts_weeks_not_rows",
@@ -1319,8 +1355,8 @@
    "decision_effect": [
     "MACRO PULSE（景気後退リスクの点数・局面）"
    ],
-   "reader_count": 9,
-   "reader_count_test": 5,
+   "reader_count": 10,
+   "reader_count_test": 6,
    "reader_count_compute": 0,
    "group": "2件以上",
    "note": "FREDの系列ごとの観測値（records）。Macro_Data_Update（毎日10:00 UTC、直近400日）が取り直す。MACRO PULSE（05_main.py）・Market Pulse（collect_and_send.py）・金利画面（rate_turn.py）が reader.py 経由で読む",
@@ -1336,6 +1372,10 @@
    "files_tracked": 1,
    "top_keys_sampled_files": 1,
    "top_keys": [
+    {
+     "key": "BAA10Y",
+     "reader_files": 0
+    },
     {
      "key": "BAMLH0A0HYM2",
      "reader_files": 4
@@ -1363,6 +1403,10 @@
     {
      "key": "DFEDTARU",
      "reader_files": 1
+    },
+    {
+     "key": "DFF",
+     "reader_files": 0
     },
     {
      "key": "DGS1",
@@ -1447,6 +1491,10 @@
     {
      "key": "T10Y2Y",
      "reader_files": 2
+    },
+    {
+     "key": "T10Y3M",
+     "reader_files": 0
     },
     {
      "key": "T5YIE",
@@ -2153,6 +2201,7 @@
    "workflows": [],
    "code": [
     "src/market/macro_pulse/05_main.py",
+    "src/market/rates/macro_outlook.py",
     "src/market/rates/rate_turn.py"
    ],
    "same_dir": [
@@ -2225,6 +2274,7 @@
     "browser_checks/market_pulse_elements.py",
     "src/market/macro_pulse/05_main.py",
     "src/market/market_pulse/collect_and_send.py",
+    "src/market/rates/macro_outlook.py",
     "src/market/rates/rate_turn.py"
    ],
    "same_dir": [
@@ -2232,6 +2282,7 @@
    ],
    "tests": [
     "tests/test_macro_data_reader.py",
+    "tests/test_macro_outlook.py",
     "tests/test_rate_turn.py",
     "tests/test_reference_check.py"
    ]
@@ -2316,9 +2367,9 @@
   {
    "workflow": ".github/workflows/Macro_Data_Update.yml",
    "lines": [
-    87,
-    88,
-    90
+    91,
+    92,
+    94
    ],
    "keys": []
   }
@@ -2333,7 +2384,7 @@
     "note": "残す（記録）: 作り直せない。値の出所（取得した系列。BAMLH0A0HYM2 の古い6,947件は 05_events.csv から移した印 migrated_from）"
    }
   ],
-  "written_key_count": 58,
+  "written_key_count": 61,
   "stale_keys": []
  }
 }
