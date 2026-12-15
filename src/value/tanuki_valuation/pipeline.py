@@ -1272,34 +1272,14 @@ class TanukiValuationPipeline:
         valuation_enriched["growth_sanity"] = _growth_sanity
         score_data = self._compute_tanuki_score(ticker, valuation_enriched)
 
-        # [[HYPECORE-EXPECTATION-FRAMEWORK-EPIC-1]]③流動性期待（2026-09-23）:
-        # 主計算（intrinsic_value_per_share・funda_score・tanuki_score・
-        # matrix等）には一切使わない参考表示専用フィールド。「参考②Rf理論
-        # 上限_IV」と同じ立ち位置。基準Rfは既存のwacc.risk_free_rate
-        # （常に4.3%固定、主計算が前提とする値と同一）、現在Rfは
-        # common/market_data/daily/^TNX.jsonの最新値（10年国債利回り）。
-        # 金利感応度の目安であり、Rm=10%基準の主計算の必要成長率とは
-        # 異なる割引率体系のため単純比較・加算はしない（指示書⑮調査で
-        # 判明: Rf基準はマイナス値になりうる。詳細は本セッション記録参照）。
-        try:
-            from maturity_config import get_terminal_growth as _get_tv_g_liq
-            _tv_g_liq = _get_tv_g_liq(ticker)
-        except Exception:
-            _tv_g_liq = 0.03
-        _rf_base_liq = (valuation.get("wacc", {}) or {}).get("risk_free_rate", 0.043)
-        valuation["required_growth_rf_base"] = self._calc_required_growth(
-            valuation, tv_g=_tv_g_liq, discount_rate_override=_rf_base_liq,
-        )
+        # 「金利感応度チェック」（required_growth_rf_base・required_growth_rf_live）は廃止した（EXPECTATIONS-INVESTING-EPIC-1 ①、2026-12-15。
+        # 式の分母が小さいだけで全銘柄が同じ向きに動く指標だった。置き換えは upside_context の (a)(b)(c)。docs/architecture/EXPECTATIONS_INVESTING_STEP0.md §7-8・訂正）。
+        # risk_free_rate_live* は参考②・ERP・画面が使うので残す。
         # 2026-10-04: ^TNXの読み出しは_resolve_live_risk_free_rate()に共通化（参考②・ERPと同じ値）。
-        # 固定値へのフォールバック時は「基準→現在」の比較にならないため必要成長率（現在）はNone。
         _rf_live = self._live_rf()
         valuation["risk_free_rate_live"] = _rf_live["rate"]
         valuation["risk_free_rate_live_date"] = _rf_live["date"]
         valuation["risk_free_rate_live_source"] = _rf_live["source"]
-        valuation["required_growth_rf_live"] = (
-            self._calc_required_growth(valuation, tv_g=_tv_g_liq, discount_rate_override=_rf_live["rate"])
-            if _rf_live["source"] == "tnx" else None
-        )
 
         # 2026-09-26（指示書㉑ STEP C）: PS比率の表示・診断用にTTM売上を記録する
         # （判定・スコアには使わない。取れない場合はNoneで、表示側は年次売上に戻す）。
@@ -2061,22 +2041,6 @@ class TanukiValuationPipeline:
                                else f"（Rf {_rf_ref_val*100:.2f}%、固定値）")
             L.append(f"  参考②Rf理論上限_IV{_rf_ref_lbl}: ${_ivps_rf:,.2f} (Deviation: {_upside_rf:+.1f}%)"
                       if _upside_rf is not None else f"  参考②Rf理論上限_IV{_rf_ref_lbl}: ${_ivps_rf:,.2f}")
-        # [[HYPECORE-EXPECTATION-FRAMEWORK-EPIC-1]]③流動性期待（2026-09-23）:
-        # 参考表示専用。主計算・投資判断には使わない（Rm=10%基準の必要成長率
-        # とは別の割引率体系のため単純比較不可）。
-        _req_g_rf_base = valuation.get("required_growth_rf_base")
-        _req_g_rf_live = valuation.get("required_growth_rf_live")
-        _rf_live_val = valuation.get("risk_free_rate_live")
-        if _req_g_rf_base is not None and _req_g_rf_live is not None and _rf_live_val is not None:
-            _rf_base_val = (valuation.get("wacc", {}) or {}).get("risk_free_rate", 0.043)
-            _delta_pt = (_req_g_rf_live - _req_g_rf_base) * 100
-            L.append(
-                f"  金利感応度チェック: 10年国債利回りが基準{_rf_base_val*100:.2f}%→"
-                f"現在{_rf_live_val*100:.2f}%（^TNX {valuation.get('risk_free_rate_live_date')}）に変化すると、Rf基準の必要成長率は"
-                f"{_req_g_rf_base*100:+.1f}%→{_req_g_rf_live*100:+.1f}%（{_delta_pt:+.1f}pt、"
-                f"金利環境のみに起因し企業側の材料変化ではない。参考②と同じ"
-                f"Rf基準の割引率体系だが、Rm=10%基準の主計算とは別のため単純比較不可）"
-            )
         terminal_g_used = comps.get("terminal_growth_used")
         terminal_g_pct = terminal_g_used * 100 if isinstance(terminal_g_used, (int, float)) else None
         L.append(f"Terminal_Growth_Rate: {terminal_g_pct:.1f}%" if terminal_g_pct is not None else "Terminal_Growth_Rate: N/A")
