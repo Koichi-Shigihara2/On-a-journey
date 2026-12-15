@@ -2154,28 +2154,6 @@ Phase 2の説明も「取得時検証6項目の実装」から「複数ソース
 
 ---
 
-### [GROWTH-PREMIUM-REVERSE-DCF-UNIFY-1] GROWTH_PREMIUM の判定が、割り引きの無い1段の逆算（5年 CAGR）を使っていて、reverse_g と二重の規則になっている
-**状態（2026-12-16）: 実装済み・未公開**（ブランチ `growth-premium-retire-1`。案1＝GROWTH_PREMIUM の判定を廃止、表示の写しを reverse_g に置換、検出式 `implied_growth` を登録。scope は S の1銘柄〈GROWTH_PREMIUM→TRIM〉、前後比較で scope の外の変化 0。公開は kaihatsu へ merge して TANUKI VALUATION を手で1回。決定と実装の記録は `docs/architecture/GROWTH_PREMIUM_REVERSE_DCF_STEP0.md`）
-**型・処置:** 規則の二重・直す（登録だけ。実装しない）
-**優先度:** 中
-**分類:** TANUKI VALUATION（`pipeline.py` の GROWTH_PREMIUM の判定〈DCF-2〉・`_calc_required_growth`）・`common/reverse_growth.py`
-**登録日:** 2026-12-15
-**発見:** 2026-12-15 EXPECTATIONS-INVESTING-EPIC-1 ① の実装（読み手の確認で、`_calc_required_growth` を判定が使っていると分かった）
-**着手条件:** Koichi の判断（STEP 0 から）
-
-#### 内容
-- `pipeline.py`（956 行あたり）の GROWTH_PREMIUM の判定（DCF-2）は、**割り引きの無い1段の逆算** `_calc_required_growth`（5年後の FCF だけで EV を説明する5年 CAGR。STEP 0 §1-1 の3つの誤り〈割引率・5年目を割り引かない・途中の FCF を数えない〉と同じ式）を使い、`_req_g > 5%` かつ `_req_g < _ttm_g` なら GROWTH_PREMIUM、そうでなければ TRIM にしている。
-- 一方、`common/reverse_growth.py` の `reverse_g`（理論株価と同じ式・割引率 Rm で解いた phase1 の成長率）が本番にある。**同じ「株価が織り込む成長」を2つの式で出す二重の規則**。
-- 案: 判定を `reverse_g` と `phase1_growth`（または TTM の成長）の比較に替え、`_calc_required_growth` を消す。
-- **判定が変わる**ので、計算方法の変更の手順が要る。STEP 0 で、TRIM と GROWTH_PREMIUM が入れ替わる銘柄の全銘柄の試算（`tools/sim`）と scope（`config/method_change.json`）を作る。閾値（5%）の意味も `reverse_g` の尺度に合わせて見直す。
-- STEP 0 でもう1つ見ること: **CHECK-INV-3 の検出器が、この二重の規則を拾えなかった理由**（`scripts/inventory/inventory_analysis.py`。式の形の二重は検出式に無い。拾えるようにするか、拾えない種類として注記するか）。
-
-#### 投資判断への影響
-あり（GROWTH_PREMIUM は判定。TRIM との境目が動く）
-
-#### 規模の見込み
-中
-
 ---
 
 ### [FEAR-REGIME-CANDIDATE-SCREEN-1] F&Gが10未満でも候補が少ない。絶対的な割安さだけで判定するため、質の高い成長株はいつも割高と出る
