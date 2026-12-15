@@ -56,8 +56,25 @@ def test_mark_only_keeps_values_and_anomalies(tmp_path):
 
 
 def test_saved_daily_marks():
+    """本番の日足の印を、規則から作った期待値と照らす（件数や集合の決め打ちはしない）。
+    confirmed＝contract が月の記号つきで前の行から変わった日だけ／possible＝CONTRACT_SINCE より前の満期の日だけ"""
+    def recs(s):
+        return _read(os.path.join(REPO, "common", "market_data", "daily", f"{s}.json"))["records"]
+
     def by(s):
-        recs = _read(os.path.join(REPO, "common", "market_data", "daily", f"{s}.json"))["records"]
-        return {r["date"]: r.get("_contract_roll") for r in recs if r.get("_contract_roll")}
+        return {r["date"]: r.get("_contract_roll") for r in recs(s) if r.get("_contract_roll")}
+
+    def changed(s):
+        rs = recs(s)
+        return {b["date"] for a, b in zip(rs, rs[1:])
+                if fr.has_month_code(a.get("contract")) and fr.has_month_code(b.get("contract")) and a["contract"] != b["contract"]}
+
+    for s in ("CL=F", "ES=F", "NQ=F"):
+        marks = by(s)
+        confirmed = {d for d, v in marks.items() if v == "confirmed"}
+        possible = {d for d, v in marks.items() if v == "possible"}
+        assert set(marks.values()) <= {"confirmed", "possible"}, s
+        assert confirmed == changed(s), (s, sorted(confirmed ^ changed(s)))
+        assert all(d < fr.CONTRACT_SINCE and fr.is_quarterly_expiry(d) for d in possible), (s, sorted(possible))
     assert by("CL=F").get("2026-10-15") == "confirmed"
-    assert len(by("ES=F")) >= 10 and set(by("ES=F").values()) == {"possible"} and len(by("NQ=F")) >= 10
+    assert len(by("ES=F")) >= 10 and len(by("NQ=F")) >= 10
