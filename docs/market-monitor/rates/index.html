@@ -62,6 +62,7 @@
     .terms dt{font-weight:600;font-size:13px;margin-top:8px} .terms dd{font-size:13px;color:var(--mut)}
     a.ext{color:var(--acc)}
     .howto{border:1px solid var(--bdr);background:var(--sur2);padding:8px 12px;font-size:13px;margin:10px 0}
+    .olsteps{list-style:none;margin:6px 0 4px;padding:0;display:grid;gap:8px}.olsteps li{border:1px solid var(--bdr);border-left:4px solid #d95926;background:var(--sur2);padding:9px 12px;font-size:14px;line-height:1.6}.olsteps .q{font-weight:700;color:#e8edf5;font-size:15px}.olsteps .n{display:inline-block;width:22px;height:22px;line-height:22px;text-align:center;border-radius:50%;background:#d95926;color:#fff;font-size:12px;margin-right:8px}.olsteps .why{color:#94a3b8;font-size:13px;margin:3px 0}.olsteps .now b{color:#f0b37e}
     .olrow{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:13px;margin:8px 0 4px}
     .olrow .lamps{display:inline-flex;flex-wrap:wrap;gap:6px;align-items:center}
     table.tight th,table.tight td{padding:5px 8px}
@@ -78,20 +79,23 @@
   </header>
   <div class="asof" id="asof">読み込み中…</div>
 
-  <details class="about">
-    <summary>この画面について</summary>
-    <dl>
-      <dt>問い</dt><dd>FRB の利上げ・利下げの姿勢は、そろそろ逆向きに変わりそうか。</dd>
-      <dt>考え方</dt><dd>FRB には物価の安定（2%）と雇用の最大化という2つの目標があります。物価と失業率がどちらへ動いているか、市場が何を予想しているか、当局自身が何を見込んでいるかの3つを計器にして、いまの姿勢と逆向きを指すものが何本あるかを数えます。</dd>
-      <dt>読み方</dt><dd>点灯0本は「現状維持」、1本は「兆し」、2本以上は「転換が近い」。色は、緑＝いまの姿勢が続きそう、黄＝兆しがある、赤＝転換に備える、灰＝判定しない。株価に良い・悪いという意味ではありません。</dd>
-      <dt>分からないこと</dt><dd>転換の日付は分かりません。点灯してから実際に動くまでの長さは、過去に数か月から3年とばらつきました。当たり外れの成績は⑤に載せています。</dd>
-    </dl>
-  </details>
+  <p class="lead" style="margin:4px 0 14px">この画面の主役は「次の利上げ・利下げはいつか」の見立てです。いちばん上が結論、その下は根拠と確かめです。</p>
 
-  <section class="verdict na" id="verdict"><h1>読み込み中…</h1></section>
+  <section class="card" id="outlook">
+    <h2><span>結論</span>次の利上げ・利下げはいつか</h2>
+    <div class="verdict" id="olVerdict" style="margin:10px 0 14px;--c:#d95926"><h1 style="font-size:19px">読み込み中…</h1></div>
+    <ol class="olsteps" id="olSteps"></ol>
+    <div class="chart" id="olChart" style="height:360px;margin-top:10px"></div>
+    <p class="small" id="olChartNote"></p>
+    <div id="olYear"></div>
+    <p class="small" id="olAlt" style="margin-top:8px"></p>
+    <div style="margin-top:14px"><div class="small" style="margin-bottom:4px">もう一つの見方：転換の近さの計器（下の「確かめ」で詳しく）</div>
+    <div class="verdict na" id="verdict" style="margin-bottom:0"><h1>読み込み中…</h1></div></div>
+    <details class="tbl"><summary>計算の決まりごと</summary><ul class="plain" id="olNotes" style="margin-top:8px"></ul></details>
+  </section>
 
   <section class="card">
-    <h2><span>①</span>道筋の図：物価と雇用は目標からどれだけ離れているか</h2>
+    <h2><span>根拠①</span>いまの位置：物価と雇用は目標からどれだけ離れているか</h2>
     <p class="lead" id="pathLead"></p>
     <div class="chart" id="pathChart" style="height:440px"></div>
     <p class="small">十字の交点が目標（コアPCE 2%・失業率＝自然失業率）。2021年以降を3か月ごとに結んでいます。各点は、その月に公表済みだった期間の値（コアPCEは2か月前、失業率は前月までの3か月平均）です。</p>
@@ -99,15 +103,7 @@
   </section>
 
   <section class="card">
-    <h2><span>②</span>履歴：物価・失業率・政策金利</h2>
-    <p class="lead">縦の線は、政策金利の向きが変わった月です（▲＝利上げへ、▼＝利下げへ）。</p>
-    <div class="btns" id="rangeBtns"></div>
-    <div class="chart" id="histChart" style="height:636px"></div>
-    <details class="tbl"><summary>直近24か月を表で見る</summary><div class="scroll" id="histTable"></div></details>
-  </section>
-
-  <section class="card">
-    <h2><span>③</span>変化（ベクトル）：この6か月でどちらへ動いたか</h2>
+    <h2><span>根拠②</span>いまの動き：この6か月でどちらへ動いたか</h2>
     <p class="lead" id="vecLead"></p>
     <div class="tiles" id="vecTiles"></div>
     <h3>目安の金利の6か月変化（直近24か月）</h3>
@@ -116,7 +112,7 @@
   </section>
 
   <section class="card">
-    <h2><span>④</span>当局のスタンスと見通し</h2>
+    <h2><span>根拠③</span>FRBの姿勢と見通し：結論より早いか遅いか</h2>
     <p class="lead" id="sepLead"></p>
     <div class="scroll" id="sepTable"></div>
     <h3>最新の実績と、当局の見込みとの距離</h3>
@@ -126,7 +122,7 @@
   </section>
 
   <section class="card">
-    <h2><span>⑤</span>転換の近さ：3つの計器</h2>
+    <h2><span>確かめ</span>転換の近さ：3つの計器と過去の成績</h2>
     <p class="lead" id="gaugeLead"></p>
     <div id="gauges"></div>
     <p class="small" id="sahm" style="margin-top:10px"></p>
@@ -138,22 +134,13 @@
     <ul class="plain" id="limits"></ul>
   </section>
 
-  <section class="card" id="outlook">
-    <h2><span>⑥</span>物価と雇用の見通し：利上げはあと何回、利下げの条件はいつ</h2>
-    <div class="verdict na" id="olVerdict" style="margin:10px 0 12px"><h1 style="font-size:18px">読み込み中…</h1></div>
-    <div class="btns" id="olScen" role="group" aria-label="シナリオ"></div>
-    <p class="small" id="olScenNote"></p>
-    <div class="chart" id="olChart" style="height:720px;margin-top:6px"></div>
-    <p class="small" id="olChartNote"></p>
-    <div class="howto" id="olHow"></div>
-    <div class="olrow" id="olRisk"></div>
-    <h3 id="olYearTitle">年末の見通し</h3>
-    <div id="olYear"></div>
-    <h3>3つのシナリオ</h3>
-    <div id="olCompare"></div>
-    <p class="small" id="olCompareNote" style="margin-top:6px"></p>
-    <details class="tbl"><summary>判定の変化</summary><ul class="plain" id="olChanges" style="margin-top:8px"></ul></details>
-    <details class="tbl"><summary>計算の前提と注意</summary><p class="lead" id="olLead" style="margin-top:8px"></p><ul class="plain" id="olNotes"></ul></details>
+  <section class="card">
+    <details id="histBox"><summary style="cursor:pointer;font-size:17px;font-weight:700"><span style="color:#3987e5">参考</span> 履歴：物価・失業率・政策金利（開いて見る）</summary>
+    <p class="lead">縦の線は、政策金利の向きが変わった月です（▲＝利上げへ、▼＝利下げへ）。</p>
+    <div class="btns" id="rangeBtns"></div>
+    <div class="chart" id="histChart" style="height:636px"></div>
+    <details class="tbl"><summary>直近24か月を表で見る</summary><div class="scroll" id="histTable"></div></details>
+    </details>
   </section>
 
   <section class="card terms">
@@ -165,11 +152,21 @@
       <dt>2年債 − 政策金利</dt><dd>2年債の利回りには、この先2年の政策金利の予想が入ります。実効FF金利より高ければ利上げ、低ければ利下げを市場が見込んでいます。</dd>
       <dt>SEP</dt><dd>FRB が3・6・9・12月の会合で出す経済見通し。参加者の見込みの中央値を使います。</dd>
       <dt>サーム則</dt><dd>失業率の3か月平均が、直近12か月の最低からどれだけ上がったか。景気後退の始まりに上がります。</dd>
-      <dt>実質金利（⑥）</dt><dd>実効FF金利 − 公表済みのコアPCE前年比。過去の利上げは、これが中立の水準を超え、物価の伸びが上向きでなくなった会合で止まりました。</dd>
-      <dt>中立の実質金利（⑥）</dt><dd>景気を温めも冷やしもしない実質金利。SEP の「長期」の政策金利の中央値から目標の2%を引いて出します。</dd>
-      <dt>目標回帰（⑥）</dt><dd>コアPCEが2%からどれだけ離れているかで、その先の戻り方を過去（1986年〜）の平均の速さで見込む方法。失業率は自然失業率への戻り方で同じように見込みます。</dd>
+      <dt>実質金利</dt><dd>実効FF金利 − 公表済みのコアPCE前年比。過去の利上げは、これが中立の水準を超え、物価の伸びが上向きでなくなった会合で止まりました。</dd>
+      <dt>中立の実質金利</dt><dd>景気を温めも冷やしもしない実質金利。SEP の「長期」の政策金利の中央値から目標の2%を引いて出します。</dd>
+      <dt>目標回帰</dt><dd>コアPCEが2%からどれだけ離れているかで、その先の戻り方を過去（1986年〜）の平均の速さで見込む方法。失業率は自然失業率への戻り方で同じように見込みます。</dd>
     </dl>
   </section>
+
+  <details class="about">
+    <summary>この画面について</summary>
+    <dl>
+      <dt>問い</dt><dd>次の利上げ・利下げはいつか。FRB の姿勢はそろそろ逆向きに変わりそうか。</dd>
+      <dt>考え方</dt><dd>FRB には物価の安定（2%）と雇用の最大化という2つの目標があります。物価と失業率がどちらへ動いているか、市場が何を予想しているか、当局自身が何を見込んでいるかの3つを計器にして、いまの姿勢と逆向きを指すものが何本あるかを数えます。</dd>
+      <dt>読み方</dt><dd>点灯0本は「現状維持」、1本は「兆し」、2本以上は「転換が近い」。色は、緑＝いまの姿勢が続きそう、黄＝兆しがある、赤＝転換に備える、灰＝判定しない。株価に良い・悪いという意味ではありません。</dd>
+      <dt>分からないこと</dt><dd>転換の日付は分かりません。点灯してから実際に動くまでの長さは、過去に数か月から3年とばらつきました。当たり外れの成績は「確かめ」に載せています。</dd>
+    </dl>
+  </details>
 </div>
 
 <script src="../../common/site-header.js"></script>
@@ -397,188 +394,65 @@
     $('verdict').innerHTML = '<h1>データを読み込めませんでした</h1><p>時間をおいて開き直してください。</p>';
   });
 
-  // ── ⑥ 物価と雇用の見通し（data/macro_outlook.json、[[MACRO-OUTLOOK-1]]） ──
-  // 1枚の図に、政策金利と実質金利・コアPCE・失業率を同じ月の軸で縦に3段。シナリオの切り替えで全部が変わる
-  const SC = {low: {name: '低め', color: C.s3}, mid: {name: '中心', color: C.s2}, high: {name: '高め', color: '#c94c7c'}, hold: {name: '据え置き', color: C.s1}};
-  const C_RR = '#e0b341', C_U = '#a78bfa';
-  const ym2 = m => m ? m.slice(2, 4) + '年' + Number(m.slice(5, 7)) + '月' : '—';
-  let OLD = null, OLSEL = 'mid';
-
-  function olVerdict(d) {
-    const S = d.scenarios, mid = S.find(x => x.key === 'mid') || S[0], el = $('olVerdict');
-    let h;
-    if (!d.hiking) {
-      h = `利上げ局面ではない。据え置きのままなら、利下げの条件に届くのは${mid.cut ? ym(mid.cut.month) + 'ごろ' : '3年以内には無い'}`;
-      el.className = 'verdict na';
-    } else {
-      const n = S.map(x => x.count), lo = Math.min(...n), hi = Math.max(...n);
-      h = (mid.count ? `利上げはあと${mid.count}回（〜${ym(mid.last)}、上限${num(mid.peak_upper)}%）が中心。` : '利上げはもう止まるのが中心。') +
-        `幅${lo === hi ? lo : lo + '〜' + hi}回。` +
-        (mid.cut ? `利下げ条件に届くのは${ym(mid.cut.month)}ごろ（中心）` : `利下げ条件には${ym(d.months[d.months.length - 1])}までに届かない（中心）`);
-      el.className = 'verdict mid';
-    }
-    const I = d.inputs;
-    el.innerHTML = `<h1 style="font-size:18px">${h}</h1>
-      <div class="chips"><span class="chip">コアPCE<b>${pct(I.core_pce.value)}</b>（${ym(I.core_pce.month)}）</span>
-      <span class="chip">失業率<b>${pct(I.unemployment.value, 1)}</b>（${ym(I.unemployment.month)}、自然失業率より ${sgn(I.gap)}）</span>
-      <span class="chip">実効FF金利<b>${pct(I.ff_effective.value)}</b>（${ymd(I.ff_effective.date)}、上限 ${pct(I.target_upper.value)}）</span>
-      <span class="chip">中立の実質金利<b>${pct(I.neutral_real, 1)}</b>（SEP 長期 ${pct(I.sep_longer_run_ff.value, 1)} − 2）</span></div>`;
-  }
-
-  function olButtons(d) {
-    const S = d.scenarios;
-    if (!S.find(x => x.key === OLSEL)) OLSEL = S[0].key;
-    $('olScen').innerHTML = S.length < 2 ? '' : S.map(x => `<button type="button" data-k="${x.key}" aria-pressed="${x.key === OLSEL}">${SC[x.key].name}</button>`).join('');
-    $('olScen').onclick = e => { const b = e.target.closest('button'); if (!b) return; OLSEL = b.dataset.k; olDraw(); };
-  }
-
-  // 実績（〜end）と予想（end〜）の2本に分ける。つなぎ目の月は両方に入れる
-  const split = (arr, months, end) => [arr.map((v, i) => months[i] <= end ? v : null), arr.map((v, i) => months[i] >= end ? v : null)];
-
-  function olDraw() {
-    const d = OLD, T = d.timeline, M = T.months, x = d.scenarios.find(s => s.key === OLSEL) || d.scenarios[0], S = x.series, E = x.events;
-    const col = SC[x.key].color, today = T.today, AE = T.actual_end;
-    [...$('olScen').querySelectorAll('button')].forEach(b => b.setAttribute('aria-pressed', b.dataset.k === x.key));
-    $('olScenNote').innerHTML = x.key === 'hold' ? '利上げ局面ではないため、政策金利は据え置きのままとして計算しています。'
-      : `<b style="color:${col}">${SC[x.key].name}</b>：実質金利が ${pct(x.threshold, 1)} 以上、かつコアPCEの6か月変化が +${num(d.params.dp6_stop, 1)} 以下になった会合で利上げを止める。` +
-        `→ あと${x.count}回${x.last ? '（〜' + ym(x.last) + '）' : ''}、上限 ${pct(x.peak_upper)}` +
-        (x.stop ? `。止まる会合 ${ym(x.stop.month)}（実質金利 ${pct(x.stop.real_rate)}・6か月変化 ${sgn(x.stop.dp6)}）。` : '。');
-    olYear(d, x); olCompare(d);
-    const c = OLCHART; if (!c) return;
-    const H = $('olChart').clientHeight, TOP = 30, BOT = 26, GAP = 40, gh = Math.floor((H - TOP - BOT - 2 * GAP) / 3);
-    const gt = i => TOP + i * (gh + GAP);
-    const grids = [0, 1, 2].map(i => ({left: 42, right: 14, top: gt(i), height: gh}));
-    const titles = ['① 政策金利（FF上限）と実質金利', '② コアPCE（前年比）', '③ 失業率'].map((t, i) =>
-      ({text: t, left: 4, top: gt(i) - 28, textStyle: {color: C.txt, fontSize: 12, fontWeight: 600, fontFamily: FONT}}));
-    const xA = [0, 1, 2].map(i => ({type: 'category', gridIndex: i, data: M, boundaryGap: false, axisLine: {lineStyle: {color: C.line}}, axisTick: {show: false},
-      axisLabel: {show: i === 2, color: C.mut, formatter: v => v.slice(0, 4), interval: (k, v) => v.slice(5) === '01'}}));
-    const yA = [0, 1, 2].map(i => ({type: 'value', gridIndex: i, scale: true, splitNumber: 3, axisLabel: {color: C.mut, formatter: '{value}%', fontSize: 11},
-      splitLine: {lineStyle: {color: C.line, opacity: .6}}}));
-    const shade = {silent: true, itemStyle: {color: 'rgba(148,163,184,.07)'}, data: [[{xAxis: today}, {xAxis: M[M.length - 1]}]]};
-    const ml = (lines, i) => ({silent: true, symbol: 'none', data: [
-      {xAxis: today, lineStyle: {color: C.mut, type: 'solid', width: 1}, label: {show: i === 0, formatter: '今日', color: C.mut, position: 'insideEndTop', fontSize: 11}},
-      ...lines.map(([y, text, color]) => ({yAxis: y, lineStyle: {color, type: 'dashed', width: 1}, label: {formatter: text, color, position: 'insideEndBottom', fontSize: 11, backgroundColor: 'rgba(17,21,32,.85)', padding: [1, 3]}}))]});
-    const ln = (name, data, i, color, dash, extra = {}) => ({name, type: 'line', xAxisIndex: i, yAxisIndex: i, data, showSymbol: false, connectNulls: false,
-      lineStyle: {color, width: 2, type: dash ? 'dashed' : 'solid'}, itemStyle: {color}, ...extra});
-    const band = (i, mid, w, color) => {
-      const lo = mid.map((v, k) => has(v) && has(w[k]) ? v - w[k] : null), ww = w.map((v, k) => has(v) && has(mid[k]) ? 2 * v : null);
-      return [{name: '_lo' + i, type: 'line', xAxisIndex: i, yAxisIndex: i, data: lo, stack: 'b' + i, showSymbol: false, lineStyle: {opacity: 0}, silent: true},
-        {name: '_w' + i, type: 'line', xAxisIndex: i, yAxisIndex: i, data: ww, stack: 'b' + i, showSymbol: false, lineStyle: {opacity: 0}, areaStyle: {color, opacity: .13}, silent: true}];
-    };
-    const pt = (month, value, label, color, symbol) => has(value) && month ? {coord: [month, value], symbol, symbolSize: symbol === 'triangle' ? 13 : 12,
-      itemStyle: {color, borderColor: C.sur, borderWidth: 1.5}, label: {show: true, formatter: label, position: 'top', color: C.txt, fontSize: 11, backgroundColor: 'rgba(17,21,32,.85)', padding: [1, 3]}} : null;
-    const at = (arr, m) => m ? arr[M.indexOf(m)] : null;
-
-    const [ffA, ffF] = split(S.ff_upper, M, AE.ff), [rrA, rrF] = split(S.real_rate, M, AE.ff);
-    const [pA, pF] = split(S.core_pce, M, AE.core_pce), [uA, uF] = split(S.unemp, M, AE.unemp);
-    const lines0 = [[d.params.cut_real, `利下げ条件 実質${num(d.params.cut_real, 0)}%`, C_RR]];
-    if (has(x.threshold) && Math.abs(x.threshold - d.params.cut_real) < 0.05) lines0[0][1] = `利下げ条件・利上げを止める水準 ${pct(x.threshold, 1)}`;
-    else if (has(x.threshold)) lines0.push([x.threshold, `利上げを止める水準 ${pct(x.threshold, 1)}`, C.mut]);
-    const sepPts = (arr, i, name) => ({name, type: 'scatter', xAxisIndex: i, yAxisIndex: i, data: arr.filter(s => M.includes(s.month)).map(s => [s.month, s.value]),
-      symbol: 'diamond', symbolSize: 9, itemStyle: {color: C.txt, opacity: .85}});
-    const mp0 = [pt(E.last_hike, at(S.ff_upper, E.last_hike), '最後の利上げ', col, 'triangle'), pt(E.cut, at(S.real_rate, E.cut), '利下げ条件に届く', C_RR, 'circle')].filter(Boolean);
-    const mp1 = [pt(E.pce_turn, at(S.core_pce, E.pce_turn), '物価の上昇が止まる', col, 'circle')].filter(Boolean);
-    const series = [
-      ln('FF上限', ffA, 0, C.s1, false, {step: 'end', markLine: ml(lines0, 0), markArea: shade, markPoint: {data: mp0}}),
-      ln('FF上限（予想）', ffF, 0, col, true, {step: 'end'}),
-      ln('実質金利', rrA, 0, C_RR, false), ln('実質金利（予想）', rrF, 0, C_RR, true),
-      sepPts(T.sep.ff, 0, 'SEP 政策金利'),
-      ...band(1, S.core_pce.map((v, k) => M[k] >= AE.core_pce ? v : null), T.bands.core_pce, col),
-      ln('コアPCE', pA, 1, C.s1, false, {markLine: ml([[T.lines.pce_target, '目標 2%', C.s3]], 1), markArea: shade, markPoint: {data: mp1}}),
-      ln('コアPCE（予想）', pF, 1, col, true), sepPts(T.sep.core_pce, 1, 'SEP コアPCE'),
-      ...band(2, S.unemp.map((v, k) => M[k] >= AE.unemp ? v : null), T.bands.unemp, C_U),
-      ln('失業率', uA, 2, C.s1, false, {markLine: ml([[T.lines.u_watch, `後退型の見張り ${num(T.lines.u_watch, 1)}%`, '#e5484d']], 2), markArea: shade}),
-      ln('失業率（予想）', uF, 2, C_U, true),
-      ln('自然失業率', T.natural, 2, C.mut, false, {lineStyle: {color: C.mut, width: 1, type: 'dotted'}}),
-      sepPts(T.sep.unemp, 2, 'SEP 失業率')
+  // ── ⑥ これからの見通し（data/macro_outlook.json、[[MACRO-OUTLOOK-1]]）。予想だけを、起きる順番と1枚の図で見せる ──
+  const OLJ = (m) => { if (!m) return ''; const [y, mo] = m.split('-'); return `${y}年${+mo}月`; };
+  const OLP = (v, k = 1) => (v == null || isNaN(v)) ? '–' : (+v).toFixed(k) + '%';
+  function olMain(d) {
+    const s = d.scenarios.find(x => x.key === 'mid') || d.scenarios[0], ev = s.events || {}, inp = d.inputs, t = d.timeline;
+    const lo = d.scenarios.find(x => x.key === 'low'), hi = d.scenarios.find(x => x.key === 'high');
+    const yt = s.table || [], last = yt[yt.length - 1] || {};
+    $('olVerdict').innerHTML = d.hiking
+      ? `<div style="display:grid;gap:4px"><div style="font-size:22px;font-weight:700">利上げ：あと${s.count}回、${OLJ(s.last)}まで（上限 ${OLP(s.peak_upper, 2)}）</div><div style="font-size:22px;font-weight:700;color:#f0b37e">利下げ：${s.cut ? OLJ(s.cut.month) + 'ごろから可能（実際の開始は過去0〜14か月後）' : '2029年末まで条件がそろわない'}</div></div><p style="margin-top:6px">下の1〜4の順に、過去のFRBの決まりへ今の数字を当てはめて出しています。毎日、最新の実績で計算し直します。</p>`
+      : `<h1 style="font-size:19px">いまは利上げの局面ではありません。</h1>`;
+    const lit = Object.values((d.unemployment || {}).lights || {}).filter(x => x.lit).length;
+    const ri = m => t.months.indexOf(m), RR = k => s.series.real_rate[ri(k)], PC = k => s.series.core_pce[ri(k)];
+    const cm = s.cut ? s.cut.month : null, st = s.stop || {};
+    const steps = [
+      ['1', '物価はいつ下がり始めるか', `物価（コアPCE）は2%から離れるほど、2%へ戻る力が強く働く。過去40年の平均の戻り方を当てはめる。`,
+        `いま ${OLP(inp.core_pce.value, 2)}（${OLJ(inp.core_pce.month)}）でまだ上昇中 → <b>${OLJ(ev.pce_turn)}ごろ上昇が止まる</b>。`],
+      ['2', '利上げはいつ終わるか', `過去5回の利上げ局面のうち4回は、「政策金利−物価」が景気に中立な水準（いま ${OLP(inp.neutral_real)}）前後に届き、物価の上昇が止まった会合で終わった。`,
+        `いまの差は ${OLP(RR(d.month), 2)}。止める水準を ${OLP(s.threshold)}（中立 ${OLP(inp.neutral_real)} ＋0.1）とし、3か月に1回のペースで上げると、${OLJ(s.last)}の利上げ後の${OLJ(st.month)}の会合で差が ${OLP(st.real_rate, 2)} になり、物価も下がっている → <b>あと${s.count}回（${OLJ(s.last)}まで）、上限 ${OLP(s.peak_upper, 2)} で終わり</b>。`],
+      ['3', '利下げはいつできるか', `過去の利下げは、「政策金利−物価」が2%以上で、物価が下がっている時に始まった（条件がそろってから0〜14か月後）。`,
+        `金利を ${OLP(s.peak_upper, 2)} に据え置いたまま物価が ${OLP(PC(cm), 2)} まで下がると差が2%に届く → <b>${cm ? OLJ(cm) + 'ごろ条件がそろう' : '2029年末までそろわない'}</b>。`],
+      ['4', 'その前に景気が崩れないか', `失業率が4.4%を超えると、物価が下がる前に景気後退型の利下げになる恐れ。失業率は自然な水準（${OLP(inp.natural)}）へ戻る過去の平均の速さと、利上げの効き目で見込む。`,
+        `いま ${OLP(inp.unemployment.value)} → ${cm ? OLJ(cm) + 'に ' + OLP(s.series.unemp[ri(cm)], 2) : ''}、${last.year}年末に ${OLP(last.unemp, 2)}。4.4%に近づくのは利下げの条件（3）がそろった後で、注意の合図も${lit ? lit + 'つ点灯' : '点いていない'} → <b>物価が下がるのを待ってからの利下げ（予防型）になる見込み</b>。`]
     ];
-    const tipF = ps => {
-      const i = ps[0].dataIndex, m = M[i], f = m > today;
-      const w = (v, b) => has(v) && has(b) ? `　<span style="color:${C.mut}">幅 ${num(v - b, 1)}〜${num(v + b, 1)}</span>` : '';
-      const row = (name, v, color, extra = '') => has(v) ? `<br><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${color};margin-right:6px"></span>${name} <b>${pct(v)}</b>${extra}` : '';
-      return `${ym(m)}${f ? '（予想・' + SC[x.key].name + '）' : m === today ? '（今月）' : ''}` +
-        row('FF上限', S.ff_upper[i], C.s1) + row('実質金利', S.real_rate[i], C_RR) +
-        row('コアPCE', S.core_pce[i], col, m > AE.core_pce ? w(S.core_pce[i], T.bands.core_pce[i]) : '') +
-        row('失業率', S.unemp[i], C_U, m > AE.unemp ? w(S.unemp[i], T.bands.unemp[i]) : '') +
-        (has(T.natural[i]) ? `<br><span style="color:${C.mut}">自然失業率 ${pct(T.natural[i])}</span>` : '');
-    };
-    c.setOption({textStyle: {fontFamily: FONT}, animation: false, title: titles, grid: grids, xAxis: xA, yAxis: yA, series,
-      axisPointer: {link: [{xAxisIndex: 'all'}], lineStyle: {color: C.mut}},
-      tooltip: {...tip, trigger: 'axis', confine: true, formatter: tipF}}, true);
-  }
-
-  function olYear(d, x) {
-    $('olYearTitle').textContent = `年末の見通し（${SC[x.key].name}）`;
-    $('olYear').innerHTML = '<table class="tight"><thead><tr><th>年末</th><th>FF上限</th><th>実質金利</th><th>コアPCE</th><th>失業率</th></tr></thead><tbody>' +
-      x.table.map(r => `<tr><td>${r.year}年12月</td><td>${pct(r.ff_upper)}</td><td>${pct(r.real_rate)}</td><td>${pct(r.core_pce)}</td><td>${pct(r.unemp, 1)}</td></tr>`).join('') + '</tbody></table>';
-  }
-
-  function olCompare(d) {
-    if (d.scenarios.length < 2) { $('olCompare').innerHTML = ''; $('olCompareNote').textContent = ''; return; }
-    const end = d.months[d.months.length - 1];
-    $('olCompare').innerHTML = '<table class="tight wrap"><thead><tr><th>シナリオ</th><th>あと何回</th><th>上限</th><th>利下げ条件に届く月</th></tr></thead><tbody>' +
-      d.scenarios.map(x => `<tr${x.key === OLSEL ? ' class="sel"' : ''}><td><span style="color:${SC[x.key].color}">●</span> ${SC[x.key].name}<br><span class="small">止める実質 ${pct(x.threshold, 1)}</span></td>` +
-        `<td>${x.count}回${x.last ? '<br><span class="small">〜' + ym2(x.last) + '</span>' : ''}</td><td>${pct(x.peak_upper)}</td><td>${x.cut ? ym(x.cut.month) : ym2(end) + 'までに届かない'}</td></tr>`).join('') + '</tbody></table>';
-    $('olCompareNote').textContent = `利下げ条件 = 実質金利（実効FF − 公表済みのコアPCE）が ${num(d.params.cut_real, 1)}% 以上、かつコアPCEの6か月変化がマイナス。${d.notes.cut_lag}。`;
-  }
-
-  function olHow(d) {
-    $('olHow').innerHTML = '<b>読み方</b><br>上段の実質金利が2%の線を越え、中段のコアPCEが下がっていれば利下げ条件。<br>下段の失業率が4.4%を越えるなら後退型の危険。<br>予想は毎日、最新の実績で計算し直す。';
-    const T = d.timeline;
-    $('olChartNote').innerHTML = `実線は実績、点線は予想（「今日」の線より右の薄い範囲）。▲ 最後の利上げ、● 条件に届く月、◆ FRB の年末の見込み（SEP）。` +
-      `中段の帯は過去の検証での誤差の目安（1年 ±${T.rmse.core_pce['12']}・2年 ±${T.rmse.core_pce['24']}・3年 ±${T.rmse.core_pce['36']}）。` +
-      `下段の帯は${esc(d.notes.u_band)}：1年 ±${num(T.rmse.unemp['12'], 1)}・2年 ±${T.rmse.unemp['24']}・3年 ±${num(T.rmse.unemp['36'], 1)}。` +
-      `失業率の予想は自然失業率（点線）への戻り方の過去の平均に、利上げの効き目（FRB/US）を足したもの。`;
-  }
-
-  function olRisk(d) {
-    const R = d.unemployment.risk, L = d.unemployment.lights;
-    const rr = x => has(x.rate) ? x.rate + '%' : '—';
-    const st = R.state ? [R.state.gap_negative ? '失業率が自然失業率より低い' : '失業率が自然失業率以上', R.state.u_not_rising ? '6か月で上がっていない' : '6か月で上がっている',
-      R.state.curve_positive ? '長短金利は逆転していない' : '長短金利が逆転'].join('・') : '判定しない';
-    const lamp = (name, x, desc) => `<span title="${esc(desc)}：いま ${sgn(x.value)}">${x.lit === null ? pill('na', name) : x.lit ? pill('bad', name) : pill('good', name)}</span>`;
-    $('olRisk').innerHTML = `<span><b>失業率が +${num(d.params.rise, 1)}pt 以上上がる確率</b>（いまと同じ型の過去の月）12か月以内 <b>${rr(R.type.m12)}</b>・24か月以内 <b>${rr(R.type.m24)}</b>` +
-      `<span class="small">（いまの型＝${esc(st)}、${R.type.m12.months}か月。全部の月では ${rr(R.all.m12)}・${rr(R.all.m24)}）</span></span>` +
-      `<span class="lamps"><span class="small">見張り：</span>${lamp('長短金利の逆転', L.curve, '10年債 − 3か月物（月平均）が 0 未満')}${lamp('失業率の上昇', L.u6, `6か月で +${num(L.u6.threshold, 1)}pt 以上`)}${lamp('信用の悪化', L.credit6, `Baa社債 − 10年債の差の6か月変化が +${num(L.credit6.threshold, 1)}pt 超`)}` +
-      `<span class="small">（緑＝消灯、赤＝点灯）</span></span>`;
-  }
-
-  function olChanges(d) {
-    const what = {hikes: '利上げの残り', cut_month: '利下げ条件の月', hiking: '利上げ局面'};
-    const v = (k, x) => k === 'hikes' ? (has(x) ? x + '回' : '—') : k === 'cut_month' ? (x ? ym(x) : '届かない') : (x ? 'である' : 'ではない');
-    const rows = (d.changes || []).slice(0, 12).map(x => `<li>${ymd(x.date)}　${x.scenario ? SC[x.scenario].name + 'の' : ''}${what[x.kind]}：${v(x.kind, x.from)} → <b>${v(x.kind, x.to)}</b></li>`);
-    $('olChanges').innerHTML = rows.join('') || `<li class="small">まだ変化はありません（毎日の判定を ${d.history_days || 0}日分記録しています。指標が出るたびに計算し直し、変わった日がここに並びます）。</li>`;
-  }
-
-  function olNotes(d) {
-    const c = d.cycle;
-    $('olLead').textContent = d.hiking
-      ? `過去の利上げは「実質金利（実効FF − 公表済みのコアPCE）がしきい値以上」かつ「コアPCEの6か月変化が +${num(d.params.dp6_stop, 1)} 以下」の最初の会合で止まりました。今回の局面は ${c.hikes.map(x => ymd(x.date)).join('・')} の利上げで、${c.pace}か月ごと・1回 ${num(d.params.step)}% のペースが続くとして、しきい値を3つ置いて会合ごとに止まるかを見ています。`
-      : '最後の政策金利の変更が利下げか、最後の利上げから12か月より長く空いているため、利上げの回数は数えません。据え置きが続く場合です。';
+    $('olSteps').innerHTML = steps.map(([n, q, why, now]) => `<li><div class="q"><span class="n">${n}</span>${q}</div><div class="why">決まり：${why}</div><div class="now">${now}</div></li>`).join('');
+    $('olYear').innerHTML = '<table class="tight" style="width:100%;margin-top:6px"><thead><tr><th style="text-align:left">年末</th><th>政策金利（上限）</th><th>物価（コアPCE）</th><th>失業率</th></tr></thead><tbody>' +
+      yt.map(r => `<tr><td>${r.year}年</td><td style="text-align:right">${OLP(r.ff_upper, 2)}</td><td style="text-align:right">${OLP(r.core_pce, 2)}</td><td style="text-align:right">${OLP(r.unemp)}</td></tr>`).join('') + '</tbody></table>';
+    $('olAlt').innerHTML = lo && hi ? `利上げが${lo.count}回で終わる場合、利下げの条件は${lo.cut ? OLJ(lo.cut.month) + 'ごろ' : '2029年末までそろわない'}。${hi.count}回まで続く場合は${hi.cut ? OLJ(hi.cut.month) + 'ごろ' : '2029年末までそろわない'}に早まる。物価と失業率の見通しはほとんど変わらない。` : '';
+    const i0 = t.months.indexOf(t.today), months = t.months.slice(i0), ser = k => s.series[k].slice(i0);
+    const ff = ser('ff_upper'), pce = ser('core_pce'), un = ser('unemp');
+    const mark = (m, label, arr, col) => { const i = months.indexOf(m); return i < 0 ? null : {coord: [m, arr[i]], value: label, itemStyle: {color: col}}; };
+    const c = chart('olChart'); if (!c) return;
+    const L = (name, data, col, marks) => ({name, type: 'line', data, showSymbol: false, smooth: name !== '政策金利（上限）', step: name === '政策金利（上限）' ? 'end' : false,
+      lineStyle: {width: 3, color: col}, itemStyle: {color: col},
+      markPoint: marks ? {symbol: 'circle', symbolSize: 12, label: {show: true, position: 'top', color: C.txt, fontSize: 12, formatter: p => p.value}, data: marks.filter(Boolean)} : undefined});
+    c.setOption({textStyle: {fontFamily: FONT, color: C.mut}, grid: {left: 40, right: 18, top: 40, bottom: 28},
+      legend: {top: 0, textStyle: {color: C.txt, fontSize: 12}},
+      tooltip: {trigger: 'axis', valueFormatter: v => OLP(v, 2)},
+      xAxis: {type: 'category', data: months, boundaryGap: false, axisLabel: {color: C.mut, interval: (i, v) => v.endsWith('-01'), formatter: v => v.slice(0, 4) + '年'}, axisLine: {lineStyle: {color: C.line}}},
+      yAxis: {type: 'value', min: 2, max: 5.5, interval: 0.5, axisLabel: {color: C.mut, formatter: '{value}%'}, splitLine: {lineStyle: {color: C.line}}},
+      series: [
+        L('政策金利（上限）', ff, C.s1, [mark(s.last, '最後の利上げ', ff, C.s1)]),
+        L('物価（コアPCE）', pce, C.s2, [mark(ev.pce_turn, '物価の上昇が止まる', pce, C.s2), mark(s.cut && s.cut.month, '利下げの条件がそろう', pce, '#e8b923')]),
+        Object.assign(L('失業率', un, '#a78bfa'), {markLine: {symbol: 'none', silent: true, lineStyle: {color: '#e06a6a', type: 'dashed'}, label: {color: '#e06a6a', formatter: '4.4% 景気後退の注意', position: 'insideEndTop'}, data: [{yAxis: 4.4}]}})
+      ]});
+    $('olChartNote').textContent = `${OLJ(months[0])}からの予想（中心のシナリオ）。青と橙の線の間が2%以上あき、橙の線が下がっていれば、利下げの条件。予想は毎日、最新の実績で計算し直す。`;
     $('olNotes').innerHTML = [
-      '市場の予想（先物や2年債）は、わざと使っていません。過去の FRB の動き方と、足もとの指標だけで出しています。',
-      'コアPCEの予想は2%への戻り方の過去（1986年〜）の平均、失業率の予想は自然失業率への戻り方の過去の平均です。',
-      '値は改定後のデータで、当時の速報値ではありません。ショック（関税・原油など）や景気後退は入っていません。',
-      `利上げの効き目は ${esc(d.notes.frbus)}。効き目は小さく、シナリオの差はコアPCEでは小さく、失業率で少し出ます。`,
-      `${esc(d.notes.cut_lag)}。${esc(d.notes.insurance)}。`
+      `利上げが止まる決まり：政策金利と物価の差が、景気に中立な水準（${OLP(inp.neutral_real)}）前後に届き、物価の上昇が止まった会合。過去5回の利上げ局面のうち4回がこの形。ペースは今回の利上げの間隔（3か月ごと）。`,
+      '物価は「2%へ戻る過去の平均の速さ」、失業率は「自然失業率へ戻る過去の平均の速さ」で見込み、利上げの効き目（FRBのモデルFRB/US）を足している。',
+      '市場の予想は使っていない。予想の外れ幅は、物価で2年先±0.8ポイント、失業率で2年先±1.75ポイントほど。景気後退は当てられない。'
     ].map(x => `<li>${x}</li>`).join('');
   }
-
-  let OLCHART = null;
-  function olChart(d) {
-    $('olChart').style.height = (window.innerWidth <= 640 ? 640 : 720) + 'px';
-    OLCHART = chart('olChart');
-    olButtons(d); olDraw();
-  }
-
-  const OL = {olVerdict, olHow, olRisk, olChart, olChanges, olNotes};
   fetch('data/macro_outlook.json?t=' + Date.now()).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(d => {
-    OLD = d;
-    Object.entries(OL).forEach(([name, f]) => { try { f(d); } catch (e) { console.error('[rates] ' + name, e); } });
+    try { olMain(d); } catch (e) { console.error('[rates] olMain', e); }
   }).catch(e => {
     console.error('[rates] outlook load', e);
     $('olVerdict').innerHTML = '<h1 style="font-size:18px">見通しのデータを読み込めませんでした</h1>';
   });
+  const histBox = $('histBox');
+  if (histBox) histBox.addEventListener('toggle', () => { if (histBox.open) charts.forEach(c => c.resize()); });
 })();
 </script>
 </body>
