@@ -48,7 +48,7 @@ def test_same_inventory_has_no_ng_and_known_rules_are_warn():
     saved = _inventory()
     ng, warn = _check_sec(saved, copy.deepcopy(saved))
     assert ng == []
-    assert len([w for w in warn if "WARN-INV-3" in w]) == len(SEC_KNOWN) == 1   # 2026-12-10: 提出日の選び方も1か所（残りは TTM だけ）
+    assert len([w for w in warn if "WARN-INV-3" in w]) == len(SEC_KNOWN) == 0   # 2026-12-16: TTM も1か所で台帳は空
 
 
 def test_output_not_in_inventory_is_ng():
@@ -106,7 +106,7 @@ def test_tanuki_known_rules_and_known_screen_keys_are_not_ng():
     saved = _tanuki_inventory()
     ng, warn = _check_tanuki(saved, copy.deepcopy(saved))
     assert ng == []
-    assert len([w for w in warn if "WARN-INV-3" in w]) == len(inv.LAYERS["tanuki"]["KNOWN_DUPLICATE_RULES"]) == 2   # 2026-12-10: β・WACC・FCFの平均も1か所
+    assert len([w for w in warn if "WARN-INV-3" in w]) == len(inv.LAYERS["tanuki"]["KNOWN_DUPLICATE_RULES"]) == 0   # 2026-12-16: 台帳は空
 
 
 def _new_screen_key_without_writer():
@@ -176,31 +176,32 @@ def test_missing_annotation_is_warn():
 
 
 def test_hypecore_layer_is_checked_and_ttm_rule_is_known_warn():
-    """HypeCore の段階3（2026-10-21）: CHECK-INV を当て、既知の規則の二重（TTMの作り方）は WARN、それ以外の新しい二重は NG。"""
+    """HypeCore の段階3（2026-10-21）: CHECK-INV を当て、台帳は空なので二重はすべて NG。"""
     assert "hypecore" in inv.CHECK_LAYERS
     known = inv.LAYERS["hypecore"]["KNOWN_DUPLICATE_RULES"]
-    assert known == ["ttm_sum"]
+    assert known == []
     saved = _inventory()
     saved["rules"] = [_rule("ttm_sum", ["src/value/hypecore/hypecore.py", "common/sec_data/ttm_calculator.py"])]
     now = copy.deepcopy(saved)
     now["rules"].append(_rule("stage_rule", ["src/value/hypecore/hypecore.py", "docs/x.html"]))
     ng, warn = inv.check_inventory(saved, now, known_rules=known, out_json="hypecore_layer.json", tag="HypeCore")
-    assert any("WARN-INV-3" in x and "ttm_sum" in x for x in warn)
+    assert any("NG-INV-3" in x and "ttm_sum" in x for x in ng)
     assert any("NG-INV-3" in x and "stage_rule" in x for x in ng)
 
 
 
 def test_eps_layer_is_checked_and_known_rules_are_warn():
-    """EPS の段階3（2026-10-21）: CHECK-INV を当て、既知の規則の二重（Q4の逆算・同じ期の値の選び方・TTMの作り方）は WARN、それ以外の新しい二重は NG。"""
+    """EPS の段階3（2026-10-21）: CHECK-INV を当て、台帳は空なので二重はすべて NG。"""
     assert "eps" in inv.CHECK_LAYERS
     known = inv.LAYERS["eps"]["KNOWN_DUPLICATE_RULES"]
-    assert known == ["ttm_sum"]
+    assert known == []
     saved = _inventory()
-    saved["rules"] = [_rule(r, ["src/value/adjusted_eps_analyzer/extract_key_facts.py", "common/sec_data/layer3_builder.py"]) for r in known]
+    saved["rules"] = [_rule("ttm_sum", ["src/value/adjusted_eps_analyzer/extract_key_facts.py", "common/sec_data/layer3_builder.py"])]
     now = copy.deepcopy(saved)
     now["rules"].append(_rule("adj_rule", ["src/value/adjusted_eps_analyzer/pipeline.py", "docs/x.html"]))
     ng, warn = inv.check_inventory(saved, now, known_rules=known, out_json="eps_layer.json", tag="EPS")
-    assert len([x for x in warn if "WARN-INV-3" in x]) == len(known) == 1
+    assert any("NG-INV-3" in x and "ttm_sum" in x for x in ng)
+    assert not any("WARN-INV-3" in x for x in warn)
     assert any("NG-INV-3" in x and "adj_rule" in x for x in ng)
 
 
@@ -834,3 +835,41 @@ def test_untracked_new_output_gets_nginv1_and_its_blob_is_hashed(tmp_path, monke
     now["outputs"].append(_output("out/new.json"))                                          # 今の一覧に出力が増え、保存した一覧に無い
     ng, _ = inv.check_inventory(saved, now, known_rules=[], out_json="x_layer.json", tag="")
     assert any("NG-INV-1" in x and "out/new.json" in x for x in ng)
+
+
+# ---- 2026-12-16: 台帳を空にした後の確かめ（本物の二重は NG、CAGR_MAX_SWING は数えない）
+
+def _rule_files(rule_id, sources):
+    """段階 tanuki の規則の検出式と skip_line を、テスト用の入力（パス→中身）に当てて、当たったファイルを返す。"""
+    import re
+    rule = next(r for r in inv.LAYERS["tanuki"]["RULES"] if r["id"] == rule_id)
+    return sorted(p for p, src in sources.items() if any(
+        any(re.search(x, line) for x in rule["patterns"])
+        and not (rule.get("skip_line") and re.search(rule["skip_line"], line))
+        for line in src.splitlines()))
+
+
+def test_real_duplicate_is_ng_in_every_layer_that_had_a_ledger_entry():
+    cases = {
+        "ttm_sum": {"a.py": "def calc_ttm(q):\n", "b.py": "x = s.rolling(4).sum()\n"},
+        "valuation_threshold": {"a.py": "if upside > 20:\n", "b.html": "if (upside >= 30) {\n"},
+        "growth_bounds": {"a.py": "GROWTH_CAP = 0.5\n", "b.py": "CAGR_MAX = 0.6\n"},
+    }
+    for rule_id, sources in cases.items():
+        files = _rule_files(rule_id, sources)
+        assert files == sorted(sources), rule_id
+        for layer in ("sec", "tanuki", "hypecore", "eps"):
+            now = {"outputs": [], "rules": [_rule(rule_id, files)]}
+            ng, _ = inv.check_inventory({"outputs": []}, now, known_rules=inv.LAYERS[layer]["KNOWN_DUPLICATE_RULES"],
+                                        out_json=f"{layer}_layer.json", tag=layer)
+            assert any("NG-INV-3" in x and rule_id in x for x in ng), (layer, rule_id)
+
+
+def test_cagr_max_swing_is_not_a_growth_bound():
+    assert _rule_files("growth_bounds", {"f.py": "CAGR_MAX_SWING = 0.20    # 印を付ける幅\n"}) == []
+
+
+def test_ledger_entry_still_turns_duplicate_into_warn():
+    now = {"outputs": [], "rules": [_rule("some_rule", ["a.py", "b.py"])]}
+    ng, warn = inv.check_inventory({"outputs": []}, now, known_rules=["some_rule"], out_json="x.json", tag="x")
+    assert ng == [] and any("WARN-INV-3" in x for x in warn)

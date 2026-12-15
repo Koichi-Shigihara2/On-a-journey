@@ -145,7 +145,7 @@ DELETED: List[Tuple[str, str]] = [
 ]
 
 # 規則の二重のうち既知のもの（CHECK-INV-3 で WARN。SEC層のファイルを含むものでこれ以外が二重になったら NG）
-KNOWN_DUPLICATE_RULES = ["ttm_sum"]
+KNOWN_DUPLICATE_RULES = []   # 2026-12-16: ttm_sum は ttm_calculator の1か所（実測1ファイル）
 
 OUTSIDE_HINT = "sec_data"                    # 外の書き手を探す .py（この語を含むものだけ見る）
 OUTSIDE_PREFIXES: Tuple[str, ...] = ("common/sec_data/",)   # 外の書き手として数える書き先
@@ -253,7 +253,7 @@ _TANUKI.update(
     OUTSIDE_HINT="tanuki", OUTSIDE_PREFIXES=("docs/value-monitor/tanuki_valuation/", "docs/value-monitor/tanuki_score/", "src/value/tanuki_valuation/", "src/value/tanuki_score/"),
     READ_PREFIXES=("docs/value-monitor/tanuki_valuation", "docs/value-monitor/tanuki_score", "src/value/tanuki_valuation", "src/value/tanuki_score"),
     READ_HINT="tanuki", NAME_SHORT="TANUKI",
-    KNOWN_DUPLICATE_RULES=["valuation_threshold", "growth_bounds"], TITLE="TANUKI VALUATION・TANUKI Scoreの出力の一覧（段階1の下書き）",
+    KNOWN_DUPLICATE_RULES=[], TITLE="TANUKI VALUATION・TANUKI Scoreの出力の一覧（段階1の下書き）",
     SCREEN_PAGES=("docs/value-monitor/tanuki_valuation", "docs/value-monitor/tanuki_score"),
     SCREEN_SECTION_DECISIONS=[],
     UNREAD_KEY_NOTES={
@@ -281,7 +281,9 @@ _TANUKI.update(
          "skip_line": r"upsideBeta|upside_percent_beta|X_MAX_CLIP|upside\s*>=\s*0\s*\?\s*'\+'"},
         {"id": "growth_bounds", "name": "成長率の上限・下限",
          "patterns": [r"(?i)^\s*(?:self\.)?_?(?:growth|g|cagr)_(?:cap|floor|max|min|upper|lower)(?![a-z])\w*\s*=(?!=)",
-                      r"(?i)^\s*(?:self\.)?_?(?:cap|floor|max|min)_(?:growth|g|cagr)(?![a-z])\w*\s*=(?!=)"]},
+                      r"(?i)^\s*(?:self\.)?_?(?:cap|floor|max|min)_(?:growth|g|cagr)(?![a-z])\w*\s*=(?!=)"],
+         # fcf_swing.py の CAGR_MAX_SWING は「印を付ける変化の幅」で、成長率の上限そのものではない
+         "skip_line": r"^\s*CAGR_MAX_SWING\s*="},
         # 2026-12-10 [[DUPLICATE-RULES-ZERO-EPIC-1]] 規則8: βの表・範囲・決め方・WACCの式は calculator/wacc.py の1か所
         # （SECTOR_DEFAULT_BETA・BETA_FLOOR/CAP・YF_BETA_MIN/MAX・resolve_beta・calculate_wacc）。beta_fetcher.calc_capped_beta
         # （書き込み時のクリップ）と data_fetcher._determine_beta（override の優先順位）は wacc.py の定数・resolve_beta を読む呼び出し側で、
@@ -355,7 +357,7 @@ _HYPECORE.update(
     OUTSIDE_HINT="hypecore", OUTSIDE_PREFIXES=("docs/value-monitor/hypecore/", "src/value/hypecore/"),
     READ_PREFIXES=("docs/value-monitor/hypecore", "src/value/hypecore"),
     READ_HINT="hypecore", NAME_SHORT="HypeCore",
-    KNOWN_DUPLICATE_RULES=["ttm_sum"], TITLE="HypeCoreの出力の一覧（段階1の下書き）",
+    KNOWN_DUPLICATE_RULES=[], TITLE="HypeCoreの出力の一覧（段階1の下書き）",
     SCREEN_PAGES=("docs/value-monitor/hypecore",),
     SCREEN_SECTION_DECISIONS=[],
     UNREAD_KEY_NOTES={
@@ -413,7 +415,7 @@ _EPS.update(
     OUTSIDE_HINT="adjusted_eps", OUTSIDE_PREFIXES=("docs/value-monitor/adjusted_eps_analyzer/", "src/value/adjusted_eps_analyzer/"),
     READ_PREFIXES=("docs/value-monitor/adjusted_eps_analyzer", "src/value/adjusted_eps_analyzer"),
     READ_HINT="adjusted_eps", NAME_SHORT="EPS",
-    KNOWN_DUPLICATE_RULES=["ttm_sum"], TITLE="EPS（adjusted_eps_analyzer）の出力の一覧（段階1の下書き）",
+    KNOWN_DUPLICATE_RULES=[], TITLE="EPS（adjusted_eps_analyzer）の出力の一覧（段階1の下書き）",
     SCREEN_PAGES=("docs/value-monitor/adjusted_eps_analyzer",),
     SCREEN_SECTION_DECISIONS=[],
     UNREAD_KEY_NOTES={
