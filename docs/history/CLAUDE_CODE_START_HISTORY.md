@@ -6,6 +6,26 @@
 
 ---
 
+## 2026-12-15 終業で「今の状態」から移した日付つきの行（2026-12-12〜2026-11-29）
+
+- 2026-12-12（土、文書と試算だけ。kaihatsu のコード・データ・ワークフローは変えていない）: **決まったこと**（記録は `docs/architecture/`）: ①`UI_STORY_DESIGN.md` §8＝案A（ナビ・HOMEの並べ替えと前段の結論の帯）、層は ①地合い②景気③金利④候補⑤個別⑥保有、金利は独立の画面、閲覧の記録は取らない ②`MACROPULSE_BACKTEST_STEP0.md` §11・§12＝後退（NBER）が主・窓12か月・定義Aが主、ALFRED の再試算で改定の偏りは結論を覆さない（評価できる後退は1〜3回）、STEP 1 は 成績の1行→合成スコアの成績→境目の見直し ③`EXPECTATIONS_INVESTING_STEP0.md` §7・§8＝案A（WACC・10年・三段・3つの問い）、`required_growth_rf` と「金利感応度チェック」は①で置き換え ④`TANUKI_FCF_BASE_SWING_STEP0.md` §7＝規則は変えず、FCF の基準 ±30% または `CAGR_max` の段の変化の印を参考表示に出す。**順番**: 12-13 手順63・64 → 12-14 instance-gap-ttm-reach-1 の公開（ブランチ `instance-gap-ttm-reach-1`、merge・scope の作り直し・method_change の note・FCF 基準の印〈手順67〉の merge・SEC Data Update を手で1回）→ 12-15 手順65 → EXPECTATIONS ①。BACKLOG に TANUKI-FCF-BASE-SWING-1 登録済み（アクティブ26件のまま）。APLD WARN-29/59 を片付けた（5952555f93・b8b7194173）。rcc NG 0・WARN 212、pytest 3410・skip 4（kaihatsu `8724b76d57`）。
+- 2026-12-11: 公開した（kaihatsu）: ①ONDS・AVGO を保有・登録・TAIL に追加（AVGO β 1.421 は beta_fetcher の回帰〔yfinance の beta が None のとき〕）②`SEC-COVER-MULTI-CLASS-1-1`（種類株の表紙を instance からクラスごとに合計・Up-C 型 ASTS・BROS は gap を出さず理由表示。21銘柄）③`SEC-JOINT-FILING-PARENT-FACTS-1-1`（CEG の9月期を instance から取り込み。理論株価 28.06→-38.62・理論株価0以下は UNDETERMINED〔iv_nonpositive〕）。手順55b 合格・台帳 M:CEG を外した。④score_watcher は iv_nonpositive への変化を通知（`SCORE-WATCHER-IV-NONPOSITIVE-1`）。どれもワークフローの結果は試算と一致。未公開のコードの置き場所は無し
+- 2026-12-10: DUPLICATE-RULES-ZERO-EPIC-1 の規則2（残りの bs_lines・cf_lines も）・4・8・9 を片付けた。規則4（HypeCore の売上TTMを共通の TTM `ttm_by_end`・`ttm_prior_year` から読む）は ID `DUPLICATE-RULES-ZERO-EPIC-1-4` で公開し、手順60 に合格（履歴へ移した）。二重の規則は **1**（4 TTM。残りは EPS ANALYZER の `calculate_ttm`〔位置で4つ前の窓〕）。EPIC の終わりの条件は未達
+- 2026-12-10（夜）: DUPLICATE-RULES-ZERO-EPIC-1 の最後の束（前年同期の `prior_year_by_end` 1か所化・EPS の TTM を共通の `ttm_windows` に・stock.html の前年同期）を ID `DUPLICATE-RULES-ZERO-EPIC-1-5`（scope 25銘柄）で公開し、手順61 に合格（履歴へ移した）。**2026-12-10 時点の検出式の二重は 0**。続きの `profitability.ttm_series`・`rotce.py` の窓も 2026-12-11 に ID `DUPLICATE-RULES-ZERO-EPIC-1-6`（scope IONQ・RCAT・SOUN）で公開し手順62 に合格（履歴へ移した）。TANUKI VALUATION の Pipeline の47分止まり（12-10 03:34 UTC）は BACKLOG の TANUKI-PIPELINE-HANG-1 に登録のみ
+- 2026-12-11: 保有を始めた2銘柄を反映。portfolio.json（Moomoo に ONDS 500株・AVGO 3株）、**ONDS を登録に戻した**（UNIVERSE-REBALANCE-2026Q4-1 の削除の一覧から外した）、**AVGO を登録**（旧 CIK は 1649338→1441634 の2段。以前の 1054374 は別の会社で誤り）、TANUKI TAIL に satellite で追加（テーゼは「（仮）」。最新の10-Q を pending でキューへ。次の RSS Monitor でレビューが出る）。手順33 済（履歴へ）。CEG の9月期は SEC の遅れではなく合同提出が子会社 CIK 側に載る件（⑫・FINDINGS）。AVGO の β は yfinance が None のためセクターの既定 1.2 のまま（週次の属性の取り直しで取れたら `beta_fetcher.py AVGO`）
+- 2026-12-10: 手順41・43・44・45 合格（読み取り。履歴へ移した）。POINT-IN-TIME-HISTORY-INTEGRITY-1・EARNINGS-REFLECTION-LAG-1・TANUKI-GUIDANCE-REVISION-BLIND-1 を BACKLOG_DONE.md へ移設。UNIVERSE-REBALANCE-2026Q4-1 は登録の工程が残るため BACKLOG に残す
+- 2026-12-10: 手順57 合格（②の2回目・②b。履歴へ移した）。DAILY-BAR-REFRESH-1 を BACKLOG_DONE.md へ移設。台帳 `auto_refresh` 0行、12-09 の足577本に `_fetched_at`、12-08 の足は値が動いた574本だけ更新
+- 2026-12-09: 手順57 ② の2回目は565行で不合格→台帳の判定を直した（前の値を取った時刻で判定・`_fetched_at`・台帳1,133行を削除）。②は12-10 にもう一度
+- 2026-12-08: 手順57 の①③〜⑦ 合格（②の2回目は12-09）。段4a・段4b を公開（二重の規則 5→4）。ADP 12-03 の日足を取り直し、TECH 12-02 は Yahoo の誤データで据え置き（台帳の R、review_by 12-16）
+- 2026-12-07: 手順56 合格（履歴へ移した）。段2の束（古い経路・デッドコードの削除、構成から外れた5銘柄の `daily/`・`attributes/`・`analyst_history/` の退役）を公開。手順57（DAILY-BAR-REFRESH-1）を kaihatsu へ merge・push（確認は12-08）。段4a は試算・分類（EPS-Layer3 の差75件＝a66・b4・c5）・印の直しまでブランチで済み、未公開
+- 2026-12-04: DAILY-BAR-REFRESH-1 を `daily-bar-refresh-1` で実装（毎回の Market Data Daily で直近2営業日の日足を取り直す。close が1%超違う行は上書きせず印・拒んだ記録。確定から24時間より後に動いた足だけ `_corrections` に理由 `auto_refresh`）。測定の結果は `docs/architecture/DAILY_BAR_REFRESH_STEP1.md`（high・low は引けの+6hで確定、volume は+24h）。PSKY ほか5銘柄の `daily/` の残りは FINDINGS（段2の束で退役）
+- 2026-11-28: 手順47〜54のうち47・48・50・52〜54は合格〔49・51は MACRO の週次待ち〕。STONKS-DEFICIT-REALITY-EPIC-1 ② を公開（`3bc782822d`、手順55）
+- 2026-11-30: 手順55a 合格・55b は ⑤⑦⑫ だけ残す（記録は履歴）。ENTG の [P] を台帳に登録（TANUKI・判定への影響なし）。TER の [P]（dup_period）は未確認
+- 2026-11-30: DUPLICATE-RULES-ZERO-EPIC-1 の規則7（upside のしきい値）済。`pipeline.py` の `UPSIDE_BANDS`（30/10/0/-20）が唯一の置き場で、latest.json の `upside_band`（key・label・positive）を tanuki_score・tanuki_valuation・stock.html が読むだけ。82銘柄で timing_score・コメント・4画面の表示が前後同じ〔Playwright〕、計算方法の変更の手順には当たらない。二重 6→5。rcc WARN 192→176（11-28 の文書のパス9件に注記・市場データ層と SEC 層の一覧を作り直し）
+- 2026-11-29: 手順55c 合格・MARKETPULSE-REVIEW-EPIC-1 を移設（アクティブ26件）。DUPLICATE-RULES-ZERO-EPIC-1 の MACRO PULSE の分（規則10・12・13・14とデッドコード）済、二重 11→7。規則11〔景気後退リスクの点数〕は案a（Python が `05_score_history.json` を書き、画面は読むだけ。線＝今の基準で再計算した参考値・点＝当時の記録）で完了、現在のカードも Python の `current` を読む形に。二重 11→6。手順55b に⑪〔11-30 の点の確認〕を追加
+
+---
+
 ## 引き継ぎサマリー（新チャット/新セッションはまずここを読む）
 
 **プロジェクトの運用**: On-a-journeyは長期投資の仮説構築・検証を支援する
