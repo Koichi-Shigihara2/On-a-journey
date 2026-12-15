@@ -1118,6 +1118,7 @@ function render(d) {
         β込みWACCの上昇余地 <span style="font-family:var(--mono)">${d.upside_context.upside_percent_beta != null ? (d.upside_context.upside_percent_beta > 0 ? '+' : '') + d.upside_context.upside_percent_beta.toFixed(0) + '%' : '空欄'}</span>
         ／ 市場が織り込んだ成長率（逆算） ${d.upside_context.reverse_g != null ? `<span style="font-family:var(--mono)">${(d.upside_context.reverse_g * 100).toFixed(1)}%</span>
         <span style="font-size:12px;color:var(--text-dim,#94a3b8)">（TANUKIの成長率 ${(d.upside_context.tanuki_growth * 100).toFixed(1)}% との差 ${d.upside_context.gap_tanuki_pt > 0 ? '+' : ''}${d.upside_context.gap_tanuki_pt.toFixed(1)}pt${d.upside_context.gap_analyst_pt != null ? '／アナリストの売上予想 ' + (d.upside_context.analyst_revenue_growth * 100).toFixed(1) + '% との差 ' + (d.upside_context.gap_analyst_pt > 0 ? '+' : '') + d.upside_context.gap_analyst_pt.toFixed(1) + 'pt' : ''}）</span>` : `空欄（${d.upside_context.reason || '解けていない'}）`}
+        ${d.upside_context.gap_analyst_pt != null ? `<div id="expectations-gap-note" style="font-size:11px;color:var(--text-dim,#94a3b8)">※ モデルは FCF、コンセンサスは売上の成長なので、比べるのは目安です。</div>` : ''}
         <div id="expectations-3q" style="margin-top:6px;font-size:12.5px">
           今の株価は、他を今の姿に固定すると、次のどれかを織り込んでいます:
           <ul style="margin:4px 0 0 18px;padding:0">
@@ -1317,7 +1318,8 @@ function render(d) {
             </div>
           </div>
         </div>
-      </div>` : ''}
+      </div>` : `
+      <div id="analyst-target-missing" style="margin-top:16px;background:var(--sur);border:1px dashed var(--bdr);border-radius:12px;padding:14px 20px;font-size:13px;color:var(--mut)">アナリストの目標株価が取れない</div>`}
 
       <!-- ── インサイダー取引 ── -->
       ${insBuy != null ? `

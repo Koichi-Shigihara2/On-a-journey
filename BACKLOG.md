@@ -2130,7 +2130,7 @@ Phase 2の説明も「取得時検証6項目の実装」から「複数ソース
 ---
 
 ### [EXPECTATIONS-INVESTING-EPIC-1] 市場が織り込んだ期待の逆算・コンセンサスとの差・弱気シナリオがない
-**状態（2026-12-15）: ① 済（公開）**。(a) 毎年の成長・(b) FCF の水準の倍率・(c) 年数を `common/reverse_growth.py` の1か所で（感度分析と同じ式・割引率 Rm）、stock.html の「上昇余地の補足」に3行。`required_growth_rf_*` と「金利感応度チェック」は廃止。merge `4422d663da`、TANUKI VALUATION 49522738551 で理論株価・判定の変化0・Discord 変化なし。分布の表は `docs/architecture/EXPECTATIONS_INVESTING_STEP1_TABLE.md`。**残りは ②③**（GROWTH_PREMIUM の逆算の二重は [[GROWTH-PREMIUM-REVERSE-DCF-UNIFY-1]]）
+**状態（2026-12-16）: ①② 済。残りは③だけ**。② は既存の表示（`upside_context`・アナリスト目標株価の区画・`eps_revision_mark`）で満たし、成長の差の注記と目標株価が無いときの表示だけ足した（`EXPECTATIONS_INVESTING_STEP0.md` §2）。① は公開: (a) 毎年の成長・(b) FCF の水準の倍率・(c) 年数を `common/reverse_growth.py` の1か所で（感度分析と同じ式・割引率 Rm）、stock.html の「上昇余地の補足」に3行。`required_growth_rf_*` と「金利感応度チェック」は廃止。merge `4422d663da`、TANUKI VALUATION 49522738551 で理論株価・判定の変化0・Discord 変化なし。分布の表は `docs/architecture/EXPECTATIONS_INVESTING_STEP1_TABLE.md`。**残りは ③**（GROWTH_PREMIUM の逆算の二重は [[GROWTH-PREMIUM-REVERSE-DCF-UNIFY-1]]）
 **STEP 0・決定（2026-12-12）:** `docs/architecture/EXPECTATIONS_INVESTING_STEP0.md`（案A。①は WACC・10年・三段・3つの問い、`required_growth_rf`・「金利感応度チェック」は①で置き換え。実装は 12-14 の公開と TANUKI-FCF-BASE-SWING-1 の印の後）
 **型・処置:** 新機能・設計から
 **優先度:** 中
@@ -2141,7 +2141,7 @@ Phase 2の説明も「取得時検証6項目の実装」から「複数ソース
 
 #### 内容
 - ①（済、2026-12-15） ① 期待の逆算: `required_growth_rf`は割引率が安全資産の金利のため全銘柄が大きなマイナス（NVDA −26%・INTU −38%・NOW −30%）で、銘柄の間で差が出ない。判定にも使っていない。成長率だけで、利益率・投資効率・成長の続く年数に分解していない
-- ② コンセンサスとの差: アナリスト予想・会社見通しを持っていない（[[TANUKI-GUIDANCE-REVISION-BLIND-1]]と関係）
+- ②（済、2026-12-16） コンセンサスとの差: アナリスト予想・会社見通しを持っていない（[[TANUKI-GUIDANCE-REVISION-BLIND-1]]と関係）
 - ③ 弱気シナリオ: 年次報告書からの組み立てがない（TAILはリスク要因・訴訟・MD&Aの冒頭2,000文字だけ。[[STONKS-DEFICIT-REALITY-EPIC-1]]の③と関係）
 - AIでの組み立ては参考表示にとどめ、判定・IVに入れない（FCF-OUTLIER-QUAL-1と同じ原則）
 - 3つのサブシステムにかかわるので、全体の設計から始める
