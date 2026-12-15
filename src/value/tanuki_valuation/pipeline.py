@@ -362,7 +362,7 @@ def _upside_band_row(upside):
 # upside の帯以外の関門（しきい値の定数表。帯と同じ場所に置く。名前のない数字を pipeline の中に書かない）
 UPSIDE_GATES = {
     "buy_min": 20,                # BUY: upside がこれを超え、かつ timing >= 50
-    "trim_premium": -30,          # TRIM・GROWTH_PREMIUM の候補: upside がこれを下回り、かつ stage >= 3
+    "trim_premium": -30,          # TRIM の条件: upside がこれを下回り、かつ stage >= 3（GROWTH_PREMIUM は 2026-12-16 に廃止）
     "reverse_dcf_premium": -50,   # report.txt の割高の逆算（Valuation Gap Analysis）: upside がこれ以下
     "iv_min": 0,                  # 理論株価がこれ以下なら判定しない（UNDETERMINED・理由 iv_nonpositive。FCF の基準では評価できない）
 }
@@ -685,45 +685,6 @@ class TanukiValuationPipeline:
         return self._rf_live_cache
 
     @staticmethod
-    def _calc_required_growth(valuation: dict, tv_g: float = 0.03,
-                               discount_rate_override: float | None = None) -> float | None:
-        """
-        逆DCF: 現在株価を正当化する必要成長率（5年CAGR）を計算（DCF-2）
-
-        EV = FCF_5 / (WACC - tv_g) を解いて FCF_5 を求め、
-        必要CAGR = (FCF_5 / FCF_0)^(1/5) - 1 を返す。
-        tv_g: セクター別ターミナル成長率（WACC-1）。デフォルト 3.0%。
-        データ不足や非正値の場合は None を返す。
-
-        discount_rate_override: [[HYPECORE-EXPECTATION-FRAMEWORK-EPIC-1]]
-        ③流動性期待（2026-09-23）。指定時は割引率にvaluation内のmarket_return
-        （Rm=10%固定、主計算用）ではなくこの値を使う。主計算（intrinsic_
-        value_per_share等）は本メソッドの結果を一切参照しないため、この
-        引数追加は既存挙動に影響しない（既存呼び出しはNoneのまま＝従来通り
-        market_returnを使用）。
-        """
-        comps        = valuation.get("components", {})
-        price        = comps.get("current_price") or 0
-        shares       = comps.get("diluted_shares") or comps.get("implied_shares") or 0
-        fcf_base     = comps.get("fcf_base_used") or 0
-        net_debt     = (valuation.get("financial_health", {}).get("net_debt") or 0)
-        wacc_data    = valuation.get("wacc", {})
-        if discount_rate_override is not None:
-            wacc = discount_rate_override
-        else:
-            wacc = wacc_data.get("market_return", 0.10) if isinstance(wacc_data, dict) else 0.10
-
-        if not (price > 0 and shares > 0 and fcf_base > 0 and wacc > tv_g):
-            return None
-        ev = price * shares + net_debt
-        if ev <= 0:
-            return None
-        required_fcf5 = ev * (wacc - tv_g) / (1 + tv_g)
-        if required_fcf5 <= 0:
-            return None
-        return (required_fcf5 / fcf_base) ** 0.2 - 1
-
-    @staticmethod
     def _basis_mixed(valuation: dict) -> dict | None:
         """ベースが混在（[[QUARTERLY-BASIS-MIX-1]]、common/sec_data/basis_mix.py）ならその判定結果を返す。"""
         bm = valuation.get("basis_mix") or {}
@@ -941,25 +902,11 @@ class TanukiValuationPipeline:
             sell_reason = "funda" if sell_funda else "tech"
         elif funda >= 50:
             if upside is not None and upside < UPSIDE_GATES["trim_premium"] and stage is not None and stage >= 3:
-                # DCF-2: 逆DCFの必要成長率が現在TTM成長率を下回る場合は GROWTH_PREMIUM
-                # （DCFが保守的でも現在の成長が市場の要求をすでに上回っている）
-                # GROWTH-VERDICT-SEQUENCING-BUG-1: growth_sanity.phase1_growthは
-                # recommended_g自動再計算（_save_result内）発火時に採用値へ更新される
-                # ため、ここは常に実際にDCFへ採用された成長率を参照する。
-                _ttm_g = valuation.get("growth_sanity", {}).get("phase1_growth")
-                # WACC-1: セクター別ターミナル成長率を逆DCFに適用
-                try:
-                    from maturity_config import get_terminal_growth as _get_tv_g
-                    _tv_g = _get_tv_g(ticker)
-                except Exception:
-                    _tv_g = 0.03
-                _req_g = self._calc_required_growth(valuation, tv_g=_tv_g)
-                if (_req_g is not None and _ttm_g is not None
-                        and _req_g > 0.05       # 意味のある Required Growth（TV超え）
-                        and _req_g < _ttm_g):   # 現在成長率がすでに Required Growth を超過
-                    score = Classification.GROWTH_PREMIUM
-                else:
-                    score = Classification.TRIM
+                # GROWTH_PREMIUM（DCF-2）は廃止（GROWTH-PREMIUM-REVERSE-DCF-UNIFY-1、2026-12-16）。割り引きのない1段の逆算
+                # （_calc_required_growth）が必要成長率を小さく出して phase1 の成長率を下回るのが条件で、理論株価と同じ式の
+                # reverse_g（common/reverse_growth.py）に替えると upside<-30 では常に phase1 より大きく、成り立たない。
+                # 入り口に入った銘柄は TRIM。Classification.GROWTH_PREMIUM は過去の記録（score_history 等）の表示のために残す
+                score = Classification.TRIM
             elif upside is not None and upside > UPSIDE_GATES["buy_min"] and timing >= 50:
                 score = Classification.BUY
             elif upside_is_positive(upside):
@@ -1032,8 +979,6 @@ class TanukiValuationPipeline:
     def _generate_score_comment(self, score, upside, rev_yoy, rule40_yoy_netmargin, fcf_base, funda, fcf_latest=None) -> str:
         """スコアに基づくルールベースコメント（30字程度の日本語）"""
         parts = []
-        if score == Classification.GROWTH_PREMIUM:
-            parts.append("成長率が市場要求を上回る")
         if upside is not None:
             parts.append(_upside_band_row(upside)[5].format(u=f"{upside:.0f}"))
         if fcf_base is not None:
@@ -1266,10 +1211,7 @@ class TanukiValuationPipeline:
             print(f"   [{ticker}] 上昇余地の補足・手書きの古さの計算エラー: {_e_uc}")
 
         # TANUKIスコアを先に計算してlatest.jsonとhistory.json両方に保存
-        # growth_sanity は後で latest_data に追加されるが、
-        # GROWTH_PREMIUM 判定（DCF-2）に必要なため事前に注入する
         valuation_enriched = {**valuation, **extra}
-        valuation_enriched["growth_sanity"] = _growth_sanity
         score_data = self._compute_tanuki_score(ticker, valuation_enriched)
 
         # 「金利感応度チェック」（required_growth_rf_base・required_growth_rf_live）は廃止した（EXPECTATIONS-INVESTING-EPIC-1 ①、2026-12-15。
@@ -1888,8 +1830,7 @@ class TanukiValuationPipeline:
         L.append(f"BUY: Funda>=50 AND upside>{UPSIDE_GATES['buy_min']}% AND Timing>=50")
         L.append("WATCH: Funda>=50 AND upside>=0% (not BUY)")
         L.append("HOLD: Funda good, within tolerance range")
-        L.append(f"TRIM: Funda good, overvalued(upside<{UPSIDE_GATES['trim_premium']}%), post-euphoria, required growth exceeds TTM_YoY")
-        L.append("GROWTH_PREMIUM: Would-be-TRIM, but TTM_YoY growth already exceeds required growth")
+        L.append(f"TRIM: Funda good, overvalued(upside<{UPSIDE_GATES['trim_premium']}%), post-euphoria (stage>=3)")
         L.append("SELL: Funda deteriorating or long-term downtrend")
         L.append("PASS: Funda<25, excluded from consideration")
         L.append("")
@@ -2047,26 +1988,21 @@ class TanukiValuationPipeline:
         _beta_stale_flag = f"  ⚠️ override設定から{_beta_stale_days}日経過、要更新確認" if (_beta_stale_days is not None and _beta_stale_days > 90) else ""
         L.append(f"Beta: {beta}{_beta_stale_flag}")
         # --- Valuation Gap Analysis (reverse DCF) ---
+        # 織り込む成長率は common/reverse_growth.py の reverse_g（理論株価と同じ式・割引率 Rm）を読む。割り引きのない1段の式は
+        # 持たない（GROWTH-PREMIUM-REVERSE-DCF-UNIFY-1、2026-12-16。以前は Implied_FCF_2030 と5年の必要成長率をここで再計算していた）
         if upside is not None and upside <= UPSIDE_GATES["reverse_dcf_premium"] and current_price > 0 and base_iv > 0:
-            _gap_shares = comps.get("diluted_shares") or 0
-            _gap_nd     = fin_health.get("net_debt") or 0
-            _gap_fcf    = comps.get("fcf_base_used") or 0
-            _gap_rm     = wacc_data.get("market_return", 0.10) if isinstance(wacc_data, dict) else 0.10
-            _gap_tvg    = terminal_g_used if isinstance(terminal_g_used, (int, float)) else 0.03
-            if _gap_shares > 0 and _gap_fcf > 0 and _gap_rm > _gap_tvg:
-                _gap_ev   = current_price * _gap_shares + _gap_nd
-                _gap_term = _gap_ev * (_gap_rm - _gap_tvg) / (1 + _gap_tvg)
-                _gap_rg   = (_gap_term / _gap_fcf) ** (1 / 5) - 1 if _gap_fcf > 0 and _gap_term > 0 else None
-                L.append("Valuation_Gap_Analysis:")
-                L.append(f"  DCF_IV:           ${base_iv:,.0f} (保守的FCFベース・現在実力値)")
-                L.append(f"  Market_Price:     ${current_price:,.0f}")
-                L.append(f"  Gap:              {upside:+.0f}% (市場が将来成長を先取り)")
-                L.append(f"  Implied_FCF_2030: ${_gap_term/1e9:.2f}B (現在株価を正当化するために必要な5年後FCF)")
+            _gap_fcf = comps.get("fcf_base_used") or 0
+            _gap_rg = (valuation.get("reverse_growth") or {}).get("reverse_g")
+            L.append("Valuation_Gap_Analysis:")
+            L.append(f"  DCF_IV:           ${base_iv:,.0f} (保守的FCFベース・現在実力値)")
+            L.append(f"  Market_Price:     ${current_price:,.0f}")
+            L.append(f"  Gap:              {upside:+.0f}% (市場が将来成長を先取り)")
+            if _gap_fcf > 0:
                 L.append(f"  Current_FCF:      ${_gap_fcf/1e9:.2f}B")
-                if _gap_rg is not None:
-                    L.append(f"  Required_Growth:  {_gap_rg*100:.0f}%/yr (現在FCFから必要成長率を逆算)")
-                else:
-                    L.append("  Required_Growth:  N/A")
+            if _gap_rg is not None:
+                L.append(f"  Implied_Growth:   {_gap_rg*100:.0f}%/yr (理論株価と同じ式で、今の株価に合う phase1 の成長率)")
+            else:
+                L.append(f"  Implied_Growth:   N/A ({(valuation.get('reverse_growth') or {}).get('reason') or '解けていない'})")
         # [[REPORT-TXT-CAPM-IV-MISSING-1]]⑧: FCF/RICE算出に使ったTTM期末日
         # （技術的な注記のため1行のみ）
         _fcf_ttm_end = valuation.get("fcf_ttm_end")
@@ -2561,7 +2497,7 @@ class TanukiValuationPipeline:
         L.append("of improved accuracy. See [[LAYER1-GROWTH-HYPEPHASE-DECAY-GAP-1]])")
         L.append("Next_Earnings_Date: Next quarterly earnings release")
         L.append("Valuation_Gap_Analysis: Reverse DCF calculation showing")
-        L.append("what FCF growth rate the current market price implies.")
+        L.append("what growth rate the current market price implies (same formula as the IV).")
         L.append("Useful for growth stocks where DCF underestimates")
         L.append("market-priced future potential.")
         L.append("")

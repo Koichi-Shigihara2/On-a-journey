@@ -267,7 +267,7 @@ const CAT_META = {
   BUY:  { label:'BUY',  icon:'🟢', color:'#22c55e', cls:'buy',       badge:'badge-BUY',   desc:'ファンダ≥50 · 割安(>20%) · タイミング≥50 — 今仕込んでもよい' },
   WATCH:{ label:'WATCH',icon:'🟡', color:'#eab308', cls:'watch-cat', badge:'badge-WATCH',  desc:'ファンダ≥50 · 割安(0-20%) — 購入候補ウォッチリスト' },
   HOLD: { label:'HOLD', icon:'🔵', color:'#3b82f6', cls:'hold',      badge:'badge-HOLD',   desc:'ファンダ良好 · 許容範囲内 — 保有継続・新規不要' },
-  GROWTH_PREMIUM: { label:'GROWTH_PREMIUM', icon:'🟩', color:'#14b8a6', cls:'growth-premium', badge:'badge-GROWTH_PREMIUM', desc:'割高判定だが現在成長率が逆算必要成長率を上回る — TRIMの例外' },
+  GROWTH_PREMIUM: { label:'GROWTH_PREMIUM', icon:'🟩', color:'#14b8a6', cls:'growth-premium', badge:'badge-GROWTH_PREMIUM', desc:'（2026-12-16 に廃止。過去の記録の表示のみ）割高判定だが現在成長率が逆算必要成長率を上回る — TRIMの例外' },
   TRIM: { label:'TRIM', icon:'🟠', color:'#f97316', cls:'trim',      badge:'badge-TRIM',   desc:'ファンダ良好 · 割高(-30%超) · 陶酔期以降 — 一部利確検討' },
   SELL: { label:'SELL', icon:'🔴', color:'#ef4444', cls:'sell',      badge:'badge-SELL',   desc:'ファンダ劣化 または 長期下落トレンド — 保有再考' },
   PASS: { label:'PASS', icon:'⬛', color:'#475569', cls:'pass',      badge:'badge-PASS',   desc:'ファンダ<25 — 対象外' },
@@ -688,10 +688,10 @@ function renderDetailTable() {
     </div>
     <div id="cat-board-body" style="display:none">
       <div class="board-desc">ファンダメンタル評価（ファンダスコア）× 市場タイミング（乖離率・フェーズ）の2軸でアクションを分類。自分の銘柄がどのセルにいるかを確認する。</div>
-      <div class="cat-row top4">
+      <!-- GROWTH_PREMIUM のカードは 2026-12-16 に消した（判定を廃止）。ラベル・色・SCORE_TYPES は過去の記録（score_history）の表示のために残す -->
+      <div class="cat-row top3">
         ${catCard('BUY',   cats.BUY)}
         ${catCard('WATCH', cats.WATCH)}
-        ${catCard('GROWTH_PREMIUM', cats.GROWTH_PREMIUM)}
         ${catCard('HOLD',  cats.HOLD)}
       </div>
       <div class="cat-row top3">

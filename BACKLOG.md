@@ -2155,6 +2155,7 @@ Phase 2の説明も「取得時検証6項目の実装」から「複数ソース
 ---
 
 ### [GROWTH-PREMIUM-REVERSE-DCF-UNIFY-1] GROWTH_PREMIUM の判定が、割り引きの無い1段の逆算（5年 CAGR）を使っていて、reverse_g と二重の規則になっている
+**状態（2026-12-16）: 実装済み・未公開**（ブランチ `growth-premium-retire-1`。案1＝GROWTH_PREMIUM の判定を廃止、表示の写しを reverse_g に置換、検出式 `implied_growth` を登録。scope は S の1銘柄〈GROWTH_PREMIUM→TRIM〉、前後比較で scope の外の変化 0。公開は kaihatsu へ merge して TANUKI VALUATION を手で1回。決定と実装の記録は `docs/architecture/GROWTH_PREMIUM_REVERSE_DCF_STEP0.md`）
 **型・処置:** 規則の二重・直す（登録だけ。実装しない）
 **優先度:** 中
 **分類:** TANUKI VALUATION（`pipeline.py` の GROWTH_PREMIUM の判定〈DCF-2〉・`_calc_required_growth`）・`common/reverse_growth.py`

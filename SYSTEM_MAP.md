@@ -281,7 +281,7 @@ TANUKI VALUATION・HypeCore・STONKS SILO・RISK EVENTS等、複数システム�
 この存在に気づかず大きく遠回りした教訓）。
 
 **主要セクション構成:**
-- `[1] TANUKI SCORE`: Classification（BUY/WATCH/HOLD/TRIM/GROWTH_PREMIUM/SELL/PASS）・Funda_Score・Timing_Score構成要素
+- `[1] TANUKI SCORE`: Classification（BUY/WATCH/HOLD/TRIM/SELL/PASS。GROWTH_PREMIUM は 2026-12-16 に廃止、過去の記録の表示のみ）・Funda_Score・Timing_Score構成要素
 - `[2] MATRIX POSITION`: Matrix種別（①投資効率系〜④キャッシュ創出力系）・Quadrant・Key_Metric_Y
 - `[3] TANUKI VALUATION`: Current_Price・Intrinsic_Value_BASE・BEAR/BASE/BULLシナリオ・DCF_Reliability・**Growth_Rate_Rec（乖離⚠️警告付き。この項目は[3]内にあり[4]ではない）**
 - `[4] 成長率根拠`: Phase1成長率（DCF適用値）・推奨成長率/元成長率/最終推奨値・判定（PLAUSIBLE/REVIEW/AGGRESSIVE）

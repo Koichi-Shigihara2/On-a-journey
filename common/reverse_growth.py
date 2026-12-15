@@ -146,6 +146,7 @@ def context(upside_percent_beta: Optional[float], tanuki_growth: Optional[float]
            "status": rev.get("status") or UNSOLVED, "reason": rev.get("reason") or ("逆算していない" if not rev else None),
            # (b)(c)（EXPECTATIONS-INVESTING-EPIC-1 ①）。解けない・コンセンサスが無いときは status と reason が入る
            "consensus_growth": rev.get("consensus_growth"), "consensus_growth_raw": rev.get("consensus_growth_raw"),
+           "consensus_growth_clamped": bool(rev.get("consensus_growth_clamped")),
            "fcf_multiple": rev.get("fcf_multiple") or {"status": UNSOLVED, "value": None, "reason": "逆算していない"},
            "years_needed": rev.get("years_needed") or {"status": UNSOLVED, "value": None, "reason": "逆算していない"}}
     g = rev.get("reverse_g")
