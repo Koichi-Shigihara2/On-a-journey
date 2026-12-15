@@ -84,12 +84,16 @@
   <section class="card" id="outlook">
     <h2><span>結論</span>次の利上げ・利下げはいつか</h2>
     <div class="verdict" id="olVerdict" style="margin:10px 0 14px;--c:#d95926"><h1 style="font-size:19px">読み込み中…</h1></div>
+    <h3>結論までの道筋（4つの問い）</h3>
     <ol class="olsteps" id="olSteps"></ol>
+    <h3>これからの政策金利・物価・失業率（予想）</h3>
     <div class="chart" id="olChart" style="height:360px;margin-top:10px"></div>
     <p class="small" id="olChartNote"></p>
+    <h3>年末ごとの予想</h3>
     <div id="olYear"></div>
-    <p class="small" id="olAlt" style="margin-top:8px"></p>
-    <div style="margin-top:14px"><div class="small" style="margin-bottom:4px">もう一つの見方：転換の近さの計器（下の「確かめ」で詳しく）</div>
+    <h3>利上げの回数が違った場合</h3>
+    <p class="small" id="olAlt"></p>
+    <div><h3>FRBのスタンス<span class="small" style="font-weight:400">　いまの姿勢と、逆に向かう兆し（下の「確かめ」で詳しく）</span></h3>
     <div class="verdict na" id="verdict" style="margin-bottom:0"><h1>読み込み中…</h1></div></div>
     <details class="tbl"><summary>計算の決まりごと</summary><ul class="plain" id="olNotes" style="margin-top:8px"></ul></details>
   </section>
@@ -97,6 +101,7 @@
   <section class="card">
     <h2><span>根拠①</span>いまの位置：物価と雇用は目標からどれだけ離れているか</h2>
     <p class="lead" id="pathLead"></p>
+    <h3>物価と失業率の道筋（2021年〜）</h3>
     <div class="chart" id="pathChart" style="height:440px"></div>
     <p class="small">十字の交点が目標（コアPCE 2%・失業率＝自然失業率）。2021年以降を3か月ごとに結んでいます。各点は、その月に公表済みだった期間の値（コアPCEは2か月前、失業率は前月までの3か月平均）です。</p>
     <details class="tbl"><summary>表で見る</summary><div class="scroll" id="pathTable"></div></details>
@@ -105,15 +110,17 @@
   <section class="card">
     <h2><span>根拠②</span>いまの動き：この6か月でどちらへ動いたか</h2>
     <p class="lead" id="vecLead"></p>
+    <h3>この6か月の変化</h3>
     <div class="tiles" id="vecTiles"></div>
     <h3>目安の金利の6か月変化（直近24か月）</h3>
     <div class="chart" id="vecChart" style="height:220px"></div>
-    <p class="small">目安の金利は、物価と失業率から機械的に出す金利（テイラー則）です。プラスは利上げ側、マイナスは利下げ側への動き。点線（±0.25%）を超えると、計器が点灯する強さです。</p>
+    <p class="small">目安の金利は、物価と失業率から機械的に出す金利（テイラー則）です。プラスは利上げ側、マイナスは利下げ側への動き。点線（±0.25%）を超えると、兆しとして数えます。</p>
   </section>
 
   <section class="card">
     <h2><span>根拠③</span>FRBの姿勢と見通し：結論より早いか遅いか</h2>
     <p class="lead" id="sepLead"></p>
+    <h3>FRBの見通し（年末ごとの中央値）</h3>
     <div class="scroll" id="sepTable"></div>
     <h3>最新の実績と、当局の見込みとの距離</h3>
     <div class="scroll" id="distTable"></div>
@@ -122,14 +129,17 @@
   </section>
 
   <section class="card">
-    <h2><span>確かめ</span>転換の近さ：3つの計器と過去の成績</h2>
+    <h2><span>確かめ</span>転換の近さ：3つの兆しと過去の当たり方</h2>
     <p class="lead" id="gaugeLead"></p>
+    <h3>3つの兆し</h3>
     <div id="gauges"></div>
-    <p class="small" id="sahm" style="margin-top:10px"></p>
+    <h3>景気後退の確認（サーム則）</h3>
+    <p class="small" id="sahm"></p>
     <h3>過去の成績</h3>
     <p class="lead" id="btLead"></p>
     <div class="scroll" id="btTable"></div>
-    <div class="scroll" id="leadTable" style="margin-top:12px"></div>
+    <h3>転換のどれだけ前に兆しが出ていたか</h3>
+    <div class="scroll" id="leadTable"></div>
     <h3>分からないこと</h3>
     <ul class="plain" id="limits"></ul>
   </section>
@@ -162,9 +172,9 @@
     <summary>この画面について</summary>
     <dl>
       <dt>問い</dt><dd>次の利上げ・利下げはいつか。FRB の姿勢はそろそろ逆向きに変わりそうか。</dd>
-      <dt>考え方</dt><dd>FRB には物価の安定（2%）と雇用の最大化という2つの目標があります。物価と失業率がどちらへ動いているか、市場が何を予想しているか、当局自身が何を見込んでいるかの3つを計器にして、いまの姿勢と逆向きを指すものが何本あるかを数えます。</dd>
-      <dt>読み方</dt><dd>点灯0本は「現状維持」、1本は「兆し」、2本以上は「転換が近い」。色は、緑＝いまの姿勢が続きそう、黄＝兆しがある、赤＝転換に備える、灰＝判定しない。株価に良い・悪いという意味ではありません。</dd>
-      <dt>分からないこと</dt><dd>転換の日付は分かりません。点灯してから実際に動くまでの長さは、過去に数か月から3年とばらつきました。当たり外れの成績は「確かめ」に載せています。</dd>
+      <dt>考え方</dt><dd>FRB には物価の安定（2%）と雇用の最大化という2つの目標があります。物価と失業率がどちらへ動いているか、市場が何を予想しているか、当局自身が何を見込んでいるかの3つを見て、いまの姿勢と逆向きの兆しがいくつ出ているかを数えます。</dd>
+      <dt>読み方</dt><dd>兆しが0なら「現状維持」、1つなら「兆しあり」、2つ以上なら「転換が近い」。色は、緑＝いまの姿勢が続きそう、黄＝兆しがある、赤＝転換に備える、灰＝判定しない。株価に良い・悪いという意味ではありません。</dd>
+      <dt>分からないこと</dt><dd>転換の日付は分かりません。兆しが出てから実際に動くまでの長さは、過去に数か月から3年とばらつきました。当たり外れの成績は「確かめ」に載せています。</dd>
     </dl>
   </details>
 </div>
@@ -186,9 +196,9 @@
   const C = {txt: '#e8edf5', mut: '#94a3b8', line: '#1f2a44', sur: '#111520', s1: '#3987e5', s2: '#d95926', s3: '#199e70'};
   const FONT = "'DM Sans','Noto Sans JP',sans-serif";
   const STAGE = {
-    hold: {cls: 'good', name: '現状維持', say: (a, b) => `${a}姿勢が続きそう。${b}への転換を示す計器は点いていない`},
-    sign: {cls: 'mid', name: '兆し', say: (a, b) => `${a}姿勢のまま、${b}への転換の兆しが1つ出ている`},
-    near: {cls: 'bad', name: '転換が近い', say: (a, b) => `${b}への転換が近いことを、複数の計器が示している`},
+    hold: {cls: 'good', name: '現状維持', say: (a, b) => `${a}の姿勢が続きそう。${b}に向かう兆しは、まだ1つも出ていない`},
+    sign: {cls: 'mid', name: '兆しあり', say: (a, b) => `${a}の姿勢のままだが、${b}に向かう兆しが1つ出ている`},
+    near: {cls: 'bad', name: '転換が近い', say: (a, b) => `${b}に向かう兆しが2つ以上出ていて、転換が近い`},
     unknown: {cls: 'na', name: '判定しない', say: () => '材料が欠けているため、転換の近さを判定しない'}
   };
   const GAUGE = {
@@ -221,9 +231,9 @@
     const el = $('verdict');
     el.className = 'verdict ' + s.cls;
     el.innerHTML = `<h1>${s.say(a, b)}</h1><p>${esc(d.metrics.words.text)}。</p>
-      <div class="chips"><span class="chip">いまの姿勢<b>${a}</b>（${ym(d.stance.since)}から）</span>
+      <div class="chips"><span class="chip">FRBの姿勢<b>${a}</b>（${ym(d.stance.since)}から）</span>
       <span class="chip">政策金利<b>${num(d.policy.lower)}〜${num(d.policy.upper)}%</b></span>
-      <span class="chip">${b}への転換<b>${s.name}</b>（点灯 ${d.lit_count}/3）</span>
+      <span class="chip">${b}への転換<b>${s.name}</b>（兆し ${d.lit_count}/3）</span>
       <span class="chip">次のFOMC<b>${next ? ymd(next) : '不明'}</b></span></div>` +
       (d.sahm.lit ? `<p style="margin-top:10px">${pill('bad', '確定に近い')} 失業率が直近の最低から ${num(d.sahm.value)}% 上がり、サーム則の目安（${num(d.sahm.threshold, 1)}%）を超えています。</p>` : '');
   }
@@ -352,14 +362,14 @@
 
   function renderGauges(d) {
     const b = way(d.stance.next_dir), dir = d.stance.next_dir;
-    $('gaugeLead').textContent = `${b}への転換を指す計器は ${d.lit_count}本。色のついた範囲に入ると点灯します。`;
+    $('gaugeLead').textContent = `${b}に向かう兆しは、3つのうち ${d.lit_count}つ出ています。値が色の付いた範囲に入ると「出ている」と数えます。`;
     $('gauges').innerHTML = Object.entries(GAUGE).map(([k, g]) => {
       const x = d.gauges[k], R = Math.max(g.range, has(x.value) ? Math.abs(x.value) * 1.1 : 0), pos = v => 50 + 50 * Math.max(-1, Math.min(1, v / R));
       const z = dir > 0 ? `left:${pos(x.threshold)}%;right:0` : `left:0;width:${pos(-x.threshold)}%`;
-      const st = x.lit === null ? pill('na', '判定しない') : x.lit ? pill('mid', '点灯') : pill('good', '消灯');
+      const st = x.lit === null ? pill('na', '判定しない') : x.lit ? pill('mid', '兆しあり') : pill('good', '兆しなし');
       return `<div class="gauge"><div class="top"><span><b>${g.name}</b> <span class="small">${g.desc}</span></span><span>${sgn(x.value)}%　${st}</span></div>
         <div class="track"><div class="zone" style="${z}"></div><div class="zero" style="left:50%"></div>${has(x.value) ? `<div class="mark" style="left:${pos(x.value)}%"></div>` : ''}</div>
-        <div class="ends"><span>← 利下げ側</span><span>点灯は ${sgn(dir * x.threshold, 3).replace(/0$/, '')}% を${dir > 0 ? '超えたとき' : '下回ったとき'}</span><span>利上げ側 →</span></div></div>`;
+        <div class="ends"><span>← 利下げ側</span><span>兆しの境目 ${sgn(dir * x.threshold, 3).replace(/0$/, '')}% を${dir > 0 ? '超えたとき' : '下回ったとき'}</span><span>利上げ側 →</span></div></div>`;
     }).join('');
     const s = d.sahm, md = d.market_daily;
     $('sahm').textContent = (s.applies ? `サーム則（利下げ側の確認）は ${num(s.value)}%。${num(s.threshold, 1)}%以上になると「確定に近い」の印を付けます。` : 'サーム則は利下げ側の確認に使うもので、いまは対象外です。') +
@@ -368,18 +378,18 @@
 
   function renderBacktest(d) {
     const B = d.backtest, S = B.signals, r = k => has(S[k].rate) ? S[k].rate + '%' : '—';
-    $('btLead').textContent = `${ym(B.start)}〜${ym(B.end)}の ${S.base.months}か月で、逆向きの転換が12か月以内に来た割合は、何も見なければ ${r('base')}、「物価と雇用の動き」と「市場の予想」がそろって点灯した月では ${r('both')} でした。`;
-    $('btTable').innerHTML = table(['状態', '月数', '12か月以内に転換', '割合'], [['両方点灯', 'both'], ['片方だけ点灯', 'one'], ['どちらも消灯', 'none'], ['物価と雇用の動きが点灯', 'vector'], ['市場の予想が点灯', 'market'], ['サーム則 0.3%以上（利下げだけ）', 'sahm'], ['何も見ない場合', 'base']]
+    $('btLead').textContent = `${ym(B.start)}〜${ym(B.end)}の ${S.base.months}か月で、逆向きの転換が12か月以内に来た割合は、何も見なければ ${r('base')}、「物価と雇用の動き」と「市場の予想」がそろって兆しを示した月では ${r('both')} でした。`;
+    $('btTable').innerHTML = table(['状態', '月数', '12か月以内に転換', '割合'], [['両方に兆し', 'both'], ['片方だけに兆し', 'one'], ['どちらも兆しなし', 'none'], ['物価と雇用の動きに兆し', 'vector'], ['市場の予想に兆し', 'market'], ['サーム則 0.3%以上（利下げだけ）', 'sahm'], ['何も見ない場合', 'base']]
       .map(([n, k]) => [n, S[k].months, S[k].hits, r(k)]));
     const A = B.lead_3_6, Z = B.lead_1_3, row = (n, k) => [n, ...['vector', 'market', 'both'].flatMap(g => [`${A[k][g]}/${A[k].turns}`, `${Z[k][g]}/${Z[k].turns}`])];
-    $('leadTable').innerHTML = table(['転換の前に点いていた回数', '動き 3〜6か月前', '1〜3か月前', '市場 3〜6か月前', '1〜3か月前', '両方 3〜6か月前', '1〜3か月前'],
+    $('leadTable').innerHTML = table(['転換の前に兆しが出ていた回数', '動き 3〜6か月前', '1〜3か月前', '市場 3〜6か月前', '1〜3か月前', '両方 3〜6か月前', '1〜3か月前'],
       [row('利上げへの転換', 'hike'), row('利下げへの転換', 'cut'), row('合計', 'all')]);
     const c = A.cut, c1 = Z.cut, h = A.hike;
     $('limits').innerHTML = [
-      `転換は ${A.all.turns}回しかなく、同じ転換の前の月を何度も数えています。点灯の境目も同じ期間を見て決めたので、これからの当たり方は上の割合より低いと考えてください。`,
-      '設計のときの試算では、両方点灯が47%、何も見ない場合が29%でした。この画面の計算とは一致せず、原因は確かめきれていません。どちらでも「点灯すると転換が増えるが、外れも多い」という結論は同じです。',
-      `利下げは早くは分かりません。3〜6か月前に点いていたのは、動きが ${c.vector}/${c.turns}回、市場が ${c.market}/${c.turns}回。1〜3か月前でも市場の ${c1.market}/${c1.turns}回が頼りで、市場が外せば一緒に外れます。利上げは、動きが ${h.vector}/${h.turns}回で先に点いていました。`,
-      '「当局の見通し」の計器は検証に入っていません。過去の会合の見通しが手元に無いためです。この計器を含む2本の点灯には、上の割合は当てはまりません。',
+      `転換は ${A.all.turns}回しかなく、同じ転換の前の月を何度も数えています。兆しと数える境目も同じ期間を見て決めたので、これからの当たり方は上の割合より低いと考えてください。`,
+      '設計のときの試算では、両方に兆しが出た月で47%、何も見ない場合が29%でした。この画面の計算とは一致せず、原因は確かめきれていません。どちらでも「兆しが出ると転換が増えるが、外れも多い」という結論は同じです。',
+      `利下げは早くは分かりません。3〜6か月前に兆しが出ていたのは、動きが ${c.vector}/${c.turns}回、市場が ${c.market}/${c.turns}回。1〜3か月前でも市場の ${c1.market}/${c1.turns}回が頼りで、市場が外せば一緒に外れます。利上げは、動きが ${h.vector}/${h.turns}回で先に兆しが出ていました。`,
+      '「当局の見通し」は検証に入っていません。過去の会合の見通しが手元に無いためです。これを含めて兆しが2つ出た場合には、上の割合は当てはまりません。',
       '値は改定後のデータで、当時の速報値ではありません。速報値で数えれば成績は下がるはずです。'
     ].map(x => `<li>${x}</li>`).join('');
   }
@@ -415,7 +425,7 @@
       ['3', '利下げはいつできるか', `過去の利下げは、「政策金利−物価」が2%以上で、物価が下がっている時に始まった（条件がそろってから0〜14か月後）。`,
         `金利を ${OLP(s.peak_upper, 2)} に据え置いたまま物価が ${OLP(PC(cm), 2)} まで下がると差が2%に届く → <b>${cm ? OLJ(cm) + 'ごろ条件がそろう' : '2029年末までそろわない'}</b>。`],
       ['4', 'その前に景気が崩れないか', `失業率が4.4%を超えると、物価が下がる前に景気後退型の利下げになる恐れ。失業率は自然な水準（${OLP(inp.natural)}）へ戻る過去の平均の速さと、利上げの効き目で見込む。`,
-        `いま ${OLP(inp.unemployment.value)} → ${cm ? OLJ(cm) + 'に ' + OLP(s.series.unemp[ri(cm)], 2) : ''}、${last.year}年末に ${OLP(last.unemp, 2)}。4.4%に近づくのは利下げの条件（3）がそろった後で、注意の合図も${lit ? lit + 'つ点灯' : '点いていない'} → <b>物価が下がるのを待ってからの利下げ（予防型）になる見込み</b>。`]
+        `いま ${OLP(inp.unemployment.value)} → ${cm ? OLJ(cm) + 'に ' + OLP(s.series.unemp[ri(cm)], 2) : ''}、${last.year}年末に ${OLP(last.unemp, 2)}。4.4%に近づくのは利下げの条件（3）がそろった後で、景気後退の兆しも${lit ? lit + 'つ出ている' : '出ていない'} → <b>物価が下がるのを待ってからの利下げ（予防型）になる見込み</b>。`]
     ];
     $('olSteps').innerHTML = steps.map(([n, q, why, now]) => `<li><div class="q"><span class="n">${n}</span>${q}</div><div class="why">決まり：${why}</div><div class="now">${now}</div></li>`).join('');
     $('olYear').innerHTML = '<table class="tight" style="width:100%;margin-top:6px"><thead><tr><th style="text-align:left">年末</th><th>政策金利（上限）</th><th>物価（コアPCE）</th><th>失業率</th></tr></thead><tbody>' +
