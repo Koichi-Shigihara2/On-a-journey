@@ -297,6 +297,18 @@ _TANUKI.update(
         # 検出式は「平均の写し」（reader の get_fcf_5yr_avg が戻る・別の所で fcf_avg を mean で作る）だけ
         {"id": "fcf_fallback", "name": "FCFの平均の取り方（採用した系列の平均）",
          "patterns": [r"def\s+_?get_fcf_5yr_avg\s*\(", r"\bfcf_avg\s*=\s*float\(\s*mean\("]},
+        # 2026-12-16 [[GROWTH-PREMIUM-REVERSE-DCF-UNIFY-1]]: 「今の株価が織り込む成長率」の逆算は common/reverse_growth.py::solve の1か所
+        # （理論株価と同じ式・割引率 Rm）。割り引きの無い1段の逆算（必要FCF5＝EV×(Rm−g)/(1+g)、必要成長＝(必要FCF5/基準FCF)^(1/5)−1）は
+        # pipeline.py の _calc_required_growth・report.txt のインライン・stock.html の乖離分析の3か所にあり、検出されていなかった
+        # （登録した規則が無く、関数名・変数名が揃わず、定義でないインラインの式だった）。検出式は「その式の形」と「定義」:
+        #   「必要FCF・implied・term を基準FCFで割って 1/5 乗して 1 を引く」形（Python・JS）と、_calc_required_growth の定義と、正しい逆算の定義
+        # 他の5年の成長率（rev_cagr_5yr など、実績の年平均）は「必要FCF・implied・term」を割る形ではないので数えない
+        {"id": "implied_growth", "name": "今の株価が織り込む成長率の逆算（理論株価と同じ式で解く。割り引きのない1段の式を別に持たない）",
+         "patterns": [r"def\s+_?calc_required_growth\s*\(",
+                      r"(?i)(?:term|required|implied)\w*\s*/\s*\w+\s*\)\s*\*\*\s*(?:\(\s*1\s*/\s*5\s*\)|0\.2)\s*-\s*1",
+                      r"Math\.pow\(\s*\w*(?i:term|required|implied)\w*\s*/",
+                      r"^def\s+solve\s*\("],
+         "context": r"reverse_g|_calc_required_growth|required_fcf|_fcfTerm|_gap_term"},
         # [[EPS-SHARES-BASIS-MISMATCH-1]]（2026-10-29）: 期間の利益を割るEPSの分母は期間の加重平均の株式数
         # （EPS ANALYZERのdiluted_shares）。最大EPSはEPS ANALYZERのttm.jsonの同じ期末のTTMの値を読む。
         # 1株あたりの理論株価・時価総額は今の完全希薄化後の株式数（components.diluted_shares）

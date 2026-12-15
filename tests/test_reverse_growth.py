@@ -108,3 +108,40 @@ def test_calculate_pt_b_c_use_same_formula_and_do_not_move_main(monkeypatch):
     assert nocons["intrinsic_value_per_share"] == base["intrinsic_value_per_share"]
     assert nocons["reverse_growth"]["reverse_g"] == r["reverse_g"]                  # (a) は変わらない
     assert nocons["reverse_growth"]["fcf_multiple"]["status"] == rg.UNSOLVED
+
+
+# ── GROWTH-PREMIUM-REVERSE-DCF-UNIFY-1（2026-12-16）: CHECK-INV-3 の規則 implied_growth ────────────────
+def _implied_rule():
+    import inventory_layers as il  # type: ignore[import]  scripts/inventory
+    return next(r for r in il.LAYERS["tanuki"]["RULES"] if r["id"] == "implied_growth")
+
+
+def _scripts_inventory_on_path():
+    d = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "scripts", "inventory")
+    if d not in sys.path:
+        sys.path.insert(0, d)
+
+
+def test_implied_growth_rule_detects_the_four_old_shapes():
+    """今回まとめた4つの形（定義・Python のインライン2つ・JS のインライン）を、検出式が拾う。実績の5年 CAGR は拾わない"""
+    import re
+    _scripts_inventory_on_path()
+    rule = _implied_rule()
+    hit = lambda line: any(re.search(p, line) for p in rule["patterns"])
+    assert hit("    def _calc_required_growth(valuation: dict, tv_g: float = 0.03,")
+    assert hit("        return (required_fcf5 / fcf_base) ** 0.2 - 1")
+    assert hit("                _gap_rg   = (_gap_term / _gap_fcf) ** (1 / 5) - 1 if _gap_fcf > 0 else None")
+    assert hit("        const _reqGr = _fcfCur > 0 && _fcfTerm > 0 ? (Math.pow(_fcfTerm / _fcfCur, 1/5) - 1) * 100 : null;")
+    assert hit("def solve(iv_at, price, lo=G_LO):")           # 正しい逆算の定義（残す1か所）
+    assert not hit("    rev_cagr_5yr = (rev_end / rev_start) ** (1 / 5) - 1")   # 実績の年平均成長は別の量
+
+
+def test_implied_growth_has_one_site_in_saved_inventory():
+    """保存した一覧で、逆DCFの規則に当たるファイルは common/reverse_growth.py の1つだけ（二重が戻ったら CHECK-INV-3 が NG にする）"""
+    import json
+    path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                        "docs", "architecture", "output_inventory", "tanuki_layer.json")
+    with open(path, encoding="utf-8") as f:
+        rules = {r["id"]: r for r in json.load(f)["rules"]}
+    assert rules["implied_growth"]["files"] == ["common/reverse_growth.py"]
+    assert not rules["implied_growth"]["duplicated"]

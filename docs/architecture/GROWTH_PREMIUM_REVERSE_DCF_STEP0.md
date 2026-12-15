@@ -96,3 +96,32 @@
 2. 表示の写し2か所（report.txt・stock.html の乖離分析）を先に reverse_g に置き換えてよいか（表示だけ）。
 3. `consensus_growth_clamped`（+1 の WARN）を、stock.html が読む形で直すか、キーを消すか。
 4. 検出式（`implied_growth`）を足すのは、実装のときでよいか。
+
+## 決定（2026-12-15、チャット側）
+1. **案1**（GROWTH_PREMIUM の判定を廃止。入り口に入った銘柄は TRIM）。BACKLOG の「reverse_g と phase1_growth の比較」の案は案1に統合する。
+2. 表示の写し2か所（report.txt の Valuation_Gap_Analysis・stock.html の乖離分析）は `reverse_g` を読む形に置き換える。
+3. `consensus_growth_clamped` は stock.html が読み、切ったときだけ (b)(c) に注記を出す。
+4. 検出式 `implied_growth` を CHECK-INV-3 に登録する（実装と同時）。
+
+## 実装（2026-12-16、ブランチ `growth-premium-retire-1`。kaihatsu には merge していない）
+- **判定**: `pipeline.py` の DCF-2 と `_calc_required_growth`・report.txt のインラインの式（Implied_FCF_2030・5年の必要成長率）・`GROWTH_PREMIUM` のコメント文・report の説明2行・`growth_sanity` の事前の差し込みを削除。入り口（funda≧50・upside<−30・stage≧3）は TRIM。`Classification.GROWTH_PREMIUM` とラベル・CSS は過去の記録のために残した。`tests/test_pipeline_logic.py::TestGrowthPremiumRetired` が、以前の条件を満たす入力を振っても GROWTH_PREMIUM が出ないこと・`_calc_required_growth` が無いことを固定する。
+- **表示**: report.txt の Valuation_Gap_Analysis は `Implied_Growth`（reverse_g。解けない理由つき）。stock.html の乖離分析は `upside_context.reverse_g` を読み、「株価を正当化するFCF（5年後）」「必要成長率（5年）」「市場は現在の Nx のFCF」の行と算出式の注記を消した。stock.html の「織り込む成長」は `#expectations-3q` の①と `#gap-implied-growth` の2か所に出るが**同じ値（同じキー `upside_context.reverse_g`）**（Playwright で HWM が両方 +57.1%、旧「必要成長率（5年）」は全銘柄で消えた）。
+- **clamped**: `common/reverse_growth.py::context` が `consensus_growth_clamped` を `upside_context` に載せ、stock.html が読む。切った銘柄（NVDA 71.7%→60.0%・MRVL 80.1%→60.0%）だけに「※ ②③ は…切った…で計算」の注記が出て、切らない銘柄（INTU）には出ない。rcc の WARN-INV-6 の +1 は消えた。
+- **検出式**: `scripts/inventory/inventory_layers.py` の `implied_growth`（定義 `_calc_required_growth`・「必要FCF/implied/term ÷ 基準FCF を 1/5 乗して 1 を引く」形〈Python・JS〉・正しい逆算の `def solve`）。変更前の木では 3ファイル（reverse_growth.py・pipeline.py・stock.html）で **NG-INV-3 新規**、変更後は **common/reverse_growth.py の1か所**で NG 0（`tests/test_reverse_growth.py` が4つの形を拾うこと・保存した一覧で1か所のことを固定）。
+
+### 過去の記録を読む画面・文面の表（grep、2026-12-16）
+| 読み手 | 場所 | 読み方 | 壊れないか |
+|---|---|---|---|
+| TANUKI SCORE（一覧） | `tanuki_score/index.html` 270・563・694 | `STATUS` の表（ラベル・色・説明）・`cats` の入れ物・`catCard('GROWTH_PREMIUM')` | 値を残したので描画は同じ。今の判定には出ないので GROWTH_PREMIUM のカードは空になる。説明文に「（2026-12-16 に廃止。過去の記録の表示のみ）」を足した |
+| TANUKI SCORE（90日実績） | 同 785・814 | `SCORE_TYPES` に GROWTH_PREMIUM を残す（`score_history.json` の過去の行を数える） | 過去の行は書き換えない。ALAB・SITM・JNJ・S の行は引き続き数える |
+| TANUKI SCORE（timeline・history の色） | 同 914・1277・1414 | 判定名→色の表 | 過去の行の色の表に残る |
+| TANUKI VALUATION 個別 | `stock.html` 76-81・1040-1046 | 判定名→アイコン・ラベル、`.tag.cls-GROWTH_PREMIUM` | 同じ。今の判定には出ない |
+| Discord（`score_watcher.py`） | 129・155-161 | `tanuki_score` の文字列の前後比較（判定名の表なし） | S が「GROWTH_PREMIUM → **TRIM**」と出る。scope に入っているので 🛠「計算方法の分」に出る |
+| `score_verifier.py`・`system_health.py`（B）・`fear_regime.py`・macro-pulse | `score_history.json` を読む | 日付・funda・リターンだけ。判定名で分岐しない | 影響なし |
+| `contracts.py`・テスト | `Classification` の7値 | 値を残した | `test_contracts.py`・`test_report_consistency_check.py` はそのまま通る |
+
+### 前後比較（`tools/sim`、全101銘柄）と scope
+- **理論株価の変化 0・判定の変化 1（S: GROWTH_PREMIUM→TRIM、乖離率 −30.50 のまま、funda・timing・IV は不変）**。保有銘柄11は全部 0。
+- scope は `sim.py scope … --write` で作った（`config/method_change.json` の `GROWTH-PREMIUM-REVERSE-DCF-UNIFY-1`、S の `tanuki_score`・`score_comment`）。**scope の外の変化は 0**: `latest.json` の全キーを前後で比べて、差は S の2キーと、全銘柄の `upside_context.consensus_growth_clamped`（新しいキーの追加だけ。既存のキーの値は同じ）だけ。
+- 削除（コード・画面。コメントを含む）: `pipeline.py` −85・+21、`stock.html` −19・+10（`_calc_required_growth` 37行・DCF-2 の分岐・report のインライン・JS の5年の逆算）。テストは GROWTH_PREMIUM の古い3件を新しい4件に差し替え。
+

@@ -1122,9 +1122,10 @@ function render(d) {
           今の株価は、他を今の姿に固定すると、次のどれかを織り込んでいます:
           <ul style="margin:4px 0 0 18px;padding:0">
             <li>① 毎年 ${d.upside_context.reverse_g != null ? `<span style="font-family:var(--mono)">${d.upside_context.reverse_g >= 0 ? '+' : ''}${(d.upside_context.reverse_g * 100).toFixed(1)}%</span> の成長` : `<span style="color:var(--text-dim,#94a3b8)">空欄（${d.upside_context.reason || '解けていない'}）</span>`}</li>
-            <li>② 利益（FCF）の水準が今の ${d.upside_context.fcf_multiple && d.upside_context.fcf_multiple.value != null ? `<span style="font-family:var(--mono)">${d.upside_context.fcf_multiple.value.toFixed(2)} 倍</span>` : `<span style="color:var(--text-dim,#94a3b8)">空欄（${(d.upside_context.fcf_multiple || {}).reason || '解けていない'}）</span>`}${d.upside_context.consensus_growth != null ? `<span style="font-size:11px;color:var(--text-dim,#94a3b8)">（成長はコンセンサスの売上 ${(d.upside_context.consensus_growth * 100).toFixed(1)}%${d.upside_context.consensus_growth_raw !== d.upside_context.consensus_growth ? '〈予想 ' + (d.upside_context.consensus_growth_raw * 100).toFixed(1) + '% を上限・下限で丸めた値〉' : ''}）</span>` : ''}</li>
+            <li>② 利益（FCF）の水準が今の ${d.upside_context.fcf_multiple && d.upside_context.fcf_multiple.value != null ? `<span style="font-family:var(--mono)">${d.upside_context.fcf_multiple.value.toFixed(2)} 倍</span>` : `<span style="color:var(--text-dim,#94a3b8)">空欄（${(d.upside_context.fcf_multiple || {}).reason || '解けていない'}）</span>`}${d.upside_context.consensus_growth != null ? `<span style="font-size:11px;color:var(--text-dim,#94a3b8)">（成長はコンセンサスの売上 ${(d.upside_context.consensus_growth * 100).toFixed(1)}%）</span>` : ''}</li>
             <li>③ コンセンサスの成長が ${d.upside_context.years_needed && d.upside_context.years_needed.value != null ? `<span style="font-family:var(--mono)">${d.upside_context.years_needed.value} 年</span>${d.upside_context.years_needed.value === 0 ? '<span style="font-size:11px;color:var(--text-dim,#94a3b8)">（高成長が無くても届く。今の FCF の水準と終端の成長だけで今の株価を説明できる）</span>' : ''}` : `<span style="color:var(--text-dim,#94a3b8)">空欄（${(d.upside_context.years_needed || {}).reason || '解けていない'}）</span>`}</li>
           </ul>
+          ${d.upside_context.consensus_growth_clamped && d.upside_context.consensus_growth_raw != null ? `<div id="expectations-clamp-note" style="font-size:11px;color:var(--text-dim,#94a3b8);margin-top:4px">※ ②③ は、コンセンサスの売上成長 ${(d.upside_context.consensus_growth_raw * 100).toFixed(1)}% を上限・下限（−20%〜60%）で切った ${(d.upside_context.consensus_growth * 100).toFixed(1)}% で計算しています。</div>` : ''}
         </div>
         <div style="font-size:11px;color:var(--text-dim,#94a3b8)">参考表示（理論株価・判定には入れていません）。メインの理論株価は割引率10%固定（βなし）、逆算は他の前提を今のままにした値です。</div>
       </div>` : ''}
@@ -1551,18 +1552,12 @@ function render(d) {
         const _baseIv = d.scenario_valuations?.base?.intrinsic_value_per_share || ivps;
         const _devPct = currentPrice > 0 && _baseIv > 0 ? (_baseIv - currentPrice) / currentPrice * 100 : null;
         if (_devPct === null || _devPct > -50) return '';
-        const _shares = dilutedShares;
-        const _nd = d.financial_health?.net_debt || 0;
+        // 織り込む成長率は、理論株価と同じ式で解いた reverse_g（latest.json の upside_context。「上昇余地の補足」の①と同じ値）を読む。
+        // 割り引きのない5年の逆算はここでは持たない（GROWTH-PREMIUM-REVERSE-DCF-UNIFY-1、2026-12-16）
         const _fcfCur = fcfBaseUsed;
-        const _rm = d.wacc?.market_return || 0.10;
-        const _tvG = terminalGrowth;
-        if (_shares <= 0 || _fcfCur <= 0 || _rm <= _tvG) return '';
-        const _ev = currentPrice * _shares + _nd;
-        const _fcfTerm = _ev * (_rm - _tvG) / (1 + _tvG);
-        const _reqGr = _fcfCur > 0 && _fcfTerm > 0 ? (Math.pow(_fcfTerm / _fcfCur, 1/5) - 1) * 100 : null;
-        const _mult = _fcfCur > 0 && _fcfTerm > 0 ? (_fcfTerm / _fcfCur).toFixed(1) : null;
+        const _rg = d.upside_context ? d.upside_context.reverse_g : null;
+        const _rgReason = d.upside_context ? d.upside_context.reason : null;
         const _fcfCurStr = _fcfCur >= 1e9 ? '$' + (_fcfCur/1e9).toFixed(2) + 'B' : '$' + (_fcfCur/1e6).toFixed(0) + 'M';
-        const _fcfTermStr = '$' + (_fcfTerm/1e9).toFixed(1) + 'B';
         const _baseIvStr = '$' + _baseIv.toFixed(0);
         const _priceStr = '$' + currentPrice.toFixed(0);
         const _growthPct = d.growth?.rate != null ? (d.growth.rate * 100).toFixed(1) + '%' : '—';
@@ -1576,17 +1571,13 @@ function render(d) {
         html += '</div>';
         html += '<div style="margin-top:12px;display:grid;gap:8px;font-family:var(--mono);font-size:12px">';
         html += '<div style="display:flex;justify-content:space-between"><span style="color:var(--mut)">乖離率</span><span style="color:var(--red);font-weight:700">' + _devPct.toFixed(0) + '%（市場が将来成長を先取り）</span></div>';
-        html += '<div style="display:flex;justify-content:space-between"><span style="color:var(--mut)">株価を正当化するFCF（5年後）</span><span style="color:var(--yellow)">' + _fcfTermStr + '</span></div>';
-        html += '<div style="display:flex;justify-content:space-between"><span style="color:var(--mut)">現在FCF（DCFベース）</span><span style="color:var(--txt)">' + _fcfCurStr + '</span></div>';
-        if (_reqGr !== null) {
-          html += '<div style="display:flex;justify-content:space-between"><span style="color:var(--mut)">必要成長率（5年）</span><span style="color:var(--orange);font-weight:700">' + _reqGr.toFixed(0) + '%/yr</span></div>';
+        if (_fcfCur > 0) {
+          html += '<div style="display:flex;justify-content:space-between"><span style="color:var(--mut)">現在FCF（DCFベース）</span><span style="color:var(--txt)">' + _fcfCurStr + '</span></div>';
         }
+        html += '<div id="gap-implied-growth" style="display:flex;justify-content:space-between"><span style="color:var(--mut)">織り込む成長（毎年・逆算）</span><span style="color:var(--orange);font-weight:700">' + (_rg != null ? (_rg >= 0 ? '+' : '') + (_rg * 100).toFixed(1) + '%/yr' : '空欄（' + (_rgReason || '解けていない') + '）') + '</span></div>';
         html += '<div style="display:flex;justify-content:space-between"><span style="color:var(--mut)">現在成長率設定（DCF BASE）</span><span style="color:var(--txt)">' + _growthPct + '</span></div>';
         html += '</div>';
-        if (_mult !== null) {
-          html += '<div style="margin-top:12px;padding:8px 12px;background:rgba(251,191,36,0.1);border-radius:6px;font-size:12px;color:var(--yellow)">市場は現在の <span style="font-family:var(--mono);font-weight:700">' + _mult + 'x</span> のFCFを5年後に期待している</div>';
-        }
-        html += '<div style="margin-top:8px;font-size:10px;color:var(--mut)">算出式: EV×(Rm−g_TV)/(1+g_TV)｜Rm=' + (_rm*100).toFixed(1) + '%｜g_TV=' + (_tvG*100).toFixed(1) + '%</div>';
+        html += '<div style="margin-top:8px;font-size:10px;color:var(--mut)">織り込む成長は、理論株価と同じ式（割引率 Rm）で、今の株価に合う phase1 の成長率（「上昇余地の補足」の①と同じ値）</div>';
         html += '</div>';
         return html;
       })()}

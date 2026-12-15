@@ -956,70 +956,52 @@ class TestHypecoreSubstageWatch:
 
 
 # ─────────────────────────────────────────────
-# 9b. GROWTH_PREMIUM 判定（DCF-2）
-#     逆DCF Required Growth が TTM 成長率を下回る場合に GROWTH_PREMIUM が返ることを検証
+# 9b. GROWTH_PREMIUM は廃止（GROWTH-PREMIUM-REVERSE-DCF-UNIFY-1、2026-12-16）
+#     入り口（funda>=50・upside<-30・stage>=3）に入った銘柄は TRIM。pipeline は GROWTH_PREMIUM を二度と出さない。
+#     Classification.GROWTH_PREMIUM は過去の記録（score_history 等）の表示のために残す
 # ─────────────────────────────────────────────
 
-class TestGrowthPremiumScore:
-    """_compute_tanuki_score の GROWTH_PREMIUM 判定を検証"""
-
-    def _make_pipe(self, tmp_path):
-        from pipeline import TanukiValuationPipeline  # type: ignore[import]
-        output_dir = tmp_path / "out" / "tanuki" / "data"
-        output_dir.mkdir(parents=True)
-        pipe = TanukiValuationPipeline(output_dir=str(output_dir), use_ai_validation=False)
-        pipe._eps_summary_cache = {}
-        return pipe
-
-    def _base_valuation(self, upside: float, ttm_growth: float, req_growth_factor: float = 0.5) -> dict:
-        """テスト用 valuation dict。req_growth が ttm_growth の req_growth_factor 倍になるよう設定"""
-        # price * shares = EV。fcf_base から逆算して required_growth = ttm_growth * factor になるよう調整
-        # required_fcf5 = EV*(wacc-tvg)/(1+tvg) = fcf_base * (1+req_g)^5
-        # EV = required_fcf5 / (wacc-tvg) * (1+tvg)
-        fcf_base = 1_000_000_000  # $1B
-        wacc, tvg = 0.10, 0.03
-        req_g = ttm_growth * req_growth_factor
-        required_fcf5 = fcf_base * (1 + req_g) ** 5
-        ev = required_fcf5 * (1 + tvg) / (wacc - tvg)
-        shares = 1_000_000_000  # 10億株
-        price = ev / shares
-        return {
-            "upside_percent": upside,
-            "components": {
-                "current_price": price,
-                "diluted_shares": shares,
-                "fcf_base_used": fcf_base,
-            },
-            "financial_health": {"net_debt": 0},
-            "wacc": {"value": wacc, "market_return": wacc},
+class TestGrowthPremiumRetired:
+    def _score(self, tmp_path, upside, stage, ttm_growth=0.80, price=100.0, shares=1_000_000_000, fcf=1_000_000_000):
+        pipe = _make_pipe(tmp_path)
+        pipe._eps_summary_cache = {"GPX": {"yoy_growth": 0.30}}
+        _write_stonks_json(tmp_path, {})
+        poc = tmp_path / "docs" / "value-monitor" / "hypecore" / "data"
+        poc.mkdir(parents=True, exist_ok=True)
+        (poc / "GPX_poc.json").write_text(json.dumps({"monthly": [{"rev_yoy": 30, "rule40_yoy_netmargin": 50, "stage": stage}]}), encoding="utf-8")
+        valuation = {
+            "upside_percent": upside, "intrinsic_value_per_share": 50.0,
+            "fcf_base": {"base_fcf": fcf}, "fcf_history": [],
+            "components": {"current_price": price, "diluted_shares": shares, "fcf_base_used": fcf},
+            "financial_health": {"net_debt": 0}, "wacc": {"value": 0.10, "market_return": 0.10},
             "growth_sanity": {"phase1_growth": ttm_growth},
         }
+        return pipe._compute_tanuki_score("GPX", valuation)
 
-    def test_growth_premium_when_required_growth_below_ttm(self, tmp_path):
-        """Required Growth < TTM 成長率 → GROWTH_PREMIUM"""
-        pipe = self._make_pipe(tmp_path)
-        # upside=-40%, stage=3, funda>=50 の状態でテストするため poc.json をモック不要
-        # _compute_tanuki_score を直接呼ぶかわりに _calc_required_growth をテスト
-        val = self._base_valuation(upside=-40.0, ttm_growth=0.80, req_growth_factor=0.5)
-        req = pipe._calc_required_growth(val)
-        assert req is not None
-        assert req < val["growth_sanity"]["phase1_growth"], \
-            "Required Growth が TTM を下回るはず（GROWTH_PREMIUM の条件）"
+    def test_entry_conditions_give_trim(self, tmp_path):
+        """funda>=50・upside<-30・stage>=3 → TRIM（以前は必要成長率が phase1 を下回ると GROWTH_PREMIUM だった）"""
+        r = self._score(tmp_path, upside=-40.0, stage=4)
+        assert r["funda_score"] >= 50 and r["score"] == "TRIM"
 
-    def test_trim_when_required_growth_exceeds_ttm(self, tmp_path):
-        """Required Growth > TTM 成長率 → TRIM（GROWTH_PREMIUM にならない）"""
-        pipe = self._make_pipe(tmp_path)
-        val = self._base_valuation(upside=-40.0, ttm_growth=0.20, req_growth_factor=2.0)
-        req = pipe._calc_required_growth(val)
-        assert req is not None
-        assert req > val["growth_sanity"]["phase1_growth"], \
-            "Required Growth が TTM を上回るはず（TRIM の条件）"
+    def test_never_growth_premium_over_old_condition_grid(self, tmp_path):
+        """以前の GROWTH_PREMIUM の条件（必要成長率 < phase1 の成長率）を満たす入力を振っても、GROWTH_PREMIUM は出ない"""
+        from common.sec_data.contracts import Classification
+        seen = set()
+        for i, (upside, stage, g, price) in enumerate(
+                [(-31.0, 3, 0.80, 5.0), (-60.0, 4, 0.50, 20.0), (-45.0, 3, 1.50, 1.0), (-35.0, 5, 0.38, 40.0), (-90.0, 4, 2.0, 0.5)]):
+            sub = tmp_path / f"c{i}"
+            sub.mkdir()
+            seen.add(self._score(sub, upside, stage, ttm_growth=g, price=price)["score"])
+        assert Classification.GROWTH_PREMIUM not in seen and seen == {"TRIM"}
 
-    def test_required_growth_returns_none_without_price(self, tmp_path):
-        """株価データ不足のとき None を返す"""
-        pipe = self._make_pipe(tmp_path)
-        val = {"components": {"current_price": 0}, "financial_health": {}, "wacc": {}, "growth_sanity": {}}
-        assert pipe._calc_required_growth(val) is None
+    def test_label_kept_for_past_records(self):
+        """過去の記録の表示のために値は残す"""
+        from common.sec_data.contracts import Classification
+        assert Classification.GROWTH_PREMIUM == "GROWTH_PREMIUM"
+
+    def test_required_growth_method_removed(self):
+        from pipeline import TanukiValuationPipeline  # type: ignore[import]
+        assert not hasattr(TanukiValuationPipeline, "_calc_required_growth")
 
 
 # ─────────────────────────────────────────────
@@ -1328,51 +1310,6 @@ class TestTerminalGrowthBySector:
     def test_damodaran_tv_g_table_has_utility_20_pct(self):
         """_DAMODARAN_TV_G テーブルに Power → 2.0% が含まれる"""
         assert _mc._DAMODARAN_TV_G.get("Power") == pytest.approx(0.020)
-
-    def test_calc_required_growth_uses_tv_g_parameter(self, tmp_path):
-        """_calc_required_growth は tv_g パラメータを正しく使用する"""
-        pipe = _make_pipe(tmp_path)
-        # 同じ valuation でも tv_g が違えば Required Growth が変わる
-        val = {
-            "components": {
-                "current_price": 100.0,
-                "diluted_shares": 1_000_000_000,
-                "fcf_base_used": 5_000_000_000,
-            },
-            "financial_health": {"net_debt": 0},
-            "wacc": {"value": 0.10, "market_return": 0.10},
-        }
-        req_30 = pipe._calc_required_growth(val, tv_g=0.030)
-        req_35 = pipe._calc_required_growth(val, tv_g=0.035)
-        assert req_30 is not None and req_35 is not None
-        # tv_g が高いほど分子(wacc - tv_g)が小さくなり required_fcf5 が小さくなる
-        # → 必要成長率は低下する
-        assert req_35 < req_30, "tv_g=3.5% のとき required_growth は tv_g=3.0% より低いはず"
-
-    def test_calc_required_growth_discount_rate_override(self, tmp_path):
-        """[[HYPECORE-EXPECTATION-FRAMEWORK-EPIC-1]]③流動性期待:
-        discount_rate_overrideを指定すると、valuation内のmarket_return
-        （Rm=10%固定）ではなく指定値が割引率として使われる。
-        既存呼び出し（override未指定）はmarket_returnを使う従来動作のまま。"""
-        pipe = _make_pipe(tmp_path)
-        val = {
-            "components": {
-                "current_price": 100.0,
-                "diluted_shares": 1_000_000_000,
-                "fcf_base_used": 5_000_000_000,
-            },
-            "financial_health": {"net_debt": 0},
-            "wacc": {"value": 0.10, "market_return": 0.10, "risk_free_rate": 0.043},
-        }
-        req_default = pipe._calc_required_growth(val, tv_g=0.030)
-        req_rf_override = pipe._calc_required_growth(val, tv_g=0.030, discount_rate_override=0.043)
-        assert req_default is not None and req_rf_override is not None
-        # overrideなし = market_return(10%)基準、overrideあり = 4.3%基準
-        # 割引率が低いほどrequired_fcf5が小さくなり必要成長率も下がる
-        assert req_rf_override < req_default
-        # overrideをNoneで明示しても従来通りmarket_returnが使われる（後方互換）
-        req_explicit_none = pipe._calc_required_growth(val, tv_g=0.030, discount_rate_override=None)
-        assert req_explicit_none == req_default
 
 
 # ─────────────────────────────────────────────────────────────────
