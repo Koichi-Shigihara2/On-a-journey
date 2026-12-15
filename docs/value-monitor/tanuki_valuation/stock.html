@@ -1118,6 +1118,14 @@ function render(d) {
         β込みWACCの上昇余地 <span style="font-family:var(--mono)">${d.upside_context.upside_percent_beta != null ? (d.upside_context.upside_percent_beta > 0 ? '+' : '') + d.upside_context.upside_percent_beta.toFixed(0) + '%' : '空欄'}</span>
         ／ 市場が織り込んだ成長率（逆算） ${d.upside_context.reverse_g != null ? `<span style="font-family:var(--mono)">${(d.upside_context.reverse_g * 100).toFixed(1)}%</span>
         <span style="font-size:12px;color:var(--text-dim,#94a3b8)">（TANUKIの成長率 ${(d.upside_context.tanuki_growth * 100).toFixed(1)}% との差 ${d.upside_context.gap_tanuki_pt > 0 ? '+' : ''}${d.upside_context.gap_tanuki_pt.toFixed(1)}pt${d.upside_context.gap_analyst_pt != null ? '／アナリストの売上予想 ' + (d.upside_context.analyst_revenue_growth * 100).toFixed(1) + '% との差 ' + (d.upside_context.gap_analyst_pt > 0 ? '+' : '') + d.upside_context.gap_analyst_pt.toFixed(1) + 'pt' : ''}）</span>` : `空欄（${d.upside_context.reason || '解けていない'}）`}
+        <div id="expectations-3q" style="margin-top:6px;font-size:12.5px">
+          今の株価は、他を今の姿に固定すると、次のどれかを織り込んでいます:
+          <ul style="margin:4px 0 0 18px;padding:0">
+            <li>① 毎年 ${d.upside_context.reverse_g != null ? `<span style="font-family:var(--mono)">${d.upside_context.reverse_g >= 0 ? '+' : ''}${(d.upside_context.reverse_g * 100).toFixed(1)}%</span> の成長` : `<span style="color:var(--text-dim,#94a3b8)">空欄（${d.upside_context.reason || '解けていない'}）</span>`}</li>
+            <li>② 利益（FCF）の水準が今の ${d.upside_context.fcf_multiple && d.upside_context.fcf_multiple.value != null ? `<span style="font-family:var(--mono)">${d.upside_context.fcf_multiple.value.toFixed(2)} 倍</span>` : `<span style="color:var(--text-dim,#94a3b8)">空欄（${(d.upside_context.fcf_multiple || {}).reason || '解けていない'}）</span>`}${d.upside_context.consensus_growth != null ? `<span style="font-size:11px;color:var(--text-dim,#94a3b8)">（成長はコンセンサスの売上 ${(d.upside_context.consensus_growth * 100).toFixed(1)}%${d.upside_context.consensus_growth_raw !== d.upside_context.consensus_growth ? '〈予想 ' + (d.upside_context.consensus_growth_raw * 100).toFixed(1) + '% を上限・下限で丸めた値〉' : ''}）</span>` : ''}</li>
+            <li>③ コンセンサスの成長が ${d.upside_context.years_needed && d.upside_context.years_needed.value != null ? `<span style="font-family:var(--mono)">${d.upside_context.years_needed.value} 年</span>${d.upside_context.years_needed.value === 0 ? '<span style="font-size:11px;color:var(--text-dim,#94a3b8)">（高成長が無くても届く。今の FCF の水準と終端の成長だけで今の株価を説明できる）</span>' : ''}` : `<span style="color:var(--text-dim,#94a3b8)">空欄（${(d.upside_context.years_needed || {}).reason || '解けていない'}）</span>`}</li>
+          </ul>
+        </div>
         <div style="font-size:11px;color:var(--text-dim,#94a3b8)">参考表示（理論株価・判定には入れていません）。メインの理論株価は割引率10%固定（βなし）、逆算は他の前提を今のままにした値です。</div>
       </div>` : ''}
       ${d.latest_period_missing && (d.latest_period_missing.fields || []).length ? `
@@ -2346,27 +2354,7 @@ function render(d) {
         '<div style="' + subStyle + '">メインとの差 $' + fmt(ivpsRf - ivps) + ' = リスクプレミアム全体</div>' +
         '</div>';
     }
-    // [[HYPECORE-EXPECTATION-FRAMEWORK-EPIC-1]]③流動性期待（2026-09-23）:
-    // 参考表示専用。主計算（メイン理論株価・funda_score・tanuki_score）
-    // には使用しない。Rm=10%基準の必要成長率とは別の割引率体系のため
-    // 単純比較不可（金利環境のみに起因する感応度の目安）。
-    const reqGRfBase = d.required_growth_rf_base;
-    const reqGRfLive = d.required_growth_rf_live;
-    const rfLiveVal = d.risk_free_rate_live;
-    if (reqGRfBase != null && reqGRfLive != null && rfLiveVal != null) {
-      const rfBaseValPct = ((d.wacc?.risk_free_rate ?? 0.043) * 100).toFixed(2);
-      const rfLiveValPct = (rfLiveVal * 100).toFixed(2);
-      const rfLiveDate = d.risk_free_rate_live_date ? '（^TNX ' + d.risk_free_rate_live_date + '）' : '';
-      const deltaPt = (reqGRfLive - reqGRfBase) * 100;
-      const deltaSign = deltaPt >= 0 ? '+' : '';
-      html +=
-        '<div style="' + boxStyle + '">' +
-        '<div style="' + lblStyle + '">金利感応度チェック（参考）</div>' +
-        '<div style="' + subStyle + '">10年国債利回り 基準' + rfBaseValPct + '% → 現在' + rfLiveValPct + '%' + rfLiveDate + '</div>' +
-        '<div style="' + valStyle + '">Rf基準必要成長率: ' + (reqGRfBase*100>=0?'+':'') + (reqGRfBase*100).toFixed(1) + '% → ' + (reqGRfLive*100>=0?'+':'') + (reqGRfLive*100).toFixed(1) + '%（' + deltaSign + deltaPt.toFixed(1) + 'pt）</div>' +
-        '<div style="' + subStyle + '">金利環境のみに起因し企業側の材料変化ではない。Rm=10%基準の主計算とは別の割引率体系のため単純比較不可</div>' +
-        '</div>';
-    }
+    // 「金利感応度チェック（参考）」は廃止（EXPECTATIONS-INVESTING-EPIC-1 ①。置き換えは上の「上昇余地の補足」の3行）
     rfBlock.innerHTML = html;
   }
 

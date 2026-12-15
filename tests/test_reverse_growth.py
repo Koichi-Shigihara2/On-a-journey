@@ -49,3 +49,62 @@ def test_reverse_growth_in_calculate_pt_matches_full_recompute(monkeypatch):
                         lambda *a, **k: dataclasses.replace(orig(*a, **k), rate=r["reverse_g"]))
     again = cc.KoichiValuationCalculator().calculate_pt(_minimal_financials())
     assert abs(again["intrinsic_value_per_share"] / price - 1.0) < 1e-3
+
+
+# ── EXPECTATIONS-INVESTING-EPIC-1 ①（2026-12-15）: (b) FCF の水準の倍率・(c) 年数 ────────────────
+def test_consensus_growth_clamps_and_blank():
+    est = lambda v: {"revenue_growth": {"+1y": v}}
+    assert rg.consensus_growth("X", est(0.30)) == {"raw": 0.30, "used": 0.30, "clamped": False, "reason": None}
+    assert rg.consensus_growth("X", est(1.032))["used"] == rg.CONSENSUS_G_MAX and rg.consensus_growth("X", est(1.032))["clamped"]
+    assert rg.consensus_growth("X", est(-0.5))["used"] == rg.CONSENSUS_G_MIN
+    no = rg.consensus_growth("X", {})
+    assert no["used"] is None and "取れない" in no["reason"]
+
+
+def test_solve_fcf_multiple_and_reasons():
+    iv = lambda m: 10.0 + 40.0 * m                      # 基準のFCFの倍率について単調増加（10 は正味現金など）
+    r = rg.solve_fcf_multiple(iv, 90.0, 1.0)
+    assert r["status"] == rg.OK and abs(r["value"] - 2.0) < 1e-6
+    assert "ゼロでも" in rg.solve_fcf_multiple(iv, 5.0, 1.0)["reason"]
+    assert "届かない" in rg.solve_fcf_multiple(iv, 1e9, 1.0)["reason"]
+    assert "0以下" in rg.solve_fcf_multiple(iv, 90.0, -1.0)["reason"]
+    assert rg.solve_fcf_multiple(iv, None, 1.0)["status"] == rg.UNSOLVED
+
+
+def test_solve_years_smallest_n_zero_and_unreachable():
+    iv = lambda n: 100.0 * 1.1 ** n
+    assert rg.solve_years(iv, 161.0)["value"] == 5       # 1.1^5=1.6105 以上になる最小の年数
+    assert rg.solve_years(iv, 50.0)["value"] == 0        # 成長なしでも足りる
+    r = rg.solve_years(iv, 1e9)
+    assert r["status"] == rg.UNSOLVED and r["value"] is None and "40年" in r["reason"]
+
+
+def test_solve_expectations_without_consensus_is_unsolved_with_reason():
+    out = rg.solve_expectations(lambda g, n, m: 1.0, 50.0, 10, 1.0, {"used": None, "raw": None, "reason": "コンセンサスの売上成長が取れない"})
+    for k in ("fcf_multiple", "years_needed"):
+        assert out[k]["status"] == rg.UNSOLVED and "取れない" in out[k]["reason"]
+
+
+def test_context_and_report_line_carry_b_c():
+    rev = {"status": rg.OK, "reverse_g": 0.1, "reason": None, "consensus_growth": 0.2, "consensus_growth_raw": 0.2,
+           "fcf_multiple": {"status": rg.OK, "value": 1.5, "reason": None}, "years_needed": {"status": rg.UNSOLVED, "value": None, "reason": "成長が40年続いても届かない"}}
+    c = rg.context(10.0, 0.15, None, rev)
+    assert c["fcf_multiple"]["value"] == 1.5 and c["years_needed"]["value"] is None
+    line = rg.report_line(c)
+    assert "1.50 倍" in line and "年数は空欄（成長が40年続いても届かない）" in line
+    assert rg.context(None, None, None, None)["fcf_multiple"]["status"] == rg.UNSOLVED   # 逆算していない
+
+
+def test_calculate_pt_b_c_use_same_formula_and_do_not_move_main(monkeypatch):
+    """(b)(c) は感度分析と同じ式。コンセンサスを差し替えても理論株価は動かず、(b) の倍率で株価と合う"""
+    import core_calculator as cc
+    from test_core_calculator_v0_note import _minimal_financials  # type: ignore[import]
+    monkeypatch.setattr(rg, "consensus_growth", lambda t, e=None: {"raw": 0.2, "used": 0.2, "clamped": False, "reason": None})
+    base = cc.KoichiValuationCalculator().calculate_pt(_minimal_financials())
+    r = base["reverse_growth"]
+    assert r["consensus_growth"] == 0.2
+    monkeypatch.setattr(rg, "consensus_growth", lambda t, e=None: {"raw": None, "used": None, "clamped": False, "reason": "コンセンサスの売上成長が取れない"})
+    nocons = cc.KoichiValuationCalculator().calculate_pt(_minimal_financials())
+    assert nocons["intrinsic_value_per_share"] == base["intrinsic_value_per_share"]
+    assert nocons["reverse_growth"]["reverse_g"] == r["reverse_g"]                  # (a) は変わらない
+    assert nocons["reverse_growth"]["fcf_multiple"]["status"] == rg.UNSOLVED

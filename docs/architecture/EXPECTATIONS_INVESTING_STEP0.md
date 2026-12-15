@@ -135,3 +135,12 @@ STONKS-DEFICIT-REALITY-EPIC-1 ③の設計（`STONKS_DEFICIT_REALITY_STEP0.md` �
 **決定（2026-12-12、チャット側）: 「金利感応度チェック」は `required_growth_rf`（base・live）と一緒に、①の新しい逆算で置き換える**（画面のカードと report の1行も①で作り替える）。以下は置き換えの示唆。
 
 **置き換えの示唆**: 読み手は画面1か所と report の1行だけなので、置き換えは小さい。ただし「金利が動くと必要な成長がどれだけ変わるか」を見たい意図（HYPECORE-EXPECTATION-FRAMEWORK-EPIC-1 ③）は、**新しい逆算（WACC・割り引き込み）で割引率を ±1pt 動かした差**として残せる（銘柄ごとに差が出る。例: 成長が長く続く銘柄ほど金利に敏感）。残すか消すかは、新しい逆算ができてから決める（決定3のとおり）。
+
+## 訂正（2026-12-15、チャット側）
+**§1-2・§7-2 の「割引率は WACC」は誤り**。メインの理論株価の割引率は **Rm（10% 固定、βなし）**で、逆算も同じ Rm を使う（§1-2 の「r は理論株価と同じ WACC」も同様）。また **(a) の逆算は `common/reverse_growth.py`（2026-11-25）として既に本番にある**（`upside_context.reverse_g`）。12-12 の STEP 0 は既存の実装を見落とした（CHAT_RULES 事例50）。§1-2 の分布・銘柄の表（WACC で解いた値）は、Rm で解いた現在の値に読み替える（置き場: `docs/architecture/EXPECTATIONS_INVESTING_STEP1_TABLE.md`）。
+
+**決定（2026-12-15）**:
+1. 逆算は `common/reverse_growth.py` の1か所。式は `core_calculator` の感度分析と同じ（`create_sensitivity_calc_func`・割引率 `_rm`）。新しい式は作らない。
+2. (a) `reverse_g` は既存のまま。(b) `fcf_multiple`＝成長率をコンセンサスの売上成長（attributes の `estimates` の +1y。上限 60%・下限 −20%）に置いたとき、基準の FCF を何倍にすれば株価と合うか。(c) `years_needed`＝同じ成長率で phase1 の年数を何年にすれば株価と合うか（0〜40 年。届かなければ None と理由）。コンセンサスが無い銘柄は (b)(c) を unsolved にして理由に「取れない」と書く（除外しない）。
+3. `required_growth_rf_base`・`required_growth_rf_live` の計算と、stock.html の「金利感応度チェック（参考）」のカード、report.txt の1行を消す。`risk_free_rate_live*` は残す（§8 の表）。`_calc_required_growth` 自体は GROWTH_PREMIUM の判定が使うので残す。
+4. stock.html の「上昇余地の補足」を (a)(b)(c) の3行に広げる。理論株価・判定・funda・stage・timing は変えない（method_change の scope は不要）。

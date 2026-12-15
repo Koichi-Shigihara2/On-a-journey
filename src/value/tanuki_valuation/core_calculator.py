@@ -688,20 +688,34 @@ class KoichiValuationCalculator:
         # 市場が織り込んだ成長率の逆算（[[TANUKI-UPSIDE-MAGNITUDE-INFLATED-1]] 6-2。参考の値で、理論株価・判定には入れない）。
         # 式は感度分析の中央セル（＝メインの理論株価）と同じ。成長率だけ二分法で動かす（common/reverse_growth.py）
         try:
-            from common.reverse_growth import solve as _solve_reverse_growth, UNSOLVED as _RG_UNSOLVED
-            if dcf_type == "three_stage" and maturity_profile and maturity_profile.get("phase1", {}).get("growth") is not None:
+            from common.reverse_growth import (solve as _solve_reverse_growth, UNSOLVED as _RG_UNSOLVED,
+                                               consensus_growth as _consensus_growth,
+                                               solve_expectations as _solve_expectations)
+
+            def _iv_at(_g: float, _years: int = _sensitivity_base_years, _fcf_mult: float = 1.0) -> float:
+                # 感度分析の中央セルと同じ式（create_sensitivity_calc_func・割引率 _rm）。成長率・年数・FCFの倍率だけ動かす
+                return create_sensitivity_calc_func(
+                    base_fcf=base_fcf * _fcf_mult, high_growth_rate=_g, diluted_shares=diluted_shares,
+                    rpo_pv=rpo_pv + growth_option_pv, alpha=0.0, terminal_growth=terminal_growth,
+                    net_cash_per_share=bs_adjustment.net_cash_per_share,
+                    phase2_growth=_phase2_growth, phase2_years=_phase2_years,
+                    tapering_g_end=tapering_g_end if dcf_type in ("tapering", "two_stage") else None,
+                )(_rm, _years)
+
+            _growth_fixed = bool(dcf_type == "three_stage" and maturity_profile
+                                 and maturity_profile.get("phase1", {}).get("growth") is not None)
+            if _growth_fixed:
                 reverse_growth = {"status": _RG_UNSOLVED, "reverse_g": None,
                                   "reason": "成長率が理論株価に効かない設定（phase1の成長率が固定）"}
             else:
-                def _iv_at_growth(_g: float) -> float:
-                    return create_sensitivity_calc_func(
-                        base_fcf=base_fcf, high_growth_rate=_g, diluted_shares=diluted_shares,
-                        rpo_pv=rpo_pv + growth_option_pv, alpha=0.0, terminal_growth=terminal_growth,
-                        net_cash_per_share=bs_adjustment.net_cash_per_share,
-                        phase2_growth=_phase2_growth, phase2_years=_phase2_years,
-                        tapering_g_end=tapering_g_end if dcf_type in ("tapering", "two_stage") else None,
-                    )(_rm, _sensitivity_base_years)
-                reverse_growth = _solve_reverse_growth(_iv_at_growth, current_price)
+                reverse_growth = _solve_reverse_growth(_iv_at, current_price)
+            # (b) FCFの水準の倍率・(c) 年数（EXPECTATIONS-INVESTING-EPIC-1 ①。コンセンサスの売上成長で解く。参考の値）
+            if _growth_fixed:
+                _fixed = {"status": _RG_UNSOLVED, "value": None, "reason": reverse_growth["reason"]}
+                reverse_growth.update({"fcf_multiple": dict(_fixed), "years_needed": dict(_fixed)})
+            else:
+                reverse_growth.update(_solve_expectations(
+                    lambda _g, _n, _m: _iv_at(_g, _n, _m), current_price, _sensitivity_base_years, base_fcf, _consensus_growth(ticker)))
         except Exception as _rg_e:
             reverse_growth = {"status": "unsolved", "reverse_g": None, "reason": f"逆算の計算に失敗（{str(_rg_e)[:40]}）"}
 
