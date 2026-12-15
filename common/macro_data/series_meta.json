@@ -232,5 +232,23 @@
     "obs_to_release_lag": null,
     "category": "rate_turn",
     "note": "SEP のコアPCE 物価の中央値（年末ごと。as_of は対象の年の1月1日。FRED は最新の回の値だけを持つ）。金利画面（src/market/rates/rate_turn.py）用（2026-12-14 追加）"
+  },
+  "DFF": {
+    "fred_release_id": null,
+    "obs_to_release_lag": null,
+    "category": "rate_turn",
+    "note": "実効FF金利（日次）。月平均にして使う。金利画面の「物価と雇用の見通し」（src/market/rates/macro_outlook.py）用（2026-12-15 追加）"
+  },
+  "T10Y3M": {
+    "fred_release_id": null,
+    "obs_to_release_lag": null,
+    "category": "rate_turn",
+    "note": "10年債−3か月物の利回り差（日次）。月平均にして、逆転（<0）を失業率リスクの見張りに使う。macro_outlook.py 用（2026-12-15 追加）"
+  },
+  "BAA10Y": {
+    "fred_release_id": null,
+    "obs_to_release_lag": null,
+    "category": "rate_turn",
+    "note": "Baa社債−10年債の利回り差（日次）。月平均の6か月変化を失業率リスクの見張りに使う。macro_outlook.py 用（2026-12-15 追加）"
   }
 }
