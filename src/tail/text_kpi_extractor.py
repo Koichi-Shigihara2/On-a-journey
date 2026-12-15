@@ -33,6 +33,7 @@ if repo_root not in sys.path:
     sys.path.insert(0, repo_root)
 from common.sec_data import tickers as _tickers_mod  # noqa: E402
 from common.external_api import ExternalApiError, grok_messages, grok_text, sec_get  # noqa: E402
+from common.sec_data.submissions import recent_filings  # noqa: E402
 
 DATA_DIR          = os.path.join(repo_root, "docs", "portfolio", "tail", "data")
 KPI_DIR           = os.path.join(DATA_DIR, "kpi")
@@ -41,7 +42,6 @@ KPI_PROPOSALS_DIR = os.path.join(DATA_DIR, "kpi_proposals")
 JST = ZoneInfo("Asia/Tokyo")
 
 EDGAR_BASE  = "https://www.sec.gov"
-EDGAR_DATA  = "https://data.sec.gov"
 
 XAI_API_KEY = os.getenv("XAI_API_KEY", "")
 # [[GROK-MODEL-PRICE-1]]: grok-4.3（grok-3-mini/grok-3は自動でgrok-4.3へ、grok-2-1212は廃止済み）。宛先・再試行は common/external_api.py
@@ -116,34 +116,9 @@ def edgar_get(url: str) -> Optional[requests.Response]:
 
 
 def get_recent_filings(cik: str, form_type: str, count: int = 5) -> List[Dict[str, Any]]:
-    cik_int = int(cik.lstrip("0") or "0")
-    url  = f"{EDGAR_DATA}/submissions/CIK{cik_int:010d}.json"
-    resp = edgar_get(url)
-    if not resp:
-        return []
-
-    data    = resp.json()
-    recent  = data.get("filings", {}).get("recent", {})
-    forms   = recent.get("form", [])
-    accns   = recent.get("accessionNumber", [])
-    dates   = recent.get("filingDate", [])
-    reports = recent.get("reportDate", [])
-    pdocs   = recent.get("primaryDocument", [])
-
-    result: List[Dict[str, Any]] = []
-    for i, form in enumerate(forms):
-        if form.strip().upper() == form_type.upper():
-            result.append({
-                "form":            form,
-                "accession":       accns[i] if i < len(accns) else "",
-                "filing_date":     dates[i] if i < len(dates) else "",
-                "report_date":     reports[i] if i < len(reports) else "",
-                "primary_document": pdocs[i] if i < len(pdocs) else "",
-            })
-            if len(result) >= count:
-                break
-
-    return result
+    """指定formのfilingを新しい順に取る。submissions の読みは common/sec_data/submissions.py の1か所
+    （[[EVENT-RISK-UNMODELED-1]]、2026-12-16）。"""
+    return recent_filings(cik, form_type, count, label="TAIL EDGAR")
 
 
 def strip_html(html: str) -> str:

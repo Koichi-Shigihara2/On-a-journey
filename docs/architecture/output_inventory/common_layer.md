@@ -7,11 +7,11 @@
 - 投資判断: 読み手（その場で計算を含む、テストを除く）に`src/value/tanuki_valuation/`・`src/value/tanuki_score/`・`src/value/hypecore/`・`src/tail/`があれば「効く」
 - 残す／消す: 段階1の判断（2026-11-27、[[OUTPUT-INVENTORY-COMMON-LAYER-1]]）。common直下の出力8と、ファイルを書かない部品10を一覧にした。読み手0件の出力は無い。読み手のいないキー（誰も読まないキー54・部品のキー4）は、消さず『残す』とその理由を下に書いた（消すのは読み手が0と確かめてから。キーを書く側のテストが検証する値・根拠の記録・公開前の定義v2の入力なので、消すと後で作り直せない）
 
-**件数**: 出力 8（ファイル 7・人が見るもの 1）／読み手0件 0／テストだけ 0／1件 1／2件以上 6／規則の二重 0（検出式 0種のうち。common直下のファイルを含むもの 0）
+**件数**: 出力 11（ファイル 10・人が見るもの 1）／読み手0件 0／テストだけ 0／1件 1／2件以上 9／規則の二重 0（検出式 0種のうち。common直下のファイルを含むもの 0）
 
-**誰も読まないキー**: **40**（この段階のJSONのキーで今の書き手のコードにある 167 のうち。下の「誰も読まないキー」。今の書き手のコードに無いキー 0 は数えない）
+**誰も読まないキー**: **39**（この段階のJSONのキーで今の書き手のコードにある 206 のうち。下の「誰も読まないキー」。今の書き手のコードに無いキー 0 は数えない）
 
-**止める条件**（1割）: 書き手が外にもある・書き手のパスを決めきれない 0＋0件（0.0%）、読み方を決めきれない読み込み 5件＋ファイル名で当たった行 1件／解決できた読み込み 173件＋ファイル名で当たった行 14件（3.1%）→ 当たらない
+**止める条件**（1割）: 書き手が外にもある・書き手のパスを決めきれない 0＋0件（0.0%）、読み方を決めきれない読み込み 5件＋ファイル名で当たった行 1件／解決できた読み込み 180件＋ファイル名で当たった行 25件（2.8%）→ 当たらない
 
 読み手の照合（2026-10-21から）: ファイル名で当たった行は、その行のパスを組み立て（os.path.join・f文字列・Path の /・モジュールの定数・JS の + と定数・ワークフローの代入）までたどって解決し、出力のパスの型と全体で照合する。同じ名前の別のフォルダのファイルを読む行・ファイル名を比べるだけの行は読み手にしない。ワークフローの cp・rsync で写したファイルを読む行は、元の出力の読み手とする
 
@@ -22,13 +22,16 @@
 
 | 区分 | 出力（パスの型） | 何か | 書き手 | 読み手の数（その場で計算） | 画面 | 投資判断 | 定義 | 残す／消す |
 |---|---|---|---|---|---|---|---|---|
-| 1件 | `docs/common/stage_v2/{T}.json`<br>（86ファイル） | HypeCore の stage の定義v2の並行計算（stage_v2.py。公開前の並行運用。読み手は multiples の部品側の1件で、切り替えは STAGE-V2-ROLLOUT-1） | `stage_v2.py:build` | 1 | — | — | — | 残す（2026-11-27） |
+| 1件 | `docs/common/stage_v2/{T}.json`<br>（103ファイル） | HypeCore の stage の定義v2の並行計算（stage_v2.py。公開前の並行運用。読み手は multiples の部品側の1件で、切り替えは STAGE-V2-ROLLOUT-1） | `stage_v2.py:build` | 1 | — | — | — | 残す（2026-11-27） |
+| 2件以上 | `common/_health_history.json`<br>（1ファイル） | System Health の日ごとの結果の記録（health_history.py） | `health_history.py:save_history` | 3・テスト3 | — | — | — | 残す（2026-11-27） |
 | 2件以上 | `config/monitor_tickers.yaml`<br>（1ファイル） | 監視銘柄の一覧（人の入力。register_ticker.py の登録で足す）。市場データの取得・SEC・EPS ANALYZER・System Health が読む | `registration/register_ticker.py:step7_monitor_register` | 5・テスト6 | value-monitor/adjusted_eps_analyzer/index.html（経由）<br>value-monitor/adjusted_eps_analyzer/stock.html（経由）<br>value-monitor/adjusted_eps_analyzer/tickers.html（経由）<br>value-monitor/stonks-silo/index.html（経由）<br>value-monitor/tanuki_score/index.html（経由） | — | — | 残す（2026-11-27） |
 | 2件以上 | `config/sector_master.json`<br>（1ファイル） | 業種のマスター（銘柄ごとの業種・区分と、業種の名前の規則の写し）。書き手は sector_master.py（yfinance の sector・industry を主、SEC の SIC を控え）。読み手は tickers の区分を使う各所（TANUKI・EPS ANALYZER・STONKS SILO・定義v2・収益の段階・System Health）。rules の写しは人が読む控えで、正は sector_master.py の定数 | `sector_master.py:write` | 18・テスト6 | portfolio/index.html（経由）<br>portfolio/tail/detail.html（経由）<br>portfolio/tail/index.html（経由）<br>value-monitor/adjusted_eps_analyzer/index.html（経由）<br>value-monitor/adjusted_eps_analyzer/stock.html（経由）<br>value-monitor/adjusted_eps_analyzer/tickers.html（経由）<br>value-monitor/hypecore/detail.html（経由）<br>value-monitor/stonks-silo/index.html（経由）<br>value-monitor/tanuki_score/index.html（経由）<br>value-monitor/tanuki_valuation/index.html（経由）<br>value-monitor/tanuki_valuation/stock.html（経由） | 効く: 理論株価・判定（TANUKI VALUATION） | AS-IS-059 | 残す（2026-11-27） |
-| 2件以上 | `config/split_price_ledger.json`<br>（1ファイル） | 株価の系列の分割の調整と split_history.yaml の比の食い違い（HON型）の台帳。multiples.py が書き、その分割の日より前の月の倍率を判定不能にする | `multiples.py:build`<br>`multiples.py:build` | 2・テスト1 | — | — | — | 残す（2026-11-27） |
-| 2件以上 | `docs/common/multiples/{T}.json`<br>（86ファイル） | 倍率の履歴（月末ごと、2021-01〜）。PER・EV/売上・EV/粗利・5年平均の利益の倍率・P/TBV を根拠つきで持つ（multiples.py）。株数は shares_base.py のとおり。TANUKI の分母・時価総額・STONKS SILO・HypeCore・定義v2が読む | `multiples.py:build` | 6・テスト1 | index.html（経由）<br>portfolio/index.html（経由）<br>value-monitor/hypecore/detail.html（経由）<br>value-monitor/hypecore/index.html（経由）<br>value-monitor/stonks-silo/index.html（経由）<br>value-monitor/tanuki_score/index.html（経由）<br>value-monitor/tanuki_valuation/stock.html（経由） | 効く: 理論株価・判定（TANUKI VALUATION）・HypeCore（TANUKI のtiming・判定の入力） | — | 残す（2026-11-27） |
+| 2件以上 | `config/split_price_ledger.json`<br>（1ファイル） | 株価の系列の分割の調整と split_history.yaml の比の食い違い（HON型）の台帳。multiples.py が書き、その分割の日より前の月の倍率を判定不能にする | `multiples.py:build`<br>`multiples.py:build` | 3・テスト1 | value-monitor/universe_screen/index.html（経由） | — | — | 残す（2026-11-27） |
+| 2件以上 | `docs/common/event_marks/{T}.json`<br>（0ファイル） | 提出の一覧から作る出来事の印（直近1年。event_marks.py、[[EVENT-RISK-UNMODELED-1]]）。週1の SEC_Data_Update と平日の TAIL の RSS Monitor が書き、TAIL の一覧・個別、VALUATION 個別の画面と Discord の通知が読む。参考表示で、判定・理論株価には入れない | `event_marks.py:save` | 6・テスト1 | portfolio/tail/detail.html（直接）<br>portfolio/tail/index.html（直接）<br>value-monitor/tanuki_valuation/stock.html（直接） | 効く: 保有銘柄の監視（TANUKI TAIL） | — | 残す（2026-11-27） |
+| 2件以上 | `docs/common/multiples/{T}.json`<br>（103ファイル） | 倍率の履歴（月末ごと、2021-01〜）。PER・EV/売上・EV/粗利・5年平均の利益の倍率・P/TBV を根拠つきで持つ（multiples.py）。株数は shares_base.py のとおり。TANUKI の分母・時価総額・STONKS SILO・HypeCore・定義v2が読む | `multiples.py:build` | 7・テスト2 | index.html（経由）<br>portfolio/index.html（経由）<br>value-monitor/hypecore/detail.html（経由）<br>value-monitor/hypecore/index.html（経由）<br>value-monitor/stonks-silo/index.html（経由）<br>value-monitor/tanuki_score/index.html（経由）<br>value-monitor/tanuki_valuation/stock.html（経由）<br>value-monitor/universe_screen/index.html（経由） | 効く: 理論株価・判定（TANUKI VALUATION）・HypeCore（TANUKI のtiming・判定の入力） | — | 残す（2026-11-27） |
 | 2件以上 | `docs/common/profitability.json`<br>（1ファイル） | 収益の段階（黒字・黒字化目前・赤字）・黒字化の見込み・構造的赤字・赤字の質の点数（TTM の営業利益から。profitability.py）。定義v2・STONKS SILO・画面が読む。回帰の傾き・点・R² 等は根拠の記録 | `profitability.py:write` | 9・テスト6 | portfolio/index.html（経由）<br>portfolio/tail/detail.html（経由）<br>portfolio/tail/index.html（経由）<br>value-monitor/adjusted_eps_analyzer/index.html（経由）<br>value-monitor/adjusted_eps_analyzer/stock.html（経由）<br>value-monitor/hypecore/detail.html（経由）<br>value-monitor/stonks-silo/index.html（経由）<br>value-monitor/tanuki_score/index.html（経由）<br>value-monitor/tanuki_valuation/index.html（経由）<br>value-monitor/tanuki_valuation/stock.html（経由） | 効く: 理論株価・判定（TANUKI VALUATION） | — | 残す（2026-11-27） |
 | 2件以上 | `docs/common/sector_class.json`<br>（1ファイル） | 景気循環株・金融・区分なしの区分（銘柄→区分）。sector_master.py が config/sector_master.json から公開用に書き、TANUKI SCORE の画面が読む | `sector_master.py:write_public` | 2・テスト1 | value-monitor/tanuki_score/index.html（直接） | — | — | 残す（2026-11-27） |
+| 2件以上 | `docs/market-monitor/macro-pulse/data/05_signal_steps.json`<br>（1ファイル） | MACRO PULSE のシグナルの段の表（step_rules.py の定数の公開用の写し）。画面が読む | `step_rules.py:write_signal_steps_json` | 3・テスト2 | market-monitor/macro-pulse/index.html（直接） | — | — | 残す（2026-11-27） |
 
 ### 人が見るもの（Step Summary・Discord）
 
@@ -41,7 +44,17 @@
 ### `docs/common/stage_v2/{T}.json`（1件）
 - 起動元: .github/workflows/Market_Data_Weekly_Update.yml・.github/workflows/SEC_Data_Update.yml
 - 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `_description`(1)・`_schema_version`(1)・`months`(1)・`ticker`(1)
-- Python・保存済みファイル: `common/multiples.py` 行 419・426・437・447・462・470（経由 `common/multiples.py::_load`、`common/multiples.py::_write_if_changed`）
+- Python・保存済みファイル: `common/multiples.py` 行 415・422・433・443・458・466（経由 `common/multiples.py::_load`、`common/multiples.py::_write_if_changed`）
+
+### `common/_health_history.json`（2件以上）
+- 起動元: .github/workflows/System_Health.yml
+- 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `_comment`(1)・`days`(3)・`last_run`(1)・`overall`(2)・`problems`(2)
+- Python・保存済みファイル: `common/health_history.py` 行 27・37
+- Python・保存済みファイル: `common/system_health.py` 行 1449・1500（経由 `common/health_history.py::load_history`）
+- ワークフロー・保存済みファイル: `.github/workflows/System_Health.yml` 行 12
+- テスト・保存済みファイル: `tests/test_health_history.py` 行 142（経由 `common/health_history.py::load_history`）
+- テスト・保存済みファイル: `tests/test_sec_freshness.py` 行 505（経由 `common/health_history.py::load_history`）
+- テスト・保存済みファイル: `tests/test_system_health_workflow_monitor.py` 行 300・308・440・453（経由 `common/health_history.py::load_history`）
 
 ### `config/monitor_tickers.yaml`（2件以上）
 - 起動元: ワークフローから書き手を呼ぶ参照が見つからない
@@ -79,10 +92,10 @@
 - Python・保存済みファイル: `src/value/tanuki_valuation/calculator/adjustments.py` 行 483（経由 `common/sector_master.py::load`）
 - Python・保存済みファイル: `src/value/tanuki_valuation/calculator/fcfe.py` 行 54・56（経由 `common/sector_master.py::load`）
 - Python・保存済みファイル: `src/value/tanuki_valuation/calculator/rice.py` 行 368（経由 `common/sector_master.py::load`）
-- Python・保存済みファイル: `src/value/tanuki_valuation/core_calculator.py` 行 944（経由 `common/sector_master.py::load`）
-- Python・保存済みファイル: `src/value/tanuki_valuation/growth_sanity.py` 行 180・198・209・214・288・472（経由 `src/value/tanuki_valuation/growth_sanity.py::_load_sector_tables`）
+- Python・保存済みファイル: `src/value/tanuki_valuation/core_calculator.py` 行 958（経由 `common/sector_master.py::load`）
+- Python・保存済みファイル: `src/value/tanuki_valuation/growth_sanity.py` 行 180・198・209・214・288・478（経由 `src/value/tanuki_valuation/growth_sanity.py::_load_sector_tables`）
 - Python・保存済みファイル: `src/value/tanuki_valuation/maturity_config.py` 行 213・216・249（経由 `src/value/tanuki_valuation/growth_sanity.py::_load_sector_tables`）
-- Python・保存済みファイル: `src/value/tanuki_valuation/pipeline.py` 行 1684・2566・2936・3221・3370（経由 `common/sector_master.py::load`）
+- Python・保存済みファイル: `src/value/tanuki_valuation/pipeline.py` 行 1619・2479・2849・3134・3283（経由 `common/sector_master.py::load`）
 - テスト・保存済みファイル: `tests/test_deficit_quality_adopt.py` 行 163（経由 `common/sector_master.py::load`）
 - テスト・保存済みファイル: `tests/test_eps_sector_classifier_master.py` 行 32・33・34・35・36・37・43・45・54（経由 `common/sector_master.py::load`）
 - テスト・保存済みファイル: `tests/test_financial_judgment_master.py` 行 27・28・29・34・35・36・37・41・46・47・48（経由 `common/sector_master.py::load`）
@@ -104,19 +117,33 @@
 ### `config/split_price_ledger.json`（2件以上）
 - 起動元: .github/workflows/Market_Data_Weekly_Update.yml・.github/workflows/SEC_Data_Update.yml
 - 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `_description`(2)・`entries`(3)
-- Python・保存済みファイル: `common/multiples.py` 行 44・172・447・463・470（経由 `common/multiples.py::_load`、`common/multiples.py::load_ledger`）
+- Python・保存済みファイル: `common/multiples.py` 行 45・173・443・459・466（経由 `common/multiples.py::_load`、`common/multiples.py::load_ledger`）
 - Python・保存済みファイル: `common/stage_v2.py` 行 344・355・361（経由 `common/multiples.py::_write_if_changed`）
+- Python・保存済みファイル: `src/universe/shallow_screen.py` 行 154・321・330・381（経由 `common/multiples.py::load_ledger`）
 - テスト・保存済みファイル: `tests/test_multiples.py` 行 145（経由 `common/multiples.py::load_ledger`）
+- 画面（経由（src/universe/shallow_screen.py → docs/value-monitor/universe_screen/data/shallow_summary.json））: `docs/value-monitor/universe_screen/index.html`
+
+### `docs/common/event_marks/{T}.json`（2件以上）
+- 起動元: .github/workflows/SEC_Data_Update.yml・.github/workflows/TANUKI_TAIL_RSS_Monitor.yml
+- Python・保存済みファイル: `common/event_marks.py` 行 95・101・115（経由 `common/event_marks.py::load`）
+- Python・保存済みファイル: `common/sec_data/fetcher.py` 行 354・432（経由 `common/event_marks.py::load`）
+- Python・保存済みファイル: `src/tail/edgar_rss_monitor.py` 行 562・638（経由 `common/event_marks.py::load`）
+- JS・HTML・保存済みファイル: `docs/portfolio/tail/detail.html` 行 353
+- JS・HTML・保存済みファイル: `docs/portfolio/tail/index.html` 行 901
+- JS・HTML・保存済みファイル: `docs/value-monitor/tanuki_valuation/stock.html` 行 752
+- テスト・保存済みファイル: `tests/test_event_marks.py` 行 52・55・60・61・69・71・106・108（経由 `common/event_marks.py::load`）
 
 ### `docs/common/multiples/{T}.json`（2件以上）
 - 起動元: .github/workflows/Market_Data_Weekly_Update.yml・.github/workflows/SEC_Data_Update.yml
-- 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `_description`(2)・`_schema_version`(2)・`current`(1)・`months`(2)・`ticker`(4)
-- Python・保存済みファイル: `common/multiples.py` 行 315・358・447（経由 `common/multiples.py::_load`、`common/multiples.py::load_part`）
+- 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `_description`(2)・`_schema_version`(2)・`current`(2)・`months`(3)・`ticker`(6)
+- Python・保存済みファイル: `common/multiples.py` 行 311・354・443（経由 `common/multiples.py::_load`、`common/multiples.py::load_part`）
 - Python・保存済みファイル: `common/stage_v2.py` 行 337・344・355・361（経由 `common/multiples.py::_write_if_changed`、`common/stage_v2.py::_load`、`common/stage_v2.py::build`）
+- Python・保存済みファイル: `src/universe/shallow_screen.py` 行 73・365・392・430・438（経由 `src/universe/shallow_screen.py::deep_fingerprint`）
 - Python・保存済みファイル: `src/value/hypecore/hypecore.py` 行 246・564（経由 `common/multiples.py::load_part`）
 - Python・保存済みファイル: `src/value/stonks_silo/pipeline.py` 行 115（経由 `common/multiples.py::load_part`）
 - Python・保存済みファイル: `src/value/stonks_silo/valuation_fetcher.py` 行 99（経由 `common/multiples.py::load_part`）
 - Python・保存済みファイル: `src/value/tanuki_valuation/data_fetcher.py` 行 101・915（経由 `common/multiples.py::load_part`）
+- テスト・保存済みファイル: `tests/test_shallow_screen.py` 行 36・41・42・45・46・47・67（経由 `src/universe/shallow_screen.py::deep_fingerprint`、`tests/test_shallow_screen.py::_fake_repo`）
 - テスト・保存済みファイル: `tests/test_valuation_fetcher_market_data_switch.py` 行 64・85・101・117・128・141・155（経由 `common/multiples.py::load_part`）
 - 画面（経由（src/value/hypecore/hypecore.py → docs/value-monitor/hypecore/data/tickers.json））: `docs/index.html`
 - 画面（経由（src/value/hypecore/hypecore.py → docs/value-monitor/hypecore/data/{T}_poc.json））: `docs/portfolio/index.html`
@@ -125,6 +152,7 @@
 - 画面（経由（src/value/stonks_silo/pipeline.py → docs/value-monitor/stonks-silo/data/results.json））: `docs/value-monitor/stonks-silo/index.html`
 - 画面（経由（src/value/hypecore/hypecore.py → docs/value-monitor/hypecore/data/{T}_poc.json））: `docs/value-monitor/tanuki_score/index.html`
 - 画面（経由（src/value/hypecore/hypecore.py → docs/value-monitor/hypecore/data/{T}_poc.json））: `docs/value-monitor/tanuki_valuation/stock.html`
+- 画面（経由（src/universe/shallow_screen.py → docs/value-monitor/universe_screen/data/shallow_summary.json））: `docs/value-monitor/universe_screen/index.html`
 
 ### `docs/common/profitability.json`（2件以上）
 - 起動元: .github/workflows/Market_Data_Weekly_Update.yml・.github/workflows/SEC_Data_Update.yml
@@ -137,7 +165,7 @@
 - Python・保存済みファイル: `scripts/method_change_scope.py` 行 45
 - Python・保存済みファイル: `src/value/stonks_silo/analyzer.py` 行 187・576・671・758（経由 `common/profitability.py::load_entry`）
 - Python・保存済みファイル: `src/value/stonks_silo/pipeline.py` 行 122（経由 `common/profitability.py::load_entry`）
-- Python・保存済みファイル: `src/value/tanuki_valuation/pipeline.py` 行 528・1427・1479・3034・3046・4046（経由 `common/profitability.py::load_entry`）
+- Python・保存済みファイル: `src/value/tanuki_valuation/pipeline.py` 行 529・1362・1414・2947・2959・3959（経由 `common/profitability.py::load_entry`）
 - テスト・保存済みファイル: `tests/test_dcf_phase1_taper.py` 行 91（経由 `common/profitability.py::load_entry`）
 - テスト・保存済みファイル: `tests/test_deficit_quality_adopt.py` 行 102・103・104・105・129・130・148・150・159・163・164（経由 `common/stonks_target.py::_load_profitability`）
 - テスト・保存済みファイル: `tests/test_pipeline_logic.py` 行 211・233・253・266・285・289・294・299・304・309・642・662 ほか22（経由 `common/profitability.py::load_entry`）
@@ -161,6 +189,15 @@
 - Python・保存済みファイル: `common/sector_master.py` 行 36
 - JS・HTML・保存済みファイル: `docs/value-monitor/tanuki_score/index.html` 行 243
 - テスト・保存済みファイル: `tests/test_sector_master.py` 行 153
+
+### `docs/market-monitor/macro-pulse/data/05_signal_steps.json`（2件以上）
+- 起動元: .github/workflows/MACRO_PULSE_Update.yml
+- 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `steps`(4)・`ticker_yc`(3)
+- Python・保存済みファイル: `browser_checks/check_macro_pulse.py` 行 162・163・168・169・693・1280・1284・1310（経由 `browser_checks/check_macro_pulse.py::_load_signal_steps`、`browser_checks/check_macro_pulse.py::_ticker_yc`）
+- Python・保存済みファイル: `common/step_rules.py` 行 107
+- JS・HTML・保存済みファイル: `docs/market-monitor/macro-pulse/index.html` 行 1195
+- テスト・保存済みファイル: `tests/test_macro_pulse_signal_steps.py` 行 40・51
+- テスト・保存済みファイル: `tests/test_step_rules.py` 行 140
 
 ## 手で動かすスクリプトの出力（出力先が引数）
 
@@ -189,18 +226,18 @@
 ### `common/guidance_gap.py`
 - TANUKIの成長率とアナリストの売上予想の伸びの差・EPS予想の改定（表示だけ）
 - 出る先: TANUKI の latest.json の `guidance_gap`
-- 呼ぶ所: `src/value/tanuki_valuation/pipeline.py`
+- 呼ぶ所: `common/reverse_growth.py`、`src/value/tanuki_valuation/pipeline.py`
 
 | キー | 画面 | コード | 判断 |
 |---|---|---|---|
-| `status` | `value-monitor/tanuki_score/index.html`<br>`value-monitor/tanuki_valuation/stock.html` | `src/value/tanuki_valuation/pipeline.py` | — |
+| `status` | `value-monitor/tanuki_score/index.html`<br>`value-monitor/tanuki_valuation/stock.html` | `common/reverse_growth.py`<br>`src/value/tanuki_valuation/pipeline.py` | — |
 | `growth_gap_pt` | `value-monitor/tanuki_score/index.html`<br>`value-monitor/tanuki_valuation/stock.html` | — | — |
-| `tanuki_growth` | `value-monitor/tanuki_score/index.html`<br>`value-monitor/tanuki_valuation/stock.html` | — | — |
-| `analyst_revenue_growth` | `value-monitor/tanuki_score/index.html`<br>`value-monitor/tanuki_valuation/stock.html` | `src/value/tanuki_valuation/pipeline.py` | — |
+| `tanuki_growth` | `value-monitor/tanuki_score/index.html`<br>`value-monitor/tanuki_valuation/stock.html` | `common/reverse_growth.py` | — |
+| `analyst_revenue_growth` | `value-monitor/tanuki_score/index.html`<br>`value-monitor/tanuki_valuation/stock.html` | `common/reverse_growth.py`<br>`src/value/tanuki_valuation/pipeline.py` | — |
 | `analyst_count` | `value-monitor/tanuki_valuation/stock.html` | `src/value/tanuki_valuation/pipeline.py` | — |
 | `revisions_up_30d` | `value-monitor/tanuki_score/index.html`<br>`value-monitor/tanuki_valuation/stock.html` | — | — |
 | `revisions_down_30d` | `value-monitor/tanuki_score/index.html`<br>`value-monitor/tanuki_valuation/stock.html` | — | — |
-| `reason` | `value-monitor/tanuki_score/index.html`<br>`value-monitor/tanuki_valuation/stock.html` | `src/value/tanuki_valuation/pipeline.py` | — |
+| `reason` | `value-monitor/tanuki_score/index.html`<br>`value-monitor/tanuki_valuation/stock.html` | `common/reverse_growth.py`<br>`src/value/tanuki_valuation/pipeline.py` | — |
 | `estimates_fetched_at`（**読み手なし**） | — | — | 残す（2026-11-27）: 予想を取った日（古さの確かめ用）。画面・コードの読み手は無い |
 
 ### `common/reverse_growth.py`
@@ -211,7 +248,7 @@
 | キー | 画面 | コード | 判断 |
 |---|---|---|---|
 | `upside_percent_beta` | `value-monitor/tanuki_score/index.html`<br>`value-monitor/tanuki_valuation/stock.html` | `src/value/tanuki_valuation/pipeline.py` | — |
-| `reverse_g` | `value-monitor/tanuki_score/index.html`<br>`value-monitor/tanuki_valuation/stock.html` | — | — |
+| `reverse_g` | `value-monitor/tanuki_score/index.html`<br>`value-monitor/tanuki_valuation/stock.html` | `src/value/tanuki_valuation/pipeline.py` | — |
 | `tanuki_growth` | `value-monitor/tanuki_score/index.html`<br>`value-monitor/tanuki_valuation/stock.html` | — | — |
 | `analyst_revenue_growth` | `value-monitor/tanuki_score/index.html`<br>`value-monitor/tanuki_valuation/stock.html` | `src/value/tanuki_valuation/pipeline.py` | — |
 | `gap_tanuki_pt` | `value-monitor/tanuki_score/index.html`<br>`value-monitor/tanuki_valuation/stock.html` | — | — |
@@ -249,14 +286,14 @@
 ### `common/dilution.py`
 - 株数の変化（約3年前との年率）。分割は split_history.yaml で調整
 - 出る先: TANUKI の latest.json の `share_count_change`（DILUTION。株数の年率の変化）
-- 呼ぶ所: `src/value/tanuki_valuation/pipeline.py`
+- 呼ぶ所: `src/universe/shallow_screen.py`、`src/value/tanuki_valuation/pipeline.py`
 
 | キー | 画面 | コード | 判断 |
 |---|---|---|---|
-| `cagr_pct` | — | `src/value/tanuki_valuation/pipeline.py` | — |
+| `cagr_pct` | — | `src/universe/shallow_screen.py`<br>`src/value/tanuki_valuation/pipeline.py` | — |
 | `shares_now` | — | `src/value/tanuki_valuation/pipeline.py` | — |
 | `shares_start` | — | `src/value/tanuki_valuation/pipeline.py` | — |
-| `split_suspect` | — | `src/value/tanuki_valuation/pipeline.py` | — |
+| `split_suspect` | — | `src/universe/shallow_screen.py`<br>`src/value/tanuki_valuation/pipeline.py` | — |
 | `basis` | — | `src/value/tanuki_valuation/pipeline.py` | — |
 
 ### `common/value_freshness.py`
@@ -281,7 +318,7 @@
 
 ### `common/external_api.py`
 - 外部API（Grok・SEC・FRED）の呼び出し口（2026-10-24、EXTERNAL-API-CLIENT-UNIFY-1）。ファイルは書かない
-- 呼ぶ所: `common/macro_data/fetcher.py`、`common/market_data/calendar_universe.py`、`common/registration/preflight_check.py`、`common/sec_data/cf_lines.py`、`common/sec_data/dimension_aggregate_fetcher.py`、`common/sec_data/fetcher.py`、`common/sec_data/instance_reader.py`、`src/market/macro_pulse/05_main.py`、`src/market/market_pulse/collect_and_send.py`、`src/market/market_pulse/market_calendar.py`、`src/market/market_pulse/news_headlines.py`、`src/subport/fg_level2_backtest.py`、`src/tail/edgar_rss_monitor.py`、`src/tail/kpi_proposer.py`、`src/tail/quarterly_review_generator.py`、`src/tail/sec_ctrl_fetcher.py`、`src/tail/text_kpi_extractor.py`、`src/tail/xbrl_segment_fetcher.py`、`src/value/adjusted_eps_analyzer/ai_analyzer.py`、`src/value/adjusted_eps_analyzer/company_metadata.py`、`src/value/adjusted_eps_analyzer/extract_key_facts.py`、`src/value/adjusted_eps_analyzer/pipeline.py`、`src/value/tanuki_valuation/calculator/fcf_outlier_ai.py`、`src/value/tanuki_valuation/data_fetcher.py`、`src/value/tanuki_valuation/validator.py`、`tools/sim/sim.py`、`.github/workflows/Adjusted_Eps_Analyzer_update.yml`、`.github/workflows/SEC_Data_Update.yml`、`.github/workflows/TANUKI_TAIL_KPI_Update.yml`、`.github/workflows/TANUKI_TAIL_RSS_Monitor.yml`、`.github/workflows/TANUKI_TAIL_SEC_Ctrl.yml`、`.github/workflows/TANUKI_TAIL_SEC_Items.yml`、`.github/workflows/TANUKI_VALUATION_Update.yml`
+- 呼ぶ所: `common/macro_data/fetcher.py`、`common/market_data/calendar_universe.py`、`common/registration/preflight_check.py`、`common/sec_data/cf_lines.py`、`common/sec_data/dimension_aggregate_fetcher.py`、`common/sec_data/fetcher.py`、`common/sec_data/instance_reader.py`、`common/sec_data/submissions.py`、`src/market/macro_pulse/05_main.py`、`src/market/market_pulse/collect_and_send.py`、`src/market/market_pulse/market_calendar.py`、`src/market/market_pulse/news_headlines.py`、`src/subport/fg_level2_backtest.py`、`src/tail/edgar_rss_monitor.py`、`src/tail/kpi_proposer.py`、`src/tail/quarterly_review_generator.py`、`src/tail/sec_ctrl_fetcher.py`、`src/tail/text_kpi_extractor.py`、`src/tail/xbrl_segment_fetcher.py`、`src/universe/shallow_screen.py`、`src/value/adjusted_eps_analyzer/ai_analyzer.py`、`src/value/adjusted_eps_analyzer/company_metadata.py`、`src/value/adjusted_eps_analyzer/extract_key_facts.py`、`src/value/adjusted_eps_analyzer/pipeline.py`、`src/value/tanuki_valuation/calculator/fcf_outlier_ai.py`、`src/value/tanuki_valuation/data_fetcher.py`、`src/value/tanuki_valuation/validator.py`、`tools/sim/sim.py`、`.github/workflows/Adjusted_Eps_Analyzer_update.yml`、`.github/workflows/SEC_Data_Update.yml`、`.github/workflows/TANUKI_TAIL_KPI_Update.yml`、`.github/workflows/TANUKI_TAIL_RSS_Monitor.yml`、`.github/workflows/TANUKI_TAIL_SEC_Ctrl.yml`、`.github/workflows/TANUKI_TAIL_SEC_Items.yml`、`.github/workflows/TANUKI_VALUATION_Update.yml`
 
 ### `common/reference_check.py`
 - 文書・ワークフローの名前の参照の検査（rcc CHECK-68）。ファイルは書かない
@@ -307,6 +344,7 @@
 
 この段階の出力のJSON（全ファイル、入れ子8段まで）のキーのうち、テストを除くコード（.py・.js・.html。書き手のファイルを含む）に読みの形（`.key`・`['key']`〈代入でない〉・`.get('key')`）で出てこないもの。銘柄名・日付など小文字を含まないキーは除く。Pythonで`for k in d`・`d.items()`のように回して読むものは拾えないので、消す前にキーの名前でgrepする
 
+- `_comment`（`common/_health_history.json`）: 残す（記録）: System Health の日ごとの結果の記録（health_history.py）。過去の日の結果は作り直せない
 - `basis_ends`（`docs/common/profitability.json`）: 残す（監査用）: 黒字化の予測の根拠（回帰の傾き・点・R²・基準の四半期）。予測年が動いた理由を、人（Claude Code）が profitability.json の根拠で確かめる（SOUN の 2026→2030 など）。画面は段階と年数だけ読む
 - `breakeven_method`（`docs/common/profitability.json`）: 残す（監査用）: 黒字化の予測の根拠（回帰の傾き・点・R²・基準の四半期）。予測年が動いた理由を、人（Claude Code）が profitability.json の根拠で確かめる（SOUN の 2026→2030 など）。画面は段階と年数だけ読む
 - `breakeven_min_r2`（`docs/common/profitability.json`）: 残す（監査用）: 黒字化の予測の根拠（回帰の傾き・点・R²・基準の四半期）。予測年が動いた理由を、人（Claude Code）が profitability.json の根拠で確かめる（SOUN の 2026→2030 など）。画面は段階と年数だけ読む
@@ -317,7 +355,6 @@
 - `daily_close`（`config/split_price_ledger.json`）: 残す（監査用）: 分割の調整の台帳の根拠。分割の調整を確かめるとき、人（Claude Code）が台帳（config/split_price_ledger.json）と突き合わせて読む（price_factor は multiples.py が台帳から読む〈動的〉）
 - `daily_date`（`config/split_price_ledger.json`）: 残す（監査用）: 分割の調整の台帳の根拠。分割の調整を確かめるとき、人（Claude Code）が台帳（config/split_price_ledger.json）と突き合わせて読む（price_factor は multiples.py が台帳から読む〈動的〉）
 - `etf`（`config/sector_master.json`）: 残す（写し）: 業種→ETF の写し。tests/test_sector_master.py が定数との一致を検査する（Market Pulse の sector_rotation.py は自分の SECTOR_MAP を持つ）
-- `ev_gross_profit`（`docs/common/multiples/{T}.json`）: 残す（動的な読み）: 定義v2（common/stage_v2.py）が倍率の種類を名前で選んで読む（一覧の読みの形では拾えない）
 - `expected_factor`（`config/split_price_ledger.json`）: 残す（監査用）: 分割の調整の台帳の根拠。分割の調整を確かめるとき、人（Claude Code）が台帳（config/split_price_ledger.json）と突き合わせて読む（price_factor は multiples.py が台帳から読む〈動的〉）
 - `fair_value_change`（`docs/common/profitability.json`）: 残す（監査用）: 黒字化の予測から除いた分の種類別の内訳（by_kind のキー名）。画面・report.txt は exclusions（文）を読む。除外の額が合わないとき、人（Claude Code）が種類別の額をこのファイルで確かめる
 - `fcf_points`（`docs/common/profitability.json`）: 残す（監査用）: 黒字化の予測の根拠（回帰の傾き・点・R²・基準の四半期）。予測年が動いた理由を、人（Claude Code）が profitability.json の根拠で確かめる（SOUN の 2026→2030 など）。画面は段階と年数だけ読む
@@ -329,19 +366,18 @@
 - `impairment`（`docs/common/profitability.json`）: 残す（監査用）: 黒字化の予測から除いた分の種類別の内訳（by_kind のキー名）。画面・report.txt は exclusions（文）を読む。除外の額が合わないとき、人（Claude Code）が種類別の額をこのファイルで確かめる
 - `l_industry`（`docs/common/stage_v2/{T}.json`）: これから作る: [[STAGE-V2-ROLLOUT-1]]（定義v2の並行計算の根拠。切り替えで読み手を作る）
 - `l_own`（`docs/common/stage_v2/{T}.json`）: これから作る: [[STAGE-V2-ROLLOUT-1]]（定義v2の並行計算の根拠。切り替えで読み手を作る）
+- `last_run`（`common/_health_history.json`）: 残す（記録）: System Health の日ごとの結果の記録（health_history.py）。過去の日の結果は作り直せない
 - `margins`（`docs/common/profitability.json`）: 残す（監査用）: 黒字化の予測の根拠（回帰の傾き・点・R²・基準の四半期）。予測年が動いた理由を、人（Claude Code）が profitability.json の根拠で確かめる（SOUN の 2026→2030 など）。画面は段階と年数だけ読む
 - `multiple_type`（`docs/common/stage_v2/{T}.json`）: これから作る: [[STAGE-V2-ROLLOUT-1]]（定義v2の並行計算の根拠。切り替えで読み手を作る）
 - `near_horizon_quarters`（`docs/common/profitability.json`）: 残す（監査用）: 黒字化の予測の根拠（回帰の傾き・点・R²・基準の四半期）。予測年が動いた理由を、人（Claude Code）が profitability.json の根拠で確かめる（SOUN の 2026→2030 など）。画面は段階と年数だけ読む
 - `net_income_5y_years`（`docs/common/multiples/{T}.json`）: 残す（監査用）: 倍率の分母・株数の時点の根拠。倍率の履歴の点が疑わしいとき、人（Claude Code）が common/multiples の月末の行で確かめる
 - `observed_factor`（`config/split_price_ledger.json`）: 残す（監査用）: 分割の調整の台帳の根拠。分割の調整を確かめるとき、人（Claude Code）が台帳（config/split_price_ledger.json）と突き合わせて読む（price_factor は multiples.py が台帳から読む〈動的〉）
-- `p_tbv`（`docs/common/multiples/{T}.json`）: 残す（動的な読み）: 定義v2（common/stage_v2.py）が倍率の種類を名前で選んで読む（一覧の読みの形では拾えない）
-- `pe_5y_avg_earnings`（`docs/common/multiples/{T}.json`）: 残す（動的な読み）: 定義v2（common/stage_v2.py）が倍率の種類を名前で選んで読む（一覧の読みの形では拾えない）
 - `previous_cover_date`（`docs/common/multiples/{T}.json`）: 残す（監査用）: 倍率の分母・株数の時点の根拠。倍率の履歴の点が疑わしいとき、人（Claude Code）が common/multiples の月末の行で確かめる
 - `previous_cover_shares`（`docs/common/multiples/{T}.json`）: 残す（監査用）: 倍率の分母・株数の時点の根拠。倍率の履歴の点が疑わしいとき、人（Claude Code）が common/multiples の月末の行で確かめる
 - `price_factor`（`config/split_price_ledger.json`）: 残す（監査用）: 分割の調整の台帳の根拠。分割の調整を確かめるとき、人（Claude Code）が台帳（config/split_price_ledger.json）と突き合わせて読む（price_factor は multiples.py が台帳から読む〈動的〉）
 - `price_factor_reason`（`config/split_price_ledger.json`）: 残す（監査用）: 分割の調整の台帳の根拠。分割の調整を確かめるとき、人（Claude Code）が台帳（config/split_price_ledger.json）と突き合わせて読む（price_factor は multiples.py が台帳から読む〈動的〉）
+- `problems`（`common/_health_history.json`）: 残す（記録）: System Health の日ごとの結果の記録（health_history.py）。過去の日の結果は作り直せない
 - `recorded_price`（`config/split_price_ledger.json`）: 残す（監査用）: 分割の調整の台帳の根拠。分割の調整を確かめるとき、人（Claude Code）が台帳（config/split_price_ledger.json）と突き合わせて読む（price_factor は multiples.py が台帳から読む〈動的〉）
-- `rules`（`docs/common/profitability.json`）: 残す（監査用）: この JSON を作った規則の記録（回帰の方法・点の数・R²の下限・時点の基準・足し戻しの規則）。黒字化の予測の規則を変えた前後の比較のとき、人（Claude Code）が profitability.json で確かめる
 - `shares_end`（`docs/common/multiples/{T}.json`）: 残す（監査用）: 倍率の分母・株数の時点の根拠。倍率の履歴の点が疑わしいとき、人（Claude Code）が common/multiples の月末の行で確かめる
 - `slope_per_quarter`（`docs/common/profitability.json`）: 残す（監査用）: 黒字化の予測の根拠（回帰の傾き・点・R²・基準の四半期）。予測年が動いた理由を、人（Claude Code）が profitability.json の根拠で確かめる（SOUN の 2026→2030 など）。画面は段階と年数だけ読む
 - `stage_reason`（`docs/common/profitability.json`）: 残す（監査用）: 黒字化の予測の根拠（回帰の傾き・点・R²・基準の四半期）。予測年が動いた理由を、人（Claude Code）が profitability.json の根拠で確かめる（SOUN の 2026→2030 など）。画面は段階と年数だけ読む
@@ -358,9 +394,9 @@
 
 段階の.pyを動かすワークフローの中で、`$GITHUB_STEP_SUMMARY`に書く段。`.get()`で読むキーが、この段階のJSON（全ファイル）にあるか。
 
-- `.github/workflows/Market_Data_Weekly_Update.yml`（行 113・114・117・118）: 
-- `.github/workflows/SEC_Data_Update.yml`（行 133・134・135・136・142）: 
-- `.github/workflows/TANUKI_VALUATION_Update.yml`（行 104・105・106・107・112）: `intrinsic_value_per_share`（**無い**）・`overall`（**無い**）・`validation`（**無い**）
+- `.github/workflows/Market_Data_Weekly_Update.yml`（行 123・124・127・128）: 
+- `.github/workflows/SEC_Data_Update.yml`（行 134・135・136・137・143）: 
+- `.github/workflows/TANUKI_VALUATION_Update.yml`（行 104・105・106・107・112）: `intrinsic_value_per_share`（**無い**）・`overall`（ある）・`validation`（**無い**）
 
 ## FINDINGS 2026-10-15 の読み手0件の6種（F3）
 

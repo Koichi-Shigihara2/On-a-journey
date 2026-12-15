@@ -48,7 +48,9 @@ JST = ZoneInfo("Asia/Tokyo")
 if repo_root not in sys.path:
     sys.path.insert(0, repo_root)
 from common.external_api import sec_get  # noqa: E402
+from common.sec_data.submissions import get_submissions  # noqa: E402
 from common.sec_data.utils import quarter_label  # noqa: E402
+from common import event_marks  # noqa: E402
 
 # 提出の遅れ: 次の報告期（最新の提出の対象期末＋3か月）の法定の提出期限を過ぎても提出が無ければ、
 # 期限を過ぎてからの平日の数を遅れの日数として、毎回アラートを出す（提出が見つかれば止まる）。
@@ -113,25 +115,19 @@ def _fetch_rss_form(cik: str, form_type: str) -> tuple:
 def get_filing_period(cik: str, accn: str) -> Optional[str]:
     """submissions API で特定 accn の reportDate (period end) を取得。
 
-    現状維持（意図的設計、SEC-SUBMISSIONS-DUAL-FETCH-1、2026-09-19判断確定）:
-    common/sec_data/fetcher.py::fetch_submissions() が同じ submissions API を
-    週次キャッシュ（submissions.json）として取得済みだが、本関数はあえて
-    参照せず特定accnのみをlive fetchする。新規提出直後は週次キャッシュに
-    未反映のため、TANUKI TAILの遅延検知（新規filing検知後すぐにperiodを
-    確定する必要がある）を成立させるための鮮度目的。単純な参照統合は
-    この鮮度要件を壊すリスクがあるため見送り、重複APIコールは許容する。
+    週次キャッシュ（submissions.json）は参照せず、その場で取る（SEC-SUBMISSIONS-DUAL-FETCH-1、
+    2026-09-19: 新規提出の直後は週次の保存に入っていない）。取得は common/sec_data/submissions.py の
+    1か所で、同じ実行の中では銘柄ごとに1回（[[EVENT-RISK-UNMODELED-1]]、2026-12-16）。
     """
-    try:
-        r = sec_get(f"https://data.sec.gov/submissions/CIK{cik}.json", "TAIL RSS", expect_json=True)
-        r.raise_for_status()
-        recent = r.json().get("filings", {}).get("recent", {})
-        accns  = recent.get("accessionNumber", [])
-        dates  = recent.get("reportDate", [])
-        for i, a in enumerate(accns):
-            if a == accn:
-                return dates[i] if i < len(dates) else None
-    except Exception as e:
-        print(f"  period 取得エラー: {e}")
+    data = get_submissions(cik, "TAIL RSS")
+    if not data:
+        return None
+    recent = data.get("filings", {}).get("recent", {})
+    accns  = recent.get("accessionNumber", [])
+    dates  = recent.get("reportDate", [])
+    for i, a in enumerate(accns):
+        if a == accn:
+            return dates[i] if i < len(dates) else None
     return None
 
 
@@ -141,14 +137,9 @@ def get_fiscal_year_end(cik: str) -> Optional[str]:
     次の報告期が10-Kか10-Qかを決めるのに使う。get_filing_period()と同じAPIで、提出の期限を
     過ぎた銘柄だけが呼ぶ（毎回の実行で全銘柄を呼ばない）。
     """
-    try:
-        r = sec_get(f"https://data.sec.gov/submissions/CIK{cik}.json", "TAIL RSS", expect_json=True)
-        r.raise_for_status()
-        fye = r.json().get("fiscalYearEnd")
-        return fye if fye and len(fye) == 4 and fye.isdigit() else None
-    except Exception as e:
-        print(f"  会計年度末 取得エラー: {e}")
-    return None
+    data = get_submissions(cik, "TAIL RSS")
+    fye = (data or {}).get("fiscalYearEnd")
+    return fye if fye and len(fye) == 4 and fye.isdigit() else None
 
 
 def _add_months(d: date, months: int) -> date:
@@ -547,6 +538,41 @@ def format_alert(alert: Dict[str, Any]) -> str:
     )
 
 
+def _fetch_document(url: str) -> Optional[str]:
+    try:
+        r = sec_get(url, "TAIL 出来事の印")
+        r.raise_for_status()
+        return r.text
+    except Exception as e:
+        print(f"  8-K の本文の取得エラー: {e}")
+        return None
+
+
+def update_event_marks(tickers: List[str], cik_map: Dict[str, Optional[str]], today: date) -> None:
+    """保有銘柄の出来事の印を作り直し（common/event_marks.py）、新しい印の出来事を1通にまとめて通知する。
+    送れた出来事には通知の日を残すので、同じ出来事は二度送らない。印は判定に使わない参考表示。"""
+    results: Dict[str, Dict[str, Any]] = {}
+    pending: Dict[str, List[Dict[str, Any]]] = {}
+    for ticker in tickers:
+        cik = cik_map.get(ticker)
+        data = get_submissions(cik, "TAIL RSS") if cik else None
+        if not data:
+            print(f"  [{ticker}] submissions が取れない → 印は前のまま")
+            continue
+        results[ticker] = event_marks.update_ticker(
+            ticker, cik, data.get("filings", {}).get("recent", {}), today=today, fetch_document=_fetch_document)
+        marked = sum(1 for e in results[ticker]["events"] if e["marked"])
+        print(f"  [{ticker}] 出来事 {len(results[ticker]['events'])}件（印 {marked}件）")
+        notices = event_marks.pending_notices(results[ticker], today)
+        if notices:
+            pending[ticker] = notices
+    if pending and send_discord(event_marks.notice_message(pending)):
+        for ticker, notices in pending.items():
+            for e in notices:
+                e["notified_at"] = today.isoformat()
+            event_marks.save(results[ticker])
+
+
 def main() -> None:
     from common.notify import consume_notify_flag
     consume_notify_flag()      # --notify（手元の実行でも Discord に送る）。付けなければ GitHub Actions の中だけ送る
@@ -605,6 +631,13 @@ def main() -> None:
     # Discord 通知
     for alert in all_alerts:
         send_discord(format_alert(alert))
+
+    # 出来事の印（参考表示。失敗しても RSS の監視の結果は変えない）
+    print("\n── 出来事の印 ──")
+    try:
+        update_event_marks(tickers, cik_map, now_jst.date())
+    except Exception as e:  # noqa: BLE001
+        print(f"  出来事の印の更新に失敗: {type(e).__name__}: {e}")
 
     # サマリ
     new_pending = [a for a in all_alerts if a["type"] == "new_filing"]

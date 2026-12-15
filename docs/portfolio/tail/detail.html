@@ -349,6 +349,12 @@ function loadAll() {
   });
   window._CTRL_ITEMS = CTRL_ITEMS; /* buildCtrl() から参照 */
 
+  /* 出来事の印（common/event_marks.py。SEC の提出の一覧から作る参考表示） */
+  var evP = fetch('../../common/event_marks/' + ticker + '.json?_=' + Date.now())
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .catch(function () { return null; })
+    .then(function (d) { S.events = d; });
+
   /* DCFシナリオ（将来株価 bear/base/bull） */
   var scenP = Promise.allSettled(['bear', 'base', 'bull'].map(function (sc) {
     return fetch('../scenario/' + ticker + '/' + sc + '.json?_=' + Date.now())
@@ -395,7 +401,7 @@ function loadAll() {
       });
     });
 
-  Promise.all([thP, rvP, kpiP, ctrlP, scenP, valP, navP]).then(render);
+  Promise.all([thP, rvP, kpiP, ctrlP, scenP, valP, navP, evP]).then(render);
 }
 
 /* ─── 一括描画 ─── */
@@ -406,6 +412,7 @@ function render() {
     buildThesis(),        /* セクション2: 投資テーゼ（折りたたみ） */
     '<div class="two-col">' + buildReview() + buildKpi() + '</div>', /* セクション3: 最新レビュー（左）| KPIトレンド（右） */
     '<div class="two-col">' + buildAi()    + buildDcf() + '</div>', /* セクション4: AI視点（左）| DCFシナリオ（右） */
+    buildEvents(),        /* 出来事の印（内部統制の上） */
     buildCtrl(),          /* セクション5: 内部統制（DCF直下） */
     buildHistory(),       /* セクション6: 過去レビュー履歴 */
   ];
@@ -867,6 +874,19 @@ function buildAiKpiForecast(rv) {
 /* ══════════════════════════════════
    セクション5: 内部統制
 ══════════════════════════════════ */
+function buildEvents() {
+  var out = '<div class="sec-hd">出来事 · SEC提出（直近1年）</div>';
+  if (!S.events) return out + '<div class="no-data">出来事の記録がまだ無い</div>';
+  var list = S.events.events || [];
+  if (!list.length) return out + '<div class="no-data">該当する提出なし</div>';
+  out += '<div style="margin-bottom:24px"><ul class="blist">' + list.map(function (e) {
+    var style = e.marked ? ' style="color:var(--red);font-weight:700"' : '';
+    return '<li class="event-item' + (e.marked ? ' event-marked' : '') + '"' + style + '>' + esc(e.date) + '　' + esc(e.label) +
+      ' <a href="' + esc(e.url) + '" target="_blank" rel="noopener">' + esc(e.form) + '</a></li>';
+  }).join('') + '</ul><div class="muted-meta">赤は印。5.02（役員の異動と報酬）は、本文が CEO・CFO の交代の語に当たったものだけ赤（取りこぼし・誤りがある）。参考表示で、判定には入れていません。</div></div>';
+  return out;
+}
+
 function buildCtrl() {
   var items  = window._CTRL_ITEMS || [];
   var out    = '<div class="sec-hd">内部統制 · SEC提出書類</div>';
@@ -878,7 +898,9 @@ function buildCtrl() {
     hasAny = true;
 
     out += '<div style="margin-bottom:24px">';
-    out += '<div class="sec-sub" style="margin-bottom:8px">' + esc(item.label) + '</div>';
+    /* 10-K の後は内部統制の出どころが Item 9A になる（sec_ctrl_fetcher.py） */
+    var label9a = item.key === 'item4' && d.form === '10-K';
+    out += '<div class="sec-sub" style="margin-bottom:8px">' + esc(label9a ? 'ITEM 9A（10-K） — 内部統制' : item.label) + '</div>';
 
     /* 有効性バッジ（Item 4 のみ） */
     if (item.badge) {
@@ -893,7 +915,7 @@ function buildCtrl() {
       var mw = d.material_weaknesses || [];
       if (mw.length) {
         out += '<div style="margin:8px 0"><div class="sec-sub" style="color:var(--red)">マテリアルウィークネス: あり</div>' +
-          '<div class="muted-meta">Item 4の該当箇所（「material weakness」を含む箇所の抜粋。弱点の数ではありません）</div>' +
+          '<div class="muted-meta">' + (label9a ? 'Item 9A' : 'Item 4') + 'の該当箇所（「material weakness」を含む箇所の抜粋。弱点の数ではありません）</div>' +
           '<ul class="blist">' + mw.map(function (s) { return '<li style="color:var(--red)">' + esc(s) + '</li>'; }).join('') + '</ul></div>';
       }
       /* 重要な不備（significant deficiency）も有無だけを出す（2026-10-08、index.htmlと同じ形。以前のdetail.htmlには表示自体が無かった）。

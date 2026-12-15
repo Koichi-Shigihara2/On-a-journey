@@ -32,6 +32,7 @@ if repo_root not in sys.path:
     sys.path.insert(0, repo_root)
 from common.sec_data import tickers as _tickers_mod  # noqa: E402
 from common.external_api import ExternalApiError, grok_messages, grok_text, sec_get  # noqa: E402
+from common.sec_data.submissions import recent_filings  # noqa: E402
 
 DATA_DIR     = os.path.join(repo_root, "docs", "portfolio", "tail", "data")
 CTRL_DIR     = os.path.join(DATA_DIR, "ctrl")
@@ -40,7 +41,6 @@ POS_IDX_PATH = os.path.join(DATA_DIR, "positions_index.json")
 JST = ZoneInfo("Asia/Tokyo")
 
 EDGAR_BASE = "https://www.sec.gov"
-EDGAR_DATA = "https://data.sec.gov"
 
 # ── Grok API ──────────────────────────────────────────────────
 XAI_API_KEY = os.getenv("XAI_API_KEY", "")
@@ -123,49 +123,9 @@ def _edgar_get(url: str) -> Optional[requests.Response]:
 
 def _get_recent_filings(cik: str, form: str = "10-Q", count: int = 1,
                          after_date: Optional[str] = None) -> List[Dict[str, Any]]:
-    """指定formのfiling一覧を直近から順に取得する（[[TAIL-SEC-ITEMS-1]]、
-    2026-09-13に旧`_get_recent_10q()`をform引数化して汎用化。呼び出し元は
-    `fetch_ctrl()`のみで従来通り`form="10-Q"`指定のため挙動は無変更）。
-
-    Args:
-        form: EDGAR上のform種別（"10-Q"・"10-K"等、大文字小文字は無視）
-        count: 取得件数上限
-        after_date: 'YYYY-MM-DD'形式。指定時、report_dateがこの日付
-            より新しい（strictly greater than）filingのみを対象にする
-            （直近10-Kのreport_date以降の10-Qのみに絞り込む用途、
-            前年度分の古い10-Qを二重処理しないため）
-    """
-    cik_int = int(cik.lstrip("0") or "0")
-    url  = f"{EDGAR_DATA}/submissions/CIK{cik_int:010d}.json"
-    resp = _edgar_get(url)
-    if not resp:
-        return []
-
-    data   = resp.json()
-    recent = data.get("filings", {}).get("recent", {})
-    forms  = recent.get("form", [])
-    accns  = recent.get("accessionNumber", [])
-    dates  = recent.get("filingDate", [])
-    reports = recent.get("reportDate", [])
-    pdocs  = recent.get("primaryDocument", [])
-
-    form_upper = form.strip().upper()
-    result: List[Dict[str, Any]] = []
-    for i, f in enumerate(forms):
-        if f.strip().upper() != form_upper:
-            continue
-        report_date = reports[i] if i < len(reports) else ""
-        if after_date and not (report_date and report_date > after_date):
-            continue
-        result.append({
-            "accession":      accns[i]  if i < len(accns)  else "",
-            "filing_date":    dates[i]  if i < len(dates)  else "",
-            "report_date":    report_date,
-            "primary_document": pdocs[i] if i < len(pdocs) else "",
-        })
-        if len(result) >= count:
-            break
-    return result
+    """指定formのfilingを新しい順に取る。submissions の読みは common/sec_data/submissions.py の1か所
+    （[[EVENT-RISK-UNMODELED-1]]、2026-12-16）。after_date 指定時は report_date がその日より後のものだけ。"""
+    return recent_filings(cik, form, count, after_date, "TAIL EDGAR")
 
 
 def _strip_html(html: str) -> str:
@@ -210,6 +170,20 @@ def _extract_item4_ctrl(text: str, max_chars: int = 6000) -> str:
         best_text = text[starts[0]:starts[0] + max_chars * 2]
 
     return best_text[:max_chars]
+
+
+def _extract_item9a_ctrl(text: str, max_chars: int = 6000) -> str:
+    """10-K の Part II Item 9A「Controls and Procedures」を抽出する。無ければ空（本文の先頭で代えない）。
+    「Item 9A」の直後に見出しがある箇所のうち、後ろに「Item 9B」が続く（目次の行より離れている）最後のものを選ぶ
+    （目次と本文中の参照は本体より前にあり、署名・証明書の中の参照には Item 9B が続かない）。"""
+    head_re = re.compile(r"(?i)item\s*9\s*a\b[\s\.\:\-\u2013\u2014]{0,10}controls?\s+and\s+procedures?")
+    end_re  = re.compile(r"(?i)item\s*9\s*b\b")
+    best = ""
+    for m in head_re.finditer(text):
+        m_end = end_re.search(text, m.end())
+        if m_end and m_end.start() - m.start() >= 200:
+            best = text[m.start():min(m_end.start(), m.start() + max_chars)]
+    return best
 
 
 def _report_date_to_quarter(report_date: str) -> str:
@@ -288,15 +262,19 @@ def _stored_latest(ticker: str) -> Optional[Dict[str, Any]]:
 
 
 def fetch_ctrl(ticker: str, cik: str):
-    """最新の10-QのItem 4を取得して評価する。
-    戻り値: 保存する内容のdict / 保存済みと同じ10-QならUNCHANGED / 取得できなければNone（失敗）。"""
+    """最新の10-QのItem 4（10-Kのほうが新しければ10-KのItem 9A）を取得して評価する。
+    戻り値: 保存する内容のdict / 保存済みと同じ書類ならUNCHANGED / 取得できなければNone（失敗）。"""
     print(f"\n[{ticker}] CIK={cik}")
-    filings = _get_recent_filings(cik, form="10-Q", count=1)
-    if not filings:
-        print(f"  [{ticker}] 10-Q 未発見")
+    quarterly = _get_recent_filings(cik, form="10-Q", count=1)
+    annual    = _get_recent_filings(cik, form="10-K", count=1)
+    if not quarterly and not annual:
+        print(f"  [{ticker}] 10-Q・10-K 未発見")
         return None
 
-    filing  = filings[0]
+    # 年次の後、次の10-Qまでは 10-K の Item 9A が最新の内部統制の開示（[[EVENT-RISK-UNMODELED-1]]、2026-12-16）
+    is_annual = bool(annual) and (not quarterly or annual[0]["filing_date"] > quarterly[0]["filing_date"])
+    form    = "10-K" if is_annual else "10-Q"
+    filing  = (annual if is_annual else quarterly)[0]
     accn    = filing["accession"]
     pdoc    = filing["primary_document"]
     report  = filing["report_date"]
@@ -308,7 +286,7 @@ def fetch_ctrl(ticker: str, cik: str):
     stored = _stored_latest(ticker)
     if (stored and stored.get("quarter") == _report_date_to_quarter(report)
             and stored.get("filing_date") == filed):
-        print(f"  [{ticker}] 変更なし（保存済みと同じ10-Q: {stored.get('quarter')} 提出 {filed}）")
+        print(f"  [{ticker}] 変更なし（保存済みと同じ{form}: {stored.get('quarter')} 提出 {filed}）")
         return UNCHANGED
 
     if not pdoc:
@@ -316,20 +294,24 @@ def fetch_ctrl(ticker: str, cik: str):
         return None
 
     url  = f"{EDGAR_BASE}/Archives/edgar/data/{cik_int}/{accn_nd}/{pdoc}"
-    print(f"  [{ticker}] 10-Q 取得: {url}")
+    print(f"  [{ticker}] {form} 取得: {url}")
     resp = _edgar_get(url)
     if not resp:
         return None
 
     html = resp.text
     # ファイルサイズが大きい場合、Controls and Procedures は後半にある
-    if len(html) > 600_000:
+    if len(html) > 600_000 and not is_annual:     # 10-K は Item 9A が切れるので全体を読む
         # 後半60%を対象にする
         html = html[int(len(html) * 0.35):]
 
     raw_text   = _strip_html(html)
-    item4_text = _extract_item4_ctrl(raw_text)
-    print(f"  [{ticker}] Item4 抽出: {len(item4_text)}文字")
+    item4_text = _extract_item9a_ctrl(raw_text) if is_annual else _extract_item4_ctrl(raw_text)
+    item_name  = "Item 9A" if is_annual else "Item 4"
+    print(f"  [{ticker}] {item_name} 抽出: {len(item4_text)}文字")
+    if not item4_text:
+        print(f"  [{ticker}] {item_name} が見つからない（{form}）")
+        return None
 
     analysis   = _analyze_ctrl_text(item4_text)
     quarter    = _report_date_to_quarter(report)
@@ -341,7 +323,7 @@ def fetch_ctrl(ticker: str, cik: str):
 
     excerpt = item4_text[:2000]
     print(f"  [{ticker}] Grok翻訳中...")
-    excerpt_ja = _translate_excerpt(excerpt, "10-Q の Item 4「Controls and Procedures」")
+    excerpt_ja = _translate_excerpt(excerpt, f"{form} の {item_name}「Controls and Procedures」")
     if excerpt_ja:
         print(f"  [{ticker}] 翻訳完了 ({len(excerpt_ja)}文字)")
     else:
@@ -358,6 +340,7 @@ def fetch_ctrl(ticker: str, cik: str):
         "item4_excerpt":          excerpt,
         "item4_excerpt_ja":       excerpt_ja,
         "fetched_at":             datetime.now(JST).isoformat(),
+        **({"form": "10-K"} if is_annual else {}),     # 10-K の Item 9A から作ったときだけ（画面の見出し）
     }
 
 

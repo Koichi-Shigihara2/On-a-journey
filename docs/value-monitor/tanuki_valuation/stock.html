@@ -746,6 +746,21 @@ function applySharedNav() {
   if (window.TickerLinks) window.TickerLinks.render();
 }
 
+// 出来事の印（common/event_marks.py。SEC の提出の一覧から作る参考表示で、理論株価・判定には入れない）。印がある銘柄だけ1行
+async function loadAndRenderEventMarks() {
+  try {
+    const res = await fetch(`../../common/event_marks/${ticker}.json`, { cache: 'no-cache' });
+    if (!res.ok) return;
+    const marked = ((await res.json()).events || []).filter(e => e.marked);
+    const row = document.getElementById('event-marks-row');
+    if (!row || !marked.length) return;
+    const items = marked.slice(0, 3).map(e => `${e.date} <a href="${e.url}" target="_blank" rel="noopener">${e.label}</a>`).join(' ／ ');
+    row.innerHTML = `🔔 <strong>出来事の印（直近1年・${marked.length}件）</strong>: ${items}${marked.length > 3 ? ' ほか' : ''}
+      <span style="font-size:12px;color:var(--text-dim,#94a3b8)">（SEC の提出から。参考表示で、理論株価・判定には入れていません）</span>`;
+    row.style.display = '';
+  } catch (e) { /* 記録が無ければ出さない */ }
+}
+
 async function loadData() {
   try {
     const response = await fetch(`data/${ticker}/latest.json`, { cache: 'no-cache' });
@@ -753,6 +768,7 @@ async function loadData() {
     globalData = await response.json();
     render(globalData);
     applySharedNav();
+    loadAndRenderEventMarks();
     loadAndRenderMatrices();
     loadAndRenderHypeSignal();
     loadCfData(globalData);
@@ -1090,6 +1106,7 @@ function render(d) {
         ⏳ <strong>${d.earnings_pending.label}</strong><br>
         <span style="font-size:12px">下の数字・理論株価・判定は前の四半期（期末 ${d.earnings_pending.layer3_period_end}）までのSECデータで計算しています。</span>
       </div>` : ''}
+      <div id="event-marks-row" style="display:none;margin-bottom:16px;padding:8px 16px;border:1px solid rgba(244,63,94,0.5);border-radius:8px;font-size:13px;line-height:1.6"></div>
       ${d.guidance_gap ? (d.guidance_gap.growth_gap_pt != null ? `
       <div id="guidance-gap-row" style="margin-bottom:16px;padding:10px 16px;background:rgba(148,163,184,0.08);border:1px solid rgba(148,163,184,0.35);border-radius:8px;font-size:13px;line-height:1.6">
         📐 <strong>成長率の前提とアナリストの予想の差: <span style="font-family:var(--mono)">${d.guidance_gap.growth_gap_pt > 0 ? '+' : ''}${d.guidance_gap.growth_gap_pt.toFixed(1)}pt</span></strong>

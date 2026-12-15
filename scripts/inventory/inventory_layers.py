@@ -977,6 +977,10 @@ _COMMON.update(
         "docs/common/stage_v2/{T}.json": "HypeCore の stage の定義v2の並行計算（stage_v2.py。公開前の並行運用。読み手は multiples の部品側の1件で、切り替えは STAGE-V2-ROLLOUT-1）",
         "config/monitor_tickers.yaml": "監視銘柄の一覧（人の入力。register_ticker.py の登録で足す）。市場データの取得・SEC・EPS ANALYZER・System Health が読む",
         "Discord（DISCORD_WEB_HOOK）": "System Health の通知（毎日の実行の結果）",
+        "docs/common/event_marks/{T}.json": "提出の一覧から作る出来事の印（直近1年。event_marks.py、[[EVENT-RISK-UNMODELED-1]]）。週1の SEC_Data_Update と平日の TAIL の RSS Monitor が書き、"
+                                            "TAIL の一覧・個別、VALUATION 個別の画面と Discord の通知が読む。参考表示で、判定・理論株価には入れない",
+        "common/_health_history.json": "System Health の日ごとの結果の記録（health_history.py）",
+        "docs/market-monitor/macro-pulse/data/05_signal_steps.json": "MACRO PULSE のシグナルの段の表（step_rules.py の定数の公開用の写し）。画面が読む",
     },
     UNREAD_KEY_NOTES={
         **{k: "残す（監査用）: 黒字化の予測から除いた分の種類別の内訳（by_kind のキー名）。画面・report.txt は exclusions（文）を読む。除外の額が合わないとき、人（Claude Code）が種類別の額をこのファイルで確かめる"
@@ -993,6 +997,8 @@ _COMMON.update(
            for k in ("net_income_5y_years", "previous_cover_date", "previous_cover_shares", "shares_end", "tce_end")},
         **{k: "残す（監査用）: 分割の調整の台帳の根拠。分割の調整を確かめるとき、人（Claude Code）が台帳（config/split_price_ledger.json）と突き合わせて読む（price_factor は multiples.py が台帳から読む〈動的〉）"
            for k in ("daily_close", "daily_date", "expected_factor", "observed_factor", "price_factor", "price_factor_reason", "recorded_price")},
+        **{k: "残す（記録）: System Health の日ごとの結果の記録（health_history.py）。過去の日の結果は作り直せない"
+           for k in ("_comment", "last_run", "problems")},
         "rules": "残す（監査用）: この JSON を作った規則の記録（回帰の方法・点の数・R²の下限・時点の基準・足し戻しの規則）。黒字化の予測の規則を変えた前後の比較のとき、人（Claude Code）が profitability.json で確かめる",
         "etf": "残す（写し）: 業種→ETF の写し。tests/test_sector_master.py が定数との一致を検査する（Market Pulse の sector_rotation.py は自分の SECTOR_MAP を持つ）",
     },

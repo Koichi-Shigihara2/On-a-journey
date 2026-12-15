@@ -315,9 +315,10 @@ class SECFetcher:
         errors: list = []
         accn_to_filingdate: Dict[str, str] = {}
         entity: Dict[str, Any] = {}
+        recent: Dict[str, Any] = {}
         accn_to_reportdate = self._fetch_submissions_for_cik(
             ticker, cik, former_names_out=former_names,
-            filingdate_out=accn_to_filingdate, errors_out=errors, entity_out=entity)
+            filingdate_out=accn_to_filingdate, errors_out=errors, entity_out=entity, recent_out=recent)
         if accn_to_reportdate is None:
             return None
 
@@ -350,6 +351,7 @@ class SECFetcher:
         if save:
             with open(out_path, "w", encoding="utf-8") as f:
                 json.dump(payload, f, ensure_ascii=False, indent=2)
+            self._update_event_marks(ticker, cik, recent)
 
         print(f"   [{ticker}] submissions取得完了 ({len(accn_to_reportdate)}件)")
         return payload if return_payload else accn_to_reportdate
@@ -358,7 +360,8 @@ class SECFetcher:
                                     former_names_out: Optional[list] = None,
                                     filingdate_out: Optional[Dict[str, str]] = None,
                                     errors_out: Optional[list] = None,
-                                    entity_out: Optional[Dict[str, Any]] = None) -> Optional[Dict[str, str]]:
+                                    entity_out: Optional[Dict[str, Any]] = None,
+                                    recent_out: Optional[Dict[str, Any]] = None) -> Optional[Dict[str, str]]:
         """指定CIKのsubmissions API（recent + 過去分アーカイブ）から
         {accn: reportDate} マッピングを取得する（キャッシュ・保存は行わない）。
 
@@ -391,6 +394,8 @@ class SECFetcher:
             # 業種のマスターの控え（SICコード・SICの説明・社名）。同じレスポンスの値で追加のAPIコールは無い
             entity_out.update({"sic": data.get("sic") or None, "sic_description": data.get("sicDescription") or None,
                                "entity_name": data.get("name") or None})
+        if recent_out is not None:
+            recent_out.update(data.get("filings", {}).get("recent", {}))
         self._extract_accn_reportdate(data.get("filings", {}).get("recent", {}), relevant_forms,
                                       accn_to_reportdate, filingdate_out)
 
@@ -415,6 +420,18 @@ class SECFetcher:
             self._extract_accn_reportdate(aresp.json(), relevant_forms, accn_to_reportdate, filingdate_out)
 
         return accn_to_reportdate
+
+    def _update_event_marks(self, ticker: str, cik: str, recent: Dict[str, Any]) -> None:
+        """同じ応答から出来事の印を作る（common/event_marks.py。追加の取得は無し、[[EVENT-RISK-UNMODELED-1]]）。
+        参考表示なので、失敗しても銘柄の取得は続ける。手元の保存先（data_dir）が既定でないときは書かない（テスト）。"""
+        default_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
+        if not recent or os.path.abspath(self.data_dir) != default_dir:
+            return
+        try:
+            from common import event_marks
+            event_marks.update_ticker(ticker, cik, recent)
+        except Exception as e:  # noqa: BLE001
+            print(f"   [{ticker}] [WARN] 出来事の印の更新に失敗: {type(e).__name__}: {e}")
 
     @staticmethod
     def _extract_accn_reportdate(recent_or_archive: dict, relevant_forms: set, out: Dict[str, str],

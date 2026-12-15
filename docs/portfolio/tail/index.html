@@ -478,7 +478,7 @@
           <th title="楽観バイアス: AIレビューが過度に楽観的な兆候を検出した場合●">BIAS</th>
           <th>乖離/損益</th>
           <th title="DCF: BASEシナリオで現在株価を超える最短時期">DCF</th>
-          <th title="内部統制: SEC 10-Q Item4の開示統制有効性評価">CTRL</th>
+          <th title="内部統制: SEC 10-Q Item4（10-Kの後は Item 9A）の開示統制の有効性。横の「出来事N」は直近1年の提出の印の件数">CTRL</th>
           <th title="エグジット距離: エグジット条件までの距離（SATELLITEのみ）">EXIT</th>
           <th>アクション</th>
         </tr>
@@ -800,6 +800,7 @@ var loadedScenarios      = {};   // { PLTR: { bear: {}, base: {}, bull: {} } }
 var predictionHistory    = {};   // { PLTR: [...], SOFI: [...], TSLA: [...] }
 var journalData          = [];   // entries array
 var loadedCtrl           = {};   // { SOUN: ctrlData }
+var loadedEvents = {};
 var ctrlIndex            = {};   // { SOUN: {quarters: [...]} }
 
 var TABS_CORE = ['ダッシュボード', 'テーゼ', '最新レビュー', 'KPIトレンド', 'DCFシナリオ', '内部統制'];
@@ -896,7 +897,13 @@ function loadPositions() {
               .catch(function () { return null; })
               .then(function (d) { loadedCtrl[ticker] = d || null; })
           : Promise.resolve();
-        return Promise.all([ctrlJob, ensureScenariosLoaded(ticker)]);
+        var eventsJob = (loadedEvents[ticker] === undefined)
+          ? fetch('../../common/event_marks/' + ticker + '.json?_=' + Date.now())
+              .then(function (r) { return r.ok ? r.json() : null; })
+              .catch(function () { return null; })
+              .then(function (d) { loadedEvents[ticker] = d || null; })
+          : Promise.resolve();
+        return Promise.all([ctrlJob, eventsJob, ensureScenariosLoaded(ticker)]);
       });
       Promise.all(jobs).then(function () { renderOverview(); });
     }
@@ -1123,6 +1130,13 @@ function renderUnifiedTable(items) {
       ctrlHtml = '<span class="ut-ctrl-ng" title="内部統制: 無効">NG</span>';
     } else {
       ctrlHtml = '<span class="ut-ctrl-un" title="内部統制: 判定不能">?</span>';
+    }
+
+    // 出来事の印（直近1年の印の件数。中身は個別ページ）
+    var marked = ((loadedEvents[ticker] || {}).events || []).filter(function (e) { return e.marked; });
+    if (marked.length) {
+      var evTip = marked.slice(0, 5).map(function (e) { return e.date + ' ' + e.label; }).join('\n');
+      ctrlHtml += ' <a class="ut-ctrl-ng ut-events" href="detail.html?ticker=' + ticker + '" title="' + esc(evTip) + '">出来事' + marked.length + '</a>';
     }
 
     // EXIT（SAT のみ）
