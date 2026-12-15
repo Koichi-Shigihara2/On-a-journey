@@ -1,6 +1,6 @@
 {
   "ticker": "VST",
-  "last_updated": "2026-12-13T22:47:07.034811",
+  "last_updated": "2026-12-15T08:47:10.043801",
   "quarters": [
     {
       "gaap_eps": 3.374251989381276,
@@ -58,17 +58,17 @@
       },
       "ai_analysis": {
         "health": "調整大",
-        "comment": "貸倒引当金異常変動はマクロ要因による一時的項目、デリバティブ公正価値変動は非現金・非経常的とされるが、GAAP EPS(3.37)がAdjusted EPS(2.24)を大幅に上回るため、市場がGAAPで判断する場合に一時的利益を過大に捉え企業実力が見えにくくなり過大評価リスクが高い。過小評価の可能性は低いが、デリバティブの反転や金融項目の持続性を注視すべき。",
+        "comment": "調整項目のうちderivative_fv_change(-583M)が大きく、GAAP EPS(3.37)は非現金・非経常の公正価値変動益によりinflatedされている。市場がGAAP EPSで判断する場合、企業のrecurringな実力(Adjusted EPS 2.24)を過大評価するリスクが高いため、過小評価の可能性は低い。loan_loss_provision_abnormalはマクロ変動による異常分として一時的とみなせるが、金融関連項目の再発リスクに注意。投資家は調整後EPSを重視し、デリバティブのヘッジ会計とボラティリティの持続性を監視すべきで、過大評価リスクを考慮したバリュエーションが求められる。",
         "sources": [
           {
             "item": "loan_loss_provision_abnormal",
-            "snippet": "マクロ変動による一時的影響",
-            "confidence": 0.8
+            "snippet": "マクロ変動による一時的影響。貸倒引当金の異常変動分として非経常項目と分類",
+            "confidence": 0.7
           },
           {
             "item": "derivative_fv_change",
-            "snippet": "非現金・非経常のデリバティブ時価評価変動",
-            "confidence": 0.6
+            "snippet": "非現金・非経常のデリバティブ時価評価変動。公正価値変動はボラティリティが高く recurring earnings から除外すべき",
+            "confidence": 0.85
           }
         ]
       }

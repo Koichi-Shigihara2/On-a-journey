@@ -1,6 +1,6 @@
 {
   "ticker": "RKLB",
-  "last_updated": "2026-12-13T22:46:00.371406",
+  "last_updated": "2026-12-15T08:45:40.155476",
   "quarters": [
     {
       "gaap_eps": -0.12215458556788208,
@@ -36,12 +36,12 @@
       "pretax_income": -76174000.0,
       "ai_analysis": {
         "health": "調整小",
-        "comment": "調整項目は一過性の在庫評価損であり恒常的コストではないため、GAAP EPS（-0.122）は一時的損失を織り込んでおり、市場がGAAPベースで評価する場合にRKLBの実力（調整後EPS -0.120）が過小評価される可能性がある。投資家は調整EPSに着目すべきで、過小評価リスクが存在する一方、在庫・サプライチェーンの今後の安定性を注視する必要がある。",
+        "comment": "調整項目は一過性の在庫評価損とされ、GAAP EPSをわずかに悪化させているが、Adjusted EPSとの差が0.002程度と極めて小さいため、市場がGAAPベースで判断していても企業の実力が見えにくくなる影響は限定的。投資家は在庫・サプライチェーンの管理効率に注目すべきで、過小評価リスクは小さいものの、同業他社と比較した在庫減損の再発可能性をモニタリングする必要がある。",
         "sources": [
           {
             "item": "inventory_writeoff",
-            "snippet": "一過性の在庫評価損としてadd_back調整。reason: 一過性の在庫評価損、extracted_from: us-gaap:InventoryWriteDown、category: 在庫・サプライチェーン関連。",
-            "confidence": 0.75
+            "snippet": "一過性の在庫評価損としてadd_backされており、非経常的な項目。reason: 一過性の在庫評価損、extracted_from: us-gaap:InventoryWriteDown",
+            "confidence": 0.65
           }
         ]
       }
