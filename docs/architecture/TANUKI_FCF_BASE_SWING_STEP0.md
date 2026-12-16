@@ -86,7 +86,7 @@ DELL の基準は直近の期末（2026-07-31）では 5.17B（`avg_5yr`）。**
 ## 8. 追記: 印の読み違いの修正と、「理論株価の動き＋段ごとの内訳」に替える案の STEP 0（2026-12-16。案を出して止める）
 
 ### 8-0. 修正（`fcf_swing` の基準の読み）
-- 読む値を `fcf_base.base_fcf` から、理論株価の計算が実際に使った `components.fcf_base_used` に直した。テストは pipeline を通す形を足した（`tests/test_fcf_swing_pipeline.py`）。
+- 読む値を `fcf_base.base_fcf` から、理論株価の計算が実際に使った `components.fcf_base_used` に直した。テストは pipeline を通す形を足した（`tests/test_fcf_swing_pipeline.py`（§8-5 の置き換えで削除した））。
 - ORCL（12-16）: 使った基準は 6.19→4.85B（−21.6%）。30% の内なので印は付かないまま。
 - 2026-09-01 から 12-16 の公開の履歴（118銘柄・22,278組の前後）で、基準の印が新しく付く回は 22 → 44。食い違う30回:
 

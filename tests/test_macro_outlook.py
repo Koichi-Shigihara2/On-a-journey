@@ -208,7 +208,8 @@ def test_scenario_unemployment_rises_with_more_hikes(stored):
 
 def test_build_without_hiking_stance(stored):
     s = dict(stored)
-    s["DFEDTARU"] = stored["DFEDTARU"] + [{"as_of": "2026-12-14", "value": 4.0}]     # 架空の利下げ
+    # 架空の利下げを最新の値にする（保存した系列は毎日延びるので、その日より後の実データは除く）
+    s["DFEDTARU"] = [x for x in stored["DFEDTARU"] if x["as_of"] < "2026-12-14"] + [{"as_of": "2026-12-14", "value": 4.0}]
     out = mo.build(s, datetime(2026, 12, 15, 6, tzinfo=timezone.utc))
     assert out["hiking"] is False
     assert [x["key"] for x in out["scenarios"]] == ["hold"]
