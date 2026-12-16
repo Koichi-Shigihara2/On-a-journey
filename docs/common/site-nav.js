@@ -2,10 +2,11 @@
  * On a Journey · 統一ナビゲーション挿入
  * 各ページの <header> 内の `.nav-links` または `[data-site-nav]`
  * を見つけて、共通ナビに置き換える。
- * ナビ項目の正本は ITEMS だけ（他のファイルに項目を書かない）。
+ * ナビ項目と HOME のカードの正本は LAYERS（6層の並び）だけ（他のファイルに項目を書かない）。
+ * HOME のカードは `[data-site-cards]` の中に描く。
  * ツール内のサブページへのリンクは `[data-sub-nav]`（置換の対象外）に置く。
  *
- * 公開: window.SiteNav.ITEMS（項目）・window.SiteNav.apply()（置換の再実行。
+ * 公開: window.SiteNav.LAYERS・ITEMS（項目）・window.SiteNav.apply()（置換の再実行。
  *       ヘッダーを後から描画するページは、描画の後に呼ぶ）
  *
  * GitHub Pages の base path（/On-a-journey/）を前提に絶対パスで構築。
@@ -13,40 +14,112 @@
 (function () {
   var BASE = '/On-a-journey';
 
-  var ITEMS = [
-    { key: 'home',         label: 'HOME',             href: BASE + '/' },
-    { key: 'tanuki-score', label: 'TANUKI SCORE',      href: BASE + '/value-monitor/tanuki_score/' },
-    { key: 'tanuki',       label: 'TANUKI Valuation',  href: BASE + '/value-monitor/tanuki_valuation/' },
-    { key: 'eps',          label: 'EPS Analyzer',      href: BASE + '/value-monitor/adjusted_eps_analyzer/' },
-    { key: 'stonks',       label: 'STONKS SILO',       href: BASE + '/value-monitor/stonks-silo/' },
-    { key: 'mp',           label: 'Market Pulse',      href: BASE + '/market-monitor/market-pulse/' },
-    { key: 'macro',        label: 'MACRO PULSE',       href: BASE + '/market-monitor/macro-pulse/' },
-    { key: 'universe',     label: '浅い段（S&P500）',   href: BASE + '/value-monitor/universe_screen/' },
-    { key: 'hype',         label: 'HYPE CORE',         href: BASE + '/value-monitor/hypecore/' },
-    { key: 'portfolio',    label: 'PORTFOLIO',         href: BASE + '/portfolio/' },
-    { key: 'tail',         label: 'TANUKI TAIL',       href: BASE + '/portfolio/tail/' }
+  // 6層の並び（docs/architecture/UI_STORY_DESIGN.md §8、UI-STORY-REDESIGN-1 段階①）。
+  // ナビと HOME のカードはこの定義だけから作る。tag・title・desc・cls・status は HOME のカード用
+  var HOME = { key: 'home', label: 'HOME', href: BASE + '/' };
+
+  var LAYERS = [
+    { name: '① 地合い', question: '今日の市場は強いか弱いか', items: [
+      { key: 'mp', label: 'Market Pulse', href: BASE + '/market-monitor/market-pulse/',
+        cls: 'card-mp', tag: 'market summary', title: ['MARKET', 'PULSE'], desc: '今日の市場の強弱と資金の動き' }
+    ] },
+    { name: '② 景気', question: '3〜6か月先に景気後退が来るか', items: [
+      { key: 'macro', label: 'MACRO PULSE', href: BASE + '/market-monitor/macro-pulse/',
+        cls: 'card-macro', tag: 'macro analysis', title: ['MACRO', 'PULSE'], desc: '3〜6か月先の景気後退リスク', status: 'LIVE · v6.0' }
+    ] },
+    { name: '③ 金利', question: '次の利下げ・利上げはいつか', items: [
+      { key: 'rates', label: '金利', href: BASE + '/market-monitor/rates/',
+        cls: 'card-rates', tag: 'rate turn', title: ['金利', 'RATES'], desc: '利上げ・利下げの転換の近さ' }
+    ] },
+    { name: '④ 候補', question: 'どの銘柄を見るか', items: [
+      { key: 'universe', label: '浅い段', href: BASE + '/value-monitor/universe_screen/',
+        cls: 'card-universe', tag: 's&p500 screen', title: ['浅い段', 'S&P500'], desc: 'S&P500から深掘りする候補を探す' },
+      { key: 'stonks', label: 'STONKS SILO', href: BASE + '/value-monitor/stonks-silo/',
+        cls: 'card-stonks', tag: 'discover · 10x candidates', title: ['STONKS', 'SILO'], desc: '赤字の成長企業から候補を探す' },
+      { key: 'eps', label: 'EPS Analyzer', href: BASE + '/value-monitor/adjusted_eps_analyzer/',
+        cls: 'card-vm', tag: 'equity analysis', title: ['EPS', 'ANALYZER'], desc: '調整後EPSから割安な銘柄を探す' },
+      { key: 'tanuki-score', label: 'TANUKI SCORE', href: BASE + '/value-monitor/tanuki_score/',
+        cls: 'card-score', tag: 'integrated signal', title: ['TANUKI', 'SCORE'], desc: '全銘柄から仕込み時の候補を探す' }
+    ] },
+    { name: '⑤ 個別', question: 'この銘柄をどう見るか', items: [
+      { key: 'tanuki', label: 'Valuation', href: BASE + '/value-monitor/tanuki_valuation/',
+        cls: 'card-tanuki', tag: 'valuation engine', title: ['TANUKI', 'VALUATION'], desc: '銘柄の理論株価と割安度を見る' },
+      { key: 'hype', label: 'HYPE CORE', href: BASE + '/value-monitor/hypecore/',
+        cls: 'card-hypecore', tag: 'lifecycle analysis', title: ['HYPE', 'CORE'], desc: '銘柄の期待と実体のずれを見る', countId: 'hypecore-status-count' }
+    ] },
+    { name: '⑥ 保有', question: '持っているものは大丈夫か', items: [
+      { key: 'portfolio', label: 'PORTFOLIO', href: BASE + '/portfolio/',
+        cls: 'card-portfolio', tag: 'portfolio tracker', title: ['PORT', 'FOLIO'], desc: '保有の評価損益と理論株価との差' },
+      { key: 'tail', label: 'TANUKI TAIL', href: BASE + '/portfolio/tail/',
+        cls: 'card-tail', tag: 'thesis tracker', title: ['TANUKI', 'TAIL'], desc: '保有の投資テーゼが崩れていないか' }
+    ] }
   ];
 
+  var ITEMS = LAYERS.reduce(function (all, l) { return all.concat(l.items); }, [HOME]);
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text) e.textContent = text;
+    return e;
+  }
+
+  function link(it, activeKey) {
+    var a = el('a', it.key === activeKey ? 'active' : '', it.label);
+    a.href = it.href;
+    return a;
+  }
+
   function build(activeKey) {
-    var nav = document.createElement('nav');
-    nav.className = 'site-nav';
-    ITEMS.forEach(function (it, i) {
-      if (i > 0) {
-        var sep = document.createElement('span');
-        sep.className = 'nav-sep';
-        nav.appendChild(sep);
-      }
-      var a = document.createElement('a');
-      a.href = it.href;
-      a.textContent = it.label;
-      if (it.key === activeKey) a.className = 'active';
-      nav.appendChild(a);
+    var nav = el('nav', 'site-nav');
+    [{ name: '', items: [HOME] }].concat(LAYERS).forEach(function (layer) {
+      var group = el('span', 'nav-layer');
+      group.appendChild(el('span', 'nav-layer-name', layer.name || '\u00a0'));
+      var links = el('span', 'nav-layer-links');
+      layer.items.forEach(function (it) { links.appendChild(link(it, activeKey)); });
+      group.appendChild(links);
+      nav.appendChild(group);
     });
     return nav;
   }
 
+  // HOME のカード（[data-site-cards] に層の見出し→カードの順で描く）
+  function renderCards(root) {
+    root.textContent = '';
+    LAYERS.forEach(function (layer) {
+      root.appendChild(el('div', 'sec', layer.name + ' — ' + layer.question));
+      var grid = el('div', 'cards');
+      layer.items.forEach(function (it) {
+        var a = el('a', 'card ' + it.cls);
+        a.href = it.href;
+        a.appendChild(el('div', 'card-tag', it.tag));
+        var title = el('div', 'card-title', it.title[0]);
+        title.appendChild(el('br'));
+        title.appendChild(document.createTextNode(it.title[1]));
+        a.appendChild(title);
+        a.appendChild(el('div', 'card-desc', it.desc));
+        var footer = el('div', 'card-footer');
+        var status = el('div', 'card-status');
+        status.appendChild(el('span', 'dot dot-live'));
+        status.appendChild(document.createTextNode(it.status || (it.countId ? 'LIVE · ' : 'LIVE')));
+        if (it.countId) {
+          var count = el('span');
+          count.id = it.countId;
+          status.appendChild(count);
+        }
+        footer.appendChild(status);
+        footer.appendChild(el('span', 'card-arrow', '→'));
+        a.appendChild(footer);
+        grid.appendChild(a);
+      });
+      root.appendChild(grid);
+    });
+  }
+
   function init() {
     var active = document.body.getAttribute('data-tool') || 'home';
+    var cards = document.querySelector('[data-site-cards]');
+    if (cards) renderCards(cards);
     // 既存の .nav-links / [data-site-nav] を全部置換
     var targets = document.querySelectorAll('.nav-links, [data-site-nav]');
     targets.forEach(function (t) {
@@ -80,7 +153,7 @@
     });
   }
 
-  window.SiteNav = { ITEMS: ITEMS, apply: init };
+  window.SiteNav = { LAYERS: LAYERS, ITEMS: ITEMS, apply: init };
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init);

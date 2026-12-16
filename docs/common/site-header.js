@@ -36,6 +36,8 @@
     'hype':         { title: 'HYPE CORE',         subtitle: '期待プレミアム・フェーズ判定' },
     'mp':           { title: 'MARKET PULSE',      subtitle: '市場センチメント・資金フロー' },
     'macro':        { title: 'MACRO PULSE',       subtitle: 'マクロ環境・景気後退リスク' },
+    'rates':        { title: '金利',              subtitle: '利上げ・利下げの転換' },
+    'universe':     { title: '浅い段',            subtitle: 'S&P500のスクリーン' },
     'portfolio':    { title: 'PORTFOLIO',         subtitle: '保有ポートフォリオ管理' },
     'tail':         { title: 'TANUKI TAIL',       subtitle: '長期投資テーゼ管理' }
   };

@@ -67,6 +67,14 @@
     .card-score .card-title{color:#84cc16}
     .card-portfolio{--acc-c:#f97316}
     .card-portfolio .card-title{color:#f97316}
+    .card-rates{--acc-c:var(--tool-home)}
+    .card-rates .card-title{color:var(--tool-home)}
+    .card-universe{--acc-c:var(--tool-discover)}
+    .card-universe .card-title{color:var(--tool-discover)}
+    [data-site-cards] .sec{margin-top:32px}
+    [data-site-cards] .sec:first-child{margin-top:0}
+    [data-site-cards] .sec{font-size:12px;letter-spacing:.08em;margin-bottom:12px}
+    [data-site-cards] .cards{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
     /* TANUKI TAIL は site-theme.css の --tool-* を使う（body[data-tool] と同じ色） */
     .card-tail{--acc-c:var(--tool-tail)}
     .card-tail .card-title{color:var(--tool-tail)}
@@ -100,100 +108,8 @@
     <div class="hero-sub">米国株市場の分析・監視ツール群。EPS品質、マクロ景気フェーズ、マーケットサマリーを統合管理。</div>
   </div>
 
-  <!-- Tools -->
-  <div class="sec">tools</div>
-  <div class="cards">
-    <a href="value-monitor/tanuki_score/" class="card card-score">
-      <div class="card-tag">integrated signal</div>
-      <div class="card-title">TANUKI<br>SCORE</div>
-      <div class="card-desc">ファンダ×タイミングの2軸で全銘柄を5分類。仕込み時・仕込み待ち・利確検討を一目で判断。</div>
-      <div class="card-footer">
-        <div class="card-status"><span class="dot dot-live"></span>LIVE</div>
-        <span class="card-arrow">→</span>
-      </div>
-    </a>
-
-    <a href="value-monitor/tanuki_valuation/" class="card card-tanuki">
-      <div class="card-tag">valuation engine</div>
-      <div class="card-title">TANUKI<br>VALUATION</div>
-      <div class="card-desc">Koichi式v5.1による本質的価値 × 成長期待プレミアム × モメンタム波高。<br>過去実績＋AIセグメントKPIで実証計算。</div>
-      <div class="card-footer">
-        <div class="card-status"><span class="dot dot-live"></span>LIVE</div>
-        <span class="card-arrow">→</span>
-      </div>
-    </a>
-
-    <a href="value-monitor/adjusted_eps_analyzer/" class="card card-vm">
-      <div class="card-tag">equity analysis</div>
-      <div class="card-title">EPS<br>ANALYZER</div>
-      <div class="card-desc">GAAP vs Non-GAAP EPS の乖離を可視化。SEC EDGAR XBRLデータと Grok API による調整項目の品質分析。</div>
-      <div class="card-footer">
-        <div class="card-status"><span class="dot dot-live"></span>LIVE</div>
-        <span class="card-arrow">→</span>
-      </div>
-    </a>
-
-    <a href="value-monitor/stonks-silo/" class="card card-stonks">
-      <div class="card-tag">discover · 10x candidates</div>
-      <div class="card-title">STONKS<br>SILO</div>
-      <div class="card-desc">「次のPLTR $7を見つけ、次のSRGAを避ける」<br>良い赤字・生存能力・隠れ黒字化の3本柱で成長初期銘柄を評価。</div>
-      <div class="card-footer">
-        <div class="card-status"><span class="dot dot-live"></span>LIVE</div>
-        <span class="card-arrow">→</span>
-      </div>
-    </a>
-
-    <a href="market-monitor/market-pulse/" class="card card-mp">
-      <div class="card-tag">market summary</div>
-      <div class="card-title">MARKET<br>PULSE</div>
-      <div class="card-desc">主要指数・セクター・マクロ指標のデイリーサマリー。yfinance + RSS フィードによる自動収集。</div>
-      <div class="card-footer">
-        <div class="card-status"><span class="dot dot-live"></span>LIVE</div>
-        <span class="card-arrow">→</span>
-      </div>
-    </a>
-
-    <a href="market-monitor/macro-pulse/" class="card card-macro">
-      <div class="card-tag">macro analysis</div>
-      <div class="card-title">MACRO<br>PULSE</div>
-      <div class="card-desc">景気後退リスクの3層スコアリング。Yield Curve、ISM、HY Spread など8指標による3〜6ヶ月先行シグナル。</div>
-      <div class="card-footer">
-        <div class="card-status"><span class="dot dot-live"></span>LIVE · v6.0</div>
-        <span class="card-arrow">→</span>
-      </div>
-    </a>
-
-    <a href="value-monitor/hypecore/" class="card card-hypecore">
-      <div class="card-tag">lifecycle analysis</div>
-      <div class="card-title">HYPE<br>CORE</div>
-      <div class="card-desc">期待と実体の関係性からハイプサイクル上の現在位置を判定。S0〜S4ステージ・フェーズ・推奨を<span id="hypecore-ticker-count">60</span>銘柄に適用。</div>
-      <div class="card-footer">
-        <div class="card-status"><span class="dot dot-live"></span>LIVE · <span id="hypecore-status-count">60銘柄</span></div>
-        <span class="card-arrow">→</span>
-      </div>
-    </a>
-
-    <a href="portfolio/" class="card card-portfolio">
-      <div class="card-tag">portfolio tracker</div>
-      <div class="card-title">PORT<br>FOLIO</div>
-      <div class="card-desc">保有銘柄の時価残高・評価損益・理論株価乖離を一元管理。TANUKI SCOREと連動した売買判断サポート。</div>
-      <div class="card-footer">
-        <div class="card-status"><span class="dot dot-live"></span>LIVE</div>
-        <span class="card-arrow">→</span>
-      </div>
-    </a>
-
-    <a href="portfolio/tail/" class="card card-tail">
-      <div class="card-tag">thesis tracker</div>
-      <div class="card-title">TANUKI<br>TAIL</div>
-      <div class="card-desc">保有銘柄の長期投資テーゼ・KPI・決算ごとのレビューを管理。SEC提出の監視と DECISION LOG（パスワード保護）。</div>
-      <div class="card-footer">
-        <div class="card-status"><span class="dot dot-live"></span>LIVE</div>
-        <span class="card-arrow">→</span>
-      </div>
-    </a>
-
-  </div>
+  <!-- Tools（層の見出しとカードは common/site-nav.js の定義から描く） -->
+  <div data-site-cards></div>
 
   <!-- Features -->
   <div class="features">
@@ -236,9 +152,7 @@
       .then(data => {
         if (!data || !Array.isArray(data.tickers)) return;
         const n = data.tickers.length;
-        const el1 = document.getElementById('hypecore-ticker-count');
         const el2 = document.getElementById('hypecore-status-count');
-        if (el1) el1.textContent = n;
         if (el2) el2.textContent = n + '銘柄';
       })
       .catch(() => {
