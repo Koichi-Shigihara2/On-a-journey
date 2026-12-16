@@ -66,8 +66,7 @@ def load_stubbed_pipeline():
     """依存モジュールをMagicMockにした状態でimportしたpipelineを返す（2回目以降は同じもの）。"""
     global _pipeline
     if _pipeline is None:
-        # fcf_swing は growth_sanity の関数を名前で取り込むので、スタブにつながった版を残さない
-        with temporary_modules({name: MagicMock() for name in STUBBED_DEPS}, fresh=("fcf_swing",)):
+        with temporary_modules({name: MagicMock() for name in STUBBED_DEPS}, fresh=("iv_move",)):
             sys.modules.pop("pipeline", None)
             _pipeline = importlib.import_module("pipeline")
     sys.modules["pipeline"] = _pipeline

@@ -837,7 +837,7 @@ def test_untracked_new_output_gets_nginv1_and_its_blob_is_hashed(tmp_path, monke
     assert any("NG-INV-1" in x and "out/new.json" in x for x in ng)
 
 
-# ---- 2026-12-16: 台帳を空にした後の確かめ（本物の二重は NG、CAGR_MAX_SWING は数えない）
+# ---- 2026-12-16: 台帳を空にした後の確かめ（本物の二重は NG）
 
 def _rule_files(rule_id, sources):
     """段階 tanuki の規則の検出式と skip_line を、テスト用の入力（パス→中身）に当てて、当たったファイルを返す。"""
@@ -863,10 +863,6 @@ def test_real_duplicate_is_ng_in_every_layer_that_had_a_ledger_entry():
             ng, _ = inv.check_inventory({"outputs": []}, now, known_rules=inv.LAYERS[layer]["KNOWN_DUPLICATE_RULES"],
                                         out_json=f"{layer}_layer.json", tag=layer)
             assert any("NG-INV-3" in x and rule_id in x for x in ng), (layer, rule_id)
-
-
-def test_cagr_max_swing_is_not_a_growth_bound():
-    assert _rule_files("growth_bounds", {"f.py": "CAGR_MAX_SWING = 0.20    # 印を付ける幅\n"}) == []
 
 
 def test_ledger_entry_still_turns_duplicate_into_warn():

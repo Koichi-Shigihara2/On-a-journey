@@ -281,9 +281,7 @@ _TANUKI.update(
          "skip_line": r"upsideBeta|upside_percent_beta|X_MAX_CLIP|upside\s*>=\s*0\s*\?\s*'\+'"},
         {"id": "growth_bounds", "name": "成長率の上限・下限",
          "patterns": [r"(?i)^\s*(?:self\.)?_?(?:growth|g|cagr)_(?:cap|floor|max|min|upper|lower)(?![a-z])\w*\s*=(?!=)",
-                      r"(?i)^\s*(?:self\.)?_?(?:cap|floor|max|min)_(?:growth|g|cagr)(?![a-z])\w*\s*=(?!=)"],
-         # fcf_swing.py の CAGR_MAX_SWING は「印を付ける変化の幅」で、成長率の上限そのものではない
-         "skip_line": r"^\s*CAGR_MAX_SWING\s*="},
+                      r"(?i)^\s*(?:self\.)?_?(?:cap|floor|max|min)_(?:growth|g|cagr)(?![a-z])\w*\s*=(?!=)"]},
         # 2026-12-10 [[DUPLICATE-RULES-ZERO-EPIC-1]] 規則8: βの表・範囲・決め方・WACCの式は calculator/wacc.py の1か所
         # （SECTOR_DEFAULT_BETA・BETA_FLOOR/CAP・YF_BETA_MIN/MAX・resolve_beta・calculate_wacc）。beta_fetcher.calc_capped_beta
         # （書き込み時のクリップ）と data_fetcher._determine_beta（override の優先順位）は wacc.py の定数・resolve_beta を読む呼び出し側で、
