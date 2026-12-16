@@ -29,7 +29,7 @@
 |---|---|---|---|---|
 | UI-STORY-REDESIGN-1 | 全体の画面を、MARKET PULSE を手本に、機能がストーリーとして分かる形に直す | 2026-10-19 | 未着手（下の「進み具合」） | OUTPUT-INVENTORY-CHECK-1（済）・NAV-MOBILE-1（済）・MACRO-PULSE-CONCEPT-SPLIT-1・MARKET-PULSE-NAV-SECTOR-VIEW-1 |
 | MACRO-PULSE-CONCEPT-SPLIT-1 | MACRO PULSE を上から順に読める形に整理（目的ごとに画面を分けてもよい） | 2026-11-01 | 未着手 | UI-STORY-REDESIGN-1 |
-| MARKET-PULSE-NAV-SECTOR-VIEW-1 | HOME・ナビの並びと、Market Pulse のセクター4象限の見やすさ | 2026-11-01 | 未着手 | UI-STORY-REDESIGN-1 |
+| MARKET-PULSE-NAV-SECTOR-VIEW-1 | HOME・ナビの並びと、Market Pulse のセクター4象限の見やすさ | 2026-11-01 | 済（2026-12-16。①は UI-STORY 段階①、②③は `b4b290671b`） | UI-STORY-REDESIGN-1 |
 | HUMAN-JUDGMENT-LOG-1 | Koichi の短期の見立てを記録し、システムの判定と 30・60・90 日後のリターンで比べる | 2026-11-06 | 未着手（アイデア） | — |
 | STONKS-MOBILE-COLUMNS-1 | STONKS の一覧が、モバイル幅で3列しか見えず、横に動かせる手がかりが無い | 2026-10-10 | 未着手（対応案あり・実装しない） | — |
 | EXTERNAL-TRIGGER-MARKETPULSE-RECHECK-1 | 外部起動の Worker の空き cron で Market Pulse の成功を確かめ、失敗なら再実行 | 2026-10-07 | 保留（着手前に決めること有り） | — |
@@ -78,7 +78,7 @@
 - 実装は**未着手**（画面の作り直しのコミットは無い。手本を MARKET PULSE に決めた 2026-11-01 の記録だけ）
 - 前提の状況: OUTPUT-INVENTORY-CHECK-1（R-A。11層の段階1〜3）は 2026-10-23 に完了＝着手条件の主な部分は満たした。NAV-MOBILE-1（ナビの折り返し）も完了。BACKLOG が 0 件になった後、という条件が残る
 - 入力として溜まっているもの: HypeCore の「期待の正体」の定型文を銘柄ごとにするか（10-21）・TAIL のレビューで作って画面に出していない AI の文と品質の印（10-22）・Market Pulse の誰も読まない 48 キー（10-23）
-- 同じ方向の別項目: MACRO-PULSE-CONCEPT-SPLIT-1・MARKET-PULSE-NAV-SECTOR-VIEW-1（どちらも 2026-11-01、未着手）
+- 同じ方向の別項目: MACRO-PULSE-CONCEPT-SPLIT-1（2026-11-01、未着手）・MARKET-PULSE-NAV-SECTOR-VIEW-1（2026-12-16 済）
 
 ## 件数
 

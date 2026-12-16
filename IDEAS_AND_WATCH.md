@@ -434,24 +434,6 @@ SGA（selling_general_and_administrative）・SM（selling_and_marketing）
 
 ---
 
-### [MARKET-PULSE-NAV-SECTOR-VIEW-1] HOME・ナビの並びと、Market Pulseのセクター4象限の見やすさ
-**①（並び）は済（2026-12-16 公開、[[UI-STORY-REDESIGN-1]] 段階①）。** 並びは6層（①地合い〜⑥保有）で、定義は `docs/common/site-nav.js` の `LAYERS` の1か所。残りは②③
-**優先度:** 低（画面の要望。着手はBACKLOGが0件になった後）
-**登録日:** 2026-11-01
-**発見:** Koichiさんの希望（2026-11-01）
-
-#### 内容
-① HOME（`docs/index.html`のカード）とナビ（`docs/common/site-header.js`）の並びを、MARKET PULSE → MACRO PULSE を先頭にする。ほかは今の順のまま
-② Market Pulseのセクター4象限のグラフ（`docs/market-monitor/market-pulse/index.html`「セクター4象限（週次の位置…）」、段階5）で、表示するセクターを選べるようにする。既定は全部表示（線が密集して動きが分かりにくい）
-③ 同じ画面のセクターの表の「週次の位置」の行で、グラフのセクターごとの色をセクター名の左に出す
-
-#### 分かっていること（チャット側、2026-11-01）
-- ①: HOMEのカードの並び・site-header.jsのナビの並び、両方を変える。ナビのリンクの検査（NAV-LINK系のテスト・browser_checks）が並びを前提にしていないかを着手時に確かめる
-- ③: セクターの色は、グラフと表で同じ定義（1か所）から取る。同じ画面のウォッチの表（セクターの列）にも同じ色を出す
-- ②③は表示だけで、`market_data.json`の出力は変えない見込み
-
----
-
 ### [MACRO-PULSE-CONCEPT-SPLIT-1] MACRO PULSEを、上から順に読み解ける形に整理する（目的ごとに画面を分けてもよい）
 **優先度:** 低（画面の作り直しの案。着手はBACKLOGが0件になった後）
 **登録日:** 2026-11-01
