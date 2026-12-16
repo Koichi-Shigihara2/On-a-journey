@@ -62,7 +62,7 @@
     }
   },
   "upside_percent": -57.1,
-  "calculation_date": "2026-12-16T12:45:28+09:00",
+  "calculation_date": "2026-12-16T14:04:38+09:00",
   "formula": "Koichi式 v8.2.0（動的WACC + tapering DCF + FCFベース自動判定 + 成長オプション）",
   "dcf_type": "tapering",
   "growth": {
@@ -219,7 +219,7 @@
       "total_transient_amount": 140400000,
       "ai_assessment": {
         "assessment": "transient",
-        "reasoning": "市場金利変動によるローン公正価値の評価損益で、事業運営上の一時的要因であり構造的悪化を示すものではない。"
+        "reasoning": "市場金利変動によるローン公正価値評価損益は金融市場の一時的調整であり、事業運営の問題や収益力の構造的悪化を示すものではない。"
       }
     },
     "action": "excluded",
@@ -487,7 +487,6 @@
     "qx": false,
     "qy": false
   },
-  "fcf_swing": null,
   "method_change_applied": [
     "FCF-DEFINITION-SINGLE-SOURCE-1",
     "FCF-DEFINITION-SINGLE-SOURCE-1-2",
@@ -523,6 +522,7 @@
     "GROWTH-PREMIUM-REVERSE-DCF-UNIFY-1",
     "PHASE2-CAP-NOT-APPLIED-1"
   ],
+  "iv_move": null,
   "fcf_history": [
     {
       "year": 2021,
