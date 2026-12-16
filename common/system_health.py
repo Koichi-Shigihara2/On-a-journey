@@ -1217,6 +1217,58 @@ def discord_notify_label(sent: bool) -> str:
     return "Discord通知: ❌ 送信失敗（HTTPステータスはstderr参照）"
 
 
+# ── S. 大きく動いた日の事後分析の材料（[[MARKETPULSE-MOVE-POSTMORTEM-EPIC-1]] ③、2026-12-16） ──
+# docs/market-monitor/market-pulse/data/materials/YYYY-MM-DD.json は夜のMarket Pulseの回が起動した日だけ書く。
+# 直近 _MATERIALS_DAYS 取引日（開始日以降）のうち起動した日にファイルが無ければ⚠️、置いてあるファイルが読めない・キーが欠けていれば⚠️。
+# 起動の判定は postmortem_materials.trigger（1か所）を使う。🔴にはしない（--date で作り直せる。外の取得は Yahoo・FRED・FRB）
+_MATERIALS_DIR = os.path.join(_REPO_ROOT, "docs", "market-monitor", "market-pulse", "data", "materials")
+_MATERIALS_START = "2026-12-16"
+_MATERIALS_DAYS = 5
+_MATERIALS_KEYS = ("date_et", "trigger", "M", "X", "C", "E", "H", "missing")
+
+
+def _check_s(data_dir: Optional[str] = None, now: Optional[datetime] = None, trigger=None) -> dict:
+    data_dir = data_dir or _MATERIALS_DIR
+    now = now or _utcnow()
+
+    def result(label, ok, detail):
+        return {"label": label, "ok": ok, "detail": detail, "critical": False}
+
+    from common.market_data import calendar_universe as cu
+    if trigger is None:
+        from src.market.market_pulse.postmortem_materials import trigger
+    names = sorted(n for n in (os.listdir(data_dir) if os.path.isdir(data_dir) else []) if re.fullmatch(r"\d{4}-\d{2}-\d{2}\.json", n))
+    problems = []
+    last_missing = 0
+    for n in names:
+        try:
+            with open(os.path.join(data_dir, n), encoding="utf-8") as f:
+                doc = json.load(f)
+            lost = [k for k in _MATERIALS_KEYS if k not in doc]
+            if lost:
+                problems.append(f"{n[:-5]}のキーが欠け（{', '.join(lost)}）")
+            else:
+                last_missing = len(doc["missing"])
+        except Exception as e:
+            problems.append(f"{n[:-5]}を読めない（{type(e).__name__}）")
+    latest = cu.nyse_latest_closed_day(now)
+    for d in cu.nyse_trading_days_ending(latest, _MATERIALS_DAYS) if latest else []:
+        if d < _MATERIALS_START or f"{d}.json" in names:
+            continue
+        try:
+            t = trigger(d)
+        except Exception as e:
+            problems.append(f"{d}の起動を判定できない（{type(e).__name__}）")
+            continue
+        if t and t.get("fired"):
+            problems.append(f"起動した日 {d} の材料が無い")
+    if problems:
+        detail = " / ".join(problems)
+        return result(f"⚠️  {detail}", False, detail)
+    detail = f"材料 {len(names)}日分" + (f"（最新 {names[-1][:-5]}・欠け {last_missing}件）" if names else "")
+    return result(f"✅ {detail}", True, detail)
+
+
 def build_one_line(run_date: str, results: dict, summary: str = "") -> str:
     """Discord の1行。summary は「⚠️ 3件（うち 🆕 1件、最長6日連続）」（common/health_history.py）。あれば状態の後ろに置く"""
     severity = _overall_severity(results)
@@ -1226,7 +1278,7 @@ def build_one_line(run_date: str, results: dict, summary: str = "") -> str:
         "A": "SEC", "B": "Score", "C": "Latest", "D": "Actions", "E": "Silo",
         "F": "Tail", "G": "Hype", "H": "Config", "I": "EPS", "J": "CronRuns",
         "K": "TickerAudit", "L": "MacroData", "M": "SecFresh", "N": "Headlines", "O": "Intraday",
-        "P": "ExtChange", "Q": "Fresh", "R": "DailyVal",
+        "P": "ExtChange", "Q": "Fresh", "R": "DailyVal", "S": "Materials",
     }
     for key, label in labels.items():
         r = results.get(key, {})
@@ -1418,6 +1470,8 @@ def main() -> int:
     label_q, ok_q, det_q = q["label"], q["ok"], q["detail"]
     r = _check_r()
     label_r, ok_r, det_r = r["label"], r["ok"], r["detail"]
+    s_ = _check_s()
+    label_s, ok_s, det_s = s_["label"], s_["ok"], s_["detail"]
 
     results = {
         "A": {"ok": ok_a, "short": det_a.split("件")[0] + "件" if "件" in det_a else det_a[:10]},
@@ -1446,10 +1500,12 @@ def main() -> int:
         "Q": {"ok": ok_q, "short": det_q},
         # R（日足の検証の印、2026-11-28）も切らない（銘柄・日付が通知から読めるように）
         "R": {"ok": ok_r, "short": det_r},
+        # S（大きく動いた日の事後分析の材料、[[MARKETPULSE-MOVE-POSTMORTEM-EPIC-1]] ③）も切らない
+        "S": {"ok": ok_s, "short": det_s},
     }
     labels = {"A": label_a, "B": label_b, "C": label_c, "D": label_d, "E": label_e, "F": label_f, "G": label_g,
               "H": label_h, "I": label_i, "J": label_j, "K": label_k, "L": label_l, "M": label_m,
-              "N": label_n, "O": label_o, "P": label_p, "Q": label_q, "R": label_r}
+              "N": label_n, "O": label_o, "P": label_p, "Q": label_q, "R": label_r, "S": label_s}
     for key, r in results.items():
         r["severity"] = _item_severity(labels[key], r["ok"])
     # Jは自身の判定（⚪初回待ちを含む）の絵文字をそのまま使う
@@ -1488,6 +1544,7 @@ def main() -> int:
         print(f"[P] ExternalChange: {label_p}")
         print(f"[Q] Freshness:     {label_q}")
         print(f"[R] DailyValidation: {label_r}")
+        print(f"[S] Materials:     {label_s}")
         print(f"Overall: {_overall_text(severity, n_problem)}")
         if summary:
             print(f"継続: {summary}")

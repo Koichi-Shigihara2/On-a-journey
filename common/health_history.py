@@ -77,7 +77,7 @@ def load_ack(today: str, path: Optional[str] = None, warn_path: Optional[str] = 
 
 
 def problem_keys(results: Dict[str, dict], p: Optional[dict] = None) -> Dict[str, dict]:
-    """今回の問題の一覧 {キー: {"item", "severity", "text"}}。項目（A〜R）の重大度が0より大きいものを1件ずつ。
+    """今回の問題の一覧 {キー: {"item", "severity", "text"}}。項目（A〜S）の重大度が0より大きいものを1件ずつ。
     [P] は台帳に無い新しい件を1件ずつ（kind・ticker・match）と、FOMC のキャッシュが古い場合を別の問題にする。
     結果に targets（{対象: 重大度}）がある項目（[M] の銘柄）は「項目:対象」（M:CEG）を1件ずつ。対象ごとに台帳・継続日数が付く"""
     out: Dict[str, dict] = {}

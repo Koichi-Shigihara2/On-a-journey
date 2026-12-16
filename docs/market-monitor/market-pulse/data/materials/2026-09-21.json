@@ -1,0 +1,373 @@
+{
+ "date_et": "2026-09-21",
+ "prev_date_et": "2026-09-18",
+ "trigger": {
+  "window": 60,
+  "threshold_sigma": 2.0,
+  "spx": {
+   "pct": 1.49,
+   "sigma": 2.16,
+   "std_pct": 0.691
+  },
+  "ndq": {
+   "pct": 2.26,
+   "sigma": 2.08,
+   "std_pct": 1.087
+  },
+  "fired": true
+ },
+ "M": [
+  {
+   "id": "M1",
+   "index": "S&P500",
+   "item": "前日比",
+   "pct": 1.49,
+   "close": 7764.7,
+   "prev_close": 7650.5
+  },
+  {
+   "id": "M2",
+   "index": "S&P500",
+   "item": "ギャップ（前日終値→寄り付き）",
+   "pct": 0.55,
+   "share_pct": 37,
+   "open_source": "5分足"
+  },
+  {
+   "id": "M3",
+   "index": "S&P500",
+   "item": "日中（寄り付き→引け）",
+   "pct": 0.94,
+   "share_pct": 63
+  },
+  {
+   "id": "M4",
+   "index": "S&P500",
+   "item": "最初の1時間（9:30→10:30）",
+   "pct": 0.36,
+   "share_pct": 24
+  },
+  {
+   "id": "M5",
+   "index": "S&P500",
+   "item": "変化が最大の30分",
+   "pct": 0.2,
+   "share_pct": 14,
+   "time_et": "09:30"
+  },
+  {
+   "id": "M6",
+   "index": "NASDAQ",
+   "item": "前日比",
+   "pct": 2.26,
+   "close": 27122.09,
+   "prev_close": 26522.54
+  },
+  {
+   "id": "M7",
+   "index": "NASDAQ",
+   "item": "ギャップ（前日終値→寄り付き）",
+   "pct": 0.77,
+   "share_pct": 34,
+   "open_source": "5分足"
+  },
+  {
+   "id": "M8",
+   "index": "NASDAQ",
+   "item": "日中（寄り付き→引け）",
+   "pct": 1.49,
+   "share_pct": 66
+  },
+  {
+   "id": "M9",
+   "index": "NASDAQ",
+   "item": "最初の1時間（9:30→10:30）",
+   "pct": 0.74,
+   "share_pct": 33
+  },
+  {
+   "id": "M10",
+   "index": "NASDAQ",
+   "item": "変化が最大の30分",
+   "pct": 0.47,
+   "share_pct": 21,
+   "time_et": "09:30"
+  }
+ ],
+ "X": [
+  {
+   "id": "X1",
+   "symbol": "^TNX",
+   "name": "米10年債利回り",
+   "unit": "bp",
+   "day_change": -3.5,
+   "value": 4.963,
+   "overnight": -3.9,
+   "intraday": 0.4
+  },
+  {
+   "id": "X2",
+   "symbol": "DX-Y.NYB",
+   "name": "ドル指数",
+   "unit": "%",
+   "day_change": 0.21,
+   "value": 100.43,
+   "overnight": 0.08,
+   "intraday": 0.15
+  },
+  {
+   "id": "X3",
+   "symbol": "CL=F",
+   "name": "WTI原油",
+   "unit": "%",
+   "day_change": -4.51,
+   "value": 95.78,
+   "overnight": -3.21,
+   "intraday": -0.52
+  },
+  {
+   "id": "X4",
+   "symbol": "GC=F",
+   "name": "金",
+   "unit": "%",
+   "day_change": -0.93,
+   "value": 4383.8999,
+   "overnight": -0.3,
+   "intraday": -0.44
+  },
+  {
+   "id": "X5",
+   "symbol": "HYG",
+   "name": "ハイイールド債ETF（HYG）",
+   "unit": "%",
+   "day_change": 0.19,
+   "value": 78.68,
+   "overnight": 0.18,
+   "intraday": 0.01
+  },
+  {
+   "id": "X6",
+   "symbol": "^VIX",
+   "name": "VIX",
+   "unit": "%",
+   "day_change": 0.41,
+   "value": 14.87,
+   "overnight": 0.2,
+   "intraday": 0.2
+  },
+  {
+   "id": "X7",
+   "symbol": "ES=F",
+   "name": "S&P500先物",
+   "unit": "%",
+   "day_change": 2.3,
+   "value": 7833.5,
+   "overnight": 0.62,
+   "intraday": 0.94
+  },
+  {
+   "id": "X8",
+   "symbol": "NQ=F",
+   "name": "NASDAQ100先物",
+   "unit": "%",
+   "day_change": 3.95,
+   "value": 30784.75,
+   "overnight": 1.02,
+   "intraday": 1.86
+  }
+ ],
+ "C": [
+  {
+   "id": "C1",
+   "kind": "銘柄",
+   "ticker": "META",
+   "contribution_pt": 0.245,
+   "pct": 11.34,
+   "weight_pct": 2.16,
+   "sector": "Communication Services"
+  },
+  {
+   "id": "C2",
+   "kind": "銘柄",
+   "ticker": "NVDA",
+   "contribution_pt": 0.18,
+   "pct": 2.3,
+   "weight_pct": 7.83,
+   "sector": "Technology"
+  },
+  {
+   "id": "C3",
+   "kind": "銘柄",
+   "ticker": "AMD",
+   "contribution_pt": 0.135,
+   "pct": 9.95,
+   "weight_pct": 1.36,
+   "sector": "Technology"
+  },
+  {
+   "id": "C4",
+   "kind": "銘柄",
+   "ticker": "INTC",
+   "contribution_pt": 0.103,
+   "pct": 12.14,
+   "weight_pct": 0.85,
+   "sector": "Technology"
+  },
+  {
+   "id": "C5",
+   "kind": "銘柄",
+   "ticker": "MSFT",
+   "contribution_pt": 0.085,
+   "pct": 1.59,
+   "weight_pct": 5.38,
+   "sector": "Technology"
+  },
+  {
+   "id": "C6",
+   "kind": "銘柄",
+   "ticker": "AMZN",
+   "contribution_pt": 0.075,
+   "pct": 1.87,
+   "weight_pct": 4.03,
+   "sector": "Consumer Cyclical"
+  },
+  {
+   "id": "C7",
+   "kind": "銘柄",
+   "ticker": "TSLA",
+   "contribution_pt": 0.064,
+   "pct": 3.03,
+   "weight_pct": 2.11,
+   "sector": "Consumer Cyclical"
+  },
+  {
+   "id": "C8",
+   "kind": "銘柄",
+   "ticker": "AAPL",
+   "contribution_pt": 0.061,
+   "pct": 0.85,
+   "weight_pct": 7.17,
+   "sector": "Technology"
+  },
+  {
+   "id": "C9",
+   "kind": "銘柄",
+   "ticker": "GOOG",
+   "contribution_pt": 0.053,
+   "pct": 1.88,
+   "weight_pct": 2.82,
+   "sector": "Communication Services"
+  },
+  {
+   "id": "C10",
+   "kind": "銘柄",
+   "ticker": "GOOGL",
+   "contribution_pt": 0.047,
+   "pct": 1.55,
+   "weight_pct": 3.02,
+   "sector": "Communication Services"
+  },
+  {
+   "id": "C11",
+   "kind": "セクター",
+   "sector": "Technology",
+   "contribution_pt": 0.943
+  },
+  {
+   "id": "C12",
+   "kind": "セクター",
+   "sector": "Communication Services",
+   "contribution_pt": 0.364
+  },
+  {
+   "id": "C13",
+   "kind": "セクター",
+   "sector": "Consumer Cyclical",
+   "contribution_pt": 0.153
+  },
+  {
+   "id": "C14",
+   "kind": "セクター",
+   "sector": "Energy",
+   "contribution_pt": -0.087
+  },
+  {
+   "id": "C15",
+   "kind": "セクター",
+   "sector": "Healthcare",
+   "contribution_pt": 0.063
+  },
+  {
+   "id": "C16",
+   "kind": "セクター",
+   "sector": "Financial Services",
+   "contribution_pt": 0.044
+  },
+  {
+   "id": "C17",
+   "kind": "セクター",
+   "sector": "Industrials",
+   "contribution_pt": 0.027
+  },
+  {
+   "id": "C18",
+   "kind": "セクター",
+   "sector": "Real Estate",
+   "contribution_pt": 0.018
+  },
+  {
+   "id": "C19",
+   "kind": "セクター",
+   "sector": "Consumer Defensive",
+   "contribution_pt": -0.013
+  },
+  {
+   "id": "C20",
+   "kind": "セクター",
+   "sector": "Utilities",
+   "contribution_pt": -0.008
+  },
+  {
+   "id": "C21",
+   "kind": "セクター",
+   "sector": "Basic Materials",
+   "contribution_pt": -0.004
+  },
+  {
+   "id": "C22",
+   "kind": "セクター",
+   "sector": "不明",
+   "contribution_pt": -0.001
+  }
+ ],
+ "contribution_check": {
+  "sum_pt": 1.499,
+  "index_pct": 1.49,
+  "names": 499,
+  "missing_tickers": [
+   "OKTA",
+   "RKT",
+   "SN",
+   "VYLR"
+  ],
+  "diff_pt": 0.009,
+  "shares_as_of": "取得の時点の株数（過去の日は近似）"
+ },
+ "E": [],
+ "H": [],
+ "missing": [
+  {
+   "material": "C",
+   "reason": "4銘柄の日足か株数が無い: OKTA, RKT, SN, VYLR"
+  },
+  {
+   "material": "H",
+   "reason": "見出しの保存は2026-11-01から"
+  }
+ ],
+ "calls": {
+  "fred": 1,
+  "frb": 1,
+  "yahoo_earnings": 10
+ }
+}

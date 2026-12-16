@@ -2039,6 +2039,12 @@ if __name__ == "__main__":
         print(f"[INFO] 5分足の保存: 書いた {_r['written']}・そろい済み {_r['skipped_complete']}日・欠け {_r['missing']}")
     except Exception as e:
         print(f"[WARN] 5分足の保存に失敗: {type(e).__name__}: {e}")
+    # 大きく動いた日の事後分析の材料（[[MARKETPULSE-MOVE-POSTMORTEM-EPIC-1]] ③）。起動した日だけ作る。失敗しても毎晩の実行は止めない
+    try:
+        import postmortem_materials as _pm
+        print(f"[INFO] 事後分析の材料: {_pm.run_nightly(_now_utc)}")
+    except Exception as e:
+        print(f"[WARN] 事後分析の材料の作成に失敗: {type(e).__name__}: {e}")
     stage_result = build_stage_conclusions(
         structured_data, asset_flow_data, sentiment_data.get("breadth"), data_freshness.get("expected_close_date"),
         get_series=lambda sym, as_of, days: _md_series_as_of(sym, as_of, days=days), implb=implb, implc=implc,

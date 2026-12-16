@@ -1991,6 +1991,7 @@ Phase 2の説明も「取得時検証6項目の実装」から「複数ソース
 - 前提: 1/8、①、②
 
 **STEP 0（2026-12-16、読み取りと試算だけ）:** `docs/architecture/MARKETPULSE_POSTMORTEM_STEP0.md`。材料は保存データでほぼ組める（寄与は指数との差 0.03pt 以内）。追加の取得は起動日の決算（Yahoo 最大10回）・経済指標1回・FRB 1回。案2つと決めること4つ。実装は未許可
+**実装（2026-12-16、案A。ブランチ postmortem-3、公開は未決）:** 決定と結果は同じ文書の §7・§8。`postmortem_materials.py`・`config/econ_release_times.json`・System Health の [S]・09-04 以降の起動日12日分の材料
 
 #### ④ [7/8] Grokによる原因の仮説
 - 方針の例外: 「ニュースはAIの入力に入れない」（`news_headlines.py:4`、`collect_and_send.py:1540`）の例外として、事後分析の表示に限り見出しの題名を渡す。判定・スコアには使わない

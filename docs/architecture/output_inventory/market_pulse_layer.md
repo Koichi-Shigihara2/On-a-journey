@@ -7,20 +7,21 @@
 - 投資判断: 読み手（その場で計算を含む、テストを除く）に`src/value/tanuki_valuation/`・`src/value/tanuki_score/`・`src/value/hypecore/`・`src/tail/`・`src/market/market_pulse/`・`docs/market-monitor/market-pulse/index.html`があれば「効く」
 - 残す／消す: 段階2の判断（2026-10-23、Koichiさんの判断）。手で動かすスクリプト4つを消し、出力はすべて残す。sp500_tickers.json・nyse_holidays.json は市場データ層・MACRO PULSE との二重で、R-A の終わりの見直し（論点⑤）で扱う。誰も読まないキー48は残す（下の注記）。スクリプトの`DECISIONS`に写す。消したものは下の「消したもの」に記録だけ残す
 
-**件数**: 出力 9（ファイル 8・人が見るもの 1）／読み手0件 0／テストだけ 0／1件 2／2件以上 6／規則の二重 0（検出式 20種のうち。Market Pulseのファイルを含むもの 0）
+**件数**: 出力 10（ファイル 9・人が見るもの 1）／読み手0件 0／テストだけ 0／1件 2／2件以上 7／規則の二重 0（検出式 21種のうち。Market Pulseのファイルを含むもの 0）
 
-**画面の項目**: 画面が読むキー 175（この段階の書き手あり 168・ほかの書き手あり 7・画面の中で作る値 0・**書き手なし 0**）／書き手があるのに誰も読まないキー **50**（今の書き手のコードに無いキー 6 は数えない）
+**画面の項目**: 画面が読むキー 181（この段階の書き手あり 176・ほかの書き手あり 5・画面の中で作る値 0・**書き手なし 0**）／書き手があるのに誰も読まないキー **67**（今の書き手のコードに無いキー 7 は数えない）
 
-**止める条件**（1割）: 書き手が外にもある・書き手のパスを決めきれない 0＋0件（0.0%）、読み方を決めきれない読み込み 0件＋ファイル名で当たった行 5件／解決できた読み込み 25件＋ファイル名で当たった行 26件（8.9%）→ 当たらない
+**止める条件**（1割）: 書き手が外にもある・書き手のパスを決めきれない 0＋0件（0.0%）、読み方を決めきれない読み込み 0件＋ファイル名で当たった行 6件／解決できた読み込み 26件＋ファイル名で当たった行 27件（10.2%）→ **当たる**
 
 読み手の照合（2026-10-21から）: ファイル名で当たった行は、その行のパスを組み立て（os.path.join・f文字列・Path の /・モジュールの定数・JS の + と定数・ワークフローの代入）までたどって解決し、出力のパスの型と全体で照合する。同じ名前の別のフォルダのファイルを読む行・ファイル名を比べるだけの行は読み手にしない。ワークフローの cp・rsync で写したファイルを読む行は、元の出力の読み手とする
 
 フォルダを決めきれない行（ファイル名で当たった行）:
+- `browser_checks/check_eps_revision_mark.py` 行 25（`docs/market-monitor/market-pulse/data/latest.json`）: `lat = {p.name: json.loads((p / "latest.json").read_text(encoding="utf-8")) for p in DATA.iterdir() if (p / "latest.json"`
 - `common/method_change.py` 行 43（`docs/market-monitor/market-pulse/data/latest.json`）: `"tanuki": ("docs/value-monitor/tanuki_valuation/data", "{T}/latest.json"),`
 - `scripts/analysis/market_pulse_redesign.py` 行 58（`docs/market-monitor/market-pulse/data/market_data.json`）: `md = json.loads(subprocess.run(["git", "-C", REPO, "show", f"{DATA_REV}:docs/market-monitor/market-pulse/data/market_dat`
 - `scripts/method_change_scope.py` 行 199（`docs/market-monitor/market-pulse/data/latest.json`）: `p = os.path.join(src, t, "latest.json")`
 - `src/market/market_pulse/headlines_store.py` 行 182（`${RUNNER_TEMP}/headlines_pending.json`）: `PENDING_NAME = "headlines_pending.json"   # GitHub Actions の一時のフォルダ（RUNNER_TEMP、同じ job の段で共有）に置く`
-- `src/universe/fear_regime.py` 行 150（`docs/market-monitor/market-pulse/data/latest.json`）: `dil = _jl(p / "latest.json").get("financial_health", {}).get("dilution_3yr_annual_pct")`
+- `src/universe/fear_regime.py` 行 136（`docs/market-monitor/market-pulse/data/latest.json`）: `dil = _jl(p / "latest.json").get("financial_health", {}).get("dilution_3yr_annual_pct")`
 
 ## 消したもの（段階2、2026-10-23）
 
@@ -34,10 +35,11 @@
 | 1件 | `src/market/market_pulse/02_market_rss.txt`<br>（1ファイル） | 市況のニュースを取るRSSの一覧（Google Newsの検索7本）。**コードの書き手は無い（人の手で書く静的なファイル）**。collect_and_send.py の get_market_news が読む |  | 1 | market-monitor/market-pulse/index.html（経由）<br>value-monitor/tanuki_score/index.html（経由） | 効く: Market Pulse（市況の判定・8段階の結論・天気） | — | 残す（2026-10-23） |
 | 2件以上 | `${RUNNER_TEMP}/headlines_pending.json` | その回の見出しの積み足しの入力（items・訳と判定・取得の時刻・回・配信元の結果）。GitHub Actions の一時のフォルダに置き、同じ job のheadlines_push.py が push の衝突のときに見出しのファイルをリモートの版に戻してから積み足し直すのに読む（commit しない。手元では書かない） | `headlines_store.py:save_pending` | 2 | — | 効く: Market Pulse（市況の判定・8段階の結論・天気） | — | 残す（2026-10-23） |
 | 2件以上 | `docs/market-monitor/market-pulse/data/breadth_data.json`<br>（1ファイル） | S&P500の構成銘柄の騰落・新高値・新安値・50日線の上の割合（breadth_calculator.py）。collect_and_send.py が読んで market_data.json に写す | `breadth_calculator.py:save_breadth` | 4 | market-monitor/market-pulse/index.html（経由）<br>value-monitor/tanuki_score/index.html（経由） | 効く: Market Pulse（市況の判定・8段階の結論・天気） | AS-IS-334 | 残す（2026-10-23） |
-| 2件以上 | `docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>（44ファイル） | 見出しの日ごとの積み足し（記事の時刻の米国東部の日付で1ファイル。題名・時刻・リンク・出典・also_in・title_updates、夜の回の訳・判定と、取得の記録 fetches）。書き手は headlines_store.py の accumulate（6時間ごとの Market_Pulse_Headlines.yml と夜の Market Pulse の回）。読み手は System Health の [N]（fetches の最新が12時間より古ければ⚠️、24時間より古ければ🔴）。大きく動いた日の事後分析の材料H（[[MARKETPULSE-MOVE-POSTMORTEM-EPIC-1]] ③）の入力。merge=ours にしない（push の衝突は headlines_push.py が積み足し直す） | `headlines_store.py:accumulate` | 2・テスト4 | — | 効く: Market Pulse（市況の判定・8段階の結論・天気） | — | 残す（2026-10-23） |
-| 2件以上 | `docs/market-monitor/market-pulse/data/intraday/{date_et}.json`<br>（84ファイル） | 10本（^GSPC・^IXIC・^VIX・^TNX・DX-Y.NYB・CL=F・GC=F・HYG・ES=F・NQ=F）の5分足の日ごとの保存（ETの日付で1ファイル、銘柄ごとにt〈HH:MM ET〉・o・h・l・c・v の列の配列、整形なし、取れなかった銘柄は missing）。書き手は intraday_store.py の update（夜の Market Pulse の回。直近10取引日のうち無い日・足りない日だけ取り直す）。読み手は System Health の [O]（直近の取引日のファイルが無ければ⚠️）。大きく動いた日の事後分析の材料M・X（[[MARKETPULSE-MOVE-POSTMORTEM-EPIC-1]] ③）の入力。Yahooの5分足は今日から60日（暦日）で消えるため残す | `intraday_store.py:update` | 2・テスト3 | — | 効く: Market Pulse（市況の判定・8段階の結論・天気） | — | 残す（2026-10-23） |
+| 2件以上 | `docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>（49ファイル） | 見出しの日ごとの積み足し（記事の時刻の米国東部の日付で1ファイル。題名・時刻・リンク・出典・also_in・title_updates、夜の回の訳・判定と、取得の記録 fetches）。書き手は headlines_store.py の accumulate（6時間ごとの Market_Pulse_Headlines.yml と夜の Market Pulse の回）。読み手は System Health の [N]（fetches の最新が12時間より古ければ⚠️、24時間より古ければ🔴）。大きく動いた日の事後分析の材料H（[[MARKETPULSE-MOVE-POSTMORTEM-EPIC-1]] ③）の入力。merge=ours にしない（push の衝突は headlines_push.py が積み足し直す） | `headlines_store.py:accumulate` | 2・テスト4 | — | 効く: Market Pulse（市況の判定・8段階の結論・天気） | — | 残す（2026-10-23） |
+| 2件以上 | `docs/market-monitor/market-pulse/data/intraday/{date_et}.json`<br>（88ファイル） | 10本（^GSPC・^IXIC・^VIX・^TNX・DX-Y.NYB・CL=F・GC=F・HYG・ES=F・NQ=F）の5分足の日ごとの保存（ETの日付で1ファイル、銘柄ごとにt〈HH:MM ET〉・o・h・l・c・v の列の配列、整形なし、取れなかった銘柄は missing）。書き手は intraday_store.py の update（夜の Market Pulse の回。直近10取引日のうち無い日・足りない日だけ取り直す）。読み手は System Health の [O]（直近の取引日のファイルが無ければ⚠️）。大きく動いた日の事後分析の材料M・X（[[MARKETPULSE-MOVE-POSTMORTEM-EPIC-1]] ③）の入力。Yahooの5分足は今日から60日（暦日）で消えるため残す | `intraday_store.py:update` | 2・テスト3 | — | 効く: Market Pulse（市況の判定・8段階の結論・天気） | — | 残す（2026-10-23） |
 | 2件以上 | `docs/market-monitor/market-pulse/data/latest.json`<br>（1ファイル） | market_data.json の最新のエントリだけ（同じ書き手 save_data_to_json_and_csv が、履歴と一緒に毎回書く）。最新だけを読む所（TANUKI SCORE の画面・TANUKI のパイプライン・ポートフォリオのスナップショット・System Health・検査）が、履歴ぜんぶ（5MB超）の代わりに読む。最新以外のエントリの sector_rotation.trail は履歴に複製しない（日足から作り直せる）。common/market_pulse_data.py | `collect_and_send.py:save_data_to_json_and_csv` | 5・テスト5 | portfolio/index.html（経由）<br>portfolio/tail/detail.html（経由）<br>portfolio/tail/index.html（経由）<br>value-monitor/adjusted_eps_analyzer/index.html（経由）<br>value-monitor/adjusted_eps_analyzer/stock.html（経由）<br>value-monitor/hypecore/detail.html（経由）<br>value-monitor/stonks-silo/index.html（経由）<br>value-monitor/tanuki_score/index.html（直接）<br>value-monitor/tanuki_valuation/index.html（経由）<br>value-monitor/tanuki_valuation/stock.html（経由） | 効く: 理論株価・判定（TANUKI VALUATION） | AS-IS-056・AS-IS-071 | 残す（2026-10-23） |
-| 2件以上 | `docs/market-monitor/market-pulse/data/market_data.json`<br>（1ファイル） | 1日1エントリの市況（指標・センチメント・F&G・Tech Pulse・資金の流れ・クレジット・8段階の結論・天気・data_quality 等）。画面が読む。**AIの出力（Grok）**: summary・haiku（comments_history は2026-11-27に書くのをやめた。画面が前のエントリの summary から作る）（judgment は summary から取り出す）、headlines の items の title_ja・market と translation・relevance。2026-09-26からの再設計（MARKET_PULSE_REDESIGN.md、実装A〜C）で足したキー: stage_conclusions・weather・data_quality・ai_facts・hindenburg・sector_rotation・semis_m7・commodity_fx・watch_list・headlines・calendar・futures | `collect_and_send.py:save_data_to_json_and_csv` | 9・テスト6 | market-monitor/market-pulse/index.html（直接）<br>portfolio/index.html（経由）<br>portfolio/tail/detail.html（経由）<br>portfolio/tail/index.html（経由）<br>value-monitor/adjusted_eps_analyzer/index.html（経由）<br>value-monitor/adjusted_eps_analyzer/stock.html（経由）<br>value-monitor/hypecore/detail.html（経由）<br>value-monitor/stonks-silo/index.html（経由）<br>value-monitor/tanuki_score/index.html（直接）<br>value-monitor/tanuki_valuation/index.html（経由）<br>value-monitor/tanuki_valuation/stock.html（経由） | 効く: 理論株価・判定（TANUKI VALUATION）・Market Pulse（市況の判定・8段階の結論・天気）・Market Pulseの画面 | AS-IS-300・AS-IS-388・AS-IS-390 | 残す（2026-10-23） |
+| 2件以上 | `docs/market-monitor/market-pulse/data/market_data.json`<br>（1ファイル） | 1日1エントリの市況（指標・センチメント・F&G・Tech Pulse・資金の流れ・クレジット・8段階の結論・天気・data_quality 等）。画面が読む。**AIの出力（Grok）**: summary・haiku（comments_history は2026-11-27に書くのをやめた。画面が前のエントリの summary から作る）（judgment は summary から取り出す）、headlines の items の title_ja・market と translation・relevance。2026-09-26からの再設計（MARKET_PULSE_REDESIGN.md、実装A〜C）で足したキー: stage_conclusions・weather・data_quality・ai_facts・hindenburg・sector_rotation・semis_m7・commodity_fx・watch_list・headlines・calendar・futures | `collect_and_send.py:save_data_to_json_and_csv` | 10・テスト7 | market-monitor/market-pulse/index.html（直接）<br>portfolio/index.html（経由）<br>portfolio/tail/detail.html（経由）<br>portfolio/tail/index.html（経由）<br>value-monitor/adjusted_eps_analyzer/index.html（経由）<br>value-monitor/adjusted_eps_analyzer/stock.html（経由）<br>value-monitor/hypecore/detail.html（経由）<br>value-monitor/stonks-silo/index.html（経由）<br>value-monitor/tanuki_score/index.html（直接）<br>value-monitor/tanuki_valuation/index.html（経由）<br>value-monitor/tanuki_valuation/stock.html（経由） | 効く: 理論株価・判定（TANUKI VALUATION）・Market Pulse（市況の判定・8段階の結論・天気）・Market Pulseの画面 | AS-IS-300・AS-IS-388・AS-IS-390 | 残す（2026-10-23） |
+| 2件以上 | `docs/market-monitor/market-pulse/data/materials/{date_et}.json`<br>（12ファイル） | 大きく動いた日（S&P500かNASDAQが±2σ）の事後分析の材料 M・X・C・E・H（各項目にID、欠けは missing）。書き手は postmortem_materials.py の write（夜の Market Pulse の回が起動した日だけ。過去の日は --date）。読み手は System Health の [S]（起動した日のファイルが無ければ⚠️）。⑤の画面と④のGrokはこれから（[[MARKETPULSE-MOVE-POSTMORTEM-EPIC-1]] ③） | `postmortem_materials.py:write` | 2 | market-monitor/market-pulse/index.html（経由）<br>value-monitor/tanuki_score/index.html（経由） | 効く: Market Pulse（市況の判定・8段階の結論・天気） | — | 残す（2026-10-23） |
 
 ### 人が見るもの（Step Summary・Discord・メール）
 
@@ -66,7 +68,7 @@
 
 ### `docs/market-monitor/market-pulse/data/breadth_data.json`（2件以上）
 - 起動元: .github/workflows/Market_Pulse_Update.yml
-- Python・保存済みファイル: `browser_checks/check_dependency_map.py` 行 71・176・365・408・457（経由 `browser_checks/check_dependency_map.py::expected_hindenburg_active`）
+- Python・保存済みファイル: `browser_checks/check_dependency_map.py` 行 71・176・368・411・460（経由 `browser_checks/check_dependency_map.py::expected_hindenburg_active`）
 - Python・保存済みファイル: `browser_checks/market_pulse_elements.py` 行 44
 - Python・保存済みファイル: `src/market/market_pulse/breadth_calculator.py` 行 29
 - Python・保存済みファイル: `src/market/market_pulse/collect_and_send.py` 行 27・232・379・1930・1990（経由 `src/market/market_pulse/collect_and_send.py::_load_latest_breadth`）
@@ -75,35 +77,35 @@
 
 ### `docs/market-monitor/market-pulse/data/headlines/{date_et}.json`（2件以上）
 - 起動元: .github/workflows/Market_Pulse_Headlines.yml・.github/workflows/Market_Pulse_Update.yml
-- 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `date_et`(2)・`fetches`(4)・`items`(5)
-- Python・保存済みファイル: `common/system_health.py` 行 1011・1398・1500（経由 `common/system_health.py::_check_n`）
+- 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `date_et`(3)・`fetches`(4)・`items`(5)
+- Python・保存済みファイル: `common/system_health.py` 行 1024・1463・1570（経由 `common/system_health.py::_check_n`）
 - Python・保存済みファイル: `src/market/market_pulse/headlines_store.py` 行 71・72
 - テスト・保存済みファイル: `tests/test_market_pulse_headlines_push.py` 行 206
 - テスト・保存済みファイル: `tests/test_market_pulse_headlines_store.py` 行 289・299・303・309・314・321（経由 `common/system_health.py::_check_n`）
 - テスト・保存済みファイル: `tests/test_sec_freshness.py` 行 505（経由 `common/system_health.py::_check_n`）
-- テスト・保存済みファイル: `tests/test_system_health_workflow_monitor.py` 行 300・308・440・453（経由 `common/system_health.py::_check_n`）
+- テスト・保存済みファイル: `tests/test_system_health_workflow_monitor.py` 行 302・310・442・455（経由 `common/system_health.py::_check_n`）
 
 ### `docs/market-monitor/market-pulse/data/intraday/{date_et}.json`（2件以上）
 - 起動元: .github/workflows/Market_Pulse_Update.yml
-- 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `date_et`(1)・`interval`(1)・`missing`(3)・`tickers`(4)・`tz`(2)
-- Python・保存済みファイル: `common/system_health.py` 行 1055・1058・1067・1085・1400・1500（経由 `common/system_health.py::_check_o`、`common/system_health.py::_intraday_missing_days`）
+- 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `date_et`(2)・`interval`(1)・`missing`(3)・`tickers`(4)・`tz`(2)
+- Python・保存済みファイル: `common/system_health.py` 行 1068・1071・1080・1098・1465・1570（経由 `common/system_health.py::_check_o`、`common/system_health.py::_intraday_missing_days`）
 - Python・保存済みファイル: `src/market/market_pulse/intraday_store.py` 行 92・94
 - テスト・保存済みファイル: `tests/test_market_pulse_intraday_store.py` 行 240・246・253・256・260（経由 `common/system_health.py::_check_o`）
 - テスト・保存済みファイル: `tests/test_sec_freshness.py` 行 505（経由 `common/system_health.py::_check_o`）
-- テスト・保存済みファイル: `tests/test_system_health_workflow_monitor.py` 行 300・308・440・453（経由 `common/system_health.py::_check_o`）
+- テスト・保存済みファイル: `tests/test_system_health_workflow_monitor.py` 行 302・310・442・455（経由 `common/system_health.py::_check_o`）
 
 ### `docs/market-monitor/market-pulse/data/latest.json`（2件以上）
 - 起動元: .github/workflows/Market_Pulse_Update.yml
 - 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `ai_facts`(0)・`asset_flow`(0)・`basis`(1)・`buy_checklist`(1)・`calendar`(2)・`commodity_fx`(0)・`credit`(1)・`data_freshness`(2)・`data_quality`(3)・`date`(8)・`fear_greed`(4)・`futures`(0)・`haiku`(0)・`headlines`(1)・`hindenburg`(1)・`indicators`(2)・`judgment`(0)・`sector_rotation`(2)・`semis_m7`(0)・`sentiment`(1)・`stage_conclusions`(0)・`summary`(2)・`take_profit_checklist`(1)・`tech_pulse`(0)・`watch_list`(0)・`weather`(0)
-- Python・保存済みファイル: `browser_checks/check_dependency_map.py` 行 146・156・173・330・352・365・408（経由 `common/market_pulse_data.py::load_latest`）
+- Python・保存済みファイル: `browser_checks/check_dependency_map.py` 行 146・156・173・333・355・368・411（経由 `common/market_pulse_data.py::load_latest`）
 - Python・保存済みファイル: `common/market_pulse_data.py` 行 21・37
-- Python・保存済みファイル: `common/system_health.py` 行 1128・1142・1404・1500（経由 `common/system_health.py::_check_q`）
-- Python・保存済みファイル: `src/value/tanuki_valuation/pipeline.py` 行 645・916・1266（経由 `common/market_pulse_data.py::load_latest`）
+- Python・保存済みファイル: `common/system_health.py` 行 1141・1155・1469・1570（経由 `common/system_health.py::_check_q`）
+- Python・保存済みファイル: `src/value/tanuki_valuation/pipeline.py` 行 646・878・1215（経由 `common/market_pulse_data.py::load_latest`）
 - JS・HTML・保存済みファイル: `docs/value-monitor/tanuki_score/index.html` 行 239
 - テスト・保存済みファイル: `tests/test_market_pulse_latest.py` 行 38・40・42・44・46・76・79・82（経由 `common/market_pulse_data.py::load_latest`）
-- テスト・保存済みファイル: `tests/test_pipeline_logic.py` 行 332・348・364・396・421・1552・1581・1651・1670・1697・1716・1736 ほか10（経由 `common/market_pulse_data.py::load_latest`）
+- テスト・保存済みファイル: `tests/test_pipeline_logic.py` 行 332・348・364・396・421・979・1489・1518・1588・1607・1634・1653 ほか11（経由 `common/market_pulse_data.py::load_latest`）
 - テスト・保存済みファイル: `tests/test_sec_freshness.py` 行 505（経由 `common/system_health.py::_check_q`）
-- テスト・保存済みファイル: `tests/test_system_health_workflow_monitor.py` 行 300・308・440・453（経由 `common/system_health.py::_check_q`）
+- テスト・保存済みファイル: `tests/test_system_health_workflow_monitor.py` 行 302・310・442・455（経由 `common/system_health.py::_check_q`）
 - テスト・保存済みファイル: `tests/test_value_freshness.py` 行 137・141・152・155・157（経由 `common/system_health.py::_check_q`）
 - 画面（経由（src/value/tanuki_valuation/pipeline.py → docs/value-monitor/tanuki_valuation/data/tickers.json））: `docs/portfolio/index.html`
 - 画面（経由（src/value/tanuki_valuation/pipeline.py → docs/value-monitor/tanuki_valuation/data/{T}/latest.json））: `docs/portfolio/tail/detail.html`
@@ -117,21 +119,23 @@
 
 ### `docs/market-monitor/market-pulse/data/market_data.json`（2件以上）
 - 起動元: .github/workflows/Market_Pulse_Update.yml
-- Python・保存済みファイル: `browser_checks/check_dependency_map.py` 行 68・146・156・173・330・352・365・398・408・411・447・457（経由 `browser_checks/market_pulse_elements.py::load_entries`、`common/market_pulse_data.py::load_latest`）
-- Python・保存済みファイル: `browser_checks/market_pulse_elements.py` 行 41・149・330・803・907（経由 `browser_checks/market_pulse_elements.py::load_entries`）
+- Python・保存済みファイル: `browser_checks/check_dependency_map.py` 行 68・146・156・173・333・355・368・401・411・414・450・460（経由 `browser_checks/market_pulse_elements.py::load_entries`、`common/market_pulse_data.py::load_latest`）
+- Python・保存済みファイル: `browser_checks/market_pulse_elements.py` 行 41・149・340・815・919（経由 `browser_checks/market_pulse_elements.py::load_entries`）
 - Python・保存済みファイル: `common/market_pulse_data.py` 行 20・46
-- Python・保存済みファイル: `common/system_health.py` 行 161・1386・1500（経由 `common/system_health.py::check_d_actions`）
+- Python・保存済みファイル: `common/system_health.py` 行 161・1451・1570（経由 `common/system_health.py::check_d_actions`）
 - Python・保存済みファイル: `src/market/market_pulse/collect_and_send.py` 行 25・563・592・611・679・1936・1946・1949・1958・2022（経由 `src/market/market_pulse/collect_and_send.py::_load_div_history`、`src/market/market_pulse/collect_and_send.py::_load_prev_tech_pulse_score`、`src/market/market_pulse/collect_and_send.py::_load_recent_entries` ほか）
-- Python・保存済みファイル: `src/universe/fear_regime.py` 行 55・77・85・130・136・147・150・157・188・205・248・250 ほか5（経由 `src/universe/fear_regime.py::_jl`）
-- Python・保存済みファイル: `src/value/tanuki_valuation/pipeline.py` 行 645・916・1266（経由 `common/market_pulse_data.py::load_latest`）
+- Python・保存済みファイル: `src/universe/fear_regime.py` 行 51・72・80・116・122・133・136・143・174・191・234・236 ほか5（経由 `src/universe/fear_regime.py::_jl`）
+- Python・保存済みファイル: `src/value/tanuki_valuation/pipeline.py` 行 646・878・1215（経由 `common/market_pulse_data.py::load_latest`）
+- Python・保存済みファイル: `tools/judgment_log.py` 行 106・130（経由 `src/universe/fear_regime.py::_jl`）
 - JS・HTML・保存済みファイル: `docs/market-monitor/market-pulse/index.html` 行 1424
 - JS・HTML・保存済みファイル: `docs/value-monitor/tanuki_score/index.html` 行 240
 - テスト・保存済みファイル: `tests/test_fear_regime.py` 行 51・76（経由 `src/universe/fear_regime.py::_jl`）
+- テスト・保存済みファイル: `tests/test_judgment_log.py` 行 20（経由 `src/universe/fear_regime.py::_jl`）
 - テスト・保存済みファイル: `tests/test_market_pulse_headlines_push.py` 行 98・106・207
 - テスト・保存済みファイル: `tests/test_market_pulse_latest.py` 行 38・40・42・44・46・79・82（経由 `common/market_pulse_data.py::load_latest`）
-- テスト・保存済みファイル: `tests/test_pipeline_logic.py` 行 332・348・364・396・421・1552・1581・1651・1670・1697・1716・1736 ほか10（経由 `common/market_pulse_data.py::load_latest`）
+- テスト・保存済みファイル: `tests/test_pipeline_logic.py` 行 332・348・364・396・421・979・1489・1518・1588・1607・1634・1653 ほか11（経由 `common/market_pulse_data.py::load_latest`）
 - テスト・保存済みファイル: `tests/test_sec_freshness.py` 行 505（経由 `common/system_health.py::check_d_actions`）
-- テスト・保存済みファイル: `tests/test_system_health_workflow_monitor.py` 行 300・308・440・453（経由 `common/system_health.py::check_d_actions`）
+- テスト・保存済みファイル: `tests/test_system_health_workflow_monitor.py` 行 302・310・442・455（経由 `common/system_health.py::check_d_actions`）
 - 画面（経由（src/value/tanuki_valuation/pipeline.py → docs/value-monitor/tanuki_valuation/data/tickers.json））: `docs/portfolio/index.html`
 - 画面（経由（src/value/tanuki_valuation/pipeline.py → docs/value-monitor/tanuki_valuation/data/{T}/latest.json））: `docs/portfolio/tail/detail.html`
 - 画面（経由（src/value/tanuki_valuation/pipeline.py → docs/value-monitor/tanuki_valuation/data/{T}/latest.json））: `docs/portfolio/tail/index.html`
@@ -141,6 +145,14 @@
 - 画面（経由（src/value/tanuki_valuation/pipeline.py → docs/value-monitor/tanuki_valuation/data/{T}/latest.json））: `docs/value-monitor/stonks-silo/index.html`
 - 画面（経由（src/value/tanuki_valuation/pipeline.py → docs/value-monitor/tanuki_valuation/data/tickers.json））: `docs/value-monitor/tanuki_valuation/index.html`
 - 画面（経由（src/value/tanuki_valuation/pipeline.py → docs/value-monitor/tanuki_valuation/data/hypecore_history/{T}.json））: `docs/value-monitor/tanuki_valuation/stock.html`
+
+### `docs/market-monitor/market-pulse/data/materials/{date_et}.json`（2件以上）
+- 起動元: .github/workflows/Market_Pulse_Update.yml
+- 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `C`(1)・`E`(1)・`H`(1)・`M`(1)・`X`(1)・`calls`(1)・`contribution_check`(1)・`date_et`(1)・`missing`(2)・`prev_date_et`(1)・`trigger`(1)
+- Python・保存済みファイル: `src/market/market_pulse/collect_and_send.py` 行 2045（経由 `src/market/market_pulse/postmortem_materials.py::path_for`）
+- Python・保存済みファイル: `src/market/market_pulse/postmortem_materials.py` 行 380・396・414・428（経由 `src/market/market_pulse/postmortem_materials.py::path_for`）
+- 画面（経由（src/market/market_pulse/collect_and_send.py → docs/market-monitor/market-pulse/data/market_data.json））: `docs/market-monitor/market-pulse/index.html`
+- 画面（経由（src/market/market_pulse/collect_and_send.py → docs/market-monitor/market-pulse/data/latest.json））: `docs/value-monitor/tanuki_score/index.html`
 
 ## 画面の項目
 
@@ -155,20 +167,28 @@
 - `ai_facts`（`docs/market-monitor/market-pulse/data/latest.json`、`docs/market-monitor/market-pulse/data/market_data.json`）: 残す（記録）: 作り直せない。段階の結論の根拠の値とその日に取った値（過去の日の分は取り直せない。Market Pulse の再設計〔[[UI-STORY-REDESIGN-1]]〕の入力）
 - `base_n`（`docs/market-monitor/market-pulse/data/latest.json`、`docs/market-monitor/market-pulse/data/market_data.json`）: 残す（記録）: 作り直せない。段階の結論の根拠の値とその日に取った値（過去の日の分は取り直せない。Market Pulse の再設計〔[[UI-STORY-REDESIGN-1]]〕の入力）
 - `breadth_date`（`docs/market-monitor/market-pulse/data/latest.json`、`docs/market-monitor/market-pulse/data/market_data.json`）: 残す（記録）: 作り直せない。段階の結論の根拠の値とその日に取った値（過去の日の分は取り直せない。Market Pulse の再設計〔[[UI-STORY-REDESIGN-1]]〕の入力）
-- `conditions`（`docs/market-monitor/market-pulse/data/latest.json`、`docs/market-monitor/market-pulse/data/market_data.json`）: 残す（記録）: 作り直せない。段階の結論の根拠の値とその日に取った値（過去の日の分は取り直せない。Market Pulse の再設計〔[[UI-STORY-REDESIGN-1]]〕の入力）
+- `contribution_check`（`docs/market-monitor/market-pulse/data/materials/{date_et}.json`）: これから作る: [[MARKETPULSE-MOVE-POSTMORTEM-EPIC-1]] ④⑤（事後分析の材料の項目。④のGrokがファイルをそのまま読み、⑤の画面が出す。今の読み手は System Health の [S] で、キーの有無だけを見る）
+- `contribution_pt`（`docs/market-monitor/market-pulse/data/materials/{date_et}.json`）: これから作る: [[MARKETPULSE-MOVE-POSTMORTEM-EPIC-1]] ④⑤（事後分析の材料の項目。④のGrokがファイルをそのまま読み、⑤の画面が出す。今の読み手は System Health の [S] で、キーの有無だけを見る）
+- `day_change`（`docs/market-monitor/market-pulse/data/materials/{date_et}.json`）: これから作る: [[MARKETPULSE-MOVE-POSTMORTEM-EPIC-1]] ④⑤（事後分析の材料の項目。④のGrokがファイルをそのまま読み、⑤の画面が出す。今の読み手は System Health の [S] で、キーの有無だけを見る）
 - `distribution`（`docs/market-monitor/market-pulse/data/latest.json`、`docs/market-monitor/market-pulse/data/market_data.json`）: 残す（記録）: 作り直せない。段階の結論の根拠の値とその日に取った値（過去の日の分は取り直せない。Market Pulse の再設計〔[[UI-STORY-REDESIGN-1]]〕の入力）
 - `divergence_vs_sp`（`docs/market-monitor/market-pulse/data/latest.json`、`docs/market-monitor/market-pulse/data/market_data.json`）: 残す（記録）: 作り直せない。段階の結論の根拠の値とその日に取った値（過去の日の分は取り直せない。Market Pulse の再設計〔[[UI-STORY-REDESIGN-1]]〕の入力）
 - `earnings_tickers`（`docs/market-monitor/market-pulse/data/latest.json`、`docs/market-monitor/market-pulse/data/market_data.json`）: 残す（記録）: 作り直せない。段階の結論の根拠の値とその日に取った値（過去の日の分は取り直せない。Market Pulse の再設計〔[[UI-STORY-REDESIGN-1]]〕の入力）
 - `false`（`docs/market-monitor/market-pulse/data/latest.json`、`docs/market-monitor/market-pulse/data/market_data.json`）: 残す（記録）: 作り直せない。その日の見出しの「市況と関係あり」の判定（Grok）の件数
+- `frb`（`docs/market-monitor/market-pulse/data/materials/{date_et}.json`）: これから作る: [[MARKETPULSE-MOVE-POSTMORTEM-EPIC-1]] ④⑤（事後分析の材料の項目。④のGrokがファイルをそのまま読み、⑤の画面が出す。今の読み手は System Health の [S] で、キーの有無だけを見る）
+- `fred`（`docs/market-monitor/market-pulse/data/materials/{date_et}.json`）: これから作る: [[MARKETPULSE-MOVE-POSTMORTEM-EPIC-1]] ④⑤（事後分析の材料の項目。④のGrokがファイルをそのまま読み、⑤の画面が出す。今の読み手は System Health の [S] で、キーの有無だけを見る）
 - `fred_daily`（`docs/market-monitor/market-pulse/data/market_data.json`）: 廃止（11-28）。過去のエントリに残るだけで、新しいエントリには出ない
 - `hy_bond`（`docs/market-monitor/market-pulse/data/latest.json`、`docs/market-monitor/market-pulse/data/market_data.json`）: 残す（記録）: 作り直せない。段階の結論の根拠の値とその日に取った値（過去の日の分は取り直せない。Market Pulse の再設計〔[[UI-STORY-REDESIGN-1]]〕の入力）
 - `ig_bond`（`docs/market-monitor/market-pulse/data/latest.json`、`docs/market-monitor/market-pulse/data/market_data.json`）: 残す（記録）: 作り直せない。段階の結論の根拠の値とその日に取った値（過去の日の分は取り直せない。Market Pulse の再設計〔[[UI-STORY-REDESIGN-1]]〕の入力）
+- `index_pct`（`docs/market-monitor/market-pulse/data/materials/{date_et}.json`）: これから作る: [[MARKETPULSE-MOVE-POSTMORTEM-EPIC-1]] ④⑤（事後分析の材料の項目。④のGrokがファイルをそのまま読み、⑤の画面が出す。今の読み手は System Health の [S] で、キーの有無だけを見る）
 - `interval`（`docs/market-monitor/market-pulse/data/intraday/{date_et}.json`）: 残す（確認用）: 5分足ファイルの間隔の記録。人（Claude Code）が intraday ファイルの形〈間隔・時間帯〉を確かめるとき
+- `intraday`（`docs/market-monitor/market-pulse/data/materials/{date_et}.json`）: これから作る: [[MARKETPULSE-MOVE-POSTMORTEM-EPIC-1]] ④⑤（事後分析の材料の項目。④のGrokがファイルをそのまま読み、⑤の画面が出す。今の読み手は System Health の [S] で、キーの有無だけを見る）
 - `ivw_minus_ive_pt`（`docs/market-monitor/market-pulse/data/latest.json`、`docs/market-monitor/market-pulse/data/market_data.json`）: 残す（記録）: 作り直せない。段階の結論の根拠の値とその日に取った値（過去の日の分は取り直せない。Market Pulse の再設計〔[[UI-STORY-REDESIGN-1]]〕の入力）
 - `jpx`（`docs/market-monitor/market-pulse/data/market_data.json`）: 廃止（11-28）。過去のエントリに残るだけで、新しいエントリには出ない
 - `mcclellan_negative`（`docs/market-monitor/market-pulse/data/latest.json`、`docs/market-monitor/market-pulse/data/market_data.json`）: 残す（記録）: 作り直せない。段階の結論の根拠の値とその日に取った値（過去の日の分は取り直せない。Market Pulse の再設計〔[[UI-STORY-REDESIGN-1]]〕の入力）
 - `median_pct`（`docs/market-monitor/market-pulse/data/latest.json`、`docs/market-monitor/market-pulse/data/market_data.json`）: 残す（記録）: 作り直せない。段階の結論の根拠の値とその日に取った値（過去の日の分は取り直せない。Market Pulse の再設計〔[[UI-STORY-REDESIGN-1]]〕の入力）
+- `missing_tickers`（`docs/market-monitor/market-pulse/data/materials/{date_et}.json`）: これから作る: [[MARKETPULSE-MOVE-POSTMORTEM-EPIC-1]] ④⑤（事後分析の材料の項目。④のGrokがファイルをそのまま読み、⑤の画面が出す。今の読み手は System Health の [S] で、キーの有無だけを見る）
 - `momentum_lag_weeks`（`docs/market-monitor/market-pulse/data/latest.json`、`docs/market-monitor/market-pulse/data/market_data.json`）: 残す（記録）: 作り直せない。段階の結論の根拠の値とその日に取った値（過去の日の分は取り直せない。Market Pulse の再設計〔[[UI-STORY-REDESIGN-1]]〕の入力）
+- `names`（`docs/market-monitor/market-pulse/data/materials/{date_et}.json`）: これから作る: [[MARKETPULSE-MOVE-POSTMORTEM-EPIC-1]] ④⑤（事後分析の材料の項目。④のGrokがファイルをそのまま読み、⑤の画面が出す。今の読み手は System Health の [S] で、キーの有無だけを見る）
 - `new_by_date`（`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`）: 残す（確認用）: 見出しの積み足しの記録（最初に見た時刻・題の更新・日別の新しい件数）。見出しの積み足しの確認手順で、人（Claude Code）が新しい見出し・題の更新の件数を確かめる
 - `new_highs`（`docs/market-monitor/market-pulse/data/latest.json`、`docs/market-monitor/market-pulse/data/market_data.json`）: 残す（記録）: 作り直せない。段階の結論の根拠の値とその日に取った値（過去の日の分は取り直せない。Market Pulse の再設計〔[[UI-STORY-REDESIGN-1]]〕の入力）
 - `new_lows`（`docs/market-monitor/market-pulse/data/latest.json`、`docs/market-monitor/market-pulse/data/market_data.json`）: 残す（記録）: 作り直せない。段階の結論の根拠の値とその日に取った値（過去の日の分は取り直せない。Market Pulse の再設計〔[[UI-STORY-REDESIGN-1]]〕の入力）
@@ -177,8 +197,10 @@
 - `nh_nl_both_2_2pct`（`docs/market-monitor/market-pulse/data/latest.json`、`docs/market-monitor/market-pulse/data/market_data.json`）: 残す（記録）: 作り直せない。段階の結論の根拠の値とその日に取った値（過去の日の分は取り直せない。Market Pulse の再設計〔[[UI-STORY-REDESIGN-1]]〕の入力）
 - `one_month_ago`（`docs/market-monitor/market-pulse/data/latest.json`、`docs/market-monitor/market-pulse/data/market_data.json`）: 残す（記録）: 作り直せない。段階の結論の根拠の値とその日に取った値（過去の日の分は取り直せない。Market Pulse の再設計〔[[UI-STORY-REDESIGN-1]]〕の入力）
 - `one_week_ago`（`docs/market-monitor/market-pulse/data/latest.json`、`docs/market-monitor/market-pulse/data/market_data.json`）: 残す（記録）: 作り直せない。段階の結論の根拠の値とその日に取った値（過去の日の分は取り直せない。Market Pulse の再設計〔[[UI-STORY-REDESIGN-1]]〕の入力）
-- `prev_close`（`docs/market-monitor/market-pulse/data/market_data.json`）: 残す（記録）: 作り直せない。段階の結論の根拠の値とその日に取った値（過去の日の分は取り直せない。Market Pulse の再設計〔[[UI-STORY-REDESIGN-1]]〕の入力）
+- `overnight`（`docs/market-monitor/market-pulse/data/materials/{date_et}.json`）: これから作る: [[MARKETPULSE-MOVE-POSTMORTEM-EPIC-1]] ④⑤（事後分析の材料の項目。④のGrokがファイルをそのまま読み、⑤の画面が出す。今の読み手は System Health の [S] で、キーの有無だけを見る）
+- `prev_close`（`docs/market-monitor/market-pulse/data/market_data.json`、`docs/market-monitor/market-pulse/data/materials/{date_et}.json`）: 残す（記録）: 作り直せない。段階の結論の根拠の値とその日に取った値（過去の日の分は取り直せない。Market Pulse の再設計〔[[UI-STORY-REDESIGN-1]]〕の入力）
 - `prev_date`（`docs/market-monitor/market-pulse/data/latest.json`、`docs/market-monitor/market-pulse/data/market_data.json`）: 残す（記録）: 作り直せない。段階の結論の根拠の値とその日に取った値（過去の日の分は取り直せない。Market Pulse の再設計〔[[UI-STORY-REDESIGN-1]]〕の入力）
+- `prev_date_et`（`docs/market-monitor/market-pulse/data/materials/{date_et}.json`）: これから作る: [[MARKETPULSE-MOVE-POSTMORTEM-EPIC-1]] ④⑤（事後分析の材料の項目。④のGrokがファイルをそのまま読み、⑤の画面が出す。今の読み手は System Health の [S] で、キーの有無だけを見る）
 - `ratio_weeks`（`docs/market-monitor/market-pulse/data/latest.json`、`docs/market-monitor/market-pulse/data/market_data.json`）: 残す（記録）: 作り直せない。段階の結論の根拠の値とその日に取った値（過去の日の分は取り直せない。Market Pulse の再設計〔[[UI-STORY-REDESIGN-1]]〕の入力）
 - `raw_change_percent`（`docs/market-monitor/market-pulse/data/market_data.json`）: 残す（記録）: 作り直せない。段階の結論の根拠の値とその日に取った値（過去の日の分は取り直せない。Market Pulse の再設計〔[[UI-STORY-REDESIGN-1]]〕の入力）
 - `risk_avg_pct`（`docs/market-monitor/market-pulse/data/latest.json`、`docs/market-monitor/market-pulse/data/market_data.json`）: 残す（記録）: 作り直せない。段階の結論の根拠の値とその日に取った値（過去の日の分は取り直せない。Market Pulse の再設計〔[[UI-STORY-REDESIGN-1]]〕の入力）
@@ -187,6 +209,8 @@
 - `seen_at`（`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`）: 残す（確認用）: 見出しの積み足しの記録（最初に見た時刻・題の更新・日別の新しい件数）。見出しの積み足しの確認手順で、人（Claude Code）が新しい見出し・題の更新の件数を確かめる
 - `sentiment_label`（`docs/market-monitor/market-pulse/data/market_data.csv`）: 残す（記録）: 作り直せない。段階の結論の根拠の値とその日に取った値（過去の日の分は取り直せない。Market Pulse の再設計〔[[UI-STORY-REDESIGN-1]]〕の入力）
 - `sentiment_score`（`docs/market-monitor/market-pulse/data/market_data.csv`）: 残す（記録）: 作り直せない。段階の結論の根拠の値とその日に取った値（過去の日の分は取り直せない。Market Pulse の再設計〔[[UI-STORY-REDESIGN-1]]〕の入力）
+- `share_pct`（`docs/market-monitor/market-pulse/data/materials/{date_et}.json`）: これから作る: [[MARKETPULSE-MOVE-POSTMORTEM-EPIC-1]] ④⑤（事後分析の材料の項目。④のGrokがファイルをそのまま読み、⑤の画面が出す。今の読み手は System Health の [S] で、キーの有無だけを見る）
+- `shares_as_of`（`docs/market-monitor/market-pulse/data/materials/{date_et}.json`）: これから作る: [[MARKETPULSE-MOVE-POSTMORTEM-EPIC-1]] ④⑤（事後分析の材料の項目。④のGrokがファイルをそのまま読み、⑤の画面が出す。今の読み手は System Health の [S] で、キーの有無だけを見る）
 - `sox_date`（`docs/market-monitor/market-pulse/data/latest.json`、`docs/market-monitor/market-pulse/data/market_data.json`）: 残す（記録）: 作り直せない。段階の結論の根拠の値とその日に取った値（過去の日の分は取り直せない。Market Pulse の再設計〔[[UI-STORY-REDESIGN-1]]〕の入力）
 - `sp500_ma200`（`docs/market-monitor/market-pulse/data/latest.json`、`docs/market-monitor/market-pulse/data/market_data.json`）: 残す（記録）: 作り直せない。段階の結論の根拠の値とその日に取った値（過去の日の分は取り直せない。Market Pulse の再設計〔[[UI-STORY-REDESIGN-1]]〕の入力）
 - `sp500_ma_dev`（`docs/market-monitor/market-pulse/data/latest.json`、`docs/market-monitor/market-pulse/data/market_data.json`）: 残す（記録）: 作り直せない。段階の結論の根拠の値とその日に取った値（過去の日の分は取り直せない。Market Pulse の再設計〔[[UI-STORY-REDESIGN-1]]〕の入力）
@@ -194,12 +218,17 @@
 - `stage1_vix`（`docs/market-monitor/market-pulse/data/latest.json`、`docs/market-monitor/market-pulse/data/market_data.json`）: 残す（記録）: 作り直せない。段階の結論の根拠の値とその日に取った値（過去の日の分は取り直せない。Market Pulse の再設計〔[[UI-STORY-REDESIGN-1]]〕の入力）
 - `stage3`（`docs/market-monitor/market-pulse/data/latest.json`、`docs/market-monitor/market-pulse/data/market_data.json`）: 残す（記録）: 作り直せない。段階の結論の根拠の値とその日に取った値（過去の日の分は取り直せない。Market Pulse の再設計〔[[UI-STORY-REDESIGN-1]]〕の入力）
 - `stage4`（`docs/market-monitor/market-pulse/data/latest.json`、`docs/market-monitor/market-pulse/data/market_data.json`）: 残す（記録）: 作り直せない。段階の結論の根拠の値とその日に取った値（過去の日の分は取り直せない。Market Pulse の再設計〔[[UI-STORY-REDESIGN-1]]〕の入力）
+- `std_pct`（`docs/market-monitor/market-pulse/data/materials/{date_et}.json`）: これから作る: [[MARKETPULSE-MOVE-POSTMORTEM-EPIC-1]] ④⑤（事後分析の材料の項目。④のGrokがファイルをそのまま読み、⑤の画面が出す。今の読み手は System Health の [S] で、キーの有無だけを見る）
 - `stocks_ahead_of_base_date`（`docs/market-monitor/market-pulse/data/breadth_data.json`）: 残す（記録）: 作り直せない。段階の結論の根拠の値とその日に取った値（過去の日の分は取り直せない。Market Pulse の再設計〔[[UI-STORY-REDESIGN-1]]〕の入力）
+- `sum_pt`（`docs/market-monitor/market-pulse/data/materials/{date_et}.json`）: これから作る: [[MARKETPULSE-MOVE-POSTMORTEM-EPIC-1]] ④⑤（事後分析の材料の項目。④のGrokがファイルをそのまま読み、⑤の画面が出す。今の読み手は System Health の [S] で、キーの有無だけを見る）
+- `threshold_sigma`（`docs/market-monitor/market-pulse/data/materials/{date_et}.json`）: これから作る: [[MARKETPULSE-MOVE-POSTMORTEM-EPIC-1]] ④⑤（事後分析の材料の項目。④のGrokがファイルをそのまま読み、⑤の画面が出す。今の読み手は System Health の [S] で、キーの有無だけを見る）
 - `true`（`docs/market-monitor/market-pulse/data/latest.json`、`docs/market-monitor/market-pulse/data/market_data.json`）: 残す（記録）: 作り直せない。その日の見出しの「市況と関係あり」の判定（Grok）の件数
 - `ultra_short`（`docs/market-monitor/market-pulse/data/latest.json`、`docs/market-monitor/market-pulse/data/market_data.json`）: 残す（記録）: 作り直せない。段階の結論の根拠の値とその日に取った値（過去の日の分は取り直せない。Market Pulse の再設計〔[[UI-STORY-REDESIGN-1]]〕の入力）
 - `us_close`（`docs/market-monitor/market-pulse/data/market_data.json`）: 廃止（11-28）。過去のエントリに残るだけで、新しいエントリには出ない
 - `vix_level`（`docs/market-monitor/market-pulse/data/latest.json`、`docs/market-monitor/market-pulse/data/market_data.json`）: 残す（記録）: 作り直せない。段階の結論の根拠の値とその日に取った値（過去の日の分は取り直せない。Market Pulse の再設計〔[[UI-STORY-REDESIGN-1]]〕の入力）
 - `vxn_available`（`docs/market-monitor/market-pulse/data/latest.json`、`docs/market-monitor/market-pulse/data/market_data.json`）: 残す（記録）: 作り直せない。段階の結論の根拠の値とその日に取った値（過去の日の分は取り直せない。Market Pulse の再設計〔[[UI-STORY-REDESIGN-1]]〕の入力）
+- `weight_pct`（`docs/market-monitor/market-pulse/data/materials/{date_et}.json`）: これから作る: [[MARKETPULSE-MOVE-POSTMORTEM-EPIC-1]] ④⑤（事後分析の材料の項目。④のGrokがファイルをそのまま読み、⑤の画面が出す。今の読み手は System Health の [S] で、キーの有無だけを見る）
+- `window`（`docs/market-monitor/market-pulse/data/materials/{date_et}.json`）: これから作る: [[MARKETPULSE-MOVE-POSTMORTEM-EPIC-1]] ④⑤（事後分析の材料の項目。④のGrokがファイルをそのまま読み、⑤の画面が出す。今の読み手は System Health の [S] で、キーの有無だけを見る）
 - `zscore`（`docs/market-monitor/market-pulse/data/latest.json`、`docs/market-monitor/market-pulse/data/market_data.json`）: 残す（記録）: 作り直せない。段階の結論の根拠の値とその日に取った値（過去の日の分は取り直せない。Market Pulse の再設計〔[[UI-STORY-REDESIGN-1]]〕の入力）
 
 ### 今の書き手のコードに無いキー（古いファイル・古いエントリに残るだけ。誰も読まないキーに数えない）
@@ -210,10 +239,11 @@
 - `etf`（`docs/market-monitor/market-pulse/data/market_data.json`）
 - `etf_change_percent`（`docs/market-monitor/market-pulse/data/market_data.json`）
 - `expected_by_kind`（`docs/market-monitor/market-pulse/data/market_data.json`）
+- `open_source`（`docs/market-monitor/market-pulse/data/materials/{date_et}.json`）
 - `raw_change`（`docs/market-monitor/market-pulse/data/market_data.json`）
 - `threshold_pt`（`docs/market-monitor/market-pulse/data/market_data.json`）
 
-### `docs/market-monitor/market-pulse/index.html`（175項目）
+### `docs/market-monitor/market-pulse/index.html`（181項目）
 
 | 項目（画面の言葉、推定） | 元のキー | 書き手 | 行 | 投資判断に使っているか（残す／消す） |
 |---|---|---|---|---|
@@ -252,6 +282,7 @@
 | }時点の値） | `date` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/breadth_data.json`<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json` | 681・704・738・739 | 残す（2026-10-23） |
 | 該当なし | `date_et` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/intraday/{date_et}.json` | 1132 | 残す（2026-10-23） |
 | 該当なし | `date_local` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/intraday/{date_et}.json` | 1132 | 残す（2026-10-23） |
+| — | `days` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/materials/{date_et}.json` | 682・682・910・910 | 残す（2026-10-23） |
 | VIX短期vs中期 | `declines` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/breadth_data.json`<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json` | 881・906 | 残す（2026-10-23） |
 | 恐怖の局面（F&G | `deep` | ほかの書き手あり<br>`docs/value-monitor/universe_screen/data/fear_regime.json` | 1449 | 残す（2026-10-23） |
 | スコア構成指標 | `desc` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/intraday/{date_et}.json` | 865・1383 | 残す（2026-10-23） |
@@ -286,12 +317,14 @@
 | — | `holidays` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/breadth_data.json`<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json` | 1423 | 残す（2026-10-23） |
 | 件数不足 | `horizon` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/intraday/{date_et}.json` | 1021・1021・1021 | 残す（2026-10-23） |
 | 銘柄 | `hype_phase` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/intraday/{date_et}.json` | 1086・1086 | 残す（2026-10-23） |
+| — | `index` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/intraday/{date_et}.json` | 775 | 残す（2026-10-23） |
 | VIX指数 | `indicators` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/intraday/{date_et}.json` | 642・642・699・727 | 残す（2026-10-23） |
 | 現在: % \| 90日最高値: ${c.max_90d?? | `is_contracting` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/intraday/{date_et}.json` | 1313 | 残す（2026-10-23） |
 | 同限月 | `is_fallback` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/intraday/{date_et}.json` | 737・1375・1400 | 残す（2026-10-23） |
 | 取得できず | `items` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/intraday/{date_et}.json` | 1101・1107・1116・1125 | 残す（2026-10-23） |
 | 不明 | `judgment` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/intraday/{date_et}.json` | 652・1426・1426 | 残す（2026-10-23） |
 | 米10年債 | `key` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/intraday/{date_et}.json` | 727・729・730・739 | 残す（2026-10-23） |
+| 判定: SOXはS&amp;P500との差±1.0pt、M7は±0.5ptで「け | `keys` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/materials/{date_et}.json` | 1072・1161 | 残す（2026-10-23） |
 | 日本の取引日（Yahooの日足の終値は翌日以降に入る） | `kind` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/breadth_data.json`<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json` | 719・1132 | 残す（2026-10-23） |
 | 不明 | `label` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/intraday/{date_et}.json` | 652・682・753・773 | 残す（2026-10-23） |
 | 一部前営業日 | `line` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/intraday/{date_et}.json` | 805・805・1142・1144 | 残す（2026-10-23） |
@@ -309,9 +342,11 @@
 | 件数不足 | `n` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/intraday/{date_et}.json` | 1021 | 残す（2026-10-23） |
 | 件数不足 | `n_indep` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/intraday/{date_et}.json` | 1021・1021 | 残す（2026-10-23） |
 | セクター | `name` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/intraday/{date_et}.json` | 1053・1075・1125・1125 | 残す（2026-10-23） |
+| リスクオン | `ndq` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/materials/{date_et}.json` | 633・634・634・634 | 残す（2026-10-23） |
 | 市場の広がり | `new_highs_52w` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/breadth_data.json`<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json` | 906 | 残す（2026-10-23） |
 | 市場の広がり | `new_lows_52w` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/breadth_data.json`<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json` | 906 | 残す（2026-10-23） |
 | VIX指数 | `nh_nl_diff` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/breadth_data.json`<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json` | 642・885・885・906 | 残す（2026-10-23） |
+| — | `ok` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/materials/{date_et}.json` | 1423・1445 | 残す（2026-10-23） |
 | 古い | `old` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/breadth_data.json`<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json` | 722・722・1310 | 残す（2026-10-23） |
 | 取得できず: ${escHtml(dq.unavailable.join( | `old_elements` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/intraday/{date_et}.json` | 718・1150・1150・1159 | 残す（2026-10-23） |
 | — | `old_stages` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/intraday/{date_et}.json` | 1140 | 残す（2026-10-23） |
@@ -350,6 +385,7 @@
 | — | `semis_m7` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/intraday/{date_et}.json` | 746・1067 | 残す（2026-10-23） |
 | VIX指数 | `sentiment` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/intraday/{date_et}.json` | 642・642・642・642 | 残す（2026-10-23） |
 | 恐怖の局面（F&G | `shallow` | ほかの書き手あり<br>`docs/value-monitor/universe_screen/data/fear_regime.json` | 1449 | 残す（2026-10-23） |
+| }時点の値） | `short` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/materials/{date_et}.json` | 728・739 | 残す（2026-10-23） |
 | 件数不足 | `signal` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/intraday/{date_et}.json` | 1021・1032・1039・1039 | 残す（2026-10-23） |
 | 記録なし | `signals` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/intraday/{date_et}.json` | 1012・1018 | 残す（2026-10-23） |
 | 恐怖の局面（F&G | `since` | ほかの書き手あり<br>`docs/value-monitor/universe_screen/data/fear_regime.json` | 1449 | 残す（2026-10-23） |
@@ -361,7 +397,7 @@
 | 前日比 | `sp500_pct` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/intraday/{date_et}.json` | 1071 | 残す（2026-10-23） |
 | — | `stage_conclusions` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/intraday/{date_et}.json` | 804・1011・1140・1165 | 残す（2026-10-23） |
 | 日付 | `start_et` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/intraday/{date_et}.json` | 1133 | 残す（2026-10-23） |
-| 恐怖の局面（F&G | `state` | ほかの書き手あり<br>`docs/value-monitor/universe_screen/data/fear_regime.json` | 1446・1446・1449・1449 | 残す（2026-10-23） |
+| 恐怖の局面（F&G | `state` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/materials/{date_et}.json` | 1446・1446・1449・1449 | 残す（2026-10-23） |
 | 最新値 | `status` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/breadth_data.json`<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json` | 718・1118・1125・1149 | 残す（2026-10-23） |
 | 判定の基準を変更 | `step_rules` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/intraday/{date_et}.json` | 935 | 残す（2026-10-23） |
 | — | `sub_scores` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/intraday/{date_et}.json` | 854 | 残す（2026-10-23） |
@@ -372,7 +408,7 @@
 | — | `take_profit_checklist` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/intraday/{date_et}.json` | 1194 | 残す（2026-10-23） |
 | 銘柄 | `tanuki_score` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/intraday/{date_et}.json` | 1086・1086 | 残す（2026-10-23） |
 | VIX指数 | `tech_pulse` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/intraday/{date_et}.json` | 700・946・996・1040 | 残す（2026-10-23） |
-| 限月乗り換え日 | `text` | ほかの書き手あり<br>`docs/value-monitor/universe_screen/data/fear_regime.json` | 734・739・747・748 | 残す（2026-10-23） |
+| 限月乗り換え日 | `text` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/materials/{date_et}.json` | 734・739・747・748 | 残す（2026-10-23） |
 | 銘柄 | `ticker` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/intraday/{date_et}.json` | 1086・1086・1372・1383 | 残す（2026-10-23） |
 | 該当なし | `time_et` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/intraday/{date_et}.json` | 1132・1132 | 残す（2026-10-23） |
 | 該当なし | `time_jst` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/intraday/{date_et}.json` | 1132・1132 | 残す（2026-10-23） |
@@ -401,11 +437,11 @@ HTMLの`<!-- 見出し -->`の行で区切った区画ごとに、画面が読�
 
 | 区画 | 元のキー（書き手の有無） | 投資判断に使っているか |
 |---|---|---|
-| （ページの先頭） | `as_of`（この段階の書き手あり）<br>`change`（この段階の書き手あり）<br>`change_bp`（この段階の書き手あり）<br>`change_percent`（この段階の書き手あり）<br>`checked_at`（この段階の書き手あり）<br>`contract_roll`（この段階の書き手あり）<br>`credit`（この段階の書き手あり）<br>`data_freshness`（この段階の書き手あり）<br>`data_quality`（この段階の書き手あり）<br>`date`（この段階の書き手あり）<br>`deep`（ほかの書き手あり）<br>`entries`（この段階の書き手あり）<br>`error`（この段階の書き手あり）<br>`expected`（この段階の書き手あり）<br>`expected_close_date`（この段階の書き手あり）<br>`expected_provisional_elements`（この段階の書き手あり）<br>`failed`（この段階の書き手あり）<br>`failed_reasons`（この段階の書き手あり）<br>`fetched_at`（この段階の書き手あり）<br>`fg`（ほかの書き手あり）<br>`freshness`（この段階の書き手あり）<br>`gold`（この段階の書き手あり）<br>`haiku`（この段階の書き手あり）<br>`headlines`（この段階の書き手あり）<br>`holidays`（この段階の書き手あり）<br>`indicators`（この段階の書き手あり）<br>`is_fallback`（この段階の書き手あり）<br>`items`（この段階の書き手あり）<br>`judgment`（この段階の書き手あり）<br>`key`（この段階の書き手あり）<br>`m7_pct`（この段階の書き手あり）<br>`market`（この段階の書き手あり）<br>`method`（この段階の書き手あり）<br>`name`（この段階の書き手あり）<br>`old`（この段階の書き手あり）<br>`old_elements`（この段階の書き手あり）<br>`on`（ほかの書き手あり）<br>`provisional`（この段階の書き手あり）<br>`provisional_elements`（この段階の書き手あり）<br>`provisional_kind`（この段階の書き手あり）<br>`published_utc`（この段階の書き手あり）<br>`publisher`（この段階の書き手あり）<br>`relevance`（この段階の書き手あり）<br>`risk_off_score`（この段階の書き手あり）<br>`roll_suspect`（この段階の書き手あり）<br>`semis_m7`（この段階の書き手あり）<br>`sentiment`（この段階の書き手あり）<br>`shallow`（ほかの書き手あり）<br>`since`（ほかの書き手あり）<br>`source`（この段階の書き手あり）<br>`sox_pct`（この段階の書き手あり）<br>`sox_value`（この段階の書き手あり）<br>`stage_conclusions`（この段階の書き手あり）<br>`state`（ほかの書き手あり）<br>`status`（この段階の書き手あり）<br>`summary`（この段階の書き手あり）<br>`tags`（この段階の書き手あり）<br>`text`（ほかの書き手あり）<br>`title_ja`（この段階の書き手あり）<br>`to`（この段階の書き手あり）<br>`unavailable`（この段階の書き手あり）<br>`value`（この段階の書き手あり） |  |
+| （ページの先頭） | `as_of`（この段階の書き手あり）<br>`change`（この段階の書き手あり）<br>`change_bp`（この段階の書き手あり）<br>`change_percent`（この段階の書き手あり）<br>`checked_at`（この段階の書き手あり）<br>`contract_roll`（この段階の書き手あり）<br>`credit`（この段階の書き手あり）<br>`data_freshness`（この段階の書き手あり）<br>`data_quality`（この段階の書き手あり）<br>`date`（この段階の書き手あり）<br>`deep`（ほかの書き手あり）<br>`entries`（この段階の書き手あり）<br>`error`（この段階の書き手あり）<br>`expected`（この段階の書き手あり）<br>`expected_close_date`（この段階の書き手あり）<br>`expected_provisional_elements`（この段階の書き手あり）<br>`failed`（この段階の書き手あり）<br>`failed_reasons`（この段階の書き手あり）<br>`fetched_at`（この段階の書き手あり）<br>`fg`（ほかの書き手あり）<br>`freshness`（この段階の書き手あり）<br>`gold`（この段階の書き手あり）<br>`haiku`（この段階の書き手あり）<br>`headlines`（この段階の書き手あり）<br>`holidays`（この段階の書き手あり）<br>`indicators`（この段階の書き手あり）<br>`is_fallback`（この段階の書き手あり）<br>`items`（この段階の書き手あり）<br>`judgment`（この段階の書き手あり）<br>`key`（この段階の書き手あり）<br>`keys`（この段階の書き手あり）<br>`m7_pct`（この段階の書き手あり）<br>`market`（この段階の書き手あり）<br>`method`（この段階の書き手あり）<br>`name`（この段階の書き手あり）<br>`ndq`（この段階の書き手あり）<br>`ok`（この段階の書き手あり）<br>`old`（この段階の書き手あり）<br>`old_elements`（この段階の書き手あり）<br>`on`（ほかの書き手あり）<br>`provisional`（この段階の書き手あり）<br>`provisional_elements`（この段階の書き手あり）<br>`provisional_kind`（この段階の書き手あり）<br>`published_utc`（この段階の書き手あり）<br>`publisher`（この段階の書き手あり）<br>`relevance`（この段階の書き手あり）<br>`risk_off_score`（この段階の書き手あり）<br>`roll_suspect`（この段階の書き手あり）<br>`semis_m7`（この段階の書き手あり）<br>`sentiment`（この段階の書き手あり）<br>`shallow`（ほかの書き手あり）<br>`short`（この段階の書き手あり）<br>`since`（ほかの書き手あり）<br>`source`（この段階の書き手あり）<br>`sox_pct`（この段階の書き手あり）<br>`sox_value`（この段階の書き手あり）<br>`stage_conclusions`（この段階の書き手あり）<br>`state`（この段階の書き手あり）<br>`status`（この段階の書き手あり）<br>`summary`（この段階の書き手あり）<br>`tags`（この段階の書き手あり）<br>`text`（この段階の書き手あり）<br>`title_ja`（この段階の書き手あり）<br>`to`（この段階の書き手あり）<br>`unavailable`（この段階の書き手あり）<br>`value`（この段階の書き手あり） |  |
 | ① メーター | `score`（この段階の書き手あり）<br>`sentiment`（この段階の書き手あり） |  |
 | ① メーター2つ横並び | `components`（この段階の書き手あり）<br>`fear_greed`（この段階の書き手あり）<br>`qqq_vs_spy_20d`（この段階の書き手あり）<br>`rating`（この段階の書き手あり）<br>`score`（この段階の書き手あり）<br>`tech_pulse`（この段階の書き手あり）<br>`vxn_latest`（この段階の書き手あり） |  |
 | ② 関連指標バー | `ad_ratio_5d`（この段階の書き手あり）<br>`advances`（この段階の書き手あり）<br>`breadth`（この段階の書き手あり）<br>`chg_pct`（この段階の書き手あり）<br>`contango`（この段階の書き手あり）<br>`declines`（この段階の書き手あり）<br>`desc`（この段階の書き手あり）<br>`detail`（この段階の書き手あり）<br>`entries`（この段階の書き手あり）<br>`indicators`（この段階の書き手あり）<br>`mcclellan_oscillator`（この段階の書き手あり）<br>`new_highs_52w`（この段階の書き手あり）<br>`new_lows_52w`（この段階の書き手あり）<br>`nh_nl_diff`（この段階の書き手あり）<br>`pct_above_200ma`（この段階の書き手あり）<br>`pct_above_50ma`（この段階の書き手あり）<br>`raw`（この段階の書き手あり）<br>`rsp_spy_divergence_20d_avg`（この段階の書き手あり）<br>`score`（この段階の書き手あり）<br>`sentiment`（この段階の書き手あり）<br>`sub_scores`（この段階の書き手あり）<br>`value`（この段階の書き手あり）<br>`vol_ratio`（この段階の書き手あり）<br>`weight`（この段階の書き手あり） |  |
-| ③ 折れ線グラフ | `above`（この段階の書き手あり）<br>`active`（この段階の書き手あり）<br>`ad_line`（この段階の書き手あり）<br>`ad_ratio_5d`（この段階の書き手あり）<br>`as_of`（この段階の書き手あり）<br>`asset_flow`（この段階の書き手あり）<br>`bar_time_utc`（この段階の書き手あり）<br>`base_up_pct`（この段階の書き手あり）<br>`basis`（この段階の書き手あり）<br>`benchmark`（この段階の書き手あり）<br>`breadth`（この段階の書き手あり）<br>`buy_checklist`（この段階の書き手あり）<br>`calculated`（この段階の書き手あり）<br>`calendar`（この段階の書き手あり）<br>`change_5d_pct`（この段階の書き手あり）<br>`change_pct`（この段階の書き手あり）<br>`change_percent`（この段階の書き手あり）<br>`commodity_fx`（この段階の書き手あり）<br>`components`（この段階の書き手あり）<br>`contract`（この段階の書き手あり）<br>`credit`（この段階の書き手あり）<br>`current`（この段階の書き手あり）<br>`data_quality`（この段階の書き手あり）<br>`date`（この段階の書き手あり）<br>`date_et`（この段階の書き手あり）<br>`date_local`（この段階の書き手あり）<br>`desc`（この段階の書き手あり）<br>`detail`（この段階の書き手あり）<br>`diff_percent`（この段階の書き手あり）<br>`diff_pt`（この段階の書き手あり）<br>`divergence`（この段階の書き手あり）<br>`end_et`（この段階の書き手あり）<br>`entries`（この段階の書き手あり）<br>`events`（この段階の書き手あり）<br>`excluded`（この段階の書き手あり）<br>`expected`（この段階の書き手あり）<br>`expected_close_date`（この段階の書き手あり）<br>`failed`（この段階の書き手あり）<br>`failed_reasons`（この段階の書き手あり）<br>`fear_greed`（この段階の書き手あり）<br>`fetched_at`（この段階の書き手あり）<br>`fg_score`（この段階の書き手あり）<br>`flowing`（この段階の書き手あり）<br>`freshness`（この段階の書き手あり）<br>`futures`（この段階の書き手あり）<br>`guide`（この段階の書き手あり）<br>`haiku`（この段階の書き手あり）<br>`headline_signal`（この段階の書き手あり）<br>`held`（この段階の書き手あり）<br>`history_from`（この段階の書き手あり）<br>`horizon`（この段階の書き手あり）<br>`hype_phase`（この段階の書き手あり）<br>`indicators`（この段階の書き手あり）<br>`is_contracting`（この段階の書き手あり）<br>`is_fallback`（この段階の書き手あり）<br>`items`（この段階の書き手あり）<br>`judgment`（この段階の書き手あり）<br>`key`（この段階の書き手あり）<br>`kind`（この段階の書き手あり）<br>`label`（この段階の書き手あり）<br>`line`（この段階の書き手あり）<br>`m7_members`（この段階の書き手あり）<br>`m7_missing`（この段階の書き手あり）<br>`m7_pct`（この段階の書き手あり）<br>`m7_vs_sp500_pt`（この段階の書き手あり）<br>`max_90d`（この段階の書き手あり）<br>`mcclellan_oscillator`（この段階の書き手あり）<br>`mean_pct`（この段階の書き手あり）<br>`momentum`（この段階の書き手あり）<br>`n`（この段階の書き手あり）<br>`n_indep`（この段階の書き手あり）<br>`name`（この段階の書き手あり）<br>`nh_nl_diff`（この段階の書き手あり）<br>`old`（この段階の書き手あり）<br>`old_elements`（この段階の書き手あり）<br>`old_stages`（この段階の書き手あり）<br>`outcomes`（この段階の書き手あり）<br>`p10_pct`（この段階の書き手あり）<br>`passed`（この段階の書き手あり）<br>`point`（この段階の書き手あり）<br>`provisional_kind`（この段階の書き手あり）<br>`quadrant`（この段階の書き手あり）<br>`ratio`（この段階の書き手あり）<br>`reason`（この段階の書き手あり）<br>`region`（この段階の書き手あり）<br>`risk_off_score`（この段階の書き手あり）<br>`rows`（この段階の書き手あり）<br>`rule`（この段階の書き手あり）<br>`rule_text`（この段階の書き手あり）<br>`score`（この段階の書き手あり）<br>`sector_benchmark`（この段階の書き手あり）<br>`sector_etf`（この段階の書き手あり）<br>`sector_name`（この段階の書き手あり）<br>`sector_rotation`（この段階の書き手あり）<br>`sectors`（この段階の書き手あり）<br>`semis_m7`（この段階の書き手あり）<br>`sentiment`（この段階の書き手あり）<br>`signal`（この段階の書き手あり）<br>`signals`（この段階の書き手あり）<br>`slope_up`（この段階の書き手あり）<br>`sox_pct`（この段階の書き手あり）<br>`sox_vs_sp500_pt`（この段階の書き手あり）<br>`sp500_pct`（この段階の書き手あり）<br>`stage_conclusions`（この段階の書き手あり）<br>`start_et`（この段階の書き手あり）<br>`status`（この段階の書き手あり）<br>`step_rules`（この段階の書き手あり）<br>`summary`（この段階の書き手あり）<br>`symbol`（この段階の書き手あり）<br>`tail`（この段階の書き手あり）<br>`take_profit_checklist`（この段階の書き手あり）<br>`tanuki_score`（この段階の書き手あり）<br>`tech_pulse`（この段階の書き手あり）<br>`ticker`（この段階の書き手あり）<br>`time_et`（この段階の書き手あり）<br>`time_jst`（この段階の書き手あり）<br>`title`（この段階の書き手あり）<br>`trail`（この段階の書き手あり）<br>`trigger_held`（この段階の書き手あり）<br>`up_pct`（この段階の書き手あり）<br>`value`（この段階の書き手あり）<br>`watch_list`（この段階の書き手あり）<br>`weather`（この段階の書き手あり）<br>`window_start`（この段階の書き手あり）<br>`x`（この段階の書き手あり）<br>`z`（この段階の書き手あり） |  |
+| ③ 折れ線グラフ | `above`（この段階の書き手あり）<br>`active`（この段階の書き手あり）<br>`ad_line`（この段階の書き手あり）<br>`ad_ratio_5d`（この段階の書き手あり）<br>`as_of`（この段階の書き手あり）<br>`asset_flow`（この段階の書き手あり）<br>`bar_time_utc`（この段階の書き手あり）<br>`base_up_pct`（この段階の書き手あり）<br>`basis`（この段階の書き手あり）<br>`benchmark`（この段階の書き手あり）<br>`breadth`（この段階の書き手あり）<br>`buy_checklist`（この段階の書き手あり）<br>`calculated`（この段階の書き手あり）<br>`calendar`（この段階の書き手あり）<br>`change_5d_pct`（この段階の書き手あり）<br>`change_pct`（この段階の書き手あり）<br>`change_percent`（この段階の書き手あり）<br>`commodity_fx`（この段階の書き手あり）<br>`components`（この段階の書き手あり）<br>`contract`（この段階の書き手あり）<br>`credit`（この段階の書き手あり）<br>`current`（この段階の書き手あり）<br>`data_quality`（この段階の書き手あり）<br>`date`（この段階の書き手あり）<br>`date_et`（この段階の書き手あり）<br>`date_local`（この段階の書き手あり）<br>`days`（この段階の書き手あり）<br>`desc`（この段階の書き手あり）<br>`detail`（この段階の書き手あり）<br>`diff_percent`（この段階の書き手あり）<br>`diff_pt`（この段階の書き手あり）<br>`divergence`（この段階の書き手あり）<br>`end_et`（この段階の書き手あり）<br>`entries`（この段階の書き手あり）<br>`events`（この段階の書き手あり）<br>`excluded`（この段階の書き手あり）<br>`expected`（この段階の書き手あり）<br>`expected_close_date`（この段階の書き手あり）<br>`failed`（この段階の書き手あり）<br>`failed_reasons`（この段階の書き手あり）<br>`fear_greed`（この段階の書き手あり）<br>`fetched_at`（この段階の書き手あり）<br>`fg_score`（この段階の書き手あり）<br>`flowing`（この段階の書き手あり）<br>`freshness`（この段階の書き手あり）<br>`futures`（この段階の書き手あり）<br>`guide`（この段階の書き手あり）<br>`haiku`（この段階の書き手あり）<br>`headline_signal`（この段階の書き手あり）<br>`held`（この段階の書き手あり）<br>`history_from`（この段階の書き手あり）<br>`horizon`（この段階の書き手あり）<br>`hype_phase`（この段階の書き手あり）<br>`index`（この段階の書き手あり）<br>`indicators`（この段階の書き手あり）<br>`is_contracting`（この段階の書き手あり）<br>`is_fallback`（この段階の書き手あり）<br>`items`（この段階の書き手あり）<br>`judgment`（この段階の書き手あり）<br>`key`（この段階の書き手あり）<br>`keys`（この段階の書き手あり）<br>`kind`（この段階の書き手あり）<br>`label`（この段階の書き手あり）<br>`line`（この段階の書き手あり）<br>`m7_members`（この段階の書き手あり）<br>`m7_missing`（この段階の書き手あり）<br>`m7_pct`（この段階の書き手あり）<br>`m7_vs_sp500_pt`（この段階の書き手あり）<br>`max_90d`（この段階の書き手あり）<br>`mcclellan_oscillator`（この段階の書き手あり）<br>`mean_pct`（この段階の書き手あり）<br>`momentum`（この段階の書き手あり）<br>`n`（この段階の書き手あり）<br>`n_indep`（この段階の書き手あり）<br>`name`（この段階の書き手あり）<br>`nh_nl_diff`（この段階の書き手あり）<br>`old`（この段階の書き手あり）<br>`old_elements`（この段階の書き手あり）<br>`old_stages`（この段階の書き手あり）<br>`outcomes`（この段階の書き手あり）<br>`p10_pct`（この段階の書き手あり）<br>`passed`（この段階の書き手あり）<br>`point`（この段階の書き手あり）<br>`provisional_kind`（この段階の書き手あり）<br>`quadrant`（この段階の書き手あり）<br>`ratio`（この段階の書き手あり）<br>`reason`（この段階の書き手あり）<br>`region`（この段階の書き手あり）<br>`risk_off_score`（この段階の書き手あり）<br>`rows`（この段階の書き手あり）<br>`rule`（この段階の書き手あり）<br>`rule_text`（この段階の書き手あり）<br>`score`（この段階の書き手あり）<br>`sector_benchmark`（この段階の書き手あり）<br>`sector_etf`（この段階の書き手あり）<br>`sector_name`（この段階の書き手あり）<br>`sector_rotation`（この段階の書き手あり）<br>`sectors`（この段階の書き手あり）<br>`semis_m7`（この段階の書き手あり）<br>`sentiment`（この段階の書き手あり）<br>`signal`（この段階の書き手あり）<br>`signals`（この段階の書き手あり）<br>`slope_up`（この段階の書き手あり）<br>`sox_pct`（この段階の書き手あり）<br>`sox_vs_sp500_pt`（この段階の書き手あり）<br>`sp500_pct`（この段階の書き手あり）<br>`stage_conclusions`（この段階の書き手あり）<br>`start_et`（この段階の書き手あり）<br>`status`（この段階の書き手あり）<br>`step_rules`（この段階の書き手あり）<br>`summary`（この段階の書き手あり）<br>`symbol`（この段階の書き手あり）<br>`tail`（この段階の書き手あり）<br>`take_profit_checklist`（この段階の書き手あり）<br>`tanuki_score`（この段階の書き手あり）<br>`tech_pulse`（この段階の書き手あり）<br>`ticker`（この段階の書き手あり）<br>`time_et`（この段階の書き手あり）<br>`time_jst`（この段階の書き手あり）<br>`title`（この段階の書き手あり）<br>`trail`（この段階の書き手あり）<br>`trigger_held`（この段階の書き手あり）<br>`up_pct`（この段階の書き手あり）<br>`value`（この段階の書き手あり）<br>`watch_list`（この段階の書き手あり）<br>`weather`（この段階の書き手あり）<br>`window_start`（この段階の書き手あり）<br>`x`（この段階の書き手あり）<br>`z`（この段階の書き手あり） |  |
 | （区画を決められない） | `add`（この段階の書き手あり）<br>`fetched_at`（この段階の書き手あり）<br>`items`（この段階の書き手あり）<br>`link`（この段階の書き手あり）<br>`provisional`（この段階の書き手あり）<br>`provisional_kind`（この段階の書き手あり）<br>`published_utc`（この段階の書き手あり）<br>`title`（この段階の書き手あり）<br>`title_ja`（この段階の書き手あり） |  |
 
 ## FINDINGS 2026-10-15 の読み手0件の6種（F3）
@@ -426,7 +462,7 @@ HTMLの`<!-- 見出し -->`の行で区切った区画ごとに、画面が読�
 | 規則 | ファイル数 | 場所 | Market Pulseを含む |
 |---|---|---|---|
 
-1か所だけのもの: Q4の逆算（年次−Q1〜Q3）（1）・同じ期の値が複数あるときの選び方（提出日が最新のもの）（1）・データの古さ・遅れの判定（期末からの日数が上限を超えたか）（1）・TTM（直近4四半期の合計）の作り方（1）・前年同期の探し方（期末の差で探す。行の位置で4つ前を取らない）（1）・期の名前（四半期のラベル）の付け方（1）・理論株価の割安・割高の判定のしきい値（upsideの比較）（1）・成長率の上限・下限（1）・β・WACCの作り方（表・範囲・決め方・式の定義）（1）・FCFの平均の取り方（採用した系列の平均）（1）・EPSの分母の株式数（期間の利益＝期間の加重平均の株式数〈最大EPSはEPS ANALYZERのTTMの値、無ければ今の株式数〉・1株あたりの理論株価・時価総額＝今の完全希薄化後の株式数）（1）・取引日（市場の営業日）の決め方（取引所の暦を直接読む所・手で書いた営業日の計算）（1）・暫定の足の判定（日足の確定時刻・暫定かどうか・暫定の種類を決める関数）（1）・S&P500の構成銘柄の一覧の取り方（取得元を直接読む所）（1）・景気後退リスクの点数（8指標の段階の点の合計）の計算（1）・指標ごとの段階の信号の表（しきい値）の定義（1）・FREDのAPIを直接呼ぶ所（系列の値・公表日）（1）・AI（Grok）のAPIの宛先の直書き（1）・JSONの書き込み（一時ファイル→置き換え）の実装（1）・休場日（祝日）の一覧の作り方（1）
+1か所だけのもの: Q4の逆算（年次−Q1〜Q3）（1）・同じ期の値が複数あるときの選び方（提出日が最新のもの）（1）・データの古さ・遅れの判定（期末からの日数が上限を超えたか）（1）・TTM（直近4四半期の合計）の作り方（1）・前年同期の探し方（期末の差で探す。行の位置で4つ前を取らない）（1）・期の名前（四半期のラベル）の付け方（1）・理論株価の割安・割高の判定のしきい値（upsideの比較）（1）・成長率の上限・下限（1）・β・WACCの作り方（表・範囲・決め方・式の定義）（1）・FCFの平均の取り方（採用した系列の平均）（1）・今の株価が織り込む成長率の逆算（理論株価と同じ式で解く。割り引きのない1段の式を別に持たない）（1）・EPSの分母の株式数（期間の利益＝期間の加重平均の株式数〈最大EPSはEPS ANALYZERのTTMの値、無ければ今の株式数〉・1株あたりの理論株価・時価総額＝今の完全希薄化後の株式数）（1）・取引日（市場の営業日）の決め方（取引所の暦を直接読む所・手で書いた営業日の計算）（1）・暫定の足の判定（日足の確定時刻・暫定かどうか・暫定の種類を決める関数）（1）・S&P500の構成銘柄の一覧の取り方（取得元を直接読む所）（1）・景気後退リスクの点数（8指標の段階の点の合計）の計算（1）・指標ごとの段階の信号の表（しきい値）の定義（1）・FREDのAPIを直接呼ぶ所（系列の値・公表日）（1）・AI（Grok）のAPIの宛先の直書き（1）・JSONの書き込み（一時ファイル→置き換え）の実装（1）・休場日（祝日）の一覧の作り方（1）
 
 ## 本番外のコード（src/market/market_pulse）
 
@@ -434,19 +470,20 @@ HTMLの`<!-- 見出し -->`の行で区切った区画ごとに、画面が読�
 
 候補: 段階のフォルダの.pyのうち、ワークフロー・ほかのコード・同じフォルダのどれからも呼ばれないもの（名前を挙げた候補は無い）
 
-候補は0件。見たファイル（11ファイル・4,487行）はどれも、ワークフロー・ほかのコード・同じフォルダのどれかから呼ばれる:
+候補は0件。見たファイル（12ファイル・4,921行）はどれも、ワークフロー・ほかのコード・同じフォルダのどれかから呼ばれる:
 
 | ファイル | 行数 | ワークフロー | ほかのコード | 同じフォルダ | テスト |
 |---|---|---|---|---|---|
 | `breadth_calculator.py` | 444 | `.github/workflows/Market_Pulse_Update.yml` | — | `src/market/market_pulse/collect_and_send.py` | 2件 |
-| `collect_and_send.py` | 2,062 | `.github/workflows/Market_Pulse_Update.yml` | — | — | 13件 |
+| `collect_and_send.py` | 2,068 | `.github/workflows/Market_Pulse_Update.yml` | — | — | 14件 |
 | `futures_snapshot.py` | 60 | — | — | `src/market/market_pulse/collect_and_send.py` | 2件 |
 | `headlines_fetch.py` | 46 | `.github/workflows/Market_Pulse_Headlines.yml` | — | — | 2件 |
 | `headlines_push.py` | 152 | `.github/workflows/Market_Pulse_Headlines.yml`<br>`.github/workflows/Market_Pulse_Update.yml` | — | — | 2件 |
 | `headlines_store.py` | 215 | — | — | `src/market/market_pulse/collect_and_send.py`<br>`src/market/market_pulse/headlines_fetch.py`<br>`src/market/market_pulse/headlines_push.py` | 2件 |
 | `intraday_store.py` | 189 | — | — | `src/market/market_pulse/collect_and_send.py` | 1件 |
-| `market_calendar.py` | 227 | — | — | `src/market/market_pulse/collect_and_send.py` | 2件 |
+| `market_calendar.py` | 227 | — | — | `src/market/market_pulse/collect_and_send.py`<br>`src/market/market_pulse/postmortem_materials.py` | 3件 |
 | `news_headlines.py` | 286 | — | `browser_checks/market_pulse_elements.py` | `src/market/market_pulse/collect_and_send.py`<br>`src/market/market_pulse/headlines_fetch.py` | 2件 |
+| `postmortem_materials.py` | 428 | — | `common/system_health.py` | `src/market/market_pulse/collect_and_send.py` | 1件 |
 | `sector_rotation.py` | 317 | — | — | `src/market/market_pulse/collect_and_send.py`<br>`src/market/market_pulse/stage_conclusions.py` | 5件 |
 | `stage_conclusions.py` | 489 | — | — | `src/market/market_pulse/collect_and_send.py` | 5件 |
 

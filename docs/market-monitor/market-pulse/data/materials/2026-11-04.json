@@ -1,0 +1,1336 @@
+{
+ "date_et": "2026-11-04",
+ "prev_date_et": "2026-11-03",
+ "trigger": {
+  "window": 60,
+  "threshold_sigma": 2.0,
+  "spx": {
+   "pct": 1.58,
+   "sigma": 2.48,
+   "std_pct": 0.638
+  },
+  "ndq": {
+   "pct": 1.44,
+   "sigma": 1.41,
+   "std_pct": 1.017
+  },
+  "fired": true
+ },
+ "M": [
+  {
+   "id": "M1",
+   "index": "S&P500",
+   "item": "前日比",
+   "pct": 1.58,
+   "close": 7688.62,
+   "prev_close": 7568.92
+  },
+  {
+   "id": "M2",
+   "index": "S&P500",
+   "item": "ギャップ（前日終値→寄り付き）",
+   "pct": 0.88,
+   "share_pct": 56,
+   "open_source": "5分足"
+  },
+  {
+   "id": "M3",
+   "index": "S&P500",
+   "item": "日中（寄り付き→引け）",
+   "pct": 0.7,
+   "share_pct": 44
+  },
+  {
+   "id": "M4",
+   "index": "S&P500",
+   "item": "最初の1時間（9:30→10:30）",
+   "pct": 0.69,
+   "share_pct": 43
+  },
+  {
+   "id": "M5",
+   "index": "S&P500",
+   "item": "変化が最大の30分",
+   "pct": 0.79,
+   "share_pct": 50,
+   "time_et": "09:30"
+  },
+  {
+   "id": "M6",
+   "index": "NASDAQ",
+   "item": "前日比",
+   "pct": 1.44,
+   "close": 25736.51,
+   "prev_close": 25372.01
+  },
+  {
+   "id": "M7",
+   "index": "NASDAQ",
+   "item": "ギャップ（前日終値→寄り付き）",
+   "pct": 1.06,
+   "share_pct": 74,
+   "open_source": "5分足"
+  },
+  {
+   "id": "M8",
+   "index": "NASDAQ",
+   "item": "日中（寄り付き→引け）",
+   "pct": 0.37,
+   "share_pct": 26
+  },
+  {
+   "id": "M9",
+   "index": "NASDAQ",
+   "item": "最初の1時間（9:30→10:30）",
+   "pct": 1.11,
+   "share_pct": 78
+  },
+  {
+   "id": "M10",
+   "index": "NASDAQ",
+   "item": "変化が最大の30分",
+   "pct": 1.1,
+   "share_pct": 77,
+   "time_et": "09:30"
+  }
+ ],
+ "X": [
+  {
+   "id": "X1",
+   "symbol": "^TNX",
+   "name": "米10年債利回り",
+   "unit": "bp",
+   "day_change": -5.8,
+   "value": 4.894,
+   "overnight": -2.5,
+   "intraday": -3.3
+  },
+  {
+   "id": "X2",
+   "symbol": "DX-Y.NYB",
+   "name": "ドル指数",
+   "unit": "%",
+   "day_change": -0.35,
+   "value": 101.51,
+   "overnight": -0.52,
+   "intraday": 0.17
+  },
+  {
+   "id": "X3",
+   "symbol": "CL=F",
+   "name": "WTI原油",
+   "unit": "%",
+   "day_change": -8.29,
+   "value": 88.12,
+   "overnight": -3.22,
+   "intraday": -5.06
+  },
+  {
+   "id": "X4",
+   "symbol": "GC=F",
+   "name": "金",
+   "unit": "%",
+   "day_change": 3.37,
+   "value": 4073.0,
+   "overnight": 2.86,
+   "intraday": 0.76
+  },
+  {
+   "id": "X5",
+   "symbol": "HYG",
+   "name": "ハイイールド債ETF（HYG）",
+   "unit": "%",
+   "day_change": 0.7,
+   "value": 77.52,
+   "overnight": 0.25,
+   "intraday": 0.45
+  },
+  {
+   "id": "X6",
+   "symbol": "^VIX",
+   "name": "VIX",
+   "unit": "%",
+   "day_change": -19.93,
+   "value": 16.67,
+   "overnight": -14.65,
+   "intraday": -6.19
+  },
+  {
+   "id": "X7",
+   "symbol": "ES=F",
+   "name": "S&P500先物",
+   "unit": "%",
+   "day_change": 1.63,
+   "value": 7720.5,
+   "overnight": 1.14,
+   "intraday": 0.5
+  },
+  {
+   "id": "X8",
+   "symbol": "NQ=F",
+   "name": "NASDAQ100先物",
+   "unit": "%",
+   "day_change": 0.92,
+   "value": 28566.75,
+   "overnight": 0.46,
+   "intraday": 0.48
+  }
+ ],
+ "C": [
+  {
+   "id": "C1",
+   "kind": "銘柄",
+   "ticker": "MSFT",
+   "contribution_pt": 0.383,
+   "pct": 6.68,
+   "weight_pct": 5.73,
+   "sector": "Technology"
+  },
+  {
+   "id": "C2",
+   "kind": "銘柄",
+   "ticker": "AAPL",
+   "contribution_pt": 0.379,
+   "pct": 5.31,
+   "weight_pct": 7.14,
+   "sector": "Technology"
+  },
+  {
+   "id": "C3",
+   "kind": "銘柄",
+   "ticker": "AMZN",
+   "contribution_pt": 0.246,
+   "pct": 6.12,
+   "weight_pct": 4.01,
+   "sector": "Consumer Cyclical"
+  },
+  {
+   "id": "C4",
+   "kind": "銘柄",
+   "ticker": "NVDA",
+   "contribution_pt": -0.233,
+   "pct": -3.17,
+   "weight_pct": 7.35,
+   "sector": "Technology"
+  },
+  {
+   "id": "C5",
+   "kind": "銘柄",
+   "ticker": "MU",
+   "contribution_pt": -0.101,
+   "pct": -7.0,
+   "weight_pct": 1.44,
+   "sector": "Technology"
+  },
+  {
+   "id": "C6",
+   "kind": "銘柄",
+   "ticker": "TSLA",
+   "contribution_pt": -0.078,
+   "pct": -3.34,
+   "weight_pct": 2.33,
+   "sector": "Consumer Cyclical"
+  },
+  {
+   "id": "C7",
+   "kind": "銘柄",
+   "ticker": "GOOGL",
+   "contribution_pt": 0.078,
+   "pct": 3.18,
+   "weight_pct": 2.44,
+   "sector": "Communication Services"
+  },
+  {
+   "id": "C8",
+   "kind": "銘柄",
+   "ticker": "GOOG",
+   "contribution_pt": 0.075,
+   "pct": 3.25,
+   "weight_pct": 2.3,
+   "sector": "Communication Services"
+  },
+  {
+   "id": "C9",
+   "kind": "銘柄",
+   "ticker": "JPM",
+   "contribution_pt": 0.056,
+   "pct": 4.18,
+   "weight_pct": 1.33,
+   "sector": "Financial Services"
+  },
+  {
+   "id": "C10",
+   "kind": "銘柄",
+   "ticker": "WMT",
+   "contribution_pt": 0.051,
+   "pct": 3.45,
+   "weight_pct": 1.46,
+   "sector": "Consumer Defensive"
+  },
+  {
+   "id": "C11",
+   "kind": "セクター",
+   "sector": "Financial Services",
+   "contribution_pt": 0.406
+  },
+  {
+   "id": "C12",
+   "kind": "セクター",
+   "sector": "Consumer Cyclical",
+   "contribution_pt": 0.388
+  },
+  {
+   "id": "C13",
+   "kind": "セクター",
+   "sector": "Healthcare",
+   "contribution_pt": 0.309
+  },
+  {
+   "id": "C14",
+   "kind": "セクター",
+   "sector": "Communication Services",
+   "contribution_pt": 0.262
+  },
+  {
+   "id": "C15",
+   "kind": "セクター",
+   "sector": "Technology",
+   "contribution_pt": 0.218
+  },
+  {
+   "id": "C16",
+   "kind": "セクター",
+   "sector": "Energy",
+   "contribution_pt": -0.173
+  },
+  {
+   "id": "C17",
+   "kind": "セクター",
+   "sector": "Consumer Defensive",
+   "contribution_pt": 0.168
+  },
+  {
+   "id": "C18",
+   "kind": "セクター",
+   "sector": "Industrials",
+   "contribution_pt": -0.107
+  },
+  {
+   "id": "C19",
+   "kind": "セクター",
+   "sector": "Real Estate",
+   "contribution_pt": 0.057
+  },
+  {
+   "id": "C20",
+   "kind": "セクター",
+   "sector": "Basic Materials",
+   "contribution_pt": 0.045
+  },
+  {
+   "id": "C21",
+   "kind": "セクター",
+   "sector": "Utilities",
+   "contribution_pt": 0.008
+  },
+  {
+   "id": "C22",
+   "kind": "セクター",
+   "sector": "不明",
+   "contribution_pt": 0.003
+  }
+ ],
+ "contribution_check": {
+  "sum_pt": 1.583,
+  "index_pct": 1.58,
+  "names": 501,
+  "missing_tickers": [
+   "RKT",
+   "SN"
+  ],
+  "diff_pt": 0.003,
+  "shares_as_of": "取得の時点の株数（過去の日は近似）"
+ },
+ "E": [
+  {
+   "id": "E1",
+   "kind": "経済指標",
+   "title": "ADP雇用統計",
+   "date_et": "2026-11-04",
+   "time_et": "08:15"
+  }
+ ],
+ "H": [
+  {
+   "id": "h-0abe351e420f",
+   "time_et": "11-03 16:03",
+   "source": "CNBC Earnings",
+   "title": "Shopify falls over 8% after Q3 revenue and merchandise volume miss estimates"
+  },
+  {
+   "id": "h-ed41e1816d73",
+   "time_et": "11-03 16:05",
+   "source": "Yahoo Finance S&P 500",
+   "title": "Public Storage Declares Fourth Quarter 2026 Dividends"
+  },
+  {
+   "id": "h-f398559d510f",
+   "time_et": "11-03 16:05",
+   "source": "Google News ビジネス（US）",
+   "title": "Hiding inside Palantir’s skyrocketing quarter is a foreboding signal"
+  },
+  {
+   "id": "h-7e09c7cf07ee",
+   "time_et": "11-03 16:07",
+   "source": "Google News ビジネス（US）",
+   "title": "Oil Edges Lower As U.S. Bombs Iran Before Election Day"
+  },
+  {
+   "id": "h-437cb2a83fb6",
+   "time_et": "11-03 16:11",
+   "source": "CNBC Earnings",
+   "title": "Ferrari raises 2026 guidance after Q3 earnings beat"
+  },
+  {
+   "id": "h-ca902099cca0",
+   "time_et": "11-03 16:12",
+   "source": "Yahoo Finance S&P 500",
+   "title": "Moderna's Cancer Vaccine Is Incredibly Promising, but This Could Be a Major Obstacle to Its Success"
+  },
+  {
+   "id": "h-dc40e959bffb",
+   "time_et": "11-03 16:14",
+   "source": "Google News ビジネス（US）",
+   "title": "European supermarket fridges got hacked. Again. Here’s what to know"
+  },
+  {
+   "id": "h-b0ff4c9286ff",
+   "time_et": "11-03 16:14",
+   "source": "Yahoo Finance S&P 500",
+   "title": "How major US stock indexes fared Tuesday 11/3/2026"
+  },
+  {
+   "id": "h-6e1bd933d483",
+   "time_et": "11-03 16:15",
+   "source": "Google News ビジネス（US）",
+   "title": "S&P 500 snaps 3-day skid on Election Day as chip stocks rebound"
+  },
+  {
+   "id": "h-70211b906b48",
+   "time_et": "11-03 16:15",
+   "source": "Yahoo Finance S&P 500",
+   "title": "The Best Blue Chip Stock to Buy in November and Hold for 10 Years"
+  },
+  {
+   "id": "h-c40ae7d6c71b",
+   "time_et": "11-03 16:16",
+   "source": "Yahoo Finance S&P 500",
+   "title": "Stocks Break Losing Streak as Chipmakers Rebound While Traders Brace For The First Midterm Results"
+  },
+  {
+   "id": "h-db3ac71364d7",
+   "time_et": "11-03 16:16",
+   "source": "Google News ビジネス（US）",
+   "title": "Supermicro tops Q1 estimates, offers strong Q2 outlook"
+  },
+  {
+   "id": "h-35b16497f10c",
+   "time_et": "11-03 16:18",
+   "source": "Google News ビジネス（US）",
+   "title": "How malware and a bogus job interview let attackers nab $6.3B from Binance"
+  },
+  {
+   "id": "h-e685f10c5f8a",
+   "time_et": "11-03 16:20",
+   "source": "CNBC Earnings",
+   "title": "AMD stock jumps 7% on earnings as data center revenue nearly doubles"
+  },
+  {
+   "id": "h-2a2a757209fb",
+   "time_et": "11-03 16:27",
+   "source": "Yahoo Finance S&P 500",
+   "title": "Stock Market Today: Dow Dips Amid Midterm Elections; Palantir Slips, DuPont Surges Past Entry"
+  },
+  {
+   "id": "h-900df8d93a7e",
+   "time_et": "11-03 17:00",
+   "source": "Google News ビジネス（US）",
+   "title": "US Crude Oil Inventories Still in Freefall"
+  },
+  {
+   "id": "h-d6218cf23138",
+   "time_et": "11-03 17:01",
+   "source": "Google News ビジネス（US）",
+   "title": "Nvidia and other Big Tech stocks lift the US market despite drops for Apple and much of Wall Street"
+  },
+  {
+   "id": "h-8ed2c67c2651",
+   "time_et": "11-03 17:04",
+   "source": "Google News ビジネス（US）",
+   "title": "Binance says hackers used fake job interviews and an internal AI tool to pull off the $6.3 billion heist"
+  },
+  {
+   "id": "h-549182e3097a",
+   "time_et": "11-03 17:06",
+   "source": "Google News ビジネス（US）",
+   "title": "EXCLUSIVE: SK Hynix's New York chip plans hit snag over US restrictions on China, sources say"
+  },
+  {
+   "id": "h-2497b98295ec",
+   "time_et": "11-03 17:19",
+   "source": "Google News ビジネス（US）",
+   "title": "Data centers are turning to old jet engines as the wait for power grows"
+  },
+  {
+   "id": "h-e41bf02c8498",
+   "time_et": "11-03 17:32",
+   "source": "Google News ビジネス（US）",
+   "title": "Rising food costs prompt big Outback Steakhouse franchisee to file for bankruptcy"
+  },
+  {
+   "id": "h-1d38b6ead67a",
+   "time_et": "11-03 17:33",
+   "source": "Google News ビジネス（US）",
+   "title": "Ready or Not, the Early Black Friday Menswear Deals Are Here"
+  },
+  {
+   "id": "h-a05ae244c493",
+   "time_et": "11-03 17:36",
+   "source": "Google News ビジネス（US）",
+   "title": "AMD Stock Jumps on Big Earnings Beat"
+  },
+  {
+   "id": "h-ae5a333aa1f7",
+   "time_et": "11-03 17:40",
+   "source": "Google News ビジネス（US）",
+   "title": "Canva CEO says a major reorganization will affect 22% of its workforce. Read the memo."
+  },
+  {
+   "id": "h-50d419668565",
+   "time_et": "11-03 17:45",
+   "source": "Yahoo Finance S&P 500",
+   "title": "Stock Market Today, Nov. 3: Marvell Shares Edge Higher After Premarket Drop on $115 Billion Lumentum Deal"
+  },
+  {
+   "id": "h-216323e8d25c",
+   "time_et": "11-03 17:46",
+   "source": "Yahoo Finance S&P 500",
+   "title": "Greenlight Capital Discussed PG&E Corporation (PCG) in Its Q3 2026 Investor Letter"
+  },
+  {
+   "id": "h-8502085e94db",
+   "time_et": "11-03 17:53",
+   "source": "Google News ビジネス（US）",
+   "title": "Google Curbs AI in School Accounts After Pushback"
+  },
+  {
+   "id": "h-94a0409f859d",
+   "time_et": "11-03 18:03",
+   "source": "Yahoo Finance S&P 500",
+   "title": "Stock Market Today, Nov. 3: Markets Edge Higher as Semiconductor Stocks Rebound"
+  },
+  {
+   "id": "h-104bc4e78cfa",
+   "time_et": "11-03 18:22",
+   "source": "Yahoo Finance S&P 500",
+   "title": "Stock Futures Rise as First Polls Close"
+  },
+  {
+   "id": "h-fd1ce6ea66c2",
+   "time_et": "11-03 18:29",
+   "source": "Yahoo Finance S&P 500",
+   "title": "S&P 500, Nasdaq Recover From AI Rout On US Midterm Election Day — META, AAPL, AMD, SKHY In Focus"
+  },
+  {
+   "id": "h-720547391c08",
+   "time_et": "11-03 18:37",
+   "source": "Google News ビジネス（US）",
+   "title": "Please stop asking me when the AI bubble will pop"
+  },
+  {
+   "id": "h-1dfd8733ebb8",
+   "time_et": "11-03 19:09",
+   "source": "Google News ビジネス（US）",
+   "title": "Canva announces major job cuts after 'our hardest year yet'"
+  },
+  {
+   "id": "h-c0a47207bfa5",
+   "time_et": "11-03 19:28",
+   "source": "Yahoo Finance S&P 500",
+   "title": "The S&P 500 Fell in Both September and October for Only the 17th Time Since 1950. Here's What Usually Followed."
+  },
+  {
+   "id": "h-066e8ffc4bed",
+   "time_et": "11-03 19:39",
+   "source": "Google News ビジネス（US）",
+   "title": "3M Announces $7.4 Billion Settlement in ‘Forever Chemicals’ Injuries Case"
+  },
+  {
+   "id": "h-bf117d30fe20",
+   "time_et": "11-03 19:47",
+   "source": "Google News ビジネス（US）",
+   "title": "5 tech stock stalwarts have tumbled over 50%"
+  },
+  {
+   "id": "h-698a6f52011e",
+   "time_et": "11-03 19:55",
+   "source": "Yahoo Finance S&P 500",
+   "title": "Review & Preview: A Divided Market on Election Day"
+  },
+  {
+   "id": "h-ec8d7b0d4302",
+   "time_et": "11-03 19:59",
+   "source": "Google News ビジネス（US）",
+   "title": "CVS Plans to Break Up Healthcare Conglomerate, Reports Say"
+  },
+  {
+   "id": "h-d3972f5fbbbb",
+   "time_et": "11-03 20:06",
+   "source": "Yahoo Finance S&P 500",
+   "title": "U.S. stock futures slide, Nasdaq down over 2% with Dems poised to take Congress"
+  },
+  {
+   "id": "h-8b37763f5860",
+   "time_et": "11-03 20:09",
+   "source": "Yahoo Finance S&P 500",
+   "title": "Stock Futures Drop as Democrats Post Strong Early Numbers"
+  },
+  {
+   "id": "h-85d518999318",
+   "time_et": "11-03 20:30",
+   "source": "Yahoo Finance S&P 500",
+   "title": "Midterms Results: What We Know So Far About CRE's Shake-Out"
+  },
+  {
+   "id": "h-a083c353f196",
+   "time_et": "11-03 20:33",
+   "source": "Google News ビジネス（US）",
+   "title": "CVS Health to split into two publicly traded companies by 2028, FT reports"
+  },
+  {
+   "id": "h-3bea9ed0c6ef",
+   "time_et": "11-03 21:10",
+   "source": "Google News ビジネス（US）",
+   "title": "Oil rises on Iran war uncertainty after Trump's Republicans face election rout"
+  },
+  {
+   "id": "h-e1d13ccca55b",
+   "time_et": "11-03 21:18",
+   "source": "Yahoo Finance S&P 500",
+   "title": "Futures Sink Further As Democrats' Big Night Starts To Look Like a Lock"
+  },
+  {
+   "id": "h-aaba870cd29f",
+   "time_et": "11-03 22:07",
+   "source": "Yahoo Finance S&P 500",
+   "title": "Investors, Prediction Markets, and Election Forecasters Have Already Crowned the Democratic Party the Winner"
+  },
+  {
+   "id": "h-61008da4ffc9",
+   "time_et": "11-03 22:09",
+   "source": "Yahoo Finance S&P 500",
+   "title": "Dow, S&P 500, Nasdaq Futures Fall As Markets Weigh A Potential Democratic Sweep In Midterms: DJT, AMD, SMCI, SOXL In Focus"
+  },
+  {
+   "id": "h-3c4f7d93bbd4",
+   "time_et": "11-03 22:11",
+   "source": "Google News ビジネス（US）",
+   "title": "Supermarket Chain Thaw Massacre: Russia suspected in Europe’s fridge attacks"
+  },
+  {
+   "id": "h-1763de37ae7f",
+   "time_et": "11-03 22:24",
+   "source": "Google News ビジネス（US）",
+   "title": "10-year Treasury yield slides as traders mull over Democrats' midterm victories, oil prices drop"
+  },
+  {
+   "id": "h-f7c8f6e083bb",
+   "time_et": "11-03 23:01",
+   "source": "Yahoo Finance S&P 500",
+   "title": "Schwab's Dividend ETF Keeps Hitting Records. I'd Still Buy It Now."
+  },
+  {
+   "id": "h-43aaafcf0ff2",
+   "time_et": "11-03 23:13",
+   "source": "Yahoo Finance S&P 500",
+   "title": "Asian shares fall on selling of tech shares as markets watch for results of US midterm elections"
+  },
+  {
+   "id": "h-ae2f0f08b216",
+   "time_et": "11-03 23:13",
+   "source": "Yahoo Finance S&P 500",
+   "title": "RKLB, ASTS, And Other Space Stocks Surged 1,123% And Then Crashed — Chamath Palihapitiya Says ‘What Investors Expect’ Drives Prices"
+  },
+  {
+   "id": "h-779978e450d1",
+   "time_et": "11-04 00:01",
+   "source": "CNBC Earnings",
+   "title": "McDonald's is about to report earnings. Here's what to expect"
+  },
+  {
+   "id": "h-d4f556880370",
+   "time_et": "11-04 00:03",
+   "source": "Google News ビジネス（US）",
+   "title": "Stock futures fall on speculation Democrats to win big in midterms, slow data center buildout: Live updates"
+  },
+  {
+   "id": "h-aefb5a6a7a74",
+   "time_et": "11-04 00:15",
+   "source": "Yahoo Finance S&P 500",
+   "title": "Democratic Rout Ends Trump's Legislative Agenda and Sets Up Corporate Allies For Pain"
+  },
+  {
+   "id": "h-661042158afd",
+   "time_et": "11-04 00:36",
+   "source": "Yahoo Finance S&P 500",
+   "title": "Asia stocks tumble as tech shares slide on U.S. election results"
+  },
+  {
+   "id": "h-1068423659d9",
+   "time_et": "11-04 00:57",
+   "source": "Yahoo Finance S&P 500",
+   "title": "Stock Market: Will S&P 500 Open Up or Down Today?"
+  },
+  {
+   "id": "h-3e0be10fbedc",
+   "time_et": "11-04 01:00",
+   "source": "Google News ビジネス（US）",
+   "title": "Global stocks slide as Democratic wins stoke fears for AI boom"
+  },
+  {
+   "id": "h-5275fa4032ce",
+   "time_et": "11-04 01:24",
+   "source": "Yahoo Finance S&P 500",
+   "title": "C3.ai (AI), Why Is The Stock Back In Focus?"
+  },
+  {
+   "id": "h-f5f44d1abc2e",
+   "time_et": "11-04 02:20",
+   "source": "Google News ビジネス（US）",
+   "title": "Novo Nordisk raises 2026 outlook as Q3 obesity sales jump 22%"
+  },
+  {
+   "id": "h-68ff772e2810",
+   "time_et": "11-04 02:43",
+   "source": "Google News ビジネス（US）",
+   "title": "Gold, silver and precious metals prices jump, dollar dips as Democrats take control of Congress"
+  },
+  {
+   "id": "h-ce4d13f1827e",
+   "time_et": "11-04 03:00",
+   "source": "Google News ビジネス（US）",
+   "title": "At $835 million, tonight’s Powerball is among the top 10 jackpots in the game’s history"
+  },
+  {
+   "id": "h-205a2938003a",
+   "time_et": "11-04 03:29",
+   "source": "Google News ビジネス（US）",
+   "title": "China Boosts Market Defense With National Team Buying, Buybacks"
+  },
+  {
+   "id": "h-2b4266d47904",
+   "time_et": "11-04 03:50",
+   "source": "Google News ビジネス（US）",
+   "title": "Novo Nordisk Lifts Guidance as Rollout of Wegovy Weight-Loss Pill Continues"
+  },
+  {
+   "id": "h-41e25d544c85",
+   "time_et": "11-04 04:00",
+   "source": "Google News ビジネス（US）",
+   "title": "Google to Spend $15 Billion in Malaysia Data Center Expansion"
+  },
+  {
+   "id": "h-28027b9a254c",
+   "time_et": "11-04 05:00",
+   "source": "Google News ビジネス（US）",
+   "title": "Alphabet Is on the Ropes. It’s an Opening for Long-Term Investors."
+  },
+  {
+   "id": "h-99920258eef5",
+   "time_et": "11-04 05:00",
+   "source": "Google News ビジネス（US）",
+   "title": "Prediction: SpaceX Stock Will Go Parabolic After Nov. 6"
+  },
+  {
+   "id": "h-aeb69e6384b7",
+   "time_et": "11-04 05:01",
+   "source": "Google News ビジネス（US）",
+   "title": "Why Doctors in Thailand Fear KFC"
+  },
+  {
+   "id": "h-d4c24b155c9f",
+   "time_et": "11-04 05:02",
+   "source": "Google News ビジネス（US）",
+   "title": "Sanofi scraps STAT6 degrader from Nurix just 2 months after entering clinic"
+  },
+  {
+   "id": "h-49e3845dfbe2",
+   "time_et": "11-04 05:19",
+   "source": "Google News ビジネス（US）",
+   "title": "Ultragenyx shrinks workforce and axes assets to halve R&D spend"
+  },
+  {
+   "id": "h-225bc0349a12",
+   "time_et": "11-04 05:27",
+   "source": "Google News ビジネス（US）",
+   "title": "Jim Cramer Sees These 'Non-Magnificent' Tech Stocks Emerging as Market Leaders While Nvidia, Microsoft St"
+  },
+  {
+   "id": "h-3c6d9d099558",
+   "time_et": "11-04 05:30",
+   "source": "Google News ビジネス（US）",
+   "title": "Pfizer CEO Bourla Bets the Viagra Playbook Can Crack the Obesity Market"
+  },
+  {
+   "id": "h-e14b47af17f7",
+   "time_et": "11-04 05:40",
+   "source": "CNBC Earnings",
+   "title": "Novo shares jump as Wegovy pill sales impress, drugmaker hikes outlook"
+  },
+  {
+   "id": "h-39fdca7fef01",
+   "time_et": "11-04 06:07",
+   "source": "Google News ビジネス（US）",
+   "title": "Google to Invest $15 Billion in Malaysia Over Two Years"
+  },
+  {
+   "id": "h-549078641a1a",
+   "time_et": "11-04 06:38",
+   "source": "Google News ビジネス（US）",
+   "title": "Anthropic is an opportunity to rethink IPO rules"
+  },
+  {
+   "id": "h-4d90a4b2dd1a",
+   "time_et": "11-04 06:40",
+   "source": "Google News ビジネス（US）",
+   "title": "SpaceX boldly goes into 'huge' 5G network rollout with Qualcomm"
+  },
+  {
+   "id": "h-a969e020f6e3",
+   "time_et": "11-04 06:55",
+   "source": "Google News ビジネス（US）",
+   "title": "European Freezer Hacks Highlight Risks to Internet-Connected Cold Chain"
+  },
+  {
+   "id": "h-3bff9fe3de24",
+   "time_et": "11-04 06:56",
+   "source": "Google News ビジネス（US）",
+   "title": "U.S. cruise ship departs Cambodia with no passengers after abruptly forcing everyone to disembark"
+  },
+  {
+   "id": "h-554d18e20880",
+   "time_et": "11-04 06:59",
+   "source": "Google News ビジネス（US）",
+   "title": "Canva lays off over 1,200 people amid slowing growth"
+  },
+  {
+   "id": "h-4860a75c1df7",
+   "time_et": "11-04 07:00",
+   "source": "Google News ビジネス（US）",
+   "title": "Mortgage rates drop for the third straight week, but homebuyers are still leaving the market"
+  },
+  {
+   "id": "h-78515ce68909",
+   "time_et": "11-04 07:08",
+   "source": "CNBC Earnings",
+   "title": "Wayfair sales jump 10% as furniture retailer says it's winning share of sluggish market"
+  },
+  {
+   "id": "h-aa3f627aae52",
+   "time_et": "11-04 07:45",
+   "source": "Google News ビジネス（US）",
+   "title": "Apple still charging 300% of costs on iPhone storage upgrades, says WSJ"
+  },
+  {
+   "id": "h-405ec50efc70",
+   "time_et": "11-04 08:30",
+   "source": "Google News ビジネス（US）",
+   "title": "SpaceX inks Qualcomm deal, putting Starlink closer to becoming the fourth major US wireless carrier"
+  },
+  {
+   "id": "h-ae03600d53e8",
+   "time_et": "11-04 08:30",
+   "source": "Google News ビジネス（US）",
+   "title": "U.S. International Trade in Goods and Services, September 2026"
+  },
+  {
+   "id": "h-d7b9aa5d99f6",
+   "time_et": "11-04 08:30",
+   "source": "Google News ビジネス（US）",
+   "title": "SpaceX signs deal with Qualcomm to provide network technology for U.S. mobile service"
+  },
+  {
+   "id": "h-79d3e47c927d",
+   "time_et": "11-04 09:00",
+   "source": "Google News ビジネス（US）",
+   "title": "Time Is Running Out For THC Beverages In Illinois, And Breweries Are Selling Them Fast"
+  },
+  {
+   "id": "h-2eedb067871c",
+   "time_et": "11-04 09:08",
+   "source": "Google News ビジネス（US）",
+   "title": "Datadog Earnings Top Views. Shares Plunge On Weak Sales Outlook."
+  },
+  {
+   "id": "h-8922a7c57d2e",
+   "time_et": "11-04 09:08",
+   "source": "Google News ビジネス（US）",
+   "title": "Boehringer returns to Sino Biopharma in $7.4B deal for preclinical TCEs, ADCs"
+  },
+  {
+   "id": "h-351e9a98a169",
+   "time_et": "11-04 09:10",
+   "source": "Google News ビジネス（US）",
+   "title": "Revolut’s valuation jumps 53% to $115B in new share sale as it prepares to launch US bank"
+  },
+  {
+   "id": "h-16407ed390c1",
+   "time_et": "11-04 09:11",
+   "source": "Google News ビジネス（US）",
+   "title": "Fed Wins Protection With Democrats Taking Control of the Senate"
+  },
+  {
+   "id": "h-3a34fb1fbe3b",
+   "time_et": "11-04 09:38",
+   "source": "Google News ビジネス（US）",
+   "title": "SpaceX is working with Qualcomm to build its Starlink Mobile 5G network"
+  },
+  {
+   "id": "h-71faa7622b4d",
+   "time_et": "11-04 09:44",
+   "source": "Google News ビジネス（US）",
+   "title": "Bank That Counts 60% of One Nation as Customers Just Failed"
+  },
+  {
+   "id": "h-55ab8fa97a96",
+   "time_et": "11-04 10:02",
+   "source": "Google News ビジネス（US）",
+   "title": "The Security Companies Trying to Get AI Agents Under Control"
+  },
+  {
+   "id": "h-2e0901df3baf",
+   "time_et": "11-04 10:11",
+   "source": "Google News ビジネス（US）",
+   "title": "Caitlin Clark becomes first-ever brand partner for Dick's Sporting Goods and Foot Locker"
+  },
+  {
+   "id": "h-269651b3a8a6",
+   "time_et": "11-04 10:20",
+   "source": "Google News ビジネス（US）",
+   "title": "Private sector added 86,000 jobs in October, above expectations, ADP says"
+  },
+  {
+   "id": "h-5b081710d79f",
+   "time_et": "11-04 10:26",
+   "source": "Google News ビジネス（US）",
+   "title": "The New York Times Adds 420,000 Digital Subscribers"
+  },
+  {
+   "id": "h-6c4024032ca3",
+   "time_et": "11-04 10:37",
+   "source": "Google News ビジネス（US）",
+   "title": "US Oil Inventories Fall Further As Demand Holds"
+  },
+  {
+   "id": "h-d4091103ab1b",
+   "time_et": "11-04 10:49",
+   "source": "Google News ビジネス（US）",
+   "title": "AMD stock flat following strong Q3 earnings beat, as data center revenue climbs 97%"
+  },
+  {
+   "id": "h-c9a796258de7",
+   "time_et": "11-04 10:55",
+   "source": "Google News ビジネス（US）",
+   "title": "McDonald’s plans new value bundles next year after US traffic falls in third quarter"
+  },
+  {
+   "id": "h-63f7b8e706f5",
+   "time_et": "11-04 10:58",
+   "source": "Google News ビジネス（US）",
+   "title": "SpaceX, Tesla stocks sink as analyst warns Democrats' victory will create 'major hurdles' for AI build-out"
+  },
+  {
+   "id": "h-78ae8c1310b6",
+   "time_et": "11-04 10:59",
+   "source": "Google News ビジネス（US）",
+   "title": "The Skilled Trades Are Making More Room for Women"
+  },
+  {
+   "id": "h-d284fea57d5a",
+   "time_et": "11-04 11:06",
+   "source": "Google News ビジネス（US）",
+   "title": "Binance says hackers who stole billions in crypto spent months planning heist"
+  },
+  {
+   "id": "h-0c455bc39b86",
+   "time_et": "11-04 11:26",
+   "source": "Google News ビジネス（US）",
+   "title": "Canada’s Trade Surplus Widens as Oil, Gold Drive Record Exports"
+  },
+  {
+   "id": "h-fd120fd8e58e",
+   "time_et": "11-04 11:26",
+   "source": "Google News ビジネス（US）",
+   "title": "French blood storage impacted by freezer hacks as theories swirl about culprits"
+  },
+  {
+   "id": "h-c5100c6909ae",
+   "time_et": "11-04 11:29",
+   "source": "Google News ビジネス（US）",
+   "title": "John Deere to close factory in Ottumwa"
+  },
+  {
+   "id": "h-3cdd9728c78a",
+   "time_et": "11-04 11:54",
+   "source": "CNBC Earnings",
+   "title": "Jim Cramer says this bank stock is a buy after its post-election pullback"
+  },
+  {
+   "id": "h-cd4de8abc906",
+   "time_et": "11-04 11:56",
+   "source": "Google News ビジネス（US）",
+   "title": "A Lawsuit Says the McRib Is Lacking Something You Might Expect It to Have"
+  },
+  {
+   "id": "h-1c1d42ed520e",
+   "time_et": "11-04 12:00",
+   "source": "Google News ビジネス（US）",
+   "title": "2 Orange County eateries among OpenTable’s Top 100 restaurants"
+  },
+  {
+   "id": "h-967d5096647e",
+   "time_et": "11-04 12:04",
+   "source": "CNBC Earnings",
+   "title": "Uber beats on revenue, CEO tells CNBC the company is 'investing significantly' to add drivers"
+  },
+  {
+   "id": "h-f44296b4634c",
+   "time_et": "11-04 12:07",
+   "source": "Google News ビジネス（US）",
+   "title": "Big Tech Stocks Soar as Traders Bet Democrats Will Slow AI Spend"
+  },
+  {
+   "id": "h-311eb310603e",
+   "time_et": "11-04 12:08",
+   "source": "Google News ビジネス（US）",
+   "title": "$200K, 2 $50K Powerball tickets bought in N.J. as jackpot soars to $835M"
+  },
+  {
+   "id": "h-9d6f723313e8",
+   "time_et": "11-04 12:08",
+   "source": "Google News ビジネス（US）",
+   "title": "John Deere officials announce closing of 2 Iowa plants, including Ottumwa"
+  },
+  {
+   "id": "h-f59217d94c76",
+   "time_et": "11-04 12:10",
+   "source": "Google News ビジネス（US）",
+   "title": "Full 2026 Holiday Menus Revealed for Disneyland Resort"
+  },
+  {
+   "id": "h-f12504883f64",
+   "time_et": "11-04 12:15",
+   "source": "Google News ビジネス（US）",
+   "title": "Oil tumbles below $100 on post-election peace hopes"
+  },
+  {
+   "id": "h-5db64aa1e522",
+   "time_et": "11-04 12:21",
+   "source": "CNBC Earnings",
+   "title": "Kraft Heinz to divest its North American coffee business in $650 million deal"
+  },
+  {
+   "id": "h-2f223f430397",
+   "time_et": "11-04 12:34",
+   "source": "Google News ビジネス（US）",
+   "title": "Canva to restructure operations, affecting 22% of workforce as growth slows"
+  },
+  {
+   "id": "h-6f3f3acec1bf",
+   "time_et": "11-04 12:37",
+   "source": "Google News ビジネス（US）",
+   "title": "HP names former GSK chief Emma Walmsley as CEO"
+  },
+  {
+   "id": "h-35eb4582c5b1",
+   "time_et": "11-04 12:54",
+   "source": "Google News ビジネス（US）",
+   "title": "Trump can't pack the Fed board with allies now"
+  },
+  {
+   "id": "h-a749e4231a55",
+   "time_et": "11-04 13:06",
+   "source": "Google News ビジネス（US）",
+   "title": "John Deere shutting down two Iowa plants"
+  },
+  {
+   "id": "h-8af19ed23d7a",
+   "time_et": "11-04 13:22",
+   "source": "Google News ビジネス（US）",
+   "title": "Stocks Rise as Democrats Flip Control of Congress"
+  },
+  {
+   "id": "h-eb0c0d79238c",
+   "time_et": "11-04 13:26",
+   "source": "Google News ビジネス（US）",
+   "title": "US midterms: Trump class, F-47, Golden Dome, and budgets"
+  },
+  {
+   "id": "h-08d37118cbc4",
+   "time_et": "11-04 13:31",
+   "source": "Google News ビジネス（US）",
+   "title": "CVS to break up $117 billion business, separating pharmacies from insurance; shares fall"
+  },
+  {
+   "id": "h-52bfa31b56e1",
+   "time_et": "11-04 13:35",
+   "source": "Yahoo Finance S&P 500",
+   "title": "Prediction: Nov. 6 Will Be a Huge Day for the Stock Market"
+  },
+  {
+   "id": "h-e0002a4fc438",
+   "time_et": "11-04 13:39",
+   "source": "Yahoo Finance S&P 500",
+   "title": "This ETF Makes It Easy to Invest in Hard Assets"
+  },
+  {
+   "id": "h-4110870e544a",
+   "time_et": "11-04 13:40",
+   "source": "Google News ビジネス（US）",
+   "title": "GE Vernova, Vertiv, More Industrial Stocks Fall After Democratic Sweep"
+  },
+  {
+   "id": "h-c2dc003ab508",
+   "time_et": "11-04 13:46",
+   "source": "Yahoo Finance S&P 500",
+   "title": "AMD Stock Rebounds. Is Its AI Edge Built to Last?"
+  },
+  {
+   "id": "h-9910f3c6fad1",
+   "time_et": "11-04 13:47",
+   "source": "Yahoo Finance S&P 500",
+   "title": "Bank of America has unexpected verdict on AI stocks after post-midterm Democrat sweep"
+  },
+  {
+   "id": "h-25bef44b82c0",
+   "time_et": "11-04 13:49",
+   "source": "Yahoo Finance S&P 500",
+   "title": "The Blue Tsunami Doesn’t Solve the Stock Market’s Bond Problem"
+  },
+  {
+   "id": "h-dde636f69dfa",
+   "time_et": "11-04 13:49",
+   "source": "Google News ビジネス（US）",
+   "title": "As a Blue Wave Washes Over Washington, Trump Media Stock Heads for a Record Low"
+  },
+  {
+   "id": "h-759c6bbab73b",
+   "time_et": "11-04 13:50",
+   "source": "Yahoo Finance S&P 500",
+   "title": "Dow eyes best post-midterm elections day in 44 years as Democrats take control of Congress"
+  },
+  {
+   "id": "h-7c28bad328a6",
+   "time_et": "11-04 13:51",
+   "source": "Yahoo Finance S&P 500",
+   "title": "Gartner Stock Sinks. Weak Forecast Underscores Threat From Cheaper AI Services."
+  },
+  {
+   "id": "h-c09e9f3b5502",
+   "time_et": "11-04 13:51",
+   "source": "Google News ビジネス（US）",
+   "title": "Democrats’ Big Win Sets Up a Debt Ceiling Fight. What the Election Means for Bonds."
+  },
+  {
+   "id": "h-71cd008122df",
+   "time_et": "11-04 13:54",
+   "source": "Google News ビジネス（US）",
+   "title": "Lumentum Sell-Off After Marvell Offer Raises Chance of Alternate Bid"
+  },
+  {
+   "id": "h-27632984de63",
+   "time_et": "11-04 13:56",
+   "source": "Yahoo Finance S&P 500",
+   "title": "Dow Soars 1,200 Points, S&P 500 and Nasdaq Jump 2% as Wall Street Celebrates Midterm Results"
+  },
+  {
+   "id": "h-0a68e778885b",
+   "time_et": "11-04 14:05",
+   "source": "Yahoo Finance S&P 500",
+   "title": "Update: Equities Rally, Oil Plunges Intraday Following Democrats' Election Win"
+  },
+  {
+   "id": "h-a1e900180245",
+   "time_et": "11-04 14:06",
+   "source": "Yahoo Finance S&P 500",
+   "title": "Stock Market Today: Dow Soars 1,500 Points As At Least 10 Stocks Break Out (Live Coverage)"
+  },
+  {
+   "id": "h-f66e3df49a76",
+   "time_et": "11-04 14:07",
+   "source": "CNBC Earnings",
+   "title": "We're cutting our Qnity price target but still loved the beat-and-raise quarter"
+  },
+  {
+   "id": "h-1ee9ef9befb4",
+   "time_et": "11-04 14:07",
+   "source": "Yahoo Finance S&P 500",
+   "title": "Seasonal Signal: Avoid This Defense Stock In November"
+  },
+  {
+   "id": "h-f46450e7d1f6",
+   "time_et": "11-04 14:10",
+   "source": "Yahoo Finance S&P 500",
+   "title": "Sandisk Sinks 8% as Democratic Wave and Memory Price Worries Hit AI Stocks"
+  },
+  {
+   "id": "h-a79c5bd464fe",
+   "time_et": "11-04 14:15",
+   "source": "Google News ビジネス（US）",
+   "title": "Dow surges 1,500 points after Democrats take control of Congress"
+  },
+  {
+   "id": "h-75c815554eab",
+   "time_et": "11-04 14:17",
+   "source": "Yahoo Finance S&P 500",
+   "title": "If You Invested $1,000 in Uber at Its IPO, Here’s What You’d Have Now"
+  },
+  {
+   "id": "h-f12a3aa8ba67",
+   "time_et": "11-04 14:17",
+   "source": "Yahoo Finance S&P 500",
+   "title": "Micron Sinks 6% as Democratic Sweep Stokes Fears of an AI “Slowdown in Build”"
+  },
+  {
+   "id": "h-814971114a44",
+   "time_et": "11-04 14:21",
+   "source": "Google News ビジネス（US）",
+   "title": "Key Pentagon priorities in peril after Democratic sweep"
+  },
+  {
+   "id": "h-49d156599046",
+   "time_et": "11-04 14:29",
+   "source": "Google News ビジネス（US）",
+   "title": "DuckDuckGo pitches itself to schools amid backlash over Google’s AI policy"
+  },
+  {
+   "id": "h-a42b52812e6f",
+   "time_et": "11-04 14:37",
+   "source": "Yahoo Finance S&P 500",
+   "title": "Market Expert Sees These Reasons For Optimism After Midterms"
+  },
+  {
+   "id": "h-35defa160987",
+   "time_et": "11-04 14:39",
+   "source": "Google News ビジネス（US）",
+   "title": "America’s grid upgrade hinges on a 400-ton machine designed in the 1800s"
+  },
+  {
+   "id": "h-81ba943a50b8",
+   "time_et": "11-04 14:47",
+   "source": "Yahoo Finance S&P 500",
+   "title": "Update: US Equity Indexes Surge as Democrats' Seismic Gains in Midterm Elections Send Crude Oil Tumbling"
+  },
+  {
+   "id": "h-4b227b546b43",
+   "time_et": "11-04 14:53",
+   "source": "CNBC Earnings",
+   "title": "New Flutter CEO bets on FanDuel promotions to win customers as profits suffer"
+  },
+  {
+   "id": "h-ebd6fec5b015",
+   "time_et": "11-04 14:58",
+   "source": "Google News ビジネス（US）",
+   "title": "CVS Health plans to split itself up. Here's why a breakup could make sense now"
+  },
+  {
+   "id": "h-1570d6e03346",
+   "time_et": "11-04 15:03",
+   "source": "Google News ビジネス（US）",
+   "title": "Oil prices plunge after Vance post on Iran war"
+  },
+  {
+   "id": "h-97d1203fc9f0",
+   "time_et": "11-04 15:19",
+   "source": "Yahoo Finance S&P 500",
+   "title": "Why Micron Stock Is Falling Today"
+  },
+  {
+   "id": "h-967e47db4aec",
+   "time_et": "11-04 15:20",
+   "source": "Yahoo Finance S&P 500",
+   "title": "If the S&P 500 Falls 20%, Here's the 1 ETF I'd Buy Hand Over Fist"
+  },
+  {
+   "id": "h-dd9e76f36ea1",
+   "time_et": "11-04 15:23",
+   "source": "Google News ビジネス（US）",
+   "title": "Gold Prices Are Above $4,000 After Democrats Win Big in Midterm Elections"
+  },
+  {
+   "id": "h-180d682f20af",
+   "time_et": "11-04 15:33",
+   "source": "Yahoo Finance S&P 500",
+   "title": "5 Best Dividend Stocks for Long Term Growth"
+  },
+  {
+   "id": "h-de805904ed42",
+   "time_et": "11-04 15:34",
+   "source": "Yahoo Finance S&P 500",
+   "title": "Dow Heads for Best Post-Election Day Peformance in Decades"
+  },
+  {
+   "id": "h-22dbb15d927c",
+   "time_et": "11-04 15:36",
+   "source": "Google News ビジネス（US）",
+   "title": "Stock market today: Dow rallies 1,500 points, S&P 500 and Nasdaq gain after Democrats win control of Congress"
+  },
+  {
+   "id": "h-ef7bb1398cc0",
+   "time_et": "11-04 15:40",
+   "source": "Yahoo Finance S&P 500",
+   "title": "Cathie Wood buys $10.9 million of tumbling tech stock"
+  },
+  {
+   "id": "h-8526b6e95d77",
+   "time_et": "11-04 15:41",
+   "source": "Google News ビジネス（US）",
+   "title": "Under Hinojosa, Texas data center approvals could stay paused"
+  },
+  {
+   "id": "h-4ce6538532f3",
+   "time_et": "11-04 15:49",
+   "source": "Yahoo Finance S&P 500",
+   "title": "The Dow Rallies Back Above a Key Average, but Five Charts Made Even Bigger Moves Today"
+  },
+  {
+   "id": "h-9ff12d2a351b",
+   "time_et": "11-04 15:49",
+   "source": "Yahoo Finance S&P 500",
+   "title": "What Does The Market Want From PG&E Stock?"
+  },
+  {
+   "id": "h-0f6fa738c9d2",
+   "time_et": "11-04 15:50",
+   "source": "Yahoo Finance S&P 500",
+   "title": "Prediction: Micron Stock Will Triple in 2027"
+  },
+  {
+   "id": "h-b7dfa5c77bd4",
+   "time_et": "11-04 15:54",
+   "source": "Yahoo Finance S&P 500",
+   "title": "The TSX Climbed More Than 2% Today, but Canada's Earnings Season Tells a Fuller Story"
+  }
+ ],
+ "missing": [
+  {
+   "material": "C",
+   "reason": "2銘柄の日足か株数が無い: RKT, SN"
+  }
+ ],
+ "calls": {
+  "fred": 1,
+  "frb": 1,
+  "yahoo_earnings": 10
+ }
+}

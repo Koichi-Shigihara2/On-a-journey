@@ -1,0 +1,510 @@
+{
+ "date_et": "2026-10-30",
+ "prev_date_et": "2026-10-29",
+ "trigger": {
+  "window": 60,
+  "threshold_sigma": 2.0,
+  "spx": {
+   "pct": -1.82,
+   "sigma": -3.06,
+   "std_pct": 0.594
+  },
+  "ndq": {
+   "pct": -2.86,
+   "sigma": -3.01,
+   "std_pct": 0.949
+  },
+  "fired": true
+ },
+ "M": [
+  {
+   "id": "M1",
+   "index": "S&P500",
+   "item": "前日比",
+   "pct": -1.82,
+   "close": 7580.07,
+   "prev_close": 7720.39
+  },
+  {
+   "id": "M2",
+   "index": "S&P500",
+   "item": "ギャップ（前日終値→寄り付き）",
+   "pct": -1.16,
+   "share_pct": 64,
+   "open_source": "5分足"
+  },
+  {
+   "id": "M3",
+   "index": "S&P500",
+   "item": "日中（寄り付き→引け）",
+   "pct": -0.66,
+   "share_pct": 36
+  },
+  {
+   "id": "M4",
+   "index": "S&P500",
+   "item": "最初の1時間（9:30→10:30）",
+   "pct": -0.34,
+   "share_pct": 19
+  },
+  {
+   "id": "M5",
+   "index": "S&P500",
+   "item": "変化が最大の30分",
+   "pct": -0.4,
+   "share_pct": 22,
+   "time_et": "10:00"
+  },
+  {
+   "id": "M6",
+   "index": "NASDAQ",
+   "item": "前日比",
+   "pct": -2.86,
+   "close": 25437.0,
+   "prev_close": 26184.72
+  },
+  {
+   "id": "M7",
+   "index": "NASDAQ",
+   "item": "ギャップ（前日終値→寄り付き）",
+   "pct": -2.22,
+   "share_pct": 78,
+   "open_source": "5分足"
+  },
+  {
+   "id": "M8",
+   "index": "NASDAQ",
+   "item": "日中（寄り付き→引け）",
+   "pct": -0.64,
+   "share_pct": 22
+  },
+  {
+   "id": "M9",
+   "index": "NASDAQ",
+   "item": "最初の1時間（9:30→10:30）",
+   "pct": -0.28,
+   "share_pct": 10
+  },
+  {
+   "id": "M10",
+   "index": "NASDAQ",
+   "item": "変化が最大の30分",
+   "pct": -0.51,
+   "share_pct": 18,
+   "time_et": "10:00"
+  }
+ ],
+ "X": [
+  {
+   "id": "X1",
+   "symbol": "^TNX",
+   "name": "米10年債利回り",
+   "unit": "bp",
+   "day_change": -6.0,
+   "value": 4.929,
+   "overnight": -6.0,
+   "intraday": -0.0
+  },
+  {
+   "id": "X2",
+   "symbol": "DX-Y.NYB",
+   "name": "ドル指数",
+   "unit": "%",
+   "day_change": -0.16,
+   "value": 101.88,
+   "overnight": -0.14,
+   "intraday": -0.0
+  },
+  {
+   "id": "X3",
+   "symbol": "CL=F",
+   "name": "WTI原油",
+   "unit": "%",
+   "day_change": 2.08,
+   "value": 104.12,
+   "overnight": 0.96,
+   "intraday": -0.6
+  },
+  {
+   "id": "X4",
+   "symbol": "GC=F",
+   "name": "金",
+   "unit": "%",
+   "day_change": -3.29,
+   "value": 3898.8999,
+   "overnight": -1.99,
+   "intraday": -1.55
+  },
+  {
+   "id": "X5",
+   "symbol": "HYG",
+   "name": "ハイイールド債ETF（HYG）",
+   "unit": "%",
+   "day_change": -0.19,
+   "value": 77.43,
+   "overnight": -0.18,
+   "intraday": -0.01
+  },
+  {
+   "id": "X6",
+   "symbol": "^VIX",
+   "name": "VIX",
+   "unit": "%",
+   "day_change": 13.33,
+   "value": 19.47,
+   "overnight": 10.19,
+   "intraday": 2.85
+  },
+  {
+   "id": "X7",
+   "symbol": "ES=F",
+   "name": "S&P500先物",
+   "unit": "%",
+   "day_change": -1.81,
+   "value": 7614.0,
+   "overnight": -1.09,
+   "intraday": -0.74
+  },
+  {
+   "id": "X8",
+   "symbol": "NQ=F",
+   "name": "NASDAQ100先物",
+   "unit": "%",
+   "day_change": -3.48,
+   "value": 28534.0,
+   "overnight": -2.6,
+   "intraday": -0.94
+  }
+ ],
+ "C": [
+  {
+   "id": "C1",
+   "kind": "銘柄",
+   "ticker": "NVDA",
+   "contribution_pt": -0.315,
+   "pct": -4.22,
+   "weight_pct": 7.45,
+   "sector": "Technology"
+  },
+  {
+   "id": "C2",
+   "kind": "銘柄",
+   "ticker": "INTC",
+   "contribution_pt": -0.203,
+   "pct": -28.58,
+   "weight_pct": 0.71,
+   "sector": "Technology"
+  },
+  {
+   "id": "C3",
+   "kind": "銘柄",
+   "ticker": "AMD",
+   "contribution_pt": -0.148,
+   "pct": -10.88,
+   "weight_pct": 1.36,
+   "sector": "Technology"
+  },
+  {
+   "id": "C4",
+   "kind": "銘柄",
+   "ticker": "AVGO",
+   "contribution_pt": -0.131,
+   "pct": -5.48,
+   "weight_pct": 2.39,
+   "sector": "Technology"
+  },
+  {
+   "id": "C5",
+   "kind": "銘柄",
+   "ticker": "AAPL",
+   "contribution_pt": -0.09,
+   "pct": -1.23,
+   "weight_pct": 7.37,
+   "sector": "Technology"
+  },
+  {
+   "id": "C6",
+   "kind": "銘柄",
+   "ticker": "MSFT",
+   "contribution_pt": -0.089,
+   "pct": -1.55,
+   "weight_pct": 5.72,
+   "sector": "Technology"
+  },
+  {
+   "id": "C7",
+   "kind": "銘柄",
+   "ticker": "MU",
+   "contribution_pt": -0.082,
+   "pct": -5.3,
+   "weight_pct": 1.54,
+   "sector": "Technology"
+  },
+  {
+   "id": "C8",
+   "kind": "銘柄",
+   "ticker": "LLY",
+   "contribution_pt": 0.057,
+   "pct": 3.19,
+   "weight_pct": 1.78,
+   "sector": "Healthcare"
+  },
+  {
+   "id": "C9",
+   "kind": "銘柄",
+   "ticker": "AMZN",
+   "contribution_pt": -0.054,
+   "pct": -1.41,
+   "weight_pct": 3.83,
+   "sector": "Consumer Cyclical"
+  },
+  {
+   "id": "C10",
+   "kind": "銘柄",
+   "ticker": "PLTR",
+   "contribution_pt": -0.041,
+   "pct": -6.27,
+   "weight_pct": 0.66,
+   "sector": "Technology"
+  },
+  {
+   "id": "C11",
+   "kind": "セクター",
+   "sector": "Technology",
+   "contribution_pt": -1.609
+  },
+  {
+   "id": "C12",
+   "kind": "セクター",
+   "sector": "Industrials",
+   "contribution_pt": -0.121
+  },
+  {
+   "id": "C13",
+   "kind": "セクター",
+   "sector": "Financial Services",
+   "contribution_pt": -0.098
+  },
+  {
+   "id": "C14",
+   "kind": "セクター",
+   "sector": "Communication Services",
+   "contribution_pt": -0.088
+  },
+  {
+   "id": "C15",
+   "kind": "セクター",
+   "sector": "Consumer Cyclical",
+   "contribution_pt": -0.081
+  },
+  {
+   "id": "C16",
+   "kind": "セクター",
+   "sector": "Consumer Defensive",
+   "contribution_pt": 0.078
+  },
+  {
+   "id": "C17",
+   "kind": "セクター",
+   "sector": "Energy",
+   "contribution_pt": 0.07
+  },
+  {
+   "id": "C18",
+   "kind": "セクター",
+   "sector": "Healthcare",
+   "contribution_pt": 0.047
+  },
+  {
+   "id": "C19",
+   "kind": "セクター",
+   "sector": "Utilities",
+   "contribution_pt": 0.013
+  },
+  {
+   "id": "C20",
+   "kind": "セクター",
+   "sector": "Real Estate",
+   "contribution_pt": 0.003
+  },
+  {
+   "id": "C21",
+   "kind": "セクター",
+   "sector": "不明",
+   "contribution_pt": 0.001
+  },
+  {
+   "id": "C22",
+   "kind": "セクター",
+   "sector": "Basic Materials",
+   "contribution_pt": -0.001
+  }
+ ],
+ "contribution_check": {
+  "sum_pt": -1.788,
+  "index_pct": -1.82,
+  "names": 500,
+  "missing_tickers": [
+   "OKTA",
+   "RKT",
+   "SN"
+  ],
+  "diff_pt": 0.032,
+  "shares_as_of": "取得の時点の株数（過去の日は近似）"
+ },
+ "E": [
+  {
+   "id": "E1",
+   "kind": "決算",
+   "title": "INTC 決算発表",
+   "ticker": "INTC",
+   "date_et": "2026-10-29",
+   "time_et": "16:00",
+   "eps_estimate": 0.4,
+   "eps_actual": 0.52,
+   "surprise_pct": 30.29
+  },
+  {
+   "id": "E2",
+   "kind": "決算",
+   "title": "AMZN 決算発表",
+   "ticker": "AMZN",
+   "date_et": "2026-10-29",
+   "time_et": "16:00",
+   "eps_estimate": 1.96,
+   "eps_actual": 1.89,
+   "surprise_pct": -3.47
+  }
+ ],
+ "H": [
+  {
+   "id": "h-1329e25f91ef",
+   "time_et": "10-29 16:02",
+   "source": "CNBC Earnings",
+   "title": "ServiceNow shares plunge 27% to worst day ever after earnings revive AI disruption fears"
+  },
+  {
+   "id": "h-303237e25493",
+   "time_et": "10-29 16:14",
+   "source": "CNBC Earnings",
+   "title": "Norwegian shares surge 13% on earnings beat, guidance raise"
+  },
+  {
+   "id": "h-05701929df62",
+   "time_et": "10-29 17:38",
+   "source": "CNBC Earnings",
+   "title": "Coinbase net income surges 66% in third quarter, benefiting from bitcoin investment gains"
+  },
+  {
+   "id": "h-2a40fc1e66e0",
+   "time_et": "10-29 17:52",
+   "source": "CNBC Earnings",
+   "title": "Rivian third-quarter earnings beat estimates as software revenue, R2 deliveries rise"
+  },
+  {
+   "id": "h-775d5e44f1c1",
+   "time_et": "10-29 17:59",
+   "source": "CNBC Earnings",
+   "title": "Amazon AWS posts 39% revenue growth as cloud rivals also accelerate"
+  },
+  {
+   "id": "h-d39324bb070f",
+   "time_et": "10-29 18:24",
+   "source": "CNBC Earnings",
+   "title": "Amazon posts negative free cash flow of $42.4 billion, holds 2026 capex unchanged"
+  },
+  {
+   "id": "h-0f01cbc40dfe",
+   "time_et": "10-29 19:00",
+   "source": "CNBC Earnings",
+   "title": "Jim Cramer says Wall Street is punishing the wrong tech stocks"
+  },
+  {
+   "id": "h-d4ac3f5728f1",
+   "time_et": "10-29 19:08",
+   "source": "CNBC Earnings",
+   "title": "We're cutting our Amazon price target after a rough quarter. But it isn't all bad"
+  },
+  {
+   "id": "h-4b25d624af70",
+   "time_et": "10-29 19:44",
+   "source": "CNBC Earnings",
+   "title": "Starbucks serves up a solid quarter and full-year outlook. Why we're staying invested"
+  },
+  {
+   "id": "h-a55580d72f57",
+   "time_et": "10-29 20:28",
+   "source": "CNBC Earnings",
+   "title": "Reddit shares sink on weak sales guidance and plans login requirement test as Google search traffic shrinks"
+  },
+  {
+   "id": "h-8df7fa7eb01b",
+   "time_et": "10-29 20:29",
+   "source": "CNBC Earnings",
+   "title": "FedEx Freight delivers a much-needed quarterly beat. Where we stand on shares now"
+  },
+  {
+   "id": "h-ec4174ea8b64",
+   "time_et": "10-29 20:39",
+   "source": "CNBC Earnings",
+   "title": "Intel stock plunges 21% as chipmaker blames PC slowdown for weak guidance"
+  },
+  {
+   "id": "h-8bfe49614773",
+   "time_et": "10-29 21:06",
+   "source": "CNBC Earnings",
+   "title": "Intel plunges on a major guidance miss. What went wrong — and how to proceed"
+  },
+  {
+   "id": "h-c9bbe62d5435",
+   "time_et": "10-30 09:29",
+   "source": "CNBC Earnings",
+   "title": "Starbucks sales miss expectations, but its U.S. turnaround is gaining steam"
+  },
+  {
+   "id": "h-5dc162ab72ae",
+   "time_et": "10-30 11:14",
+   "source": "CNBC Earnings",
+   "title": "Musk and Zuckerberg echo Trump's push to rebrand AI as 'super intelligence' on earnings calls. Others do not"
+  },
+  {
+   "id": "h-7a105fd2eb12",
+   "time_et": "10-30 12:44",
+   "source": "CNBC Earnings",
+   "title": "Chevron and Exxon hit all-time highs as refining profits soar in reaction to Iran and Ukraine wars"
+  },
+  {
+   "id": "h-bfde62a22514",
+   "time_et": "10-30 14:37",
+   "source": "Google News ビジネス（US）",
+   "title": "Bank of America sued over mandatory arbitration for employee disputes"
+  },
+  {
+   "id": "h-683a019ec24c",
+   "time_et": "10-30 14:49",
+   "source": "Google News ビジネス（US）",
+   "title": "Toyota reveals five new lifted Woodland concepts, including the bZ electric SUV"
+  },
+  {
+   "id": "h-7e909aa3819d",
+   "time_et": "10-30 15:38",
+   "source": "Google News ビジネス（US）",
+   "title": "Think tank: 114 companies paid no current federal income tax but still aren’t biggest hit to deficit"
+  }
+ ],
+ "missing": [
+  {
+   "material": "C",
+   "reason": "3銘柄の日足か株数が無い: OKTA, RKT, SN"
+  },
+  {
+   "material": "H",
+   "reason": "見出しの保存は2026-11-01から。それより前は配信に残っていた分だけ"
+  }
+ ],
+ "calls": {
+  "fred": 1,
+  "frb": 1,
+  "yahoo_earnings": 10
+ }
+}

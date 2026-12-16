@@ -1,0 +1,19 @@
+{
+  "_note": "米国の経済指標の公表時刻（米国東部時間）。読み手は src/market/market_pulse/postmortem_materials.py だけ。名前は market_calendar.py の ECON_RELEASES の表示名と同じにする。releases に無い指標は日付だけを出し、時刻を推測しない。出典の確認日は 2026-12-16",
+  "releases": {
+    "50": {"name": "雇用統計", "time_et": "08:30", "source": "https://www.bls.gov/schedule/2026/home.htm"},
+    "10": {"name": "消費者物価指数（CPI）", "time_et": "08:30", "source": "https://www.bls.gov/schedule/2026/home.htm"},
+    "46": {"name": "生産者物価指数（PPI）", "time_et": "08:30", "source": "https://www.bls.gov/schedule/2026/home.htm"},
+    "192": {"name": "JOLTS（求人・離職）", "time_et": "10:00", "source": "https://www.bls.gov/schedule/2026/home.htm"},
+    "53": {"name": "GDP", "time_et": "08:30", "source": "https://www.bea.gov/news/schedule"},
+    "54": {"name": "個人所得・個人消費支出（PCE）", "time_et": "08:30", "source": "https://www.bea.gov/news/schedule"},
+    "9": {"name": "小売売上高", "time_et": "08:30", "source": "https://www.census.gov/retail/release_schedule.html"},
+    "180": {"name": "新規失業保険申請件数", "time_et": "08:30", "source": "https://www.dol.gov/ui/data.pdf"},
+    "194": {"name": "ADP雇用統計", "time_et": "08:15", "source": "https://mediacenter.adp.com/2026-09-30-ADP-National-Employment-Report-Private-Sector-Employment-Increased-by-90,000-Jobs-in-September"},
+    "13": {"name": "鉱工業生産・設備稼働率", "time_et": "09:15", "source": "https://www.federalreserve.gov/releases/g17/current/g17.txt"}
+  },
+  "date_only": {
+    "95": {"name": "製造業受注（耐久財を含む）", "reason": "1つの release に速報（8:30）と確報（10:00）があり、日付だけでは区別できない（https://www.census.gov/manufacturing/m3/reldates.html）"},
+    "91": {"name": "ミシガン大学消費者信頼感", "reason": "FREDの公表日は公表元の公表日より遅れることがあり、時刻を付けない"}
+  }
+}
