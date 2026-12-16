@@ -909,6 +909,11 @@ _MARKET_PULSE.update(
             "大きく動いた日の原因の仮説（**AIの出力（Grok）**、参考表示。判定に使わない）。書き手は postmortem_hypotheses.py の write（夜の Market Pulse の回が"
             "材料を作った日に1回だけ。過去の日は --date）。読み手は同じファイルの run_nightly（保存した内容から Discord の1行を作る）。⑤の画面はこれから"
             "（[[MARKETPULSE-MOVE-POSTMORTEM-EPIC-1]] ④）",
+        "docs/market-monitor/market-pulse/data/postmortem/{date_et}.json":
+            "大きく動いた日のページの付け足し（保有の銘柄の当日の変化率、T+1・T+5 の指数・米10年債・11業種のETF）。書き手は postmortem_page.py（夜の回。"
+            "過去の日は --date）。読み手は画面 postmortem.html",
+        "docs/market-monitor/market-pulse/data/postmortem/index.json":
+            "大きく動いた日の一覧（画面の日付の選択）と、Market Pulse のトップの1行（banner）。書き手は postmortem_page.py。読み手は画面 index.html・postmortem.html",
         "Discord（DISCORD_WEB_HOOK）": "大きく動いた日の指数の動き・σ・1番目の仮説と確からしさの1行（postmortem_hypotheses.py）",
         "${RUNNER_TEMP}/headlines_pending.json":
             "その回の見出しの積み足しの入力（items・訳と判定・取得の時刻・回・配信元の結果）。GitHub Actions の一時のフォルダに置き、同じ job の"

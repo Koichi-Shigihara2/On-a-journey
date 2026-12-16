@@ -2006,7 +2006,8 @@ Phase 2の説明も「取得時検証6項目の実装」から「複数ソース
 **STEP 0（2026-12-16、試し5回）:** `docs/architecture/MARKETPULSE_POSTMORTEM_STEP0.md` §9。年の費用は約 $0.4。根拠の ID は全部実在するが、見出しと予定が無い日にも仮説を出す・時刻や解釈の誤りがある → コードの規則で落とす案。決めること3つ。実装は未許可
 **実装（2026-12-16、案B。同日に kaihatsu へ公開）:** 決定は同じ文書の §9.7、結果は §10。`postmortem_hypotheses.py`・夜の回の Discord の1行・9-21／10-30／12-10 の仮説
 
-#### ⑤ [8/8] 画面と後日の検証
+#### ⑤ [8/8] 画面と後日の検証（実装済 2026-12-16、ブランチ postmortem-5。公開は撮影を見てから）
+- 実装: `docs/market-monitor/market-pulse/postmortem.html`・`postmortem_page.py`（data/postmortem/）。トップの1行は最新の起動日から5取引日だけ。保有は作る時点の一覧。トップの1行に Grok の文は出さない
 - 置き場所: Market Pulse再設計の流れ（全体→資産間→セクター→グループ→銘柄）を1日分に当てはめた別ページ。Market Pulseのトップには該当日の要約と入口だけを置く
 - 保有銘柄の当日の変化率を出す（`sector_rotation.watch_tickers()`、`:215`）
 - T+1・T+5に、戻りと金利・セクターの動きを事実として追記する

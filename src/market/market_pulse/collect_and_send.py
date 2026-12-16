@@ -2051,6 +2051,12 @@ if __name__ == "__main__":
         print(f"[INFO] 事後分析の仮説: {_ph.run_nightly(_now_utc)}")
     except Exception as e:
         print(f"[WARN] 事後分析の仮説の作成に失敗: {type(e).__name__}: {e}")
+    # 事後分析のページの付け足し（⑤: 保有の当日の変化率・T+1/T+5・日付の一覧・トップの1行）。失敗しても毎晩の実行は止めない
+    try:
+        import postmortem_page as _pp
+        print(f"[INFO] 事後分析のページ: {_pp.run_nightly(_now_utc)}")
+    except Exception as e:
+        print(f"[WARN] 事後分析のページの作成に失敗: {type(e).__name__}: {e}")
     stage_result = build_stage_conclusions(
         structured_data, asset_flow_data, sentiment_data.get("breadth"), data_freshness.get("expected_close_date"),
         get_series=lambda sym, as_of, days: _md_series_as_of(sym, as_of, days=days), implb=implb, implc=implc,

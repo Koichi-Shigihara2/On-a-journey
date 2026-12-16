@@ -7,11 +7,11 @@
 - 投資判断: 読み手（その場で計算を含む、テストを除く）に`src/value/tanuki_valuation/`・`src/value/tanuki_score/`・`src/value/hypecore/`・`src/tail/`・`src/market/market_pulse/`・`docs/market-monitor/market-pulse/index.html`があれば「効く」
 - 残す／消す: 段階2の判断（2026-10-23、Koichiさんの判断）。手で動かすスクリプト4つを消し、出力はすべて残す。sp500_tickers.json・nyse_holidays.json は市場データ層・MACRO PULSE との二重で、R-A の終わりの見直し（論点⑤）で扱う。誰も読まないキー48は残す（下の注記）。スクリプトの`DECISIONS`に写す。消したものは下の「消したもの」に記録だけ残す
 
-**件数**: 出力 11（ファイル 10・人が見るもの 1）／読み手0件 0／テストだけ 0／1件 2／2件以上 8／規則の二重 0（検出式 21種のうち。Market Pulseのファイルを含むもの 0）
+**件数**: 出力 13（ファイル 12・人が見るもの 1）／読み手0件 0／テストだけ 0／1件 2／2件以上 10／規則の二重 0（検出式 21種のうち。Market Pulseのファイルを含むもの 0）
 
-**画面の項目**: 画面が読むキー 181（この段階の書き手あり 176・ほかの書き手あり 5・画面の中で作る値 0・**書き手なし 0**）／書き手があるのに誰も読まないキー **64**（今の書き手のコードに無いキー 20 は数えない）
+**画面の項目**: 画面が読むキー 250（この段階の書き手あり 245・ほかの書き手あり 5・画面の中で作る値 0・**書き手なし 0**）／書き手があるのに誰も読まないキー **56**（今の書き手のコードに無いキー 19 は数えない）
 
-**止める条件**（1割）: 書き手が外にもある・書き手のパスを決めきれない 0＋0件（0.0%）、読み方を決めきれない読み込み 1件＋ファイル名で当たった行 6件／解決できた読み込み 27件＋ファイル名で当たった行 28件（11.3%）→ **当たる**
+**止める条件**（1割）: 書き手が外にもある・書き手のパスを決めきれない 0＋0件（0.0%）、読み方を決めきれない読み込み 2件＋ファイル名で当たった行 6件／解決できた読み込み 30件＋ファイル名で当たった行 36件（10.8%）→ **当たる**
 
 読み手の照合（2026-10-21から）: ファイル名で当たった行は、その行のパスを組み立て（os.path.join・f文字列・Path の /・モジュールの定数・JS の + と定数・ワークフローの代入）までたどって解決し、出力のパスの型と全体で照合する。同じ名前の別のフォルダのファイルを読む行・ファイル名を比べるだけの行は読み手にしない。ワークフローの cp・rsync で写したファイルを読む行は、元の出力の読み手とする
 
@@ -36,11 +36,13 @@
 | 2件以上 | `${RUNNER_TEMP}/headlines_pending.json` | その回の見出しの積み足しの入力（items・訳と判定・取得の時刻・回・配信元の結果）。GitHub Actions の一時のフォルダに置き、同じ job のheadlines_push.py が push の衝突のときに見出しのファイルをリモートの版に戻してから積み足し直すのに読む（commit しない。手元では書かない） | `headlines_store.py:save_pending` | 2 | — | 効く: Market Pulse（市況の判定・8段階の結論・天気） | — | 残す（2026-10-23） |
 | 2件以上 | `docs/market-monitor/market-pulse/data/breadth_data.json`<br>（1ファイル） | S&P500の構成銘柄の騰落・新高値・新安値・50日線の上の割合（breadth_calculator.py）。collect_and_send.py が読んで market_data.json に写す | `breadth_calculator.py:save_breadth` | 4 | market-monitor/market-pulse/index.html（経由）<br>value-monitor/tanuki_score/index.html（経由） | 効く: Market Pulse（市況の判定・8段階の結論・天気） | AS-IS-334 | 残す（2026-10-23） |
 | 2件以上 | `docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>（50ファイル） | 見出しの日ごとの積み足し（記事の時刻の米国東部の日付で1ファイル。題名・時刻・リンク・出典・also_in・title_updates、夜の回の訳・判定と、取得の記録 fetches）。書き手は headlines_store.py の accumulate（6時間ごとの Market_Pulse_Headlines.yml と夜の Market Pulse の回）。読み手は System Health の [N]（fetches の最新が12時間より古ければ⚠️、24時間より古ければ🔴）。大きく動いた日の事後分析の材料H（[[MARKETPULSE-MOVE-POSTMORTEM-EPIC-1]] ③）の入力。merge=ours にしない（push の衝突は headlines_push.py が積み足し直す） | `headlines_store.py:accumulate` | 2・テスト4 | — | 効く: Market Pulse（市況の判定・8段階の結論・天気） | — | 残す（2026-10-23） |
-| 2件以上 | `docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json`<br>（3ファイル） | 大きく動いた日の原因の仮説（**AIの出力（Grok）**、参考表示。判定に使わない）。書き手は postmortem_hypotheses.py の write（夜の Market Pulse の回が材料を作った日に1回だけ。過去の日は --date）。読み手は同じファイルの run_nightly（保存した内容から Discord の1行を作る）。⑤の画面はこれから（[[MARKETPULSE-MOVE-POSTMORTEM-EPIC-1]] ④） | `postmortem_hypotheses.py:write` | 2 | market-monitor/market-pulse/index.html（経由）<br>value-monitor/tanuki_score/index.html（経由） | 効く: Market Pulse（市況の判定・8段階の結論・天気） | — | 残す（2026-10-23） |
+| 2件以上 | `docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json`<br>（3ファイル） | 大きく動いた日の原因の仮説（**AIの出力（Grok）**、参考表示。判定に使わない）。書き手は postmortem_hypotheses.py の write（夜の Market Pulse の回が材料を作った日に1回だけ。過去の日は --date）。読み手は同じファイルの run_nightly（保存した内容から Discord の1行を作る）。⑤の画面はこれから（[[MARKETPULSE-MOVE-POSTMORTEM-EPIC-1]] ④） | `postmortem_hypotheses.py:write` | 4 | market-monitor/market-pulse/index.html（経由）<br>market-monitor/market-pulse/postmortem.html（直接）<br>value-monitor/tanuki_score/index.html（経由） | 効く: Market Pulse（市況の判定・8段階の結論・天気） | — | 残す（2026-10-23） |
 | 2件以上 | `docs/market-monitor/market-pulse/data/intraday/{date_et}.json`<br>（88ファイル） | 10本（^GSPC・^IXIC・^VIX・^TNX・DX-Y.NYB・CL=F・GC=F・HYG・ES=F・NQ=F）の5分足の日ごとの保存（ETの日付で1ファイル、銘柄ごとにt〈HH:MM ET〉・o・h・l・c・v の列の配列、整形なし、取れなかった銘柄は missing）。書き手は intraday_store.py の update（夜の Market Pulse の回。直近10取引日のうち無い日・足りない日だけ取り直す）。読み手は System Health の [O]（直近の取引日のファイルが無ければ⚠️）。大きく動いた日の事後分析の材料M・X（[[MARKETPULSE-MOVE-POSTMORTEM-EPIC-1]] ③）の入力。Yahooの5分足は今日から60日（暦日）で消えるため残す | `intraday_store.py:update` | 2・テスト3 | — | 効く: Market Pulse（市況の判定・8段階の結論・天気） | — | 残す（2026-10-23） |
 | 2件以上 | `docs/market-monitor/market-pulse/data/latest.json`<br>（1ファイル） | market_data.json の最新のエントリだけ（同じ書き手 save_data_to_json_and_csv が、履歴と一緒に毎回書く）。最新だけを読む所（TANUKI SCORE の画面・TANUKI のパイプライン・ポートフォリオのスナップショット・System Health・検査）が、履歴ぜんぶ（5MB超）の代わりに読む。最新以外のエントリの sector_rotation.trail は履歴に複製しない（日足から作り直せる）。common/market_pulse_data.py | `collect_and_send.py:save_data_to_json_and_csv` | 5・テスト5 | portfolio/index.html（経由）<br>portfolio/tail/detail.html（経由）<br>portfolio/tail/index.html（経由）<br>value-monitor/adjusted_eps_analyzer/index.html（経由）<br>value-monitor/adjusted_eps_analyzer/stock.html（経由）<br>value-monitor/hypecore/detail.html（経由）<br>value-monitor/stonks-silo/index.html（経由）<br>value-monitor/tanuki_score/index.html（直接）<br>value-monitor/tanuki_valuation/index.html（経由）<br>value-monitor/tanuki_valuation/stock.html（経由） | 効く: 理論株価・判定（TANUKI VALUATION） | AS-IS-056・AS-IS-071 | 残す（2026-10-23） |
 | 2件以上 | `docs/market-monitor/market-pulse/data/market_data.json`<br>（1ファイル） | 1日1エントリの市況（指標・センチメント・F&G・Tech Pulse・資金の流れ・クレジット・8段階の結論・天気・data_quality 等）。画面が読む。**AIの出力（Grok）**: summary・haiku（comments_history は2026-11-27に書くのをやめた。画面が前のエントリの summary から作る）（judgment は summary から取り出す）、headlines の items の title_ja・market と translation・relevance。2026-09-26からの再設計（MARKET_PULSE_REDESIGN.md、実装A〜C）で足したキー: stage_conclusions・weather・data_quality・ai_facts・hindenburg・sector_rotation・semis_m7・commodity_fx・watch_list・headlines・calendar・futures | `collect_and_send.py:save_data_to_json_and_csv` | 10・テスト7 | market-monitor/market-pulse/index.html（直接）<br>portfolio/index.html（経由）<br>portfolio/tail/detail.html（経由）<br>portfolio/tail/index.html（経由）<br>value-monitor/adjusted_eps_analyzer/index.html（経由）<br>value-monitor/adjusted_eps_analyzer/stock.html（経由）<br>value-monitor/hypecore/detail.html（経由）<br>value-monitor/stonks-silo/index.html（経由）<br>value-monitor/tanuki_score/index.html（直接）<br>value-monitor/tanuki_valuation/index.html（経由）<br>value-monitor/tanuki_valuation/stock.html（経由） | 効く: 理論株価・判定（TANUKI VALUATION）・Market Pulse（市況の判定・8段階の結論・天気）・Market Pulseの画面 | AS-IS-300・AS-IS-388・AS-IS-390 | 残す（2026-10-23） |
-| 2件以上 | `docs/market-monitor/market-pulse/data/materials/{date_et}.json`<br>（12ファイル） | 大きく動いた日（S&P500かNASDAQが±2σ）の事後分析の材料 M・X・C・E・H（各項目にID、欠けは missing）。書き手は postmortem_materials.py の write（夜の Market Pulse の回が起動した日だけ。過去の日は --date）。読み手は System Health の [S]（起動した日のファイルが無ければ⚠️）。⑤の画面と④のGrokはこれから（[[MARKETPULSE-MOVE-POSTMORTEM-EPIC-1]] ③） | `postmortem_materials.py:write` | 3 | market-monitor/market-pulse/index.html（経由）<br>value-monitor/tanuki_score/index.html（経由） | 効く: Market Pulse（市況の判定・8段階の結論・天気） | — | 残す（2026-10-23） |
+| 2件以上 | `docs/market-monitor/market-pulse/data/materials/{date_et}.json`<br>（12ファイル） | 大きく動いた日（S&P500かNASDAQが±2σ）の事後分析の材料 M・X・C・E・H（各項目にID、欠けは missing）。書き手は postmortem_materials.py の write（夜の Market Pulse の回が起動した日だけ。過去の日は --date）。読み手は System Health の [S]（起動した日のファイルが無ければ⚠️）。⑤の画面と④のGrokはこれから（[[MARKETPULSE-MOVE-POSTMORTEM-EPIC-1]] ③） | `postmortem_materials.py:write` | 4 | market-monitor/market-pulse/index.html（経由）<br>market-monitor/market-pulse/postmortem.html（直接）<br>value-monitor/tanuki_score/index.html（経由） | 効く: Market Pulse（市況の判定・8段階の結論・天気） | — | 残す（2026-10-23） |
+| 2件以上 | `docs/market-monitor/market-pulse/data/postmortem/index.json`<br>（1ファイル） | 大きく動いた日の一覧（画面の日付の選択）と、Market Pulse のトップの1行（banner）。書き手は postmortem_page.py。読み手は画面 index.html・postmortem.html | `postmortem_page.py:_write` | 4 | market-monitor/market-pulse/index.html（直接）<br>market-monitor/market-pulse/postmortem.html（直接）<br>value-monitor/tanuki_score/index.html（経由） | 効く: Market Pulse（市況の判定・8段階の結論・天気）・Market Pulseの画面 | — | 残す（2026-10-23） |
+| 2件以上 | `docs/market-monitor/market-pulse/data/postmortem/{date_et}.json`<br>（13ファイル） | 大きく動いた日のページの付け足し（保有の銘柄の当日の変化率、T+1・T+5 の指数・米10年債・11業種のETF）。書き手は postmortem_page.py（夜の回。過去の日は --date）。読み手は画面 postmortem.html | `postmortem_page.py:_write` | 4 | market-monitor/market-pulse/index.html（直接）<br>market-monitor/market-pulse/postmortem.html（直接）<br>value-monitor/tanuki_score/index.html（経由） | 効く: Market Pulse（市況の判定・8段階の結論・天気）・Market Pulseの画面 | — | 残す（2026-10-23） |
 
 ### 人が見るもの（Step Summary・Discord・メール）
 
@@ -88,9 +90,11 @@
 
 ### `docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json`（2件以上）
 - 起動元: .github/workflows/Market_Pulse_Update.yml
-- 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `called`(1)・`date_et`(1)・`dropped`(1)・`hypotheses`(1)・`insufficient`(1)・`model`(1)・`model_insufficient`(0)・`note`(2)・`prompt_version`(0)・`reason`(2)・`usage`(1)
-- Python・保存済みファイル: `src/market/market_pulse/collect_and_send.py` 行 2051（経由 `src/market/market_pulse/postmortem_hypotheses.py::_load`）
+- 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `called`(1)・`date_et`(3)・`dropped`(2)・`hypotheses`(3)・`insufficient`(2)・`model`(1)・`model_insufficient`(0)・`note`(3)・`prompt_version`(0)・`reason`(3)・`usage`(1)
+- Python・保存済みファイル: `src/market/market_pulse/collect_and_send.py` 行 2051・2057（経由 `src/market/market_pulse/postmortem_hypotheses.py::_load`、`src/market/market_pulse/postmortem_hypotheses.py::path_for`）
 - Python・保存済みファイル: `src/market/market_pulse/postmortem_hypotheses.py` 行 204・216・249・251・259・270・271・275・282（経由 `src/market/market_pulse/postmortem_hypotheses.py::_load`、`src/market/market_pulse/postmortem_hypotheses.py::path_for`）
+- Python・保存済みファイル: `src/market/market_pulse/postmortem_page.py` 行 123・129・143・153・159・164（経由 `src/market/market_pulse/postmortem_hypotheses.py::path_for`）
+- JS・HTML・保存済みファイル: `docs/market-monitor/market-pulse/postmortem.html` 行 157
 - 画面（経由（src/market/market_pulse/collect_and_send.py → docs/market-monitor/market-pulse/data/market_data.json））: `docs/market-monitor/market-pulse/index.html`
 - 画面（経由（src/market/market_pulse/collect_and_send.py → docs/market-monitor/market-pulse/data/latest.json））: `docs/value-monitor/tanuki_score/index.html`
 
@@ -136,7 +140,7 @@
 - Python・保存済みファイル: `src/universe/fear_regime.py` 行 51・72・80・116・122・133・136・143・174・191・234・236 ほか5（経由 `src/universe/fear_regime.py::_jl`）
 - Python・保存済みファイル: `src/value/tanuki_valuation/pipeline.py` 行 646・878・1215（経由 `common/market_pulse_data.py::load_latest`）
 - Python・保存済みファイル: `tools/judgment_log.py` 行 106・130（経由 `src/universe/fear_regime.py::_jl`）
-- JS・HTML・保存済みファイル: `docs/market-monitor/market-pulse/index.html` 行 1424
+- JS・HTML・保存済みファイル: `docs/market-monitor/market-pulse/index.html` 行 1425
 - JS・HTML・保存済みファイル: `docs/value-monitor/tanuki_score/index.html` 行 240
 - テスト・保存済みファイル: `tests/test_fear_regime.py` 行 51・76（経由 `src/universe/fear_regime.py::_jl`）
 - テスト・保存済みファイル: `tests/test_judgment_log.py` 行 20（経由 `src/universe/fear_regime.py::_jl`）
@@ -157,16 +161,35 @@
 
 ### `docs/market-monitor/market-pulse/data/materials/{date_et}.json`（2件以上）
 - 起動元: .github/workflows/Market_Pulse_Update.yml
-- 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `C`(2)・`E`(2)・`H`(2)・`M`(2)・`X`(2)・`calls`(1)・`contribution_check`(1)・`date_et`(2)・`missing`(3)・`prev_date_et`(2)・`trigger`(2)
+- 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `C`(3)・`E`(3)・`H`(3)・`M`(3)・`X`(3)・`calls`(1)・`contribution_check`(2)・`date_et`(3)・`missing`(4)・`prev_date_et`(2)・`trigger`(3)
 - Python・保存済みファイル: `src/market/market_pulse/collect_and_send.py` 行 2045・2051（経由 `src/market/market_pulse/postmortem_materials.py::path_for`）
 - Python・保存済みファイル: `src/market/market_pulse/postmortem_hypotheses.py` 行 246・270・282（経由 `src/market/market_pulse/postmortem_materials.py::path_for`）
 - Python・保存済みファイル: `src/market/market_pulse/postmortem_materials.py` 行 380・396・414・428（経由 `src/market/market_pulse/postmortem_materials.py::path_for`）
+- JS・HTML・保存済みファイル: `docs/market-monitor/market-pulse/postmortem.html` 行 156
 - 画面（経由（src/market/market_pulse/collect_and_send.py → docs/market-monitor/market-pulse/data/market_data.json））: `docs/market-monitor/market-pulse/index.html`
+- 画面（経由（src/market/market_pulse/collect_and_send.py → docs/market-monitor/market-pulse/data/latest.json））: `docs/value-monitor/tanuki_score/index.html`
+
+### `docs/market-monitor/market-pulse/data/postmortem/index.json`（2件以上）
+- 起動元: .github/workflows/Market_Pulse_Update.yml
+- 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `banner`(2)・`days`(3)
+- Python・保存済みファイル: `src/market/market_pulse/collect_and_send.py` 行 2057（経由 `src/market/market_pulse/postmortem_page.py::run_nightly`）
+- Python・保存済みファイル: `src/market/market_pulse/postmortem_page.py` 行 76・96・104・123・129・141・142・143・153・155・158・159 ほか1（経由 `src/market/market_pulse/postmortem_page.py::_load`、`src/market/market_pulse/postmortem_page.py::main`、`src/market/market_pulse/postmortem_page.py::run_nightly`）
+- JS・HTML・保存済みファイル: `docs/market-monitor/market-pulse/index.html` 行 1455
+- JS・HTML・保存済みファイル: `docs/market-monitor/market-pulse/postmortem.html` 行 169
+- 画面（経由（src/market/market_pulse/collect_and_send.py → docs/market-monitor/market-pulse/data/latest.json））: `docs/value-monitor/tanuki_score/index.html`
+
+### `docs/market-monitor/market-pulse/data/postmortem/{date_et}.json`（2件以上）
+- 起動元: .github/workflows/Market_Pulse_Update.yml
+- 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `banner`(2)・`date_et`(3)・`days`(3)・`follow`(2)・`holdings`(2)・`holdings_listed_on`(2)
+- Python・保存済みファイル: `src/market/market_pulse/collect_and_send.py` 行 2057（経由 `src/market/market_pulse/postmortem_page.py::run_nightly`）
+- Python・保存済みファイル: `src/market/market_pulse/postmortem_page.py` 行 76・96・103・104・123・129・141・142・143・153・155・158 ほか2（経由 `src/market/market_pulse/postmortem_page.py::_load`、`src/market/market_pulse/postmortem_page.py::main`、`src/market/market_pulse/postmortem_page.py::run_nightly` ほか）
+- JS・HTML・保存済みファイル: `docs/market-monitor/market-pulse/index.html` 行 1455
+- JS・HTML・保存済みファイル: `docs/market-monitor/market-pulse/postmortem.html` 行 158・169
 - 画面（経由（src/market/market_pulse/collect_and_send.py → docs/market-monitor/market-pulse/data/latest.json））: `docs/value-monitor/tanuki_score/index.html`
 
 ## 画面の項目
 
-画面（`docs/market-monitor/market-pulse/index.html`）のJSが読むキー（`.key`・`?.key`・`['key']`。この段階のJSONか、ページが読むJSONにあるキー、またはsnake_caseのもの）。書き手は、この段階の書き手のコードが書くキー（データに今無くても）と、この段階の出力のJSON（全ファイル、入れ子8段まで）のキーのうち今の書き手のコードにあるもの、ページが読む.jsonの文字列で照合したdocs/のJSONのキーで判定する（[[CHECK-REFERENCE-DEFINITION-1]]、2026-11-03）。画面の言葉は、その行と前の3行の日本語の文字列（推定）。
+画面（`docs/market-monitor/market-pulse/index.html`・`docs/market-monitor/market-pulse/postmortem.html`）のJSが読むキー（`.key`・`?.key`・`['key']`。この段階のJSONか、ページが読むJSONにあるキー、またはsnake_caseのもの）。書き手は、この段階の書き手のコードが書くキー（データに今無くても）と、この段階の出力のJSON（全ファイル、入れ子8段まで）のキーのうち今の書き手のコードにあるもの、ページが読む.jsonの文字列で照合したdocs/のJSONのキーで判定する（[[CHECK-REFERENCE-DEFINITION-1]]、2026-11-03）。画面の言葉は、その行と前の3行の日本語の文字列（推定）。
 
 ### 書き手なし（画面が読むのに、今の書き手のコードにもどのJSONにも無いキー）
 
@@ -177,7 +200,6 @@
 - `ai_facts`（`docs/market-monitor/market-pulse/data/latest.json`、`docs/market-monitor/market-pulse/data/market_data.json`）: 残す（記録）: 作り直せない。段階の結論の根拠の値とその日に取った値（過去の日の分は取り直せない。Market Pulse の再設計〔[[UI-STORY-REDESIGN-1]]〕の入力）
 - `base_n`（`docs/market-monitor/market-pulse/data/latest.json`、`docs/market-monitor/market-pulse/data/market_data.json`）: 残す（記録）: 作り直せない。段階の結論の根拠の値とその日に取った値（過去の日の分は取り直せない。Market Pulse の再設計〔[[UI-STORY-REDESIGN-1]]〕の入力）
 - `breadth_date`（`docs/market-monitor/market-pulse/data/latest.json`、`docs/market-monitor/market-pulse/data/market_data.json`）: 残す（記録）: 作り直せない。段階の結論の根拠の値とその日に取った値（過去の日の分は取り直せない。Market Pulse の再設計〔[[UI-STORY-REDESIGN-1]]〕の入力）
-- `contribution_check`（`docs/market-monitor/market-pulse/data/materials/{date_et}.json`）: これから作る: [[MARKETPULSE-MOVE-POSTMORTEM-EPIC-1]] ④⑤（事後分析の材料の項目。④のGrokがファイルをそのまま読み、⑤の画面が出す。今の読み手は System Health の [S] で、キーの有無だけを見る）
 - `distribution`（`docs/market-monitor/market-pulse/data/latest.json`、`docs/market-monitor/market-pulse/data/market_data.json`）: 残す（記録）: 作り直せない。段階の結論の根拠の値とその日に取った値（過去の日の分は取り直せない。Market Pulse の再設計〔[[UI-STORY-REDESIGN-1]]〕の入力）
 - `divergence_vs_sp`（`docs/market-monitor/market-pulse/data/latest.json`、`docs/market-monitor/market-pulse/data/market_data.json`）: 残す（記録）: 作り直せない。段階の結論の根拠の値とその日に取った値（過去の日の分は取り直せない。Market Pulse の再設計〔[[UI-STORY-REDESIGN-1]]〕の入力）
 - `earnings_tickers`（`docs/market-monitor/market-pulse/data/latest.json`、`docs/market-monitor/market-pulse/data/market_data.json`）: 残す（記録）: 作り直せない。段階の結論の根拠の値とその日に取った値（過去の日の分は取り直せない。Market Pulse の再設計〔[[UI-STORY-REDESIGN-1]]〕の入力）
@@ -187,9 +209,7 @@
 - `fred_daily`（`docs/market-monitor/market-pulse/data/market_data.json`）: 廃止（11-28）。過去のエントリに残るだけで、新しいエントリには出ない
 - `hy_bond`（`docs/market-monitor/market-pulse/data/latest.json`、`docs/market-monitor/market-pulse/data/market_data.json`）: 残す（記録）: 作り直せない。段階の結論の根拠の値とその日に取った値（過去の日の分は取り直せない。Market Pulse の再設計〔[[UI-STORY-REDESIGN-1]]〕の入力）
 - `ig_bond`（`docs/market-monitor/market-pulse/data/latest.json`、`docs/market-monitor/market-pulse/data/market_data.json`）: 残す（記録）: 作り直せない。段階の結論の根拠の値とその日に取った値（過去の日の分は取り直せない。Market Pulse の再設計〔[[UI-STORY-REDESIGN-1]]〕の入力）
-- `index_pct`（`docs/market-monitor/market-pulse/data/materials/{date_et}.json`）: これから作る: [[MARKETPULSE-MOVE-POSTMORTEM-EPIC-1]] ④⑤（事後分析の材料の項目。④のGrokがファイルをそのまま読み、⑤の画面が出す。今の読み手は System Health の [S] で、キーの有無だけを見る）
 - `interval`（`docs/market-monitor/market-pulse/data/intraday/{date_et}.json`）: 残す（確認用）: 5分足ファイルの間隔の記録。人（Claude Code）が intraday ファイルの形〈間隔・時間帯〉を確かめるとき
-- `intraday`（`docs/market-monitor/market-pulse/data/materials/{date_et}.json`）: これから作る: [[MARKETPULSE-MOVE-POSTMORTEM-EPIC-1]] ④⑤（事後分析の材料の項目。④のGrokがファイルをそのまま読み、⑤の画面が出す。今の読み手は System Health の [S] で、キーの有無だけを見る）
 - `ivw_minus_ive_pt`（`docs/market-monitor/market-pulse/data/latest.json`、`docs/market-monitor/market-pulse/data/market_data.json`）: 残す（記録）: 作り直せない。段階の結論の根拠の値とその日に取った値（過去の日の分は取り直せない。Market Pulse の再設計〔[[UI-STORY-REDESIGN-1]]〕の入力）
 - `jpx`（`docs/market-monitor/market-pulse/data/market_data.json`）: 廃止（11-28）。過去のエントリに残るだけで、新しいエントリには出ない
 - `mcclellan_negative`（`docs/market-monitor/market-pulse/data/latest.json`、`docs/market-monitor/market-pulse/data/market_data.json`）: 残す（記録）: 作り直せない。段階の結論の根拠の値とその日に取った値（過去の日の分は取り直せない。Market Pulse の再設計〔[[UI-STORY-REDESIGN-1]]〕の入力）
@@ -205,7 +225,6 @@
 - `nh_nl_both_2_2pct`（`docs/market-monitor/market-pulse/data/latest.json`、`docs/market-monitor/market-pulse/data/market_data.json`）: 残す（記録）: 作り直せない。段階の結論の根拠の値とその日に取った値（過去の日の分は取り直せない。Market Pulse の再設計〔[[UI-STORY-REDESIGN-1]]〕の入力）
 - `one_month_ago`（`docs/market-monitor/market-pulse/data/latest.json`、`docs/market-monitor/market-pulse/data/market_data.json`）: 残す（記録）: 作り直せない。段階の結論の根拠の値とその日に取った値（過去の日の分は取り直せない。Market Pulse の再設計〔[[UI-STORY-REDESIGN-1]]〕の入力）
 - `one_week_ago`（`docs/market-monitor/market-pulse/data/latest.json`、`docs/market-monitor/market-pulse/data/market_data.json`）: 残す（記録）: 作り直せない。段階の結論の根拠の値とその日に取った値（過去の日の分は取り直せない。Market Pulse の再設計〔[[UI-STORY-REDESIGN-1]]〕の入力）
-- `overnight`（`docs/market-monitor/market-pulse/data/materials/{date_et}.json`）: これから作る: [[MARKETPULSE-MOVE-POSTMORTEM-EPIC-1]] ④⑤（事後分析の材料の項目。④のGrokがファイルをそのまま読み、⑤の画面が出す。今の読み手は System Health の [S] で、キーの有無だけを見る）
 - `prev_close`（`docs/market-monitor/market-pulse/data/market_data.json`、`docs/market-monitor/market-pulse/data/materials/{date_et}.json`）: 残す（記録）: 作り直せない。段階の結論の根拠の値とその日に取った値（過去の日の分は取り直せない。Market Pulse の再設計〔[[UI-STORY-REDESIGN-1]]〕の入力）
 - `prev_date`（`docs/market-monitor/market-pulse/data/latest.json`、`docs/market-monitor/market-pulse/data/market_data.json`）: 残す（記録）: 作り直せない。段階の結論の根拠の値とその日に取った値（過去の日の分は取り直せない。Market Pulse の再設計〔[[UI-STORY-REDESIGN-1]]〕の入力）
 - `ratio_weeks`（`docs/market-monitor/market-pulse/data/latest.json`、`docs/market-monitor/market-pulse/data/market_data.json`）: 残す（記録）: 作り直せない。段階の結論の根拠の値とその日に取った値（過去の日の分は取り直せない。Market Pulse の再設計〔[[UI-STORY-REDESIGN-1]]〕の入力）
@@ -216,8 +235,6 @@
 - `seen_at`（`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`）: 残す（確認用）: 見出しの積み足しの記録（最初に見た時刻・題の更新・日別の新しい件数）。見出しの積み足しの確認手順で、人（Claude Code）が新しい見出し・題の更新の件数を確かめる
 - `sentiment_label`（`docs/market-monitor/market-pulse/data/market_data.csv`）: 残す（記録）: 作り直せない。段階の結論の根拠の値とその日に取った値（過去の日の分は取り直せない。Market Pulse の再設計〔[[UI-STORY-REDESIGN-1]]〕の入力）
 - `sentiment_score`（`docs/market-monitor/market-pulse/data/market_data.csv`）: 残す（記録）: 作り直せない。段階の結論の根拠の値とその日に取った値（過去の日の分は取り直せない。Market Pulse の再設計〔[[UI-STORY-REDESIGN-1]]〕の入力）
-- `share_pct`（`docs/market-monitor/market-pulse/data/materials/{date_et}.json`）: これから作る: [[MARKETPULSE-MOVE-POSTMORTEM-EPIC-1]] ④⑤（事後分析の材料の項目。④のGrokがファイルをそのまま読み、⑤の画面が出す。今の読み手は System Health の [S] で、キーの有無だけを見る）
-- `shares_as_of`（`docs/market-monitor/market-pulse/data/materials/{date_et}.json`）: これから作る: [[MARKETPULSE-MOVE-POSTMORTEM-EPIC-1]] ④⑤（事後分析の材料の項目。④のGrokがファイルをそのまま読み、⑤の画面が出す。今の読み手は System Health の [S] で、キーの有無だけを見る）
 - `sox_date`（`docs/market-monitor/market-pulse/data/latest.json`、`docs/market-monitor/market-pulse/data/market_data.json`）: 残す（記録）: 作り直せない。段階の結論の根拠の値とその日に取った値（過去の日の分は取り直せない。Market Pulse の再設計〔[[UI-STORY-REDESIGN-1]]〕の入力）
 - `sp500_ma200`（`docs/market-monitor/market-pulse/data/latest.json`、`docs/market-monitor/market-pulse/data/market_data.json`）: 残す（記録）: 作り直せない。段階の結論の根拠の値とその日に取った値（過去の日の分は取り直せない。Market Pulse の再設計〔[[UI-STORY-REDESIGN-1]]〕の入力）
 - `sp500_ma_dev`（`docs/market-monitor/market-pulse/data/latest.json`、`docs/market-monitor/market-pulse/data/market_data.json`）: 残す（記録）: 作り直せない。段階の結論の根拠の値とその日に取った値（過去の日の分は取り直せない。Market Pulse の再設計〔[[UI-STORY-REDESIGN-1]]〕の入力）
@@ -225,16 +242,14 @@
 - `stage1_vix`（`docs/market-monitor/market-pulse/data/latest.json`、`docs/market-monitor/market-pulse/data/market_data.json`）: 残す（記録）: 作り直せない。段階の結論の根拠の値とその日に取った値（過去の日の分は取り直せない。Market Pulse の再設計〔[[UI-STORY-REDESIGN-1]]〕の入力）
 - `stage3`（`docs/market-monitor/market-pulse/data/latest.json`、`docs/market-monitor/market-pulse/data/market_data.json`）: 残す（記録）: 作り直せない。段階の結論の根拠の値とその日に取った値（過去の日の分は取り直せない。Market Pulse の再設計〔[[UI-STORY-REDESIGN-1]]〕の入力）
 - `stage4`（`docs/market-monitor/market-pulse/data/latest.json`、`docs/market-monitor/market-pulse/data/market_data.json`）: 残す（記録）: 作り直せない。段階の結論の根拠の値とその日に取った値（過去の日の分は取り直せない。Market Pulse の再設計〔[[UI-STORY-REDESIGN-1]]〕の入力）
-- `std_pct`（`docs/market-monitor/market-pulse/data/materials/{date_et}.json`）: これから作る: [[MARKETPULSE-MOVE-POSTMORTEM-EPIC-1]] ④⑤（事後分析の材料の項目。④のGrokがファイルをそのまま読み、⑤の画面が出す。今の読み手は System Health の [S] で、キーの有無だけを見る）
+- `std_pct`（`docs/market-monitor/market-pulse/data/materials/{date_et}.json`、`docs/market-monitor/market-pulse/data/postmortem/index.json`）: これから作る: [[MARKETPULSE-MOVE-POSTMORTEM-EPIC-1]] ④⑤（事後分析の材料の項目。④のGrokがファイルをそのまま読み、⑤の画面が出す。今の読み手は System Health の [S] で、キーの有無だけを見る）
 - `stocks_ahead_of_base_date`（`docs/market-monitor/market-pulse/data/breadth_data.json`）: 残す（記録）: 作り直せない。段階の結論の根拠の値とその日に取った値（過去の日の分は取り直せない。Market Pulse の再設計〔[[UI-STORY-REDESIGN-1]]〕の入力）
-- `sum_pt`（`docs/market-monitor/market-pulse/data/materials/{date_et}.json`）: これから作る: [[MARKETPULSE-MOVE-POSTMORTEM-EPIC-1]] ④⑤（事後分析の材料の項目。④のGrokがファイルをそのまま読み、⑤の画面が出す。今の読み手は System Health の [S] で、キーの有無だけを見る）
 - `threshold_sigma`（`docs/market-monitor/market-pulse/data/materials/{date_et}.json`）: これから作る: [[MARKETPULSE-MOVE-POSTMORTEM-EPIC-1]] ④⑤（事後分析の材料の項目。④のGrokがファイルをそのまま読み、⑤の画面が出す。今の読み手は System Health の [S] で、キーの有無だけを見る）
 - `true`（`docs/market-monitor/market-pulse/data/latest.json`、`docs/market-monitor/market-pulse/data/market_data.json`）: 残す（記録）: 作り直せない。その日の見出しの「市況と関係あり」の判定（Grok）の件数
 - `ultra_short`（`docs/market-monitor/market-pulse/data/latest.json`、`docs/market-monitor/market-pulse/data/market_data.json`）: 残す（記録）: 作り直せない。段階の結論の根拠の値とその日に取った値（過去の日の分は取り直せない。Market Pulse の再設計〔[[UI-STORY-REDESIGN-1]]〕の入力）
 - `us_close`（`docs/market-monitor/market-pulse/data/market_data.json`）: 廃止（11-28）。過去のエントリに残るだけで、新しいエントリには出ない
 - `vix_level`（`docs/market-monitor/market-pulse/data/latest.json`、`docs/market-monitor/market-pulse/data/market_data.json`）: 残す（記録）: 作り直せない。段階の結論の根拠の値とその日に取った値（過去の日の分は取り直せない。Market Pulse の再設計〔[[UI-STORY-REDESIGN-1]]〕の入力）
 - `vxn_available`（`docs/market-monitor/market-pulse/data/latest.json`、`docs/market-monitor/market-pulse/data/market_data.json`）: 残す（記録）: 作り直せない。段階の結論の根拠の値とその日に取った値（過去の日の分は取り直せない。Market Pulse の再設計〔[[UI-STORY-REDESIGN-1]]〕の入力）
-- `weight_pct`（`docs/market-monitor/market-pulse/data/materials/{date_et}.json`）: これから作る: [[MARKETPULSE-MOVE-POSTMORTEM-EPIC-1]] ④⑤（事後分析の材料の項目。④のGrokがファイルをそのまま読み、⑤の画面が出す。今の読み手は System Health の [S] で、キーの有無だけを見る）
 - `window`（`docs/market-monitor/market-pulse/data/materials/{date_et}.json`）: これから作る: [[MARKETPULSE-MOVE-POSTMORTEM-EPIC-1]] ④⑤（事後分析の材料の項目。④のGrokがファイルをそのまま読み、⑤の画面が出す。今の読み手は System Health の [S] で、キーの有無だけを見る）
 - `zscore`（`docs/market-monitor/market-pulse/data/latest.json`、`docs/market-monitor/market-pulse/data/market_data.json`）: 残す（記録）: 作り直せない。段階の結論の根拠の値とその日に取った値（過去の日の分は取り直せない。Market Pulse の再設計〔[[UI-STORY-REDESIGN-1]]〕の入力）
 
@@ -248,7 +263,6 @@
 - `cached_tokens`（`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json`）
 - `completion_tokens_details`（`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json`）
 - `cost_in_usd_ticks`（`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json`）
-- `etf`（`docs/market-monitor/market-pulse/data/market_data.json`）
 - `etf_change_percent`（`docs/market-monitor/market-pulse/data/market_data.json`）
 - `expected_by_kind`（`docs/market-monitor/market-pulse/data/market_data.json`）
 - `image_tokens`（`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json`）
@@ -263,191 +277,265 @@
 - `text_tokens`（`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json`）
 - `threshold_pt`（`docs/market-monitor/market-pulse/data/market_data.json`）
 
-### `docs/market-monitor/market-pulse/index.html`（181項目）
+### `docs/market-monitor/market-pulse/index.html`（182項目）
 
 | 項目（画面の言葉、推定） | 元のキー | 書き手 | 行 | 投資判断に使っているか（残す／消す） |
 |---|---|---|---|---|
-| データ取得不可 | `above` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1296・1297・1301・1301 | 残す（2026-10-23） |
-| データ取得不可 | `active` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1320・1321・1323 | 残す（2026-10-23） |
-| VIX指数 | `ad_line` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/breadth_data.json`<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json` | 642 | 残す（2026-10-23） |
-| VIX指数 | `ad_ratio_5d` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/breadth_data.json`<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json` | 642・884・884・906 | 残す（2026-10-23） |
-| — | `add` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 754・913 | 残す（2026-10-23） |
-| VIX短期vs中期 | `advances` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/breadth_data.json`<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json` | 881・881・881・906 | 残す（2026-10-23） |
-| シグナル | `as_of` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/breadth_data.json`<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json` | 1024・1053・1159・1161 | 残す（2026-10-23） |
-| 今日 | `asset_flow` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1347・1387・1400・1408 | 残す（2026-10-23） |
-| 最新値 | `bar_time_utc` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1125 | 残す（2026-10-23） |
-| 件数不足 | `base_up_pct` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1021・1021 | 残す（2026-10-23） |
-| 判定の基準を変更 | `basis` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 935・935・1054 | 残す（2026-10-23） |
-| 象限の基準: 。 | `benchmark` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1054・1054 | 残す（2026-10-23） |
-| VIX指数 | `breadth` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 642・642・642・642 | 残す（2026-10-23） |
-| — | `buy_checklist` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1244 | 残す（2026-10-23） |
-| 銘柄 | `calculated` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1086・1086 | 残す（2026-10-23） |
-| — | `calendar` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/breadth_data.json`<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json` | 1129 | 残す（2026-10-23） |
-| 米10年債 | `change` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 729・729 | 残す（2026-10-23） |
-| セクター | `change_5d_pct` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1053・1053・1053・1053 | 残す（2026-10-23） |
-| 米10年債 | `change_bp` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 729 | 残す（2026-10-23） |
-| セクター | `change_pct` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1053・1053・1053・1053 | 残す（2026-10-23） |
-| 米10年債 | `change_percent` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 730・1181・1181 | 残す（2026-10-23） |
-| 期待する終値日（実行時点で取引が終わった直近のNYSE取引日）: | `checked_at` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1161・1161 | 残す（2026-10-23） |
-| S&P500の出来高÷前営業日の出来高と、前日比 | `chg_pct` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 862・862・862 | 残す（2026-10-23） |
-| — | `commodity_fx` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1067 | 残す（2026-10-23） |
-| — | `components` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 981・983・1195・1245 | 残す（2026-10-23） |
-| VIX指数 | `contango` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 871 | 残す（2026-10-23） |
-| 最新値 | `contract` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/breadth_data.json`<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json` | 1125 | 残す（2026-10-23） |
-| 米10年債 | `contract_roll` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 733 | 残す（2026-10-23） |
-| 株（当日−1%超の下落） | `credit` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 781・782・783・784 | 残す（2026-10-23） |
-| データ取得不可 | `current` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1308・1309・1311 | 残す（2026-10-23） |
-| )[k]?.expected?`（期待 ）`:"")):expProv[k]?` | `data_freshness` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1160 | 残す（2026-10-23） |
-| — | `data_quality` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 718・1140・1148・1155 | 残す（2026-10-23） |
-| }時点の値） | `date` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/breadth_data.json`<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json` | 681・704・738・739 | 残す（2026-10-23） |
-| 該当なし | `date_et` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1132 | 残す（2026-10-23） |
-| 該当なし | `date_local` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1132 | 残す（2026-10-23） |
-| — | `days` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/materials/{date_et}.json` | 682・682・910・910 | 残す（2026-10-23） |
-| VIX短期vs中期 | `declines` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/breadth_data.json`<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json` | 881・906 | 残す（2026-10-23） |
-| 恐怖の局面（F&G | `deep` | ほかの書き手あり<br>`docs/value-monitor/universe_screen/data/fear_regime.json` | 1449 | 残す（2026-10-23） |
-| スコア構成指標 | `desc` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 865・1383 | 残す（2026-10-23） |
-| スコア構成指標 | `detail` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 865・1233 | 残す（2026-10-23） |
-| 指標 | `diff_percent` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1182・1182 | 残す（2026-10-23） |
-| 件数不足 | `diff_pt` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1021 | 残す（2026-10-23） |
-| — | `divergence` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1040 | 残す（2026-10-23） |
-| 日付 | `end_et` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1133 | 残す（2026-10-23） |
-| 日 | `entries` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/breadth_data.json`<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json` | 686・865・1052・1070 | 残す（2026-10-23） |
-| — | `error` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1188 | 残す（2026-10-23） |
-| 記録なし | `events` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/breadth_data.json`<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json` | 1131 | 残す（2026-10-23） |
-| セクター | `excluded` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1053・1053 | 残す（2026-10-23） |
-| 期待する基準日 ${kindLabel? | `expected` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/breadth_data.json`<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json` | 720・720・1159・1159 | 残す（2026-10-23） |
-| 今日の結論 | `expected_close_date` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1143・1143・1161・1437 | 残す（2026-10-23） |
-| すべて最新 | `expected_provisional_elements` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1158 | 残す（2026-10-23） |
-| f+(v.failed_reasons?.[f]==='stale'?'（更新停 | `failed` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1093・1093 | 残す（2026-10-23） |
-| f+(v.failed_reasons?.[f]==='stale'?'（更新停 | `failed_reasons` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1093 | 残す（2026-10-23） |
-| VIX指数 | `fear_greed` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 642・698・947・958 | 残す（2026-10-23） |
-| x.title_ja)?'日本語の見出しはAI（Grok）による訳で、下の小さな | `fetched_at` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/breadth_data.json`<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json` | 1107・1115・1125・1133 | 残す（2026-10-23） |
-| リスクオン | `fg` | ほかの書き手あり<br>`docs/value-monitor/universe_screen/data/fear_regime.json` | 632・632・632・632 | 残す（2026-10-23） |
-| — | `fg_score` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1195・1245 | 残す（2026-10-23） |
-| 記録なし | `flowing` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1085 | 残す（2026-10-23） |
-| )[k]?.expected?`（期待 ）`:"")):expProv[k]?` | `freshness` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 718・1159・1159 | 残す（2026-10-23） |
-| — | `futures` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1123 | 残す（2026-10-23） |
-| VIX指数 | `gold` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 634・634・634 | 残す（2026-10-23） |
-| 件数不足 | `guide` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1021 | 残す（2026-10-23） |
-| AIの見解 | `haiku` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 810・810・1171・1171 | 残す（2026-10-23） |
-| 段階1の区分×VIX水準 | `headline_signal` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1013・1016 | 残す（2026-10-23） |
-| — | `headlines` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1099 | 残す（2026-10-23） |
-| 銘柄 | `held` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1086 | 残す（2026-10-23） |
-| シグナル | `history_from` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1024 | 残す（2026-10-23） |
-| — | `holidays` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/breadth_data.json`<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json` | 1423 | 残す（2026-10-23） |
-| 件数不足 | `horizon` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1021・1021・1021 | 残す（2026-10-23） |
-| 銘柄 | `hype_phase` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1086・1086 | 残す（2026-10-23） |
-| — | `index` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 775 | 残す（2026-10-23） |
-| VIX指数 | `indicators` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 642・642・699・727 | 残す（2026-10-23） |
-| 現在: % \| 90日最高値: ${c.max_90d?? | `is_contracting` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1313 | 残す（2026-10-23） |
-| 同限月 | `is_fallback` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 737・1375・1400 | 残す（2026-10-23） |
-| 取得できず | `items` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1101・1107・1116・1125 | 残す（2026-10-23） |
-| 不明 | `judgment` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 652・1426・1426 | 残す（2026-10-23） |
-| 米10年債 | `key` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 727・729・730・739 | 残す（2026-10-23） |
-| 判定: SOXはS&amp;P500との差±1.0pt、M7は±0.5ptで「け | `keys` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/materials/{date_et}.json` | 1072・1161 | 残す（2026-10-23） |
-| 日本の取引日（Yahooの日足の終値は翌日以降に入る） | `kind` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/breadth_data.json`<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json` | 719・1132 | 残す（2026-10-23） |
-| 不明 | `label` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 652・682・753・773 | 残す（2026-10-23） |
-| 一部前営業日 | `line` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 805・805・1142・1144 | 残す（2026-10-23） |
-| f+(v.failed_reasons?.[f]==='stale'?'（更新停 | `link` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1095 | 残す（2026-10-23） |
-| 記録なし | `m7_members` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1070・1070・1072・1072 | 残す（2026-10-23） |
-| 判定: SOXはS&amp;P500との差±1.0pt、M7は±0.5ptで「け | `m7_missing` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1072・1072 | 残す（2026-10-23） |
-| 均等加重 | `m7_pct` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 748・748・748・1071 | 残す（2026-10-23） |
-| 前日比 | `m7_vs_sp500_pt` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1071 | 残す（2026-10-23） |
-| — | `market` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1118・1119 | 残す（2026-10-23） |
-| データ取得不可 | `max_90d` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1309・1309・1311 | 残す（2026-10-23） |
-| VIX指数 | `mcclellan_oscillator` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/breadth_data.json`<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json` | 642・888・888 | 残す（2026-10-23） |
-| 件数不足 | `mean_pct` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1021 | 残す（2026-10-23） |
-| 限月乗り換え日 | `method` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 734・735 | 残す（2026-10-23） |
-| 記録なし | `momentum` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1052・1052・1053・1056 | 残す（2026-10-23） |
-| 件数不足 | `n` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1021 | 残す（2026-10-23） |
-| 件数不足 | `n_indep` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1021・1021 | 残す（2026-10-23） |
-| セクター | `name` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1053・1075・1125・1125 | 残す（2026-10-23） |
-| リスクオン | `ndq` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/materials/{date_et}.json` | 633・634・634・634 | 残す（2026-10-23） |
-| 市場の広がり | `new_highs_52w` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/breadth_data.json`<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json` | 906 | 残す（2026-10-23） |
-| 市場の広がり | `new_lows_52w` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/breadth_data.json`<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json` | 906 | 残す（2026-10-23） |
-| VIX指数 | `nh_nl_diff` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/breadth_data.json`<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json` | 642・885・885・906 | 残す（2026-10-23） |
-| — | `ok` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/materials/{date_et}.json` | 1423・1445 | 残す（2026-10-23） |
-| 古い | `old` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/breadth_data.json`<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json` | 722・722・1310 | 残す（2026-10-23） |
-| 取得できず: ${escHtml(dq.unavailable.join( | `old_elements` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 718・1150・1150・1159 | 残す（2026-10-23） |
-| — | `old_stages` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1140 | 残す（2026-10-23） |
-| — | `on` | ほかの書き手あり<br>`docs/value-monitor/universe_screen/data/fear_regime.json` | 1446 | 残す（2026-10-23） |
-| — | `outcomes` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1019 | 残す（2026-10-23） |
-| 件数不足 | `p10_pct` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1021・1021 | 残す（2026-10-23） |
-| — | `passed` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1224 | 残す（2026-10-23） |
-| 市場の広がり | `pct_above_200ma` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/breadth_data.json`<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json` | 906・906 | 残す（2026-10-23） |
-| 市場の広がり | `pct_above_50ma` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/breadth_data.json`<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json` | 890・890・906・906 | 残す（2026-10-23） |
-| ❌ 警戒 | `point` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1227・1227・1330 | 残す（2026-10-23） |
-| }時点の値） | `provisional` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 739・742 | 残す（2026-10-23） |
-| 取得できず: ${escHtml(dq.unavailable.join( | `provisional_elements` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1150・1159 | 残す（2026-10-23） |
-| 暫定（） | `provisional_kind` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 742・742・743・743 | 残す（2026-10-23） |
-| 取得できず（取得時刻から時間以内の見出しが無い） | `published_utc` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1104・1116 | 残す（2026-10-23） |
-| 取得できず（取得時刻から時間以内の見出しが無い） | `publisher` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1104・1104 | 残す（2026-10-23） |
-| — | `qqq_vs_spy_20d` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 983 | 残す（2026-10-23） |
-| セクター | `quadrant` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1053・1053・1053・1086 | 残す（2026-10-23） |
-| — | `rating` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 958 | 残す（2026-10-23） |
-| セクター | `ratio` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1053・1056 | 残す（2026-10-23） |
-| スコア構成指標 | `raw` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 865 | 残す（2026-10-23） |
-| 以降の直近20営業日）`:""} | `reason` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/breadth_data.json`<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json` | 1042・1141 | 残す（2026-10-23） |
-| 最新値 | `region` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1125・1125・1132 | 残す（2026-10-23） |
-| — | `relevance` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1118 | 残す（2026-10-23） |
-| — | `risk_off_score` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 782・784 | 残す（2026-10-23） |
-| 同限月 | `roll_suspect` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/market_data.json` | 735 | 残す（2026-10-23） |
-| 銘柄 | `rows` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1086 | 残す（2026-10-23） |
-| 市場の広がり | `rsp_spy_divergence_20d_avg` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/breadth_data.json`<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json` | 886・886・906・906 | 残す（2026-10-23） |
-| 今日の結論 | `rule` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1143 | 残す（2026-10-23） |
-| 反発 | `rule_text` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1041・1042・1042・1255 | 残す（2026-10-23） |
-| VIX指数 | `score` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 642・642・696・698 | 残す（2026-10-23） |
-| 判定の基準を変更 | `sector_benchmark` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 935・1054 | 残す（2026-10-23） |
-| 銘柄 | `sector_etf` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1086・1086 | 残す（2026-10-23） |
-| 銘柄 | `sector_name` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1086 | 残す（2026-10-23） |
-| — | `sector_rotation` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1050 | 残す（2026-10-23） |
-| 記録なし | `sectors` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1052 | 残す（2026-10-23） |
-| — | `semis_m7` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 746・1067 | 残す（2026-10-23） |
-| VIX指数 | `sentiment` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 642・642・642・642 | 残す（2026-10-23） |
-| 恐怖の局面（F&G | `shallow` | ほかの書き手あり<br>`docs/value-monitor/universe_screen/data/fear_regime.json` | 1449 | 残す（2026-10-23） |
-| }時点の値） | `short` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/materials/{date_et}.json` | 728・739 | 残す（2026-10-23） |
-| 件数不足 | `signal` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1021・1032・1039・1039 | 残す（2026-10-23） |
-| 記録なし | `signals` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1012・1018 | 残す（2026-10-23） |
-| 恐怖の局面（F&G | `since` | ほかの書き手あり<br>`docs/value-monitor/universe_screen/data/fear_regime.json` | 1449 | 残す（2026-10-23） |
-| 傾き: 上向き | `slope_up` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1298・1301 | 残す（2026-10-23） |
-| 取得できず（取得時刻から時間以内の見出しが無い） | `source` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/breadth_data.json`<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json` | 1104 | 残す（2026-10-23） |
-| 前日比 | `sox_pct` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 747・747・1071 | 残す（2026-10-23） |
-| — | `sox_value` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 747・747 | 残す（2026-10-23） |
-| 前日比 | `sox_vs_sp500_pt` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1071 | 残す（2026-10-23） |
-| 前日比 | `sp500_pct` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1071 | 残す（2026-10-23） |
-| — | `stage_conclusions` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 804・1011・1140・1165 | 残す（2026-10-23） |
-| 日付 | `start_et` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1133 | 残す（2026-10-23） |
-| 恐怖の局面（F&G | `state` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/materials/{date_et}.json` | 1446・1446・1449・1449 | 残す（2026-10-23） |
-| 最新値 | `status` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/breadth_data.json`<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json` | 718・1118・1125・1149 | 残す（2026-10-23） |
-| 判定の基準を変更 | `step_rules` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 935 | 残す（2026-10-23） |
-| — | `sub_scores` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 854 | 残す（2026-10-23） |
-| AIの見解 | `summary` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 810・820・820・821 | 残す（2026-10-23） |
-| 値 | `symbol` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/breadth_data.json`<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json` | 1075 | 残す（2026-10-23） |
-| — | `tags` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1165 | 残す（2026-10-23） |
-| 銘柄 | `tail` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1086 | 残す（2026-10-23） |
-| — | `take_profit_checklist` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1194 | 残す（2026-10-23） |
-| 銘柄 | `tanuki_score` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1086・1086 | 残す（2026-10-23） |
-| VIX指数 | `tech_pulse` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 700・946・996・1040 | 残す（2026-10-23） |
-| 限月乗り換え日 | `text` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 734・739・747・748 | 残す（2026-10-23） |
-| 銘柄 | `ticker` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1086・1086・1372・1383 | 残す（2026-10-23） |
-| 該当なし | `time_et` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1132・1132 | 残す（2026-10-23） |
-| 該当なし | `time_jst` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1132・1132 | 残す（2026-10-23） |
-| f+(v.failed_reasons?.[f]==='stale'?'（更新停 | `title` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1096・1096・1132 | 残す（2026-10-23） |
-| f+(v.failed_reasons?.[f]==='stale'?'（更新停 | `title_ja` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1096・1096・1107 | 残す（2026-10-23） |
-| 同限月 | `to` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/breadth_data.json`<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json` | 735 | 残す（2026-10-23） |
-| 象限の基準: 。 | `trail` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1056・1056・1056 | 残す（2026-10-23） |
-| 買いポイント: | `trigger_held` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1286 | 残す（2026-10-23） |
-| 取得できず: ${escHtml(dq.unavailable.join( | `unavailable` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1150・1150 | 残す（2026-10-23） |
-| 件数不足 | `up_pct` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1021 | 残す（2026-10-23） |
-| VIX指数 | `value` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 642・642・711・711 | 残す（2026-10-23） |
-| S&P500の出来高÷前営業日の出来高と、前日比 | `vol_ratio` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 862 | 残す（2026-10-23） |
-| — | `vxn_latest` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 981 | 残す（2026-10-23） |
-| （計算日: —） | `watch_list` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1083 | 残す（2026-10-23） |
-| 不明 | `weather` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 652・652・1141・1143 | 残す（2026-10-23） |
-| スコア構成指標 | `weight` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 865・865 | 残す（2026-10-23） |
-| 以降の直近20営業日）`:""} | `window_start` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1042・1042 | 残す（2026-10-23） |
-| — | `x` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 931・931・1059 | 残す（2026-10-23） |
-| 件数不足 | `z` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1021 | 残す（2026-10-23） |
+| データ取得不可 | `above` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1297・1298・1302・1302 | 残す（2026-10-23） |
+| データ取得不可 | `active` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1321・1322・1324 | 残す（2026-10-23） |
+| VIX指数 | `ad_line` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/breadth_data.json`<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json` | 643 | 残す（2026-10-23） |
+| VIX指数 | `ad_ratio_5d` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/breadth_data.json`<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json` | 643・885・885・907 | 残す（2026-10-23） |
+| — | `add` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 755・914 | 残す（2026-10-23） |
+| VIX短期vs中期 | `advances` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/breadth_data.json`<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json` | 882・882・882・907 | 残す（2026-10-23） |
+| シグナル | `as_of` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/breadth_data.json`<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json` | 1025・1054・1160・1162 | 残す（2026-10-23） |
+| 今日 | `asset_flow` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1348・1388・1401・1409 | 残す（2026-10-23） |
+| — | `banner` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1456 | 残す（2026-10-23） |
+| 最新値 | `bar_time_utc` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1126 | 残す（2026-10-23） |
+| 件数不足 | `base_up_pct` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1022・1022 | 残す（2026-10-23） |
+| 判定の基準を変更 | `basis` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 936・936・1055 | 残す（2026-10-23） |
+| 象限の基準: 。 | `benchmark` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1055・1055 | 残す（2026-10-23） |
+| VIX指数 | `breadth` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 643・643・643・643 | 残す（2026-10-23） |
+| — | `buy_checklist` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1245 | 残す（2026-10-23） |
+| 銘柄 | `calculated` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1087・1087 | 残す（2026-10-23） |
+| — | `calendar` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/breadth_data.json`<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json` | 1130 | 残す（2026-10-23） |
+| 米10年債 | `change` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 730・730 | 残す（2026-10-23） |
+| セクター | `change_5d_pct` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1054・1054・1054・1054 | 残す（2026-10-23） |
+| 米10年債 | `change_bp` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 730 | 残す（2026-10-23） |
+| セクター | `change_pct` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1054・1054・1054・1054 | 残す（2026-10-23） |
+| 米10年債 | `change_percent` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 731・1182・1182 | 残す（2026-10-23） |
+| 期待する終値日（実行時点で取引が終わった直近のNYSE取引日）: | `checked_at` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1162・1162 | 残す（2026-10-23） |
+| S&P500の出来高÷前営業日の出来高と、前日比 | `chg_pct` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 863・863・863 | 残す（2026-10-23） |
+| — | `commodity_fx` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1068 | 残す（2026-10-23） |
+| — | `components` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 982・984・1196・1246 | 残す（2026-10-23） |
+| VIX指数 | `contango` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 872 | 残す（2026-10-23） |
+| 最新値 | `contract` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/breadth_data.json`<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json` | 1126 | 残す（2026-10-23） |
+| 米10年債 | `contract_roll` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 734 | 残す（2026-10-23） |
+| 株（当日−1%超の下落） | `credit` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 782・783・784・785 | 残す（2026-10-23） |
+| データ取得不可 | `current` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1309・1310・1312 | 残す（2026-10-23） |
+| )[k]?.expected?`（期待 ）`:"")):expProv[k]?` | `data_freshness` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1161 | 残す（2026-10-23） |
+| — | `data_quality` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 719・1141・1149・1156 | 残す（2026-10-23） |
+| }時点の値） | `date` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/breadth_data.json`<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json` | 682・705・739・740 | 残す（2026-10-23） |
+| 該当なし | `date_et` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1133・1457 | 残す（2026-10-23） |
+| 該当なし | `date_local` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1133 | 残す（2026-10-23） |
+| — | `days` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 683・683・911・911 | 残す（2026-10-23） |
+| VIX短期vs中期 | `declines` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/breadth_data.json`<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json` | 882・907 | 残す（2026-10-23） |
+| 恐怖の局面（F&G | `deep` | ほかの書き手あり<br>`docs/value-monitor/universe_screen/data/fear_regime.json` | 1450 | 残す（2026-10-23） |
+| スコア構成指標 | `desc` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 866・1384 | 残す（2026-10-23） |
+| スコア構成指標 | `detail` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 866・1234 | 残す（2026-10-23） |
+| 指標 | `diff_percent` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1183・1183 | 残す（2026-10-23） |
+| 件数不足 | `diff_pt` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1022 | 残す（2026-10-23） |
+| — | `divergence` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1041 | 残す（2026-10-23） |
+| 日付 | `end_et` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1134 | 残す（2026-10-23） |
+| 日 | `entries` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/breadth_data.json`<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json` | 687・866・1053・1071 | 残す（2026-10-23） |
+| — | `error` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1189 | 残す（2026-10-23） |
+| 記録なし | `events` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/breadth_data.json`<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json` | 1132 | 残す（2026-10-23） |
+| セクター | `excluded` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1054・1054 | 残す（2026-10-23） |
+| 期待する基準日 ${kindLabel? | `expected` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/breadth_data.json`<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json` | 721・721・1160・1160 | 残す（2026-10-23） |
+| 今日の結論 | `expected_close_date` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1144・1144・1162・1438 | 残す（2026-10-23） |
+| すべて最新 | `expected_provisional_elements` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1159 | 残す（2026-10-23） |
+| f+(v.failed_reasons?.[f]==='stale'?'（更新停 | `failed` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1094・1094 | 残す（2026-10-23） |
+| f+(v.failed_reasons?.[f]==='stale'?'（更新停 | `failed_reasons` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1094 | 残す（2026-10-23） |
+| VIX指数 | `fear_greed` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 643・699・948・959 | 残す（2026-10-23） |
+| x.title_ja)?'日本語の見出しはAI（Grok）による訳で、下の小さな | `fetched_at` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/breadth_data.json`<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json` | 1108・1116・1126・1134 | 残す（2026-10-23） |
+| リスクオン | `fg` | ほかの書き手あり<br>`docs/value-monitor/universe_screen/data/fear_regime.json` | 633・633・633・633 | 残す（2026-10-23） |
+| — | `fg_score` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1196・1246 | 残す（2026-10-23） |
+| 記録なし | `flowing` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1086 | 残す（2026-10-23） |
+| )[k]?.expected?`（期待 ）`:"")):expProv[k]?` | `freshness` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 719・1160・1160 | 残す（2026-10-23） |
+| — | `futures` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1124 | 残す（2026-10-23） |
+| VIX指数 | `gold` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 635・635・635 | 残す（2026-10-23） |
+| 件数不足 | `guide` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1022 | 残す（2026-10-23） |
+| AIの見解 | `haiku` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 811・811・1172・1172 | 残す（2026-10-23） |
+| 段階1の区分×VIX水準 | `headline_signal` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1014・1017 | 残す（2026-10-23） |
+| — | `headlines` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1100 | 残す（2026-10-23） |
+| 銘柄 | `held` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1087 | 残す（2026-10-23） |
+| シグナル | `history_from` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1025 | 残す（2026-10-23） |
+| — | `holidays` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/breadth_data.json`<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json` | 1424 | 残す（2026-10-23） |
+| 件数不足 | `horizon` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1022・1022・1022 | 残す（2026-10-23） |
+| 銘柄 | `hype_phase` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1087・1087 | 残す（2026-10-23） |
+| — | `index` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 776 | 残す（2026-10-23） |
+| VIX指数 | `indicators` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 643・643・700・728 | 残す（2026-10-23） |
+| 現在: % \| 90日最高値: ${c.max_90d?? | `is_contracting` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1314 | 残す（2026-10-23） |
+| 同限月 | `is_fallback` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 738・1376・1401 | 残す（2026-10-23） |
+| 取得できず | `items` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1102・1108・1117・1126 | 残す（2026-10-23） |
+| 不明 | `judgment` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 653・1427・1427 | 残す（2026-10-23） |
+| 米10年債 | `key` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 728・730・731・740 | 残す（2026-10-23） |
+| 判定: SOXはS&amp;P500との差±1.0pt、M7は±0.5ptで「け | `keys` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/materials/{date_et}.json` | 1073・1162 | 残す（2026-10-23） |
+| 日本の取引日（Yahooの日足の終値は翌日以降に入る） | `kind` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/breadth_data.json`<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json` | 720・1133 | 残す（2026-10-23） |
+| 不明 | `label` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 653・683・754・774 | 残す（2026-10-23） |
+| 一部前営業日 | `line` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 806・806・1143・1145 | 残す（2026-10-23） |
+| f+(v.failed_reasons?.[f]==='stale'?'（更新停 | `link` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1096 | 残す（2026-10-23） |
+| 記録なし | `m7_members` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1071・1071・1073・1073 | 残す（2026-10-23） |
+| 判定: SOXはS&amp;P500との差±1.0pt、M7は±0.5ptで「け | `m7_missing` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1073・1073 | 残す（2026-10-23） |
+| 均等加重 | `m7_pct` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 749・749・749・1072 | 残す（2026-10-23） |
+| 前日比 | `m7_vs_sp500_pt` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1072 | 残す（2026-10-23） |
+| — | `market` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1119・1120 | 残す（2026-10-23） |
+| データ取得不可 | `max_90d` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1310・1310・1312 | 残す（2026-10-23） |
+| VIX指数 | `mcclellan_oscillator` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/breadth_data.json`<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json` | 643・889・889 | 残す（2026-10-23） |
+| 件数不足 | `mean_pct` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1022 | 残す（2026-10-23） |
+| 限月乗り換え日 | `method` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 735・736 | 残す（2026-10-23） |
+| 記録なし | `momentum` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1053・1053・1054・1057 | 残す（2026-10-23） |
+| 件数不足 | `n` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1022 | 残す（2026-10-23） |
+| 件数不足 | `n_indep` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1022・1022 | 残す（2026-10-23） |
+| セクター | `name` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1054・1076・1126・1126 | 残す（2026-10-23） |
+| リスクオン | `ndq` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/materials/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/postmortem/index.json` | 634・635・635・635 | 残す（2026-10-23） |
+| 市場の広がり | `new_highs_52w` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/breadth_data.json`<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json` | 907 | 残す（2026-10-23） |
+| 市場の広がり | `new_lows_52w` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/breadth_data.json`<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json` | 907 | 残す（2026-10-23） |
+| VIX指数 | `nh_nl_diff` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/breadth_data.json`<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json` | 643・886・886・907 | 残す（2026-10-23） |
+| — | `ok` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/materials/{date_et}.json` | 1424・1446・1455 | 残す（2026-10-23） |
+| 古い | `old` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/breadth_data.json`<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json` | 723・723・1311 | 残す（2026-10-23） |
+| 取得できず: ${escHtml(dq.unavailable.join( | `old_elements` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 719・1151・1151・1160 | 残す（2026-10-23） |
+| — | `old_stages` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1141 | 残す（2026-10-23） |
+| — | `on` | ほかの書き手あり<br>`docs/value-monitor/universe_screen/data/fear_regime.json` | 1447 | 残す（2026-10-23） |
+| — | `outcomes` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1020 | 残す（2026-10-23） |
+| 件数不足 | `p10_pct` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1022・1022 | 残す（2026-10-23） |
+| — | `passed` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1225 | 残す（2026-10-23） |
+| 市場の広がり | `pct_above_200ma` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/breadth_data.json`<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json` | 907・907 | 残す（2026-10-23） |
+| 市場の広がり | `pct_above_50ma` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/breadth_data.json`<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json` | 891・891・907・907 | 残す（2026-10-23） |
+| ❌ 警戒 | `point` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1228・1228・1331 | 残す（2026-10-23） |
+| }時点の値） | `provisional` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 740・743 | 残す（2026-10-23） |
+| 取得できず: ${escHtml(dq.unavailable.join( | `provisional_elements` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1151・1160 | 残す（2026-10-23） |
+| 暫定（） | `provisional_kind` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 743・743・744・744 | 残す（2026-10-23） |
+| 取得できず（取得時刻から時間以内の見出しが無い） | `published_utc` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1105・1117 | 残す（2026-10-23） |
+| 取得できず（取得時刻から時間以内の見出しが無い） | `publisher` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1105・1105 | 残す（2026-10-23） |
+| — | `qqq_vs_spy_20d` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 984 | 残す（2026-10-23） |
+| セクター | `quadrant` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1054・1054・1054・1087 | 残す（2026-10-23） |
+| — | `rating` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 959 | 残す（2026-10-23） |
+| セクター | `ratio` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1054・1057 | 残す（2026-10-23） |
+| スコア構成指標 | `raw` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 866 | 残す（2026-10-23） |
+| 以降の直近20営業日）`:""} | `reason` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/breadth_data.json`<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json` | 1043・1142 | 残す（2026-10-23） |
+| 最新値 | `region` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1126・1126・1133 | 残す（2026-10-23） |
+| — | `relevance` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1119 | 残す（2026-10-23） |
+| — | `risk_off_score` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 783・785 | 残す（2026-10-23） |
+| 同限月 | `roll_suspect` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/market_data.json` | 736 | 残す（2026-10-23） |
+| 銘柄 | `rows` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1087 | 残す（2026-10-23） |
+| 市場の広がり | `rsp_spy_divergence_20d_avg` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/breadth_data.json`<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json` | 887・887・907・907 | 残す（2026-10-23） |
+| 今日の結論 | `rule` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1144 | 残す（2026-10-23） |
+| 反発 | `rule_text` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1042・1043・1043・1256 | 残す（2026-10-23） |
+| VIX指数 | `score` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 643・643・697・699 | 残す（2026-10-23） |
+| 判定の基準を変更 | `sector_benchmark` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 936・1055 | 残す（2026-10-23） |
+| 銘柄 | `sector_etf` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1087・1087 | 残す（2026-10-23） |
+| 銘柄 | `sector_name` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1087 | 残す（2026-10-23） |
+| — | `sector_rotation` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1051 | 残す（2026-10-23） |
+| 記録なし | `sectors` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1053 | 残す（2026-10-23） |
+| — | `semis_m7` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 747・1068 | 残す（2026-10-23） |
+| VIX指数 | `sentiment` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 643・643・643・643 | 残す（2026-10-23） |
+| 恐怖の局面（F&G | `shallow` | ほかの書き手あり<br>`docs/value-monitor/universe_screen/data/fear_regime.json` | 1450 | 残す（2026-10-23） |
+| }時点の値） | `short` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/materials/{date_et}.json` | 729・740 | 残す（2026-10-23） |
+| 件数不足 | `signal` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1022・1033・1040・1040 | 残す（2026-10-23） |
+| 記録なし | `signals` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1013・1019 | 残す（2026-10-23） |
+| 恐怖の局面（F&G | `since` | ほかの書き手あり<br>`docs/value-monitor/universe_screen/data/fear_regime.json` | 1450 | 残す（2026-10-23） |
+| 傾き: 上向き | `slope_up` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1299・1302 | 残す（2026-10-23） |
+| 取得できず（取得時刻から時間以内の見出しが無い） | `source` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/breadth_data.json`<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json` | 1105 | 残す（2026-10-23） |
+| 前日比 | `sox_pct` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 748・748・1072 | 残す（2026-10-23） |
+| — | `sox_value` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 748・748 | 残す（2026-10-23） |
+| 前日比 | `sox_vs_sp500_pt` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1072 | 残す（2026-10-23） |
+| 前日比 | `sp500_pct` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1072 | 残す（2026-10-23） |
+| — | `stage_conclusions` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 805・1012・1141・1166 | 残す（2026-10-23） |
+| 日付 | `start_et` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1134 | 残す（2026-10-23） |
+| 恐怖の局面（F&G | `state` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/materials/{date_et}.json` | 1447・1447・1450・1450 | 残す（2026-10-23） |
+| 最新値 | `status` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/breadth_data.json`<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json` | 719・1119・1126・1150 | 残す（2026-10-23） |
+| 判定の基準を変更 | `step_rules` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 936 | 残す（2026-10-23） |
+| — | `sub_scores` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 855 | 残す（2026-10-23） |
+| AIの見解 | `summary` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 811・821・821・822 | 残す（2026-10-23） |
+| 値 | `symbol` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/breadth_data.json`<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json` | 1076 | 残す（2026-10-23） |
+| — | `tags` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1166 | 残す（2026-10-23） |
+| 銘柄 | `tail` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1087 | 残す（2026-10-23） |
+| — | `take_profit_checklist` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1195 | 残す（2026-10-23） |
+| 銘柄 | `tanuki_score` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1087・1087 | 残す（2026-10-23） |
+| VIX指数 | `tech_pulse` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 701・947・997・1041 | 残す（2026-10-23） |
+| 限月乗り換え日 | `text` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 735・740・748・749 | 残す（2026-10-23） |
+| 銘柄 | `ticker` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1087・1087・1373・1384 | 残す（2026-10-23） |
+| 該当なし | `time_et` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1133・1133 | 残す（2026-10-23） |
+| 該当なし | `time_jst` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1133・1133 | 残す（2026-10-23） |
+| f+(v.failed_reasons?.[f]==='stale'?'（更新停 | `title` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1097・1097・1133 | 残す（2026-10-23） |
+| f+(v.failed_reasons?.[f]==='stale'?'（更新停 | `title_ja` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1097・1097・1108 | 残す（2026-10-23） |
+| 同限月 | `to` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/breadth_data.json`<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json` | 736 | 残す（2026-10-23） |
+| 象限の基準: 。 | `trail` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1057・1057・1057 | 残す（2026-10-23） |
+| 買いポイント: | `trigger_held` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1287 | 残す（2026-10-23） |
+| 取得できず: ${escHtml(dq.unavailable.join( | `unavailable` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1151・1151 | 残す（2026-10-23） |
+| 件数不足 | `up_pct` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1022 | 残す（2026-10-23） |
+| VIX指数 | `value` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 643・643・712・712 | 残す（2026-10-23） |
+| S&P500の出来高÷前営業日の出来高と、前日比 | `vol_ratio` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 863 | 残す（2026-10-23） |
+| — | `vxn_latest` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 982 | 残す（2026-10-23） |
+| （計算日: —） | `watch_list` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1084 | 残す（2026-10-23） |
+| 不明 | `weather` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 653・653・1142・1144 | 残す（2026-10-23） |
+| スコア構成指標 | `weight` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 866・866 | 残す（2026-10-23） |
+| 以降の直近20営業日）`:""} | `window_start` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1043・1043 | 残す（2026-10-23） |
+| — | `x` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 932・932・1060 | 残す（2026-10-23） |
+| 件数不足 | `z` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 1022 | 残す（2026-10-23） |
+
+### `docs/market-monitor/market-pulse/postmortem.html`（68項目）
+
+| 項目（画面の言葉、推定） | 元のキー | 書き手 | 行 | 投資判断に使っているか（残す／消す） |
+|---|---|---|---|---|
+| セクター | `C` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/materials/{date_et}.json` | 87・90 | 残す（2026-10-23） |
+| この時間帯の経済指標・FRBの予定・寄与上位の決算は無い。 | `E` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/materials/{date_et}.json` | 96・98 | 残す（2026-10-23） |
+| 見出しは無い。 | `H` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/materials/{date_et}.json` | 105・106・108 | 残す（2026-10-23） |
+| 指数・項目 | `M` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/materials/{date_et}.json` | 75 | 残す（2026-10-23） |
+| 資産 | `X` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/materials/{date_et}.json` | 80 | 残す（2026-10-23） |
+| — | `all` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 155 | 残す（2026-10-23） |
+| 確からしさ | `confidence` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 113 | 残す（2026-10-23） |
+| 高→中: | `confidence_lowered` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 118・118 | 残す（2026-10-23） |
+| 銘柄 | `contribution_check` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 91 | 残す（2026-10-23） |
+| セクター | `contribution_pt` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 87・90 | 残す（2026-10-23） |
+| 合わない点: | `counter` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 117 | 残す（2026-10-23） |
+| の引け。当日の終値からの変化） | `date` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/breadth_data.json`<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json` | 143 | 残す（2026-10-23） |
+| この時間帯の経済指標・FRBの予定・寄与上位の決算は無い。 | `date_et` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 98・156・157・158 | 残す（2026-10-23） |
+| （暫定） | `day_change` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 81 | 残す（2026-10-23） |
+| ・NASDAQ | `days` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 170・171・173・173 | 残す（2026-10-23） |
+| 条件を満たさず捨てた仮説 | `dropped` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 128・128・128 | 残す（2026-10-23） |
+| 捨てた理由: | `dropped_reason` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 119・119 | 残す（2026-10-23） |
+| 決算 | `eps_actual` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/breadth_data.json`<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json` | 99 | 残す（2026-10-23） |
+| 決算 | `eps_estimate` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/breadth_data.json`<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json` | 99 | 残す（2026-10-23） |
+| セクター（ETF） | `etf` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 148 | 残す（2026-10-23） |
+| 根拠（材料の中身） | `evidence` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 116・116 | 残す（2026-10-23） |
+| その後（T+1・T+5） | `follow` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 141 | 残す（2026-10-23） |
+| — | `has_hypotheses` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 157 | 残す（2026-10-23） |
+| 銘柄 | `holdings` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 133・135・135 | 残す（2026-10-23） |
+| 保有の一覧は | `holdings_listed_on` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 134 | 残す（2026-10-23） |
+| この日の仮説は作っていない。 | `hypotheses` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 127 | 残す（2026-10-23） |
+| 根拠（材料の中身） | `id` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 116 | 残す（2026-10-23） |
+| 合わない点: | `ids` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 117 | 残す（2026-10-23） |
+| 指数・項目 | `index` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 75 | 残す（2026-10-23） |
+| 寄与の合計 | `index_pct` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 92 | 残す（2026-10-23） |
+| 指数・金利 | `indexes` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 146 | 残す（2026-10-23） |
+| この日の仮説は作っていない。 | `insufficient` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 126 | 残す（2026-10-23） |
+| （暫定） | `intraday` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 81 | 残す（2026-10-23） |
+| 指数・項目 | `item` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 75 | 残す（2026-10-23） |
+| セクター | `kind` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/breadth_data.json`<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json` | 87・90・99・100 | 残す（2026-10-23） |
+| 材料の欠け | `material` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 162 | 残す（2026-10-23） |
+| 日足が無い: | `missing` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 135・135・162・162 | 残す（2026-10-23） |
+| （暫定） | `name` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 81・146・148 | 残す（2026-10-23） |
+| ）・NASDAQ | `ndq` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/materials/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/postmortem/index.json` | 161・161・171 | 残す（2026-10-23） |
+| — | `ok` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/materials/{date_et}.json` | 70 | 残す（2026-10-23） |
+| （暫定） | `overnight` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 81 | 残す（2026-10-23） |
+| 指数・項目 | `pct` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 75・90・133・146 | 残す（2026-10-23） |
+| 合わない点: | `point` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 117 | 残す（2026-10-23） |
+| （暫定） | `provisional` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 81 | 残す（2026-10-23） |
+| この日の仮説は作っていない。 | `reason` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/breadth_data.json`<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json` | 126・126・162 | 残す（2026-10-23） |
+| 指数・金利 | `retrace_pct` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 146・146 | 残す（2026-10-23） |
+| 銘柄 | `rows` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 133 | 残す（2026-10-23） |
+| セクター | `sector` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/breadth_data.json`<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json` | 87・90 | 残す（2026-10-23） |
+| セクター（ETF） | `sectors` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 148 | 残す（2026-10-23） |
+| 指数・項目 | `share_pct` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 75・75 | 残す（2026-10-23） |
+| 寄与の合計 | `shares_as_of` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 92 | 残す（2026-10-23） |
+| ）・NASDAQ | `sigma` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 161・161 | 残す（2026-10-23） |
+| 前の取引日の引けから当日の引けまで | `source` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/breadth_data.json`<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json` | 108 | 残す（2026-10-23） |
+| ）・NASDAQ | `spx` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/materials/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/postmortem/index.json` | 161・161・171 | 残す（2026-10-23） |
+| — | `status` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/breadth_data.json`<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json` | 70 | 残す（2026-10-23） |
+| 寄与の合計 | `sum_pt` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 92 | 残す（2026-10-23） |
+| 時刻が合わない: | `summary` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 115 | 残す（2026-10-23） |
+| 決算 | `surprise_pct` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 99 | 残す（2026-10-23） |
+| 根拠（材料の中身） | `text` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 66・116 | 残す（2026-10-23） |
+| 銘柄 | `ticker` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 90・133 | 残す（2026-10-23） |
+| 指数・項目 | `time_et` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 75・98・108 | 残す（2026-10-23） |
+| 時刻が合わない: | `time_mismatch` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 114・114 | 残す（2026-10-23） |
+| 決算 | `title` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 99・108 | 残す（2026-10-23） |
+| 米10年債利回り | `tnx_bp` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 147 | 残す（2026-10-23） |
+| ・NASDAQ | `trigger` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 160・171・171 | 残す（2026-10-23） |
+| 資産 | `unit` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 80・80 | 残す（2026-10-23） |
+| ・NASDAQ | `value` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 171・174・175 | 残す（2026-10-23） |
+| 銘柄 | `weight_pct` | この段階の書き手あり<br>`docs/market-monitor/market-pulse/data/headlines/{date_et}.json`<br>`docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json` | 90 | 残す（2026-10-23） |
 
 ## 画面の区画
 
@@ -457,12 +545,19 @@ HTMLの`<!-- 見出し -->`の行で区切った区画ごとに、画面が読�
 
 | 区画 | 元のキー（書き手の有無） | 投資判断に使っているか |
 |---|---|---|
-| （ページの先頭） | `as_of`（この段階の書き手あり）<br>`change`（この段階の書き手あり）<br>`change_bp`（この段階の書き手あり）<br>`change_percent`（この段階の書き手あり）<br>`checked_at`（この段階の書き手あり）<br>`contract_roll`（この段階の書き手あり）<br>`credit`（この段階の書き手あり）<br>`data_freshness`（この段階の書き手あり）<br>`data_quality`（この段階の書き手あり）<br>`date`（この段階の書き手あり）<br>`deep`（ほかの書き手あり）<br>`entries`（この段階の書き手あり）<br>`error`（この段階の書き手あり）<br>`expected`（この段階の書き手あり）<br>`expected_close_date`（この段階の書き手あり）<br>`expected_provisional_elements`（この段階の書き手あり）<br>`failed`（この段階の書き手あり）<br>`failed_reasons`（この段階の書き手あり）<br>`fetched_at`（この段階の書き手あり）<br>`fg`（ほかの書き手あり）<br>`freshness`（この段階の書き手あり）<br>`gold`（この段階の書き手あり）<br>`haiku`（この段階の書き手あり）<br>`headlines`（この段階の書き手あり）<br>`holidays`（この段階の書き手あり）<br>`indicators`（この段階の書き手あり）<br>`is_fallback`（この段階の書き手あり）<br>`items`（この段階の書き手あり）<br>`judgment`（この段階の書き手あり）<br>`key`（この段階の書き手あり）<br>`keys`（この段階の書き手あり）<br>`m7_pct`（この段階の書き手あり）<br>`market`（この段階の書き手あり）<br>`method`（この段階の書き手あり）<br>`name`（この段階の書き手あり）<br>`ndq`（この段階の書き手あり）<br>`ok`（この段階の書き手あり）<br>`old`（この段階の書き手あり）<br>`old_elements`（この段階の書き手あり）<br>`on`（ほかの書き手あり）<br>`provisional`（この段階の書き手あり）<br>`provisional_elements`（この段階の書き手あり）<br>`provisional_kind`（この段階の書き手あり）<br>`published_utc`（この段階の書き手あり）<br>`publisher`（この段階の書き手あり）<br>`relevance`（この段階の書き手あり）<br>`risk_off_score`（この段階の書き手あり）<br>`roll_suspect`（この段階の書き手あり）<br>`semis_m7`（この段階の書き手あり）<br>`sentiment`（この段階の書き手あり）<br>`shallow`（ほかの書き手あり）<br>`short`（この段階の書き手あり）<br>`since`（ほかの書き手あり）<br>`source`（この段階の書き手あり）<br>`sox_pct`（この段階の書き手あり）<br>`sox_value`（この段階の書き手あり）<br>`stage_conclusions`（この段階の書き手あり）<br>`state`（この段階の書き手あり）<br>`status`（この段階の書き手あり）<br>`summary`（この段階の書き手あり）<br>`tags`（この段階の書き手あり）<br>`text`（この段階の書き手あり）<br>`title_ja`（この段階の書き手あり）<br>`to`（この段階の書き手あり）<br>`unavailable`（この段階の書き手あり）<br>`value`（この段階の書き手あり） |  |
+| （ページの先頭） | `as_of`（この段階の書き手あり）<br>`banner`（この段階の書き手あり）<br>`change`（この段階の書き手あり）<br>`change_bp`（この段階の書き手あり）<br>`change_percent`（この段階の書き手あり）<br>`checked_at`（この段階の書き手あり）<br>`contract_roll`（この段階の書き手あり）<br>`credit`（この段階の書き手あり）<br>`data_freshness`（この段階の書き手あり）<br>`data_quality`（この段階の書き手あり）<br>`date`（この段階の書き手あり）<br>`date_et`（この段階の書き手あり）<br>`deep`（ほかの書き手あり）<br>`entries`（この段階の書き手あり）<br>`error`（この段階の書き手あり）<br>`expected`（この段階の書き手あり）<br>`expected_close_date`（この段階の書き手あり）<br>`expected_provisional_elements`（この段階の書き手あり）<br>`failed`（この段階の書き手あり）<br>`failed_reasons`（この段階の書き手あり）<br>`fetched_at`（この段階の書き手あり）<br>`fg`（ほかの書き手あり）<br>`freshness`（この段階の書き手あり）<br>`gold`（この段階の書き手あり）<br>`haiku`（この段階の書き手あり）<br>`headlines`（この段階の書き手あり）<br>`holidays`（この段階の書き手あり）<br>`indicators`（この段階の書き手あり）<br>`is_fallback`（この段階の書き手あり）<br>`items`（この段階の書き手あり）<br>`judgment`（この段階の書き手あり）<br>`key`（この段階の書き手あり）<br>`keys`（この段階の書き手あり）<br>`m7_pct`（この段階の書き手あり）<br>`market`（この段階の書き手あり）<br>`method`（この段階の書き手あり）<br>`name`（この段階の書き手あり）<br>`ndq`（この段階の書き手あり）<br>`ok`（この段階の書き手あり）<br>`old`（この段階の書き手あり）<br>`old_elements`（この段階の書き手あり）<br>`on`（ほかの書き手あり）<br>`provisional`（この段階の書き手あり）<br>`provisional_elements`（この段階の書き手あり）<br>`provisional_kind`（この段階の書き手あり）<br>`published_utc`（この段階の書き手あり）<br>`publisher`（この段階の書き手あり）<br>`relevance`（この段階の書き手あり）<br>`risk_off_score`（この段階の書き手あり）<br>`roll_suspect`（この段階の書き手あり）<br>`semis_m7`（この段階の書き手あり）<br>`sentiment`（この段階の書き手あり）<br>`shallow`（ほかの書き手あり）<br>`short`（この段階の書き手あり）<br>`since`（ほかの書き手あり）<br>`source`（この段階の書き手あり）<br>`sox_pct`（この段階の書き手あり）<br>`sox_value`（この段階の書き手あり）<br>`stage_conclusions`（この段階の書き手あり）<br>`state`（この段階の書き手あり）<br>`status`（この段階の書き手あり）<br>`summary`（この段階の書き手あり）<br>`tags`（この段階の書き手あり）<br>`text`（この段階の書き手あり）<br>`title_ja`（この段階の書き手あり）<br>`to`（この段階の書き手あり）<br>`unavailable`（この段階の書き手あり）<br>`value`（この段階の書き手あり） |  |
 | ① メーター | `score`（この段階の書き手あり）<br>`sentiment`（この段階の書き手あり） |  |
 | ① メーター2つ横並び | `components`（この段階の書き手あり）<br>`fear_greed`（この段階の書き手あり）<br>`qqq_vs_spy_20d`（この段階の書き手あり）<br>`rating`（この段階の書き手あり）<br>`score`（この段階の書き手あり）<br>`tech_pulse`（この段階の書き手あり）<br>`vxn_latest`（この段階の書き手あり） |  |
 | ② 関連指標バー | `ad_ratio_5d`（この段階の書き手あり）<br>`advances`（この段階の書き手あり）<br>`breadth`（この段階の書き手あり）<br>`chg_pct`（この段階の書き手あり）<br>`contango`（この段階の書き手あり）<br>`declines`（この段階の書き手あり）<br>`desc`（この段階の書き手あり）<br>`detail`（この段階の書き手あり）<br>`entries`（この段階の書き手あり）<br>`indicators`（この段階の書き手あり）<br>`mcclellan_oscillator`（この段階の書き手あり）<br>`new_highs_52w`（この段階の書き手あり）<br>`new_lows_52w`（この段階の書き手あり）<br>`nh_nl_diff`（この段階の書き手あり）<br>`pct_above_200ma`（この段階の書き手あり）<br>`pct_above_50ma`（この段階の書き手あり）<br>`raw`（この段階の書き手あり）<br>`rsp_spy_divergence_20d_avg`（この段階の書き手あり）<br>`score`（この段階の書き手あり）<br>`sentiment`（この段階の書き手あり）<br>`sub_scores`（この段階の書き手あり）<br>`value`（この段階の書き手あり）<br>`vol_ratio`（この段階の書き手あり）<br>`weight`（この段階の書き手あり） |  |
 | ③ 折れ線グラフ | `above`（この段階の書き手あり）<br>`active`（この段階の書き手あり）<br>`ad_line`（この段階の書き手あり）<br>`ad_ratio_5d`（この段階の書き手あり）<br>`as_of`（この段階の書き手あり）<br>`asset_flow`（この段階の書き手あり）<br>`bar_time_utc`（この段階の書き手あり）<br>`base_up_pct`（この段階の書き手あり）<br>`basis`（この段階の書き手あり）<br>`benchmark`（この段階の書き手あり）<br>`breadth`（この段階の書き手あり）<br>`buy_checklist`（この段階の書き手あり）<br>`calculated`（この段階の書き手あり）<br>`calendar`（この段階の書き手あり）<br>`change_5d_pct`（この段階の書き手あり）<br>`change_pct`（この段階の書き手あり）<br>`change_percent`（この段階の書き手あり）<br>`commodity_fx`（この段階の書き手あり）<br>`components`（この段階の書き手あり）<br>`contract`（この段階の書き手あり）<br>`credit`（この段階の書き手あり）<br>`current`（この段階の書き手あり）<br>`data_quality`（この段階の書き手あり）<br>`date`（この段階の書き手あり）<br>`date_et`（この段階の書き手あり）<br>`date_local`（この段階の書き手あり）<br>`days`（この段階の書き手あり）<br>`desc`（この段階の書き手あり）<br>`detail`（この段階の書き手あり）<br>`diff_percent`（この段階の書き手あり）<br>`diff_pt`（この段階の書き手あり）<br>`divergence`（この段階の書き手あり）<br>`end_et`（この段階の書き手あり）<br>`entries`（この段階の書き手あり）<br>`events`（この段階の書き手あり）<br>`excluded`（この段階の書き手あり）<br>`expected`（この段階の書き手あり）<br>`expected_close_date`（この段階の書き手あり）<br>`failed`（この段階の書き手あり）<br>`failed_reasons`（この段階の書き手あり）<br>`fear_greed`（この段階の書き手あり）<br>`fetched_at`（この段階の書き手あり）<br>`fg_score`（この段階の書き手あり）<br>`flowing`（この段階の書き手あり）<br>`freshness`（この段階の書き手あり）<br>`futures`（この段階の書き手あり）<br>`guide`（この段階の書き手あり）<br>`haiku`（この段階の書き手あり）<br>`headline_signal`（この段階の書き手あり）<br>`held`（この段階の書き手あり）<br>`history_from`（この段階の書き手あり）<br>`horizon`（この段階の書き手あり）<br>`hype_phase`（この段階の書き手あり）<br>`index`（この段階の書き手あり）<br>`indicators`（この段階の書き手あり）<br>`is_contracting`（この段階の書き手あり）<br>`is_fallback`（この段階の書き手あり）<br>`items`（この段階の書き手あり）<br>`judgment`（この段階の書き手あり）<br>`key`（この段階の書き手あり）<br>`keys`（この段階の書き手あり）<br>`kind`（この段階の書き手あり）<br>`label`（この段階の書き手あり）<br>`line`（この段階の書き手あり）<br>`m7_members`（この段階の書き手あり）<br>`m7_missing`（この段階の書き手あり）<br>`m7_pct`（この段階の書き手あり）<br>`m7_vs_sp500_pt`（この段階の書き手あり）<br>`max_90d`（この段階の書き手あり）<br>`mcclellan_oscillator`（この段階の書き手あり）<br>`mean_pct`（この段階の書き手あり）<br>`momentum`（この段階の書き手あり）<br>`n`（この段階の書き手あり）<br>`n_indep`（この段階の書き手あり）<br>`name`（この段階の書き手あり）<br>`nh_nl_diff`（この段階の書き手あり）<br>`old`（この段階の書き手あり）<br>`old_elements`（この段階の書き手あり）<br>`old_stages`（この段階の書き手あり）<br>`outcomes`（この段階の書き手あり）<br>`p10_pct`（この段階の書き手あり）<br>`passed`（この段階の書き手あり）<br>`point`（この段階の書き手あり）<br>`provisional_kind`（この段階の書き手あり）<br>`quadrant`（この段階の書き手あり）<br>`ratio`（この段階の書き手あり）<br>`reason`（この段階の書き手あり）<br>`region`（この段階の書き手あり）<br>`risk_off_score`（この段階の書き手あり）<br>`rows`（この段階の書き手あり）<br>`rule`（この段階の書き手あり）<br>`rule_text`（この段階の書き手あり）<br>`score`（この段階の書き手あり）<br>`sector_benchmark`（この段階の書き手あり）<br>`sector_etf`（この段階の書き手あり）<br>`sector_name`（この段階の書き手あり）<br>`sector_rotation`（この段階の書き手あり）<br>`sectors`（この段階の書き手あり）<br>`semis_m7`（この段階の書き手あり）<br>`sentiment`（この段階の書き手あり）<br>`signal`（この段階の書き手あり）<br>`signals`（この段階の書き手あり）<br>`slope_up`（この段階の書き手あり）<br>`sox_pct`（この段階の書き手あり）<br>`sox_vs_sp500_pt`（この段階の書き手あり）<br>`sp500_pct`（この段階の書き手あり）<br>`stage_conclusions`（この段階の書き手あり）<br>`start_et`（この段階の書き手あり）<br>`status`（この段階の書き手あり）<br>`step_rules`（この段階の書き手あり）<br>`summary`（この段階の書き手あり）<br>`symbol`（この段階の書き手あり）<br>`tail`（この段階の書き手あり）<br>`take_profit_checklist`（この段階の書き手あり）<br>`tanuki_score`（この段階の書き手あり）<br>`tech_pulse`（この段階の書き手あり）<br>`ticker`（この段階の書き手あり）<br>`time_et`（この段階の書き手あり）<br>`time_jst`（この段階の書き手あり）<br>`title`（この段階の書き手あり）<br>`trail`（この段階の書き手あり）<br>`trigger_held`（この段階の書き手あり）<br>`up_pct`（この段階の書き手あり）<br>`value`（この段階の書き手あり）<br>`watch_list`（この段階の書き手あり）<br>`weather`（この段階の書き手あり）<br>`window_start`（この段階の書き手あり）<br>`x`（この段階の書き手あり）<br>`z`（この段階の書き手あり） |  |
 | （区画を決められない） | `add`（この段階の書き手あり）<br>`fetched_at`（この段階の書き手あり）<br>`items`（この段階の書き手あり）<br>`link`（この段階の書き手あり）<br>`provisional`（この段階の書き手あり）<br>`provisional_kind`（この段階の書き手あり）<br>`published_utc`（この段階の書き手あり）<br>`title`（この段階の書き手あり）<br>`title_ja`（この段階の書き手あり） |  |
+
+### `docs/market-monitor/market-pulse/postmortem.html`
+
+| 区画 | 元のキー（書き手の有無） | 投資判断に使っているか |
+|---|---|---|
+| （ページの先頭） | `C`（この段階の書き手あり）<br>`E`（この段階の書き手あり）<br>`H`（この段階の書き手あり）<br>`M`（この段階の書き手あり）<br>`X`（この段階の書き手あり）<br>`all`（この段階の書き手あり）<br>`contribution_check`（この段階の書き手あり）<br>`contribution_pt`（この段階の書き手あり）<br>`date`（この段階の書き手あり）<br>`date_et`（この段階の書き手あり）<br>`day_change`（この段階の書き手あり）<br>`days`（この段階の書き手あり）<br>`dropped`（この段階の書き手あり）<br>`eps_actual`（この段階の書き手あり）<br>`eps_estimate`（この段階の書き手あり）<br>`etf`（この段階の書き手あり）<br>`follow`（この段階の書き手あり）<br>`has_hypotheses`（この段階の書き手あり）<br>`holdings`（この段階の書き手あり）<br>`holdings_listed_on`（この段階の書き手あり）<br>`hypotheses`（この段階の書き手あり）<br>`index`（この段階の書き手あり）<br>`index_pct`（この段階の書き手あり）<br>`indexes`（この段階の書き手あり）<br>`insufficient`（この段階の書き手あり）<br>`intraday`（この段階の書き手あり）<br>`item`（この段階の書き手あり）<br>`kind`（この段階の書き手あり）<br>`material`（この段階の書き手あり）<br>`missing`（この段階の書き手あり）<br>`name`（この段階の書き手あり）<br>`ndq`（この段階の書き手あり）<br>`ok`（この段階の書き手あり）<br>`overnight`（この段階の書き手あり）<br>`pct`（この段階の書き手あり）<br>`provisional`（この段階の書き手あり）<br>`reason`（この段階の書き手あり）<br>`retrace_pct`（この段階の書き手あり）<br>`rows`（この段階の書き手あり）<br>`sector`（この段階の書き手あり）<br>`sectors`（この段階の書き手あり）<br>`share_pct`（この段階の書き手あり）<br>`shares_as_of`（この段階の書き手あり）<br>`sigma`（この段階の書き手あり）<br>`source`（この段階の書き手あり）<br>`spx`（この段階の書き手あり）<br>`status`（この段階の書き手あり）<br>`sum_pt`（この段階の書き手あり）<br>`surprise_pct`（この段階の書き手あり）<br>`ticker`（この段階の書き手あり）<br>`time_et`（この段階の書き手あり）<br>`title`（この段階の書き手あり）<br>`tnx_bp`（この段階の書き手あり）<br>`trigger`（この段階の書き手あり）<br>`unit`（この段階の書き手あり）<br>`value`（この段階の書き手あり）<br>`weight_pct`（この段階の書き手あり） |  |
+| （区画を決められない） | `confidence`（この段階の書き手あり）<br>`confidence_lowered`（この段階の書き手あり）<br>`counter`（この段階の書き手あり）<br>`dropped_reason`（この段階の書き手あり）<br>`evidence`（この段階の書き手あり）<br>`id`（この段階の書き手あり）<br>`ids`（この段階の書き手あり）<br>`point`（この段階の書き手あり）<br>`summary`（この段階の書き手あり）<br>`text`（この段階の書き手あり）<br>`time_mismatch`（この段階の書き手あり） |  |
 
 ## FINDINGS 2026-10-15 の読み手0件の6種（F3）
 
@@ -490,12 +585,12 @@ HTMLの`<!-- 見出し -->`の行で区切った区画ごとに、画面が読�
 
 候補: 段階のフォルダの.pyのうち、ワークフロー・ほかのコード・同じフォルダのどれからも呼ばれないもの（名前を挙げた候補は無い）
 
-候補は0件。見たファイル（13ファイル・5,211行）はどれも、ワークフロー・ほかのコード・同じフォルダのどれかから呼ばれる:
+候補は0件。見たファイル（14ファイル・5,381行）はどれも、ワークフロー・ほかのコード・同じフォルダのどれかから呼ばれる:
 
 | ファイル | 行数 | ワークフロー | ほかのコード | 同じフォルダ | テスト |
 |---|---|---|---|---|---|
 | `breadth_calculator.py` | 444 | `.github/workflows/Market_Pulse_Update.yml` | — | `src/market/market_pulse/collect_and_send.py` | 2件 |
-| `collect_and_send.py` | 2,074 | `.github/workflows/Market_Pulse_Update.yml` | — | — | 15件 |
+| `collect_and_send.py` | 2,080 | `.github/workflows/Market_Pulse_Update.yml` | — | — | 16件 |
 | `futures_snapshot.py` | 60 | — | — | `src/market/market_pulse/collect_and_send.py` | 2件 |
 | `headlines_fetch.py` | 46 | `.github/workflows/Market_Pulse_Headlines.yml` | — | — | 2件 |
 | `headlines_push.py` | 152 | `.github/workflows/Market_Pulse_Headlines.yml`<br>`.github/workflows/Market_Pulse_Update.yml` | — | — | 2件 |
@@ -503,14 +598,16 @@ HTMLの`<!-- 見出し -->`の行で区切った区画ごとに、画面が読�
 | `intraday_store.py` | 189 | — | — | `src/market/market_pulse/collect_and_send.py` | 1件 |
 | `market_calendar.py` | 227 | — | — | `src/market/market_pulse/collect_and_send.py`<br>`src/market/market_pulse/postmortem_materials.py` | 3件 |
 | `news_headlines.py` | 288 | — | `browser_checks/market_pulse_elements.py` | `src/market/market_pulse/collect_and_send.py`<br>`src/market/market_pulse/headlines_fetch.py` | 2件 |
-| `postmortem_hypotheses.py` | 282 | — | — | `src/market/market_pulse/collect_and_send.py` | 1件 |
-| `postmortem_materials.py` | 428 | — | `common/system_health.py` | `src/market/market_pulse/collect_and_send.py`<br>`src/market/market_pulse/postmortem_hypotheses.py` | 1件 |
-| `sector_rotation.py` | 317 | — | — | `src/market/market_pulse/collect_and_send.py`<br>`src/market/market_pulse/stage_conclusions.py` | 5件 |
+| `postmortem_hypotheses.py` | 282 | — | — | `src/market/market_pulse/collect_and_send.py`<br>`src/market/market_pulse/postmortem_page.py` | 1件 |
+| `postmortem_materials.py` | 428 | — | `common/system_health.py` | `src/market/market_pulse/collect_and_send.py`<br>`src/market/market_pulse/postmortem_hypotheses.py`<br>`src/market/market_pulse/postmortem_page.py` | 1件 |
+| `postmortem_page.py` | 164 | — | — | `src/market/market_pulse/collect_and_send.py` | 1件 |
+| `sector_rotation.py` | 317 | — | — | `src/market/market_pulse/collect_and_send.py`<br>`src/market/market_pulse/postmortem_page.py`<br>`src/market/market_pulse/stage_conclusions.py` | 5件 |
 | `stage_conclusions.py` | 489 | — | — | `src/market/market_pulse/collect_and_send.py` | 5件 |
 
 ## 止める条件の内訳
 
 - `outputs_with_writer_outside_layer`: 0件
 - `unresolved_write_sites`: 0件
-- `python_read_sites_unresolved_in_files_mentioning_sec_data`: 1件
+- `python_read_sites_unresolved_in_files_mentioning_sec_data`: 2件
   - `src/market/market_pulse/postmortem_hypotheses.py:216` _load → `<?>`
+  - `src/market/market_pulse/postmortem_page.py:76` _load → `<?>`

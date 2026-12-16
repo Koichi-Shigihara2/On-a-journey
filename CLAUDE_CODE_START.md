@@ -20,6 +20,8 @@
 - 範囲外の発見は直さず、BACKLOGにも入れず、`FINDINGS.md` に1行で記録する（`CHAT_RULES.md`「発見の溜め方と根治の判断」・事例41）。
   GitHubのscheduleは数時間遅れることがあるため、実行の有無は `gh run list` で先に確かめる
 
+- 画面の撮影は `tmp_screens/`（`.gitignore` 済み）に置き、commit しない（2026-12-16）。
+
 ## 毎朝の確認（作業の最初に。2026-11-29 追加）
 
 - **System Health の最新の結果を読む**: `common/_health_history.json`（`git pull` の後。System Health が毎日書く）の `problems` を読み、**🔴・🆕・3日以上続く ⚠️ を報告する**（`severity`＝2が🔴、`new`＝true が🆕、`streak_days`＞＝3 が続いている問題。`acknowledged` は数えない）。直さずに待つ問題は `config/system_health_acknowledged.json`（[P] は `config/external_change_acknowledged.json`）に理由と期限つきで登録する。仕組みは `common/health_history.py`（台帳に無い ⚠️ が3日続くと🔴に上がる。終了コードは🔴だけ1）。
@@ -31,7 +33,7 @@
 69. **大きく動いた日の事後分析の材料の、夜の回での確認**（`[[MARKETPULSE-MOVE-POSTMORTEM-EPIC-1]]` ③④、2026-12-16 公開）
    - 日時: ①起動しない夜＝次の夜の回（12-17 朝）②発火待ち＝次に S&P500 か NASDAQ が ±2σ 動いた日の夜の回
    - 期限: ①12-18 ②起きた回
-   - 確認の手順: ① `Market_Pulse_Update` のログに「事後分析の材料: {日付}: 起動しない（σ）」が出て、`docs/market-monitor/market-pulse/data/materials/` にファイルが増えていない（`[WARN] 事後分析の材料の作成に失敗` が無い）。② 同じログに「材料を作った（欠け n件・取得 12回以下）」が出て、その日の `materials/{日付}.json` が夜の回の commit に入り、夜の回が success で、次の System Health の [S] が ✅。`missing` の中身も読む。④: ②の同じ回で、ログに `[grok] 事後分析の仮説` が1回だけ出て（見出しも予定・決算も無ければ0回で「材料不足」）、Discord に「大きく動いた日 …｜AI の仮説（参考）…｜根拠 …」が1行届き、`data/hypotheses/{日付}.json` が commit に入る。`[WARN] 事後分析の仮説の作成に失敗` が無い。根拠の欄と仮説の文が食い違わないかを読む。①②④を確かめたら、この手順を履歴へ移す
+   - 確認の手順: ① `Market_Pulse_Update` のログに「事後分析の材料: {日付}: 起動しない（σ）」が出て、`docs/market-monitor/market-pulse/data/materials/` にファイルが増えていない（`[WARN] 事後分析の材料の作成に失敗` が無い）。② 同じログに「材料を作った（欠け n件・取得 12回以下）」が出て、その日の `materials/{日付}.json` が夜の回の commit に入り、夜の回が success で、次の System Health の [S] が ✅。`missing` の中身も読む。④: ②の同じ回で、ログに `[grok] 事後分析の仮説` が1回だけ出て（見出しも予定・決算も無ければ0回で「材料不足」）、Discord に「大きく動いた日 …｜AI の仮説（参考）…｜根拠 …」が1行届き、`data/hypotheses/{日付}.json` が commit に入る。`[WARN] 事後分析の仮説の作成に失敗` が無い。根拠の欄と仮説の文が食い違わないかを読む。⑤（公開後）: 同じ回で `事後分析のページ: 起動日 N日・書いた [...]` が出て `data/postmortem/` が commit に入り、Market Pulse のトップに1行と「詳しく →」が出る。翌取引日の回で T+1、5取引日後の回で T+5 が書き足され、その後はトップの1行が消える。`[WARN] 事後分析のページの作成に失敗` が無い。①②④を確かめたら、この手順を履歴へ移す
 
 68. **理論株価の大きな動きの印と内訳（`iv_move`）の、本物の動きでの発火の確認**（`[[TANUKI-FCF-BASE-SWING-1]]`、2026-12-16 公開）
    - 日時: 発火待ち（理論株価が前回の公開から ±30% 以上動いた回。決算の時期なら数日で来る見込み）
