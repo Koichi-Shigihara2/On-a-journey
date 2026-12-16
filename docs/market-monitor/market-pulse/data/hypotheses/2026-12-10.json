@@ -1,0 +1,130 @@
+{
+ "date_et": "2026-12-10",
+ "called": true,
+ "insufficient": false,
+ "reason": "",
+ "hypotheses": [
+  {
+   "summary": "CPI指標（E1）が08:30に発表され、h-293b46a745fbで年率3.7%と報じられた直後の10:00にS&P500とNASDAQの最大下落（M5、M10）が集中した。",
+   "evidence_ids": [
+    "E1",
+    "h-293b46a745fb",
+    "M5"
+   ],
+   "counter": [
+    {
+     "point": "X1で10年債利回りが日中-3.8bpと低下しており、利上げ警戒との整合が弱い",
+     "ids": [
+      "X1"
+     ]
+    }
+   ],
+   "confidence": "中",
+   "time_mismatch": [
+    "E1"
+   ],
+   "evidence": [
+    {
+     "id": "E1",
+     "text": "消費者物価指数（CPI） 12-10 08:30"
+    },
+    {
+     "id": "h-293b46a745fb",
+     "text": "〈U.S. consumer prices dip in November, but annual rate still 3.7%〉"
+    },
+    {
+     "id": "M5",
+     "text": "S&P500 変化が最大の30分 -0.99%"
+    }
+   ]
+  },
+  {
+   "summary": "前日Fed利上げとh-9c9298f5b19fのhawkish見通し報道が、X2のドル指数+0.97%と連動して株安を助長した可能性。",
+   "evidence_ids": [
+    "h-9c9298f5b19f",
+    "X2"
+   ],
+   "counter": [
+    {
+     "point": "M2/M7のギャップは-0.7%程度で、寄り付き後の日中下落（M3/M8）が75-78%を占める",
+     "ids": [
+      "M2",
+      "M3"
+     ]
+    }
+   ],
+   "confidence": "低",
+   "evidence": [
+    {
+     "id": "h-9c9298f5b19f",
+     "text": "〈National Fuel Gas (NFG): Proposed Tax-Free Spin-Off Aimed at Eliminating Conglomerate Discount〉"
+    },
+    {
+     "id": "X2",
+     "text": "ドル指数 +0.97%"
+    }
+   ]
+  },
+  {
+   "summary": "NVDAなど主要テック銘柄（C1-C3）の下落が指数寄与の大部分を占め、h-6371a295a829のNvidia 10-Q関連報道と一致する。",
+   "evidence_ids": [
+    "C1",
+    "C2",
+    "C3",
+    "h-6371a295a829"
+   ],
+   "counter": [
+    {
+     "point": "AVGOはC10で+0.046ptと上昇しており、セクター全体の説明として不十分",
+     "ids": [
+      "C10",
+      "C11"
+     ]
+    }
+   ],
+   "confidence": "低",
+   "evidence": [
+    {
+     "id": "C1",
+     "text": "NVDA -0.27pt（銘柄の寄与の大きさ 1位）"
+    },
+    {
+     "id": "C2",
+     "text": "AAPL -0.24pt（銘柄の寄与の大きさ 2位）"
+    },
+    {
+     "id": "C3",
+     "text": "MSFT -0.19pt（銘柄の寄与の大きさ 3位）"
+    },
+    {
+     "id": "h-6371a295a829",
+     "text": "〈Nvidia Shares Trade Near Flat as Delayed Quarterly Filing Discloses Potential Export-Control Fines and Financing Risks〉"
+    }
+   ]
+  }
+ ],
+ "dropped": [],
+ "note": "AI の仮説（参考）。判定・スコア・理論株価に使わない",
+ "model": "grok-4.3",
+ "prompt_version": "2026-12-16.2",
+ "usage": {
+  "prompt_tokens": 10532,
+  "completion_tokens": 413,
+  "total_tokens": 11439,
+  "prompt_tokens_details": {
+   "text_tokens": 10532,
+   "audio_tokens": 0,
+   "image_tokens": 0,
+   "cached_tokens": 128
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 494,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  },
+  "num_sources_used": 0,
+  "cost_in_usd_ticks": 152981000
+ },
+ "model_insufficient": false
+}

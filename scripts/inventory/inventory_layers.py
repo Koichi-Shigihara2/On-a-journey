@@ -905,6 +905,11 @@ _MARKET_PULSE.update(
             "大きく動いた日（S&P500かNASDAQが±2σ）の事後分析の材料 M・X・C・E・H（各項目にID、欠けは missing）。書き手は postmortem_materials.py の write"
             "（夜の Market Pulse の回が起動した日だけ。過去の日は --date）。読み手は System Health の [S]（起動した日のファイルが無ければ⚠️）。"
             "⑤の画面と④のGrokはこれから（[[MARKETPULSE-MOVE-POSTMORTEM-EPIC-1]] ③）",
+        "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json":
+            "大きく動いた日の原因の仮説（**AIの出力（Grok）**、参考表示。判定に使わない）。書き手は postmortem_hypotheses.py の write（夜の Market Pulse の回が"
+            "材料を作った日に1回だけ。過去の日は --date）。読み手は同じファイルの run_nightly（保存した内容から Discord の1行を作る）。⑤の画面はこれから"
+            "（[[MARKETPULSE-MOVE-POSTMORTEM-EPIC-1]] ④）",
+        "Discord（DISCORD_WEB_HOOK）": "大きく動いた日の指数の動き・σ・1番目の仮説と確からしさの1行（postmortem_hypotheses.py）",
         "${RUNNER_TEMP}/headlines_pending.json":
             "その回の見出しの積み足しの入力（items・訳と判定・取得の時刻・回・配信元の結果）。GitHub Actions の一時のフォルダに置き、同じ job の"
             "headlines_push.py が push の衝突のときに見出しのファイルをリモートの版に戻してから積み足し直すのに読む（commit しない。手元では書かない）",

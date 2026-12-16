@@ -1,0 +1,132 @@
+{
+ "date_et": "2026-10-30",
+ "called": true,
+ "insufficient": false,
+ "reason": "",
+ "hypotheses": [
+  {
+   "summary": "INTCの決算でガイダンスが弱く株価が21-28%急落したことが寄与度最大の要因。ギャップダウンの大部分を占め、10:00前後の最大変化時間帯とも一致する。",
+   "evidence_ids": [
+    "E1",
+    "h-ec4174ea8b64",
+    "h-8bfe49614773",
+    "C2",
+    "M2",
+    "M7",
+    "M5"
+   ],
+   "counter": [
+    {
+     "point": "AMZN決算も同時刻にあり混合反応だった点",
+     "ids": [
+      "E2",
+      "h-775d5e44f1c1",
+      "h-d39324bb070f"
+     ]
+    }
+   ],
+   "confidence": "高",
+   "evidence": [
+    {
+     "id": "E1",
+     "text": "INTC 決算発表 10-29 16:00（予想との差 +30.3%）"
+    },
+    {
+     "id": "h-ec4174ea8b64",
+     "text": "〈Intel stock plunges 21% as chipmaker blames PC slowdown for weak guidance〉"
+    },
+    {
+     "id": "h-8bfe49614773",
+     "text": "〈Intel plunges on a major guidance miss. What went wrong — and how to proceed〉"
+    },
+    {
+     "id": "C2",
+     "text": "INTC -0.20pt（銘柄の寄与の大きさ 2位）"
+    },
+    {
+     "id": "M2",
+     "text": "S&P500 ギャップ -1.16%"
+    },
+    {
+     "id": "M7",
+     "text": "NASDAQ ギャップ -2.22%"
+    },
+    {
+     "id": "M5",
+     "text": "S&P500 変化が最大の30分 -0.40%"
+    }
+   ]
+  },
+  {
+   "summary": "テックセクター全体の売りが指数下落の主因で、NVDA・AMD・AVGOなどが寄与。VIX急騰と金先物下落もリスクオフを示唆。",
+   "evidence_ids": [
+    "C11",
+    "C1",
+    "C3",
+    "C4",
+    "X6",
+    "X4"
+   ],
+   "counter": [
+    {
+     "point": "日中の変化はギャップに比べて小さく、10:00以降の追加下落は限定的",
+     "ids": [
+      "M3",
+      "M8"
+     ]
+    }
+   ],
+   "confidence": "中",
+   "evidence": [
+    {
+     "id": "C11",
+     "text": "Technologyセクター -1.61pt"
+    },
+    {
+     "id": "C1",
+     "text": "NVDA -0.32pt（銘柄の寄与の大きさ 1位）"
+    },
+    {
+     "id": "C3",
+     "text": "AMD -0.15pt（銘柄の寄与の大きさ 3位）"
+    },
+    {
+     "id": "C4",
+     "text": "AVGO -0.13pt（銘柄の寄与の大きさ 4位）"
+    },
+    {
+     "id": "X6",
+     "text": "VIX +13.33%"
+    },
+    {
+     "id": "X4",
+     "text": "金 -3.29%"
+    }
+   ]
+  }
+ ],
+ "dropped": [],
+ "note": "AI の仮説（参考）。判定・スコア・理論株価に使わない",
+ "model": "grok-4.3",
+ "prompt_version": "2026-12-16.2",
+ "usage": {
+  "prompt_tokens": 3453,
+  "completion_tokens": 261,
+  "total_tokens": 4196,
+  "prompt_tokens_details": {
+   "text_tokens": 3453,
+   "audio_tokens": 0,
+   "image_tokens": 0,
+   "cached_tokens": 128
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 482,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  },
+  "num_sources_used": 0,
+  "cost_in_usd_ticks": 60393500
+ },
+ "model_insufficient": false
+}

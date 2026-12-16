@@ -3,6 +3,8 @@
 設計書 MARKET_PULSE_REDESIGN.md 4章の推奨のとおり、米国のRSS（配信元は SOURCES。2026-11-01 に3本へ）から、
 見出し・時刻・出典のリンクだけを取る（本文・要約は使わない）。ニュースはAIの入力に入れない（確定した事実のJSONだけの方針）。
 取得に失敗した配信元は推測で埋めず、failedに記録する（data_qualityと画面の「取得できず」に使う）。
+例外は1つ（2026-12-16）: 大きく動いた日の事後分析の仮説（postmortem_hypotheses.py、[[MARKETPULSE-MOVE-POSTMORTEM-EPIC-1]] ④）には、
+見出しの題名・時刻・配信元を渡す（本文・訳・関係の判定は渡さない）。出力は参考表示だけで、判定・スコア・理論株価に使わない。
 
 2026-10-09（[[MARKETPULSE-HEADLINES-NHK-STALE-1]]・[[MARKETPULSE-HEADLINES-JA-1]]）:
 - NHK 経済を外した（旧URLが2026-08-08の内容を200 OKで返し続け、2か月前の見出しがstatus=okで並んでいた。日本の配信元は置かない〈チャット側の決定〉）。

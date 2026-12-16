@@ -1646,6 +1646,9 @@ Market Pulse  ← yfinance / CNN F&G / FREDデータ
 　　（postmortem_materials.py。過去の日は --date。追加の取得は Yahoo の決算の日時 最大10回・FRED 1回・FRB 1回。
 　　指標の公表時刻は config/econ_release_times.json）。読み手は System Health の [S]。
 　　[[MARKETPULSE-MOVE-POSTMORTEM-EPIC-1]] ③、2026-12-16）
+　　事後分析の仮説（材料を作った日だけ、AIの参考表示）: docs/market-monitor/market-pulse/data/hypotheses/YYYY-MM-DD.json
+　　（postmortem_hypotheses.py。材料だけを Grok に渡し、見出しも予定・決算も無ければ呼ばない。後処理で根拠の無い仮説を捨て、
+　　時刻と確からしさを直す。1回だけ作り、保存した内容から Discord に1行。[[MARKETPULSE-MOVE-POSTMORTEM-EPIC-1]] ④、2026-12-16）
 　　push: Market_Pulse_Update.yml と Market_Pulse_Headlines.yml は headlines_push.py で commit・push する
 　　（見出しのファイルは merge=ours にせず、pull --rebase が衝突したらリモートの版に戻して、その回の入力
 　　〈${RUNNER_TEMP}/headlines_pending.json〉で積み足し直す。最大3回、だめなら job を失敗に。ほかのファイルは merge=ours のまま）

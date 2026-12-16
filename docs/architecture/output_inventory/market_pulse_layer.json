@@ -339,8 +339,8 @@
     ".github/workflows/Market_Pulse_Headlines.yml",
     ".github/workflows/Market_Pulse_Update.yml"
    ],
-   "files_tracked": 49,
-   "top_keys_sampled_files": 49,
+   "files_tracked": 50,
+   "top_keys_sampled_files": 50,
    "top_keys": [
     {
      "key": "date_et",
@@ -505,6 +505,173 @@
    "reader_count_compute": 0,
    "group": "2件以上",
    "note": "見出しの日ごとの積み足し（記事の時刻の米国東部の日付で1ファイル。題名・時刻・リンク・出典・also_in・title_updates、夜の回の訳・判定と、取得の記録 fetches）。書き手は headlines_store.py の accumulate（6時間ごとの Market_Pulse_Headlines.yml と夜の Market Pulse の回）。読み手は System Health の [N]（fetches の最新が12時間より古ければ⚠️、24時間より古ければ🔴）。大きく動いた日の事後分析の材料H（[[MARKETPULSE-MOVE-POSTMORTEM-EPIC-1]] ③）の入力。merge=ours にしない（push の衝突は headlines_push.py が積み足し直す）",
+   "decision": "残す（2026-10-23）"
+  },
+  {
+   "path": "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
+   "kind": "ファイル",
+   "writers": [
+    {
+     "file": "src/market/market_pulse/postmortem_hypotheses.py",
+     "func": "write",
+     "line": 210
+    }
+   ],
+   "writers_outside_layer": [],
+   "launched_by": [
+    ".github/workflows/Market_Pulse_Update.yml"
+   ],
+   "files_tracked": 3,
+   "top_keys_sampled_files": 3,
+   "top_keys": [
+    {
+     "key": "called",
+     "reader_files": 1
+    },
+    {
+     "key": "date_et",
+     "reader_files": 1
+    },
+    {
+     "key": "dropped",
+     "reader_files": 1
+    },
+    {
+     "key": "hypotheses",
+     "reader_files": 1
+    },
+    {
+     "key": "insufficient",
+     "reader_files": 1
+    },
+    {
+     "key": "model",
+     "reader_files": 1
+    },
+    {
+     "key": "model_insufficient",
+     "reader_files": 0
+    },
+    {
+     "key": "note",
+     "reader_files": 2
+    },
+    {
+     "key": "prompt_version",
+     "reader_files": 0
+    },
+    {
+     "key": "reason",
+     "reader_files": 2
+    },
+    {
+     "key": "usage",
+     "reader_files": 1
+    }
+   ],
+   "readers": [
+    {
+     "file": "src/market/market_pulse/collect_and_send.py",
+     "line": 2051,
+     "func": "<module>",
+     "how": "保存済みファイル",
+     "via": "src/market/market_pulse/postmortem_hypotheses.py::_load",
+     "type": "Python"
+    },
+    {
+     "file": "src/market/market_pulse/postmortem_hypotheses.py",
+     "line": 204,
+     "func": "path_for",
+     "how": "保存済みファイル",
+     "via": "grep",
+     "type": "Python"
+    },
+    {
+     "file": "src/market/market_pulse/postmortem_hypotheses.py",
+     "line": 216,
+     "func": "_load",
+     "how": "保存済みファイル",
+     "via": "AST",
+     "type": "Python"
+    },
+    {
+     "file": "src/market/market_pulse/postmortem_hypotheses.py",
+     "line": 249,
+     "func": "run_nightly",
+     "how": "保存済みファイル",
+     "via": "src/market/market_pulse/postmortem_hypotheses.py::path_for",
+     "type": "Python"
+    },
+    {
+     "file": "src/market/market_pulse/postmortem_hypotheses.py",
+     "line": 251,
+     "func": "run_nightly",
+     "how": "保存済みファイル",
+     "via": "src/market/market_pulse/postmortem_hypotheses.py::_load",
+     "type": "Python"
+    },
+    {
+     "file": "src/market/market_pulse/postmortem_hypotheses.py",
+     "line": 259,
+     "func": "run_nightly",
+     "how": "保存済みファイル",
+     "via": "src/market/market_pulse/postmortem_hypotheses.py::_load",
+     "type": "Python"
+    },
+    {
+     "file": "src/market/market_pulse/postmortem_hypotheses.py",
+     "line": 270,
+     "func": "main",
+     "how": "保存済みファイル",
+     "via": "src/market/market_pulse/postmortem_hypotheses.py::_load",
+     "type": "Python"
+    },
+    {
+     "file": "src/market/market_pulse/postmortem_hypotheses.py",
+     "line": 271,
+     "func": "main",
+     "how": "保存済みファイル",
+     "via": "src/market/market_pulse/postmortem_hypotheses.py::path_for",
+     "type": "Python"
+    },
+    {
+     "file": "src/market/market_pulse/postmortem_hypotheses.py",
+     "line": 275,
+     "func": "main",
+     "how": "保存済みファイル",
+     "via": "src/market/market_pulse/postmortem_hypotheses.py::_load",
+     "type": "Python"
+    },
+    {
+     "file": "src/market/market_pulse/postmortem_hypotheses.py",
+     "line": 282,
+     "func": "<module>",
+     "how": "保存済みファイル",
+     "via": "src/market/market_pulse/postmortem_hypotheses.py::_load",
+     "type": "Python"
+    }
+   ],
+   "readers_compute": [],
+   "producers": [],
+   "screens": [
+    {
+     "page": "docs/market-monitor/market-pulse/index.html",
+     "how": "経由（src/market/market_pulse/collect_and_send.py → docs/market-monitor/market-pulse/data/market_data.json）"
+    },
+    {
+     "page": "docs/value-monitor/tanuki_score/index.html",
+     "how": "経由（src/market/market_pulse/collect_and_send.py → docs/market-monitor/market-pulse/data/latest.json）"
+    }
+   ],
+   "definitions": [],
+   "decision_effect": [
+    "Market Pulse（市況の判定・8段階の結論・天気）"
+   ],
+   "reader_count": 2,
+   "reader_count_test": 0,
+   "reader_count_compute": 0,
+   "group": "2件以上",
+   "note": "大きく動いた日の原因の仮説（**AIの出力（Grok）**、参考表示。判定に使わない）。書き手は postmortem_hypotheses.py の write（夜の Market Pulse の回が材料を作った日に1回だけ。過去の日は --date）。読み手は同じファイルの run_nightly（保存した内容から Discord の1行を作る）。⑤の画面はこれから（[[MARKETPULSE-MOVE-POSTMORTEM-EPIC-1]] ④）",
    "decision": "残す（2026-10-23）"
   },
   {
@@ -2230,23 +2397,23 @@
    "top_keys": [
     {
      "key": "C",
-     "reader_files": 1
+     "reader_files": 2
     },
     {
      "key": "E",
-     "reader_files": 1
+     "reader_files": 2
     },
     {
      "key": "H",
-     "reader_files": 1
+     "reader_files": 2
     },
     {
      "key": "M",
-     "reader_files": 1
+     "reader_files": 2
     },
     {
      "key": "X",
-     "reader_files": 1
+     "reader_files": 2
     },
     {
      "key": "calls",
@@ -2258,25 +2425,57 @@
     },
     {
      "key": "date_et",
-     "reader_files": 1
-    },
-    {
-     "key": "missing",
      "reader_files": 2
     },
     {
+     "key": "missing",
+     "reader_files": 3
+    },
+    {
      "key": "prev_date_et",
-     "reader_files": 1
+     "reader_files": 2
     },
     {
      "key": "trigger",
-     "reader_files": 1
+     "reader_files": 2
     }
    ],
    "readers": [
     {
      "file": "src/market/market_pulse/collect_and_send.py",
      "line": 2045,
+     "func": "<module>",
+     "how": "保存済みファイル",
+     "via": "src/market/market_pulse/postmortem_materials.py::path_for",
+     "type": "Python"
+    },
+    {
+     "file": "src/market/market_pulse/collect_and_send.py",
+     "line": 2051,
+     "func": "<module>",
+     "how": "保存済みファイル",
+     "via": "src/market/market_pulse/postmortem_materials.py::path_for",
+     "type": "Python"
+    },
+    {
+     "file": "src/market/market_pulse/postmortem_hypotheses.py",
+     "line": 246,
+     "func": "run_nightly",
+     "how": "保存済みファイル",
+     "via": "src/market/market_pulse/postmortem_materials.py::path_for",
+     "type": "Python"
+    },
+    {
+     "file": "src/market/market_pulse/postmortem_hypotheses.py",
+     "line": 270,
+     "func": "main",
+     "how": "保存済みファイル",
+     "via": "src/market/market_pulse/postmortem_materials.py::path_for",
+     "type": "Python"
+    },
+    {
+     "file": "src/market/market_pulse/postmortem_hypotheses.py",
+     "line": 282,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "src/market/market_pulse/postmortem_materials.py::path_for",
@@ -2333,7 +2532,7 @@
    "decision_effect": [
     "Market Pulse（市況の判定・8段階の結論・天気）"
    ],
-   "reader_count": 2,
+   "reader_count": 3,
    "reader_count_test": 0,
    "reader_count_compute": 0,
    "group": "2件以上",
@@ -2940,7 +3139,7 @@
    "dir": "src/market/market_pulse",
    "file": "src/market/market_pulse/collect_and_send.py",
    "decision": "残す（2026-10-23）",
-   "lines": 2068,
+   "lines": 2074,
    "workflows": [
     ".github/workflows/Market_Pulse_Update.yml"
    ],
@@ -2951,6 +3150,7 @@
     "tests/test_collect_and_send_market_data_switch.py",
     "tests/test_market_data_comments_history.py",
     "tests/test_market_pulse_headlines_store.py",
+    "tests/test_market_pulse_hypotheses.py",
     "tests/test_market_pulse_implc.py",
     "tests/test_market_pulse_intraday_store.py",
     "tests/test_market_pulse_latest.py",
@@ -3061,7 +3261,7 @@
    "dir": "src/market/market_pulse",
    "file": "src/market/market_pulse/news_headlines.py",
    "decision": "残す（2026-10-23）",
-   "lines": 286,
+   "lines": 288,
    "workflows": [],
    "code": [
     "browser_checks/market_pulse_elements.py"
@@ -3077,6 +3277,20 @@
   },
   {
    "dir": "src/market/market_pulse",
+   "file": "src/market/market_pulse/postmortem_hypotheses.py",
+   "decision": "残す（2026-10-23）",
+   "lines": 282,
+   "workflows": [],
+   "code": [],
+   "same_dir": [
+    "src/market/market_pulse/collect_and_send.py"
+   ],
+   "tests": [
+    "tests/test_market_pulse_hypotheses.py"
+   ]
+  },
+  {
+   "dir": "src/market/market_pulse",
    "file": "src/market/market_pulse/postmortem_materials.py",
    "decision": "残す（2026-10-23）",
    "lines": 428,
@@ -3085,7 +3299,8 @@
     "common/system_health.py"
    ],
    "same_dir": [
-    "src/market/market_pulse/collect_and_send.py"
+    "src/market/market_pulse/collect_and_send.py",
+    "src/market/market_pulse/postmortem_hypotheses.py"
    ],
    "tests": [
     "tests/test_market_pulse_postmortem.py"
@@ -3188,12 +3403,19 @@
   }
  ],
  "stop_condition": {
-  "outputs": 10,
+  "outputs": 11,
   "outputs_with_writer_outside_layer": [],
   "unresolved_write_sites": [],
-  "python_read_sites_into_layer_resolved": 26,
-  "python_read_sites_unresolved_in_files_mentioning_sec_data": [],
-  "name_hit_sites_resolved": 27,
+  "python_read_sites_into_layer_resolved": 27,
+  "python_read_sites_unresolved_in_files_mentioning_sec_data": [
+   {
+    "file": "src/market/market_pulse/postmortem_hypotheses.py",
+    "line": 216,
+    "func": "_load",
+    "path": "<?>"
+   }
+  ],
+  "name_hit_sites_resolved": 28,
   "name_hit_sites_undetermined": [
    {
     "file": "browser_checks/check_eps_revision_mark.py",
@@ -3233,7 +3455,7 @@
    }
   ],
   "ratio_writer": 0.0,
-  "ratio_reader": 0.102,
+  "ratio_reader": 0.113,
   "threshold": 0.1,
   "hit": true
  },
@@ -3249,6 +3471,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -3271,6 +3494,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -3293,6 +3517,7 @@
     "sources": [
      "docs/market-monitor/market-pulse/data/breadth_data.json",
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -3313,6 +3538,7 @@
     "sources": [
      "docs/market-monitor/market-pulse/data/breadth_data.json",
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -3335,6 +3561,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -3356,6 +3583,7 @@
     "sources": [
      "docs/market-monitor/market-pulse/data/breadth_data.json",
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -3379,6 +3607,7 @@
     "sources": [
      "docs/market-monitor/market-pulse/data/breadth_data.json",
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -3403,6 +3632,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -3425,6 +3655,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -3444,6 +3675,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -3464,6 +3696,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -3485,6 +3718,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -3505,6 +3739,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -3529,6 +3764,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -3548,6 +3784,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -3569,6 +3806,7 @@
     "sources": [
      "docs/market-monitor/market-pulse/data/breadth_data.json",
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -3588,6 +3826,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -3608,6 +3847,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -3630,6 +3870,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -3649,6 +3890,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -3684,6 +3926,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -3705,6 +3948,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -3725,6 +3969,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -3746,6 +3991,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -3765,6 +4011,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -3787,6 +4034,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -3807,6 +4055,7 @@
     "sources": [
      "docs/market-monitor/market-pulse/data/breadth_data.json",
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -3826,6 +4075,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -3845,6 +4095,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -3870,6 +4121,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -3891,6 +4143,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -3910,6 +4163,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -3934,6 +4188,7 @@
     "sources": [
      "docs/market-monitor/market-pulse/data/breadth_data.json",
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -3985,6 +4240,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -4004,6 +4260,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -4041,6 +4298,7 @@
     "sources": [
      "docs/market-monitor/market-pulse/data/breadth_data.json",
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -4075,6 +4333,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -4095,6 +4354,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -4115,6 +4375,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -4135,6 +4396,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -4154,6 +4416,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -4173,6 +4436,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -4193,6 +4457,7 @@
     "sources": [
      "docs/market-monitor/market-pulse/data/breadth_data.json",
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -4216,6 +4481,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -4236,6 +4502,7 @@
     "sources": [
      "docs/market-monitor/market-pulse/data/breadth_data.json",
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -4255,6 +4522,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -4276,6 +4544,7 @@
     "sources": [
      "docs/market-monitor/market-pulse/data/breadth_data.json",
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -4298,6 +4567,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -4320,6 +4590,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -4339,6 +4610,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -4359,6 +4631,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -4378,6 +4651,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -4406,6 +4680,7 @@
     "sources": [
      "docs/market-monitor/market-pulse/data/breadth_data.json",
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -4448,6 +4723,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -4468,6 +4744,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -4487,6 +4764,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -4508,6 +4786,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -4527,6 +4806,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -4548,6 +4828,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -4567,6 +4848,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -4589,6 +4871,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -4609,6 +4892,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -4628,6 +4912,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -4647,6 +4932,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -4667,6 +4953,7 @@
     "sources": [
      "docs/market-monitor/market-pulse/data/breadth_data.json",
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -4686,6 +4973,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -4707,6 +4995,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -4727,6 +5016,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -4746,6 +5036,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -4775,6 +5066,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -4794,6 +5086,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -4815,6 +5108,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -4837,6 +5131,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -4858,6 +5153,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -4927,6 +5223,7 @@
     "sources": [
      "docs/market-monitor/market-pulse/data/breadth_data.json",
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -4947,6 +5244,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -4988,6 +5286,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -5010,6 +5309,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -5029,6 +5329,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -5051,6 +5352,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -5071,6 +5373,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -5093,6 +5396,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -5112,6 +5416,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -5132,6 +5437,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -5154,6 +5460,7 @@
     "sources": [
      "docs/market-monitor/market-pulse/data/breadth_data.json",
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -5175,6 +5482,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -5194,6 +5502,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -5214,6 +5523,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -5236,6 +5546,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -5255,6 +5566,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -5275,6 +5587,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -5316,6 +5629,7 @@
     "sources": [
      "docs/market-monitor/market-pulse/data/breadth_data.json",
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -5336,6 +5650,7 @@
     "sources": [
      "docs/market-monitor/market-pulse/data/breadth_data.json",
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -5356,6 +5671,7 @@
     "sources": [
      "docs/market-monitor/market-pulse/data/breadth_data.json",
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -5396,6 +5712,7 @@
     "sources": [
      "docs/market-monitor/market-pulse/data/breadth_data.json",
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -5417,6 +5734,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -5439,6 +5757,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -5472,6 +5791,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -5491,6 +5811,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -5511,6 +5832,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -5531,6 +5853,7 @@
     "sources": [
      "docs/market-monitor/market-pulse/data/breadth_data.json",
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -5552,6 +5875,7 @@
     "sources": [
      "docs/market-monitor/market-pulse/data/breadth_data.json",
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -5574,6 +5898,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -5595,6 +5920,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -5615,6 +5941,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -5635,6 +5962,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -5657,6 +5985,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -5677,6 +6006,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -5697,6 +6027,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -5716,6 +6047,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -5742,6 +6074,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -5761,6 +6094,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -5781,6 +6115,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -5801,6 +6136,7 @@
     "sources": [
      "docs/market-monitor/market-pulse/data/breadth_data.json",
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -5821,6 +6157,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -5842,6 +6179,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -5861,6 +6199,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -5895,6 +6234,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -5915,6 +6255,7 @@
     "sources": [
      "docs/market-monitor/market-pulse/data/breadth_data.json",
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -5939,6 +6280,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -5958,6 +6300,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -5981,6 +6324,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -6019,6 +6363,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -6039,6 +6384,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -6059,6 +6405,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -6078,6 +6425,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -6097,6 +6445,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -6116,6 +6465,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -6136,6 +6486,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -6199,6 +6550,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -6226,6 +6578,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -6260,6 +6613,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -6281,6 +6635,7 @@
     "sources": [
      "docs/market-monitor/market-pulse/data/breadth_data.json",
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -6300,6 +6655,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -6321,6 +6677,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -6341,6 +6698,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -6360,6 +6718,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -6379,6 +6738,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -6401,6 +6761,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -6438,6 +6799,7 @@
     "sources": [
      "docs/market-monitor/market-pulse/data/breadth_data.json",
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -6464,6 +6826,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -6483,6 +6846,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -6502,6 +6866,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -6528,6 +6893,7 @@
     "sources": [
      "docs/market-monitor/market-pulse/data/breadth_data.json",
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -6547,6 +6913,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -6566,6 +6933,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -6585,6 +6953,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -6604,6 +6973,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -6624,6 +6994,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -6647,6 +7018,12 @@
     "has_writer": true,
     "status": "この段階の書き手あり",
     "sources": [
+     "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/latest.json",
+     "docs/market-monitor/market-pulse/data/market_data.csv",
+     "docs/market-monitor/market-pulse/data/market_data.json",
      "docs/market-monitor/market-pulse/data/materials/{date_et}.json"
     ],
     "label": "限月乗り換え日",
@@ -6665,6 +7042,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -6687,6 +7065,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -6707,6 +7086,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -6727,6 +7107,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -6748,6 +7129,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -6770,6 +7152,7 @@
     "sources": [
      "docs/market-monitor/market-pulse/data/breadth_data.json",
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -6789,6 +7172,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -6810,6 +7194,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -6829,6 +7214,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -6849,6 +7235,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -6868,6 +7255,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -6901,6 +7289,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -6920,6 +7309,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -6939,6 +7329,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -6958,6 +7349,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -6980,6 +7372,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -7000,6 +7393,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -7020,6 +7414,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -7041,6 +7436,7 @@
     "status": "この段階の書き手あり",
     "sources": [
      "docs/market-monitor/market-pulse/data/headlines/{date_et}.json",
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json",
      "docs/market-monitor/market-pulse/data/intraday/{date_et}.json",
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.csv",
@@ -7103,26 +7499,6 @@
      "docs/market-monitor/market-pulse/data/materials/{date_et}.json"
     ],
     "parents": [],
-    "note": "これから作る: [[MARKETPULSE-MOVE-POSTMORTEM-EPIC-1]] ④⑤（事後分析の材料の項目。④のGrokがファイルをそのまま読み、⑤の画面が出す。今の読み手は System Health の [S] で、キーの有無だけを見る）"
-   },
-   {
-    "key": "contribution_pt",
-    "sources": [
-     "docs/market-monitor/market-pulse/data/materials/{date_et}.json"
-    ],
-    "parents": [
-     "C"
-    ],
-    "note": "これから作る: [[MARKETPULSE-MOVE-POSTMORTEM-EPIC-1]] ④⑤（事後分析の材料の項目。④のGrokがファイルをそのまま読み、⑤の画面が出す。今の読み手は System Health の [S] で、キーの有無だけを見る）"
-   },
-   {
-    "key": "day_change",
-    "sources": [
-     "docs/market-monitor/market-pulse/data/materials/{date_et}.json"
-    ],
-    "parents": [
-     "X"
-    ],
     "note": "これから作る: [[MARKETPULSE-MOVE-POSTMORTEM-EPIC-1]] ④⑤（事後分析の材料の項目。④のGrokがファイルをそのまま読み、⑤の画面が出す。今の読み手は System Health の [S] で、キーの有無だけを見る）"
    },
    {
@@ -7448,14 +7824,6 @@
     "note": "残す（記録）: 作り直せない。段階の結論の根拠の値とその日に取った値（過去の日の分は取り直せない。Market Pulse の再設計〔[[UI-STORY-REDESIGN-1]]〕の入力）"
    },
    {
-    "key": "prev_date_et",
-    "sources": [
-     "docs/market-monitor/market-pulse/data/materials/{date_et}.json"
-    ],
-    "parents": [],
-    "note": "これから作る: [[MARKETPULSE-MOVE-POSTMORTEM-EPIC-1]] ④⑤（事後分析の材料の項目。④のGrokがファイルをそのまま読み、⑤の画面が出す。今の読み手は System Health の [S] で、キーの有無だけを見る）"
-   },
-   {
     "key": "ratio_weeks",
     "sources": [
      "docs/market-monitor/market-pulse/data/latest.json",
@@ -7759,12 +8127,42 @@
     "note": "残す（記録）: 作り直せない。段階の結論の根拠の値とその日に取った値（過去の日の分は取り直せない。Market Pulse の再設計〔[[UI-STORY-REDESIGN-1]]〕の入力）"
    }
   ],
-  "written_key_count": 451,
+  "written_key_count": 466,
   "stale_keys": [
+   {
+    "key": "accepted_prediction_tokens",
+    "sources": [
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json"
+    ]
+   },
+   {
+    "key": "audio_tokens",
+    "sources": [
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json"
+    ]
+   },
    {
     "key": "backfilled_at",
     "sources": [
      "docs/market-monitor/market-pulse/data/market_data.json"
+    ]
+   },
+   {
+    "key": "cached_tokens",
+    "sources": [
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json"
+    ]
+   },
+   {
+    "key": "completion_tokens_details",
+    "sources": [
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json"
+    ]
+   },
+   {
+    "key": "cost_in_usd_ticks",
+    "sources": [
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json"
     ]
    },
    {
@@ -7786,15 +8184,63 @@
     ]
    },
    {
+    "key": "image_tokens",
+    "sources": [
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json"
+    ]
+   },
+   {
+    "key": "model_insufficient",
+    "sources": [
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json"
+    ]
+   },
+   {
+    "key": "num_sources_used",
+    "sources": [
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json"
+    ]
+   },
+   {
     "key": "open_source",
     "sources": [
      "docs/market-monitor/market-pulse/data/materials/{date_et}.json"
     ]
    },
    {
+    "key": "prompt_tokens_details",
+    "sources": [
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json"
+    ]
+   },
+   {
+    "key": "prompt_version",
+    "sources": [
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json"
+    ]
+   },
+   {
     "key": "raw_change",
     "sources": [
      "docs/market-monitor/market-pulse/data/market_data.json"
+    ]
+   },
+   {
+    "key": "reasoning_tokens",
+    "sources": [
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json"
+    ]
+   },
+   {
+    "key": "rejected_prediction_tokens",
+    "sources": [
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json"
+    ]
+   },
+   {
+    "key": "text_tokens",
+    "sources": [
+     "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json"
     ]
    },
    {

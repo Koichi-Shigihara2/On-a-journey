@@ -45,6 +45,8 @@ jobs:
           GMAIL_USER:      ${{ secrets.GMAIL_USER }}
           GMAIL_PASSWORD:  ${{ secrets.GMAIL_PASSWORD }}
           FRED_API_KEY:    ${{ secrets.FRED_API_KEY }}
+          # 大きく動いた日の事後分析の仮説の1行（src/market/market_pulse/postmortem_hypotheses.py）
+          DISCORD_WEB_HOOK: ${{ secrets.DISCORD_WEB_HOOK }}
         run: |
           python src/market/market_pulse/collect_and_send.py
 
