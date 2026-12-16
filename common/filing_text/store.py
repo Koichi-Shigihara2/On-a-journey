@@ -1,0 +1,190 @@
+"""開示の本文（10-K・10-Q の節、DEF 14A）の取得と保存の1か所（[[STONKS-DEFICIT-REALITY-EPIC-1]] ③、2026-12-17）。
+
+- 対象: STONKS SILO の銘柄 ∪ 保有・TAIL の銘柄（一覧から導く。銘柄名は手で書かない）
+- 保存: common/filing_text/data/{T}/{期}_{accession}.json.gz。10-K・10-Q は直近8本（8四半期）、DEF 14A は直近1本
+- 10-K・10-Q は MD&A とリスク要因の節だけ（全文は持たない）。法的手続きは TAIL の画面の抜粋（先頭2,000字）だけ
+- 取るのは保存に無い書類だけ（新しい提出が出たときだけ）。submissions は呼び出し側が持っている応答を使う
+  （週1の SEC_Data_Update は common/sec_data/fetcher.py の応答、TAIL は common/sec_data/submissions.py）
+- 取れなかった書類は何も書かない（次の回にまた取る）。見出しが見つからない節は status=missing で残す（埋めない）
+"""
+import gzip
+import json
+import os
+from datetime import datetime
+from typing import Any, Callable, Dict, List, Optional
+
+from common.event_marks import filing_url
+from common.external_api import sec_get
+from common.filing_text.extract import SECTION_PATTERNS, extract_item_section, strip_html
+from common.sec_data.submissions import filing_rows
+
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+DATA_DIR = os.path.join(REPO_ROOT, "common", "filing_text", "data")
+
+EXTRACTOR_VERSION = 1           # 切り出しの規則を変えたら上げる（保存を取り直す）
+PERIODIC_FORMS = ("10-K", "10-Q")
+PROXY_FORM = "DEF 14A"
+KEEP_PERIODIC = 8               # 直近8四半期（10-K・10-Q 合わせて8本）
+KEEP_PROXY = 1
+MAX_SECTION_CHARS = 800_000     # MD&A・リスク要因の1節の上限（切ったら status=truncated）
+MAX_PROXY_CHARS = 2_000_000
+LEGAL_CHARS = 2000              # TAIL の画面の抜粋の長さ
+STORED_SECTIONS = {"mda": MAX_SECTION_CHARS, "risk_factors": MAX_SECTION_CHARS, "legal_proceedings": LEGAL_CHARS}
+
+
+def period_of(form: str, report_date: str, filing_date: str) -> str:
+    """保存の呼び名。10-K は 2025FY、10-Q は暦の四半期（TAIL の呼び名と同じ）、DEF 14A は提出の年。"""
+    if form == PROXY_FORM:
+        return f"{filing_date[:4]}DEF14A"
+    try:
+        d = datetime.strptime(report_date, "%Y-%m-%d")
+    except ValueError:
+        return report_date or filing_date
+    return f"{d.year}FY" if form == "10-K" else f"{d.year}Q{(d.month - 1) // 3 + 1}"
+
+
+def target_tickers(repo_root: str = REPO_ROOT) -> List[str]:
+    """保存の対象: STONKS SILO の results.json の銘柄 ∪ 保有・TAIL の監視銘柄。"""
+    from src.market.market_pulse.sector_rotation import watch_tickers
+    with open(os.path.join(repo_root, "docs", "value-monitor", "stonks-silo", "data", "results.json"), encoding="utf-8") as f:
+        silo = json.load(f)["tickers"]
+    names = {x if isinstance(x, str) else x["ticker"] for x in silo}
+    return sorted(names | set(watch_tickers(repo_root)["all"]))
+
+
+def wanted_filings(recent: Dict[str, List[Any]]) -> List[Dict[str, Any]]:
+    """submissions の filings.recent から、保存する書類（新しい順。訂正の /A は含めない）。"""
+    periodic: List[Dict[str, Any]] = []
+    proxy: List[Dict[str, Any]] = []
+    for row in filing_rows(recent):
+        form = row["form"].strip()
+        if form in PERIODIC_FORMS and len(periodic) < KEEP_PERIODIC:
+            periodic.append(row)
+        elif form == PROXY_FORM and len(proxy) < KEEP_PROXY:
+            proxy.append(row)
+    return periodic + proxy
+
+
+def record_path(ticker: str, period: str, accession: str, data_dir: Optional[str] = None) -> str:
+    """1本の書類の保存の場所（書き手と読み手が同じ式を使う）。"""
+    return os.path.join(data_dir or DATA_DIR, ticker.upper(), f"{period}_{accession}.json.gz")
+
+
+def stored(ticker: str, data_dir: Optional[str] = None) -> Dict[str, str]:
+    """保存にある書類 {accession: 期の呼び名}。"""
+    d = os.path.join(data_dir or DATA_DIR, ticker.upper())
+    if not os.path.isdir(d):
+        return {}
+    pairs = (n[:-len(".json.gz")].rsplit("_", 1) for n in sorted(os.listdir(d)) if n.endswith(".json.gz"))
+    return {accession: period for period, accession in pairs}
+
+
+def read_record(ticker: str, period: str, accession: str, data_dir: Optional[str] = None) -> Optional[Dict[str, Any]]:
+    try:
+        with open(record_path(ticker, period, accession, data_dir), "rb") as f:
+            return json.loads(gzip.decompress(f.read()).decode("utf-8"))
+    except (OSError, ValueError):
+        return None
+
+
+def load(ticker: str, accession: str, data_dir: Optional[str] = None) -> Optional[Dict[str, Any]]:
+    """保存済みの書類（今の切り出しの版のもの）。無ければ None。"""
+    period = stored(ticker, data_dir).get(accession)
+    record = read_record(ticker, period, accession, data_dir) if period else None
+    return record if record and record.get("extractor_version") == EXTRACTOR_VERSION else None
+
+
+def _section(text: str, start: Optional[int], cap: int, legal: bool) -> Dict[str, Any]:
+    if start is None or not text:
+        return {"status": "missing", "chars": 0, "text": ""}
+    status = "truncated" if len(text) >= cap and not legal else "ok"
+    return {"status": status, "chars": len(text), "text": text}
+
+
+def build_sections(form: str, document: str) -> Dict[str, Dict[str, Any]]:
+    """HTML を除いた本文から、保存する節を作る。"""
+    if form == PROXY_FORM:
+        body = document[:MAX_PROXY_CHARS]
+        return {"proxy": _section(body, 0 if body else None, MAX_PROXY_CHARS, False)}
+    prefix = "annual" if form == "10-K" else "quarterly"
+    out = {}
+    for key, cap in STORED_SECTIONS.items():
+        cfg = SECTION_PATTERNS[key]
+        start, text = extract_item_section(
+            document, cfg[f"{prefix}_item_re"], cfg[f"{prefix}_next_res"], cfg[f"{prefix}_anchor_re"],
+            restrict_after_re=cfg.get(f"{prefix}_restrict_after_re"), max_chars=cap, skip_cross_refs=True,
+        )
+        out[key] = _section(text, start, cap, key == "legal_proceedings")
+    return out
+
+
+def fetch_document(url: str) -> Optional[str]:
+    """SEC の書類を1本取り、HTML を除いた文字にする。取れなければ None。"""
+    try:
+        resp = sec_get(url, "開示の本文")
+        resp.raise_for_status()
+    except Exception as e:  # noqa: BLE001
+        print(f"  [EDGAR] 取得失敗 {url}: {e}")
+        return None
+    return strip_html(resp.text)
+
+
+def get_or_fetch(ticker: str, cik: Any, filing: Dict[str, Any], form: str, data_dir: Optional[str] = None,
+                 fetch: Optional[Callable[[str], Optional[str]]] = None) -> Optional[Dict[str, Any]]:
+    """保存にあればそれを返し、無ければ取って保存する。取れなければ None（何も書かない）。"""
+    accn = filing["accession"]
+    record = load(ticker, accn, data_dir)
+    if record:
+        return record
+    pdoc = filing.get("primary_document")
+    if not pdoc:
+        print(f"  [{ticker}] primaryDocument なし ({accn})")
+        return None
+    url = filing_url(cik, accn, pdoc)
+    print(f"  [{ticker}] 開示の本文を取得: {form} {filing['report_date'] or filing['filing_date']} ({accn})")
+    document = (fetch or fetch_document)(url)
+    if document is None:
+        return None
+    record = {
+        "ticker": ticker.upper(), "form": form,
+        "period": period_of(form, filing["report_date"], filing["filing_date"]),
+        "accession": accn, "filing_date": filing["filing_date"], "report_date": filing["report_date"],
+        "source_url": url, "extractor_version": EXTRACTOR_VERSION,
+        "sections": build_sections(form, document),
+    }
+    _save(record, data_dir)
+    return record
+
+
+def _save(record: Dict[str, Any], data_dir: Optional[str]) -> None:
+    os.makedirs(os.path.dirname(record_path(record["ticker"], record["period"], record["accession"], data_dir)), exist_ok=True)
+    payload = gzip.compress(json.dumps(record, ensure_ascii=False, indent=1).encode("utf-8"), mtime=0)
+    with open(record_path(record["ticker"], record["period"], record["accession"], data_dir), "wb") as f:       # mtime=0: 中身が同じなら同じバイト列。書きかけは読めず、次の回に取り直す
+        f.write(payload)
+
+
+def prune(ticker: str, data_dir: Optional[str] = None) -> int:
+    """保持の本数を超えた古い書類（提出日の古い順）を消す。消した数。"""
+    records = [r for r in (read_record(ticker, period, accn, data_dir) for accn, period in stored(ticker, data_dir).items()) if r]
+    removed = 0
+    for keep, is_proxy in ((KEEP_PERIODIC, False), (KEEP_PROXY, True)):
+        group = sorted((r for r in records if (r["form"] == PROXY_FORM) is is_proxy), key=lambda r: r["filing_date"], reverse=True)
+        for r in group[keep:]:
+            os.remove(record_path(ticker, r["period"], r["accession"], data_dir))
+            removed += 1
+    return removed
+
+
+def sync(ticker: str, cik: Any, recent: Dict[str, List[Any]], data_dir: Optional[str] = None,
+         fetch: Optional[Callable[[str], Optional[str]]] = None) -> Dict[str, int]:
+    """1銘柄の保存を今の提出の一覧に合わせる（新しい書類だけ取り、古い書類を消す）。"""
+    stats = {"fetched": 0, "stored": 0, "failed": 0, "removed": 0}
+    for filing in wanted_filings(recent):
+        if load(ticker, filing["accession"], data_dir):
+            stats["stored"] += 1
+        elif get_or_fetch(ticker, cik, filing, filing["form"].strip(), data_dir, fetch):
+            stats["fetched"] += 1
+        else:
+            stats["failed"] += 1
+    stats["removed"] = prune(ticker, data_dir)
+    return stats

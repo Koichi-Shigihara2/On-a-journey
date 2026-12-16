@@ -65,7 +65,7 @@ def items(tmp_path, monkeypatch):
 def test_same_filings_skip_fetch_translate_and_write(items, monkeypatch):
     paths = _store_all(items, "PLTR")
     before = {p: p.read_text(encoding="utf-8") for p in paths}
-    monkeypatch.setattr(sif, "_fetch_filing_text", _no_call("本文の取得"))
+    monkeypatch.setattr(sif, "_section_text", _no_call("本文の取得"))
     monkeypatch.setattr(sif, "_translate_excerpt", _no_call("Grokの翻訳"))
     stats = sif.fetch_and_save_all_items("PLTR", "0000000001")
     assert stats["ng"] == 0 and stats["written"] == 0 and stats["unchanged"] == 6
@@ -78,8 +78,7 @@ def test_new_filing_is_fetched_and_written(items, monkeypatch):
     _store_all(items, "PLTR")
     new_q = dict(_10Q, filing_date="2026-08-05", accession="0001-26-000021")   # 同じ四半期で提出日が違う（訂正等）
     monkeypatch.setattr(sif, "_get_recent_filings", _filings(q=new_q))
-    monkeypatch.setattr(sif, "_fetch_filing_text", lambda *a, **k: "raw")
-    monkeypatch.setattr(sif, "extract_item_section", lambda *a, **k: (0, "section text"))
+    monkeypatch.setattr(sif, "_section_text", lambda *a, **k: "section text")
     calls = []
     monkeypatch.setattr(sif, "_translate_excerpt", lambda text, desc, timeout=60: calls.append(desc) or "訳")
     stats = sif.fetch_and_save_all_items("PLTR", "0000000001")
@@ -105,7 +104,7 @@ def _run_main(monkeypatch, capsys, tickers, cik=lambda t: "0000000001"):
 def test_all_unchanged_week_exits_zero(items, monkeypatch, capsys):
     for t in ("PLTR", "SOFI"):
         _store_all(items, t)
-    monkeypatch.setattr(sif, "_fetch_filing_text", _no_call("本文の取得"))
+    monkeypatch.setattr(sif, "_section_text", _no_call("本文の取得"))
     monkeypatch.setattr(sif, "_translate_excerpt", _no_call("Grokの翻訳"))
     code, out = _run_main(monkeypatch, capsys, ["PLTR", "SOFI"])
     assert code == 0
@@ -114,7 +113,7 @@ def test_all_unchanged_week_exits_zero(items, monkeypatch, capsys):
 
 def test_real_failures_count_but_run_succeeds_if_any_success(items, monkeypatch, capsys):
     _store_all(items, "SOFI")
-    monkeypatch.setattr(sif, "_fetch_filing_text", lambda *a, **k: None)   # 新しい書類の本文の取得に失敗
+    monkeypatch.setattr(sif, "_section_text", lambda *a, **k: None)   # 新しい書類の本文の取得に失敗
     monkeypatch.setattr(sif, "_translate_excerpt", _no_call("Grokの翻訳"))
     code, out = _run_main(monkeypatch, capsys, ["PLTR", "SOFI", "TSLA"],
                           cik=lambda t: None if t == "PLTR" else "0000000001")
@@ -163,4 +162,5 @@ def test_weekly_workflow_runs_items_fetcher():
     assert run["env"]["XAI_API_KEY"] == "${{ secrets.XAI_API_KEY }}"
     for key in sif.ITEM_KEYS:
         assert f"git add docs/portfolio/tail/data/{key}/" in raw
+    assert "git add common/filing_text/data/" in raw
     assert "push_with_retry.sh" in raw

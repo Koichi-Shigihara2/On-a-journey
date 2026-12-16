@@ -994,6 +994,9 @@ _COMMON.update(
         "Discord（DISCORD_WEB_HOOK）": "System Health の通知（毎日の実行の結果）",
         "docs/common/event_marks/{T}.json": "提出の一覧から作る出来事の印（直近1年。event_marks.py、[[EVENT-RISK-UNMODELED-1]]）。週1の SEC_Data_Update と平日の TAIL の RSS Monitor が書き、"
                                             "TAIL の一覧・個別、VALUATION 個別の画面と Discord の通知が読む。参考表示で、判定・理論株価には入れない",
+        "common/filing_text/data/{T}/{Q}_{accession}.json.gz": "開示の本文の保存（10-K・10-Q の MD&A とリスク要因の節・法的手続きの抜粋、直近8本。DEF 14A の全文は直近1本。common/filing_text/store.py、[[STONKS-DEFICIT-REALITY-EPIC-1]] ③）。"
+                                                             "週1の SEC_Data_Update と TAIL の SEC Items が足す。今の読み手は TAIL の3項目（抜粋）と System Health の [T]。"
+                                                             "これから作る読み手: 同 EPIC ④（リスクの印）・[[EXPECTATIONS-INVESTING-EPIC-1]] ③（弱気シナリオ）・[[EVENT-RISK-UNMODELED-1]] の本文の印（DEF 14A）",
         "common/_health_history.json": "System Health の日ごとの結果の記録（health_history.py）",
         "docs/market-monitor/macro-pulse/data/05_signal_steps.json": "MACRO PULSE のシグナルの段の表（step_rules.py の定数の公開用の写し）。画面が読む",
     },

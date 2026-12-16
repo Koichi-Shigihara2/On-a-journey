@@ -120,6 +120,7 @@ jobs:
           git add docs/common/multiples/ config/split_price_ledger.json || true
           git add docs/common/stage_v2/ || true
           git add docs/common/event_marks/ || true
+          git add common/filing_text/data/ || true
           if git diff --staged --quiet; then
             echo "No changes to commit"
           else

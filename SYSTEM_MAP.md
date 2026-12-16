@@ -422,6 +422,7 @@ TANUKI SCOREの判定の実績表は`docs/value-monitor/tanuki_valuation/data/{T
 - [N] Headlines（`_check_n()`、2026-11-01、`[[MARKETPULSE-MOVE-POSTMORTEM-EPIC-1]]` ①）: `docs/market-monitor/market-pulse/data/headlines/`の`fetches`の最新の`fetched_at`が12時間より古ければ⚠️、24時間より古ければ🔴（取得の記録なし・読めないも🔴）。フォルダが無ければ未作成（スキップ）。見出しのファイルの本番の読み手
 - [O] Intraday（`_check_o()`、2026-11-01、②）: 引けを過ぎた直近のNYSEの取引日の`docs/market-monitor/market-pulse/data/intraday/YYYY-MM-DD.json`が無ければ⚠️。欠けた銘柄（missing）は詳細に出すだけ。5分足のファイルの本番の読み手
 - [S] Materials（`_check_s()`、2026-12-16、`[[MARKETPULSE-MOVE-POSTMORTEM-EPIC-1]]` ③）: 直近5取引日（2026-12-16以降）のうち起動した日（S&P500かNASDAQが±2σ）に`docs/market-monitor/market-pulse/data/materials/YYYY-MM-DD.json`が無い・置いてあるファイルが読めないかキーが欠けていれば⚠️（🔴にはしない。`--date`で作り直せる）
+- [T] FilingText（`_check_t()`、2026-12-17、`[[STONKS-DEFICIT-REALITY-EPIC-1]]` ③）: 開示の本文の保存（`common/filing_text/data/`）の対象の銘柄（STONKS SILO ∪ 保有・TAIL）ごとに、10-K・10-Qの保存が無い・`submissions.json`の最新の対象期末の書類が無い・最新の書類のMD&Aかリスク要因が取れていなければ⚠️（🔴にはしない。次のSEC_Data_Updateで取り直す）。保存の本番の読み手
 - [I] EPS Analyzer（`_check_i()`、2026-10-11に3つ目の判定を追加、`[[EPS-SILENT-TICKER-FAILURE-1]]`）: summary.jsonの`last_updated`（14日）・
   eps=trueの銘柄の行の有無に加えて、`run_status.started_at`より前の`generated_at`（無い行を含む）を持つeps=trueの行＝今回の全銘柄の実行で
   作り直されていない行を「{日付}の実行で未更新n件: 銘柄(理由)」として⚠️（重大度1）。`run_status`の無いsummary.json（実装前の形）では

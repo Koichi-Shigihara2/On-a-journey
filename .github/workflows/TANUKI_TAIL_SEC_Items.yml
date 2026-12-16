@@ -59,6 +59,7 @@ jobs:
           git add docs/portfolio/tail/data/risk_factors/
           git add docs/portfolio/tail/data/legal_proceedings/
           git add docs/portfolio/tail/data/mda/
+          if [ -d common/filing_text/data ]; then git add common/filing_text/data/; fi
           if git diff --staged --quiet; then
             echo "変更なし"
           else

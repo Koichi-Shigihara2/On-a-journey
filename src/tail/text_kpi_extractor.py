@@ -34,6 +34,7 @@ if repo_root not in sys.path:
 from common.sec_data import tickers as _tickers_mod  # noqa: E402
 from common.external_api import ExternalApiError, grok_messages, grok_text, sec_get  # noqa: E402
 from common.sec_data.submissions import recent_filings  # noqa: E402
+from common.filing_text.extract import strip_html  # noqa: E402
 
 DATA_DIR          = os.path.join(repo_root, "docs", "portfolio", "tail", "data")
 KPI_DIR           = os.path.join(DATA_DIR, "kpi")
@@ -119,19 +120,6 @@ def get_recent_filings(cik: str, form_type: str, count: int = 5) -> List[Dict[st
     """指定formのfilingを新しい順に取る。submissions の読みは common/sec_data/submissions.py の1か所
     （[[EVENT-RISK-UNMODELED-1]]、2026-12-16）。"""
     return recent_filings(cik, form_type, count, label="TAIL EDGAR")
-
-
-def strip_html(html: str) -> str:
-    text = re.sub(r"<style[^>]*>.*?</style>", " ", html, flags=re.DOTALL | re.IGNORECASE)
-    text = re.sub(r"<script[^>]*>.*?</script>", " ", text, flags=re.DOTALL | re.IGNORECASE)
-    text = re.sub(r"<[^>]+>", " ", text)
-    text = re.sub(r"&nbsp;", " ", text)
-    text = re.sub(r"&amp;",  "&", text)
-    text = re.sub(r"&lt;",   "<", text)
-    text = re.sub(r"&gt;",   ">", text)
-    text = re.sub(r"&#\d+;", " ", text)
-    text = re.sub(r"\s{3,}", "\n", text)
-    return text.strip()
 
 
 def extract_mda_section(text: str, max_chars: int = 8000) -> str:

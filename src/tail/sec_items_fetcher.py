@@ -24,6 +24,10 @@ Item1A/3/7はItem4と異なり、目次(TOC)・本文中の相互参照による
     Item番号（例: 10-QのItem 1=Financial Statements(Part I) vs
     Legal Proceedings(Part II)）との衝突を回避する
 
+本文の取得と節の切り出しは common/filing_text/（保存）の1か所（[[STONKS-DEFICIT-REALITY-EPIC-1]] ③、
+2026-12-17）。ここは保存を読み、保存に無い書類だけを同じ取得で足して、画面の抜粋・訳を作る
+（以前は3項目が同じ書類を3回取っていた）。
+
 出力:
     docs/portfolio/tail/data/{item_key}/{TICKER}/{FY}FY.json   (10-K由来、年次)
     docs/portfolio/tail/data/{item_key}/{TICKER}/{YYYY}Q{N}.json (10-Q由来、四半期)
@@ -52,6 +56,10 @@ repo_root  = os.path.abspath(os.path.join(script_dir, "..", ".."))
 if repo_root not in sys.path:
     sys.path.insert(0, repo_root)
 from common.sec_data import tickers as _tickers_mod  # noqa: E402
+from common.filing_text import store as _filing_store  # noqa: E402
+from common.filing_text.extract import (  # noqa: E402,F401  テストと呼び出し側はこの名前で使う
+    SECTION_PATTERNS, _PART2_RE, _fw, _looks_like_toc_entry, _normalize_ws_view, extract_item_section,
+)
 
 # sec_ctrl_fetcher.py側の既存ユーティリティを再利用する（重複実装を避ける。
 # [[TAIL-SEC-ITEMS-1]]対応で_get_recent_filings()・_translate_excerpt()
@@ -67,69 +75,17 @@ EDGAR_BASE   = _ctrl.EDGAR_BASE
 load_tail_tickers = _ctrl.load_tail_tickers
 
 _get_recent_filings = _ctrl._get_recent_filings
-_edgar_get          = _ctrl._edgar_get
-_strip_html         = _ctrl._strip_html
 _translate_excerpt  = _ctrl._translate_excerpt
 
 
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-# 項目定義テーブル
+# 項目定義テーブル（画面向けの欄。10-K・10-Q の境界の正規表現は common/filing_text/extract.py）
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-# annual_*: 10-K内でのItem境界（Part分けなし）
-# quarterly_*: 10-Q内でのItem境界。restrict_after_re を指定した項目は
-# そのパターンの最終出現位置より後ろのみを検索範囲にする
-# （STEP1調査でPart I/IIの同一Item番号衝突が実データで確認されたため）。
-
-# [[TAIL-SEC-ITEMS-APGE-WHITESPACE-1]] 方針Y: 見出し語・アンカー語の
-# リテラル単語を受け取り、文字間に任意で`\s?`を挟んだ正規表現パターン
-# 文字列を生成する汎用ヘルパー。APGEの実データ調査（STEP1〜3再調査）で、
-# 単語内スペース混入は"1a"・"discussion"に限らず"Item"（同一文書内で
-# `Ite  m`/`It  em`/`I  tem`と3通りの異なる位置で発生）・"PART"・
-# "Risk"・"Management"・"Legal"・"OTHER"など、ITEM_CONFIGSが参照する
-# 見出し語・アンカー語全般に及び、しかも分断位置が単語ごとに固定でない
-# （同じ単語でも出現箇所ごとに位置が変わる）ことが判明した。個別の
-# 分断位置を都度パッチする方式（案A'）では際限のない後追い対応になる
-# ため、対象語彙を文字単位で汎用的に緩めるこのヘルパーへ統一する。
-# 対象はitem_re/anchor_re/next_res/restrict_after_reが参照する見出し語・
-# アンカー語に限定し、本文中の任意の単語を無差別に緩めるものではない。
-def _fw(word: str) -> str:
-    """見出し語・アンカー語1単語を、文字間に任意で`\\s?`を挟んだ正規表現
-    パターン文字列へ変換する（1文字語はそのまま、no-op）。"""
-    return r"\s?".join(re.escape(ch) for ch in word)
-
-
-# [[TAIL-SEC-ITEMS-1]] STEP2-Bパイロットで発見・修正: 単純な`part\s+ii\b`は
-# 文書末尾の証明書・脚注等にある「Part II, Item 5. Other Information」等の
-# 他filingへのクロスリファレンスにも一致してしまい、`matches[-1]`（最終
-# 出現位置）がそのクロスリファレンス位置になり本来のPart II区切りより
-# 後ろに来てしまう実例（PLTR 2026-03-31 10-Qで発生、risk_factors・
-# legal_proceedingsの抽出が失敗）を確認した。実際のPart II区切り見出しは
-# 目次・本文とも必ず"OTHER INFORMATION"が直後（記号・空白のみを挟んで）に
-# 続くのに対し、クロスリファレンスは"Part II, Item N. ..."のように
-# 番号付きItem名を挟むため、この一致パターンで区別できる。
-#
-# [[TAIL-SEC-ITEMS-APGE-WHITESPACE-1]] APGEの10-Qでは実際の本文Part II
-# 境界見出しの"OTHER"自体が`OTH  ER`と分断されており、無印字用対応前は
-# このパターンが本文境界に一致していなかった（TOC側の一致に偶然救われて
-# いた）。_fw()経由に統一して解消。
-_PART2_RE = re.compile(
-    r"(?i)" + _fw("part") + r"\s+" + _fw("ii") + r"[\.\-\s]{1,5}"
-    + _fw("other") + r"\s+" + _fw("information")
-)
 
 ITEM_CONFIGS: Dict[str, Dict[str, Any]] = {
     "risk_factors": {
+        **SECTION_PATTERNS["risk_factors"],
         "label_ja": "Item 1A「Risk Factors」",
-        "annual_item_re":  re.compile(r"(?i)" + _fw("item") + r"\s+" + _fw("1a") + r"[\.\s]"),
-        "annual_next_res": [
-            re.compile(r"(?i)" + _fw("item") + r"\s+" + _fw("1b") + r"[\.\s]"),
-            re.compile(r"(?i)" + _fw("item") + r"\s+" + _fw("2") + r"[\.\s]"),
-        ],
-        "annual_anchor_re": re.compile(r"(?i)" + _fw("risk") + r"\s+" + _fw("factors")),
-        "quarterly_item_re":  re.compile(r"(?i)" + _fw("item") + r"\s+" + _fw("1a") + r"[\.\s]"),
-        "quarterly_next_res": [re.compile(r"(?i)" + _fw("item") + r"\s+" + _fw("2") + r"[\.\s]")],
-        "quarterly_anchor_re": re.compile(r"(?i)" + _fw("risk") + r"\s+" + _fw("factors")),
-        "quarterly_restrict_after_re": _PART2_RE,
         "no_change_re": re.compile(
             r"(?i)no\s+material\s+changes?\s+(?:to|from|in)\s+(?:our\s+|the\s+)?risk\s+factors"
         ),
@@ -137,43 +93,15 @@ ITEM_CONFIGS: Dict[str, Dict[str, Any]] = {
         "translate_desc_quarterly": "10-Q Part II Item 1A「Risk Factors」の期中更新",
     },
     "legal_proceedings": {
+        **SECTION_PATTERNS["legal_proceedings"],
         "label_ja": "Item 3「Legal Proceedings」",
-        "annual_item_re":  re.compile(r"(?i)" + _fw("item") + r"\s+" + _fw("3") + r"[\.\s]"),
-        "annual_next_res": [re.compile(r"(?i)" + _fw("item") + r"\s+" + _fw("4") + r"[\.\s]")],
-        "annual_anchor_re": re.compile(r"(?i)" + _fw("legal") + r"\s+" + _fw("proceedings")),
-        "quarterly_item_re":  re.compile(
-            r"(?i)" + _fw("item") + r"\s+" + _fw("1") + r"[\.\s](?!a|b|c)"
-        ),
-        "quarterly_next_res": [re.compile(r"(?i)" + _fw("item") + r"\s+" + _fw("1a") + r"[\.\s]")],
-        "quarterly_anchor_re": re.compile(r"(?i)" + _fw("legal") + r"\s+" + _fw("proceedings")),
-        "quarterly_restrict_after_re": _PART2_RE,
         "no_change_re": None,  # Item3は「変更なし」という枠組み自体が該当しない（STEP1確認済み）
         "translate_desc_annual":    "10-K の Item 3「Legal Proceedings」",
         "translate_desc_quarterly": "10-Q Part II Item 1「Legal Proceedings」の期中更新",
     },
     "mda": {
+        **SECTION_PATTERNS["mda"],
         "label_ja": "Item 7「MD&A」",
-        "annual_item_re":  re.compile(
-            r"(?i)" + _fw("item") + r"\s+" + _fw("7") + r"[\.\s](?!a)"
-        ),
-        "annual_next_res": [
-            re.compile(r"(?i)" + _fw("item") + r"\s+" + _fw("7a") + r"[\.\s]"),
-            re.compile(r"(?i)" + _fw("item") + r"\s+" + _fw("8") + r"[\.\s]"),
-        ],
-        "annual_anchor_re": re.compile(
-            r"(?i)" + _fw("management") + r".{0,3}s\s+" + _fw("discussion")
-            + r"\s+" + _fw("and") + r"\s+" + _fw("analysis")
-        ),
-        "quarterly_item_re":  re.compile(r"(?i)" + _fw("item") + r"\s+" + _fw("2") + r"[\.\s]"),
-        "quarterly_next_res": [
-            re.compile(r"(?i)" + _fw("item") + r"\s+" + _fw("3") + r"[\.\s]"),
-            re.compile(r"(?i)" + _fw("item") + r"\s+" + _fw("4") + r"[\.\s]"),
-        ],
-        "quarterly_anchor_re": re.compile(
-            r"(?i)" + _fw("management") + r".{0,3}s\s+" + _fw("discussion")
-            + r"\s+" + _fw("and") + r"\s+" + _fw("analysis")
-        ),
-        "quarterly_restrict_after_re": None,  # MD&AはPart I側、anchor確認のみで十分（STEP1確認済み）
         "no_change_re": None,
         "translate_desc_annual":    "10-K の Item 7「Management's Discussion and Analysis」",
         "translate_desc_quarterly": "10-Q Part I Item 2「Management's Discussion and Analysis」の期中更新",
@@ -184,129 +112,6 @@ ITEM_CONFIGS: Dict[str, Dict[str, Any]] = {
 }
 
 ITEM_KEYS = list(ITEM_CONFIGS.keys())
-
-
-# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-# Item境界抽出（汎用版）
-# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-_TOC_PAGENUM_RE = re.compile(r"\n\s*\d{1,4}\s*\n")
-
-# [[TAIL-SEC-ITEMS-APGE-WHITESPACE-1]] 見出しテキスト自体への単語内スペース
-# 混入（APGE "Item 1  A."・"Discussio  n"）対応。半角スペース/タブの連続
-# （2個以上）のみを1個へ圧縮した正規化ビューを、マッチング専用に生成する。
-# 改行は圧縮対象に含めない（_TOC_PAGENUM_RE等の改行依存判定を壊さないため）。
-# 元テキストの内容・改行・書式は一切変更せず、正規化ビューとその
-# インデックスマッピングを別途保持するのみ。
-_WS_RUN_RE = re.compile(r"[ \t]{2,}")
-
-
-def _normalize_ws_view(text: str) -> Tuple[str, List[int]]:
-    """連続する半角スペース/タブを1個へ圧縮した正規化ビューと、正規化後
-    インデックス→元テキストインデックスのマッピング配列を返す。
-
-    マッピング配列`orig_pos`は長さ`len(normalized)+1`で、`orig_pos[i]`は
-    正規化ビュー上のインデックス`i`に対応する元テキストのインデックス
-    （末尾`orig_pos[len(normalized)]`は`len(text)`のセンチネル、スライス
-    終端の変換に使う）。圧縮された1個のスペースは、その圧縮区間の元テキスト
-    上の開始位置にマッピングする。
-    """
-    norm_chars: List[str] = []
-    orig_pos: List[int] = []
-    last = 0
-    for m in _WS_RUN_RE.finditer(text):
-        for offset, ch in enumerate(text[last:m.start()]):
-            norm_chars.append(ch)
-            orig_pos.append(last + offset)
-        norm_chars.append(" ")
-        orig_pos.append(m.start())
-        last = m.end()
-    for offset, ch in enumerate(text[last:]):
-        norm_chars.append(ch)
-        orig_pos.append(last + offset)
-    orig_pos.append(len(text))
-    return "".join(norm_chars), orig_pos
-
-
-def _looks_like_toc_entry(norm_text: str, start: int, next_res: List[re.Pattern],
-                           window: int = 100) -> bool:
-    """目次(TOC)エントリらしいかを判定する（[[TAIL-SEC-ITEMS-1]] STEP1調査:
-    `Item 1A.\\nRisk Factors\\n12\\nItem 1B.\\n...`のように、タイトル直後に
-    裸のページ番号、その直後に次Itemマーカーが続くパターンが目次特有と判明）。
-
-    [[TAIL-SEC-ITEMS-APGE-WHITESPACE-1]] `norm_text`は正規化ビュー、
-    `start`は正規化ビュー上のインデックス（呼び出し元`extract_item_section()`
-    と同じ座標系で統一し、変換を一箇所に集約する）。
-    """
-    tail = norm_text[start:start + window]
-    m = _TOC_PAGENUM_RE.search(tail)
-    if not m:
-        return False
-    after = start + m.end()
-    probe = norm_text[after:after + 60]
-    return any(nre.match(probe) for nre in next_res)
-
-
-def extract_item_section(text: str, item_re: re.Pattern, next_res: List[re.Pattern],
-                          anchor_re: re.Pattern,
-                          restrict_after_re: Optional[re.Pattern] = None,
-                          anchor_window: int = 3000,
-                          max_chars: int = 20000) -> Tuple[Optional[int], str]:
-    """
-    Itemセクションを抽出する汎用関数（`sec_ctrl_fetcher.py::_extract_item4_ctrl()`
-    の一般化版、[[TAIL-SEC-ITEMS-1]]）。
-
-    1. `restrict_after_re`指定時、その最終出現位置より前を候補から除外する
-       （10-Qの`PART II`境界指定用。Part Iの同一Item番号との衝突回避）
-    2. `item_re`の全出現位置のうち、目次エントリ（`_looks_like_toc_entry()`）
-       を除外する
-    3. 残った候補のうち、区間先頭`anchor_window`文字以内に`anchor_re`が
-       一致する最初の候補を採用し、次の`next_res`いずれかの一致位置まで を
-       本文とする（一致がなければmax_chars*3を上限とする）
-
-    [[TAIL-SEC-ITEMS-APGE-WHITESPACE-1]] `item_re`/`anchor_re`/`next_res`/
-    `restrict_after_re`のマッチングは全て`_normalize_ws_view()`が生成する
-    正規化ビュー（連続空白1個圧縮）に対して行う。位置ずれを防ぐため、
-    候補選定（TOC判定・next_res探索・anchor判定）も一貫して正規化ビューの
-    インデックスで行い、採用が確定した最後（開始位置・スライス境界）でのみ
-    元テキストのインデックスへ変換してスライス・戻り値算出を行う（返す
-    テキストは元テキストそのもの、正規化はマッチング専用）。
-
-    Returns:
-        (採用した候補の開始位置（元テキスト基準） or None, 抽出テキスト
-        （元テキストからのスライス、max_chars上限）)
-        該当なしの場合は (None, "")
-    """
-    norm_text, orig_pos = _normalize_ws_view(text)
-
-    search_start = 0
-    if restrict_after_re:
-        matches = list(restrict_after_re.finditer(norm_text))
-        if matches:
-            search_start = matches[-1].start()
-
-    starts = [m.start() for m in item_re.finditer(norm_text) if m.start() >= search_start]
-    if not starts:
-        return None, ""
-
-    for s in starts:
-        if _looks_like_toc_entry(norm_text, s, next_res):
-            continue
-        end = None
-        for nre in next_res:
-            m = nre.search(norm_text, s + 200)
-            if m and (end is None or m.start() < end):
-                end = m.start()
-        if end is None:
-            end = s + max_chars * 3
-        end = min(end, len(norm_text))
-        segment = norm_text[s:end]
-        if anchor_re.search(segment[:anchor_window]):
-            orig_s = orig_pos[s]
-            orig_end = orig_pos[end]
-            return orig_s, text[orig_s:orig_end][:max_chars]
-
-    return None, ""
 
 
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -376,13 +181,23 @@ def _unchanged_marker(ticker: str, item_key: str, period: str, report: str, file
             "report_date": report, "filing_date": filed, UNCHANGED_KEY: True}
 
 
-def _fetch_filing_text(cik_int: int, accn: str, pdoc: str) -> Optional[str]:
-    accn_nd = accn.replace("-", "")
-    url = f"{EDGAR_BASE}/Archives/edgar/data/{cik_int}/{accn_nd}/{pdoc}"
-    resp = _edgar_get(url)
-    if not resp:
+def _section_text(ticker: str, cik: str, item_key: str, filing: Dict[str, Any], form: str) -> Optional[str]:
+    """保存（common/filing_text）の節から、画面の抜粋の元の文字列を返す。保存に無ければその書類を取って保存する。
+    書類が取れなければ None、節が見つからなければ ""。
+
+    保存の節は相互参照を飛ばして長めに切っているので、ここでこれまでと同じ規則（次の見出しまで・上限の文字数）を
+    もう一度かける（抜粋と「変更なし」の判定を置き換えの前と同じにする）。"""
+    record = _filing_store.get_or_fetch(ticker, cik, filing, form)
+    if record is None:
         return None
-    return _strip_html(resp.text)
+    cfg = ITEM_CONFIGS[item_key]
+    prefix = "annual" if form == "10-K" else "quarterly"
+    _max_chars = 60000 if item_key == "mda" else 20000
+    _, text = extract_item_section(
+        record["sections"][item_key]["text"], cfg[f"{prefix}_item_re"], cfg[f"{prefix}_next_res"],
+        cfg[f"{prefix}_anchor_re"], max_chars=_max_chars,
+    )
+    return text
 
 
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -402,7 +217,6 @@ def fetch_annual(ticker: str, cik: str, item_key: str) -> Optional[Dict[str, Any
     pdoc    = filing["primary_document"]
     report  = filing["report_date"]
     filed   = filing["filing_date"]
-    cik_int = int(cik.lstrip("0") or "0")
 
     unchanged = _unchanged_marker(ticker, item_key, _report_date_to_fy(report), report, filed)
     if unchanged:
@@ -412,27 +226,13 @@ def fetch_annual(ticker: str, cik: str, item_key: str) -> Optional[Dict[str, Any
         print(f"  [{ticker}/{item_key}] primaryDocument なし ({accn})")
         return None
 
-    print(f"  [{ticker}/{item_key}] 10-K 取得: accn={accn}")
-    raw_text = _fetch_filing_text(cik_int, accn, pdoc)
-    if raw_text is None:
+    section_text = _section_text(ticker, cik, item_key, filing, "10-K")
+    if section_text is None:
         return None
-
-    # [[SEGMENT-KPI-NARRATIVE-EXTRACTION-FUTURE-IDEA-1]]（2026-09-18）:
-    # mda項目のみ、セグメント別成長見通しAI抽出のためにmax_charsを拡張した
-    # （AI抽出は2026-10-22に止めた。読み手0件、[[OUTPUT-INVENTORY-CHECK-1]]。
-    # 10-Qの「変更なし」検知が同じsection_textを見るため、長さは変えずに残す）。orig_s（開始位置）はanchor_window
-    # （固定3000文字）のみで決まりmax_charsに依存しないため、
-    # excerpt=section_text[:2000]の結果は不変（既存のrisk_factors/
-    # legal_proceedings/mda表示機能への影響なし、調査フェーズで確認済み）。
-    _max_chars = 60000 if item_key == "mda" else 20000
-    start, section_text = extract_item_section(
-        raw_text, cfg["annual_item_re"], cfg["annual_next_res"], cfg["annual_anchor_re"],
-        max_chars=_max_chars,
-    )
-    if start is None:
+    if not section_text:
         print(f"  [{ticker}/{item_key}] 10-K セクション抽出失敗（該当箇所なし）")
         return None
-    print(f"  [{ticker}/{item_key}] 10-K 抽出: {len(section_text)}文字 (start={start})")
+    print(f"  [{ticker}/{item_key}] 10-K 抽出: {len(section_text)}文字 (accn={accn})")
 
     excerpt = section_text[:2000]
     excerpt_ja = _translate_excerpt(excerpt, cfg["translate_desc_annual"])
@@ -462,7 +262,6 @@ def fetch_quarterly_updates(ticker: str, cik: str, item_key: str,
         print(f"  [{ticker}/{item_key}] 対象10-Qなし（{after_date}以降）")
         return []
 
-    cik_int = int(cik.lstrip("0") or "0")
     results: List[Dict[str, Any]] = []
     for filing in filings:
         accn   = filing["accession"]
@@ -476,25 +275,13 @@ def fetch_quarterly_updates(ticker: str, cik: str, item_key: str,
         if not pdoc:
             continue
 
-        print(f"  [{ticker}/{item_key}] 10-Q 取得: accn={accn} report={report}")
-        raw_text = _fetch_filing_text(cik_int, accn, pdoc)
-        if raw_text is None:
+        section_text = _section_text(ticker, cik, item_key, filing, "10-Q")
+        if section_text is None:
             continue
-
-        # [[SEGMENT-KPI-NARRATIVE-EXTRACTION-FUTURE-IDEA-1]]（2026-09-18）:
-        # fetch_annual()と同じ理由でmda項目のみmax_charsを拡張した（AI抽出は2026-10-22に止めた。
-        # 下の「変更なし」検知がsection_textを見るため、長さは変えずに残す）
-        _max_chars = 60000 if item_key == "mda" else 20000
-        start, section_text = extract_item_section(
-            raw_text, cfg["quarterly_item_re"], cfg["quarterly_next_res"],
-            cfg["quarterly_anchor_re"],
-            restrict_after_re=cfg.get("quarterly_restrict_after_re"),
-            max_chars=_max_chars,
-        )
-        if start is None:
+        if not section_text:
             print(f"  [{ticker}/{item_key}] 10-Q({report}) セクション抽出失敗（該当箇所なし）")
             continue
-        print(f"  [{ticker}/{item_key}] 10-Q({report}) 抽出: {len(section_text)}文字 (start={start})")
+        print(f"  [{ticker}/{item_key}] 10-Q({report}) 抽出: {len(section_text)}文字 (accn={accn})")
 
         no_change = detect_no_change(section_text, cfg["no_change_re"])
         if no_change is None:

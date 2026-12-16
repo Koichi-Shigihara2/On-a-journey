@@ -33,6 +33,7 @@ if repo_root not in sys.path:
 from common.sec_data import tickers as _tickers_mod  # noqa: E402
 from common.external_api import ExternalApiError, grok_messages, grok_text, sec_get  # noqa: E402
 from common.sec_data.submissions import recent_filings  # noqa: E402
+from common.filing_text.extract import strip_html as _strip_html  # noqa: E402
 
 DATA_DIR     = os.path.join(repo_root, "docs", "portfolio", "tail", "data")
 CTRL_DIR     = os.path.join(DATA_DIR, "ctrl")
@@ -126,19 +127,6 @@ def _get_recent_filings(cik: str, form: str = "10-Q", count: int = 1,
     """指定formのfilingを新しい順に取る。submissions の読みは common/sec_data/submissions.py の1か所
     （[[EVENT-RISK-UNMODELED-1]]、2026-12-16）。after_date 指定時は report_date がその日より後のものだけ。"""
     return recent_filings(cik, form, count, after_date, "TAIL EDGAR")
-
-
-def _strip_html(html: str) -> str:
-    text = re.sub(r"<style[^>]*>.*?</style>", " ", html, flags=re.DOTALL | re.IGNORECASE)
-    text = re.sub(r"<script[^>]*>.*?</script>", " ", text, flags=re.DOTALL | re.IGNORECASE)
-    text = re.sub(r"<[^>]+>", " ", text)
-    text = re.sub(r"&nbsp;",  " ", text)
-    text = re.sub(r"&amp;",   "&", text)
-    text = re.sub(r"&lt;",    "<", text)
-    text = re.sub(r"&gt;",    ">", text)
-    text = re.sub(r"&#\d+;",  " ", text)
-    text = re.sub(r"\s{3,}",  "\n", text)
-    return text.strip()
 
 
 def _extract_item4_ctrl(text: str, max_chars: int = 6000) -> str:

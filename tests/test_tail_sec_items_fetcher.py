@@ -443,7 +443,8 @@ class TestNoSegmentOutlook:
             "report_date": "2026-06-30",
             "filing_date": "2026-07-15",
         }])
-        monkeypatch.setattr(sif, "_fetch_filing_text", lambda *a, **k: "dummy raw filing text")
+        monkeypatch.setattr(sif._filing_store, "get_or_fetch", lambda *a, **k: {
+            "sections": {key: {"status": "ok", "text": "dummy stored text"} for key in sif.ITEM_KEYS}})
         monkeypatch.setattr(sif, "extract_item_section", extract_item_section_spy)
         monkeypatch.setattr(sif, "_translate_excerpt", lambda *a, **k: None)
 

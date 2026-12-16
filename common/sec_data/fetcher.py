@@ -352,6 +352,7 @@ class SECFetcher:
             with open(out_path, "w", encoding="utf-8") as f:
                 json.dump(payload, f, ensure_ascii=False, indent=2)
             self._update_event_marks(ticker, cik, recent)
+            self._update_filing_text(ticker, cik, recent)
 
         print(f"   [{ticker}] submissions取得完了 ({len(accn_to_reportdate)}件)")
         return payload if return_payload else accn_to_reportdate
@@ -432,6 +433,23 @@ class SECFetcher:
             event_marks.update_ticker(ticker, cik, recent)
         except Exception as e:  # noqa: BLE001
             print(f"   [{ticker}] [WARN] 出来事の印の更新に失敗: {type(e).__name__}: {e}")
+
+    def _update_filing_text(self, ticker: str, cik: str, recent: Dict[str, Any]) -> None:
+        """同じ応答で、開示の本文の保存を今の提出の一覧に合わせる（common/filing_text/store.py。新しい書類だけ取る、
+        [[STONKS-DEFICIT-REALITY-EPIC-1]] ③）。対象は STONKS SILO ∪ 保有・TAIL の銘柄。失敗しても銘柄の取得は続ける
+        （取り損ねは System Health [T]）。手元の保存先（data_dir）が既定でないときは何もしない（テスト）。"""
+        default_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
+        if not recent or os.path.abspath(self.data_dir) != default_dir:
+            return
+        try:
+            from common.filing_text import store
+            if ticker.upper() not in store.target_tickers():
+                return
+            stats = store.sync(ticker, cik, recent)
+            if stats["fetched"] or stats["failed"] or stats["removed"]:
+                print(f"   [{ticker}] 開示の本文: 取得{stats['fetched']}・失敗{stats['failed']}・削除{stats['removed']}")
+        except Exception as e:  # noqa: BLE001
+            print(f"   [{ticker}] [WARN] 開示の本文の保存に失敗: {type(e).__name__}: {e}")
 
     @staticmethod
     def _extract_accn_reportdate(recent_or_archive: dict, relevant_forms: set, out: Dict[str, str],

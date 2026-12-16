@@ -1269,6 +1269,52 @@ def _check_s(data_dir: Optional[str] = None, now: Optional[datetime] = None, tri
     return result(f"✅ {detail}", True, detail)
 
 
+# ── T. 開示の本文の保存（[[STONKS-DEFICIT-REALITY-EPIC-1]] ③、2026-12-17） ──
+# common/filing_text/data/ は週1の SEC_Data_Update（と週1の TAIL の SEC Items）が足す。対象（STONKS SILO ∪ 保有・TAIL）の
+# 銘柄ごとに、SEC の提出の一覧（submissions.json）の最新の対象期末の 10-K・10-Q が保存にあるか、最新の書類の節が取れているかを見る。
+# 対象期末で比べる（訂正の 10-K/A・10-Q/A は元と同じ対象期末なので、誤って出ない）。🔴にはしない
+def _check_t(data_dir: Optional[str] = None, sec_data_dir: Optional[str] = None, tickers: Optional[list] = None) -> dict:
+    from common.filing_text import store
+    sec_data_dir = sec_data_dir or os.path.join(_REPO_ROOT, "common", "sec_data", "data")
+
+    def result(label, ok, detail):
+        return {"label": label, "ok": ok, "detail": detail, "critical": False}
+
+    try:
+        tickers = tickers if tickers is not None else store.target_tickers()
+    except Exception as e:
+        detail = f"対象の銘柄を読めない（{type(e).__name__}）"
+        return result(f"⚠️  {detail}", False, detail)
+    problems, documents, proxies = [], 0, 0
+    for t in tickers:
+        records = [store.read_record(t, period, accn, data_dir) for accn, period in store.stored(t, data_dir).items()]
+        if any(r is None for r in records):
+            problems.append(f"{t} の保存に読めないファイル")
+        records = [r for r in records if r]
+        documents += len(records)
+        proxies += sum(r["form"] == store.PROXY_FORM for r in records)
+        periodic = sorted((r for r in records if r["form"] in store.PERIODIC_FORMS), key=lambda r: r["report_date"])
+        if not periodic:
+            problems.append(f"{t} の 10-K・10-Q の保存が無い")
+            continue
+        latest = periodic[-1]
+        lost = [k for k in ("mda", "risk_factors") if latest["sections"].get(k, {}).get("status") == "missing"]
+        if lost:
+            problems.append(f"{t} {latest['period']} の節が取れない（{', '.join(lost)}）")
+        try:
+            with open(os.path.join(sec_data_dir, t, "submissions.json"), encoding="utf-8") as f:
+                filed = max(json.load(f)["accn_to_reportdate"].values())
+        except (OSError, ValueError, KeyError):
+            continue
+        if filed > latest["report_date"]:
+            problems.append(f"{t} の {filed} 期の書類が保存に無い")
+    if problems:
+        detail = " / ".join(problems)
+        return result(f"⚠️  {detail}", False, detail)
+    detail = f"{len(tickers)}銘柄・{documents}本（うち DEF 14A {proxies}本）"
+    return result(f"✅ {detail}", True, detail)
+
+
 def build_one_line(run_date: str, results: dict, summary: str = "") -> str:
     """Discord の1行。summary は「⚠️ 3件（うち 🆕 1件、最長6日連続）」（common/health_history.py）。あれば状態の後ろに置く"""
     severity = _overall_severity(results)
@@ -1278,7 +1324,7 @@ def build_one_line(run_date: str, results: dict, summary: str = "") -> str:
         "A": "SEC", "B": "Score", "C": "Latest", "D": "Actions", "E": "Silo",
         "F": "Tail", "G": "Hype", "H": "Config", "I": "EPS", "J": "CronRuns",
         "K": "TickerAudit", "L": "MacroData", "M": "SecFresh", "N": "Headlines", "O": "Intraday",
-        "P": "ExtChange", "Q": "Fresh", "R": "DailyVal", "S": "Materials",
+        "P": "ExtChange", "Q": "Fresh", "R": "DailyVal", "S": "Materials", "T": "FilingText",
     }
     for key, label in labels.items():
         r = results.get(key, {})
@@ -1472,6 +1518,8 @@ def main() -> int:
     label_r, ok_r, det_r = r["label"], r["ok"], r["detail"]
     s_ = _check_s()
     label_s, ok_s, det_s = s_["label"], s_["ok"], s_["detail"]
+    t_ = _check_t()
+    label_t, ok_t, det_t = t_["label"], t_["ok"], t_["detail"]
 
     results = {
         "A": {"ok": ok_a, "short": det_a.split("件")[0] + "件" if "件" in det_a else det_a[:10]},
@@ -1502,10 +1550,12 @@ def main() -> int:
         "R": {"ok": ok_r, "short": det_r},
         # S（大きく動いた日の事後分析の材料、[[MARKETPULSE-MOVE-POSTMORTEM-EPIC-1]] ③）も切らない
         "S": {"ok": ok_s, "short": det_s},
+        # T（開示の本文の保存、[[STONKS-DEFICIT-REALITY-EPIC-1]] ③）も切らない（どの銘柄かが通知から読めるように）
+        "T": {"ok": ok_t, "short": det_t},
     }
     labels = {"A": label_a, "B": label_b, "C": label_c, "D": label_d, "E": label_e, "F": label_f, "G": label_g,
               "H": label_h, "I": label_i, "J": label_j, "K": label_k, "L": label_l, "M": label_m,
-              "N": label_n, "O": label_o, "P": label_p, "Q": label_q, "R": label_r, "S": label_s}
+              "N": label_n, "O": label_o, "P": label_p, "Q": label_q, "R": label_r, "S": label_s, "T": label_t}
     for key, r in results.items():
         r["severity"] = _item_severity(labels[key], r["ok"])
     # Jは自身の判定（⚪初回待ちを含む）の絵文字をそのまま使う
@@ -1545,6 +1595,7 @@ def main() -> int:
         print(f"[Q] Freshness:     {label_q}")
         print(f"[R] DailyValidation: {label_r}")
         print(f"[S] Materials:     {label_s}")
+        print(f"[T] FilingText:    {label_t}")
         print(f"Overall: {_overall_text(severity, n_problem)}")
         if summary:
             print(f"継続: {summary}")

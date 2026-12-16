@@ -9,14 +9,14 @@
 
 **件数**: 出力 20（ファイル 20・人が見るもの 0）／読み手0件 0／テストだけ 0／1件 4／2件以上 16／規則の二重 0（検出式 14種のうち。TAILのファイルを含むもの 0）
 
-**画面の項目**: 画面が読むキー 215（この段階の書き手あり 203・ほかの書き手あり 9・画面の中で作る値 3・**書き手なし 0**）／書き手があるのに誰も読まないキー **27**（今の書き手のコードに無いキー 16 は数えない）
+**画面の項目**: 画面が読むキー 215（この段階の書き手あり 203・ほかの書き手あり 9・画面の中で作る値 3・**書き手なし 0**）／書き手があるのに誰も読まないキー **27**（今の書き手のコードに無いキー 15 は数えない）
 
 **止める条件**（1割）: 書き手が外にもある・書き手のパスを決めきれない 0＋0件（0.0%）、読み方を決めきれない読み込み 0件＋ファイル名で当たった行 9件／解決できた読み込み 38件＋ファイル名で当たった行 65件（8.0%）→ 当たらない
 
 読み手の照合（2026-10-21から）: ファイル名で当たった行は、その行のパスを組み立て（os.path.join・f文字列・Path の /・モジュールの定数・JS の + と定数・ワークフローの代入）までたどって解決し、出力のパスの型と全体で照合する。同じ名前の別のフォルダのファイルを読む行・ファイル名を比べるだけの行は読み手にしない。ワークフローの cp・rsync で写したファイルを読む行は、元の出力の読み手とする
 
 フォルダを決めきれない行（ファイル名で当たった行）:
-- `browser_checks/check_eps_revision_mark.py` 行 24（`docs/portfolio/tail/data/ctrl/{T}/latest.json`）: `lat = {p.name: json.loads((p / "latest.json").read_text(encoding="utf-8")) for p in DATA.iterdir() if (p / "latest.json"`
+- `browser_checks/check_eps_revision_mark.py` 行 25（`docs/portfolio/tail/data/ctrl/{T}/latest.json`）: `lat = {p.name: json.loads((p / "latest.json").read_text(encoding="utf-8")) for p in DATA.iterdir() if (p / "latest.json"`
 - `common/method_change.py` 行 43（`docs/portfolio/tail/data/ctrl/{T}/latest.json`）: `"tanuki": ("docs/value-monitor/tanuki_valuation/data", "{T}/latest.json"),`
 - `scripts/method_change_scope.py` 行 89（`docs/portfolio/tail/data/{item_key}/{T}/latest.json`）: `elif os.path.isfile(os.path.join(p, "latest.json")):`
 - `scripts/method_change_scope.py` 行 90（`docs/portfolio/tail/data/{item_key}/{T}/latest.json`）: `put(name, flatten(_read(os.path.join(p, "latest.json"))))`
@@ -46,11 +46,11 @@
 | 2件以上 | `docs/portfolio/tail/data/kpi/{T}_layer2.json`<br>（9ファイル） | 銘柄ごとのXBRLのセグメント・KPIの四半期の値（Layer2）。TANUKI VALUATIONのセグメント成長率（segment_growth_xbrl.py）も読む。 | `xbrl_segment_fetcher.py:_write_layer2_output` | 8・テスト4 | portfolio/index.html（経由）<br>portfolio/tail/detail.html（直接）<br>portfolio/tail/index.html（直接）<br>value-monitor/adjusted_eps_analyzer/index.html（経由）<br>value-monitor/adjusted_eps_analyzer/stock.html（経由）<br>value-monitor/hypecore/detail.html（経由）<br>value-monitor/stonks-silo/index.html（経由）<br>value-monitor/tanuki_score/index.html（経由）<br>value-monitor/tanuki_valuation/index.html（経由）<br>value-monitor/tanuki_valuation/stock.html（経由） | 効く: 理論株価・判定（TANUKI VALUATION）・TANUKI TAILの画面（保有銘柄の監視） | — | 残す（2026-10-22） |
 | 2件以上 | `docs/portfolio/tail/data/kpi_proposals/{T}_proposal.json`<br>（9ファイル） | 銘柄ごとのKPIの提案。**AIの出力（Grok）**: proposed_kpis・rejected_kpis（却下はXBRLとの照合の結果）。kpi_proposer.py は手で動かす（CLAUDE_CODE_START.md「TANUKI TAIL 銘柄追加手順」。ワークフローは無い） | `kpi_proposer.py:propose_kpis`<br>`kpi_proposer.py:propose_kpis`<br>`kpi_proposer.py:propose_kpis` | 3・テスト2 | portfolio/tail/index.html（直接） | 効く: TANUKI TAILの画面（保有銘柄の監視） | — | 残す（2026-10-22） |
 | 2件以上 | `docs/portfolio/tail/data/positions/{T}_thesis.json`<br>（11ファイル） | 銘柄ごとの投資の仮説（エントリーの理由・条件・撤退の目安・監視するKPI）。画面の入力から書く（人の入力） | `workflow_write.py:register_position`<br>`workflow_write.py:confirm_kpis` | 4・テスト2 | portfolio/tail/detail.html（直接）<br>portfolio/tail/index.html（経由） | 効く: TANUKI TAILの画面（保有銘柄の監視） | AS-IS-455 | 残す（2026-10-22） |
-| 2件以上 | `docs/portfolio/tail/data/positions_index.json`<br>（1ファイル） | TAILの保有・監視銘柄の一覧（positions）。画面の入力（Position Write）から書き、RSS Monitor・SEC Ctrl・Items・Market Pulse等が監視の対象に読む | `workflow_write.py:register_position` | 10・テスト4 | common/ticker-links.js（直接）<br>market-monitor/market-pulse/index.html（経由）<br>portfolio/tail/decision_log.html（経由）<br>portfolio/tail/detail.html（直接）<br>portfolio/tail/index.html（直接）<br>value-monitor/tanuki_score/index.html（経由） | 効く: TANUKI TAILの画面（保有銘柄の監視） | AS-IS-469 | 残す（2026-10-22） |
+| 2件以上 | `docs/portfolio/tail/data/positions_index.json`<br>（1ファイル） | TAILの保有・監視銘柄の一覧（positions）。画面の入力（Position Write）から書き、RSS Monitor・SEC Ctrl・Items・Market Pulse等が監視の対象に読む | `workflow_write.py:register_position` | 14・テスト4 | common/ticker-links.js（直接）<br>market-monitor/market-pulse/index.html（経由）<br>market-monitor/market-pulse/postmortem.html（経由）<br>portfolio/tail/decision_log.html（経由）<br>portfolio/tail/detail.html（直接）<br>portfolio/tail/index.html（直接）<br>value-monitor/tanuki_score/index.html（経由） | 効く: TANUKI TAILの画面（保有銘柄の監視） | AS-IS-469 | 残す（2026-10-22） |
 | 2件以上 | `docs/portfolio/tail/data/prediction_history.json`<br>（1ファイル） | レビューの予想（AIの出力のKPIの予想）と実績の突合の履歴（予想の当たり外れ） | `prediction_tracker.py:main` | 3・テスト1 | portfolio/tail/detail.html（経由）<br>portfolio/tail/index.html（直接） | 効く: TANUKI TAILの画面（保有銘柄の監視） | AS-IS-506 | 残す（2026-10-22） |
 | 2件以上 | `docs/portfolio/tail/data/review_queue.json`<br>（1ファイル） | 四半期のレビューを作る待ち行列（新規提出で積み、レビューを作ったら completed・古い期は superseded） | `edgar_rss_monitor.py:save_queue`<br>`quarterly_review_generator.py:save_queue` | 9・テスト4（1） | portfolio/tail/detail.html（直接）<br>portfolio/tail/index.html（直接） | 効く: TANUKI TAILの画面（保有銘柄の監視） | AS-IS-394・AS-IS-406・AS-IS-407・AS-IS-408・AS-IS-409・AS-IS-410・AS-IS-481 | 残す（2026-10-22） |
-| 2件以上 | `docs/portfolio/tail/data/reviews/{T}_{Q}_review.json`<br>（51ファイル） | 銘柄・四半期ごとのレビュー。**AIの出力（Grok）**: stage1（健康度・推奨・理由等）・stage2（シナリオ〈bull/base/bear〉・KPIの予想等）・call2。grok_call1_success・grok_call2_success・stage2_json_valid はAIの呼び出しの結果の印、kpi_snapshot・layer3_snapshot・macro_snapshot は作った時点の入力の控え。レビューは対象の期にかかわらず作った時点の最新の財務で書かれる（[[TAIL-REVIEW-PERIOD-FILTER-1]]。06-06の一括生成の分は[[TAIL-REVIEW-BACKFILL-DATA-PERIOD-1]]、統合済み） | `quarterly_review_generator.py:generate_review` | 2・テスト2 | portfolio/tail/detail.html（経由）<br>portfolio/tail/index.html（経由） | — | — | 残す（2026-10-22） |
-| 2件以上 | `docs/portfolio/tail/data/rss_fetch_status.json`<br>（0ファイル） | RSS Monitor の直近の全銘柄の実行で、取得に失敗した銘柄。ワークフローの最後の段（全銘柄の失敗は失敗にする）と System Health の [F] が読む | `edgar_rss_monitor.py:report_fetch_failures` | 3・テスト3（3） | portfolio/tail/detail.html（経由）<br>portfolio/tail/index.html（経由） | — | — | 残す（2026-10-22） |
+| 2件以上 | `docs/portfolio/tail/data/reviews/{T}_{Q}_review.json`<br>（52ファイル） | 銘柄・四半期ごとのレビュー。**AIの出力（Grok）**: stage1（健康度・推奨・理由等）・stage2（シナリオ〈bull/base/bear〉・KPIの予想等）・call2。grok_call1_success・grok_call2_success・stage2_json_valid はAIの呼び出しの結果の印、kpi_snapshot・layer3_snapshot・macro_snapshot は作った時点の入力の控え。レビューは対象の期にかかわらず作った時点の最新の財務で書かれる（[[TAIL-REVIEW-PERIOD-FILTER-1]]。06-06の一括生成の分は[[TAIL-REVIEW-BACKFILL-DATA-PERIOD-1]]、統合済み） | `quarterly_review_generator.py:generate_review` | 2・テスト2 | portfolio/tail/detail.html（経由）<br>portfolio/tail/index.html（経由） | — | — | 残す（2026-10-22） |
+| 2件以上 | `docs/portfolio/tail/data/rss_fetch_status.json`<br>（1ファイル） | RSS Monitor の直近の全銘柄の実行で、取得に失敗した銘柄。ワークフローの最後の段（全銘柄の失敗は失敗にする）と System Health の [F] が読む | `edgar_rss_monitor.py:report_fetch_failures` | 3・テスト3（3） | portfolio/tail/detail.html（経由）<br>portfolio/tail/index.html（経由） | — | — | 残す（2026-10-22） |
 | 2件以上 | `docs/portfolio/tail/data/{item_key}/{T}/index.json`<br>（44ファイル） | 銘柄・項目ごとに取った期の一覧（periods）。型は ctrl/{T}/index.json にも当たり、読み手の1件（sec_ctrl_fetcher.py）は ctrl の分 | `sec_items_fetcher.py:_save_result` | 2・テスト2 | portfolio/tail/index.html（直接） | 効く: TANUKI TAILの画面（保有銘柄の監視） | AS-IS-469 | 残す（2026-10-22） |
 | 2件以上 | `docs/portfolio/tail/data/{item_key}/{T}/latest.json`<br>（44ファイル） | 銘柄ごとの最新のMD&A・リスク要因・訴訟（item_key = mda・risk_factors・legal_proceedings）の抜粋。**AIの出力（Grok）**: excerpt_ja（和訳）。segment_outlook（MD&Aのセグメントの見通し）は2026-10-22に生成を止め、過去のファイルにだけ残る。型は ctrl/ にも当たる。 | `sec_items_fetcher.py:_save_result` | 5・テスト7 | portfolio/tail/detail.html（直接）<br>portfolio/tail/index.html（直接） | 効く: TANUKI TAILの画面（保有銘柄の監視） | AS-IS-056・AS-IS-071 | 残す（2026-10-22） |
 | 2件以上 | `docs/portfolio/tail/data/{item_key}/{T}/{Q}.json`<br>（248ファイル） | 銘柄・期ごとのMD&A・リスク要因・訴訟の抜粋の控え。**AIの出力**: excerpt_ja（segment_outlook は2026-10-22に生成を止めた）。型は ctrl/ にも当たる | `sec_items_fetcher.py:_save_result` | 7・テスト10 | portfolio/tail/detail.html（直接）<br>portfolio/tail/index.html（直接） | 効く: TANUKI TAILの画面（保有銘柄の監視） | AS-IS-013・AS-IS-019・AS-IS-033・AS-IS-046・AS-IS-047・AS-IS-056・AS-IS-071・AS-IS-300・AS-IS-334・AS-IS-388・AS-IS-390・AS-IS-391・AS-IS-469・AS-IS-481 | 残す（2026-10-22） |
@@ -82,7 +82,7 @@
 
 ### `docs/portfolio/tail/data/rss_state.json`（1件）
 - 起動元: .github/workflows/TANUKI_TAIL_RSS_Monitor.yml
-- 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `ADBE`(0)・`APP`(0)・`CELH`(0)・`CRWV`(0)・`NVDA`(0)・`PLTR`(0)・`SOFI`(0)・`SOUN`(0)・`TSLA`(0)
+- 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `ADBE`(0)・`APP`(0)・`AVGO`(0)・`CELH`(0)・`CRWV`(0)・`NVDA`(0)・`ONDS`(0)・`PLTR`(0)・`SOFI`(0)・`SOUN`(0)・`TSLA`(0)
 - Python・保存済みファイル: `src/tail/edgar_rss_monitor.py` 行 41・340・652・694（経由 `src/tail/edgar_rss_monitor.py::load_state`）
 - 画面（経由（src/tail/edgar_rss_monitor.py → docs/portfolio/tail/data/review_queue.json））: `docs/portfolio/tail/detail.html`
 - 画面（経由（src/tail/edgar_rss_monitor.py → docs/portfolio/tail/data/review_queue.json））: `docs/portfolio/tail/index.html`
@@ -106,25 +106,25 @@
 
 ### `docs/portfolio/tail/data/ctrl/{T}/latest.json`（2件以上）
 - 起動元: .github/workflows/TANUKI_TAIL_SEC_Ctrl.yml
-- 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `effective`(3)・`fetched_at`(3)・`filing_date`(4)・`item4_excerpt`(3)・`item4_excerpt_ja`(2)・`material_weaknesses`(2)・`quarter`(2)・`report_date`(2)・`significant_deficiencies`(2)・`ticker`(4)
-- Python・保存済みファイル: `common/system_health.py` 行 226・1401・1513（経由 `common/system_health.py::check_f_tail`）
-- Python・保存済みファイル: `src/tail/sec_ctrl_fetcher.py` 行 256・258・286（経由 `src/tail/sec_ctrl_fetcher.py::_stored_latest`）
+- 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `effective`(3)・`fetched_at`(3)・`filing_date`(4)・`item4_excerpt`(3)・`item4_excerpt_ja`(2)・`material_weaknesses`(2)・`quarter`(2)・`report_date`(3)・`significant_deficiencies`(2)・`ticker`(4)
+- Python・保存済みファイル: `common/system_health.py` 行 226・1499・1621（経由 `common/system_health.py::check_f_tail`）
+- Python・保存済みファイル: `src/tail/sec_ctrl_fetcher.py` 行 244・246・274（経由 `src/tail/sec_ctrl_fetcher.py::_stored_latest`）
 - JS・HTML・保存済みファイル: `docs/portfolio/tail/index.html` 行 895・1403
 - テスト・保存済みファイル: `tests/test_event_marks.py` 行 155（経由 `src/tail/sec_ctrl_fetcher.py::_stored_latest`）
 - テスト・保存済みファイル: `tests/test_sec_freshness.py` 行 505（経由 `common/system_health.py::check_f_tail`）
-- テスト・保存済みファイル: `tests/test_system_health_workflow_monitor.py` 行 300・308・440・453（経由 `common/system_health.py::check_f_tail`）
+- テスト・保存済みファイル: `tests/test_system_health_workflow_monitor.py` 行 304・312・444・457（経由 `common/system_health.py::check_f_tail`）
 - テスト・保存済みファイル: `tests/test_tail_rss_fetch_failure.py` 行 48（経由 `common/system_health.py::check_f_tail`）
 
 ### `docs/portfolio/tail/data/ctrl/{T}/{Q}.json`（2件以上）
 - 起動元: .github/workflows/TANUKI_TAIL_SEC_Ctrl.yml
-- 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `effective`(3)・`fetched_at`(3)・`filing_date`(4)・`item4_excerpt`(3)・`item4_excerpt_ja`(2)・`material_weaknesses`(2)・`quarter`(2)・`quarters`(2)・`report_date`(2)・`significant_deficiencies`(2)・`ticker`(4)
-- Python・保存済みファイル: `common/system_health.py` 行 226・1401・1513（経由 `common/system_health.py::check_f_tail`）
-- Python・保存済みファイル: `src/tail/sec_ctrl_fetcher.py` 行 256・258・286（経由 `src/tail/sec_ctrl_fetcher.py::_stored_latest`）
+- 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `effective`(3)・`fetched_at`(3)・`filing_date`(4)・`item4_excerpt`(3)・`item4_excerpt_ja`(2)・`material_weaknesses`(2)・`quarter`(2)・`quarters`(2)・`report_date`(3)・`significant_deficiencies`(2)・`ticker`(4)
+- Python・保存済みファイル: `common/system_health.py` 行 226・1499・1621（経由 `common/system_health.py::check_f_tail`）
+- Python・保存済みファイル: `src/tail/sec_ctrl_fetcher.py` 行 244・246・274（経由 `src/tail/sec_ctrl_fetcher.py::_stored_latest`）
 - JS・HTML・保存済みファイル: `docs/portfolio/tail/index.html` 行 895・1395・1402・1403・2436
 - テスト・保存済みファイル: `tests/test_event_marks.py` 行 155（経由 `src/tail/sec_ctrl_fetcher.py::_stored_latest`）
 - テスト・保存済みファイル: `tests/test_output_inventory_check.py` 行 475
 - テスト・保存済みファイル: `tests/test_sec_freshness.py` 行 505（経由 `common/system_health.py::check_f_tail`）
-- テスト・保存済みファイル: `tests/test_system_health_workflow_monitor.py` 行 300・308・440・453（経由 `common/system_health.py::check_f_tail`）
+- テスト・保存済みファイル: `tests/test_system_health_workflow_monitor.py` 行 304・312・444・457（経由 `common/system_health.py::check_f_tail`）
 - テスト・保存済みファイル: `tests/test_tail_rss_fetch_failure.py` 行 48（経由 `common/system_health.py::check_f_tail`）
 
 ### `docs/portfolio/tail/data/journal.json`（2件以上）
@@ -144,7 +144,7 @@
 - Python・保存済みファイル: `src/tail/quarterly_review_generator.py` 行 129・133・1617・1828・1840・1864（経由 `src/tail/quarterly_review_generator.py::load_layer2_kpi`、`src/tail/tail_dcf_bridge.py::_load_layer2_kpi`）
 - Python・保存済みファイル: `src/tail/tail_dcf_bridge.py` 行 105・108・206・337・349（経由 `src/tail/tail_dcf_bridge.py::_load_layer2_kpi`）
 - Python・保存済みファイル: `src/value/tanuki_valuation/calculator/segment_growth_xbrl.py` 行 199・203・251・335・360（経由 `src/value/tanuki_valuation/calculator/segment_growth_xbrl.py::_load_layer2_kpi_series`）
-- Python・保存済みファイル: `src/value/tanuki_valuation/pipeline.py` 行 3414（経由 `src/value/tanuki_valuation/calculator/segment_growth_xbrl.py::_load_layer2_kpi_series`）
+- Python・保存済みファイル: `src/value/tanuki_valuation/pipeline.py` 行 3412（経由 `src/value/tanuki_valuation/calculator/segment_growth_xbrl.py::_load_layer2_kpi_series`）
 - JS・HTML・保存済みファイル: `docs/portfolio/tail/detail.html` 行 323
 - JS・HTML・保存済みファイル: `docs/portfolio/tail/index.html` 行 1371
 - テスト・保存済みファイル: `tests/test_check41_registration_ng.py` 行 89（経由 `common/sec_data/report_consistency_check.py::_check_kpi_fetch_failures`）
@@ -164,7 +164,7 @@
 - 起動元: ワークフローから書き手を呼ぶ参照が見つからない
 - 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `generated_at`(1)・`proposed_kpis`(2)・`rejected_kpis`(1)・`thesis_version`(0)・`ticker`(5)
 - Python・保存済みファイル: `common/sec_data/report_consistency_check.py` 行 2200・2204・3548・3752（経由 `common/sec_data/report_consistency_check.py::_check_kpi_rejected_proposals`）
-- Python・保存済みファイル: `src/tail/text_kpi_extractor.py` 行 91・95・539・654・666（経由 `src/tail/text_kpi_extractor.py::load_proposal`）
+- Python・保存済みファイル: `src/tail/text_kpi_extractor.py` 行 92・96・527・642・654（経由 `src/tail/text_kpi_extractor.py::load_proposal`）
 - JS・HTML・保存済みファイル: `docs/portfolio/tail/index.html` 行 2607
 - テスト・保存済みファイル: `tests/test_check41_registration_ng.py` 行 89（経由 `common/sec_data/report_consistency_check.py::_check_kpi_rejected_proposals`）
 - テスト・保存済みファイル: `tests/test_registration_consistency_gate.py` 行 65・72・78・83（経由 `common/sec_data/report_consistency_check.py::_check_kpi_rejected_proposals`）
@@ -182,15 +182,19 @@
 
 ### `docs/portfolio/tail/data/positions_index.json`（2件以上）
 - 起動元: .github/workflows/TANUKI_TAIL_Position_Write.yml
-- 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `positions`(11)
+- 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `positions`(12)
+- Python・保存済みファイル: `common/filing_text/store.py` 行 52（経由 `src/tail/edgar_rss_monitor.py::get_monitored_tickers`）
+- Python・保存済みファイル: `common/sec_data/fetcher.py` 行 446（経由 `src/tail/edgar_rss_monitor.py::get_monitored_tickers`）
 - Python・保存済みファイル: `common/sec_data/report_consistency_check.py` 行 1946・2019・2031・2124・2199・3520・3528・3536・3548・3752（経由 `src/tail/edgar_rss_monitor.py::get_excluded_positions`、`src/tail/edgar_rss_monitor.py::get_monitored_tickers`）
+- Python・保存済みファイル: `common/system_health.py` 行 1284（経由 `src/tail/edgar_rss_monitor.py::get_monitored_tickers`）
 - Python・保存済みファイル: `scripts/analysis/market_pulse_redesign.py` 行 399・478（経由 `src/tail/edgar_rss_monitor.py::get_monitored_tickers`）
 - Python・保存済みファイル: `src/market/market_pulse/collect_and_send.py` 行 1615・1649・2033（経由 `src/tail/edgar_rss_monitor.py::get_monitored_tickers`）
+- Python・保存済みファイル: `src/market/market_pulse/postmortem_page.py` 行 106・148・164（経由 `src/tail/edgar_rss_monitor.py::get_monitored_tickers`）
 - Python・保存済みファイル: `src/market/market_pulse/sector_rotation.py` 行 236・272（経由 `src/tail/edgar_rss_monitor.py::get_monitored_tickers`）
 - Python・保存済みファイル: `src/tail/edgar_rss_monitor.py` 行 39・240・274・311・317・635・636・694（経由 `src/tail/edgar_rss_monitor.py::get_excluded_positions`、`src/tail/edgar_rss_monitor.py::get_monitored_tickers`）
-- Python・保存済みファイル: `src/tail/sec_ctrl_fetcher.py` 行 39・361・380・442（経由 `src/tail/sec_ctrl_fetcher.py::load_tail_tickers`）
+- Python・保存済みファイル: `src/tail/sec_ctrl_fetcher.py` 行 40・349・368・430（経由 `src/tail/sec_ctrl_fetcher.py::load_tail_tickers`）
 - Python・保存済みファイル: `src/tail/workflow_write.py` 行 32
-- JS・HTML・保存済みファイル: `docs/common/ticker-links.js` 行 37
+- JS・HTML・保存済みファイル: `docs/common/ticker-links.js` 行 39
 - JS・HTML・保存済みファイル: `docs/portfolio/tail/detail.html` 行 386
 - JS・HTML・保存済みファイル: `docs/portfolio/tail/index.html` 行 867
 - テスト・保存済みファイル: `tests/test_check41_registration_ng.py` 行 89（経由 `src/tail/edgar_rss_monitor.py::get_monitored_tickers`）
@@ -198,6 +202,7 @@
 - テスト・保存済みファイル: `tests/test_tail_sec_ctrl_fetcher.py` 行 26・74
 - テスト・保存済みファイル: `tests/test_tail_workflow_write.py` 行 27
 - 画面（経由（src/market/market_pulse/collect_and_send.py → docs/market-monitor/market-pulse/data/market_data.json））: `docs/market-monitor/market-pulse/index.html`
+- 画面（経由（src/market/market_pulse/postmortem_page.py → docs/market-monitor/market-pulse/data/postmortem/index.json））: `docs/market-monitor/market-pulse/postmortem.html`
 - 画面（経由（src/tail/workflow_write.py → docs/portfolio/tail/data/journal.json））: `docs/portfolio/tail/decision_log.html`
 - 画面（経由（src/market/market_pulse/collect_and_send.py → docs/market-monitor/market-pulse/data/latest.json））: `docs/value-monitor/tanuki_score/index.html`
 
@@ -240,14 +245,15 @@
 
 ### `docs/portfolio/tail/data/rss_fetch_status.json`（2件以上）
 - 起動元: .github/workflows/TANUKI_TAIL_RSS_Monitor.yml
+- 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `checked_at`(3)・`failed`(4)・`tickers`(6)
 - Python・その場で計算: `common/sec_data/report_consistency_check.py` 行 1946・2031・2124・2199（経由 `src/tail/edgar_rss_monitor.py::get_monitored_tickers`）
 - Python・その場で計算: `scripts/analysis/market_pulse_redesign.py` 行 399（経由 `src/tail/edgar_rss_monitor.py::get_monitored_tickers`）
 - Python・その場で計算: `src/market/market_pulse/sector_rotation.py` 行 236（経由 `src/tail/edgar_rss_monitor.py::get_monitored_tickers`）
-- Python・保存済みファイル: `common/system_health.py` 行 231・244・246・1401・1513（経由 `common/system_health.py::_rss_fetch_failed`）
+- Python・保存済みファイル: `common/system_health.py` 行 231・244・246・1499・1621（経由 `common/system_health.py::_rss_fetch_failed`）
 - Python・保存済みファイル: `src/tail/edgar_rss_monitor.py` 行 43・548・626・694（経由 `src/tail/edgar_rss_monitor.py::assert_fetched`）
 - ワークフロー・保存済みファイル: `.github/workflows/TANUKI_TAIL_RSS_Monitor.yml` 行 130
 - テスト・保存済みファイル: `tests/test_sec_freshness.py` 行 505（経由 `common/system_health.py::_rss_fetch_failed`）
-- テスト・保存済みファイル: `tests/test_system_health_workflow_monitor.py` 行 300・308・440・453（経由 `common/system_health.py::_rss_fetch_failed`）
+- テスト・保存済みファイル: `tests/test_system_health_workflow_monitor.py` 行 304・312・444・457（経由 `common/system_health.py::_rss_fetch_failed`）
 - テスト・保存済みファイル: `tests/test_tail_rss_fetch_failure.py` 行 28・32・33・36・39・43・48（経由 `common/system_health.py::_rss_fetch_failed`、`src/tail/edgar_rss_monitor.py::assert_fetched`）
 - 画面（経由（src/tail/edgar_rss_monitor.py → docs/portfolio/tail/data/review_queue.json））: `docs/portfolio/tail/detail.html`
 - 画面（経由（src/tail/edgar_rss_monitor.py → docs/portfolio/tail/data/review_queue.json））: `docs/portfolio/tail/index.html`
@@ -255,16 +261,16 @@
 ### `docs/portfolio/tail/data/{item_key}/{T}/index.json`（2件以上）
 - 起動元: .github/workflows/TANUKI_TAIL_SEC_Items.yml
 - 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `periods`(1)・`quarters`(2)
-- Python・保存済みファイル: `src/tail/sec_ctrl_fetcher.py` 行 409・417・442（経由 `src/tail/sec_ctrl_fetcher.py::main`）
+- Python・保存済みファイル: `src/tail/sec_ctrl_fetcher.py` 行 397・405・430（経由 `src/tail/sec_ctrl_fetcher.py::main`）
 - JS・HTML・保存済みファイル: `docs/portfolio/tail/index.html` 行 1395
 - テスト・保存済みファイル: `tests/test_output_inventory_check.py` 行 475
 - テスト・保存済みファイル: `tests/test_tail_sec_items_fetcher.py` 行 188・196・197
 
 ### `docs/portfolio/tail/data/{item_key}/{T}/latest.json`（2件以上）
 - 起動元: .github/workflows/TANUKI_TAIL_SEC_Items.yml
-- 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `accession`(3)・`changed`(3)・`effective`(4)・`excerpt`(2)・`excerpt_ja`(2)・`fetched_at`(3)・`filing_date`(6)・`item4_excerpt`(3)・`item4_excerpt_ja`(2)・`item_key`(1)・`material_weaknesses`(3)・`period`(2)・`quarter`(3)・`report_date`(3)・`segment_outlook`(1)・`significant_deficiencies`(3)・`source`(3)・`ticker`(8)
-- Python・保存済みファイル: `common/system_health.py` 行 226・1401・1513（経由 `common/system_health.py::check_f_tail`）
-- Python・保存済みファイル: `src/tail/sec_ctrl_fetcher.py` 行 256・258・286・397・408・442（経由 `src/tail/sec_ctrl_fetcher.py::_stored_latest`、`src/tail/sec_ctrl_fetcher.py::main`）
+- 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `accession`(3)・`changed`(3)・`effective`(4)・`excerpt`(2)・`excerpt_ja`(2)・`fetched_at`(3)・`filing_date`(6)・`item4_excerpt`(3)・`item4_excerpt_ja`(2)・`item_key`(1)・`material_weaknesses`(3)・`period`(3)・`quarter`(3)・`report_date`(4)・`segment_outlook`(1)・`significant_deficiencies`(3)・`source`(3)・`ticker`(8)
+- Python・保存済みファイル: `common/system_health.py` 行 226・1499・1621（経由 `common/system_health.py::check_f_tail`）
+- Python・保存済みファイル: `src/tail/sec_ctrl_fetcher.py` 行 244・246・274・385・396・430（経由 `src/tail/sec_ctrl_fetcher.py::_stored_latest`、`src/tail/sec_ctrl_fetcher.py::main`）
 - Python・保存済みファイル: `tools/sim/sim.py` 行 193・195・205・215・216・245・262・263・303・305・310（経由 `tools/sim/sim.py::_latest`、`tools/sim/sim.py::_tickers`、`tools/sim/sim.py::cmd_scope`）
 - JS・HTML・保存済みファイル: `docs/portfolio/tail/detail.html` 行 340
 - JS・HTML・保存済みファイル: `docs/portfolio/tail/index.html` 行 895・1403
@@ -272,17 +278,17 @@
 - テスト・保存済みファイル: `tests/test_registration_consistency_gate.py` 行 169
 - テスト・保存済みファイル: `tests/test_sec_freshness.py` 行 505（経由 `common/system_health.py::check_f_tail`）
 - テスト・保存済みファイル: `tests/test_sim_tools.py` 行 16・25・26・36・37・38（経由 `tests/test_sim_tools.py::_put`）
-- テスト・保存済みファイル: `tests/test_system_health_workflow_monitor.py` 行 300・308・440・453（経由 `common/system_health.py::check_f_tail`）
+- テスト・保存済みファイル: `tests/test_system_health_workflow_monitor.py` 行 304・312・444・457（経由 `common/system_health.py::check_f_tail`）
 - テスト・保存済みファイル: `tests/test_tail_rss_fetch_failure.py` 行 48（経由 `common/system_health.py::check_f_tail`）
 - テスト・保存済みファイル: `tests/test_tail_sec_items_fetcher.py` 行 186・202・225・226
 
 ### `docs/portfolio/tail/data/{item_key}/{T}/{Q}.json`（2件以上）
 - 起動元: .github/workflows/TANUKI_TAIL_SEC_Items.yml
-- 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `accession`(5)・`changed`(3)・`effective`(4)・`excerpt`(4)・`excerpt_ja`(4)・`fetched_at`(5)・`filing_date`(9)・`item4_excerpt`(3)・`item4_excerpt_ja`(2)・`item_key`(3)・`material_weaknesses`(3)・`period`(5)・`periods`(2)・`quarter`(5)・`quarters`(5)・`report_date`(5)・`segment_outlook`(1)・`significant_deficiencies`(3)・`source`(4)・`ticker`(11)
-- Python・保存済みファイル: `common/system_health.py` 行 226・1401・1513（経由 `common/system_health.py::check_f_tail`）
+- 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `accession`(5)・`changed`(3)・`effective`(4)・`excerpt`(4)・`excerpt_ja`(4)・`fetched_at`(5)・`filing_date`(9)・`item4_excerpt`(3)・`item4_excerpt_ja`(2)・`item_key`(3)・`material_weaknesses`(3)・`period`(6)・`periods`(2)・`quarter`(5)・`quarters`(5)・`report_date`(6)・`segment_outlook`(1)・`significant_deficiencies`(3)・`source`(4)・`ticker`(11)
+- Python・保存済みファイル: `common/system_health.py` 行 226・1499・1621（経由 `common/system_health.py::check_f_tail`）
 - Python・保存済みファイル: `scripts/method_change_scope.py` 行 131・138・171・253・262（経由 `scripts/method_change_scope.py::load_snapshot`）
-- Python・保存済みファイル: `src/tail/sec_ctrl_fetcher.py` 行 256・258・286・397・407・408・409・417・442（経由 `src/tail/sec_ctrl_fetcher.py::_stored_latest`、`src/tail/sec_ctrl_fetcher.py::main`）
-- Python・保存済みファイル: `src/tail/sec_items_fetcher.py` 行 361・363・371・407・472・601・608（経由 `src/tail/sec_items_fetcher.py::_stored_period`）
+- Python・保存済みファイル: `src/tail/sec_ctrl_fetcher.py` 行 244・246・274・385・395・396・397・405・430（経由 `src/tail/sec_ctrl_fetcher.py::_stored_latest`、`src/tail/sec_ctrl_fetcher.py::main`）
+- Python・保存済みファイル: `src/tail/sec_items_fetcher.py` 行 166・168・176・221・271・388・395（経由 `src/tail/sec_items_fetcher.py::_stored_period`）
 - Python・保存済みファイル: `tools/sim/sim.py` 行 174・178・182・193・195・205・215・216・245・262・263・301 ほか3（経由 `tools/sim/sim.py::_latest`、`tools/sim/sim.py::_tickers`、`tools/sim/sim.py::cmd_eps` ほか）
 - JS・HTML・保存済みファイル: `docs/portfolio/tail/detail.html` 行 340
 - JS・HTML・保存済みファイル: `docs/portfolio/tail/index.html` 行 895・1395・1402・1403・2436
@@ -292,10 +298,10 @@
 - テスト・保存済みファイル: `tests/test_reference_check.py` 行 24
 - テスト・保存済みファイル: `tests/test_registration_consistency_gate.py` 行 169
 - テスト・保存済みファイル: `tests/test_sec_freshness.py` 行 505（経由 `common/system_health.py::check_f_tail`）
-- テスト・保存済みファイル: `tests/test_system_health_workflow_monitor.py` 行 300・308・440・453（経由 `common/system_health.py::check_f_tail`）
+- テスト・保存済みファイル: `tests/test_system_health_workflow_monitor.py` 行 304・312・444・457（経由 `common/system_health.py::check_f_tail`）
 - テスト・保存済みファイル: `tests/test_tail_rss_fetch_failure.py` 行 48（経由 `common/system_health.py::check_f_tail`）
 - テスト・保存済みファイル: `tests/test_tail_sec_items_fetcher.py` 行 184・186・188・197・202・226
-- テスト・保存済みファイル: `tests/test_tail_sec_items_unchanged.py` 行 89・91
+- テスト・保存済みファイル: `tests/test_tail_sec_items_unchanged.py` 行 88・90
 
 ## 画面の項目
 
@@ -351,7 +357,6 @@
 - `summary`（`docs/portfolio/tail/data/{item_key}/{T}/latest.json`、`docs/portfolio/tail/data/{item_key}/{T}/{Q}.json`）
 - `superseded_at`（`docs/portfolio/tail/data/review_queue.json`）
 - `superseded_reason`（`docs/portfolio/tail/data/review_queue.json`）
-- `trend`（`docs/portfolio/tail/data/{item_key}/{T}/latest.json`、`docs/portfolio/tail/data/{item_key}/{T}/{Q}.json`）
 - `xbrl_dimension`（`docs/portfolio/tail/data/positions/{T}_thesis.json`）
 - `xbrl_member`（`docs/portfolio/tail/data/positions/{T}_thesis.json`）
 
@@ -360,7 +365,7 @@
 | 項目（画面の言葉、推定） | 元のキー | 書き手 | 行 | 投資判断に使っているか（残す／消す） |
 |---|---|---|---|---|
 | — | `entries` | この段階の書き手あり<br>`docs/portfolio/scenario/{T}/{sc_name}.json`<br>`docs/portfolio/tail/data/ctrl/{T}/index.json` | 154 | 残す（2026-10-22） |
-| — | `from` | この段階の書き手あり<br>`docs/portfolio/tail/data/kpi_proposals/{T}_proposal.json`<br>`docs/portfolio/tail/data/review_queue.json` | 114・163 | 残す（2026-10-22） |
+| — | `from` | この段階の書き手あり<br>`docs/portfolio/tail/data/ctrl/{T}/index.json`<br>`docs/portfolio/tail/data/ctrl/{T}/latest.json` | 114・163 | 残す（2026-10-22） |
 | — | `health_score_at_action` | この段階の書き手あり<br>`docs/portfolio/tail/data/journal.json`<br>`docs/portfolio/tail/data/positions/{T}_thesis.json` | 192・192 | 残す（2026-10-22） |
 | — | `key` | この段階の書き手あり<br>`docs/portfolio/tail/data/kpi_proposals/{T}_proposal.json`<br>`docs/portfolio/tail/data/review_queue.json` | 130 | 残す（2026-10-22） |
 | — | `ok` | この段階の書き手あり<br>`docs/portfolio/tail/data/kpi/{T}_layer2.json`<br>`docs/portfolio/tail/data/kpi_proposals/{T}_proposal.json` | 151 | 残す（2026-10-22） |
@@ -370,14 +375,14 @@
 | — | `tags` | この段階の書き手あり<br>`docs/portfolio/scenario/{T}/{sc_name}.json`<br>`docs/portfolio/tail/data/ctrl/{T}/index.json` | 193 | 残す（2026-10-22） |
 | — | `ticker` | この段階の書き手あり<br>`docs/portfolio/scenario/{T}/{sc_name}.json`<br>`docs/portfolio/tail/data/ctrl/{T}/index.json` | 163・174・200 | 残す（2026-10-22） |
 | — | `timestamp` | この段階の書き手あり<br>`docs/portfolio/tail/data/journal.json`<br>`docs/portfolio/tail/data/positions/{T}_thesis.json` | 188 | 残す（2026-10-22） |
-| — | `type` | この段階の書き手あり<br>`docs/portfolio/tail/data/journal.json`<br>`docs/portfolio/tail/data/kpi_proposals/{T}_proposal.json` | 175・187・201 | 残す（2026-10-22） |
+| — | `type` | この段階の書き手あり<br>`docs/portfolio/tail/data/ctrl/{T}/index.json`<br>`docs/portfolio/tail/data/ctrl/{T}/latest.json` | 175・187・201 | 残す（2026-10-22） |
 | — | `value` | この段階の書き手あり<br>`docs/portfolio/scenario/{T}/{sc_name}.json`<br>`docs/portfolio/tail/data/ctrl/{T}/index.json` | 117・171・172 | 残す（2026-10-22） |
 
 ### `docs/portfolio/tail/detail.html`（90項目）
 
 | 項目（画面の言葉、推定） | 元のキー | 書き手 | 行 | 投資判断に使っているか（残す／消す） |
 |---|---|---|---|---|
-| — | `all` | この段階の書き手あり<br>`docs/portfolio/tail/data/review_queue.json`<br>`docs/portfolio/tail/data/rss_fetch_status.json` | 314・390・404 | 残す（2026-10-22） |
+| — | `all` | この段階の書き手あり<br>`docs/portfolio/tail/data/ctrl/{T}/index.json`<br>`docs/portfolio/tail/data/ctrl/{T}/latest.json` | 314・390・404 | 残す（2026-10-22） |
 | / データの時点 | `backfilled` | この段階の書き手あり<br>`docs/portfolio/scenario/{T}/{sc_name}.json`<br>`docs/portfolio/tail/data/ctrl/{T}/index.json` | 568・607・987・988 | 残す（2026-10-22） |
 | 後付け | `backfilled_note` | この段階の書き手あり<br>`docs/portfolio/scenario/{T}/{sc_name}.json`<br>`docs/portfolio/tail/data/kpi_proposals/{T}_proposal.json` | 964 | 残す（2026-10-22） |
 | DCFシナリオ | `base` | この段階の書き手あり<br>`docs/portfolio/scenario/{T}/{sc_name}.json`<br>`docs/portfolio/tail/data/kpi_proposals/{T}_proposal.json` | 629・638・647・800 | 残す（2026-10-22） |
@@ -388,11 +393,11 @@
 | 歴史的類比: ' + esc(ha.company) + ' | `company` | この段階の書き手あり<br>`docs/portfolio/scenario/{T}/{sc_name}.json`<br>`docs/portfolio/tail/data/kpi_proposals/{T}_proposal.json` | 755・757 | 残す（2026-10-22） |
 | — | `components` | この段階の書き手あり<br>`docs/portfolio/scenario/{T}/{sc_name}.json`<br>`docs/portfolio/tail/data/ctrl/{T}/index.json` | 376 | 残す（2026-10-22） |
 | ⚠ 楽観バイアス警告 | `concerns` | この段階の書き手あり<br>`docs/portfolio/scenario/{T}/{sc_name}.json`<br>`docs/portfolio/tail/data/kpi_proposals/{T}_proposal.json` | 587 | 残す（2026-10-22） |
-| — | `current_price` | この段階の書き手あり<br>`docs/portfolio/scenario/{T}/{sc_name}.json`<br>`docs/portfolio/tail/data/kpi_proposals/{T}_proposal.json` | 378・458・648 | 残す（2026-10-22） |
+| — | `current_price` | この段階の書き手あり<br>`docs/portfolio/scenario/{T}/{sc_name}.json`<br>`docs/portfolio/tail/data/ctrl/{T}/index.json` | 378・458・648 | 残す（2026-10-22） |
 | — | `data` | この段階の書き手あり<br>`docs/portfolio/scenario/{T}/{sc_name}.json`<br>`docs/portfolio/tail/data/kpi/{T}_layer2.json` | 533・539 | 残す（2026-10-22） |
 | / データの時点 | `data_as_of` | この段階の書き手あり<br>`docs/portfolio/scenario/{T}/{sc_name}.json`<br>`docs/portfolio/tail/data/kpi_proposals/{T}_proposal.json` | 567・567 | 残す（2026-10-22） |
 | 該当する提出なし | `date` | この段階の書き手あり<br>`docs/portfolio/scenario/{T}/{sc_name}.json`<br>`docs/portfolio/tail/data/ctrl/{T}/index.json` | 884 | 残す（2026-10-22） |
-| — | `dir` | この段階の書き手あり<br>`docs/portfolio/tail/data/review_queue.json`<br>`docs/portfolio/tail/data/rss_fetch_status.json` | 340 | 残す（2026-10-22） |
+| — | `dir` | この段階の書き手あり<br>`docs/portfolio/tail/data/ctrl/{T}/index.json`<br>`docs/portfolio/tail/data/ctrl/{T}/latest.json` | 340 | 残す（2026-10-22） |
 | / データの時点 | `earnings_pending` | ほかの書き手あり<br>`docs/value-monitor/tanuki_valuation/data/AAPL/latest.json`<br>`docs/value-monitor/tanuki_valuation/data/ABBV/latest.json` | 381・570 | 残す（2026-10-22） |
 | 有効 (Effective) | `effective` | この段階の書き手あり<br>`docs/portfolio/tail/data/ctrl/{T}/index.json`<br>`docs/portfolio/tail/data/ctrl/{T}/latest.json` | 908・909 | 残す（2026-10-22） |
 | — | `entry_condition` | この段階の書き手あり<br>`docs/portfolio/tail/data/journal.json`<br>`docs/portfolio/tail/data/positions/{T}_thesis.json` | 511・512 | 残す（2026-10-22） |
@@ -400,7 +405,7 @@
 | テーゼデータなし | `entry_price` | この段階の書き手あり<br>`docs/portfolio/tail/data/journal.json`<br>`docs/portfolio/tail/data/positions/{T}_thesis.json` | 494・494 | 残す（2026-10-22） |
 | — | `entry_story` | この段階の書き手あり<br>`docs/portfolio/tail/data/journal.json`<br>`docs/portfolio/tail/data/positions/{T}_thesis.json` | 505・506 | 残す（2026-10-22） |
 | エントリーストーリー進捗 | `entry_story_progress` | この段階の書き手あり<br>`docs/portfolio/scenario/{T}/{sc_name}.json`<br>`docs/portfolio/tail/data/kpi_proposals/{T}_proposal.json` | 763・763 | 残す（2026-10-22） |
-| 出来事の記録がまだ無い | `events` | この段階の書き手あり<br>`docs/portfolio/tail/data/kpi/{T}_layer2.json`<br>`docs/portfolio/tail/data/kpi_proposals/{T}_proposal.json` | 356・879・880・880 | 残す（2026-10-22） |
+| 出来事の記録がまだ無い | `events` | この段階の書き手あり<br>`docs/portfolio/tail/data/ctrl/{T}/index.json`<br>`docs/portfolio/tail/data/ctrl/{T}/latest.json` | 356・879・880・880 | 残す（2026-10-22） |
 | — | `excerpt` | この段階の書き手あり<br>`docs/portfolio/tail/data/ctrl/{T}/index.json`<br>`docs/portfolio/tail/data/ctrl/{T}/latest.json` | 943 | 残す（2026-10-22） |
 | — | `excerpt_ja` | この段階の書き手あり<br>`docs/portfolio/tail/data/ctrl/{T}/index.json`<br>`docs/portfolio/tail/data/ctrl/{T}/latest.json` | 942 | 残す（2026-10-22） |
 | — | `exit_condition` | この段階の書き手あり<br>`docs/portfolio/tail/data/journal.json`<br>`docs/portfolio/tail/data/positions/{T}_thesis.json` | 509・510 | 残す（2026-10-22） |
@@ -410,7 +415,7 @@
 | / 提出日: | `filing_date` | この段階の書き手あり<br>`docs/portfolio/tail/data/ctrl/{T}/index.json`<br>`docs/portfolio/tail/data/ctrl/{T}/latest.json` | 933・936・936 | 残す（2026-10-22） |
 | マクロ環境の示唆 | `five_perspectives` | この段階の書き手あり<br>`docs/portfolio/scenario/{T}/{sc_name}.json`<br>`docs/portfolio/tail/data/kpi_proposals/{T}_proposal.json` | 768 | 残す（2026-10-22） |
 | — | `form` | この段階の書き手あり<br>`docs/portfolio/scenario/{T}/{sc_name}.json`<br>`docs/portfolio/tail/data/ctrl/{T}/index.json` | 885・902 | 残す（2026-10-22） |
-| — | `from` | この段階の書き手あり<br>`docs/portfolio/tail/data/kpi_proposals/{T}_proposal.json`<br>`docs/portfolio/tail/data/review_queue.json` | 261 | 残す（2026-10-22） |
+| — | `from` | この段階の書き手あり<br>`docs/portfolio/tail/data/ctrl/{T}/index.json`<br>`docs/portfolio/tail/data/ctrl/{T}/latest.json` | 261 | 残す（2026-10-22） |
 | 現在 | `future_values` | この段階の書き手あり<br>`docs/portfolio/scenario/{T}/{sc_name}.json`<br>`docs/portfolio/tail/data/kpi_proposals/{T}_proposal.json` | 655 | 残す（2026-10-22） |
 | — | `generated_at` | この段階の書き手あり<br>`docs/portfolio/scenario/{T}/{sc_name}.json`<br>`docs/portfolio/tail/data/ctrl/{T}/index.json` | 566・566 | 残す（2026-10-22） |
 | — | `health_score` | この段階の書き手あり<br>`docs/portfolio/scenario/{T}/{sc_name}.json`<br>`docs/portfolio/tail/data/kpi_proposals/{T}_proposal.json` | 429・461・561・610 | 残す（2026-10-22） |
@@ -428,7 +433,7 @@
 | KPIデータなし | `kpis` | この段階の書き手あり<br>`docs/portfolio/scenario/{T}/{sc_name}.json`<br>`docs/portfolio/tail/data/journal.json` | 531 | 残す（2026-10-22） |
 | ⏳ 決算の反映前 | `label` | この段階の書き手あり<br>`docs/portfolio/scenario/{T}/{sc_name}.json`<br>`docs/portfolio/tail/data/ctrl/{T}/index.json` | 572・674・702・778 | 残す（2026-10-22） |
 | マクロ環境の示唆 | `macro_implications` | この段階の書き手あり<br>`docs/portfolio/scenario/{T}/{sc_name}.json`<br>`docs/portfolio/tail/data/kpi_proposals/{T}_proposal.json` | 765・765 | 残す（2026-10-22） |
-| 該当する提出なし | `marked` | この段階の書き手あり<br>`docs/portfolio/tail/data/kpi/{T}_layer2.json`<br>`docs/portfolio/tail/data/kpi_proposals/{T}_proposal.json` | 883・884 | 残す（2026-10-22） |
+| 該当する提出なし | `marked` | この段階の書き手あり<br>`docs/portfolio/tail/data/ctrl/{T}/index.json`<br>`docs/portfolio/tail/data/ctrl/{T}/latest.json` | 883・884 | 残す（2026-10-22） |
 | 世の中の注目ポイント | `market_attention` | この段階の書き手あり<br>`docs/portfolio/scenario/{T}/{sc_name}.json`<br>`docs/portfolio/tail/data/kpi_proposals/{T}_proposal.json` | 764・764 | 残す（2026-10-22） |
 | — | `match` | この段階の書き手あり<br>`docs/portfolio/scenario/{T}/{sc_name}.json`<br>`docs/portfolio/tail/data/ctrl/{T}/index.json` | 1103 | 残す（2026-10-22） |
 | — | `material_weaknesses` | この段階の書き手あり<br>`docs/portfolio/tail/data/ctrl/{T}/index.json`<br>`docs/portfolio/tail/data/ctrl/{T}/latest.json` | 915 | 残す（2026-10-22） |
@@ -442,7 +447,7 @@
 | — | `positions` | この段階の書き手あり<br>`docs/portfolio/tail/data/journal.json`<br>`docs/portfolio/tail/data/positions/{T}_thesis.json` | 390 | 残す（2026-10-22） |
 | ⚠ 楽観バイアス警告 | `positives` | この段階の書き手あり<br>`docs/portfolio/scenario/{T}/{sc_name}.json`<br>`docs/portfolio/tail/data/kpi_proposals/{T}_proposal.json` | 586 | 残す（2026-10-22） |
 | — | `quarter` | この段階の書き手あり<br>`docs/portfolio/scenario/{T}/{sc_name}.json`<br>`docs/portfolio/tail/data/ctrl/{T}/index.json` | 315・318・541・541 | 残す（2026-10-22） |
-| — | `queue` | この段階の書き手あり<br>`docs/portfolio/scenario/{T}/{sc_name}.json`<br>`docs/portfolio/tail/data/kpi_proposals/{T}_proposal.json` | 311 | 残す（2026-10-22） |
+| — | `queue` | この段階の書き手あり<br>`docs/portfolio/scenario/{T}/{sc_name}.json`<br>`docs/portfolio/tail/data/ctrl/{T}/index.json` | 311 | 残す（2026-10-22） |
 | — | `recommendation` | この段階の書き手あり<br>`docs/portfolio/scenario/{T}/{sc_name}.json`<br>`docs/portfolio/tail/data/kpi_proposals/{T}_proposal.json` | 430・462・562・979 | 残す（2026-10-22） |
 | — | `revenue_growth_y1` | この段階の書き手あり<br>`docs/portfolio/scenario/{T}/{sc_name}.json`<br>`docs/portfolio/tail/data/kpi_proposals/{T}_proposal.json` | 703 | 残す（2026-10-22） |
 | — | `revenue_growth_y2` | この段階の書き手あり<br>`docs/portfolio/scenario/{T}/{sc_name}.json`<br>`docs/portfolio/tail/data/kpi_proposals/{T}_proposal.json` | 704 | 残す（2026-10-22） |
@@ -461,10 +466,10 @@
 | — | `thesis_questions` | この段階の書き手あり<br>`docs/portfolio/scenario/{T}/{sc_name}.json`<br>`docs/portfolio/tail/data/kpi_proposals/{T}_proposal.json` | 741 | 残す（2026-10-22） |
 | — | `ticker` | この段階の書き手あり<br>`docs/portfolio/scenario/{T}/{sc_name}.json`<br>`docs/portfolio/tail/data/ctrl/{T}/index.json` | 312・315・400・400 | 残す（2026-10-22） |
 | — | `title` | ほかの書き手あり<br>`docs/market-monitor/market-pulse/data/latest.json` | 298 | 残す（2026-10-22） |
-| テーゼデータなし | `type` | この段階の書き手あり<br>`docs/portfolio/tail/data/journal.json`<br>`docs/portfolio/tail/data/kpi_proposals/{T}_proposal.json` | 399・399・399・425 | 残す（2026-10-22） |
+| テーゼデータなし | `type` | この段階の書き手あり<br>`docs/portfolio/tail/data/ctrl/{T}/index.json`<br>`docs/portfolio/tail/data/ctrl/{T}/latest.json` | 399・399・399・425 | 残す（2026-10-22） |
 | — | `unit` | この段階の書き手あり<br>`docs/portfolio/scenario/{T}/{sc_name}.json`<br>`docs/portfolio/tail/data/ctrl/{T}/index.json` | 544 | 残す（2026-10-22） |
 | — | `upside_percent` | ほかの書き手あり<br>`docs/value-monitor/tanuki_valuation/data/AAPL/latest.json`<br>`docs/value-monitor/tanuki_valuation/data/ABBV/latest.json` | 380・456 | 残す（2026-10-22） |
-| — | `url` | この段階の書き手あり<br>`docs/portfolio/tail/data/kpi/{T}_layer2.json`<br>`docs/portfolio/tail/data/kpi_proposals/{T}_proposal.json` | 885 | 残す（2026-10-22） |
+| — | `url` | この段階の書き手あり<br>`docs/portfolio/tail/data/ctrl/{T}/index.json`<br>`docs/portfolio/tail/data/ctrl/{T}/latest.json` | 885 | 残す（2026-10-22） |
 | / データの時点 | `val` | この段階の書き手あり<br>`docs/portfolio/scenario/{T}/{sc_name}.json`<br>`docs/portfolio/tail/data/ctrl/{T}/index.json` | 377・455・570・570 | 残す（2026-10-22） |
 | — | `value` | この段階の書き手あり<br>`docs/portfolio/scenario/{T}/{sc_name}.json`<br>`docs/portfolio/tail/data/ctrl/{T}/index.json` | 264・347・347・366 | 残す（2026-10-22） |
 
@@ -477,8 +482,8 @@
 | 売上成長率 Y1/Y2/Y3 | `Y3_growth` | この段階の書き手あり<br>`docs/portfolio/scenario/{T}/{sc_name}.json` | 2196 | 残す（2026-10-22） |
 | — | `accuracy` | この段階の書き手あり<br>`docs/portfolio/tail/data/prediction_history.json` | 1823 | 残す（2026-10-22） |
 | — | `actual` | この段階の書き手あり<br>`docs/portfolio/tail/data/prediction_history.json` | 1830 | 残す（2026-10-22） |
-| 0件選択 | `add` | この段階の書き手あり<br>`docs/portfolio/tail/data/review_queue.json`<br>`docs/portfolio/tail/data/rss_fetch_status.json` | 1367・2081・2585・2601 | 残す（2026-10-22） |
-| — | `all` | この段階の書き手あり<br>`docs/portfolio/tail/data/review_queue.json`<br>`docs/portfolio/tail/data/rss_fetch_status.json` | 872・882・906・908 | 残す（2026-10-22） |
+| 0件選択 | `add` | この段階の書き手あり<br>`docs/portfolio/tail/data/ctrl/{T}/index.json`<br>`docs/portfolio/tail/data/ctrl/{T}/latest.json` | 1367・2081・2585・2601 | 残す（2026-10-22） |
+| — | `all` | この段階の書き手あり<br>`docs/portfolio/tail/data/ctrl/{T}/index.json`<br>`docs/portfolio/tail/data/ctrl/{T}/latest.json` | 872・882・906・908 | 残す（2026-10-22） |
 | 売上成長率 Y1/Y2/Y3 | `assumptions` | この段階の書き手あり<br>`docs/portfolio/scenario/{T}/{sc_name}.json`<br>`docs/portfolio/tail/data/kpi_proposals/{T}_proposal.json` | 2195・2200・2204・2208 | 残す（2026-10-22） |
 | 自動取得可 | `auto_fetchable` | この段階の書き手あり<br>`docs/portfolio/scenario/{T}/{sc_name}.json`<br>`docs/portfolio/tail/data/kpi/{T}_layer2.json` | 2638 | 残す（2026-10-22） |
 | — | `avg_cost` | ほかの書き手あり<br>`docs/portfolio/data/portfolio.json` | 999 | 残す（2026-10-22） |
@@ -492,7 +497,7 @@
 | — | `call2` | この段階の書き手あり<br>`docs/portfolio/scenario/{T}/{sc_name}.json`<br>`docs/portfolio/tail/data/kpi_proposals/{T}_proposal.json` | 1686 | 残す（2026-10-22） |
 | — | `components` | この段階の書き手あり<br>`docs/portfolio/scenario/{T}/{sc_name}.json`<br>`docs/portfolio/tail/data/ctrl/{T}/index.json` | 1018 | 残す（2026-10-22） |
 | — | `concerns` | この段階の書き手あり<br>`docs/portfolio/scenario/{T}/{sc_name}.json`<br>`docs/portfolio/tail/data/kpi_proposals/{T}_proposal.json` | 1635・1637・1742 | 残す（2026-10-22） |
-| DCFデータなし | `current_price` | この段階の書き手あり<br>`docs/portfolio/scenario/{T}/{sc_name}.json`<br>`docs/portfolio/tail/data/kpi_proposals/{T}_proposal.json` | 1020・1101・1102・1163 | 残す（2026-10-22） |
+| DCFデータなし | `current_price` | この段階の書き手あり<br>`docs/portfolio/scenario/{T}/{sc_name}.json`<br>`docs/portfolio/tail/data/ctrl/{T}/index.json` | 1020・1101・1102・1163 | 残す（2026-10-22） |
 | KPIデータなし | `data` | この段階の書き手あり<br>`docs/portfolio/scenario/{T}/{sc_name}.json`<br>`docs/portfolio/tail/data/kpi/{T}_layer2.json` | 1454・2028・2038 | 残す（2026-10-22） |
 | / データの時点: | `data_as_of` | この段階の書き手あり<br>`docs/portfolio/scenario/{T}/{sc_name}.json`<br>`docs/portfolio/tail/data/kpi_proposals/{T}_proposal.json` | 1776・1776 | 残す（2026-10-22） |
 | — | `date` | この段階の書き手あり<br>`docs/portfolio/scenario/{T}/{sc_name}.json`<br>`docs/portfolio/tail/data/ctrl/{T}/index.json` | 1138 | 残す（2026-10-22） |
@@ -504,7 +509,7 @@
 | ⚠ KPI未設定 | `entry_date` | この段階の書き手あり<br>`docs/portfolio/tail/data/journal.json`<br>`docs/portfolio/tail/data/positions/{T}_thesis.json` | 1226・1269・1316・1712 | 残す（2026-10-22） |
 | — | `entry_price` | この段階の書き手あり<br>`docs/portfolio/tail/data/journal.json`<br>`docs/portfolio/tail/data/positions/{T}_thesis.json` | 1100・1100・1227・1270 | 残す（2026-10-22） |
 | 投資テーゼ | `entry_story` | この段階の書き手あり<br>`docs/portfolio/tail/data/journal.json`<br>`docs/portfolio/tail/data/positions/{T}_thesis.json` | 1710・2537 | 残す（2026-10-22） |
-| — | `events` | この段階の書き手あり<br>`docs/portfolio/tail/data/kpi/{T}_layer2.json`<br>`docs/portfolio/tail/data/kpi_proposals/{T}_proposal.json` | 1136 | 残す（2026-10-22） |
+| — | `events` | この段階の書き手あり<br>`docs/portfolio/tail/data/ctrl/{T}/index.json`<br>`docs/portfolio/tail/data/ctrl/{T}/latest.json` | 1136 | 残す（2026-10-22） |
 | AI視点 | `exit_condition` | この段階の書き手あり<br>`docs/portfolio/tail/data/journal.json`<br>`docs/portfolio/tail/data/positions/{T}_thesis.json` | 1273・1273・1694・2479 | 残す（2026-10-22） |
 | ⚠ 楽観バイアス警告 | `exit_distance` | この段階の書き手あり<br>`docs/portfolio/scenario/{T}/{sc_name}.json`<br>`docs/portfolio/tail/data/kpi_proposals/{T}_proposal.json` | 1147・1669・1749 | 残す（2026-10-22） |
 | エグジット条件との距離感 | `exit_distance_reason` | この段階の書き手あり<br>`docs/portfolio/scenario/{T}/{sc_name}.json`<br>`docs/portfolio/tail/data/kpi_proposals/{T}_proposal.json` | 1148・1670・1789 | 残す（2026-10-22） |
@@ -513,7 +518,7 @@
 | >取得日時: | `fetched_at` | この段階の書き手あり<br>`docs/portfolio/tail/data/ctrl/{T}/index.json`<br>`docs/portfolio/tail/data/ctrl/{T}/latest.json` | 2427 | 残す（2026-10-22） |
 | ' + esc(d.quarter \|\| '') + ' / 提出日: ' +  | `filing_date` | この段階の書き手あり<br>`docs/portfolio/tail/data/ctrl/{T}/index.json`<br>`docs/portfolio/tail/data/ctrl/{T}/latest.json` | 1535・2364 | 残す（2026-10-22） |
 | レビュー予測 → | `forecast_target` | この段階の書き手あり<br>`docs/portfolio/tail/data/prediction_history.json` | 1837 | 残す（2026-10-22） |
-| — | `from` | この段階の書き手あり<br>`docs/portfolio/tail/data/kpi_proposals/{T}_proposal.json`<br>`docs/portfolio/tail/data/review_queue.json` | 770・1880 | 残す（2026-10-22） |
+| — | `from` | この段階の書き手あり<br>`docs/portfolio/tail/data/ctrl/{T}/index.json`<br>`docs/portfolio/tail/data/ctrl/{T}/latest.json` | 770・1880 | 残す（2026-10-22） |
 | 1年後 | `future_values` | この段階の書き手あり<br>`docs/portfolio/scenario/{T}/{sc_name}.json`<br>`docs/portfolio/tail/data/kpi_proposals/{T}_proposal.json` | 1167・1174・1499・2140 | 残す（2026-10-22） |
 | — | `generated_at` | この段階の書き手あり<br>`docs/portfolio/scenario/{T}/{sc_name}.json`<br>`docs/portfolio/tail/data/ctrl/{T}/index.json` | 1739・1739 | 残す（2026-10-22） |
 | 指定された四半期のレビューが見つかりません。 | `health_score` | この段階の書き手あり<br>`docs/portfolio/scenario/{T}/{sc_name}.json`<br>`docs/portfolio/tail/data/kpi_proposals/{T}_proposal.json` | 1087・1238・1238・1327 | 残す（2026-10-22） |
@@ -532,7 +537,7 @@
 | — | `kpi_layer1_keys` | この段階の書き手あり<br>`docs/portfolio/scenario/{T}/{sc_name}.json`<br>`docs/portfolio/tail/data/kpi_proposals/{T}_proposal.json` | 2247 | 残す（2026-10-22） |
 | KPIデータ読込中... | `kpis` | この段階の書き手あり<br>`docs/portfolio/scenario/{T}/{sc_name}.json`<br>`docs/portfolio/tail/data/journal.json` | 1221・1221・1449・2026 | 残す（2026-10-22） |
 | 前提 | `label` | この段階の書き手あり<br>`docs/portfolio/scenario/{T}/{sc_name}.json`<br>`docs/portfolio/tail/data/ctrl/{T}/index.json` | 1138・2214・2318 | 残す（2026-10-22） |
-| — | `marked` | この段階の書き手あり<br>`docs/portfolio/tail/data/kpi/{T}_layer2.json`<br>`docs/portfolio/tail/data/kpi_proposals/{T}_proposal.json` | 1136 | 残す（2026-10-22） |
+| — | `marked` | この段階の書き手あり<br>`docs/portfolio/tail/data/ctrl/{T}/index.json`<br>`docs/portfolio/tail/data/ctrl/{T}/latest.json` | 1136 | 残す（2026-10-22） |
 | — | `matchable` | この段階の書き手あり<br>`docs/portfolio/tail/data/prediction_history.json` | 1807 | 残す（2026-10-22） |
 | — | `material_weaknesses` | この段階の書き手あり<br>`docs/portfolio/tail/data/ctrl/{T}/index.json`<br>`docs/portfolio/tail/data/ctrl/{T}/latest.json` | 2370・2370・2371 | 残す（2026-10-22） |
 | — | `name` | この段階の書き手あり<br>`docs/portfolio/scenario/{T}/{sc_name}.json`<br>`docs/portfolio/tail/data/ctrl/{T}/index.json` | 2642 | 残す（2026-10-22） |
@@ -551,7 +556,7 @@
 | — | `q` | ほかの書き手あり<br>`docs/value-monitor/tanuki_valuation/data/AAPL/latest.json`<br>`docs/value-monitor/tanuki_valuation/data/ABBV/latest.json` | 1619・1626 | 残す（2026-10-22） |
 | KPIデータなし | `quarter` | この段階の書き手あり<br>`docs/portfolio/scenario/{T}/{sc_name}.json`<br>`docs/portfolio/tail/data/ctrl/{T}/index.json` | 971・971・974・981 | 残す（2026-10-22） |
 | 読み込み中… | `quarters` | この段階の書き手あり<br>`docs/portfolio/tail/data/ctrl/{T}/index.json`<br>`docs/portfolio/tail/data/ctrl/{T}/latest.json` | 1400・1400・1400・2450 | 残す（2026-10-22） |
-| — | `queue` | この段階の書き手あり<br>`docs/portfolio/scenario/{T}/{sc_name}.json`<br>`docs/portfolio/tail/data/kpi_proposals/{T}_proposal.json` | 965 | 残す（2026-10-22） |
+| — | `queue` | この段階の書き手あり<br>`docs/portfolio/scenario/{T}/{sc_name}.json`<br>`docs/portfolio/tail/data/ctrl/{T}/index.json` | 965 | 残す（2026-10-22） |
 | — | `rationale` | この段階の書き手あり<br>`docs/portfolio/scenario/{T}/{sc_name}.json`<br>`docs/portfolio/tail/data/kpi_proposals/{T}_proposal.json` | 2221・2324 | 残す（2026-10-22） |
 | — | `reason` | この段階の書き手あり<br>`docs/portfolio/scenario/{T}/{sc_name}.json`<br>`docs/portfolio/tail/data/ctrl/{T}/index.json` | 1920 | 残す（2026-10-22） |
 | — | `recommendation` | この段階の書き手あり<br>`docs/portfolio/scenario/{T}/{sc_name}.json`<br>`docs/portfolio/tail/data/kpi_proposals/{T}_proposal.json` | 1088・1239・1328・1563 | 残す（2026-10-22） |
@@ -570,13 +575,13 @@
 | — | `strategy_name` | この段階の書き手あり<br>`docs/portfolio/tail/data/journal.json`<br>`docs/portfolio/tail/data/positions/{T}_thesis.json` | 1290・1312・1585・2477 | 残す（2026-10-22） |
 | — | `summary` | この段階の書き手あり<br>`docs/portfolio/scenario/{T}/{sc_name}.json`<br>`docs/portfolio/tail/data/kpi_proposals/{T}_proposal.json` | 1185・1655・1781 | 残す（2026-10-22） |
 | — | `tags` | この段階の書き手あり<br>`docs/portfolio/scenario/{T}/{sc_name}.json`<br>`docs/portfolio/tail/data/ctrl/{T}/index.json` | 1909 | 残す（2026-10-22） |
-| — | `tanuki_score` | この段階の書き手あり<br>`docs/portfolio/scenario/{T}/{sc_name}.json`<br>`docs/portfolio/tail/data/kpi_proposals/{T}_proposal.json` | 1023 | 残す（2026-10-22） |
+| — | `tanuki_score` | この段階の書き手あり<br>`docs/portfolio/scenario/{T}/{sc_name}.json`<br>`docs/portfolio/tail/data/ctrl/{T}/index.json` | 1023 | 残す（2026-10-22） |
 | — | `target` | この段階の書き手あり<br>`docs/portfolio/scenario/{T}/{sc_name}.json`<br>`docs/portfolio/tail/data/ctrl/{T}/index.json` | 1425・1949・2624 | 残す（2026-10-22） |
 | ターミナル成長率 | `terminal_growth` | この段階の書き手あり<br>`docs/portfolio/scenario/{T}/{sc_name}.json`<br>`docs/portfolio/tail/data/kpi_proposals/{T}_proposal.json` | 2204 | 残す（2026-10-22） |
 | 投資テーゼ | `thesis` | この段階の書き手あり<br>`docs/portfolio/tail/data/journal.json`<br>`docs/portfolio/tail/data/positions/{T}_thesis.json` | 1312・1585・1709・2536 | 残す（2026-10-22） |
 | 最終ログ: | `ticker` | この段階の書き手あり<br>`docs/portfolio/scenario/{T}/{sc_name}.json`<br>`docs/portfolio/tail/data/ctrl/{T}/index.json` | 879・879・887・891 | 残す（2026-10-22） |
 | ログ未登録 | `timestamp` | この段階の書き手あり<br>`docs/portfolio/tail/data/journal.json`<br>`docs/portfolio/tail/data/positions/{T}_thesis.json` | 944・954・1904 | 残す（2026-10-22） |
-| 最終ログ: | `type` | この段階の書き手あり<br>`docs/portfolio/tail/data/journal.json`<br>`docs/portfolio/tail/data/kpi_proposals/{T}_proposal.json` | 945・1053・1064・1064 | 残す（2026-10-22） |
+| 最終ログ: | `type` | この段階の書き手あり<br>`docs/portfolio/tail/data/ctrl/{T}/index.json`<br>`docs/portfolio/tail/data/ctrl/{T}/latest.json` | 945・1053・1064・1064 | 残す（2026-10-22） |
 | — | `unit` | この段階の書き手あり<br>`docs/portfolio/scenario/{T}/{sc_name}.json`<br>`docs/portfolio/tail/data/ctrl/{T}/index.json` | 1459・2041 | 残す（2026-10-22） |
 | — | `upside_percent` | ほかの書き手あり<br>`docs/value-monitor/tanuki_valuation/data/AAPL/latest.json`<br>`docs/value-monitor/tanuki_valuation/data/ABBV/latest.json` | 1022・1108・1109・1231 | 残す（2026-10-22） |
 | — | `v` | この段階の書き手あり<br>`docs/portfolio/scenario/{T}/{sc_name}.json`<br>`docs/portfolio/tail/data/ctrl/{T}/index.json` | 1605・1610・1611・1615 | 残す（2026-10-22） |
@@ -655,7 +660,7 @@ HTMLの`<!-- 見出し -->`の行で区切った区画ごとに、画面が読�
 
 候補: 段階のフォルダの.pyのうち、ワークフロー・ほかのコード・同じフォルダのどれからも呼ばれないもの（名前を挙げた候補は無い）
 
-候補は0件。見たファイル（12ファイル・6,871行）はどれも、ワークフロー・ほかのコード・同じフォルダのどれかから呼ばれる:
+候補は0件。見たファイル（12ファイル・6,634行）はどれも、ワークフロー・ほかのコード・同じフォルダのどれかから呼ばれる:
 
 | ファイル | 行数 | ワークフロー | ほかのコード | 同じフォルダ | テスト |
 |---|---|---|---|---|---|
@@ -664,10 +669,10 @@ HTMLの`<!-- 見出し -->`の行で区切った区画ごとに、画面が読�
 | `prediction_tracker.py` | 221 | `.github/workflows/TANUKI_TAIL_RSS_Monitor.yml` | — | — | 3件 |
 | `quarterly_review_generator.py` | 1,864 | `.github/workflows/TANUKI_TAIL_RSS_Monitor.yml` | `common/sec_data/report_consistency_check.py` | — | 5件 |
 | `review_status.py` | 121 | — | — | `src/tail/prediction_tracker.py`<br>`src/tail/quarterly_review_generator.py`<br>`src/tail/tail_dcf_bridge.py` | 2件 |
-| `sec_ctrl_fetcher.py` | 442 | `.github/workflows/TANUKI_TAIL_SEC_Ctrl.yml` | — | `src/tail/sec_items_fetcher.py` | 2件 |
-| `sec_items_fetcher.py` | 668 | `.github/workflows/TANUKI_TAIL_SEC_Items.yml` | — | — | 3件 |
+| `sec_ctrl_fetcher.py` | 430 | `.github/workflows/TANUKI_TAIL_SEC_Ctrl.yml` | — | `src/tail/sec_items_fetcher.py` | 2件 |
+| `sec_items_fetcher.py` | 455 | `.github/workflows/TANUKI_TAIL_SEC_Items.yml` | — | — | 3件 |
 | `tail_dcf_bridge.py` | 349 | `.github/workflows/TANUKI_TAIL_RSS_Monitor.yml` | — | `src/tail/quarterly_review_generator.py` | 3件 |
-| `text_kpi_extractor.py` | 666 | `.github/workflows/TANUKI_TAIL_RSS_Monitor.yml` | — | — | 1件 |
+| `text_kpi_extractor.py` | 654 | `.github/workflows/TANUKI_TAIL_RSS_Monitor.yml` | — | — | 1件 |
 | `thesis_utils.py` | 48 | — | — | `src/tail/kpi_proposer.py`<br>`src/tail/quarterly_review_generator.py` | 0件 |
 | `workflow_write.py` | 230 | `.github/workflows/TANUKI_TAIL_Position_Write.yml` | — | — | 1件 |
 | `xbrl_segment_fetcher.py` | 734 | `.github/workflows/TANUKI_TAIL_KPI_Update.yml`<br>`.github/workflows/TANUKI_TAIL_RSS_Monitor.yml` | — | `src/tail/kpi_proposer.py` | 3件 |
