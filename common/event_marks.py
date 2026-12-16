@@ -27,6 +27,7 @@ OUT_DIR = os.path.join(REPO_ROOT, "docs", "common", "event_marks")
 
 WINDOW_DAYS = 365        # 一覧に残す期間（提出日）
 NOTIFY_DAYS = 7          # 通知するのは提出からこの日数の内（初めて作った回に1年分を送らない。週末と休場をまたぐ）
+NOTIFY_FROM = dt.date(2026, 12, 16)   # 公開日。これより前の提出は通知しない（画面には出る）
 MESSAGE_LIMIT = 1900     # Discord の本文の上限（2,000字）の手前
 
 LATE_FORMS = {"NT 10-K": "年次報告の提出の遅れ（NT 10-K）", "NT 10-Q": "四半期報告の提出の遅れ（NT 10-Q）"}
@@ -145,7 +146,7 @@ def save(data: Dict[str, Any], out_dir: Optional[str] = None) -> None:
 def pending_notices(data: Dict[str, Any], today: Optional[dt.date] = None) -> List[Dict[str, Any]]:
     """まだ通知していない新しい印の出来事。"""
     today = today or dt.date.today()
-    since = (today - dt.timedelta(days=NOTIFY_DAYS)).isoformat()
+    since = max(today - dt.timedelta(days=NOTIFY_DAYS), NOTIFY_FROM).isoformat()
     return [e for e in data.get("events", []) if e.get("marked") and not e.get("notified_at") and e["date"] >= since]
 
 

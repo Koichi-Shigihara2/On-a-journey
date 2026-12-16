@@ -25,6 +25,7 @@ def get_submissions(cik: str, label: str = "") -> Optional[Dict[str, Any]]:
     except Exception as e:
         print(f"  [EDGAR] 取得失敗 {url}: {e}")
         return None
+    print(f"  [submissions] 取得 CIK={cik_int:010d}")   # 取得の回数を実行ログで数える
     _CACHE[cik_int] = data
     return data
 

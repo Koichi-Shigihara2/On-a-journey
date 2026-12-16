@@ -82,12 +82,12 @@ def test_officer_rule():
 
 def test_notices_are_new_marked_and_sent_once():
     data = {"events": [
-        {"date": "2026-12-15", "code": "4.01", "marked": True, "label": "監査法人の交代", "url": "u1"},
-        {"date": "2026-12-15", "code": "5.02", "marked": False, "label": "役員", "url": "u2"},
-        {"date": "2026-12-15", "code": "2.05", "marked": True, "label": "削減", "url": "u3", "notified_at": "2026-12-15"},
-        {"date": "2026-10-01", "code": "4.02", "marked": True, "label": "訂正", "url": "u4"},   # 古いものは送らない
+        {"date": "2026-12-28", "code": "4.01", "marked": True, "label": "監査法人の交代", "url": "u1"},
+        {"date": "2026-12-28", "code": "5.02", "marked": False, "label": "役員", "url": "u2"},
+        {"date": "2026-12-28", "code": "2.05", "marked": True, "label": "削減", "url": "u3", "notified_at": "2026-12-28"},
+        {"date": "2026-12-18", "code": "4.02", "marked": True, "label": "訂正", "url": "u4"},   # 古いものは送らない
     ]}
-    pending = em.pending_notices(data, TODAY)
+    pending = em.pending_notices(data, dt.date(2026, 12, 29))
     assert [e["url"] for e in pending] == ["u1"]
     text = em.notice_message({"ONDS": pending})
     assert "ONDS" in text and "監査法人の交代" in text and "u1" in text
@@ -95,12 +95,18 @@ def test_notices_are_new_marked_and_sent_once():
     assert len(long) <= 2000 and "ほか" in long
 
 
+def test_events_filed_before_publication_are_never_notified():
+    """公開の初回に、公開前の提出（NVDA 2026-12-09 等）を通知しない。"""
+    data = {"events": [{"date": d, "marked": True, "label": "x", "url": d} for d in ("2026-12-09", "2026-12-15", "2026-12-16")]}
+    assert [e["date"] for e in em.pending_notices(data, TODAY)] == ["2026-12-16"]
+
+
 def test_rss_monitor_notifies_once(tmp_path, monkeypatch):
     import src.tail.edgar_rss_monitor as erm
     sent = []
     monkeypatch.setattr(em, "OUT_DIR", str(tmp_path))
     monkeypatch.setattr(erm, "get_submissions", lambda cik, label="": {
-        "filings": {"recent": _recent(_r("8-K", "2026-12-15", "4.01"))}})
+        "filings": {"recent": _recent(_r("8-K", "2026-12-16", "4.01"))}})
     monkeypatch.setattr(erm, "send_discord", lambda m: sent.append(m) or True)
     for _ in range(2):
         erm.update_event_marks(["ONDS"], {"ONDS": "1"}, TODAY)
