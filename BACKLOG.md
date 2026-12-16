@@ -2189,10 +2189,12 @@ Phase 2の説明も「取得時検証6項目の実装」から「複数ソース
 **分類:** TANUKI TAIL・HypeCore
 **登録日:** 2026-11-22
 **発見:** 2026-11-22 チャット（F&G 9.6のExtreme Fearで週明けに買う株を検討し、On-a-journeyの出力を外部の決算・ニュースと突き合わせた）
-**着手条件:** 上の行列の後
+**着手条件:** [[STONKS-DEFICIT-REALITY-EPIC-1]] ③（`filing_text`）の後
 
 **STEP 0（2026-12-16、読み取りと試算）:** `docs/architecture/EVENT_RISK_STEP0.md`（決定は末尾の「決定（2026-12-16）」）
-**状態（2026-12-16）:** 案A をブランチ `event-marks-1` に実装（**未公開**）。印の試算は `docs/architecture/EVENT_MARKS_TRIAL_2026-12-16.csv`。本文が要るガバナンスの印（関連当事者・親族・議決権の比）は未実装
+**状態（2026-12-16、公開・本番で確認済み）:**
+- **済:** 提出の一覧から取れる出来事の印（NT 10-K/10-Q・8-K 4.01/4.02/2.05/1.03/3.01・CEO/CFO の 5.02）。`common/event_marks.py`、`docs/common/event_marks/`、TAIL の一覧・個別と VALUATION 個別の表示、Discord（保有の公開日以後の提出だけ）、内部統制の 10-K Item 9A（`2d1eb40945`。試算 `docs/architecture/EVENT_MARKS_TRIAL_2026-12-16.csv`、101銘柄の印は本番と一致）
+- **残り:** 本文が要る3つ（関連当事者取引・親族・議決権の比）。`filing_text`（[[STONKS-DEFICIT-REALITY-EPIC-1]] ③。DEF 14A を対象に足す）の後。訴訟・輸出規制などの下の「内容」の残りもここ
 
 #### 内容
 - NVDA: 11/12のCEO辞任、集団訴訟、11/19からの輸出規則（東南アジア5か国・遠隔利用の許可）がどこにも出ない
