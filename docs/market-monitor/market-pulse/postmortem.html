@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MARKET PULSE — 大きく動いた日</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="/On-a-journey/favicon.ico">
+  <style>
+    :root{--bg:#0a0d14;--sur:#111520;--sur2:#161c2d;--bdr:#1e2840;--acc:#3b82f6;--grn:#10b981;--red:#f43f5e;--amb:#f59e0b;--txt:#e2e8f0;--mut:#64748b;--mono:'Space Mono',monospace;--sans:'DM Sans','Noto Sans JP',sans-serif}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{background:var(--bg);color:var(--txt);font-family:var(--sans);font-size:14px;min-height:100vh}
+    header{border-bottom:1px solid var(--bdr);padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .logo{font-family:var(--mono);font-size:15px;font-weight:700;letter-spacing:.15em;display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
+    .logo img{height:28px;width:auto}
+    .nav-links{display:flex;gap:16px}
+    .shell{max-width:960px;margin:0 auto;padding:20px 16px 60px}
+    h1{font-size:18px;margin-bottom:10px}
+    h2{font-family:var(--mono);font-size:14px;letter-spacing:.06em;margin:26px 0 10px;border-bottom:1px solid var(--bdr);padding-bottom:4px}
+    h3{font-size:13px;color:var(--mut);margin:12px 0 6px}
+    a{color:var(--acc)}
+    select{background:var(--sur);color:var(--txt);border:1px solid var(--bdr);padding:6px 10px;font-size:14px;margin-right:12px}
+    .note{color:var(--mut);font-size:12px;line-height:1.6;margin:6px 0}
+    .head{font-size:15px;line-height:1.7;margin:12px 0}
+    .wrap{overflow-x:auto}
+    table{border-collapse:collapse;width:100%;font-size:13px}
+    th,td{border-bottom:1px solid var(--bdr);padding:5px 8px;text-align:right;white-space:nowrap}
+    th{color:var(--mut);font-weight:500}
+    th:first-child,td:first-child{text-align:left}
+    .up{color:var(--grn)}.down{color:var(--red)}
+    ul{list-style:none}
+    li{padding:5px 0;border-bottom:1px solid var(--bdr);line-height:1.6}
+    .time{font-family:var(--mono);font-size:12px;color:var(--mut);margin-right:8px}
+    details summary{cursor:pointer;color:var(--acc);padding:6px 0}
+    .card{background:var(--sur);border:1px solid var(--bdr);padding:12px 14px;margin-bottom:10px;line-height:1.7;overflow-wrap:anywhere}
+    .tag{display:inline-block;font-size:12px;border:1px solid var(--bdr);padding:0 8px;margin-right:6px}
+    .tag.warn{border-color:var(--amb);color:var(--amb)}
+    .sub{color:var(--mut);font-size:13px;margin-top:6px}
+  </style>
+  <link rel="stylesheet" href="../../common/site-theme.css">
+</head>
+<body data-tool="mp">
+<header>
+  <a href="/On-a-journey/" class="logo" aria-label="Go to home">
+    <img src="../../common/images/logo.png" alt="TANUKI">MARKET PULSE
+  </a>
+  <div class="nav-links"></div>
+</header>
+<div class="shell">
+  <h1>大きく動いた日</h1>
+  <div><select id="daySelect" aria-label="日付"></select><a href="./">← Market Pulse</a></div>
+  <div class="note">S&amp;P500 か NASDAQ が、直前60取引日の前日比の標準偏差の2倍以上動いた日。材料は保存した事実をそのまま出し、時刻は米国東部時間。</div>
+  <div id="content"><div class="note">読み込み中…</div></div>
+</div>
+<script>
+(function(){
+  'use strict';
+  const content = document.getElementById('content');
+  const select = document.getElementById('daySelect');
+  function el(tag, cls, text){ const e=document.createElement(tag); if(cls)e.className=cls; if(text!==undefined&&text!==null)e.textContent=text; return e; }
+  function num(v, digits, unit){ if(v===null||v===undefined) return '—'; return (v>0?'+':'')+v.toFixed(digits)+(unit||''); }
+  function cell(v, digits, unit){ return {text:num(v,digits,unit), cls:v>0?'up':(v<0?'down':'')}; }
+  function table(head, rows){
+    const wrap=el('div','wrap'), t=el('table'), h=el('tr');
+    head.forEach(x=>h.appendChild(el('th',null,x))); t.appendChild(h);
+    rows.forEach(r=>{ const tr=el('tr'); r.forEach(c=>{ const o=(c&&typeof c==='object')?c:{text:c}; tr.appendChild(el('td',o.cls||'',o.text)); }); t.appendChild(tr); });
+    wrap.appendChild(t); return wrap;
+  }
+  function section(title){ content.appendChild(el('h2',null,title)); }
+  async function getJson(url){ const r=await fetch(url+'?t='+Date.now()); if(!r.ok) throw new Error(url+' '+r.status); return r.json(); }
+
+  function renderM(m){
+    section('M　指数の動き');
+    content.appendChild(table(['指数・項目','前日終値比','当日の動きに占める割合','時刻'],
+      m.M.map(x=>[x.index+' '+x.item, cell(x.pct,2,'%'), x.share_pct==null?'—':x.share_pct+'%', x.time_et||'—'])));
+  }
+  function renderX(m){
+    section('X　ほかの資産');
+    content.appendChild(table(['資産','前日比','夜間（引け→9:30）','日中（9:30→引け）'],
+      m.X.map(x=>{ const u=x.unit==='bp'?'bp':'%', d=x.unit==='bp'?1:2;
+        return [x.name+(x.provisional?'（暫定）':''), cell(x.day_change,d,u), cell(x.overnight,d,u), cell(x.intraday,d,u)]; })));
+    content.appendChild(el('div','note','先物とドル指数の夜間・日中は16:00が境で、日足の前日比とは一致しない。'));
+  }
+  function renderC(m){
+    section('C　寄与度（S&P500）');
+    content.appendChild(el('h3',null,'セクター'));
+    content.appendChild(table(['セクター','寄与'], m.C.filter(x=>x.kind==='セクター').map(x=>[x.sector, cell(x.contribution_pt,2,'pt')])));
+    content.appendChild(el('h3',null,'寄与の大きい銘柄'));
+    content.appendChild(table(['銘柄','寄与','変化率','指数の中の重み','セクター'],
+      m.C.filter(x=>x.kind==='銘柄').map(x=>[x.ticker, cell(x.contribution_pt,2,'pt'), cell(x.pct,2,'%'), x.weight_pct.toFixed(1)+'%', x.sector])));
+    const c=m.contribution_check;
+    if(c) content.appendChild(el('div','note','寄与の合計 '+num(c.sum_pt,3,'pt')+'（指数の変化 '+num(c.index_pct,2,'%')+'）。'+c.shares_as_of+'。'));
+  }
+  function renderE(m){
+    section('E　予定と決算');
+    if(!m.E.length){ content.appendChild(el('div','note','この時間帯の経済指標・FRBの予定・寄与上位の決算は無い。')); return; }
+    const ul=el('ul');
+    m.E.forEach(x=>{ const li=el('li'); li.appendChild(el('span','time',(x.date_et||'').slice(5)+' '+(x.time_et||'時刻なし')));
+      let t=x.title; if(x.kind==='決算') t+='（予想 '+x.eps_estimate+'・実績 '+x.eps_actual+'・差 '+num(x.surprise_pct,1,'%')+'）';
+      li.appendChild(document.createTextNode(x.kind+'　'+t)); ul.appendChild(li); });
+    content.appendChild(ul);
+  }
+  function renderH(m){
+    section('H　見出し');
+    if(!m.H.length){ content.appendChild(el('div','note','見出しは無い。')); return; }
+    const d=el('details'); d.appendChild(el('summary',null,'前の取引日の引けから当日の引けまで '+m.H.length+'件'));
+    const ul=el('ul');
+    m.H.forEach(x=>{ const li=el('li'); li.appendChild(el('span','time',x.time_et)); li.appendChild(document.createTextNode(x.title+'（'+x.source+'）')); ul.appendChild(li); });
+    d.appendChild(ul); content.appendChild(d);
+  }
+  function hypothesisCard(h){
+    const card=el('div','card');
+    card.appendChild(el('span','tag','確からしさ '+(h.confidence||'—')));
+    if(h.time_mismatch) card.appendChild(el('span','tag warn','時刻が合わない: '+h.time_mismatch.join('・')));
+    card.appendChild(el('div',null,h.summary));
+    if(h.evidence){ card.appendChild(el('div','sub','根拠（材料の中身）')); h.evidence.forEach(e=>card.appendChild(el('div',null,e.id+': '+e.text))); }
+    (h.counter||[]).forEach(c=>card.appendChild(el('div','sub','合わない点: '+c.point+'（'+(c.ids||[]).join('・')+'）')));
+    if(h.confidence_lowered) card.appendChild(el('div','sub','高→中: '+h.confidence_lowered));
+    if(h.dropped_reason) card.appendChild(el('div','sub','捨てた理由: '+h.dropped_reason));
+    return card;
+  }
+  function renderAI(doc){
+    section('AI の仮説（参考）');
+    content.appendChild(el('div','note','Grok が上の材料だけから作った仮説。判定・スコア・理論株価には使わない。文と根拠の中身が食い違うことがあるので、根拠を確かめて読む。'));
+    if(!doc){ content.appendChild(el('div','note','この日の仮説は作っていない。')); return; }
+    if(doc.insufficient && doc.reason) content.appendChild(el('div','card',doc.reason));
+    doc.hypotheses.forEach(h=>content.appendChild(hypothesisCard(h)));
+    if(doc.dropped.length){ const d=el('details'); d.appendChild(el('summary',null,'条件を満たさず捨てた仮説 '+doc.dropped.length+'件')); doc.dropped.forEach(h=>d.appendChild(hypothesisCard(h))); content.appendChild(d); }
+  }
+  function renderHoldings(p){
+    section('保有の銘柄の当日の変化率');
+    if(!p){ content.appendChild(el('div','note','まだ作っていない。')); return; }
+    content.appendChild(table(['銘柄','前日終値比'], p.holdings.rows.map(r=>[r.ticker, cell(r.pct,2,'%')])));
+    let n='保有の一覧は '+p.holdings_listed_on+' 時点のもの（当日の保有とは限らない）。';
+    if(p.holdings.missing.length) n+=' 日足が無い: '+p.holdings.missing.join('・');
+    content.appendChild(el('div','note',n));
+  }
+  function renderFollow(p){
+    section('その後（T+1・T+5）');
+    [['t1','T+1'],['t5','T+5']].forEach(([k,label])=>{
+      const f=p&&p.follow[k];
+      if(!f){ content.appendChild(el('div','note',label+': まだ書いていない。')); return; }
+      content.appendChild(el('h3',null,label+'（'+f.date+' の引け。当日の終値からの変化）'));
+      content.appendChild(el('div','note','打ち消した割合は、正が戻した、負が同じ向きに進んだ。'));
+      content.appendChild(table(['指数・金利','変化','当日の動きを打ち消した割合'],
+        f.indexes.map(i=>[i.name, cell(i.pct,2,'%'), i.retrace_pct==null?'—':i.retrace_pct+'%'])
+          .concat([['米10年債利回り', cell(f.tnx_bp,1,'bp'), '—']])));
+      content.appendChild(table(['セクター（ETF）','変化'], f.sectors.map(s=>[s.name+'（'+s.etf+'）', cell(s.pct,2,'%')])));
+    });
+  }
+
+  async function show(day){
+    content.textContent=''; content.appendChild(el('div','note','読み込み中…'));
+    try{
+      const [m, doc, p] = await Promise.all([
+        getJson('./data/materials/'+day.date_et+'.json'),
+        day.has_hypotheses ? getJson('./data/hypotheses/'+day.date_et+'.json') : Promise.resolve(null),
+        getJson('./data/postmortem/'+day.date_et+'.json')]);
+      content.textContent='';
+      const t=m.trigger;
+      content.appendChild(el('div','head',m.date_et+'　S&P500 '+num(t.spx.pct,2,'%')+'（'+num(t.spx.sigma,1,'σ')+'）・NASDAQ '+num(t.ndq.pct,2,'%')+'（'+num(t.ndq.sigma,1,'σ')+'）'));
+      if(m.missing.length){ const d=el('details'); d.appendChild(el('summary',null,'材料の欠け '+m.missing.length+'件')); const ul=el('ul'); m.missing.forEach(x=>ul.appendChild(el('li',null,x.material+': '+x.reason))); d.appendChild(ul); content.appendChild(d); }
+      renderM(m); renderX(m); renderC(m); renderE(m); renderH(m); renderAI(doc); renderHoldings(p); renderFollow(p);
+    }catch(e){
+      content.textContent=''; content.appendChild(el('div','note','読み込めなかった: '+e.message));
+    }
+  }
+
+  getJson('./data/postmortem/index.json').then(index=>{
+    if(!index.days.length){ content.textContent=''; content.appendChild(el('div','note','起動した日はまだ無い。')); return; }
+    index.days.forEach(d=>{ const o=el('option',null,d.date_et+'　S&P500 '+num(d.trigger.spx.pct,2,'%')+'・NASDAQ '+num(d.trigger.ndq.pct,2,'%')); o.value=d.date_et; select.appendChild(o); });
+    const wanted=new URLSearchParams(location.search).get('date');
+    const first=index.days.find(d=>d.date_et===wanted)||index.days[0];
+    select.value=first.date_et;
+    select.addEventListener('change',()=>{ const d=index.days.find(x=>x.date_et===select.value); history.replaceState(null,'','?date='+d.date_et); show(d); });
+    show(first);
+  }).catch(e=>{ content.textContent=''; content.appendChild(el('div','note','日付の一覧を読み込めなかった: '+e.message)); });
+})();
+</script>
+<script src="../../common/site-nav.js"></script>
+</body>
+</html>

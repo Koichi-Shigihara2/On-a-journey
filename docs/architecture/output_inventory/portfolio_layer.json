@@ -141,7 +141,7 @@
     },
     {
      "file": "common/system_health.py",
-     "line": 727,
+     "line": 740,
      "func": "_portfolio_tickers",
      "how": "保存済みファイル",
      "via": "AST",
@@ -149,7 +149,7 @@
     },
     {
      "file": "common/system_health.py",
-     "line": 774,
+     "line": 787,
      "func": "check_k_ticker_audit",
      "how": "保存済みファイル",
      "via": "common/system_health.py::_portfolio_tickers",
@@ -157,7 +157,7 @@
     },
     {
      "file": "common/system_health.py",
-     "line": 1394,
+     "line": 1459,
      "func": "main",
      "how": "保存済みファイル",
      "via": "common/system_health.py::_portfolio_tickers",
@@ -165,7 +165,7 @@
     },
     {
      "file": "common/system_health.py",
-     "line": 1500,
+     "line": 1570,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "common/system_health.py::_portfolio_tickers",
@@ -181,7 +181,7 @@
     },
     {
      "file": "docs/portfolio/tail/index.html",
-     "line": 982,
+     "line": 989,
      "func": "",
      "how": "保存済みファイル",
      "via": "grep",
@@ -214,6 +214,54 @@
     {
      "file": "src/market/market_pulse/collect_and_send.py",
      "line": 2033,
+     "func": "<module>",
+     "how": "保存済みファイル",
+     "via": "src/market/market_pulse/sector_rotation.py::watch_tickers",
+     "type": "Python"
+    },
+    {
+     "file": "src/market/market_pulse/collect_and_send.py",
+     "line": 2057,
+     "func": "<module>",
+     "how": "保存済みファイル",
+     "via": "src/market/market_pulse/sector_rotation.py::watch_tickers",
+     "type": "Python"
+    },
+    {
+     "file": "src/market/market_pulse/postmortem_page.py",
+     "line": 106,
+     "func": "update_day",
+     "how": "保存済みファイル",
+     "via": "src/market/market_pulse/sector_rotation.py::watch_tickers",
+     "type": "Python"
+    },
+    {
+     "file": "src/market/market_pulse/postmortem_page.py",
+     "line": 142,
+     "func": "run_nightly",
+     "how": "保存済みファイル",
+     "via": "src/market/market_pulse/sector_rotation.py::watch_tickers",
+     "type": "Python"
+    },
+    {
+     "file": "src/market/market_pulse/postmortem_page.py",
+     "line": 153,
+     "func": "main",
+     "how": "保存済みファイル",
+     "via": "src/market/market_pulse/sector_rotation.py::watch_tickers",
+     "type": "Python"
+    },
+    {
+     "file": "src/market/market_pulse/postmortem_page.py",
+     "line": 158,
+     "func": "main",
+     "how": "保存済みファイル",
+     "via": "src/market/market_pulse/sector_rotation.py::watch_tickers",
+     "type": "Python"
+    },
+    {
+     "file": "src/market/market_pulse/postmortem_page.py",
+     "line": 164,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "src/market/market_pulse/sector_rotation.py::watch_tickers",
@@ -525,7 +573,7 @@
     },
     {
      "file": "tests/test_system_health_workflow_monitor.py",
-     "line": 300,
+     "line": 302,
      "func": "test_main_one_line_shows_j_and_k_in_full",
      "how": "保存済みファイル",
      "via": "common/system_health.py::_portfolio_tickers",
@@ -533,7 +581,7 @@
     },
     {
      "file": "tests/test_system_health_workflow_monitor.py",
-     "line": 308,
+     "line": 310,
      "func": "test_main_warning_only_j_exits_zero",
      "how": "保存済みファイル",
      "via": "common/system_health.py::_portfolio_tickers",
@@ -541,7 +589,7 @@
     },
     {
      "file": "tests/test_system_health_workflow_monitor.py",
-     "line": 440,
+     "line": 442,
      "func": "test_main_overall_severity_matches_discord_and_exit_code",
      "how": "保存済みファイル",
      "via": "common/system_health.py::_portfolio_tickers",
@@ -549,7 +597,7 @@
     },
     {
      "file": "tests/test_system_health_workflow_monitor.py",
-     "line": 453,
+     "line": 455,
      "func": "test_main_red_label_of_other_check_is_critical",
      "how": "保存済みファイル",
      "via": "common/system_health.py::_portfolio_tickers",
@@ -612,6 +660,10 @@
      "how": "経由（src/market/market_pulse/collect_and_send.py → docs/market-monitor/market-pulse/data/market_data.json）"
     },
     {
+     "page": "docs/market-monitor/market-pulse/postmortem.html",
+     "how": "経由（src/market/market_pulse/postmortem_page.py → docs/market-monitor/market-pulse/data/postmortem/index.json）"
+    },
+    {
      "page": "docs/portfolio/index.html",
      "how": "直接"
     },
@@ -639,7 +691,7 @@
     "Portfolioの画面",
     "TANUKI TAILの画面（保有銘柄の監視）"
    ],
-   "reader_count": 9,
+   "reader_count": 10,
    "reader_count_test": 9,
    "reader_count_compute": 0,
    "group": "2件以上",
@@ -658,12 +710,12 @@
    "sites": [
     {
      "file": "common/sec_data/q4_implied.py",
-     "line": 191,
+     "line": 214,
      "text": "q4_val = fy_val - sum(q[\"val\"] or 0 for q in quarters)"
     },
     {
      "file": "common/sec_data/q4_implied.py",
-     "line": 217,
+     "line": 240,
      "text": "def build_q4_implied_entries("
     }
    ],
@@ -726,7 +778,7 @@
    "sites": [
     {
      "file": "common/sec_data/ttm_calculator.py",
-     "line": 276,
+     "line": 293,
      "text": "def calc_ttm_series("
     }
    ],
@@ -789,22 +841,22 @@
    "sites": [
     {
      "file": "src/value/tanuki_valuation/pipeline.py",
-     "line": 942,
+     "line": 904,
      "text": "if upside is not None and upside < UPSIDE_GATES[\"trim_premium\"] and stage is not None and stage >= 3:"
     },
     {
      "file": "src/value/tanuki_valuation/pipeline.py",
-     "line": 962,
+     "line": 910,
      "text": "elif upside is not None and upside > UPSIDE_GATES[\"buy_min\"] and timing >= 50:"
     },
     {
      "file": "src/value/tanuki_valuation/pipeline.py",
-     "line": 1896,
+     "line": 1829,
      "text": "L.append(\"WATCH: Funda>=50 AND upside>=0% (not BUY)\")"
     },
     {
      "file": "src/value/tanuki_valuation/pipeline.py",
-     "line": 2073,
+     "line": 1991,
      "text": "if upside is not None and upside <= UPSIDE_GATES[\"reverse_dcf_premium\"] and current_price > 0 and base_iv > 0:"
     }
    ],
@@ -913,6 +965,28 @@
    "duplicated": false
   },
   {
+   "id": "implied_growth",
+   "name": "今の株価が織り込む成長率の逆算（理論株価と同じ式で解く。割り引きのない1段の式を別に持たない）",
+   "patterns": [
+    "def\\s+_?calc_required_growth\\s*\\(",
+    "(?i)(?:term|required|implied)\\w*\\s*/\\s*\\w+\\s*\\)\\s*\\*\\*\\s*(?:\\(\\s*1\\s*/\\s*5\\s*\\)|0\\.2)\\s*-\\s*1",
+    "Math\\.pow\\(\\s*\\w*(?i:term|required|implied)\\w*\\s*/",
+    "^def\\s+solve\\s*\\("
+   ],
+   "sites": [
+    {
+     "file": "common/reverse_growth.py",
+     "line": 33,
+     "text": "def solve(iv_at: Callable[[float], Optional[float]], price: Optional[float], lo: float = G_LO, hi: float = G_HI,"
+    }
+   ],
+   "files": [
+    "common/reverse_growth.py"
+   ],
+   "in_layer": false,
+   "duplicated": false
+  },
+  {
    "id": "eps_shares_basis",
    "name": "EPSの分母の株式数（期間の利益＝期間の加重平均の株式数〈最大EPSはEPS ANALYZERのTTMの値、無ければ今の株式数〉・1株あたりの理論株価・時価総額＝今の完全希薄化後の株式数）",
    "patterns": [
@@ -921,7 +995,7 @@
    "sites": [
     {
      "file": "src/value/tanuki_valuation/pipeline.py",
-     "line": 192,
+     "line": 193,
      "text": "def select_max_eps_shares(eps_ttm: dict | None, ttm_end: str | None, diluted_shares) -> tuple:"
     }
    ],
@@ -1066,12 +1140,24 @@
     "line": 393,
     "output": "docs/portfolio/data/portfolio.json",
     "text": "pf = json.loads(subprocess.run([\"git\", \"-C\", REPO, \"show\", f\"{DATA_REV}:docs/portfolio/data/portfolio.json\"],"
+   },
+   {
+    "file": "src/universe/fear_regime.py",
+    "line": 120,
+    "output": "docs/portfolio/data/history.json",
+    "text": "if not (p / \"history.json\").exists() or not (p / \"score_history.json\").exists():"
+   },
+   {
+    "file": "src/universe/fear_regime.py",
+    "line": 122,
+    "output": "docs/portfolio/data/history.json",
+    "text": "rows = sorted((r[\"date\"][:10], r[\"upside_percent\"], r[\"intrinsic_value_per_share\"]) for r in _jl(p / \"history.json\")"
    }
   ],
   "ratio_writer": 0.0,
-  "ratio_reader": 0.053,
+  "ratio_reader": 0.143,
   "threshold": 0.1,
-  "hit": false
+  "hit": true
  },
  "screen": {
   "pages": [
@@ -1359,7 +1445,7 @@
     "sources": [
      "docs/market-monitor/market-pulse/data/latest.json",
      "docs/portfolio/tail/data/mda/ADBE/latest.json",
-     "docs/portfolio/tail/data/mda/NVDA/latest.json"
+     "docs/value-monitor/tanuki_valuation/data/AAPL/latest.json"
     ],
     "label": "",
     "lines": [

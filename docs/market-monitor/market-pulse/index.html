@@ -320,6 +320,7 @@
 <div class="shell">
   <div id="dqBanner"></div>
   <div id="fearLine" style="display:none;font-size:12px;padding:6px 10px;margin-bottom:8px;border:1px solid #f43f5e;border-radius:4px"></div>
+  <div id="moveLine" style="display:none;font-size:12px;padding:6px 10px;margin-bottom:8px;border:1px solid var(--bdr);border-radius:4px;line-height:1.6"></div>
   <div class="mp-layout">
   <main>
     <section class="stage" id="stage0">
@@ -1448,6 +1449,13 @@ fetch('../../value-monitor/universe_screen/data/fear_regime.json?t='+Date.now())
   const a=document.createElement('a'); a.href='../../value-monitor/universe_screen/'; a.textContent='候補の一覧へ →';
   el.textContent='恐怖の局面（F&G '+f.state.fg+'・'+f.state.since+' から）: 検証中の候補 深い段 '+f.deep.length+'・浅い段 '+f.shallow.length+'　';
   el.appendChild(a); el.style.display='';
+}).catch(()=>{});
+
+// 大きく動いた日の1行と入口（[[MARKETPULSE-MOVE-POSTMORTEM-EPIC-1]] ⑤）。出すかどうかと文は夜の回が決める（data/postmortem/index.json の banner）
+fetch('./data/postmortem/index.json?t='+Date.now()).then(r=>r.ok?r.json():null).then(x=>{
+  const b=x&&x.banner, el=document.getElementById('moveLine'); if(!b||!el)return;
+  const a=document.createElement('a'); a.href='./postmortem.html?date='+b.date_et; a.textContent='詳しく →';
+  el.textContent=b.text+'　'; el.appendChild(a); el.style.display='';
 }).catch(()=>{});
 
 init();

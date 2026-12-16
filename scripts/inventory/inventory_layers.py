@@ -904,11 +904,16 @@ _MARKET_PULSE.update(
         "docs/market-monitor/market-pulse/data/materials/{date_et}.json":
             "大きく動いた日（S&P500かNASDAQが±2σ）の事後分析の材料 M・X・C・E・H（各項目にID、欠けは missing）。書き手は postmortem_materials.py の write"
             "（夜の Market Pulse の回が起動した日だけ。過去の日は --date）。読み手は System Health の [S]（起動した日のファイルが無ければ⚠️）。"
-            "⑤の画面と④のGrokはこれから（[[MARKETPULSE-MOVE-POSTMORTEM-EPIC-1]] ③）",
+            "画面 postmortem.html と仮説（postmortem_hypotheses.py）が読む（[[MARKETPULSE-MOVE-POSTMORTEM-EPIC-1]] ③〜⑤）",
         "docs/market-monitor/market-pulse/data/hypotheses/{date_et}.json":
             "大きく動いた日の原因の仮説（**AIの出力（Grok）**、参考表示。判定に使わない）。書き手は postmortem_hypotheses.py の write（夜の Market Pulse の回が"
-            "材料を作った日に1回だけ。過去の日は --date）。読み手は同じファイルの run_nightly（保存した内容から Discord の1行を作る）。⑤の画面はこれから"
+            "材料を作った日に1回だけ。過去の日は --date）。読み手は同じファイルの run_nightly（保存した内容から Discord の1行を作る）と画面 postmortem.html"
             "（[[MARKETPULSE-MOVE-POSTMORTEM-EPIC-1]] ④）",
+        "docs/market-monitor/market-pulse/data/postmortem/{date_et}.json":
+            "大きく動いた日のページの付け足し（保有の銘柄の当日の変化率、T+1・T+5 の指数・米10年債・11業種のETF）。書き手は postmortem_page.py（夜の回。"
+            "過去の日は --date）。読み手は画面 postmortem.html",
+        "docs/market-monitor/market-pulse/data/postmortem/index.json":
+            "大きく動いた日の一覧（画面の日付の選択）と、Market Pulse のトップの1行（banner）。書き手は postmortem_page.py。読み手は画面 index.html・postmortem.html",
         "Discord（DISCORD_WEB_HOOK）": "大きく動いた日の指数の動き・σ・1番目の仮説と確からしさの1行（postmortem_hypotheses.py）",
         "${RUNNER_TEMP}/headlines_pending.json":
             "その回の見出しの積み足しの入力（items・訳と判定・取得の時刻・回・配信元の結果）。GitHub Actions の一時のフォルダに置き、同じ job の"
@@ -941,8 +946,8 @@ _MARKET_PULSE.update(
         "interval": "残す（確認用）: 5分足ファイルの間隔の記録。人（Claude Code）が intraday ファイルの形〈間隔・時間帯〉を確かめるとき",
         **{k: "廃止（11-28）。過去のエントリに残るだけで、新しいエントリには出ない"
            for k in ("fred_daily", "jpx", "us_close")},
-        **{k: "これから作る: [[MARKETPULSE-MOVE-POSTMORTEM-EPIC-1]] ④⑤（事後分析の材料の項目。④のGrokがファイルをそのまま読み、⑤の画面が出す。今の読み手は System Health の [S] で、キーの有無だけを見る）"
-           for k in ("contribution_check", "contribution_pt", "day_change", "frb", "fred", "index_pct", "intraday", "missing_tickers", "names", "overnight", "prev_date_et", "share_pct", "shares_as_of", "std_pct", "sum_pt", "threshold_sigma", "weight_pct", "window")},
+        **{k: "残す（確認用）: 事後分析の材料の、起動の判定と取得の記録（しきい値・標準偏差・期間・取得の回数・名前・取れなかった銘柄）。夜の回の確認手順（手順69）で、人（Claude Code）が材料の中身を確かめる"
+           for k in ("frb", "fred", "missing_tickers", "names", "std_pct", "threshold_sigma", "window")},
         **{k: "残す（記録）: 作り直せない。段階の結論の根拠の値とその日に取った値（過去の日の分は取り直せない。Market Pulse の再設計〔[[UI-STORY-REDESIGN-1]]〕の入力）"
            for k in ("ad_ratio", "ai_facts", "base_n", "breadth_date", "conditions", "distribution", "divergence_vs_sp", "earnings_tickers", "hy_bond", "ig_bond", "ivw_minus_ive_pt", "mcclellan_negative", "median_pct", "momentum_lag_weeks", "new_highs", "new_lows", "nh_le_2x_nl", "nh_nl", "nh_nl_both_2_2pct", "one_month_ago", "one_week_ago", "prev_close", "prev_date", "ratio_weeks", "raw_change_percent", "risk_avg_pct", "rsp_spy_divergence", "safe_avg_pct", "sentiment_label", "sentiment_score", "sox_date", "sp500_ma200", "sp500_ma_dev", "sp500_uptrend_50d", "stage1_vix", "stage3", "stage4", "stocks_ahead_of_base_date", "ultra_short", "vix_level", "vxn_available", "week", "zscore")},
         **{k: "残す（記録）: 作り直せない。その日の見出しの「市況と関係あり」の判定（Grok）の件数"
