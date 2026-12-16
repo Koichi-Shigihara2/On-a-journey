@@ -4,6 +4,33 @@
 
 ## 2026-12-16（完了）
 
+### [MARKETPULSE-DAILY-ENTRY-GAP-1] market_data.json に欠けた日がある（2026-04-04からの146取引日のうち50日。9-21・04-08・10-05など）（2026-12-16 完了）
+**状態（2026-12-16）: 完了**。10-05 は GitHub がランナーを割り当てなかったため。[J] で検知し、手で動かす。自動の取り直しは作らない（2026-12-16、チャット側の決定）。
+**処理の順番:** 5/8（[[MARKETPULSE-MOVE-POSTMORTEM-EPIC-1]] の流れ）
+**型・処置:** 不具合・原因を調べる
+**優先度:** 高
+**分類:** Market Pulse の日次のエントリ / `docs/market-monitor/market-pulse/data/market_data.json`・`Market_Pulse_Update.yml`・`collect_and_send.py`
+**登録日:** 2026-11-01
+**発見:** 2026-11-01 の大きく動いた日の事後分析の読み取りの調査。FINDINGS.md 2026-11-01（10-05のエントリの欠け）
+
+#### 内容（2026-11-01の読み取りの調査）
+- `indicators.S&P500.date`で数えると、2026-04-04（最初のエントリ）からの146取引日のうち50日のエントリが無い。大きく動いた日では04-08（+2.51%）・09-21（+1.49%）。2026-09-30以降は10-05だけ
+- 9-22の実行（09:15 JST）は9-18の値を、9-23の実行は9-22の値を記録していた（9-21を記録したエントリが無い）。9-17・9-18の実行もどちらも9-16の値
+- 実行の失敗・二重実行の解消（同じJSTの日付のエントリは上書き、`collect_and_send.py:1656`）・休場日の扱いのどれによるかを、ワークフローの履歴とgit logで切り分ける
+- 後から`daily/`で計算し直せる項目（sector_rotation等。`sector_rotation.py:3-5`で先読みにならない作り）と、戻せない項目（見出し・予定）を分ける
+
+#### 完了の条件
+- 欠けの原因が分かり、今後欠けない
+- 戻せる項目の扱いがチャット側で決まっている
+
+#### 調査と決定（2026-12-16）
+- **10-05 の欠けの原因**: その回の `Market_Pulse_Update`（run `37369996575`、10-05 20:28 UTC）が、GitHub のランナー未割り当て（"The job was not acquired by Runner of type hosted even after multiple attempts"）で、手順0件のまま15分で失敗した。同じ夜の Market Data Daily の1回も同じ理由（取得は先に済んでいて実害なし）
+- **10-01 以降の欠け**: 10-01〜12-15 の53取引日（NYSE）で、エントリが無いのは 10-05 だけ（同じ日が2つある日も無い）
+- **塞がっているか**: 原因は GitHub 側で、こちらでは防げない。検知は 10-07 から System Health の[J]が下流（Market Pulse を含む）を見る（[[EXTERNAL-TRIGGER-DOWNSTREAM-UNCHECKED-1]]）。**失敗した回を自動で取り直す仕組みは無い**（12-09 の取り直しの修正は日足の台帳の判定で、エントリには効かない）。自動の取り直しの案は IDEAS_AND_WATCH の [[EXTERNAL-TRIGGER-MARKETPULSE-RECHECK-1]]。手で直すなら、[J]の🔴を見たその日（日本時間。次の米国の引けの前）に `Market_Pulse_Update` を手で動かせば、その日のエントリができる見込み（未実証）
+- **決定（チャット側、2026-12-16）**: 欠けた日は埋め戻さない。事後分析の材料は `market_data.json` ではなく、`daily/`・5分足・見出しの保存から組む（[[MARKETPULSE-MOVE-POSTMORTEM-EPIC-1]] ③、`docs/architecture/MARKETPULSE_POSTMORTEM_STEP0.md`）
+
+---
+
 ### [TANUKI-FCF-BASE-SWING-1] の置き換え: 基準・成長の上限の印（fcf_swing）→ 理論株価の動き＋段ごとの内訳（iv_move）（2026-12-16 完了）
 **状態（2026-12-16）: 完了（公開・合格）**。`src/value/tanuki_valuation/iv_move.py`（理論株価の前回比 ±30% で、寄与の大きい3段）に置き換え、`fcf_swing.py` を消した（`acbc578ba0`、merge `63af9af4c8`）。stock.html の「採用ベース」は使った値（`components.fcf_base_used`）を読む。TANUKI VALUATION run 49722426249（手で1回）で101銘柄の理論株価・判定の変化0、`iv_move` のキーが全銘柄に入り（値は全部 null）、`fcf_swing` は0件（DELL・IOT・SMTC の印は消えた）。再生（2026-09-01〜12-16）は印77回・内訳75回。決定と設計: docs/architecture/TANUKI_FCF_BASE_SWING_STEP0.md §8。本物の動きでの発火の確認は CLAUDE_CODE_START の手順68。
 
