@@ -13,10 +13,9 @@ import os
 from datetime import datetime
 from typing import Any, Callable, Dict, List, Optional
 
-from common.event_marks import filing_url
 from common.external_api import sec_get
 from common.filing_text.extract import SECTION_PATTERNS, extract_item_section, strip_html
-from common.sec_data.submissions import filing_rows
+from common.sec_data.submissions import filing_rows, filing_url
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 DATA_DIR = os.path.join(REPO_ROOT, "common", "filing_text", "data")

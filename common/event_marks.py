@@ -20,7 +20,7 @@ import re
 from typing import Any, Callable, Dict, List, Optional
 
 from common.json_io import atomic_write_json
-from common.sec_data.submissions import filing_rows
+from common.sec_data.submissions import filing_rows, filing_url
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT_DIR = os.path.join(REPO_ROOT, "docs", "common", "event_marks")
@@ -58,11 +58,6 @@ def officer_change(document: str) -> bool:
     x = x[:end] if end > 0 else x
     x = re.sub(r"\b(Mr|Ms|Mrs|Dr|Inc|Jr)\.", r"\1", x)      # 敬称の点を文の終わりにしない
     return bool(_OFFICER_RE.search(x))
-
-
-def filing_url(cik: Any, accession: str, document: str) -> str:
-    cik_int = int(str(cik).lstrip("0") or "0")
-    return f"https://www.sec.gov/Archives/edgar/data/{cik_int}/{accession.replace('-', '')}/{document}"
 
 
 def events_from_recent(recent: Dict[str, List[Any]], cik: Any, today: dt.date) -> List[Dict[str, Any]]:

@@ -30,6 +30,12 @@ def get_submissions(cik: str, label: str = "") -> Optional[Dict[str, Any]]:
     return data
 
 
+def filing_url(cik: Any, accession: str, document: str) -> str:
+    """提出の書類1本の URL（www.sec.gov の Archives）。"""
+    cik_int = int(str(cik).lstrip("0") or "0")
+    return f"https://www.sec.gov/Archives/edgar/data/{cik_int}/{accession.replace('-', '')}/{document}"
+
+
 def filing_rows(recent: Dict[str, List[Any]]) -> List[Dict[str, Any]]:
     """filings.recent（列ごとの配列）を、提出1件ずつの行にする（並びはSECの返す順＝新しい順）。"""
     accns = recent.get("accessionNumber", [])
