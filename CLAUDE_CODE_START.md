@@ -6,6 +6,7 @@
 ## 今の状態（2026-12-15 終業。手順65 合格・EXPECTATIONS ① 公開・GROWTH_PREMIUM 廃止）
 
 - BACKLOG.md のアクティブは **27件**（`^### [` の機械カウント）。rcc NG 0・WARN 232〔12-15 の実測。うち +23 は別セッションの rates 画面の `macro_outlook.json` のキー〕、pytest 3474件通過・失敗0・skip 4（12-16）、audit 0。二重の規則（CHECK-INV-3 の検出器）は **NG 0・WARN 0**（2026-12-16 の実測。台帳 `KNOWN_DUPLICATE_RULES` は全段階で空、`CAGR_MAX_SWING` は skip_line）。コマンド: `env -u DISCORD_WEB_HOOK python -m pytest tests/ src/subport/day_trade/test_logic.py -q -p no:cacheprovider`（`PYTHONUTF8=1`。約5〜8分。長いので分けるときは`-k`で絞る）＋`common/sec_data/audit.py`＋`report_consistency_check.py --fail-on-ng`
+- 2026-12-16: fcf_swing を iv_move（理論株価 ±30% の動き＋内訳）に置き換えて公開（理論株価・判定の変化0、TANUKI VALUATION run 49722426249）。発火の確認は手順68
 - 2026-12-16: PHASE2-CAP-NOT-APPLIED-1 を公開（案A。CRWV が 33.94→11.02・WATCH→SELL、ほかの変化0、TANUKI VALUATION run 49711775010）→ BACKLOG_DONE へ
 - 2026-12-16: GROWTH-PREMIUM-REVERSE-DCF-UNIFY-1 を公開（案1。S が GROWTH_PREMIUM→TRIM、ほかの変化0、TANUKI VALUATION run 49547702818）→ BACKLOG_DONE へ（アクティブ26件）
 - 2026-12-15: 手順65 合格（IOT 28.40・DELL 209.52）。EXPECTATIONS-INVESTING-EPIC-1 ① を公開（逆算 (a)(b)(c)・金利感応度チェック廃止。理論株価・判定の変化0）。GROWTH-PREMIUM-REVERSE-DCF-UNIFY-1 を登録（アクティブ27件）
@@ -26,6 +27,11 @@
 ## 次回の確認手順（未済のものだけ。日時〈JST〉の順。番号は前のまま〈BACKLOGが番号を参照するため〉）
 
 済んだ手順・日付つきの確認の記録は `docs/history/CLAUDE_CODE_START_HISTORY.md`。各項目は「日時｜期限｜確認の手順」。
+
+68. **理論株価の大きな動きの印と内訳（`iv_move`）の、本物の動きでの発火の確認**（`[[TANUKI-FCF-BASE-SWING-1]]`、2026-12-16 公開）
+   - 日時: 発火待ち（理論株価が前回の公開から ±30% 以上動いた回。決算の時期なら数日で来る見込み）
+   - 期限: 起きた回
+   - 確認の手順: TANUKI VALUATION の後に `docs/value-monitor/tanuki_valuation/data/*/latest.json` の `iv_move` が null でない銘柄を探す。`parts` の合計＋`other` が `after − before` と一致し、`parts` が null でないこと。stock.html の欄に内訳が出ること。同じ run のログの「TANUKI SCORE 変化検知」に「大きな動き（参考）」の行（内訳つき）と「Discord通知: 送信完了」が出ること。次の実行で同じ印が2回通知されないこと。確かめたら、この手順を履歴へ移す
 
 29. **定義v2の後の段階（S3・S4）の12か月の並びの評価**（`[[STAGE-V2-ROLLOUT-1]]` ②、2026-11-06 記録開始 `common/stage_v2.py`）
    - 日時: 2027-11ごろ（並行計算の記録が12か月たまった後）

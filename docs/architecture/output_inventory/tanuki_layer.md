@@ -9,7 +9,7 @@
 
 **件数**: 出力 10（ファイル 9・人が見るもの 1）／読み手0件 0／テストだけ 0／1件 2／2件以上 7／規則の二重 0（検出式 12種のうち。TANUKIのファイルを含むもの 0）
 
-**画面の項目**: 画面が読むキー 471（この段階の書き手あり 435・ほかの書き手あり 22・画面の中で作る値 6・**書き手なし 8**）／書き手があるのに誰も読まないキー **19**（今の書き手のコードに無いキー 75 は数えない）
+**画面の項目**: 画面が読むキー 471（この段階の書き手あり 435・ほかの書き手あり 22・画面の中で作る値 6・**書き手なし 8**）／書き手があるのに誰も読まないキー **19**（今の書き手のコードに無いキー 68 は数えない）
 
 **止める条件**（1割）: 書き手が外にもある・書き手のパスを決めきれない 0＋0件（0.0%）、読み方を決めきれない読み込み 5件＋ファイル名で当たった行 10件／解決できた読み込み 34件＋ファイル名で当たった行 69件（12.7%）→ **当たる**
 
@@ -43,7 +43,7 @@
 | 2件以上 | `config/beta_config.json`<br>（1ファイル） | 銘柄ごとのβ（市場との連動の強さ）の上書きの設定。WACCの計算に使う | `beta_fetcher.py:save_config` | 9・テスト13 | portfolio/index.html（経由）<br>portfolio/tail/detail.html（経由）<br>portfolio/tail/index.html（経由）<br>value-monitor/adjusted_eps_analyzer/index.html（経由）<br>value-monitor/adjusted_eps_analyzer/stock.html（経由）<br>value-monitor/hypecore/detail.html（経由）<br>value-monitor/stonks-silo/index.html（経由）<br>value-monitor/tanuki_score/index.html（経由）<br>value-monitor/tanuki_valuation/index.html（経由）<br>value-monitor/tanuki_valuation/stock.html（経由） | — | AS-IS-013 | 残す（2026-10-20） |
 | 2件以上 | `docs/value-monitor/tanuki_valuation/data/tickers.json`<br>（1ファイル） | 一覧のページ用の、全銘柄の理論株価・判定の要約 | `pipeline.py:TanukiValuationPipeline._save_tickers_index` | 9・テスト4 | common/ticker-links.js（直接）<br>portfolio/index.html（直接）<br>value-monitor/tanuki_score/index.html（直接）<br>value-monitor/tanuki_valuation/index.html（直接）<br>value-monitor/tanuki_valuation/stock.html（直接） | 効く: TANUKI VALUATIONの画面・TANUKI SCOREの画面 | — | 残す（2026-10-20） |
 | 2件以上 | `docs/value-monitor/tanuki_valuation/data/{T}/history.json`<br>（101ファイル） | 銘柄ごとの理論株価・上振れ余地・成長率などの推移（実行ごとに1行） | `pipeline.py:TanukiValuationPipeline._save_result` | 7・テスト1 | index.html（経由）<br>portfolio/index.html（経由）<br>value-monitor/hypecore/detail.html（経由）<br>value-monitor/hypecore/index.html（経由）<br>value-monitor/tanuki_score/index.html（経由）<br>value-monitor/tanuki_valuation/stock.html（直接）<br>value-monitor/universe_screen/index.html（経由） | 効く: HypeCore（TANUKI のtiming・判定の入力）・TANUKI VALUATIONの画面 | — | 残す（2026-10-20） |
-| 2件以上 | `docs/value-monitor/tanuki_valuation/data/{T}/history/{filename_safe}.json`<br>（37473ファイル） | 銘柄ごとの、実行の日時ごとの評価の全体のスナップショット | `pipeline.py:TanukiValuationPipeline._save_result` | 2 | index.html（経由）<br>portfolio/index.html（経由）<br>value-monitor/hypecore/detail.html（経由）<br>value-monitor/hypecore/index.html（経由）<br>value-monitor/tanuki_score/index.html（経由）<br>value-monitor/tanuki_valuation/stock.html（経由） | 効く: HypeCore（TANUKI のtiming・判定の入力） | AS-IS-047・AS-IS-116・AS-IS-258・AS-IS-297・AS-IS-298・AS-IS-299・AS-IS-438・AS-IS-439・AS-IS-506 | 残す（2026-10-20） |
+| 2件以上 | `docs/value-monitor/tanuki_valuation/data/{T}/history/{filename_safe}.json`<br>（37574ファイル） | 銘柄ごとの、実行の日時ごとの評価の全体のスナップショット | `pipeline.py:TanukiValuationPipeline._save_result` | 2 | index.html（経由）<br>portfolio/index.html（経由）<br>value-monitor/hypecore/detail.html（経由）<br>value-monitor/hypecore/index.html（経由）<br>value-monitor/tanuki_score/index.html（経由）<br>value-monitor/tanuki_valuation/stock.html（経由） | 効く: HypeCore（TANUKI のtiming・判定の入力） | AS-IS-047・AS-IS-116・AS-IS-258・AS-IS-297・AS-IS-298・AS-IS-299・AS-IS-438・AS-IS-439・AS-IS-506 | 残す（2026-10-20） |
 | 2件以上 | `docs/value-monitor/tanuki_valuation/data/{T}/latest.json`<br>（101ファイル） | 銘柄ごとの最新の評価の全体（理論株価・判定・DCF・RICE・各指標）。個別ページが読む | `pipeline.py:TanukiValuationPipeline._save_result`<br>`pipeline.py:TanukiValuationPipeline._save_result` | 29・テスト21 | index.html（経由）<br>market-monitor/market-pulse/index.html（経由）<br>portfolio/index.html（直接）<br>portfolio/tail/detail.html（直接）<br>portfolio/tail/index.html（直接）<br>value-monitor/adjusted_eps_analyzer/index.html（直接）<br>value-monitor/adjusted_eps_analyzer/stock.html（直接）<br>value-monitor/hypecore/detail.html（直接）<br>value-monitor/hypecore/index.html（経由）<br>value-monitor/stonks-silo/index.html（直接）<br>value-monitor/tanuki_score/index.html（直接）<br>value-monitor/tanuki_valuation/index.html（直接）<br>value-monitor/tanuki_valuation/stock.html（直接） | 効く: HypeCore（TANUKI のtiming・判定の入力）・保有銘柄の監視（TANUKI TAIL）・TANUKI VALUATIONの画面・TANUKI SCOREの画面 | AS-IS-056・AS-IS-071 | 残す（2026-10-20） |
 | 2件以上 | `docs/value-monitor/tanuki_valuation/data/{T}/report.txt`<br>（101ファイル） | 銘柄ごとの評価の計算の説明（人が読む文の形式のレポート） | `pipeline.py:TanukiValuationPipeline._save_report` | 3・テスト3 | value-monitor/tanuki_valuation/stock.html（直接） | 効く: TANUKI VALUATIONの画面 | AS-IS-045・AS-IS-056・AS-IS-057・AS-IS-058・AS-IS-060 | 残す（2026-10-20） |
 | 2件以上 | `docs/value-monitor/tanuki_valuation/data/{T}/score_history.json`<br>（103ファイル） | 銘柄ごとのTANUKI SCORE（funda等）・判定時の株価と、その後30・60・90日の値動きの推移 | `pipeline.py:TanukiValuationPipeline._save_result`<br>`score_verifier.py:verify_ticker` | 3・テスト3 | value-monitor/tanuki_score/index.html（直接） | 効く: TANUKI SCOREの画面 | — | 残す（2026-10-20） |
@@ -149,7 +149,7 @@
 
 ### `docs/value-monitor/tanuki_valuation/data/{T}/latest.json`（2件以上）
 - 起動元: .github/workflows/TANUKI_VALUATION_Update.yml
-- 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `alpha`(4)・`alpha_was_capped`(2)・`basis_mix`(4)・`bs_adjustment`(5)・`calculation_date`(9)・`components`(26)・`computed_runway_basis`(1)・`computed_runway_basis_reason`(1)・`computed_runway_months`(3)・`computed_runway_ttm_end`(1)・`dcf_components`(7)・`dcf_type`(4)・`dilution_comment`(2)・`dilution_severity`(2)・`dupont`(5)・`earnings_pending`(5)・`eps_revision_mark`(3)・`erp`(2)・`fcf_base`(6)・`fcf_estimation`(4)・`fcf_history`(7)・`fcf_margin_bear_mult_applied`(1)・`fcf_margin_note`(1)・`fcf_outlier`(5)・`fcf_source`(0)・`fcf_swing`(0)・`fcf_ttm_end`(2)・`fcf_ttm_periods`(0)・`fcfe_valuation`(1)・`financial_health`(8)・`formula`(2)・`funda_score`(7)・`future_values`(4)・`growth`(12)・`growth_options`(4)・`growth_sanity`(6)・`growth_scenarios`(6)・`guidance_gap`(3)・`handset_growth_age`(3)・`intrinsic_value_beta`(3) ほか51
+- 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `alpha`(4)・`alpha_was_capped`(2)・`basis_mix`(4)・`bs_adjustment`(5)・`calculation_date`(9)・`components`(26)・`computed_runway_basis`(1)・`computed_runway_basis_reason`(1)・`computed_runway_months`(3)・`computed_runway_ttm_end`(1)・`dcf_components`(7)・`dcf_type`(4)・`dilution_comment`(2)・`dilution_severity`(2)・`dupont`(5)・`earnings_pending`(5)・`eps_revision_mark`(3)・`erp`(2)・`fcf_base`(6)・`fcf_estimation`(4)・`fcf_history`(7)・`fcf_margin_bear_mult_applied`(1)・`fcf_margin_note`(1)・`fcf_outlier`(5)・`fcf_source`(0)・`fcf_ttm_end`(2)・`fcf_ttm_periods`(0)・`fcfe_valuation`(1)・`financial_health`(8)・`formula`(2)・`funda_score`(7)・`future_values`(4)・`growth`(12)・`growth_options`(4)・`growth_sanity`(6)・`growth_scenarios`(6)・`guidance_gap`(3)・`handset_growth_age`(3)・`intrinsic_value_beta`(3)・`intrinsic_value_per_share`(18) ほか50
 - Python・保存済みファイル: `browser_checks/check_signal_consistency_section.py` 行 66・175・206（経由 `browser_checks/check_signal_consistency_section.py::pick_sparse_ticker`）
 - Python・保存済みファイル: `browser_checks/check_tanuki_score_undetermined.py` 行 39・86（経由 `browser_checks/check_tanuki_score_undetermined.py::main`）
 - Python・保存済みファイル: `browser_checks/check_valuation_chart_basis.py` 行 106・107・184・197・213（経由 `browser_checks/check_valuation_chart_basis.py::check_ticker`、`browser_checks/check_valuation_chart_basis.py::main`）
@@ -271,9 +271,7 @@
 - `approx_value`（`docs/value-monitor/tanuki_valuation/data/{T}/history/{filename_safe}.json`）
 - `assumed_realization_years`（`docs/value-monitor/tanuki_valuation/data/{T}/history/{filename_safe}.json`）
 - `avg_rev_growth_lagged`（`docs/value-monitor/tanuki_valuation/data/{T}/history/{filename_safe}.json`）
-- `base`（`docs/value-monitor/tanuki_valuation/data/.watcher_state.json`）
 - `base_cagr`（`docs/value-monitor/tanuki_valuation/data/{T}/history/{filename_safe}.json`）
-- `cagr_max`（`docs/value-monitor/tanuki_valuation/data/.watcher_state.json`、`docs/value-monitor/tanuki_valuation/data/{T}/latest.json`）
 - `config_growth`（`docs/value-monitor/tanuki_valuation/data/{T}/history/{filename_safe}.json`）
 - `constraints`（`docs/value-monitor/tanuki_valuation/data/{T}/history/{filename_safe}.json`）
 - `conversion_rate`（`docs/value-monitor/tanuki_valuation/data/{T}/history/{filename_safe}.json`）
@@ -288,7 +286,6 @@
 - `extracted_from`（`docs/value-monitor/tanuki_valuation/data/{T}/history/{filename_safe}.json`）
 - `fcf_calc_method`（`docs/value-monitor/tanuki_valuation/data/{T}/history/{filename_safe}.json`）
 - `fcf_list`（`docs/value-monitor/tanuki_valuation/data/{T}/history/{filename_safe}.json`）
-- `fcf_swing`（`docs/value-monitor/tanuki_valuation/data/.watcher_state.json`、`docs/value-monitor/tanuki_valuation/data/{T}/latest.json`）
 - `gaap_net_income`（`docs/value-monitor/tanuki_valuation/data/{T}/history/{filename_safe}.json`）
 - `implied_irr`（`docs/value-monitor/tanuki_valuation/data/{T}/history/{filename_safe}.json`）
 - `input`（`docs/value-monitor/tanuki_valuation/data/{T}/history/{filename_safe}.json`）
@@ -303,8 +300,6 @@
 - `ma_addback_detected_but_not_applied`（`docs/value-monitor/tanuki_valuation/data/{T}/history/{filename_safe}.json`）
 - `ma_addback_excluded`（`docs/value-monitor/tanuki_valuation/data/{T}/history/{filename_safe}.json`）
 - `max`（`docs/value-monitor/tanuki_valuation/data/{T}/history/{filename_safe}.json`）
-- `method_after`（`docs/value-monitor/tanuki_valuation/data/.watcher_state.json`、`docs/value-monitor/tanuki_valuation/data/{T}/latest.json`）
-- `method_before`（`docs/value-monitor/tanuki_valuation/data/.watcher_state.json`、`docs/value-monitor/tanuki_valuation/data/{T}/latest.json`）
 - `min`（`docs/value-monitor/tanuki_valuation/data/{T}/history/{filename_safe}.json`）
 - `moat_fcf_margin_norm`（`docs/value-monitor/tanuki_valuation/data/{T}/history/{filename_safe}.json`）
 - `moat_gross_margin_norm`（`docs/value-monitor/tanuki_valuation/data/{T}/history/{filename_safe}.json`）
@@ -322,8 +317,6 @@
 - `required_growth_rf_base`（`docs/value-monitor/tanuki_valuation/data/{T}/history/{filename_safe}.json`）
 - `required_growth_rf_live`（`docs/value-monitor/tanuki_valuation/data/{T}/history/{filename_safe}.json`）
 - `software_system_reclassification`（`docs/value-monitor/tanuki_valuation/data/{T}/history/{filename_safe}.json`）
-- `stage_after`（`docs/value-monitor/tanuki_valuation/data/.watcher_state.json`、`docs/value-monitor/tanuki_valuation/data/{T}/latest.json`）
-- `stage_before`（`docs/value-monitor/tanuki_valuation/data/.watcher_state.json`、`docs/value-monitor/tanuki_valuation/data/{T}/latest.json`）
 - `step1`（`docs/value-monitor/tanuki_valuation/data/{T}/history/{filename_safe}.json`）
 - `step2`（`docs/value-monitor/tanuki_valuation/data/{T}/history/{filename_safe}.json`）
 - `step3`（`docs/value-monitor/tanuki_valuation/data/{T}/history/{filename_safe}.json`）
@@ -353,7 +346,7 @@
 | — | `components` | この段階の書き手あり<br>`docs/value-monitor/tanuki_valuation/data/hypecore_history/{T}.json`<br>`docs/value-monitor/tanuki_valuation/data/tickers.json` | 489・490・491・510 | 残す（2026-10-20） |
 | VIX指数 | `credit` | ほかの書き手あり<br>`docs/market-monitor/market-pulse/data/latest.json`<br>`docs/market-monitor/market-pulse/data/market_data.json` | 419 | 残す（2026-10-20） |
 | — | `cyclical` | この段階の書き手あり<br>`docs/value-monitor/tanuki_valuation/data/hypecore_history/{T}.json`<br>`docs/value-monitor/tanuki_valuation/data/tickers.json` | 536・1164 | 残す（2026-10-20） |
-| VIX指数 | `date` | この段階の書き手あり<br>`docs/value-monitor/tanuki_valuation/data/.watcher_state.json`<br>`docs/value-monitor/tanuki_valuation/data/hypecore_history/{T}.json` | 420・421・839・840 | 残す（2026-10-20） |
+| VIX指数 | `date` | この段階の書き手あり<br>`docs/value-monitor/tanuki_valuation/data/hypecore_history/{T}.json`<br>`docs/value-monitor/tanuki_valuation/data/tickers.json` | 420・421・839・840 | 残す（2026-10-20） |
 | 銘柄 | `desc` | ほかの書き手あり<br>`docs/market-monitor/market-pulse/data/latest.json`<br>`docs/market-monitor/market-pulse/data/market_data.json` | 656・679 | 残す（2026-10-20） |
 | — | `detected` | この段階の書き手あり<br>`docs/value-monitor/tanuki_valuation/data/hypecore_history/{T}.json`<br>`docs/value-monitor/tanuki_valuation/data/tickers.json` | 538 | 残す（2026-10-20） |
 | — | `dilution_3yr_annual_pct` | この段階の書き手あり<br>`docs/value-monitor/tanuki_valuation/data/hypecore_history/{T}.json`<br>`docs/value-monitor/tanuki_valuation/data/tickers.json` | 532 | 残す（2026-10-20） |
@@ -486,7 +479,7 @@
 | (値 or 0.0) | `components` | この段階の書き手あり<br>`docs/value-monitor/tanuki_valuation/data/hypecore_history/{T}.json`<br>`docs/value-monitor/tanuki_valuation/data/tickers.json` | 393・398・401・413 | 残す（2026-10-20） |
 | — | `count` | この段階の書き手あり<br>`docs/value-monitor/tanuki_valuation/data/hypecore_history/{T}.json`<br>`docs/value-monitor/tanuki_valuation/data/tickers.json` | 419 | 残す（2026-10-20） |
 | — | `current_price` | この段階の書き手あり<br>`docs/value-monitor/tanuki_valuation/data/hypecore_history/{T}.json`<br>`docs/value-monitor/tanuki_valuation/data/tickers.json` | 393 | 残す（2026-10-20） |
-| — | `date` | この段階の書き手あり<br>`docs/value-monitor/tanuki_valuation/data/.watcher_state.json`<br>`docs/value-monitor/tanuki_valuation/data/hypecore_history/{T}.json` | 498・498 | 残す（2026-10-20） |
+| — | `date` | この段階の書き手あり<br>`docs/value-monitor/tanuki_valuation/data/hypecore_history/{T}.json`<br>`docs/value-monitor/tanuki_valuation/data/tickers.json` | 498・498 | 残す（2026-10-20） |
 | — | `fcf_base` | この段階の書き手あり<br>`docs/value-monitor/tanuki_valuation/data/hypecore_history/{T}.json`<br>`docs/value-monitor/tanuki_valuation/data/tickers.json` | 418 | 残す（2026-10-20） |
 | — | `fcf_base_method` | この段階の書き手あり<br>`docs/value-monitor/tanuki_valuation/data/hypecore_history/{T}.json`<br>`docs/value-monitor/tanuki_valuation/data/tickers.json` | 418 | 残す（2026-10-20） |
 | — | `growth` | この段階の書き手あり<br>`docs/value-monitor/tanuki_valuation/data/hypecore_history/{T}.json`<br>`docs/value-monitor/tanuki_valuation/data/tickers.json` | 494・494 | 残す（2026-10-20） |
@@ -577,7 +570,7 @@
 | — | `cv` | この段階の書き手あり<br>`docs/value-monitor/tanuki_valuation/data/hypecore_history/{T}.json`<br>`docs/value-monitor/tanuki_valuation/data/tickers.json` | 838 | 残す（2026-10-20） |
 | — | `damodaran_industry` | この段階の書き手あり<br>`docs/value-monitor/tanuki_valuation/data/hypecore_history/{T}.json`<br>`docs/value-monitor/tanuki_valuation/data/tickers.json` | 2315・2315 | 残す（2026-10-20） |
 | — | `damodaran_year` | この段階の書き手あり<br>`docs/value-monitor/tanuki_valuation/data/hypecore_history/{T}.json`<br>`docs/value-monitor/tanuki_valuation/data/tickers.json` | 2316・2316 | 残す（2026-10-20） |
-| ・計算方法の変更を含む | `date` | この段階の書き手あり<br>`docs/value-monitor/tanuki_valuation/data/.watcher_state.json`<br>`docs/value-monitor/tanuki_valuation/data/hypecore_history/{T}.json` | 547・757・1814・2570 | 残す（2026-10-20） |
+| ・計算方法の変更を含む | `date` | この段階の書き手あり<br>`docs/value-monitor/tanuki_valuation/data/hypecore_history/{T}.json`<br>`docs/value-monitor/tanuki_valuation/data/tickers.json` | 547・757・1814・2570 | 残す（2026-10-20） |
 | Koichi式 v6.2 | `dcf_components` | この段階の書き手あり<br>`docs/value-monitor/tanuki_valuation/data/hypecore_history/{T}.json`<br>`docs/value-monitor/tanuki_valuation/data/tickers.json` | 818・825・2439 | 残す（2026-10-20） |
 | — | `dcf_type` | この段階の書き手あり<br>`docs/value-monitor/tanuki_valuation/data/hypecore_history/{T}.json`<br>`docs/value-monitor/tanuki_valuation/data/tickers.json` | 824 | 残す（2026-10-20） |
 | — | `deficit_quality` | この段階の書き手あり<br>`docs/value-monitor/tanuki_valuation/data/hypecore_history/{T}.json`<br>`docs/value-monitor/tanuki_valuation/data/tickers.json` | 2817 | 残す（2026-10-20） |
@@ -661,7 +654,7 @@
 | — | `is_annual` | この段階の書き手あり<br>`docs/value-monitor/tanuki_valuation/data/hypecore_history/{T}.json`<br>`docs/value-monitor/tanuki_valuation/data/tickers.json` | 345 | 残す（2026-10-20） |
 | — | `item_name` | この段階の書き手あり<br>`docs/value-monitor/tanuki_valuation/data/hypecore_history/{T}.json`<br>`docs/value-monitor/tanuki_valuation/data/tickers.json` | 1851 | 残す（2026-10-20） |
 | — | `items` | この段階の書き手あり<br>`docs/value-monitor/tanuki_valuation/data/hypecore_history/{T}.json`<br>`docs/value-monitor/tanuki_valuation/data/tickers.json` | 870 | 残す（2026-10-20） |
-| — | `iv_move` | この段階の書き手あり<br>`docs/value-monitor/tanuki_valuation/data/.watcher_state.json` | 1807・1808 | 残す（2026-10-20） |
+| — | `iv_move` | この段階の書き手あり<br>`docs/value-monitor/tanuki_valuation/data/.watcher_state.json`<br>`docs/value-monitor/tanuki_valuation/data/{T}/latest.json` | 1807・1808 | 残す（2026-10-20） |
 | — | `key` | この段階の書き手あり<br>`docs/value-monitor/tanuki_valuation/data/hypecore_history/{T}.json`<br>`docs/value-monitor/tanuki_valuation/data/tickers.json` | 2915 | 残す（2026-10-20） |
 | SECの申告の値に注意が要る期があります（直近3年） | `kind` | この段階の書き手あり<br>`docs/value-monitor/tanuki_valuation/data/hypecore_history/{T}.json`<br>`docs/value-monitor/tanuki_valuation/data/tickers.json` | 1169 | 残す（2026-10-20） |
 | ERP（株式リスクプレミアム、現在値） | `label` | この段階の書き手あり<br>`docs/value-monitor/tanuki_valuation/data/.watcher_state.json`<br>`docs/value-monitor/tanuki_valuation/data/hypecore_history/{T}.json` | 385・686・757・1096 | 残す（2026-10-20） |
@@ -898,12 +891,11 @@ HTMLの`<!-- 見出し -->`の行で区切った区画ごとに、画面が読�
 
 候補: 名前を挙げたもの（`diag_iv_trace.py`・`growth_model_audit.py`・`remove_legacy_tanuki_score.py`・`pipeline_log.txt`）と、段階のフォルダの.pyのうちワークフロー・ほかのコード・同じフォルダのどれからも呼ばれないもの
 
-### `src/value/tanuki_valuation`（5ファイル・0行）
+### `src/value/tanuki_valuation`（4ファイル・0行）
 
 | ファイル | 行数 | ワークフロー | ほかのコード | 同じフォルダ | テスト | 残す／消す／移す |
 |---|---|---|---|---|---|---|
 | `diag_iv_trace.py` | 0 | — | — | — | — | 残す（2026-10-20） |
-| `fcf_swing.py` | 0 | — | — | — | — | 残す（2026-10-20） |
 | `growth_model_audit.py` | 0 | — | — | — | — | 残す（2026-10-20） |
 | `pipeline_log.txt` | 0 | — | — | — | — | 残す（2026-10-20） |
 | `remove_legacy_tanuki_score.py` | 0 | — | — | — | — | 残す（2026-10-20） |

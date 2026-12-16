@@ -4,6 +4,11 @@
 
 ## 2026-12-16（完了）
 
+### [TANUKI-FCF-BASE-SWING-1] の置き換え: 基準・成長の上限の印（fcf_swing）→ 理論株価の動き＋段ごとの内訳（iv_move）（2026-12-16 完了）
+**状態（2026-12-16）: 完了（公開・合格）**。`src/value/tanuki_valuation/iv_move.py`（理論株価の前回比 ±30% で、寄与の大きい3段）に置き換え、`fcf_swing.py` を消した（`acbc578ba0`、merge `63af9af4c8`）。stock.html の「採用ベース」は使った値（`components.fcf_base_used`）を読む。TANUKI VALUATION run 49722426249（手で1回）で101銘柄の理論株価・判定の変化0、`iv_move` のキーが全銘柄に入り（値は全部 null）、`fcf_swing` は0件（DELL・IOT・SMTC の印は消えた）。再生（2026-09-01〜12-16）は印77回・内訳75回。決定と設計: docs/architecture/TANUKI_FCF_BASE_SWING_STEP0.md §8。本物の動きでの発火の確認は CLAUDE_CODE_START の手順68。
+
+---
+
 ### [PHASE2-CAP-NOT-APPLIED-1] Phase2 の成長率の上限が、公開の理論株価に掛かっていない（CRWV）（2026-12-16 完了）
 **状態（2026-12-16）: 完了（公開・合格）**。案A＝上限を `maturity_config.get_maturity_profile` の1か所で掛け、`core_calculator.py` の直書きを消した（`45eb819ac2`、merge `6e93980078`）。TANUKI VALUATION run 49711775010（手で1回）で CRWV が 33.94→11.02・WATCH→SELL（`method_change` の印・Discord の 🛠 の節）、ほかの100銘柄の理論株価・判定の変化0。画面の Phase2 の札は「4年 @ 15.0%（設定 20.0%、セクター上限）」。TAIL の CRWV の DCF シナリオは次の RSS Monitor の実行で 11.02 になる（手元の生成で確認）。
 **型・処置:** 型B（同じ規則を2か所で違う形で適用）・直した
