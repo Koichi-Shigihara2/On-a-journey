@@ -1,0 +1,98 @@
+{
+ "date_et": "2026-12-10",
+ "model": "grok-4.3",
+ "usage": {
+  "prompt_tokens": 10351,
+  "completion_tokens": 425,
+  "total_tokens": 11356,
+  "prompt_tokens_details": {
+   "text_tokens": 10351,
+   "audio_tokens": 0,
+   "image_tokens": 0,
+   "cached_tokens": 10240
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 580,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  },
+  "num_sources_used": 0,
+  "cost_in_usd_ticks": 46992500
+ },
+ "finish_reason": "stop",
+ "check": {
+  "json": true,
+  "insufficient": false,
+  "n": 3,
+  "ids_used": 19,
+  "unknown_ids": [],
+  "with_counter": 3,
+  "no_evidence": 0,
+  "headline_ids": 4
+ },
+ "output": {
+  "insufficient": false,
+  "reason": "",
+  "hypotheses": [
+   {
+    "summary": "CPIリリース（E1,E2）で11月インフレ率3.7%と粘着性が確認された（h-293b46a745fb,h-4d0b120083eb）ため、Fedのタカ派姿勢が強まり株安を誘発した。10:00前後の最大下落（M5,M10）とVIX急騰（X6）がこれに一致する。",
+    "evidence_ids": [
+     "E1",
+     "E2",
+     "M5",
+     "M10",
+     "X6",
+     "h-293b46a745fb",
+     "h-4d0b120083eb"
+    ],
+    "counter": [
+     {
+      "point": "前日Fed利上げとWarsh発言のヘッドライン（h-b18eea045413,h-9c2eaa64754b）は12-09夜の材料で当日朝の動きの直接原因とは言えない",
+      "ids": [
+       "h-b18eea045413",
+       "h-9c2eaa64754b"
+      ]
+     }
+    ],
+    "confidence": "高"
+   },
+   {
+    "summary": "前日AVGO決算の好内容（E3,h-e761496d2471）が寄与度プラス（C10）だった一方、NVDAなど他テック銘柄の下落（C1,C7）でTechnologyセクター全体が-1.301pt寄与し指数を押し下げた。",
+    "evidence_ids": [
+     "E3",
+     "C1",
+     "C7",
+     "C10",
+     "C11"
+    ],
+    "counter": [
+     {
+      "point": "AVGO自体は上昇しておりセクター全体の下落要因とは一部矛盾する",
+      "ids": [
+       "C10"
+      ]
+     }
+    ],
+    "confidence": "中"
+   },
+   {
+    "summary": "ドル指数の上昇（X2）とVIX急騰（X6）がリスクオフを強め、テック中心の売りを加速させた。",
+    "evidence_ids": [
+     "X2",
+     "X6",
+     "C11"
+    ],
+    "counter": [
+     {
+      "point": "10年債利回りは小幅低下（X1）しており金利上昇による直接的な売り材料とは言えない",
+      "ids": [
+       "X1"
+      ]
+     }
+    ],
+    "confidence": "中"
+   }
+  ]
+ }
+}

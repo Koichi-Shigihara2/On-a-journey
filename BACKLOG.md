@@ -2003,6 +2003,8 @@ Phase 2の説明も「取得時検証6項目の実装」から「複数ソース
 - 失敗しても毎晩の実行を止めない（`common/external_api.py`の`grok_request`の形、temperature 0）
 - 前提: ③
 
+**STEP 0（2026-12-16、試し5回）:** `docs/architecture/MARKETPULSE_POSTMORTEM_STEP0.md` §9。年の費用は約 $0.4。根拠の ID は全部実在するが、見出しと予定が無い日にも仮説を出す・時刻や解釈の誤りがある → コードの規則で落とす案。決めること3つ。実装は未許可
+
 #### ⑤ [8/8] 画面と後日の検証
 - 置き場所: Market Pulse再設計の流れ（全体→資産間→セクター→グループ→銘柄）を1日分に当てはめた別ページ。Market Pulseのトップには該当日の要約と入口だけを置く
 - 保有銘柄の当日の変化率を出す（`sector_rotation.watch_tickers()`、`:215`）

@@ -1,0 +1,97 @@
+{
+ "date_et": "2026-12-10",
+ "model": "grok-4.3",
+ "usage": {
+  "prompt_tokens": 10351,
+  "completion_tokens": 408,
+  "total_tokens": 11401,
+  "prompt_tokens_details": {
+   "text_tokens": 10351,
+   "audio_tokens": 0,
+   "image_tokens": 0,
+   "cached_tokens": 128
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 642,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  },
+  "num_sources_used": 0,
+  "cost_in_usd_ticks": 154293500
+ },
+ "finish_reason": "stop",
+ "check": {
+  "json": true,
+  "insufficient": false,
+  "n": 3,
+  "ids_used": 18,
+  "unknown_ids": [],
+  "with_counter": 3,
+  "no_evidence": 0,
+  "headline_ids": 6
+ },
+ "output": {
+  "insufficient": false,
+  "reason": "",
+  "hypotheses": [
+   {
+    "summary": "08:30のCPIリリース（年率3.7%）でインフレ粘着が確認され、追加利上げ期待が高まったため売りが加速した。10:00前後の最大下落タイミングと一致する。",
+    "evidence_ids": [
+     "E1",
+     "h-293b46a745fb",
+     "h-a3a37caedcdb",
+     "M5",
+     "M10"
+    ],
+    "counter": [
+     {
+      "point": "前日のFOMCでの利上げとタカ派シグナルが既に織り込まれていた可能性",
+      "ids": [
+       "h-b18eea045413",
+       "h-9c2eaa64754b"
+      ]
+     }
+    ],
+    "confidence": "高"
+   },
+   {
+    "summary": "前日のFOMC利上げとタカ派見通しが継続的に意識され、CPIをきっかけにリスクオフが強まった。債券利回り低下とVIX急騰がこれを裏付ける。",
+    "evidence_ids": [
+     "X1",
+     "X6",
+     "h-9c2eaa64754b",
+     "h-a3a37caedcdb"
+    ],
+    "counter": [
+     {
+      "point": "10年債利回りが当日-0.8bpと低下しており、利上げ期待の強さを直接示していない",
+      "ids": [
+       "X1"
+      ]
+     }
+    ],
+    "confidence": "中"
+   },
+   {
+    "summary": "テック株中心の売りが指数を押し下げ、特にNVDA・AAPLなどの寄与が大きかった。CPI後のリスク回避がセクター売りを誘発した形。",
+    "evidence_ids": [
+     "C1",
+     "C2",
+     "C11",
+     "M3"
+    ],
+    "counter": [
+     {
+      "point": "AVGOは決算後上昇しており、半導体セクター全体が一様に売られたわけではない",
+      "ids": [
+       "C10",
+       "E3"
+      ]
+     }
+    ],
+    "confidence": "中"
+   }
+  ]
+ }
+}

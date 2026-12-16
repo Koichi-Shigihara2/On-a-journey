@@ -1,0 +1,94 @@
+{
+ "date_et": "2026-09-21",
+ "model": "grok-4.3",
+ "usage": {
+  "prompt_tokens": 2231,
+  "completion_tokens": 267,
+  "total_tokens": 3192,
+  "prompt_tokens_details": {
+   "text_tokens": 2231,
+   "audio_tokens": 0,
+   "image_tokens": 0,
+   "cached_tokens": 128
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 694,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  },
+  "num_sources_used": 0,
+  "cost_in_usd_ticks": 50568500
+ },
+ "finish_reason": "stop",
+ "check": {
+  "json": true,
+  "insufficient": false,
+  "n": 3,
+  "ids_used": 15,
+  "unknown_ids": [],
+  "with_counter": 3,
+  "no_evidence": 0,
+  "headline_ids": 0
+ },
+ "output": {
+  "insufficient": false,
+  "reason": "",
+  "hypotheses": [
+   {
+    "summary": "TechnologyセクターとMETA、NVDA、AMDなどの銘柄が市場上昇の主因となった。",
+    "evidence_ids": [
+     "C11",
+     "C1",
+     "C2",
+     "C3",
+     "M1",
+     "M6"
+    ],
+    "counter": [
+     {
+      "point": "Energyセクターがマイナス寄与でX3の原油急落と整合するが市場全体の上昇を一部相殺",
+      "ids": [
+       "C14",
+       "X3"
+      ]
+     }
+    ],
+    "confidence": "中"
+   },
+   {
+    "summary": "米10年債利回りの低下が株高を支えた可能性がある。",
+    "evidence_ids": [
+     "X1",
+     "M1"
+    ],
+    "counter": [
+     {
+      "point": "VIXが上昇しておりリスク回避ムードと矛盾",
+      "ids": [
+       "X6"
+      ]
+     }
+    ],
+    "confidence": "低"
+   },
+   {
+    "summary": "原油価格の急落がエネルギーセクター以外に間接的な影響を与えた。",
+    "evidence_ids": [
+     "X3",
+     "C14"
+    ],
+    "counter": [
+     {
+      "point": "寄与度上位はすべてTechnologyとCommunication Servicesでエネルギー以外はプラス",
+      "ids": [
+       "C11",
+       "C12"
+      ]
+     }
+    ],
+    "confidence": "低"
+   }
+  ]
+ }
+}

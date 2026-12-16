@@ -1,0 +1,98 @@
+{
+ "date_et": "2026-10-30",
+ "model": "grok-4.3",
+ "usage": {
+  "prompt_tokens": 3272,
+  "completion_tokens": 407,
+  "total_tokens": 4164,
+  "prompt_tokens_details": {
+   "text_tokens": 3272,
+   "audio_tokens": 0,
+   "image_tokens": 0,
+   "cached_tokens": 128
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 485,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  },
+  "num_sources_used": 0,
+  "cost_in_usd_ticks": 61856000
+ },
+ "finish_reason": "stop",
+ "check": {
+  "json": true,
+  "insufficient": false,
+  "n": 3,
+  "ids_used": 19,
+  "unknown_ids": [],
+  "with_counter": 3,
+  "no_evidence": 0,
+  "headline_ids": 4
+ },
+ "output": {
+  "insufficient": false,
+  "reason": "",
+  "hypotheses": [
+   {
+    "summary": "INTCの決算後ガイダンス下方修正がテックセクター全体を売られ、SPXとNDQの下落を主導した。",
+    "evidence_ids": [
+     "E1",
+     "C2",
+     "C11",
+     "C1",
+     "h-ec4174ea8b64",
+     "h-8bfe49614773"
+    ],
+    "counter": [
+     {
+      "point": "INTCのEPSは予想を上回っており、株価下落幅が寄与度で最大でも他の大型株(NVDAなど)の動きを完全に説明できない",
+      "ids": [
+       "E1",
+       "C1"
+      ]
+     }
+    ],
+    "confidence": "高"
+   },
+   {
+    "summary": "10-29の決算シーズンでServiceNowやRedditなどのAI・テック関連銘柄の失望が前日夜から波及し、寄り付きのギャップダウンを形成した。",
+    "evidence_ids": [
+     "h-1329e25f91ef",
+     "h-a55580d72f57",
+     "M2",
+     "M7"
+    ],
+    "counter": [
+     {
+      "point": "ServiceNowやRedditの株価反応は個別で、指数寄与度上位のNVDAやAVGOの下落を直接裏付ける材料が不足",
+      "ids": [
+       "C1",
+       "C4"
+      ]
+     }
+    ],
+    "confidence": "中"
+   },
+   {
+    "summary": "金利低下や原油上昇などのマクロ要因がリスクオフを強め、テック中心の売りを加速させた可能性がある。",
+    "evidence_ids": [
+     "X1",
+     "X3",
+     "X6"
+    ],
+    "counter": [
+     {
+      "point": "金利低下は通常株高要因で、X1の動きと株安が整合せず、セクター寄与(C11)が圧倒的に大きい",
+      "ids": [
+       "X1",
+       "C11"
+      ]
+     }
+    ],
+    "confidence": "低"
+   }
+  ]
+ }
+}

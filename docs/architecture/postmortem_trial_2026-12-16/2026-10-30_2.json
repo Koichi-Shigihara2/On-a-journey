@@ -1,0 +1,100 @@
+{
+ "date_et": "2026-10-30",
+ "model": "grok-4.3",
+ "usage": {
+  "prompt_tokens": 3272,
+  "completion_tokens": 337,
+  "total_tokens": 4072,
+  "prompt_tokens_details": {
+   "text_tokens": 3272,
+   "audio_tokens": 0,
+   "image_tokens": 0,
+   "cached_tokens": 3200
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 463,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  },
+  "num_sources_used": 0,
+  "cost_in_usd_ticks": 27300000
+ },
+ "finish_reason": "stop",
+ "check": {
+  "json": true,
+  "insufficient": false,
+  "n": 3,
+  "ids_used": 21,
+  "unknown_ids": [],
+  "with_counter": 3,
+  "no_evidence": 0,
+  "headline_ids": 4
+ },
+ "output": {
+  "insufficient": false,
+  "reason": "",
+  "hypotheses": [
+   {
+    "summary": "INTCの決算後のガイダンス下方修正がテックセクター全体の売りを誘発し、特に半導体株の下落が寄与した。ギャップダウンの大部分が前日16時以降の材料による夜間反応と一致する。",
+    "evidence_ids": [
+     "E1",
+     "C2",
+     "C1",
+     "C3",
+     "C11",
+     "M2",
+     "M7",
+     "h-ec4174ea8b64",
+     "h-8bfe49614773"
+    ],
+    "counter": [
+     {
+      "point": "NVDAなどINTC以外の銘柄の下落幅が大きく、INTC単独では説明しきれない部分がある",
+      "ids": [
+       "C1",
+       "C4"
+      ]
+     }
+    ],
+    "confidence": "高"
+   },
+   {
+    "summary": "AMZN決算のミスとキャッシュフロー悪化がクラウド・テック全体のネガティブセンチメントを強めた。",
+    "evidence_ids": [
+     "E2",
+     "C6",
+     "C9",
+     "h-d39324bb070f",
+     "h-d4ac3f5728f1"
+    ],
+    "counter": [
+     {
+      "point": "AMZNの寄与度は-0.054と小さく、INTCやNVDAに比べて影響が限定的",
+      "ids": [
+       "C9"
+      ]
+     }
+    ],
+    "confidence": "中"
+   },
+   {
+    "summary": "金利低下とVIX急騰がリスクオフを加速させ、成長株中心のNASDAQを押し下げた。",
+    "evidence_ids": [
+     "X1",
+     "X6",
+     "M6"
+    ],
+    "counter": [
+     {
+      "point": "金利低下は通常株高要因で、直接的な下落要因としては弱い",
+      "ids": [
+       "X1"
+      ]
+     }
+    ],
+    "confidence": "低"
+   }
+  ]
+ }
+}
