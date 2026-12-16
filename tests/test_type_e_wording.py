@@ -143,7 +143,7 @@ def test_buy_checklist_text_and_judgement_share_one_threshold():
 # ───────── 画面の文言（index.html の静的な部分） ─────────
 def test_screen_wording():
     html = (ROOT / "docs" / "market-monitor" / "market-pulse" / "index.html").read_text(encoding="utf-8")
-    assert "明日どうなるか" not in html and html.count("過去の似た日、その後どうなったか") >= 2
+    assert "明日どうなるか" not in html and html.count("似た日はその後どうなったか") >= 2  # 2026-12-16 UI見直しで表題を変更
     assert "資金が向かっているセクター" not in html and "RSP（均等加重）より相対的に強いセクター" in html
     assert "縮小に転じているか" not in html and "0.30%以上低いか" in html
     assert "5日の騰落" in html and "絶対の騰落ではありません" in html

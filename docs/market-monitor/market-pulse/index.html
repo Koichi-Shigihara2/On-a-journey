@@ -285,6 +285,20 @@
     .cp-no{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border:1px solid var(--bdr);border-radius:50%;font-size:11px}
     .cp-line{font-size:13px;color:var(--txt);margin:2px 0 0 24px;line-height:1.5}
     .cp-old{font-family:var(--mono);font-size:10px;color:var(--amb);border:1px solid rgba(245,158,11,.5);padding:0 4px;margin-left:6px;white-space:nowrap}
+    .group-h{font-family:var(--mono);font-size:15px;font-weight:700;color:var(--acc);letter-spacing:.06em;margin:26px 0 4px;padding-bottom:4px;border-bottom:1px solid var(--bdr)}
+    main>.group-h:first-child{margin-top:0}
+    .group-note{font-size:12px;color:var(--mut);margin:0 0 8px;line-height:1.7}
+    .quad-pick{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px;align-items:center}
+    .quad-pick button{font-family:var(--mono);font-size:11px;padding:2px 8px;border:1px solid var(--bdr);background:transparent;color:var(--mut);border-radius:4px;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+    .quad-pick button.on{color:var(--txt);border-color:var(--acc)}
+    .sec-sw{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:middle}
+    .cp-row{display:flex;justify-content:space-between;gap:8px;align-items:baseline;font-size:13px;padding:6px 0;border-top:1px solid var(--bdr)}
+    .cp-row a{color:var(--mut);font-family:var(--mono);font-size:12px;text-decoration:none;white-space:nowrap}
+    .cp-row a:hover{color:var(--acc)}
+    .cp-row .v{text-align:right;color:var(--txt)}
+    .cp-sub{font-family:var(--mono);font-size:12px;color:var(--mut);margin:12px 0 4px;letter-spacing:.06em}
+    .cp-ai{margin-top:12px}
+    .cp-grn{color:var(--grn)!important}.cp-amb{color:var(--amb)!important}.cp-gray{color:var(--mut)!important}
     .cp-foot{font-size:11px;color:var(--mut);margin-top:12px;border-top:1px solid var(--bdr);padding-top:8px;line-height:1.6}
     .dq-banner{font-family:var(--mono);font-size:13px;padding:8px 12px;margin-bottom:14px;border:1px solid}
     .dq-stale{color:var(--red);border-color:rgba(244,63,94,.5);background:rgba(244,63,94,.08)}
@@ -316,35 +330,36 @@
   <div class="nav-links"></div>
   <div id="lastUpdated" style="font-family:var(--mono);font-size:11px;color:var(--mut);letter-spacing:.06em;white-space:nowrap"></div>
 </header>
-<div class="last-updated" id="last-updated"></div>
 <div class="shell">
   <div id="dqBanner"></div>
   <div id="fearLine" style="display:none;font-size:12px;padding:6px 10px;margin-bottom:8px;border:1px solid #f43f5e;border-radius:4px"></div>
   <div id="moveLine" style="display:none;font-size:12px;padding:6px 10px;margin-bottom:8px;border:1px solid var(--bdr);border-radius:4px;line-height:1.6"></div>
   <div class="mp-layout">
   <main>
-    <section class="stage" id="stage0">
-      <div class="stage-h"><span class="stage-no">0</span>データ基準日</div>
-      <div class="stage-line" id="stageLine0">—</div>
-      <div id="stage0Body"></div>
+    <section class="stage" id="buy">
+      <div class="stage-h">今日は買い場か</div>
+      <div class="group-note">買いの判断は CNN の Fear &amp; Greed と3つの確認で決める。右の「今日の結論」の「買いの判断」の中身。</div>
+      <div class="sub-h" id="buyChecklistSec">買いの判断（主）: BUY チェックリスト</div>
+      <div class="stage-note" id="buyRuleText" style="margin:0 0 6px">買いの判断の主はこのチェックリストです。自前の指数と Tech Pulse のシグナルは下の「参考」に置きます。</div>
+      <div class="unified-card" id="buyChecklistCard" style="padding:18px 20px">
+    <div id="buyChecklistInner"><div style="text-align:center;color:var(--mut);font-size:13px;padding:16px">データなし（次回Actions実行後に表示）</div></div>
+  </div>
+      <div class="sub-h">利確の判断: TAKE PROFIT チェックリスト（極端な強欲〈F&amp;G 75以上〉のときに点検）</div>
+      <div class="unified-card" id="tpChecklistCard" style="padding:18px 20px">
+    <div id="tpChecklistInner"><div style="text-align:center;color:var(--mut);font-size:13px;padding:16px">データなし（次回Actions実行後に表示）</div></div>
+  </div>
     </section>
+    <div class="group-h">天気の理由</div>
+    <div class="group-note">右の「今日の結論」の天気（晴れ・曇り・嵐）は、下の「動きは本物か」と「お金はどこへ動いたか」の結果からルールで決める。</div>
     <section class="stage" id="stage1">
-      <div class="stage-h"><span class="stage-no">1</span>何が起きたか</div>
+      <div class="stage-h">何が起きたか</div>
       <div class="stage-line" id="stageLine1">—</div>
-      <div class="sub-h">事実タグ（閾値で機械的に付与）</div>
+      <div class="sub-h">大きく動いたもの</div>
       <div class="tag-row" id="stage1Tags"></div>
       <div class="metrics-row" id="metricsRow"></div>
     </section>
-    <section class="stage" id="stage2">
-      <div class="stage-h"><span class="stage-no">2</span>なぜ起きたか</div>
-      <div class="stage-line" id="stageLine2">—</div>
-      <div class="stage-note">同じ日に大きく動いたものを事実として示す（因果は判定しない）。</div>
-      <div class="sub-h">ニュースの見出し（見出し・時刻・出典のみ。AIの入力には使わない）</div>
-      <div id="headlines"></div>
-      <div class="ai-card"><div class="ai-h">AIの見解</div><div class="stage-note" style="margin-top:0">AIへの入力は、本システムが判定した結論と数値（確定した事実）だけ。AIに数値の新規生成を禁止している。</div><div id="aiView"></div></div>
-    </section>
     <section class="stage" id="stage3">
-      <div class="stage-h"><span class="stage-no">3</span>動きは本物か</div>
+      <div class="stage-h">動きは本物か</div>
       <div class="stage-line" id="stageLine3">—</div>
       <div class="sub-h">株・債券・クレジット</div>
       <div id="stage3Credit"></div>
@@ -471,7 +486,7 @@
   </div>
     </section>
     <section class="stage" id="stage4">
-      <div class="stage-h"><span class="stage-no">4</span>資金はどの資産へ</div>
+      <div class="stage-h">お金はどこへ動いたか</div>
       <div class="stage-line" id="stageLine4">—</div>
   <div class="af-card">
     <div class="af-title" data-info="mp_fund_flow_dash">今日の資金の動き</div>
@@ -479,49 +494,57 @@
     <div id="afUnified"></div>
   </div>
     </section>
+    <div class="group-h">中身の内訳</div>
     <section class="stage" id="stage5">
-      <div class="stage-h"><span class="stage-no">5</span>株式のどこへ</div>
+      <div class="stage-h">株式の中ではどこへ</div>
       <div class="stage-line" id="stageLine5">—</div>
       <div id="stage5Body"></div>
       <div class="sub-h">セクター4象限（週次の位置: RS-Ratio 13週・RS-Momentum 4週、RSP（均等加重）比。線は直近8週の軌跡）</div>
+      <div class="quad-pick" id="quadPick"></div>
       <div class="quad-wrap"><canvas id="quadChart"></canvas></div>
       <div id="sectorTable"></div>
     </section>
     <section class="stage" id="stage6">
-      <div class="stage-h"><span class="stage-no">6</span>具体的に何が</div>
+      <div class="stage-h">具体的に何が引っぱり、何が重しか</div>
       <div class="stage-line" id="stageLine6">—</div>
       <div id="stage6Body"></div>
     </section>
     <section class="stage" id="stage7">
-      <div class="stage-h"><span class="stage-no">7</span>RSP（均等加重）より相対的に強いセクターにいる監視銘柄</div>
+      <div class="stage-h">強い業種にいる自分の銘柄</div>
       <div class="stage-line" id="stageLine7">—</div>
       <div id="stage7Body"></div>
     </section>
+    <div class="group-h">この動きに意味はあるか</div>
     <section class="stage" id="stage8">
-      <div class="stage-h"><span class="stage-no">8</span>過去の似た日、その後どうなったか</div>
+      <div class="stage-h">似た日はその後どうなったか</div>
       <div class="stage-line" id="stageLine8">—</div>
+      <div class="sub-h">似た日の過去の実績（S&amp;P500）</div>
+      <div id="pastOutcomes"></div>
+    </section>
+    <section class="stage" id="next">
+      <div class="stage-h">次の取引日に向けて</div>
       <div class="sub-h">先物・ドル円の最新値（取得時刻つき。データ基準日の判定には使わない）</div>
       <div id="futuresTable"></div>
       <div class="sub-h">今後7日の予定（米国東部時間の日付。経済指標は日付のみ）</div>
       <div id="calendarTable"></div>
-      <div class="sub-h" id="buyChecklistSec">📋 買いの判断（主）— BUY チェックリスト</div>
-      <div class="stage-note" id="buyRuleText" style="margin:0 0 6px">買いの判断の主はこのチェックリストです。下の2つ（自前の指数のシグナル・Tech Pulse）は参考の表示です。</div>
-      <div class="unified-card" id="buyChecklistCard" style="padding:18px 20px">
-    <div id="buyChecklistInner"><div style="text-align:center;color:var(--mut);font-size:13px;padding:16px">データなし（次回Actions実行後に表示）</div></div>
-  </div>
+    </section>
+    <div class="group-h">参考（判断には使わない）</div>
+    <section class="stage" id="stage2">
+      <div class="stage-h">なぜ起きたか（参考）</div>
+      <div class="stage-line" id="stageLine2">—</div>
+      <div class="stage-note">同じ日に大きく動いたものを事実として示す（因果は判定しない）。</div>
+      <div class="sub-h">ニュースの見出し（見出し・時刻・出典のみ。AIの入力には使わない）</div>
+      <div id="headlines"></div>
+    </section>
+    <section class="stage" id="refSignals">
+      <div class="stage-h">ほかの指数のシグナル（参考）</div>
       <div class="sub-h">参考: センチメントのシグナル（自前の指数。買いの主ではない）</div>
       <div id="signalBadge"></div>
       <div class="sub-h">参考: Tech Pulse のシグナル</div>
       <div id="tpSignalNote"></div>
-      <div class="sub-h">同じシグナルが出た過去の日の、その後の実績（自前の指数のシグナル）</div>
-      <div id="pastOutcomes"></div>
-      <div class="sub-h">📋 TAKE PROFIT チェックリスト — 極端な強欲（F&amp;G≥75）時に自動発動</div>
-      <div class="unified-card" id="tpChecklistCard" style="padding:18px 20px">
-    <div id="tpChecklistInner"><div style="text-align:center;color:var(--mut);font-size:13px;padding:16px">データなし（次回Actions実行後に表示）</div></div>
-  </div>
     </section>
     <section class="stage" id="history">
-      <div class="stage-h">履歴</div>
+      <div class="stage-h">過去の推移と分析の履歴（参考）</div>
       <div class="unified-card">
     <!-- ③ 折れ線グラフ -->
     <div class="unified-chart-row">
@@ -563,8 +586,14 @@
     </div>
   </div>
     </section>
+    <div class="group-h">データの日付と用語</div>
+    <section class="stage" id="stage0">
+      <div class="stage-h">データの日付</div>
+      <div class="stage-line" id="stageLine0">—</div>
+      <div id="stage0Body"></div>
+    </section>
   </main>
-  <aside class="conclusion-panel" id="conclusionPanel"></aside>
+  <aside class="conclusion-panel" id="conclusionPanel"><div id="cpMain"></div><div class="ai-card cp-ai"><div class="ai-h">AIの見解</div><div class="stage-note" style="margin-top:0">AIへの入力は、本システムが判定した結論と数値（確定した事実）だけ。AIに数値の新規生成を禁止している。</div><div id="aiView"></div></div></aside>
   </div>
 </div>
 
@@ -666,7 +695,9 @@ const fmtDateFull=iso=>{
 };
 const fmtChg=v=>{if(v==null)return{text:"-",cls:"flat"};const t=(v>=0?"+":"")+v.toFixed(2)+"%";return{text:t,cls:v>0.05?"up":v<-0.05?"down":"flat"}};
 const phaseLabel=j=>j==="晴れ"?"\u2600 晴れ":j==="嵐"?"\u26C8 嵐":j==="曇り"?"\u2601 曇り":"\u2212 不明";
-const STAGE_TITLES={0:"データ基準日",1:"何が起きたか",2:"なぜ起きたか",3:"動きは本物か",4:"資金はどの資産へ",5:"株式のどこへ",6:"具体的に何が",7:"SPYより相対的に強いセクターにいる監視銘柄",8:"過去の似た日、その後どうなったか"};
+const STAGE_TITLES={0:"データの日付",1:"何が起きたか",2:"なぜ起きたか（参考）",3:"動きは本物か",4:"お金はどこへ動いたか",5:"株式の中ではどこへ",6:"具体的に何が引っぱり、何が重しか",7:"強い業種にいる自分の銘柄",8:"似た日はその後どうなったか"};
+// 画面の並び（結論→理由→内訳→意味→参考→日付）。段階の番号（stage_conclusions のキー）は変えない
+const PANEL_ORDER=[1,3,4,5,6,7,8,2,0];
 const STAGE_KEYS=[0,1,2,3,4,5,6,7,8];
 let HOLIDAYS=new Set();
 function escHtml(s){return String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
@@ -786,7 +817,7 @@ function creditHTML(d){
     // 3ゾーン判定（0-33: RISK ON, 34-66: RISK CAUTION, 67-100: RISK OFF）
     const zone=riskOffScore<=33?'on':riskOffScore<=66?'caution':'off';
     const riskOffColor=zone==='on'?'var(--grn)':zone==='caution'?'var(--amb)':'var(--red)';
-    const riskOffLabel=zone==='on'?'RISK ON':zone==='caution'?'RISK CAUTION':'RISK OFF';
+    const riskOffLabel=zone==='on'?'リスクオン':zone==='caution'?'どちらとも言えない':'リスクオフ';
     // 確信度計算
     let conf;
     if(zone==='on')      conf=Math.round((34-riskOffScore)/34*100);
@@ -795,7 +826,10 @@ function creditHTML(d){
     conf=Math.max(0,Math.min(100,conf));
     const confLabel=conf>=70?'高':conf>=40?'中':'低';
     const bondCls=bond==='債券買い'?'risk-off':bond==='債券売り'?'risk-on':'risk-neutral';
-    return`<div class="credit-row"><span class="credit-badge ${stock==='リスクオン'?'risk-on':'risk-off'}" title="その日のS&P500の前日比が−1%を下回ったらリスクオフ（その日の測定。傾向ではない）">株（当日−1%超の下落） ${stock}</span><span class="credit-badge ${bondCls}">債券 ${bond}</span><span class="credit-badge ${credit==='リスクオン'?'risk-on':'risk-off'}" title="その日のHYG対LQD比が前営業日より下がったらリスクオフ（その日の測定。スプレッドの水準ではない）">クレジット（当日のHYG/LQD比） ${credit}</span><span style="font-family:var(--mono);margin-left:8px;display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap"><span style="font-size:12px;font-weight:700;color:${riskOffColor}">${riskOffLabel}</span><span style="font-size:14px;font-weight:700;color:${riskOffColor}">${riskOffScore}</span><span style="font-size:11px;color:var(--mut)">/ 100</span><span style="font-size:10px;color:var(--mut);border:1px solid var(--bdr);padding:1px 5px">確信度 ${confLabel} ${conf}%</span></span></div>`;
+    const stockTxt=stock==='リスクオフ'?'株: 1%を超えて下げた → リスクオフ':stock==='リスクオン'?'株: 1%を超える下げは無い → リスクオン':`株: ${stock}`;
+    const bondTxt=bond==='債券買い'?'債券: 買われた':bond==='債券売り'?'債券: 売られた':bond==='中立'?'債券: どちらでもない':`債券: ${bond}`;
+    const creditTxt=credit==='リスクオフ'?'社債: HYG/LQD比が下がった → リスクオフ':credit==='リスクオン'?'社債: HYG/LQD比が下がっていない → リスクオン':`社債: ${credit}`;
+    return`<div class="credit-row"><span class="credit-badge ${stock==='リスクオン'?'risk-on':'risk-off'}" title="その日のS&P500の前日比が−1%を下回ったらリスクオフ（その日の測定。傾向ではない）">${stockTxt}</span><span class="credit-badge ${bondCls}">${bondTxt}</span><span class="credit-badge ${credit==='リスクオン'?'risk-on':'risk-off'}" title="その日のHYG対LQD比が前営業日より下がったらリスクオフ（その日の測定。スプレッドの水準ではない）">${creditTxt}</span><span style="font-family:var(--mono);margin-left:8px;display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap"><span style="font-size:12px;font-weight:700;color:${riskOffColor}">${riskOffLabel}</span><span style="font-size:11px;color:var(--mut)">リスクオフの度合い</span><span style="font-size:14px;font-weight:700;color:${riskOffColor}">${riskOffScore}</span><span style="font-size:11px;color:var(--mut)">/ 100</span><span style="font-size:10px;color:var(--mut);border:1px solid var(--bdr);padding:1px 5px">確信度 ${confLabel} ${conf}%</span></span></div>`;
   } else if(d.credit){
     return`<div class="credit-row"><span class="credit-badge risk-neutral">株 —</span><span class="credit-badge risk-neutral">債券 —</span><span class="credit-badge risk-neutral">クレジット —</span><span style="font-family:var(--mono);margin-left:8px;font-size:12px;color:var(--mut)">Risk-Off Score: —</span></div>`;
   }
@@ -808,7 +842,7 @@ function conclusionsListHTML(d){
 }
 function renderDetail(){
   const d=filteredData[selectedIdx];const wj=weatherOf(d);const pc=phaseClass(wj);
-  document.getElementById("detailInner").innerHTML=`<div class="detail-header"><span class="detail-phase-badge ${pc}">${phaseLabel(wj)}</span><span class="detail-title-text">${fmtDateFull(d.date)}</span></div>${conclusionsListHTML(d)}${creditHTML(d)}<div class="ai-h" style="margin-top:6px">AIの見解</div><div class="detail-body">${d.summary??"詳細なし"}</div>${d.haiku?`<div class="haiku-box">${escHtml(d.haiku)}</div>`:""}`
+  document.getElementById("detailInner").innerHTML=`<div class="detail-header"><span class="detail-phase-badge ${pc}">${phaseLabel(wj)}</span><span class="detail-title-text">${fmtDateFull(d.date)}</span></div>${conclusionsListHTML(d)}${creditHTML(d)}<div class="ai-h" style="margin-top:6px">AIの見解</div><div class="detail-body">${d.summary??"詳細なし"}</div>`
 }
 
 // 型S（[[MARKETPULSE-REVIEW-EPIC-1]] 順3）: AIコメントの履歴は、そのエントリの summary ＋ 直前の最大11エントリの summary（新しい順）。
@@ -874,9 +908,9 @@ function renderGauge(){
     const vv=vixData.value;
     const col=contango?"var(--mut)":"#f59e0b";
     const arrow=contango?"<":">";
-    const state=contango?"短期安定":"⚠ 短期警戒";
+    const state=contango?"目先は落ち着いている":"⚠ 目先の不安が強い";
     const desc=contango?"投資家は短期より中期を警戒（通常状態）":"短期リスクが中期を上回る（急落注意）";
-    document.getElementById("vix9dRow").innerHTML=`<div style="margin-top:6px;padding-top:5px;border-top:1px solid var(--bdr)"><div style="font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--mut);margin-bottom:3px">VIX短期vs中期</div><div style="font-family:var(--mono);font-size:13px;color:${col};font-weight:700">${state}</div><div style="font-size:13px;color:var(--mut);margin-top:1px">9D ${v9.toFixed(1)} ${arrow} 30D ${vv.toFixed(1)}</div></div>`;
+    document.getElementById("vix9dRow").innerHTML=`<div style="margin-top:6px;padding-top:5px;border-top:1px solid var(--bdr)"><div style="font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--mut);margin-bottom:3px">VIXの短期と中期（9日と30日）</div><div style="font-family:var(--mono);font-size:13px;color:${col};font-weight:700">${state}</div><div style="font-size:13px;color:var(--mut);margin-top:1px">9D ${v9.toFixed(1)} ${arrow} 30D ${vv.toFixed(1)}</div></div>`;
   }else{document.getElementById("vix9dRow").innerHTML=""}
   const b=s.breadth;
   if(b&&b.advances!=null){const total=b.advances+b.declines;const aP=total>0?(b.advances/total*100):50;
@@ -892,9 +926,9 @@ function renderGauge(){
     const signals=[adWeak,nhNlWeak,rspSpyNeg,mcFalling,maWeak];
     const signalCount=signals.filter(Boolean).length;
 
-    const adBadge=adWeak?`<span class="breadth-warn-badge breadth-warn-mild">⚠ 市場が薄い</span>`:'';
+    const adBadge=adWeak?`<span class="breadth-warn-badge breadth-warn-mild">⚠ 値上がりした銘柄が少ない</span>`:'';
     const nhNlBadge=nhNlWeak?`<span class="breadth-warn-badge breadth-warn-strong">⚠ 新安値優勢</span>`:'';
-    const rspSpyBadge=rspSpyNeg?`<span class="breadth-warn-badge breadth-warn-mild">⚠ 二極化</span>`:'';
+    const rspSpyBadge=rspSpyNeg?`<span class="breadth-warn-badge breadth-warn-mild">⚠ 相場の二極化</span>`:'';
 
     let mcCross='';
     if(mc!=null&&prevMc!=null){
@@ -902,7 +936,7 @@ function renderGauge(){
       else if(prevMc>=0&&mc<0)mcCross=' <span style="color:var(--red)">▼転換</span>';
     }
 
-    const comboBadge=signalCount>=3?`<div class="breadth-combo-badge breadth-warn-strong"><span>⚠ 市場の二極化を検出</span><span>${signalCount}/5シグナル点灯</span></div>`:'';
+    const comboBadge=signalCount>=3?`<div class="breadth-combo-badge breadth-warn-strong"><span>⚠ 相場が二極化しかけている</span><span>5項目中${signalCount}つ</span></div>`:'';
 
     document.getElementById("breadthSummary").innerHTML=`${comboBadge}<div style="font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--mut);margin-bottom:4px">市場の広がり <span style="font-size:10px">(S&amp;P500ベース)</span></div><div class="breadth-row"><span class="breadth-label">S&P500</span></div><div class="breadth-ad-bar"><div class="adv-fill" style="width:${aP}%"></div><div class="dec-fill" style="width:${100-aP}%"></div></div><div class="breadth-row"><span class="breadth-label">\u25B2${b.advances}</span><span class="breadth-label">AD(5d) ${b.ad_ratio_5d||'-'}</span><span class="breadth-label">\u25BC${b.declines}</span></div>${adBadge}<div class="breadth-row" style="margin-top:2px"><span class="breadth-val" style="color:var(--grn)">NH ${b.new_highs_52w||0}</span><span class="breadth-val" style="color:${(b.nh_nl_diff||0)>=0?'var(--grn)':'var(--red)'}">${(b.nh_nl_diff||0)>=0?'+':''}${b.nh_nl_diff||0}</span><span class="breadth-val" style="color:var(--red)">NL ${b.new_lows_52w||0}</span></div>${nhNlBadge}${b.pct_above_50ma!=null?`<div class="breadth-row"><span class="breadth-label">&gt;50MA ${b.pct_above_50ma}%</span>${b.pct_above_200ma!=null?`<span class="breadth-label">&gt;200MA ${b.pct_above_200ma}%</span>`:''}</div>`:''}${b.rsp_spy_divergence_20d_avg!=null?`<div class="breadth-row" style="margin-top:2px"><span class="breadth-label">Equal Weight乖離(20d)</span><span class="breadth-val" style="color:${b.rsp_spy_divergence_20d_avg>=0?'var(--grn)':'var(--red)'}">${b.rsp_spy_divergence_20d_avg>=0?'+':''}${b.rsp_spy_divergence_20d_avg.toFixed(2)}pt</span></div>${rspSpyBadge}`:''}${mc!=null?`<div class="breadth-row" style="margin-top:2px"><span class="breadth-label">McClellan<span style="font-size:9px">(近似)</span></span><span class="breadth-val" style="color:${mc>=0?'var(--grn)':'var(--red)'}">${mc>=0?'+':''}${mc.toFixed(1)}${mcCross}</span></div>`:''}`;
   }else{document.getElementById("breadthSummary").innerHTML=""}}
@@ -1045,21 +1079,29 @@ function renderSignal(){
 
 // ── 段階5: セクター4象限（実装B） ──
 const QJA={Strong:"強い",Improving:"強まりつつある",Weakening:"弱まりつつある",Weak:"弱い"};
+// セクターの色の定義はここ1か所（4象限の図・セクターの表・監視銘柄の表で同じ色。[[MARKET-PULSE-NAV-SECTOR-VIEW-1]] ③）
+const SECTOR_COLORS={XLK:"#3b82f6",XLC:"#10b981",XLY:"#f59e0b",XLF:"#f43f5e",XLV:"#a78bfa",XLI:"#22d3ee",XLE:"#f97316",XLB:"#84cc16",XLRE:"#e879f9",XLU:"#94a3b8",XLP:"#facc15"};
+const secColor=s=>SECTOR_COLORS[s]||"#64748b";
+const secSw=s=>`<span class="sec-sw" style="background:${secColor(s)}"></span>`;
+// 4象限の図に出すセクター（既定は全部。[[MARKET-PULSE-NAV-SECTOR-VIEW-1]] ②）。選んだものは図だけに効き、表は全部のまま
+let quadHidden=new Set();
+function toggleQuad(s){if(s==="__all")quadHidden=new Set();else if(s==="__none")quadHidden=new Set(Object.keys(allData[allData.length-1]?.sector_rotation?.sectors||{}));else if(quadHidden.has(s))quadHidden.delete(s);else quadHidden.add(s);renderSectors()}
 let quadChartInst=null;
 function renderSectors(){
   const tb=document.getElementById("sectorTable");const cv=document.getElementById("quadChart");if(!tb||!cv)return;
   const r=allData[allData.length-1]?.sector_rotation;
   if(!r){tb.innerHTML='<div class="stage-note">記録なし</div>';if(quadChartInst){quadChartInst.destroy();quadChartInst=null}return}
   const secs=Object.entries(r.sectors||{}).sort((a,b)=>b[1].momentum-a[1].momentum);
-  tb.innerHTML=`<table class="mp-table" id="sectorTableInner"><tr><th>セクター</th><th>週次の位置</th><th>RS-Ratio</th><th>RS-Momentum</th><th>1日の騰落（前営業日比）</th><th>5日の騰落</th></tr>${secs.map(([s,v])=>`<tr><td>${s} ${escHtml(v.name)}</td><td class="q-${v.quadrant}">${v.quadrant}（${QJA[v.quadrant]}）</td><td class="num">${Number(v.ratio).toFixed(2)}</td><td class="num">${Number(v.momentum).toFixed(2)}</td><td class="num ${v.change_pct>0?'up':v.change_pct<0?'down':'flat'}">${v.change_pct==null?'—':pctS(v.change_pct,2)+'%'}</td><td class="num ${v.change_5d_pct>0?'up':v.change_5d_pct<0?'down':'flat'}">${v.change_5d_pct==null?'—':pctS(v.change_5d_pct,2)+'%'}</td></tr>`).join('')}</table><div class="stage-note">位置（Strong等）はSPYと比べた相対の強さで、絶対の騰落ではありません。全体が下げる日でも、SPYより下げが小さい業種はStrongになります。右の2列が実際の騰落です。</div>${(r.excluded||[]).length?`<div class="stage-note">当日の終値が無く象限から外したセクター: ${escHtml(r.excluded.join('・'))}</div>`:''}<div class="stage-note">RS＝セクターETF÷SPY。RS-Ratio＝RS÷13週平均×100（100超＝平均より強い）、RS-Momentum＝RS-Ratio÷4週前×100（100超＝強さが増している）。週次の位置は「いまどこに資金が向いているか」の整理で、先行きの指標ではない（${escHtml(r.as_of)}時点）。</div>`;
+  tb.innerHTML=`<table class="mp-table" id="sectorTableInner"><tr><th>セクター</th><th>週次の位置</th><th>RS-Ratio</th><th>RS-Momentum</th><th>1日の騰落（前営業日比）</th><th>5日の騰落</th></tr>${secs.map(([s,v])=>`<tr><td>${secSw(s)}${s} ${escHtml(v.name)}</td><td class="q-${v.quadrant}">${QJA[v.quadrant]||escHtml(v.quadrant)}</td><td class="num">${Number(v.ratio).toFixed(2)}</td><td class="num">${Number(v.momentum).toFixed(2)}</td><td class="num ${v.change_pct>0?'up':v.change_pct<0?'down':'flat'}">${v.change_pct==null?'—':pctS(v.change_pct,2)+'%'}</td><td class="num ${v.change_5d_pct>0?'up':v.change_5d_pct<0?'down':'flat'}">${v.change_5d_pct==null?'—':pctS(v.change_5d_pct,2)+'%'}</td></tr>`).join('')}</table><div class="stage-note">位置（強い・弱い など）は ${escHtml(r.benchmark||"SPY")} と比べた相対の強さで、絶対の騰落ではありません。全体が下げる日でも、${escHtml(r.benchmark||"SPY")} より下げが小さい業種は「強い」になります。右の2列が実際の騰落です。</div>${(r.excluded||[]).length?`<div class="stage-note">当日の終値が無く象限から外したセクター: ${escHtml(r.excluded.join('・'))}</div>`:''}<div class="stage-note">RS＝セクターETF÷${escHtml(r.benchmark||"SPY")}。RS-Ratio＝RS÷13週平均×100（100超＝平均より強い）、RS-Momentum＝RS-Ratio÷4週前×100（100超＝強さが増している）。週次の位置は「いまどこに資金が向いているか」の整理で、先行きの指標ではない（${escHtml(r.as_of)}時点）。</div>`;
   {const sd=allData.find(d=>d.basis?.sector_benchmark)?.date;tb.insertAdjacentHTML("beforeend",`<div class="stage-note" id="sectorBasisNote">象限の基準: ${escHtml(r.benchmark||"SPY")}${r.benchmark==="RSP"?"（均等加重）":""}。${sd?escHtml(String(sd).slice(0,10))+"より前の記録はSPY基準（履歴は作り直していない）":""}</div>`)}
-  const COLORS=["#3b82f6","#10b981","#f59e0b","#f43f5e","#a78bfa","#22d3ee","#f97316","#84cc16","#e879f9","#94a3b8","#facc15"];
-  const ds=secs.map(([s,v],i)=>({label:s,data:v.trail.map(p=>({x:p.ratio,y:p.momentum})),showLine:true,borderColor:COLORS[i%COLORS.length],backgroundColor:COLORS[i%COLORS.length],pointRadius:v.trail.map((_,j)=>j===v.trail.length-1?5:1.5),borderWidth:1.2,tension:.2}));
+  const pk=document.getElementById("quadPick");
+  if(pk)pk.innerHTML=`<span class="stage-note" style="margin:0">図に出すセクター:</span><button onclick="toggleQuad('__all')">すべて</button><button onclick="toggleQuad('__none')">なし</button>`+secs.map(([s,v])=>`<button class="${quadHidden.has(s)?'':'on'}" onclick="toggleQuad('${s}')" title="${escHtml(v.name)}">${secSw(s)}${s}</button>`).join('');
+  const ds=secs.map(([s,v])=>({label:s,hidden:quadHidden.has(s),data:v.trail.map(p=>({x:p.ratio,y:p.momentum})),showLine:true,borderColor:secColor(s),backgroundColor:secColor(s),pointRadius:v.trail.map((_,j)=>j===v.trail.length-1?5:1.5),borderWidth:1.2,tension:.2}));
   if(quadChartInst)quadChartInst.destroy();
   quadChartInst=new Chart(cv,{type:"scatter",data:{datasets:ds},options:{responsive:true,maintainAspectRatio:false,animation:false,
     plugins:{legend:{position:"right",labels:{color:"#94a3b8",font:{family:"Space Mono",size:11},boxWidth:10}},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: Ratio ${c.parsed.x.toFixed(2)} / Momentum ${c.parsed.y.toFixed(2)}`}}},
     scales:{x:{title:{display:true,text:"RS-Ratio",color:"#64748b"},ticks:{color:"#64748b"},grid:{color:"rgba(30,40,64,.5)"}},y:{title:{display:true,text:"RS-Momentum",color:"#64748b"},ticks:{color:"#64748b"},grid:{color:"rgba(30,40,64,.5)"}}}},
-    plugins:[{id:"quadLines",beforeDraw(ch){const{ctx,chartArea:a,scales:{x,y}}=ch;ctx.save();ctx.strokeStyle="rgba(148,163,184,.5)";ctx.setLineDash([4,4]);const px=x.getPixelForValue(100),py=y.getPixelForValue(100);if(px>a.left&&px<a.right){ctx.beginPath();ctx.moveTo(px,a.top);ctx.lineTo(px,a.bottom);ctx.stroke()}if(py>a.top&&py<a.bottom){ctx.beginPath();ctx.moveTo(a.left,py);ctx.lineTo(a.right,py);ctx.stroke()}ctx.setLineDash([]);ctx.fillStyle="rgba(148,163,184,.7)";ctx.font="11px Space Mono";ctx.fillText("Strong",a.right-50,a.top+14);ctx.fillText("Improving",a.left+6,a.top+14);ctx.fillText("Weak",a.left+6,a.bottom-6);ctx.fillText("Weakening",a.right-72,a.bottom-6);ctx.restore()}}]});
+    plugins:[{id:"quadLines",beforeDraw(ch){const{ctx,chartArea:a,scales:{x,y}}=ch;ctx.save();ctx.strokeStyle="rgba(148,163,184,.5)";ctx.setLineDash([4,4]);const px=x.getPixelForValue(100),py=y.getPixelForValue(100);if(px>a.left&&px<a.right){ctx.beginPath();ctx.moveTo(px,a.top);ctx.lineTo(px,a.bottom);ctx.stroke()}if(py>a.top&&py<a.bottom){ctx.beginPath();ctx.moveTo(a.left,py);ctx.lineTo(a.right,py);ctx.stroke()}ctx.setLineDash([]);ctx.fillStyle="rgba(148,163,184,.7)";ctx.font="11px Space Mono";ctx.font="11px Noto Sans JP, sans-serif";ctx.textAlign="right";ctx.fillText("強い",a.right-6,a.top+14);ctx.fillText("弱まりつつある",a.right-6,a.bottom-6);ctx.textAlign="left";ctx.fillText("強まりつつある",a.left+6,a.top+14);ctx.fillText("弱い",a.left+6,a.bottom-6);ctx.restore()}}]});
 }
 
 // ── 段階6: 半導体・M7・商品と為替の内訳（実装B） ──
@@ -1084,8 +1126,8 @@ function renderStage7(){
   const w=allData[allData.length-1]?.watch_list;
   if(!w){el.innerHTML='<div class="stage-note">記録なし</div>';return}
   const flow=new Set(w.flowing||[]);
-  el.innerHTML=`<table class="mp-table" id="watchTable"><tr><th>銘柄</th><th>区分</th><th>セクター</th><th>週次の位置</th><th>TANUKI SCORE${calcLabel(w.calculated?.tanuki_score)}</th><th>HypeCoreのPhase${calcLabel(w.calculated?.hype_phase)}</th></tr>${(w.rows||[]).map(r=>`<tr class="${flow.has(r.ticker)?'flow':''}"><td>${escHtml(r.ticker)}</td><td>${[r.held?'保有':'',r.tail?'TAIL':''].filter(Boolean).join('・')}</td><td>${r.sector_etf?escHtml(r.sector_etf+' '+(r.sector_name||'')):'—'}</td><td class="${r.quadrant?'q-'+r.quadrant:''}">${r.quadrant?escHtml(r.quadrant+'（'+QJA[r.quadrant]+'）'):'—'}</td><td>${escHtml(r.tanuki_score||'—')}</td><td>${escHtml(r.hype_phase||'—')}</td></tr>`).join('')}</table>
-  <div class="stage-note">監視銘柄＝ポートフォリオの保有銘柄＋TANUKI TAILの監視銘柄。RSP（均等加重）より相対的に強いセクター（Strong・Improving）にいる銘柄を先に、所属セクターのRS-Momentumの高い順（同じセクター内はティッカー順）に並べる。並び順に銘柄の評価は使っていない。売買を勧めるものではない。</div>`;
+  el.innerHTML=`<table class="mp-table" id="watchTable"><tr><th>銘柄</th><th>区分</th><th>セクター</th><th>週次の位置</th><th>TANUKI SCORE${calcLabel(w.calculated?.tanuki_score)}</th><th>HypeCoreのPhase${calcLabel(w.calculated?.hype_phase)}</th></tr>${(w.rows||[]).map(r=>`<tr class="${flow.has(r.ticker)?'flow':''}"><td>${escHtml(r.ticker)}</td><td>${[r.held?'保有':'',r.tail?'TAIL':''].filter(Boolean).join('・')}</td><td>${r.sector_etf?secSw(r.sector_etf)+escHtml(r.sector_etf+' '+(r.sector_name||'')):'—'}</td><td class="${r.quadrant?'q-'+r.quadrant:''}">${r.quadrant?escHtml(QJA[r.quadrant]||r.quadrant):'—'}</td><td>${escHtml(r.tanuki_score||'—')}</td><td>${escHtml(r.hype_phase||'—')}</td></tr>`).join('')}</table>
+  <div class="stage-note">監視銘柄＝ポートフォリオの保有銘柄＋TANUKI TAILの監視銘柄。RSP（均等加重）より相対的に強い業種（強い・強まりつつある）にいる銘柄を先に、所属セクターのRS-Momentumの高い順（同じセクター内はティッカー順）に並べる。並び順に銘柄の評価は使っていない。売買を勧めるものではない。</div>`;
 }
 
 // ── 実装C（指示書㉗）: 段階2のニュースの見出し、段階8の先物・予定 ──
@@ -1135,13 +1177,20 @@ function renderCalendar(){
 }
 
 // ── 今日の結論パネル・段階ごとの結論1行 ──
+function buyVerdict(L){
+  const bc=L?.buy_checklist;const fg=L?.fear_greed?.score??L?.tech_pulse?.components?.fg_score??null;
+  if(!bc||!bc.triggered){const f=bc?.fg_score??fg;return{text:`点検しない（F&G ${f!=null?Math.round(f):"—"}。25以下で点検）`,cls:"cp-gray"}}
+  const isBuy=(bc.action||"").startsWith("BUY");
+  return{text:`${escHtml(bc.action||"—")}（確認3つのうち${bc.points}つ）`,cls:isBuy?"cp-grn":"cp-amb"};
+}
 function renderConclusions(){
-  const el=document.getElementById("conclusionPanel");if(!el)return;
+  const el=document.getElementById("cpMain");if(!el)return;
   const L=allData[allData.length-1];if(!L){el.innerHTML='';return}
   const sc=L.stage_conclusions||{};const dq=L.data_quality||{};const old=dq.old_stages||[];
   const w=weatherOf(L);const reason=L.weather?.reason||"";
-  const items=STAGE_KEYS.map(k=>`<li><a href="#stage${k}"><span class="cp-no">${k}</span>${STAGE_TITLES[k]}</a><div class="cp-line" id="cpLine${k}">${escHtml(sc[k]?.line||"—")}${old.includes(k)?'<span class="cp-old">一部前営業日</span>':''}</div></li>`).join('');
-  el.innerHTML=`<div class="cp-title">今日の結論<span class="cp-date">${escHtml(dq.expected_close_date||"")}${dq.expected_close_date?"の米国終値":""}</span></div><div class="cp-weather ${phaseClass(w)}" id="cpWeather">${phaseLabel(w)}</div><div class="cp-reason">${escHtml(reason)}${L.weather?.rule?`（段階3・4からルールで判定）`:""}</div><ol class="cp-lines">${items}</ol>`;
+  const bv=buyVerdict(L);
+  const items=PANEL_ORDER.map(k=>`<li><a href="#stage${k}">${STAGE_TITLES[k]}</a><div class="cp-line" id="cpLine${k}">${escHtml(sc[k]?.line||"—")}${old.includes(k)?'<span class="cp-old">一部前営業日</span>':''}</div></li>`).join('');
+  el.innerHTML=`<div class="cp-title">今日の結論<span class="cp-date">${escHtml(dq.expected_close_date||"")}${dq.expected_close_date?"の米国終値":""}</span></div><div class="cp-weather ${phaseClass(w)}" id="cpWeather">${phaseLabel(w)}</div><div class="cp-reason">${escHtml(reason)}${L.weather?.rule?`（「動きは本物か」と「お金はどこへ動いたか」からルールで判定）`:""}</div><div class="cp-row"><a href="#buy">買いの判断</a><span class="v ${bv.cls}" id="cpBuy">${bv.text}</span></div><div class="cp-row"><a href="#stage8">似た日のその後</a><span class="v" id="cpSimilar">${escHtml(sc[8]?.line||"—")}</span></div><div class="cp-sub">理由を上から順に</div><ol class="cp-lines">${items}</ol>`;
   STAGE_KEYS.forEach(k=>{const e=document.getElementById("stageLine"+k);if(e)e.innerHTML=escHtml(sc[k]?.line||"—")+(old.includes(k)?'<span class="cp-old">一部前営業日</span>':'')});
 }
 function renderDqBanner(){
@@ -1159,7 +1208,7 @@ function renderStage0(){
   const expProv=dq.expected_provisional_elements||{};
   const rows=Object.entries(dq.as_of||{}).map(([k,v])=>{const isProv=(dq.provisional_elements||[]).includes(k);const isOld=(dq.old_elements||[]).includes(k);return`<tr class="${isOld?'old':''}"><td>${escHtml(k)}</td><td>${escHtml(v||"—")}</td><td>${isProv?"暫定":isOld?("古い"+((dq.freshness||{})[k]?.expected?`（期待 ${escHtml(dq.freshness[k].expected)}）`:"")):expProv[k]?`暫定（${escHtml(expProv[k])}）`:"最新"}</td></tr>`}).join('');
   const fr=L.data_freshness;
-  el.innerHTML=`<div class="stage-note">期待する終値日（実行時点で取引が終わった直近のNYSE取引日）: <b>${escHtml(dq.expected_close_date||"—")}</b>　判定: <b id="dqStatus">${escHtml(dq.status)}</b>（${ST[dq.status]||""}）${fr?.checked_at?`　実行: ${escHtml(fr.checked_at)}`:""}</div><details${dq.status!=="complete"?" open":""}><summary class="stage-note" style="cursor:pointer">要素ごとの基準日（${Object.keys(dq.as_of||{}).length}項目）</summary><div style="overflow-x:auto"><table class="mp-table" id="dqTable"><tr><th>要素</th><th>基準日</th><th></th></tr>${rows}</table></div></details><div class="stage-note">FREDの系列（短期国債DGS3MO・VXN・HYスプレッド）は公表ラグがあるため判定から外す。先物の清算前の値・為替とドル指数の日の区切り前の値は、夜の実行の時点では必ず暫定になるため判定から外す（表では「暫定（清算前）」「暫定（日中）」）。</div>`;
+  el.innerHTML=`<div class="stage-note">期待する終値日（実行時点で取引が終わった直近のNYSE取引日）: <b>${escHtml(dq.expected_close_date||"—")}</b>　判定: <b id="dqStatus">${escHtml(dq.status)}</b>（${ST[dq.status]||""}）${fr?.checked_at?`　実行: ${escHtml(fr.checked_at)}`:""}</div><details${dq.status!=="complete"?" open":""}><summary class="stage-note" style="cursor:pointer">要素ごとの基準日（${Object.keys(dq.as_of||{}).length}項目）</summary><div style="overflow-x:auto"><table class="mp-table" id="dqTable"><tr><th>要素</th><th>基準日</th><th></th></tr>${rows}</table></div><div class="stage-note">FREDの系列（短期国債DGS3MO・VXN・HYスプレッド）は公表ラグがあるため判定から外す。先物の清算前の値・為替とドル指数の日の区切り前の値は、夜の実行の時点では必ず暫定になるため判定から外す（表では「暫定（清算前）」「暫定（日中）」）。</div></details>`;
 }
 function renderStage1Tags(){
   const el=document.getElementById("stage1Tags");if(!el)return;
@@ -1169,7 +1218,7 @@ function renderStage1Tags(){
 function renderAIView(){
   const el=document.getElementById("aiView");if(!el)return;
   const d=allData[allData.length-1];if(!d){el.innerHTML='';return}
-  el.innerHTML=`<div class="detail-body">${d.summary??"詳細なし"}</div>${d.haiku?`<div class="haiku-box" id="haikuBox">${escHtml(d.haiku)}</div>`:""}${buildCommentsHistory(d)}`;
+  el.innerHTML=`<div class="detail-body">${d.summary??"詳細なし"}</div>${buildCommentsHistory(d)}`;
 }
 function renderStage3Credit(){
   const el=document.getElementById("stage3Credit");if(!el)return;
@@ -1253,7 +1302,7 @@ function renderBuyChecklist(){
     return;
   }
   const {triggered,extreme,points,action,fg_score,checks}=bc;
-  const ruleEl=document.getElementById("buyRuleText");if(ruleEl&&bc.rule_text)ruleEl.textContent=bc.rule_text+"。下の2つ（自前の指数のシグナル・Tech Pulse）は参考の表示";
+  const ruleEl=document.getElementById("buyRuleText");if(ruleEl&&bc.rule_text)ruleEl.textContent=bc.rule_text+"。自前の指数と Tech Pulse のシグナルは下の「参考」に置く（買いの主ではない）";
   const fgDisp=fg_score!=null?Math.round(fg_score):(fg!=null?Math.round(fg):null);
 
   // Extreme Fear 強調
@@ -1283,7 +1332,7 @@ function renderBuyChecklist(){
   const bannerIcon=isBuy?'✅':'👀';
   let banner=`<div style="display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:8px;background:${bannerBg};border:1px solid ${bannerColor};margin-bottom:14px;flex-wrap:wrap">`;
   banner+=`<span style="font-family:var(--mono);font-size:15px;font-weight:700;color:${bannerColor}">${bannerIcon} ${escHtml(action)}</span>`;
-  banner+=`<span style="font-family:var(--mono);font-size:12px;color:var(--mut);margin-left:auto">買いポイント: <strong style="color:${bannerColor};font-size:15px">${points}</strong> / 3</span>`;
+  banner+=`<span style="font-family:var(--mono);font-size:12px;color:var(--mut);margin-left:auto">確認3つのうち <strong style="color:${bannerColor};font-size:15px">${points}</strong> つが当てはまる</span>`;
   banner+=`<span style="font-family:var(--mono);font-size:11px;color:var(--mut)">F&amp;G ${fgDisp??'—'}${bc.trigger_held?'（25で入り30で外れる。前の日からの継続）':''}</span>`;
   banner+=`</div>`;
 
@@ -1316,10 +1365,10 @@ function renderBuyChecklist(){
     {
       key:'hindenburg',
       gloss:'buy_hindenburg',
-      label:'ヒンデンブルグ・オーメンが非活性（市場の二極化が解消）',
+      label:'ヒンデンブルグ・オーメン（相場の二極化の警報）が出ていない',
       render(c){
         if(c.active==null)return'データ取得不可';
-        return c.active?'シグナル活性中（二極化あり）':'シグナルなし（二極化解消）';
+        return c.active?'警報が出ている（二極化あり）':'警報は出ていない';
       },
       matched(c){return c.active===false}
     }
@@ -1437,8 +1486,6 @@ async function init(){
       const L=allData[allData.length-1];
       const closeDate=L.indicators?.["S&P500"]?.date||L.data_quality?.expected_close_date||null;
       document.getElementById('lastUpdated').textContent=(closeDate?'米国終値 '+closeDate+' ｜ ':'')+'更新 '+jst+' JST';
-      const lu=document.getElementById('last-updated');
-      if(lu) lu.textContent=jst;
     }catch(e){}
   }
 }

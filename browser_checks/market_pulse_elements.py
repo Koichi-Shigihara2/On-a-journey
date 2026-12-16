@@ -388,7 +388,7 @@ def run_market_pulse_element_checks(page, results: list, cls, now: Optional[date
     ind = L.get("indicators") or {}
     r9, v9, vv = ind.get("VIX9D対VIX比"), ind.get("VIX9D（短期VIX）"), ind.get("VIX指数")
     if r9 and v9 and vv:
-        state = "短期安定" if r9["contango"] else "⚠ 短期警戒"
+        state = "目先は落ち着いている" if r9["contango"] else "⚠ 目先の不安が強い"
         exp = f"{state} / 9D {js_fixed(v9['value'], 1)} {'<' if r9['contango'] else '>'} 30D {js_fixed(vv['value'], 1)}"
         act = dom["vix9dRow"] or ""
         ok = state in act and f"9D {js_fixed(v9['value'], 1)} {'<' if r9['contango'] else '>'} 30D {js_fixed(vv['value'], 1)}" in act
@@ -416,12 +416,12 @@ def run_market_pulse_element_checks(page, results: list, cls, now: Optional[date
         tokens.append(("+" if v >= 0 else "") + js_fixed(v, 2) + "pt")
     if mc is not None:
         tokens.append(("+" if mc >= 0 else "") + js_fixed(mc, 1))
-    badges = {"市場が薄い": sig[0], "新安値優勢": sig[1], "二極化": sig[2]}
+    badges = {"値上がりした銘柄が少ない": sig[0], "新安値優勢": sig[1], "相場の二極化": sig[2]}
     combo = sum(sig) >= 3
     act = (dom["breadthSummary"] or "").upper()  # text-transform: uppercase対策
     missing = [tkn for tkn in tokens if tkn.upper() not in act]
     badge_ng = [k for k, on in badges.items() if (f"⚠ {k}".upper() in act) != on]
-    combo_ok = (f"{sum(sig)}/5シグナル点灯" in act) == combo
+    combo_ok = (f"5項目中{sum(sig)}つ" in act) == combo
     _res(results, cls, "MP-08 市場の広がり（#breadthSummary）",
          {"tokens": tokens, "badges": {k: v for k, v in badges.items()}, "combo": f"{sum(sig)}/5"},
          {"欠落トークン": missing, "バッジ不一致": badge_ng, "combo一致": combo_ok},
@@ -501,7 +501,7 @@ def run_market_pulse_element_checks(page, results: list, cls, now: Optional[date
         exp = f"F&G > 25のため非発動（現在: {fgd}）"
         _res(results, cls, "MP-19 BUYチェックリスト", exp, dom["buyChecklist"], (dom["buyChecklist"] or "").startswith(exp))
     elif bc:
-        exp = [bc["action"], f"{bc['points']} / 3"]
+        exp = [bc["action"], f"確認3つのうち {bc['points']} つが当てはまる"]
         act = dom["buyChecklist"] or ""
         _res(results, cls, "MP-19 BUYチェックリスト", exp, act, all(x in act for x in exp))
     else:
@@ -617,8 +617,11 @@ def run_market_pulse_element_checks(page, results: list, cls, now: Optional[date
         conf = js_round((34 - ro) / 34 * 100) if zone == "on" else js_round((1 - abs(ro - 50) / 17) * 100) if zone == "caution" else js_round((ro - 66) / 34 * 100)
         conf = max(0, min(100, conf))
         cl = "高" if conf >= 70 else "中" if conf >= 40 else "低"
-        exp = [f"株（当日−1%超の下落） {cr.get('stock')}", f"債券 {cr.get('bond')}", f"クレジット（当日のHYG/LQD比） {cr.get('credit')}",
-               {"on": "RISK ON", "caution": "RISK CAUTION", "off": "RISK OFF"}[zone], f"{ro}", f"確信度 {cl} {conf}%"]
+        st, bd, cd = cr.get("stock"), cr.get("bond"), cr.get("credit")
+        exp = [{"リスクオフ": "株: 1%を超えて下げた → リスクオフ", "リスクオン": "株: 1%を超える下げは無い → リスクオン"}.get(st, f"株: {st}"),
+               {"債券買い": "債券: 買われた", "債券売り": "債券: 売られた", "中立": "債券: どちらでもない"}.get(bd, f"債券: {bd}"),
+               {"リスクオフ": "社債: HYG/LQD比が下がった → リスクオフ", "リスクオン": "社債: HYG/LQD比が下がっていない → リスクオン"}.get(cd, f"社債: {cd}"),
+               {"on": "リスクオン", "caution": "どちらとも言えない", "off": "リスクオフ"}[zone], "リスクオフの度合い", f"{ro}", f"確信度 {cl} {conf}%"]
         act = dom["stage3Credit"] or ""
         miss = [x for x in exp if x not in act]
         _res(results, cls, "MP-27 段階3 株・債券・クレジット・Risk-Offスコア（#stage3Credit）", exp, {"欠落": miss}, not miss)
@@ -630,8 +633,8 @@ def run_market_pulse_element_checks(page, results: list, cls, now: Optional[date
     head = re.sub(r"\s+", " ", body)[:60].strip()
     act = re.sub(r"\s+", " ", dom["aiView"] or "")
     hk = L.get("haiku")
-    ok = head in act and (hk is None or hk in (dom["aiView"] or ""))
-    _res(results, cls, "MP-28 段階2 AIの見解（#aiView、本文と俳句）", {"本文先頭": head, "俳句": hk},
+    ok = head in act and (not hk or hk not in (dom["aiView"] or ""))  # 俳句は 2026-12-16 の UI 見直しで外した
+    _res(results, cls, "MP-28 AIの見解（#aiView、本文あり・俳句なし）", {"本文先頭": head, "俳句（出ないこと）": hk},
          "(一致)" if ok else act[:80], ok)
 
     # ── 8段階の結論（S-00〜S-08）・天気・data_quality（指示書㉓ 実装A） ──
@@ -645,8 +648,8 @@ def run_market_pulse_element_checks(page, results: list, cls, now: Optional[date
     _res(results, cls, "S-left 左の各段階の結論1行が右のパネルと一致", exp_lines, act_stage, act_stage == exp_lines)
     exp = phase_label(weather_of(L))
     _res(results, cls, "S-weather 今日の結論パネルの天気（ルールv3）", exp, dom["cpWeather"], dom["cpWeather"] == exp)
-    exp_order = ["stage0", "stage1", "stage2", "stage3", "stage4", "stage5", "stage6", "stage7", "stage8", "history"]
-    _res(results, cls, "S-order 段階の並び（0〜8・履歴）", exp_order, dom["stageOrder"], dom["stageOrder"] == exp_order)
+    exp_order = ["buy", "stage1", "stage3", "stage4", "stage5", "stage6", "stage7", "stage8", "next", "stage2", "refSignals", "history", "stage0"]
+    _res(results, cls, "S-order 区画の並び（結論→理由→参考→日付）", exp_order, dom["stageOrder"], dom["stageOrder"] == exp_order)
 
     # ── 実装B（指示書㉖）: 段階5のセクター4象限、段階6の半導体・M7・内訳、段階7の監視銘柄、段階1のSOX・M7のカード ──
     rot = L.get("sector_rotation")
@@ -654,7 +657,7 @@ def run_market_pulse_element_checks(page, results: list, cls, now: Optional[date
         secs = sorted(rot["sectors"].items(), key=lambda kv: -kv[1]["momentum"])
         qja = {"Strong": "強い", "Improving": "強まりつつある", "Weakening": "弱まりつつある", "Weak": "弱い"}
         pct = lambda x: "—" if x is None else ("+" if x >= 0 else "") + js_fixed(x, 2) + "%"
-        exp = [[f"{s} {v['name']}", f"{v['quadrant']}（{qja[v['quadrant']]}）", js_fixed(v["ratio"], 2), js_fixed(v["momentum"], 2),
+        exp = [[f"{s} {v['name']}", qja[v['quadrant']], js_fixed(v["ratio"], 2), js_fixed(v["momentum"], 2),
                 pct(v.get("change_pct")), pct(v.get("change_5d_pct"))]
                for s, v in secs]
         act = dom["tableRows"]["sectorTableInner"]
@@ -744,7 +747,7 @@ def run_market_pulse_element_checks(page, results: list, cls, now: Optional[date
         qja = {"Strong": "強い", "Improving": "強まりつつある", "Weakening": "弱まりつつある", "Weak": "弱い"}
         exp = [[r["ticker"], "・".join(x for x in ("保有" if r["held"] else "", "TAIL" if r["tail"] else "") if x),
                 (r["sector_etf"] + " " + (r["sector_name"] or "")) if r["sector_etf"] else "—",
-                f"{r['quadrant']}（{qja[r['quadrant']]}）" if r["quadrant"] else "—", r["tanuki_score"] or "—", r["hype_phase"] or "—"]
+                qja[r['quadrant']] if r["quadrant"] else "—", r["tanuki_score"] or "—", r["hype_phase"] or "—"]
                for r in wl["rows"]]
         act = dom["tableRows"]["watchTable"]
         _res(results, cls, "B-07 段階7 監視銘柄の表（#watchTable）", f"{len(exp)}行", f"{len(act or [])}行", act == exp, note="全セルを比較")
