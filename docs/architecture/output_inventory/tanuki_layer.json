@@ -452,7 +452,7 @@
     },
     {
      "file": "src/value/tanuki_valuation/score_watcher.py",
-     "line": 361,
+     "line": 358,
      "func": "main",
      "how": "保存済みファイル",
      "via": "src/value/tanuki_valuation/score_watcher.py::load_state",
@@ -460,7 +460,7 @@
     },
     {
      "file": "src/value/tanuki_valuation/score_watcher.py",
-     "line": 404,
+     "line": 401,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "src/value/tanuki_valuation/score_watcher.py::load_state",
@@ -488,7 +488,7 @@
     {
      "file": "src/value/tanuki_valuation/pipeline.py",
      "func": "TanukiValuationPipeline._save_hypecore_history",
-     "line": 3906
+     "line": 3904
     }
    ],
    "writers_outside_layer": [],
@@ -760,7 +760,7 @@
     },
     {
      "file": "common/system_health.py",
-     "line": 299,
+     "line": 312,
      "func": "check_h_config",
      "how": "保存済みファイル",
      "via": "AST",
@@ -768,7 +768,7 @@
     },
     {
      "file": "common/system_health.py",
-     "line": 1390,
+     "line": 1403,
      "func": "main",
      "how": "保存済みファイル",
      "via": "common/system_health.py::check_h_config",
@@ -776,7 +776,7 @@
     },
     {
      "file": "common/system_health.py",
-     "line": 1500,
+     "line": 1513,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "common/system_health.py::check_h_config",
@@ -832,7 +832,7 @@
     },
     {
      "file": "src/value/tanuki_valuation/core_calculator.py",
-     "line": 1088,
+     "line": 1068,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "src/value/tanuki_valuation/data_fetcher.py::resolve_beta_config_path",
@@ -912,7 +912,7 @@
     },
     {
      "file": "src/value/tanuki_valuation/pipeline.py",
-     "line": 1414,
+     "line": 1412,
      "func": "TanukiValuationPipeline._save_result",
      "how": "保存済みファイル",
      "via": "src/value/tanuki_valuation/pipeline.py::TanukiValuationPipeline._generate_report",
@@ -920,7 +920,7 @@
     },
     {
      "file": "src/value/tanuki_valuation/pipeline.py",
-     "line": 1946,
+     "line": 1944,
      "func": "TanukiValuationPipeline._generate_report",
      "how": "保存済みファイル",
      "via": "grep",
@@ -928,7 +928,7 @@
     },
     {
      "file": "src/value/tanuki_valuation/pipeline.py",
-     "line": 1947,
+     "line": 1945,
      "func": "TanukiValuationPipeline._generate_report",
      "how": "保存済みファイル",
      "via": "AST",
@@ -936,7 +936,7 @@
     },
     {
      "file": "src/value/tanuki_valuation/pipeline.py",
-     "line": 3959,
+     "line": 3957,
      "func": "TanukiValuationPipeline.run_single",
      "how": "保存済みファイル",
      "via": "src/value/tanuki_valuation/pipeline.py::TanukiValuationPipeline._generate_report",
@@ -1055,9 +1055,17 @@
      "type": "テスト"
     },
     {
-     "file": "tests/test_fcf_swing_pipeline.py",
-     "line": 33,
-     "func": "test_second_run_with_same_inputs_has_no_swing_mark",
+     "file": "tests/test_iv_move_pipeline.py",
+     "line": 39,
+     "func": "_save_twice",
+     "how": "保存済みファイル",
+     "via": "src/value/tanuki_valuation/data_fetcher.py::resolve_beta_config_path",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_phase2_cap.py",
+     "line": 36,
+     "func": "_value",
      "how": "保存済みファイル",
      "via": "src/value/tanuki_valuation/data_fetcher.py::resolve_beta_config_path",
      "type": "テスト"
@@ -1192,7 +1200,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 1920,
+     "line": 1875,
      "func": "TestNewTickerIntegration.test_dcf_reliability_low_shown_in_report_for_negative_fcf_ticker",
      "how": "保存済みファイル",
      "via": "src/value/tanuki_valuation/pipeline.py::TanukiValuationPipeline._generate_report",
@@ -1200,7 +1208,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 1945,
+     "line": 1900,
      "func": "TestNewTickerIntegration.test_matrix4_uses_actual_negative_fcf_margin_for_new_ticker",
      "how": "保存済みファイル",
      "via": "src/value/tanuki_valuation/pipeline.py::TanukiValuationPipeline._generate_report",
@@ -1208,7 +1216,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 2183,
+     "line": 2138,
      "func": "TestMatrix4TailNoneRegression.test_matrix4_tail_none_uses_last_real_margin",
      "how": "保存済みファイル",
      "via": "src/value/tanuki_valuation/pipeline.py::TanukiValuationPipeline._generate_report",
@@ -1216,7 +1224,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 2205,
+     "line": 2160,
      "func": "TestMatrix4TailNoneRegression.test_matrix4_all_none_floor_applied_shows_na",
      "how": "保存済みファイル",
      "via": "src/value/tanuki_valuation/pipeline.py::TanukiValuationPipeline._generate_report",
@@ -1224,7 +1232,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 2237,
+     "line": 2192,
      "func": "TestScenarioValuationsAlwaysRendered.test_bear_bull_non_zero_when_scenario_valuations_populated",
      "how": "保存済みファイル",
      "via": "src/value/tanuki_valuation/pipeline.py::TanukiValuationPipeline._generate_report",
@@ -1232,7 +1240,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 2252,
+     "line": 2207,
      "func": "TestScenarioValuationsAlwaysRendered.test_bear_bull_show_zero_when_scenario_valuations_absent",
      "how": "保存済みファイル",
      "via": "src/value/tanuki_valuation/pipeline.py::TanukiValuationPipeline._generate_report",
@@ -1240,7 +1248,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 2527,
+     "line": 2482,
      "func": "TestMatrix2ROEDefinitionDynamicYear.test_matrix2_definition_uses_roe_years_used",
      "how": "保存済みファイル",
      "via": "src/value/tanuki_valuation/pipeline.py::TanukiValuationPipeline._generate_report",
@@ -1248,7 +1256,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 2541,
+     "line": 2496,
      "func": "TestMatrix2ROEDefinitionDynamicYear.test_matrix2_definition_default_10yr",
      "how": "保存済みファイル",
      "via": "src/value/tanuki_valuation/pipeline.py::TanukiValuationPipeline._generate_report",
@@ -1256,7 +1264,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 3029,
+     "line": 2984,
      "func": "TestRiceNegativeLabel.test_negative_rice_label_contains_ocf_loss",
      "how": "保存済みファイル",
      "via": "src/value/tanuki_valuation/pipeline.py::TanukiValuationPipeline._generate_report",
@@ -1264,7 +1272,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 3052,
+     "line": 3007,
      "func": "TestRiceNegativeLabel.test_zero_rice_label_is_low_efficiency",
      "how": "保存済みファイル",
      "via": "src/value/tanuki_valuation/pipeline.py::TanukiValuationPipeline._generate_report",
@@ -1272,7 +1280,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 3067,
+     "line": 3022,
      "func": "TestRiceNegativeLabel.test_positive_rice_label_is_not_ocf_loss",
      "how": "保存済みファイル",
      "via": "src/value/tanuki_valuation/pipeline.py::TanukiValuationPipeline._generate_report",
@@ -1280,7 +1288,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 3466,
+     "line": 3421,
      "func": "TestDuPontReportTextReason.test_negative_equity_reason_shown_not_revenue_too_small",
      "how": "保存済みファイル",
      "via": "src/value/tanuki_valuation/pipeline.py::TanukiValuationPipeline._generate_report",
@@ -1288,7 +1296,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 3475,
+     "line": 3430,
      "func": "TestDuPontReportTextReason.test_revenue_too_small_reason_shown",
      "how": "保存済みファイル",
      "via": "src/value/tanuki_valuation/pipeline.py::TanukiValuationPipeline._generate_report",
@@ -1296,7 +1304,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 3484,
+     "line": 3439,
      "func": "TestDuPontReportTextReason.test_unknown_reason_falls_back_to_raw_reason_string",
      "how": "保存済みファイル",
      "via": "src/value/tanuki_valuation/pipeline.py::TanukiValuationPipeline._generate_report",
@@ -1304,7 +1312,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 3951,
+     "line": 3906,
      "func": "TestDcfReliabilityLabelUnified.test_dcf_reliability_normal_shown_for_positive_fcf_ticker",
      "how": "保存済みファイル",
      "via": "src/value/tanuki_valuation/pipeline.py::TanukiValuationPipeline._generate_report",
@@ -1312,7 +1320,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 4072,
+     "line": 4027,
      "func": "TestLiveRiskFreeRate._report",
      "how": "保存済みファイル",
      "via": "src/value/tanuki_valuation/pipeline.py::TanukiValuationPipeline._generate_report",
@@ -1320,7 +1328,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 4075,
+     "line": 4030,
      "func": "TestLiveRiskFreeRate.test_report_erp_uses_live_rf_with_date",
      "how": "保存済みファイル",
      "via": "src/value/tanuki_valuation/pipeline.py::TanukiValuationPipeline._generate_report",
@@ -1328,7 +1336,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 4083,
+     "line": 4038,
      "func": "TestLiveRiskFreeRate.test_report_marks_fixed_fallback",
      "how": "保存済みファイル",
      "via": "src/value/tanuki_valuation/pipeline.py::TanukiValuationPipeline._generate_report",
@@ -1482,7 +1490,7 @@
    ],
    "decision_effect": [],
    "reader_count": 9,
-   "reader_count_test": 12,
+   "reader_count_test": 13,
    "reader_count_compute": 0,
    "group": "2件以上",
    "note": "銘柄ごとのβ（市場との連動の強さ）の上書きの設定。WACCの計算に使う",
@@ -1495,7 +1503,7 @@
     {
      "file": "src/value/tanuki_valuation/pipeline.py",
      "func": "TanukiValuationPipeline._save_tickers_index",
-     "line": 3953
+     "line": 3951
     }
    ],
    "writers_outside_layer": [],
@@ -1561,7 +1569,7 @@
     },
     {
      "file": "common/system_health.py",
-     "line": 1377,
+     "line": 1390,
      "func": "main",
      "how": "保存済みファイル",
      "via": "common/sec_data/audit.py::get_registered_tickers",
@@ -1569,7 +1577,7 @@
     },
     {
      "file": "common/system_health.py",
-     "line": 1386,
+     "line": 1399,
      "func": "main",
      "how": "保存済みファイル",
      "via": "common/system_health.py::check_d_actions",
@@ -1577,7 +1585,7 @@
     },
     {
      "file": "common/system_health.py",
-     "line": 1500,
+     "line": 1513,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "common/sec_data/audit.py::get_registered_tickers",
@@ -1617,7 +1625,7 @@
     },
     {
      "file": "docs/value-monitor/tanuki_valuation/stock.html",
-     "line": 2757,
+     "line": 2778,
      "func": "",
      "how": "保存済みファイル",
      "via": "grep",
@@ -1673,7 +1681,7 @@
     },
     {
      "file": "src/value/tanuki_valuation/score_watcher.py",
-     "line": 354,
+     "line": 351,
      "func": "main",
      "how": "保存済みファイル",
      "via": "src/value/tanuki_valuation/score_watcher.py::get_tickers",
@@ -1681,7 +1689,7 @@
     },
     {
      "file": "src/value/tanuki_valuation/score_watcher.py",
-     "line": 404,
+     "line": 401,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "src/value/tanuki_valuation/score_watcher.py::get_tickers",
@@ -1713,7 +1721,7 @@
     },
     {
      "file": "tests/test_output_inventory_check.py",
-     "line": 215,
+     "line": 216,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "grep",
@@ -1803,7 +1811,7 @@
     {
      "file": "src/value/tanuki_valuation/pipeline.py",
      "func": "TanukiValuationPipeline._save_result",
-     "line": 1306
+     "line": 1304
     }
    ],
    "writers_outside_layer": [],
@@ -2016,7 +2024,7 @@
     },
     {
      "file": "docs/value-monitor/tanuki_valuation/stock.html",
-     "line": 761,
+     "line": 777,
      "func": "",
      "how": "保存済みファイル",
      "via": "grep",
@@ -2146,15 +2154,15 @@
     {
      "file": "src/value/tanuki_valuation/pipeline.py",
      "func": "TanukiValuationPipeline._save_result",
-     "line": 1274
+     "line": 1272
     }
    ],
    "writers_outside_layer": [],
    "launched_by": [
     ".github/workflows/TANUKI_VALUATION_Update.yml"
    ],
-   "files_tracked": 36968,
-   "top_keys_sampled_files": 36968,
+   "files_tracked": 37473,
+   "top_keys_sampled_files": 37473,
    "top_keys": [
     {
      "key": "alpha",
@@ -2507,12 +2515,12 @@
     {
      "file": "src/value/tanuki_valuation/pipeline.py",
      "func": "TanukiValuationPipeline._save_result",
-     "line": 1268
+     "line": 1266
     },
     {
      "file": "src/value/tanuki_valuation/pipeline.py",
      "func": "TanukiValuationPipeline._save_result",
-     "line": 1411
+     "line": 1409
     }
    ],
    "writers_outside_layer": [],
@@ -2624,7 +2632,7 @@
     },
     {
      "key": "fcf_swing",
-     "reader_files": 2
+     "reader_files": 0
     },
     {
      "key": "fcf_ttm_end",
@@ -2704,6 +2712,10 @@
     },
     {
      "key": "maturity_profile",
+     "reader_files": 2
+    },
+    {
+     "key": "method_change",
      "reader_files": 2
     },
     {
@@ -3462,7 +3474,7 @@
     },
     {
      "file": "common/system_health.py",
-     "line": 1383,
+     "line": 1396,
      "func": "main",
      "how": "保存済みファイル",
      "via": "common/sec_data/audit.py::audit_ticker",
@@ -3470,7 +3482,7 @@
     },
     {
      "file": "common/system_health.py",
-     "line": 1385,
+     "line": 1398,
      "func": "main",
      "how": "保存済みファイル",
      "via": "common/system_health.py::check_c_latest",
@@ -3478,7 +3490,7 @@
     },
     {
      "file": "common/system_health.py",
-     "line": 1500,
+     "line": 1513,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "common/system_health.py::check_c_latest",
@@ -3494,7 +3506,7 @@
     },
     {
      "file": "docs/portfolio/tail/detail.html",
-     "line": 365,
+     "line": 371,
      "func": "",
      "how": "保存済みファイル",
      "via": "grep",
@@ -3502,7 +3514,7 @@
     },
     {
      "file": "docs/portfolio/tail/index.html",
-     "line": 1005,
+     "line": 1012,
      "func": "",
      "how": "保存済みファイル",
      "via": "grep",
@@ -3574,7 +3586,7 @@
     },
     {
      "file": "docs/value-monitor/tanuki_valuation/stock.html",
-     "line": 751,
+     "line": 766,
      "func": "",
      "how": "保存済みファイル",
      "via": "grep",
@@ -3582,7 +3594,7 @@
     },
     {
      "file": "docs/value-monitor/tanuki_valuation/stock.html",
-     "line": 2763,
+     "line": 2784,
      "func": "",
      "how": "保存済みファイル",
      "via": "grep",
@@ -3854,7 +3866,7 @@
     },
     {
      "file": "src/value/tanuki_valuation/pipeline.py",
-     "line": 3398,
+     "line": 3396,
      "func": "TanukiValuationPipeline._load_extra_data",
      "how": "保存済みファイル",
      "via": "common/earnings_pending.py::_load_prev",
@@ -3862,7 +3874,7 @@
     },
     {
      "file": "src/value/tanuki_valuation/pipeline.py",
-     "line": 3944,
+     "line": 3942,
      "func": "TanukiValuationPipeline._save_tickers_index",
      "how": "保存済みファイル",
      "via": "grep",
@@ -3870,7 +3882,7 @@
     },
     {
      "file": "src/value/tanuki_valuation/pipeline.py",
-     "line": 3959,
+     "line": 3957,
      "func": "TanukiValuationPipeline.run_single",
      "how": "保存済みファイル",
      "via": "src/value/tanuki_valuation/pipeline.py::TanukiValuationPipeline._save_tickers_index",
@@ -3894,7 +3906,7 @@
     },
     {
      "file": "src/value/tanuki_valuation/score_watcher.py",
-     "line": 125,
+     "line": 124,
      "func": "detect_changes",
      "how": "保存済みファイル",
      "via": "src/value/tanuki_valuation/score_watcher.py::load_latest",
@@ -3902,7 +3914,7 @@
     },
     {
      "file": "src/value/tanuki_valuation/score_watcher.py",
-     "line": 367,
+     "line": 364,
      "func": "main",
      "how": "保存済みファイル",
      "via": "src/value/tanuki_valuation/score_watcher.py::load_latest",
@@ -3910,7 +3922,7 @@
     },
     {
      "file": "src/value/tanuki_valuation/score_watcher.py",
-     "line": 404,
+     "line": 401,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "src/value/tanuki_valuation/score_watcher.py::load_latest",
@@ -4246,7 +4258,7 @@
     },
     {
      "file": "tests/test_output_inventory_check.py",
-     "line": 732,
+     "line": 733,
      "func": "test_inv6b_unread_key_without_note_is_counted_even_after_rebuild",
      "how": "保存済みファイル",
      "via": "tests/test_output_inventory_check.py::_tanuki_inventory",
@@ -4278,7 +4290,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 2272,
+     "line": 2227,
      "func": "TestSegmentConfiguredFalseForUnconfiguredTicker.test_absent_ticker_gets_segment_configured_false",
      "how": "保存済みファイル",
      "via": "common/earnings_pending.py::_load_prev",
@@ -4286,7 +4298,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 2289,
+     "line": 2244,
      "func": "TestSegmentConfiguredFalseForUnconfiguredTicker.test_registered_ticker_gets_segment_configured_true",
      "how": "保存済みファイル",
      "via": "common/earnings_pending.py::_load_prev",
@@ -4294,7 +4306,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 2332,
+     "line": 2287,
      "func": "TestXbrlSegmentGrowthTakesPriorityInExtraData.test_xbrl_result_used_when_available_even_if_static_config_exists",
      "how": "保存済みファイル",
      "via": "common/earnings_pending.py::_load_prev",
@@ -4302,7 +4314,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 2357,
+     "line": 2312,
      "func": "TestXbrlSegmentGrowthTakesPriorityInExtraData.test_falls_back_to_static_config_when_xbrl_unavailable",
      "how": "保存済みファイル",
      "via": "common/earnings_pending.py::_load_prev",
@@ -4310,7 +4322,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 2386,
+     "line": 2341,
      "func": "TestXbrlSegmentGrowthTakesPriorityInExtraData.test_stale_xbrl_falls_back_to_static_config_with_provenance",
      "how": "保存済みファイル",
      "via": "common/earnings_pending.py::_load_prev",
@@ -4318,7 +4330,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 2409,
+     "line": 2364,
      "func": "TestLoadExtraDataNextEarningsDate.test_future_earnings_date_is_selected",
      "how": "保存済みファイル",
      "via": "common/earnings_pending.py::_load_prev",
@@ -4326,7 +4338,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 2421,
+     "line": 2376,
      "func": "TestLoadExtraDataNextEarningsDate.test_earliest_future_date_is_selected_when_multiple_present",
      "how": "保存済みファイル",
      "via": "common/earnings_pending.py::_load_prev",
@@ -4334,7 +4346,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 2434,
+     "line": 2389,
      "func": "TestLoadExtraDataNextEarningsDate.test_all_past_dates_fall_back_to_first_entry",
      "how": "保存済みファイル",
      "via": "common/earnings_pending.py::_load_prev",
@@ -4342,7 +4354,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 2445,
+     "line": 2400,
      "func": "TestLoadExtraDataNextEarningsDate.test_empty_calendar_yields_no_next_earnings_date_key",
      "how": "保存済みファイル",
      "via": "common/earnings_pending.py::_load_prev",
@@ -4350,7 +4362,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 2455,
+     "line": 2410,
      "func": "TestLoadExtraDataNextEarningsDate.test_market_data_unavailable_yields_no_next_earnings_date_key",
      "how": "保存済みファイル",
      "via": "common/earnings_pending.py::_load_prev",
@@ -4358,7 +4370,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 2492,
+     "line": 2447,
      "func": "TestSegmentTtmRevenueFallbackKeyCaseFix.test_newer_ttm_revenue_overrides_stale_annual_revenue",
      "how": "保存済みファイル",
      "via": "common/earnings_pending.py::_load_prev",
@@ -4366,7 +4378,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 2824,
+     "line": 2779,
      "func": "TestSTInvestQuarterlyOverride.test_ionq_st_invest_uses_quarterly_value",
      "how": "保存済みファイル",
      "via": "grep",
@@ -4374,7 +4386,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 2834,
+     "line": 2789,
      "func": "TestSTInvestQuarterlyOverride.test_ionq_st_invest_uses_quarterly_value",
      "how": "保存済みファイル",
      "via": "AST",
@@ -4382,7 +4394,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 2859,
+     "line": 2814,
      "func": "TestSTInvestQuarterlyOverride.test_ionq_net_debt_corrected",
      "how": "保存済みファイル",
      "via": "grep",
@@ -4390,7 +4402,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 2866,
+     "line": 2821,
      "func": "TestSTInvestQuarterlyOverride.test_ionq_net_debt_corrected",
      "how": "保存済みファイル",
      "via": "AST",
@@ -4398,7 +4410,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 2994,
+     "line": 2949,
      "func": "TestNvdaCrossFilingSTI.test_nvda_latest_json_reports_quarterly_sti_not_approximated",
      "how": "保存済みファイル",
      "via": "grep",
@@ -4406,7 +4418,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 2998,
+     "line": 2953,
      "func": "TestNvdaCrossFilingSTI.test_nvda_latest_json_reports_quarterly_sti_not_approximated",
      "how": "保存済みファイル",
      "via": "AST",
@@ -4414,7 +4426,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 3294,
+     "line": 3249,
      "func": "TestDuPontNormalCalculation.test_normal_case_computes_three_factors_correctly",
      "how": "保存済みファイル",
      "via": "common/earnings_pending.py::_load_prev",
@@ -4422,7 +4434,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 3321,
+     "line": 3276,
      "func": "TestDuPontEquityExclusion.test_negative_equity_excludes_dupont_with_explicit_reason",
      "how": "保存済みファイル",
      "via": "common/earnings_pending.py::_load_prev",
@@ -4430,7 +4442,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 3339,
+     "line": 3294,
      "func": "TestDuPontOtherExclusionReasons.test_total_assets_missing_gives_total_assets_unavailable",
      "how": "保存済みファイル",
      "via": "common/earnings_pending.py::_load_prev",
@@ -4438,7 +4450,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 3348,
+     "line": 3303,
      "func": "TestDuPontOtherExclusionReasons.test_equity_missing_with_valid_assets_gives_equity_unavailable",
      "how": "保存済みファイル",
      "via": "common/earnings_pending.py::_load_prev",
@@ -4446,7 +4458,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 3357,
+     "line": 3312,
      "func": "TestDuPontOtherExclusionReasons.test_ni_ttm_missing_gives_ni_ttm_unavailable",
      "how": "保存済みファイル",
      "via": "common/earnings_pending.py::_load_prev",
@@ -4454,7 +4466,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 3370,
+     "line": 3325,
      "func": "TestDuPontRevenueThresholdExclusion.test_revenue_below_15m_is_excluded",
      "how": "保存済みファイル",
      "via": "common/earnings_pending.py::_load_prev",
@@ -4462,7 +4474,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 3380,
+     "line": 3335,
      "func": "TestDuPontRevenueThresholdExclusion.test_revenue_at_15m_is_not_excluded",
      "how": "保存済みファイル",
      "via": "common/earnings_pending.py::_load_prev",
@@ -4470,7 +4482,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 3406,
+     "line": 3361,
      "func": "TestDuPontReliabilityLowFlag.test_single_quarter_concentration_sets_reliability_low",
      "how": "保存済みファイル",
      "via": "common/earnings_pending.py::_load_prev",
@@ -4478,7 +4490,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 3427,
+     "line": 3382,
      "func": "TestDuPontReliabilityLowFlag.test_evenly_distributed_quarters_no_reliability_flag",
      "how": "保存済みファイル",
      "via": "common/earnings_pending.py::_load_prev",
@@ -4486,7 +4498,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 3444,
+     "line": 3399,
      "func": "TestDuPontExtremeRoeCalculation.test_high_margin_high_leverage_produces_roe_over_100_percent",
      "how": "保存済みファイル",
      "via": "common/earnings_pending.py::_load_prev",
@@ -4717,7 +4729,7 @@
     {
      "file": "src/value/tanuki_valuation/pipeline.py",
      "func": "TanukiValuationPipeline._save_report",
-     "line": 3912
+     "line": 3910
     }
    ],
    "writers_outside_layer": [],
@@ -4826,7 +4838,7 @@
     },
     {
      "file": "docs/value-monitor/tanuki_valuation/stock.html",
-     "line": 2881,
+     "line": 2902,
      "func": "",
      "how": "保存済みファイル",
      "via": "grep",
@@ -4961,7 +4973,7 @@
     {
      "file": "src/value/tanuki_valuation/pipeline.py",
      "func": "TanukiValuationPipeline._save_result",
-     "line": 1330
+     "line": 1328
     },
     {
      "file": "src/value/tanuki_valuation/score_verifier.py",
@@ -4996,7 +5008,7 @@
     },
     {
      "file": "common/system_health.py",
-     "line": 1384,
+     "line": 1397,
      "func": "main",
      "how": "保存済みファイル",
      "via": "common/system_health.py::check_b_score_history",
@@ -5004,7 +5016,7 @@
     },
     {
      "file": "common/system_health.py",
-     "line": 1500,
+     "line": 1513,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "common/system_health.py::check_b_score_history",
@@ -5130,7 +5142,7 @@
     {
      "file": "src/value/tanuki_valuation/score_watcher.py",
      "func": "main",
-     "line": 394
+     "line": 391
     }
    ],
    "writers_outside_layer": [],
@@ -5313,12 +5325,12 @@
     },
     {
      "file": "src/value/tanuki_valuation/pipeline.py",
-     "line": 1831,
+     "line": 1829,
      "text": "L.append(\"WATCH: Funda>=50 AND upside>=0% (not BUY)\")"
     },
     {
      "file": "src/value/tanuki_valuation/pipeline.py",
-     "line": 1993,
+     "line": 1991,
      "text": "if upside is not None and upside <= UPSIDE_GATES[\"reverse_dcf_premium\"] and current_price > 0 and base_iv > 0:"
     }
    ],
@@ -5345,19 +5357,13 @@
      "file": "src/value/tanuki_valuation/calculator/segment_growth_xbrl.py",
      "line": 123,
      "text": "_GROWTH_CAP = 0.50"
-    },
-    {
-     "file": "src/value/tanuki_valuation/fcf_swing.py",
-     "line": 18,
-     "text": "CAGR_MAX_SWING = 0.20    # CAGR_max が前回から何ポイント以上動いたら印（±）"
     }
    ],
    "files": [
-    "src/value/tanuki_valuation/calculator/segment_growth_xbrl.py",
-    "src/value/tanuki_valuation/fcf_swing.py"
+    "src/value/tanuki_valuation/calculator/segment_growth_xbrl.py"
    ],
    "in_layer": true,
-   "duplicated": true
+   "duplicated": false
   },
   {
    "id": "wacc_beta",
@@ -5488,6 +5494,17 @@
   },
   {
    "dir": "src/value/tanuki_valuation",
+   "file": "src/value/tanuki_valuation/fcf_swing.py",
+   "decision": "残す（2026-10-20）",
+   "lines": 0,
+   "workflows": [],
+   "code": [],
+   "same_dir": [],
+   "tests": [],
+   "found_by": "どこからも呼ばれない"
+  },
+  {
+   "dir": "src/value/tanuki_valuation",
    "file": "src/value/tanuki_valuation/growth_model_audit.py",
    "decision": "残す（2026-10-20）",
    "lines": 0,
@@ -5593,7 +5610,8 @@
    "lines": 454,
    "workflows": [],
    "code": [
-    "src/value/tanuki_valuation/core_calculator.py"
+    "src/value/tanuki_valuation/core_calculator.py",
+    "src/value/tanuki_valuation/iv_move.py"
    ],
    "same_dir": [
     "src/value/tanuki_valuation/calculator/__init__.py",
@@ -5735,7 +5753,7 @@
    "dir": "src/value/tanuki_valuation",
    "file": "src/value/tanuki_valuation/core_calculator.py",
    "decision": "残す（2026-10-20）",
-   "lines": 1097,
+   "lines": 1077,
    "workflows": [],
    "code": [],
    "same_dir": [
@@ -5745,7 +5763,8 @@
    "tests": [
     "tests/test_core_calculator_rf_reference.py",
     "tests/test_core_calculator_v0_note.py",
-    "tests/test_fcf_swing_pipeline.py",
+    "tests/test_iv_move_pipeline.py",
+    "tests/test_phase2_cap.py",
     "tests/test_policy_a_floor_end_to_end.py",
     "tests/test_reverse_growth.py",
     "tests/test_sensitivity_tapering.py",
@@ -5792,15 +5811,11 @@
    "dir": "src/value/tanuki_valuation",
    "file": "src/value/tanuki_valuation/fcf_swing.py",
    "decision": "残す（2026-10-20）",
-   "lines": 71,
+   "lines": 0,
    "workflows": [],
    "code": [],
-   "same_dir": [
-    "src/value/tanuki_valuation/pipeline.py"
-   ],
-   "tests": [
-    "tests/test_fcf_swing.py"
-   ]
+   "same_dir": [],
+   "tests": []
   },
   {
    "dir": "src/value/tanuki_valuation",
@@ -5822,7 +5837,6 @@
     "tools/sim/sim.py"
    ],
    "same_dir": [
-    "src/value/tanuki_valuation/fcf_swing.py",
     "src/value/tanuki_valuation/maturity_config.py",
     "src/value/tanuki_valuation/pipeline.py"
    ],
@@ -5833,9 +5847,23 @@
   },
   {
    "dir": "src/value/tanuki_valuation",
+   "file": "src/value/tanuki_valuation/iv_move.py",
+   "decision": "残す（2026-10-20）",
+   "lines": 148,
+   "workflows": [],
+   "code": [],
+   "same_dir": [
+    "src/value/tanuki_valuation/pipeline.py"
+   ],
+   "tests": [
+    "tests/test_iv_move.py"
+   ]
+  },
+  {
+   "dir": "src/value/tanuki_valuation",
    "file": "src/value/tanuki_valuation/maturity_config.py",
    "decision": "残す（2026-10-20）",
-   "lines": 268,
+   "lines": 285,
    "workflows": [],
    "code": [
     "tools/sim/sim.py"
@@ -5844,6 +5872,8 @@
     "src/value/tanuki_valuation/core_calculator.py"
    ],
    "tests": [
+    "tests/test_iv_move_pipeline.py",
+    "tests/test_phase2_cap.py",
     "tests/test_pipeline_logic.py",
     "tests/test_sector_exceptions.py",
     "tests/test_sector_master.py"
@@ -5853,7 +5883,7 @@
    "dir": "src/value/tanuki_valuation",
    "file": "src/value/tanuki_valuation/pipeline.py",
    "decision": "残す（2026-10-20）",
-   "lines": 3974,
+   "lines": 3972,
    "workflows": [
     ".github/workflows/TANUKI_VALUATION_Update.yml"
    ],
@@ -5916,7 +5946,7 @@
    "dir": "src/value/tanuki_valuation",
    "file": "src/value/tanuki_valuation/score_watcher.py",
    "decision": "残す（2026-10-20）",
-   "lines": 404,
+   "lines": 401,
    "workflows": [
     ".github/workflows/TANUKI_VALUATION_Update.yml"
    ],
@@ -6220,7 +6250,6 @@
     "has_writer": true,
     "status": "この段階の書き手あり",
     "sources": [
-     "docs/value-monitor/tanuki_valuation/data/.watcher_state.json",
      "docs/value-monitor/tanuki_valuation/data/hypecore_history/{T}.json",
      "docs/value-monitor/tanuki_valuation/data/tickers.json",
      "docs/value-monitor/tanuki_valuation/data/{T}/history.json",
@@ -6839,6 +6868,25 @@
     "label": "",
     "lines": [
      501
+    ],
+    "decision": "残す（2026-10-20）"
+   },
+   {
+    "page": "docs/value-monitor/tanuki_score/index.html",
+    "key": "g",
+    "has_writer": true,
+    "status": "この段階の書き手あり",
+    "sources": [
+     "docs/value-monitor/tanuki_valuation/data/hypecore_history/{T}.json",
+     "docs/value-monitor/tanuki_valuation/data/tickers.json",
+     "docs/value-monitor/tanuki_valuation/data/{T}/history.json",
+     "docs/value-monitor/tanuki_valuation/data/{T}/history/{filename_safe}.json",
+     "docs/value-monitor/tanuki_valuation/data/{T}/latest.json",
+     "docs/value-monitor/tanuki_valuation/data/{T}/score_history.json"
+    ],
+    "label": "β込みWACCで割り引いた上昇余地（参考。メインの上昇余地は割引率10%固定）",
+    "lines": [
+     363
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -8798,7 +8846,6 @@
     "has_writer": true,
     "status": "この段階の書き手あり",
     "sources": [
-     "docs/value-monitor/tanuki_valuation/data/.watcher_state.json",
      "docs/value-monitor/tanuki_valuation/data/hypecore_history/{T}.json",
      "docs/value-monitor/tanuki_valuation/data/tickers.json",
      "docs/value-monitor/tanuki_valuation/data/{T}/history.json",
@@ -9671,7 +9718,7 @@
     ],
     "label": "希薄化後株式数",
     "lines": [
-     2126
+     2147
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -9690,7 +9737,7 @@
     ],
     "label": "",
     "lines": [
-     851
+     867
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -9702,7 +9749,7 @@
     "sources": [],
     "label": "",
     "lines": [
-     837
+     853
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -9720,10 +9767,9 @@
      "docs/value-monitor/tanuki_valuation/data/{T}/latest.json",
      "docs/value-monitor/tanuki_valuation/data/{T}/score_history.json"
     ],
-    "label": "通常",
+    "label": "・計算方法の変更を含む",
     "lines": [
-     1793,
-     1794
+     1814
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -9742,7 +9788,7 @@
     ],
     "label": "",
     "lines": [
-     880
+     896
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -9761,8 +9807,8 @@
     ],
     "label": "",
     "lines": [
-     803,
-     2421
+     819,
+     2442
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -9781,7 +9827,7 @@
     ],
     "label": "",
     "lines": [
-     805
+     821
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -9800,7 +9846,7 @@
     ],
     "label": "",
     "lines": [
-     804
+     820
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -9819,7 +9865,7 @@
     ],
     "label": "",
     "lines": [
-     1831
+     1852
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -9838,9 +9884,9 @@
     ],
     "label": "（TANUKIの成長率 % − 売上予想の伸び〈次の会計年度〉%。参考表示で、理",
     "lines": [
-     1017,
-     1096,
-     1096
+     1033,
+     1113,
+     1113
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -9859,7 +9905,7 @@
     ],
     "label": "",
     "lines": [
-     1018
+     1034
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -9878,8 +9924,8 @@
     ],
     "label": "（TANUKIの成長率 % − 売上予想の伸び〈次の会計年度〉%。参考表示で、理",
     "lines": [
-     1096,
-     1120
+     1113,
+     1137
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -9898,7 +9944,7 @@
     ],
     "label": "",
     "lines": [
-     1016
+     1032
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -9917,7 +9963,7 @@
     ],
     "label": "",
     "lines": [
-     1015
+     1031
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -9936,7 +9982,7 @@
     ],
     "label": "",
     "lines": [
-     1014
+     1030
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -9955,7 +10001,7 @@
     ],
     "label": "",
     "lines": [
-     1013
+     1029
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -9974,7 +10020,7 @@
     ],
     "label": "",
     "lines": [
-     1019
+     1035
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -9993,10 +10039,10 @@
     ],
     "label": "",
     "lines": [
-     834,
-     862,
-     929,
-     937
+     850,
+     878,
+     945,
+     953
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -10015,7 +10061,7 @@
     ],
     "label": "資産回転率（Asset Turnover）",
     "lines": [
-     1700
+     1719
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -10034,8 +10080,8 @@
     ],
     "label": "",
     "lines": [
-     871,
-     2784
+     887,
+     2805
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -10045,7 +10091,6 @@
     "has_writer": true,
     "status": "この段階の書き手あり",
     "sources": [
-     "docs/value-monitor/tanuki_valuation/data/.watcher_state.json",
      "docs/value-monitor/tanuki_valuation/data/hypecore_history/{T}.json",
      "docs/value-monitor/tanuki_valuation/data/tickers.json",
      "docs/value-monitor/tanuki_valuation/data/{T}/history.json",
@@ -10056,12 +10101,11 @@
     "label": "",
     "lines": [
      574,
-     872,
-     1337,
-     1337,
-     1552,
-     1789,
-     2780
+     888,
+     1356,
+     1356,
+     1571,
+     2801
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -10081,7 +10125,7 @@
     "label": "",
     "lines": [
      508,
-     818
+     834
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -10100,7 +10144,7 @@
     ],
     "label": "（Ke ・高成長年 ＝ 表の中央）",
     "lines": [
-     1212
+     1230
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -10119,7 +10163,7 @@
     ],
     "label": "（Ke ・高成長年 ＝ 表の中央）",
     "lines": [
-     1212
+     1230
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -10138,9 +10182,9 @@
     ],
     "label": "FCFは古い期のTTMで評価しているため、DCF信頼性をLOWにして判定をWAT",
     "lines": [
-     1139,
-     1139,
-     1142
+     1157,
+     1157,
+     1160
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -10159,9 +10203,9 @@
     ],
     "label": "",
     "lines": [
-     873,
-     1338,
-     1338
+     889,
+     1357,
+     1357
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -10180,7 +10224,7 @@
     ],
     "label": "Bear乗数",
     "lines": [
-     1736
+     1755
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -10198,10 +10242,9 @@
      "docs/value-monitor/tanuki_valuation/data/{T}/latest.json",
      "docs/value-monitor/tanuki_valuation/data/{T}/score_history.json"
     ],
-    "label": "通常",
+    "label": "・計算方法の変更を含む",
     "lines": [
-     1793,
-     1794
+     1814
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -10220,7 +10263,7 @@
     ],
     "label": "",
     "lines": [
-     971
+     987
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -10239,8 +10282,8 @@
     ],
     "label": "",
     "lines": [
-     859,
-     2423
+     875,
+     2444
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -10259,9 +10302,9 @@
     ],
     "label": "",
     "lines": [
-     874,
-     1336,
-     1336
+     890,
+     1355,
+     1355
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -10280,27 +10323,7 @@
     ],
     "label": "Bull乗数",
     "lines": [
-     1737
-    ],
-    "decision": "残す（2026-10-20）"
-   },
-   {
-    "page": "docs/value-monitor/tanuki_valuation/stock.html",
-    "key": "cagr_max",
-    "has_writer": true,
-    "status": "この段階の書き手あり",
-    "sources": [
-     "docs/value-monitor/tanuki_valuation/data/.watcher_state.json",
-     "docs/value-monitor/tanuki_valuation/data/hypecore_history/{T}.json",
-     "docs/value-monitor/tanuki_valuation/data/tickers.json",
-     "docs/value-monitor/tanuki_valuation/data/{T}/history.json",
-     "docs/value-monitor/tanuki_valuation/data/{T}/history/{filename_safe}.json",
-     "docs/value-monitor/tanuki_valuation/data/{T}/latest.json",
-     "docs/value-monitor/tanuki_valuation/data/{T}/score_history.json"
-    ],
-    "label": "",
-    "lines": [
-     1789
+     1756
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -10319,7 +10342,7 @@
     ],
     "label": "",
     "lines": [
-     798
+     814
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -10338,8 +10361,8 @@
     ],
     "label": "。直近の4四半期が組み替えの前後のベースで混ざるため、DCF信頼性をLOWにして",
     "lines": [
-     1144,
-     1146
+     1162,
+     1164
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -10358,7 +10381,7 @@
     ],
     "label": "",
     "lines": [
-     863
+     879
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -10377,7 +10400,7 @@
     ],
     "label": "",
     "lines": [
-     1638
+     1657
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -10396,7 +10419,7 @@
     ],
     "label": "",
     "lines": [
-     1830
+     1851
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -10415,8 +10438,8 @@
     ],
     "label": "参考: 実績CAGR等",
     "lines": [
-     1445,
-     1748
+     1464,
+     1767
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -10435,64 +10458,64 @@
     ],
     "label": "最新年度",
     "lines": [
-     795,
-     805,
-     810,
      811,
-     817,
-     818,
-     819,
-     820,
-     888,
-     890,
-     891,
-     892,
-     893,
-     894,
-     895,
-     900,
-     900,
-     966,
-     967,
-     993,
-     994,
-     996,
-     997,
-     998,
-     999,
-     1008,
+     821,
+     826,
+     827,
+     833,
+     834,
+     835,
+     836,
+     904,
+     906,
+     907,
+     908,
+     909,
+     910,
+     911,
+     916,
+     916,
+     982,
+     983,
      1009,
      1010,
+     1012,
      1013,
      1014,
      1015,
-     1016,
-     1017,
-     1018,
-     1019,
+     1024,
+     1025,
+     1026,
      1029,
      1030,
      1031,
      1032,
-     1417,
-     1652,
-     1652,
-     1652,
-     1652,
-     1653,
-     1734,
-     1735,
-     1736,
-     1737,
-     2005,
-     2005,
-     2126,
-     2248,
-     2419,
-     2422,
-     2788,
-     2810,
-     2811
+     1033,
+     1034,
+     1035,
+     1045,
+     1046,
+     1047,
+     1048,
+     1436,
+     1671,
+     1671,
+     1671,
+     1671,
+     1672,
+     1753,
+     1754,
+     1755,
+     1756,
+     2026,
+     2026,
+     2147,
+     2269,
+     2440,
+     2443,
+     2809,
+     2831,
+     2832
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -10511,9 +10534,9 @@
     ],
     "label": "② 利益（FCF）の水準が今の ${d.upside_context.fcf_m",
     "lines": [
-     1125,
-     1125,
-     1128
+     1143,
+     1143,
+     1146
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -10532,7 +10555,7 @@
     ],
     "label": "※ ②③ は、コンセンサスの売上成長 % を上限・下限（−20%〜60%）で切っ",
     "lines": [
-     1128
+     1146
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -10551,8 +10574,8 @@
     ],
     "label": "※ ②③ は、コンセンサスの売上成長 % を上限・下限（−20%〜60%）で切っ",
     "lines": [
-     1128,
-     1128
+     1146,
+     1146
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -10564,8 +10587,8 @@
     "sources": [],
     "label": "",
     "lines": [
-     838,
-     938
+     854,
+     954
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -10584,7 +10607,7 @@
     ],
     "label": "",
     "lines": [
-     827
+     843
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -10603,8 +10626,8 @@
     ],
     "label": "",
     "lines": [
-     795,
-     2551
+     811,
+     2572
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -10623,7 +10646,7 @@
     ],
     "label": "",
     "lines": [
-     822
+     838
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -10642,8 +10665,8 @@
     ],
     "label": "",
     "lines": [
-     2294,
-     2294
+     2315,
+     2315
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -10662,8 +10685,8 @@
     ],
     "label": "",
     "lines": [
-     2295,
-     2295
+     2316,
+     2316
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -10681,12 +10704,12 @@
      "docs/value-monitor/tanuki_valuation/data/{T}/latest.json",
      "docs/value-monitor/tanuki_valuation/data/{T}/score_history.json"
     ],
-    "label": "通常",
+    "label": "・計算方法の変更を含む",
     "lines": [
      547,
-     1793,
-     1794,
-     2549
+     757,
+     1814,
+     2570
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -10705,9 +10728,9 @@
     ],
     "label": "Koichi式 v6.2",
     "lines": [
-     802,
-     809,
-     2418
+     818,
+     825,
+     2439
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -10726,7 +10749,7 @@
     ],
     "label": "",
     "lines": [
-     808
+     824
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -10745,7 +10768,7 @@
     ],
     "label": "",
     "lines": [
-     2796
+     2817
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -10764,7 +10787,27 @@
     ],
     "label": "",
     "lines": [
-     2050
+     2071
+    ],
+    "decision": "残す（2026-10-20）"
+   },
+   {
+    "page": "docs/value-monitor/tanuki_valuation/stock.html",
+    "key": "detail",
+    "has_writer": true,
+    "status": "この段階の書き手あり",
+    "sources": [
+     "docs/value-monitor/tanuki_valuation/data/.watcher_state.json",
+     "docs/value-monitor/tanuki_valuation/data/hypecore_history/{T}.json",
+     "docs/value-monitor/tanuki_valuation/data/tickers.json",
+     "docs/value-monitor/tanuki_valuation/data/{T}/history.json",
+     "docs/value-monitor/tanuki_valuation/data/{T}/history/{filename_safe}.json",
+     "docs/value-monitor/tanuki_valuation/data/{T}/latest.json",
+     "docs/value-monitor/tanuki_valuation/data/{T}/score_history.json"
+    ],
+    "label": "",
+    "lines": [
+     1811
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -10783,7 +10826,7 @@
     ],
     "label": "",
     "lines": [
-     848
+     864
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -10802,9 +10845,9 @@
     ],
     "label": "最新年度",
     "lines": [
-     893,
-     999,
-     2422
+     909,
+     1015,
+     2443
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -10823,7 +10866,7 @@
     ],
     "label": "",
     "lines": [
-     1618
+     1637
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -10842,7 +10885,7 @@
     ],
     "label": "",
     "lines": [
-     1621
+     1640
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -10861,7 +10904,7 @@
     ],
     "label": "",
     "lines": [
-     1620
+     1639
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -10880,9 +10923,9 @@
     ],
     "label": "→（加重平均・12四半期前→直近）",
     "lines": [
-     1650,
-     1650,
-     1650
+     1669,
+     1669,
+     1669
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -10894,8 +10937,8 @@
     "sources": [],
     "label": "",
     "lines": [
-     839,
-     930
+     855,
+     946
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -10907,7 +10950,7 @@
     "sources": [],
     "label": "",
     "lines": [
-     840
+     856
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -10926,7 +10969,7 @@
     ],
     "label": "0 ? '+' : ''}%・改定 上方件／下方件。見通しの悪化の確認で、予測で",
     "lines": [
-     1105
+     1122
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -10945,7 +10988,7 @@
     ],
     "label": "",
     "lines": [
-     1666
+     1685
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -10964,10 +11007,10 @@
     ],
     "label": "下の数字・理論株価・判定は前の四半期（期末 ）までのSECデータで計算しています",
     "lines": [
-     1088,
-     1088,
-     1090,
-     1091
+     1104,
+     1104,
+     1106,
+     1107
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -10990,7 +11033,7 @@
      346,
      358,
      361,
-     1151
+     1169
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -11009,8 +11052,8 @@
     ],
     "label": "0 ? '+' : ''}%・改定 上方件／下方件。見通しの悪化の確認で、予測で",
     "lines": [
-     1105,
-     1105
+     1122,
+     1122
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -11029,14 +11072,14 @@
     ],
     "label": "予想が取れていない",
     "lines": [
-     1101,
-     1101,
-     1102,
-     1104,
-     1105,
-     1105,
-     1105,
-     1105
+     1118,
+     1118,
+     1119,
+     1121,
+     1122,
+     1122,
+     1122,
+     1122
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -11074,8 +11117,8 @@
     ],
     "label": "",
     "lines": [
-     2770,
-     2861
+     2791,
+     2882
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -11095,7 +11138,7 @@
     "label": "",
     "lines": [
      508,
-     836
+     852
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -11114,7 +11157,26 @@
     ],
     "label": "",
     "lines": [
-     1423
+     1442
+    ],
+    "decision": "残す（2026-10-20）"
+   },
+   {
+    "page": "docs/value-monitor/tanuki_valuation/stock.html",
+    "key": "events",
+    "has_writer": true,
+    "status": "この段階の書き手あり",
+    "sources": [
+     "docs/value-monitor/tanuki_valuation/data/hypecore_history/{T}.json",
+     "docs/value-monitor/tanuki_valuation/data/tickers.json",
+     "docs/value-monitor/tanuki_valuation/data/{T}/history.json",
+     "docs/value-monitor/tanuki_valuation/data/{T}/history/{filename_safe}.json",
+     "docs/value-monitor/tanuki_valuation/data/{T}/latest.json",
+     "docs/value-monitor/tanuki_valuation/data/{T}/score_history.json"
+    ],
+    "label": "",
+    "lines": [
+     754
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -11133,7 +11195,7 @@
     ],
     "label": "",
     "lines": [
-     1671
+     1690
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -11169,7 +11231,7 @@
     ],
     "label": "",
     "lines": [
-     1377
+     1396
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -11188,12 +11250,12 @@
     ],
     "label": "",
     "lines": [
-     2193,
-     2203,
-     2217,
-     2217,
-     2223,
-     2223
+     2214,
+     2224,
+     2238,
+     2238,
+     2244,
+     2244
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -11212,8 +11274,8 @@
     ],
     "label": "",
     "lines": [
-     820,
-     820
+     836,
+     836
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -11232,8 +11294,8 @@
     ],
     "label": "",
     "lines": [
-     819,
-     819
+     835,
+     835
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -11253,7 +11315,7 @@
     "label": "",
     "lines": [
      508,
-     816
+     832
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -11272,7 +11334,7 @@
     ],
     "label": "",
     "lines": [
-     817
+     833
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -11291,8 +11353,8 @@
     ],
     "label": "",
     "lines": [
-     818,
-     2810
+     834,
+     2831
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -11312,11 +11374,11 @@
     "label": "。直近の4四半期が組み替えの前後のベースで混ざるため、DCF信頼性をLOWにして",
     "lines": [
      508,
-     833,
-     1144,
-     1144,
-     1146,
-     2808
+     849,
+     1162,
+     1162,
+     1164,
+     2829
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -11335,7 +11397,7 @@
     ],
     "label": "FCF CAGR 上限",
     "lines": [
-     1735
+     1754
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -11354,7 +11416,7 @@
     ],
     "label": "FCF CAGR 下限",
     "lines": [
-     1734
+     1753
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -11373,7 +11435,7 @@
     ],
     "label": "",
     "lines": [
-     2191
+     2212
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -11392,8 +11454,8 @@
     ],
     "label": "",
     "lines": [
-     2050,
-     2808
+     2071,
+     2829
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -11412,10 +11474,10 @@
     ],
     "label": "② 利益（FCF）の水準が今の ${d.upside_context.fcf_m",
     "lines": [
-     1125,
-     1125,
-     1125,
-     1125
+     1143,
+     1143,
+     1143,
+     1143
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -11434,24 +11496,7 @@
     ],
     "label": "",
     "lines": [
-     830
-    ],
-    "decision": "残す（2026-10-20）"
-   },
-   {
-    "page": "docs/value-monitor/tanuki_valuation/stock.html",
-    "key": "fcf_swing",
-    "has_writer": true,
-    "status": "この段階の書き手あり",
-    "sources": [
-     "docs/value-monitor/tanuki_valuation/data/.watcher_state.json",
-     "docs/value-monitor/tanuki_valuation/data/{T}/latest.json"
-    ],
-    "label": "",
-    "lines": [
-     1788,
-     1789,
-     1789
+     846
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -11470,7 +11515,7 @@
     ],
     "label": "財務基準  ｜ 生成  ｜ 次回決算  ｜ インサイダー",
     "lines": [
-     2248
+     2269
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -11489,7 +11534,7 @@
     ],
     "label": "",
     "lines": [
-     856
+     872
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -11508,7 +11553,7 @@
     ],
     "label": "SECの申告の値に注意が要る期があります（直近3年）",
     "lines": [
-     1151
+     1169
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -11529,7 +11574,7 @@
     "label": "参考表示（理論株価・判定には入れていません）。メインの理論株価は割引率10%固定",
     "lines": [
      340,
-     1132
+     1150
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -11548,8 +11593,8 @@
     ],
     "label": "",
     "lines": [
-     900,
-     900
+     916,
+     916
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -11568,7 +11613,7 @@
     ],
     "label": "",
     "lines": [
-     1614
+     1633
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -11587,7 +11632,7 @@
     ],
     "label": "財務レバレッジ（Financial Leverage）",
     "lines": [
-     1701
+     1720
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -11606,8 +11651,8 @@
     ],
     "label": "",
     "lines": [
-     855,
-     867
+     871,
+     883
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -11626,7 +11671,7 @@
     ],
     "label": "",
     "lines": [
-     2199
+     2220
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -11645,9 +11690,9 @@
     ],
     "label": "Koichi式 v6.2",
     "lines": [
-     799,
-     1070,
-     1070
+     815,
+     1086,
+     1086
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -11666,7 +11711,7 @@
     ],
     "label": "",
     "lines": [
-     852
+     868
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -11704,8 +11749,8 @@
     ],
     "label": "5年後",
     "lines": [
-     1380,
-     1393
+     1399,
+     1412
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -11724,7 +11769,7 @@
     ],
     "label": "",
     "lines": [
-     988
+     1004
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -11743,9 +11788,10 @@
     ],
     "label": "／アナリストの売上予想",
     "lines": [
-     1120,
-     1120,
-     1120
+     1137,
+     1137,
+     1137,
+     1138
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -11764,8 +11810,8 @@
     ],
     "label": "／アナリストの売上予想",
     "lines": [
-     1120,
-     1120
+     1137,
+     1137
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -11784,12 +11830,12 @@
     ],
     "label": "年 @",
     "lines": [
-     1425,
-     1443,
-     1563,
-     1563,
-     1941,
-     1947
+     1444,
+     1462,
+     1582,
+     1582,
+     1962,
+     1968
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -11808,8 +11854,28 @@
     ],
     "label": "上限",
     "lines": [
-     1751,
-     1751
+     1770,
+     1770
+    ],
+    "decision": "残す（2026-10-20）"
+   },
+   {
+    "page": "docs/value-monitor/tanuki_valuation/stock.html",
+    "key": "growth_configured",
+    "has_writer": true,
+    "status": "この段階の書き手あり",
+    "sources": [
+     "docs/value-monitor/tanuki_valuation/data/hypecore_history/{T}.json",
+     "docs/value-monitor/tanuki_valuation/data/tickers.json",
+     "docs/value-monitor/tanuki_valuation/data/{T}/history.json",
+     "docs/value-monitor/tanuki_valuation/data/{T}/history/{filename_safe}.json",
+     "docs/value-monitor/tanuki_valuation/data/{T}/latest.json",
+     "docs/value-monitor/tanuki_valuation/data/{T}/score_history.json"
+    ],
+    "label": "年 @ 、セクター上限）` : ''}",
+    "lines": [
+     1968,
+     1968
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -11828,7 +11894,7 @@
     ],
     "label": "上限",
     "lines": [
-     1751
+     1770
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -11847,9 +11913,9 @@
     ],
     "label": "下の数字・理論株価・判定は前の四半期（期末 ）までのSECデータで計算しています",
     "lines": [
-     1093,
-     1095,
-     1095
+     1110,
+     1112,
+     1112
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -11868,8 +11934,8 @@
     ],
     "label": "",
     "lines": [
-     825,
-     2420
+     841,
+     2441
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -11888,12 +11954,12 @@
     ],
     "label": "",
     "lines": [
-     1336,
-     1337,
-     1338,
-     1473,
-     1480,
-     1487
+     1355,
+     1356,
+     1357,
+     1492,
+     1499,
+     1506
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -11912,7 +11978,7 @@
     ],
     "label": "",
     "lines": [
-     990
+     1006
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -11931,7 +11997,7 @@
     ],
     "label": "",
     "lines": [
-     980
+     996
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -11950,7 +12016,7 @@
     ],
     "label": "",
     "lines": [
-     977
+     993
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -11969,19 +12035,19 @@
     ],
     "label": "下の数字・理論株価・判定は前の四半期（期末 ）までのSECデータで計算しています",
     "lines": [
-     1093,
-     1093,
-     1095,
-     1095,
-     1096,
-     1096,
-     1096,
-     1096,
-     1096,
-     1096,
-     1096,
-     1096,
-     1099
+     1110,
+     1110,
+     1112,
+     1112,
+     1113,
+     1113,
+     1113,
+     1113,
+     1113,
+     1113,
+     1113,
+     1113,
+     1116
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -12000,10 +12066,10 @@
     ],
     "label": "",
     "lines": [
-     1110,
-     1110,
-     1110,
-     1112
+     1127,
+     1127,
+     1127,
+     1129
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -12022,7 +12088,7 @@
     ],
     "label": "",
     "lines": [
-     888
+     904
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -12041,7 +12107,7 @@
     ],
     "label": "",
     "lines": [
-     890
+     906
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -12060,7 +12126,7 @@
     ],
     "label": "",
     "lines": [
-     895
+     911
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -12079,7 +12145,7 @@
     ],
     "label": "",
     "lines": [
-     1029
+     1045
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -12098,8 +12164,8 @@
     ],
     "label": "財務基準  ｜ 生成  ｜ 次回決算  ｜ インサイダー",
     "lines": [
-     1032,
-     2248
+     1048,
+     2269
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -12118,7 +12184,7 @@
     ],
     "label": "",
     "lines": [
-     1031
+     1047
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -12137,7 +12203,7 @@
     ],
     "label": "",
     "lines": [
-     1030
+     1046
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -12156,7 +12222,7 @@
     ],
     "label": "",
     "lines": [
-     791
+     807
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -12175,12 +12241,12 @@
     ],
     "label": "",
     "lines": [
-     788,
-     1336,
-     1337,
-     1338,
-     1552,
-     2550
+     804,
+     1355,
+     1356,
+     1357,
+     1571,
+     2571
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -12199,7 +12265,7 @@
     ],
     "label": "",
     "lines": [
-     792
+     808
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -12218,8 +12284,8 @@
     ],
     "label": "",
     "lines": [
-     2319,
-     2321
+     2340,
+     2342
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -12233,7 +12299,7 @@
     ],
     "label": "",
     "lines": [
-     2546
+     2567
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -12271,7 +12337,7 @@
     ],
     "label": "",
     "lines": [
-     1830
+     1851
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -12290,7 +12356,22 @@
     ],
     "label": "",
     "lines": [
-     854
+     870
+    ],
+    "decision": "残す（2026-10-20）"
+   },
+   {
+    "page": "docs/value-monitor/tanuki_valuation/stock.html",
+    "key": "iv_move",
+    "has_writer": true,
+    "status": "この段階の書き手あり",
+    "sources": [
+     "docs/value-monitor/tanuki_valuation/data/.watcher_state.json"
+    ],
+    "label": "",
+    "lines": [
+     1807,
+     1808
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -12309,7 +12390,7 @@
     ],
     "label": "",
     "lines": [
-     2894
+     2915
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -12328,7 +12409,7 @@
     ],
     "label": "SECの申告の値に注意が要る期があります（直近3年）",
     "lines": [
-     1151
+     1169
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -12350,10 +12431,12 @@
     "lines": [
      385,
      686,
-     1080,
-     1090,
-     1112,
-     1365
+     757,
+     1096,
+     1106,
+     1129,
+     1384,
+     1811
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -12372,10 +12455,10 @@
     ],
     "label": "参考表示（理論株価・判定には入れていません）。メインの理論株価は割引率10%固定",
     "lines": [
-     1132,
-     1132,
-     1134,
-     1135
+     1150,
+     1150,
+     1152,
+     1153
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -12394,9 +12477,9 @@
     ],
     "label": "",
     "lines": [
-     997,
-     1417,
-     2811
+     1013,
+     1436,
+     2832
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -12415,7 +12498,7 @@
     ],
     "label": "下の数字・理論株価・判定は前の四半期（期末 ）までのSECデータで計算しています",
     "lines": [
-     1091
+     1107
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -12444,24 +12527,28 @@
      702,
      702,
      714,
-     764,
-     1132,
-     1148,
-     1347,
-     1416,
-     2126,
-     2192,
-     2198,
+     756,
+     758,
+     758,
+     780,
+     1150,
+     1166,
+     1366,
+     1435,
+     1815,
+     2147,
+     2213,
      2219,
-     2220,
-     2220,
-     2547,
-     2684,
-     2715,
-     2725,
-     2731,
-     2740,
-     2853
+     2240,
+     2241,
+     2241,
+     2568,
+     2705,
+     2736,
+     2746,
+     2752,
+     2761,
+     2874
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -12499,7 +12586,7 @@
     ],
     "label": "",
     "lines": [
-     865
+     881
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -12518,7 +12605,7 @@
     ],
     "label": "",
     "lines": [
-     2552
+     2573
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -12549,7 +12636,7 @@
     "sources": [],
     "label": "",
     "lines": [
-     847
+     863
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -12561,7 +12648,7 @@
     "sources": [],
     "label": "",
     "lines": [
-     846
+     862
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -12580,8 +12667,9 @@
     ],
     "label": "予想が取れていない",
     "lines": [
-     1102,
-     1104
+     754,
+     1119,
+     1121
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -12600,7 +12688,7 @@
     ],
     "label": "",
     "lines": [
-     1008
+     1024
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -12619,7 +12707,7 @@
     ],
     "label": "",
     "lines": [
-     1009
+     1025
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -12638,10 +12726,10 @@
     ],
     "label": "Rm基準（βなし %）",
     "lines": [
-     973,
-     1186,
-     2016,
-     2316
+     989,
+     1204,
+     2037,
+     2337
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -12660,8 +12748,8 @@
     ],
     "label": "",
     "lines": [
-     1070,
-     1070
+     1086,
+     1086
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -12680,7 +12768,7 @@
     ],
     "label": "",
     "lines": [
-     978
+     994
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -12699,8 +12787,8 @@
     ],
     "label": "",
     "lines": [
-     886,
-     890
+     902,
+     906
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -12719,18 +12807,17 @@
     ],
     "label": "",
     "lines": [
-     817,
-     1849
+     833,
+     1870
     ],
     "decision": "残す（2026-10-20）"
    },
    {
     "page": "docs/value-monitor/tanuki_valuation/stock.html",
-    "key": "method_after",
+    "key": "method_changed",
     "has_writer": true,
     "status": "この段階の書き手あり",
     "sources": [
-     "docs/value-monitor/tanuki_valuation/data/.watcher_state.json",
      "docs/value-monitor/tanuki_valuation/data/hypecore_history/{T}.json",
      "docs/value-monitor/tanuki_valuation/data/tickers.json",
      "docs/value-monitor/tanuki_valuation/data/{T}/history.json",
@@ -12738,29 +12825,9 @@
      "docs/value-monitor/tanuki_valuation/data/{T}/latest.json",
      "docs/value-monitor/tanuki_valuation/data/{T}/score_history.json"
     ],
-    "label": "通常",
+    "label": "・計算方法の変更を含む",
     "lines": [
-     1793
-    ],
-    "decision": "残す（2026-10-20）"
-   },
-   {
-    "page": "docs/value-monitor/tanuki_valuation/stock.html",
-    "key": "method_before",
-    "has_writer": true,
-    "status": "この段階の書き手あり",
-    "sources": [
-     "docs/value-monitor/tanuki_valuation/data/.watcher_state.json",
-     "docs/value-monitor/tanuki_valuation/data/hypecore_history/{T}.json",
-     "docs/value-monitor/tanuki_valuation/data/tickers.json",
-     "docs/value-monitor/tanuki_valuation/data/{T}/history.json",
-     "docs/value-monitor/tanuki_valuation/data/{T}/history/{filename_safe}.json",
-     "docs/value-monitor/tanuki_valuation/data/{T}/latest.json",
-     "docs/value-monitor/tanuki_valuation/data/{T}/score_history.json"
-    ],
-    "label": "通常",
-    "lines": [
-     1793
+     1814
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -12779,7 +12846,7 @@
     ],
     "label": "FCFは古い期のTTMで評価しているため、DCF信頼性をLOWにして判定をWAT",
     "lines": [
-     1139
+     1157
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -12798,7 +12865,7 @@
     ],
     "label": "Phase1: 年（Moat Score由来${d.components?.mo",
     "lines": [
-     2005
+     2026
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -12817,7 +12884,7 @@
     ],
     "label": "Phase1: 年（Moat Score由来${d.components?.mo",
     "lines": [
-     2005
+     2026
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -12836,7 +12903,7 @@
     ],
     "label": "",
     "lines": [
-     882
+     898
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -12894,8 +12961,8 @@
     ],
     "label": "",
     "lines": [
-     1429,
-     2046
+     1448,
+     2067
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -12914,7 +12981,7 @@
     ],
     "label": "",
     "lines": [
-     860
+     876
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -12933,8 +13000,8 @@
     ],
     "label": "",
     "lines": [
-     861,
-     2423
+     877,
+     2444
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -12953,7 +13020,7 @@
     ],
     "label": "",
     "lines": [
-     1616
+     1635
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -12972,7 +13039,7 @@
     ],
     "label": "純利益率（Net Margin）",
     "lines": [
-     1699
+     1718
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -12991,10 +13058,10 @@
     ],
     "label": "財務基準  ｜ 生成  ｜ 次回決算  ｜ インサイダー",
     "lines": [
-     1070,
-     1070,
-     1619,
-     2248
+     1086,
+     1086,
+     1638,
+     2269
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -13013,15 +13080,15 @@
     ],
     "label": "。直近の4四半期が組み替えの前後のベースで混ざるため、DCF信頼性をLOWにして",
     "lines": [
-     841,
-     850,
-     875,
-     1134,
-     1142,
-     2052,
-     2052,
-     2779,
-     2856
+     857,
+     866,
+     891,
+     1152,
+     1160,
+     2073,
+     2073,
+     2800,
+     2877
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -13040,7 +13107,7 @@
     ],
     "label": "営業利益率",
     "lines": [
-     1990
+     2011
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -13059,7 +13126,27 @@
     ],
     "label": "未実現の成長機会を「仮説セグメント」として定量化。TAM × 侵入率で期待売上、",
     "lines": [
-     2043
+     2064
+    ],
+    "decision": "残す（2026-10-20）"
+   },
+   {
+    "page": "docs/value-monitor/tanuki_valuation/stock.html",
+    "key": "other",
+    "has_writer": true,
+    "status": "この段階の書き手あり",
+    "sources": [
+     "docs/value-monitor/tanuki_valuation/data/hypecore_history/{T}.json",
+     "docs/value-monitor/tanuki_valuation/data/tickers.json",
+     "docs/value-monitor/tanuki_valuation/data/{T}/history.json",
+     "docs/value-monitor/tanuki_valuation/data/{T}/history/{filename_safe}.json",
+     "docs/value-monitor/tanuki_valuation/data/{T}/latest.json",
+     "docs/value-monitor/tanuki_valuation/data/{T}/score_history.json"
+    ],
+    "label": "その他",
+    "lines": [
+     1812,
+     1812
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -13078,11 +13165,11 @@
     ],
     "label": "0?'+':''}%（制限付株式・未確定の株・転換前後など。分母には入れない）",
     "lines": [
-     1652,
-     1652,
-     1652,
-     1652,
-     2126
+     1671,
+     1671,
+     1671,
+     1671,
+     2147
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -13101,7 +13188,7 @@
     ],
     "label": "",
     "lines": [
-     881
+     897
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -13121,6 +13208,27 @@
    },
    {
     "page": "docs/value-monitor/tanuki_valuation/stock.html",
+    "key": "parts",
+    "has_writer": true,
+    "status": "この段階の書き手あり",
+    "sources": [
+     "docs/value-monitor/tanuki_valuation/data/hypecore_history/{T}.json",
+     "docs/value-monitor/tanuki_valuation/data/tickers.json",
+     "docs/value-monitor/tanuki_valuation/data/{T}/history.json",
+     "docs/value-monitor/tanuki_valuation/data/{T}/history/{filename_safe}.json",
+     "docs/value-monitor/tanuki_valuation/data/{T}/latest.json",
+     "docs/value-monitor/tanuki_valuation/data/{T}/score_history.json"
+    ],
+    "label": "その他",
+    "lines": [
+     1811,
+     1811,
+     1812
+    ],
+    "decision": "残す（2026-10-20）"
+   },
+   {
+    "page": "docs/value-monitor/tanuki_valuation/stock.html",
     "key": "penetration",
     "has_writer": true,
     "status": "この段階の書き手あり",
@@ -13134,7 +13242,7 @@
     ],
     "label": "",
     "lines": [
-     2050
+     2071
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -13153,7 +13261,7 @@
     ],
     "label": "",
     "lines": [
-     994
+     1010
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -13172,7 +13280,7 @@
     ],
     "label": "",
     "lines": [
-     993
+     1009
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -13191,7 +13299,7 @@
     ],
     "label": "",
     "lines": [
-     1811
+     1832
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -13225,9 +13333,9 @@
     ],
     "label": "年 @",
     "lines": [
-     890,
-     1941,
-     1941
+     906,
+     1962,
+     1962
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -13246,7 +13354,7 @@
     ],
     "label": "",
     "lines": [
-     2293
+     2314
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -13265,7 +13373,7 @@
     ],
     "label": "",
     "lines": [
-     2267
+     2288
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -13275,13 +13383,19 @@
     "has_writer": true,
     "status": "この段階の書き手あり",
     "sources": [
+     "docs/value-monitor/tanuki_valuation/data/hypecore_history/{T}.json",
+     "docs/value-monitor/tanuki_valuation/data/tickers.json",
+     "docs/value-monitor/tanuki_valuation/data/{T}/history.json",
      "docs/value-monitor/tanuki_valuation/data/{T}/history/{filename_safe}.json",
-     "docs/value-monitor/tanuki_valuation/data/{T}/latest.json"
+     "docs/value-monitor/tanuki_valuation/data/{T}/latest.json",
+     "docs/value-monitor/tanuki_valuation/data/{T}/score_history.json"
     ],
-    "label": "年 @",
+    "label": "年 @ 、セクター上限）` : ''}",
     "lines": [
-     1947,
-     1947
+     1968,
+     1968,
+     1968,
+     1968
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -13309,8 +13423,8 @@
     ],
     "label": "",
     "lines": [
-     2852,
-     2853
+     2873,
+     2874
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -13329,7 +13443,7 @@
     ],
     "label": "",
     "lines": [
-     797
+     813
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -13391,8 +13505,8 @@
     ],
     "label": "",
     "lines": [
-     981,
-     982
+     997,
+     998
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -13411,7 +13525,7 @@
     ],
     "label": "",
     "lines": [
-     2050
+     2071
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -13430,7 +13544,7 @@
     ],
     "label": "",
     "lines": [
-     1010
+     1026
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -13449,7 +13563,7 @@
     ],
     "label": "",
     "lines": [
-     2047
+     2068
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -13468,7 +13582,7 @@
     ],
     "label": "",
     "lines": [
-     2463
+     2484
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -13487,7 +13601,7 @@
     ],
     "label": "",
     "lines": [
-     810
+     826
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -13506,7 +13620,7 @@
     ],
     "label": "",
     "lines": [
-     812
+     828
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -13525,7 +13639,7 @@
     ],
     "label": "",
     "lines": [
-     2454
+     2475
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -13544,7 +13658,7 @@
     ],
     "label": "",
     "lines": [
-     813
+     829
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -13563,7 +13677,7 @@
     ],
     "label": "",
     "lines": [
-     2454
+     2475
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -13582,7 +13696,7 @@
     ],
     "label": "",
     "lines": [
-     811
+     827
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -13601,8 +13715,8 @@
     ],
     "label": "",
     "lines": [
-     2454,
-     2463
+     2475,
+     2484
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -13621,11 +13735,11 @@
     ],
     "label": "",
     "lines": [
-     982,
-     1361,
-     1366,
-     1563,
-     1563
+     998,
+     1380,
+     1385,
+     1582,
+     1582
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -13637,7 +13751,7 @@
     "sources": [],
     "label": "",
     "lines": [
-     937
+     953
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -13654,10 +13768,11 @@
      "docs/value-monitor/tanuki_valuation/data/{T}/latest.json",
      "docs/value-monitor/tanuki_valuation/data/{T}/score_history.json"
     ],
-    "label": "",
+    "label": "・計算方法の変更を含む",
     "lines": [
-     821,
-     822
+     837,
+     838,
+     1814
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -13676,7 +13791,7 @@
     ],
     "label": "",
     "lines": [
-     835
+     851
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -13695,10 +13810,10 @@
     ],
     "label": "売上(推定=最新Revenue×weight) | 構成比 | 成長率シナリオ（",
     "lines": [
-     1441,
-     1442,
-     1750,
-     1751
+     1460,
+     1461,
+     1769,
+     1770
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -13717,14 +13832,14 @@
     ],
     "label": "予想が取れていない",
     "lines": [
-     1099,
-     1120,
-     1124,
-     1125,
-     1126,
-     1559,
-     1680,
-     1680
+     1116,
+     1137,
+     1142,
+     1143,
+     1144,
+     1578,
+     1699,
+     1699
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -13762,10 +13877,10 @@
     ],
     "label": "ターミナル成長率",
     "lines": [
-     1444,
-     1745,
-     1746,
-     2268
+     1463,
+     1764,
+     1765,
+     2289
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -13784,7 +13899,7 @@
     ],
     "label": "",
     "lines": [
-     2269
+     2290
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -13803,7 +13918,7 @@
     ],
     "label": "",
     "lines": [
-     989
+     1005
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -13836,7 +13951,7 @@
     ],
     "label": "",
     "lines": [
-     2796
+     2817
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -13855,7 +13970,7 @@
     ],
     "label": "",
     "lines": [
-     996
+     1012
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -13874,7 +13989,7 @@
     ],
     "label": "最新年度",
     "lines": [
-     998
+     1014
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -13893,12 +14008,12 @@
     ],
     "label": "0 ? '+' : '') + d.upside_context.upside_",
     "lines": [
-     1119,
-     1119,
-     1124,
-     1124,
-     1124,
-     1558
+     1136,
+     1136,
+     1142,
+     1142,
+     1142,
+     1577
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -13917,8 +14032,8 @@
     ],
     "label": "（TANUKIの成長率 % − 売上予想の伸び〈次の会計年度〉%。参考表示で、理",
     "lines": [
-     1096,
-     1096
+     1113,
+     1113
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -13937,8 +14052,8 @@
     ],
     "label": "（TANUKIの成長率 % − 売上予想の伸び〈次の会計年度〉%。参考表示で、理",
     "lines": [
-     1096,
-     1096
+     1113,
+     1113
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -13959,19 +14074,19 @@
     "lines": [
      574,
      574,
-     870,
-     1474,
-     1474,
-     1474,
-     1481,
-     1481,
-     1481,
-     1488,
-     1488,
-     1488,
-     1497,
-     2778,
-     2780
+     886,
+     1493,
+     1493,
+     1493,
+     1500,
+     1500,
+     1500,
+     1507,
+     1507,
+     1507,
+     1516,
+     2799,
+     2801
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -13990,15 +14105,15 @@
     ],
     "label": "",
     "lines": [
-     1475,
-     1475,
-     1475,
-     1482,
-     1482,
-     1482,
-     1489,
-     1489,
-     1489
+     1494,
+     1494,
+     1494,
+     1501,
+     1501,
+     1501,
+     1508,
+     1508,
+     1508
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -14017,12 +14132,12 @@
     ],
     "label": "",
     "lines": [
-     1474,
-     1474,
-     1481,
-     1481,
-     1488,
-     1488
+     1493,
+     1493,
+     1500,
+     1500,
+     1507,
+     1507
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -14041,12 +14156,12 @@
     ],
     "label": "",
     "lines": [
-     1476,
-     1476,
-     1483,
-     1483,
-     1490,
-     1490
+     1495,
+     1495,
+     1502,
+     1502,
+     1509,
+     1509
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -14065,8 +14180,8 @@
     ],
     "label": "",
     "lines": [
-     972,
-     2319
+     988,
+     2340
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -14106,8 +14221,8 @@
     "lines": [
      689,
      690,
-     2322,
-     2323
+     2343,
+     2344
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -14128,7 +14243,7 @@
     "lines": [
      688,
      689,
-     2322
+     2343
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -14147,7 +14262,7 @@
     ],
     "label": "セクター除外",
     "lines": [
-     2788
+     2809
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -14166,10 +14281,10 @@
     ],
     "label": "ROE（分解値）",
     "lines": [
-     1689,
-     1689,
-     1689,
-     1702
+     1708,
+     1708,
+     1708,
+     1721
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -14188,7 +14303,7 @@
     ],
     "label": "",
     "lines": [
-     892
+     908
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -14207,7 +14322,7 @@
     ],
     "label": "",
     "lines": [
-     966
+     982
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -14226,8 +14341,8 @@
     ],
     "label": "非連続RPO",
     "lines": [
-     1989,
-     1990
+     2010,
+     2011
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -14246,7 +14361,7 @@
     ],
     "label": "非連続RPO",
     "lines": [
-     1989
+     2010
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -14265,8 +14380,8 @@
     ],
     "label": "",
     "lines": [
-     967,
-     2419
+     983,
+     2440
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -14285,9 +14400,9 @@
     ],
     "label": "SECの申告の値に注意が要る期があります（直近3年）",
     "lines": [
-     849,
-     1151,
-     1151
+     865,
+     1169,
+     1169
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -14320,7 +14435,7 @@
     ],
     "label": "Q異常値",
     "lines": [
-     2793
+     2814
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -14334,7 +14449,7 @@
     ],
     "label": "Q異常値",
     "lines": [
-     2793
+     2814
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -14353,7 +14468,7 @@
     ],
     "label": "",
     "lines": [
-     1617
+     1636
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -14372,7 +14487,7 @@
     ],
     "label": "",
     "lines": [
-     2553
+     2574
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -14391,7 +14506,7 @@
     ],
     "label": "",
     "lines": [
-     2554
+     2575
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -14410,8 +14525,8 @@
     ],
     "label": "",
     "lines": [
-     987,
-     1552
+     1003,
+     1571
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -14430,8 +14545,8 @@
     ],
     "label": "",
     "lines": [
-     1080,
-     1080
+     1096,
+     1096
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -14450,7 +14565,7 @@
     ],
     "label": "",
     "lines": [
-     894
+     910
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -14469,7 +14584,7 @@
     ],
     "label": "",
     "lines": [
-     985
+     1001
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -14488,8 +14603,8 @@
     ],
     "label": "DCF採用値（クリップ後）: %",
     "lines": [
-     1449,
-     1449
+     1468,
+     1468
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -14508,7 +14623,7 @@
     ],
     "label": "売上(推定=最新Revenue×weight) | 構成比 | 成長率シナリオ（",
     "lines": [
-     1440
+     1459
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -14527,7 +14642,7 @@
     ],
     "label": "",
     "lines": [
-     1415
+     1434
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -14546,7 +14661,7 @@
     ],
     "label": "",
     "lines": [
-     975
+     991
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -14565,9 +14680,9 @@
     ],
     "label": "発行済株数との差は出さない（分母の加重平均は一部の種類株（Class A など）",
     "lines": [
-     1653,
-     2126,
-     2126
+     1672,
+     2147,
+     2147
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -14586,7 +14701,7 @@
     ],
     "label": "→（加重平均・12四半期前→直近）",
     "lines": [
-     1650
+     1669
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -14605,7 +14720,7 @@
     ],
     "label": "→（加重平均・12四半期前→直近）",
     "lines": [
-     1650
+     1669
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -14624,7 +14739,7 @@
     ],
     "label": "",
     "lines": [
-     866
+     882
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -14643,7 +14758,7 @@
     ],
     "label": "",
     "lines": [
-     864
+     880
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -14662,7 +14777,7 @@
     ],
     "label": "",
     "lines": [
-     2262
+     2283
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -14681,7 +14796,7 @@
     ],
     "label": "",
     "lines": [
-     981
+     997
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -14700,8 +14815,8 @@
     ],
     "label": "⚠ 未登録の分割の疑い（）。減点に使いません",
     "lines": [
-     1651,
-     1651
+     1670,
+     1670
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -14725,46 +14840,6 @@
      711,
      715,
      715
-    ],
-    "decision": "残す（2026-10-20）"
-   },
-   {
-    "page": "docs/value-monitor/tanuki_valuation/stock.html",
-    "key": "stage_after",
-    "has_writer": true,
-    "status": "この段階の書き手あり",
-    "sources": [
-     "docs/value-monitor/tanuki_valuation/data/.watcher_state.json",
-     "docs/value-monitor/tanuki_valuation/data/hypecore_history/{T}.json",
-     "docs/value-monitor/tanuki_valuation/data/tickers.json",
-     "docs/value-monitor/tanuki_valuation/data/{T}/history.json",
-     "docs/value-monitor/tanuki_valuation/data/{T}/history/{filename_safe}.json",
-     "docs/value-monitor/tanuki_valuation/data/{T}/latest.json",
-     "docs/value-monitor/tanuki_valuation/data/{T}/score_history.json"
-    ],
-    "label": "成長の上限: CAGR_max  → （段  → 、）` : ''}",
-    "lines": [
-     1794
-    ],
-    "decision": "残す（2026-10-20）"
-   },
-   {
-    "page": "docs/value-monitor/tanuki_valuation/stock.html",
-    "key": "stage_before",
-    "has_writer": true,
-    "status": "この段階の書き手あり",
-    "sources": [
-     "docs/value-monitor/tanuki_valuation/data/.watcher_state.json",
-     "docs/value-monitor/tanuki_valuation/data/hypecore_history/{T}.json",
-     "docs/value-monitor/tanuki_valuation/data/tickers.json",
-     "docs/value-monitor/tanuki_valuation/data/{T}/history.json",
-     "docs/value-monitor/tanuki_valuation/data/{T}/history/{filename_safe}.json",
-     "docs/value-monitor/tanuki_valuation/data/{T}/latest.json",
-     "docs/value-monitor/tanuki_valuation/data/{T}/score_history.json"
-    ],
-    "label": "成長の上限: CAGR_max  → （段  → 、）` : ''}",
-    "lines": [
-     1794
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -14804,10 +14879,10 @@
     ],
     "label": "",
     "lines": [
-     1088,
-     1110,
-     1110,
-     2775
+     1104,
+     1127,
+     1127,
+     2796
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -14826,7 +14901,7 @@
     ],
     "label": "",
     "lines": [
-     1135
+     1153
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -14845,7 +14920,7 @@
     ],
     "label": "",
     "lines": [
-     2050
+     2071
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -14864,8 +14939,8 @@
     ],
     "label": "（TANUKIの成長率 % − 売上予想の伸び〈次の会計年度〉%。参考表示で、理",
     "lines": [
-     1096,
-     1120
+     1113,
+     1137
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -14885,10 +14960,10 @@
     ],
     "label": "判定不能",
     "lines": [
-     1052,
-     1052,
-     1080,
-     1080
+     1068,
+     1068,
+     1096,
+     1096
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -14907,7 +14982,7 @@
     ],
     "label": "",
     "lines": [
-     891
+     907
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -14927,7 +15002,7 @@
     "label": "= 0 ? '+' : '') + pivTrend.toFixed(3) + ",
     "lines": [
      698,
-     2883
+     2904
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -14946,19 +15021,19 @@
     ],
     "label": "",
     "lines": [
-     2660,
-     2674,
-     2684,
-     2702,
-     2709,
-     2715,
-     2719,
-     2732,
-     2735,
+     2681,
+     2695,
+     2705,
+     2723,
+     2730,
      2736,
      2740,
-     2743,
-     2748
+     2753,
+     2756,
+     2757,
+     2761,
+     2764,
+     2769
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -14977,8 +15052,8 @@
     ],
     "label": "",
     "lines": [
-     2760,
-     2769
+     2781,
+     2790
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -14992,7 +15067,7 @@
     ],
     "label": "(' + count + '銘柄)",
     "lines": [
-     2855
+     2876
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -15011,7 +15086,7 @@
     ],
     "label": "",
     "lines": [
-     1638
+     1657
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -15030,8 +15105,8 @@
     ],
     "label": "",
     "lines": [
-     826,
-     2420
+     842,
+     2441
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -15050,7 +15125,7 @@
     ],
     "label": "",
     "lines": [
-     853
+     869
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -15069,9 +15144,9 @@
     ],
     "label": "",
     "lines": [
-     852,
-     853,
-     854
+     868,
+     869,
+     870
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -15091,8 +15166,8 @@
     ],
     "label": "",
     "lines": [
-     2674,
-     2708
+     2695,
+     2729
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -15111,9 +15186,9 @@
     ],
     "label": "判定不能",
     "lines": [
-     1050,
-     1080,
-     1080
+     1066,
+     1096,
+     1096
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -15132,7 +15207,7 @@
     ],
     "label": "0 ? '+' : ''}%・改定 上方件／下方件。見通しの悪化の確認で、予測で",
     "lines": [
-     1105
+     1122
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -15151,8 +15226,8 @@
     ],
     "label": "",
     "lines": [
-     797,
-     797
+     813,
+     813
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -15171,43 +15246,44 @@
     ],
     "label": "成長率は設定（config/segment_config.json）の手書きの値",
     "lines": [
-     1115,
-     1118,
-     1118,
-     1118,
-     1119,
-     1119,
-     1120,
-     1120,
-     1120,
-     1120,
-     1120,
-     1120,
-     1120,
-     1120,
-     1124,
-     1124,
-     1124,
-     1124,
-     1125,
-     1125,
-     1125,
-     1125,
-     1125,
-     1125,
-     1126,
-     1126,
-     1126,
-     1126,
-     1126,
-     1128,
-     1128,
-     1128,
-     1128,
-     1558,
-     1558,
-     1559,
-     1559
+     1132,
+     1135,
+     1135,
+     1135,
+     1136,
+     1136,
+     1137,
+     1137,
+     1137,
+     1137,
+     1137,
+     1137,
+     1137,
+     1137,
+     1138,
+     1142,
+     1142,
+     1142,
+     1142,
+     1143,
+     1143,
+     1143,
+     1143,
+     1143,
+     1143,
+     1144,
+     1144,
+     1144,
+     1144,
+     1144,
+     1146,
+     1146,
+     1146,
+     1146,
+     1577,
+     1577,
+     1578,
+     1578
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -15228,8 +15304,8 @@
     "label": "",
     "lines": [
      575,
-     796,
-     2777
+     812,
+     2798
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -15248,10 +15324,10 @@
     ],
     "label": "0 ? '+' : '') + d.upside_context.upside_",
     "lines": [
-     794,
-     1118,
-     1118,
-     1118
+     810,
+     1135,
+     1135,
+     1135
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -15270,7 +15346,26 @@
     ],
     "label": "",
     "lines": [
-     793
+     809
+    ],
+    "decision": "残す（2026-10-20）"
+   },
+   {
+    "page": "docs/value-monitor/tanuki_valuation/stock.html",
+    "key": "url",
+    "has_writer": true,
+    "status": "この段階の書き手あり",
+    "sources": [
+     "docs/value-monitor/tanuki_valuation/data/hypecore_history/{T}.json",
+     "docs/value-monitor/tanuki_valuation/data/tickers.json",
+     "docs/value-monitor/tanuki_valuation/data/{T}/history.json",
+     "docs/value-monitor/tanuki_valuation/data/{T}/history/{filename_safe}.json",
+     "docs/value-monitor/tanuki_valuation/data/{T}/latest.json",
+     "docs/value-monitor/tanuki_valuation/data/{T}/score_history.json"
+    ],
+    "label": "",
+    "lines": [
+     757
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -15289,12 +15384,12 @@
     ],
     "label": "Koichi式 v6.2",
     "lines": [
-     802,
-     1923,
-     1962,
-     2253,
-     2253,
-     2418
+     818,
+     1944,
+     1983,
+     2274,
+     2274,
+     2439
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -15313,8 +15408,8 @@
     ],
     "label": "Koichi式 v6.2",
     "lines": [
-     802,
-     2418
+     818,
+     2439
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -15352,9 +15447,9 @@
     ],
     "label": "SECの申告の値に注意が要る期があります（直近3年）",
     "lines": [
-     1148,
-     1148,
-     1151
+     1166,
+     1166,
+     1169
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -15373,7 +15468,7 @@
     ],
     "label": "",
     "lines": [
-     879
+     895
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -15392,14 +15487,15 @@
     ],
     "label": "② 利益（FCF）の水準が今の ${d.upside_context.fcf_m",
     "lines": [
-     970,
-     1125,
-     1125,
-     1126,
-     1126,
-     1126,
-     2324,
-     2775
+     986,
+     1143,
+     1143,
+     1144,
+     1144,
+     1144,
+     1811,
+     2345,
+     2796
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -15418,8 +15514,8 @@
     ],
     "label": "",
     "lines": [
-     2261,
-     2291
+     2282,
+     2312
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -15438,12 +15534,12 @@
     ],
     "label": "Rm基準（βなし %）",
     "lines": [
-     969,
-     1186,
-     2016,
-     2316,
-     2319,
-     2324
+     985,
+     1204,
+     2037,
+     2337,
+     2340,
+     2345
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -15462,7 +15558,7 @@
     ],
     "label": "",
     "lines": [
-     976
+     992
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -15481,8 +15577,8 @@
     ],
     "label": "",
     "lines": [
-     876,
-     2264
+     892,
+     2285
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -15501,8 +15597,8 @@
     ],
     "label": "セグメント別売上構成（推定）",
     "lines": [
-     1422,
-     1443
+     1441,
+     1462
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -15521,9 +15617,9 @@
     ],
     "label": "",
     "lines": [
-     2211,
-     2221,
-     2221
+     2232,
+     2242,
+     2242
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -15538,9 +15634,9 @@
     ],
     "label": "年 @",
     "lines": [
-     890,
-     1941,
-     1947
+     906,
+     1962,
+     1968
     ],
     "decision": "残す（2026-10-20）"
    },
@@ -15559,11 +15655,11 @@
     ],
     "label": "③ コンセンサスの成長が ${d.upside_context.years_ne",
     "lines": [
-     1126,
-     1126,
-     1126,
-     1126,
-     1126
+     1144,
+     1144,
+     1144,
+     1144,
+     1144
     ],
     "decision": "残す（2026-10-20）"
    }
@@ -15700,18 +15796,6 @@
     "note": "残す（確認用）: 検証のテスト（tests/）がこのキーの値を検査する。人が読むのではなく、テストが読む"
    },
    {
-    "key": "method_change_applied",
-    "sources": [
-     "docs/value-monitor/tanuki_valuation/data/hypecore_history/{T}.json",
-     "docs/value-monitor/tanuki_valuation/data/{T}/history.json",
-     "docs/value-monitor/tanuki_valuation/data/{T}/history/{filename_safe}.json",
-     "docs/value-monitor/tanuki_valuation/data/{T}/latest.json",
-     "docs/value-monitor/tanuki_valuation/data/{T}/score_history.json"
-    ],
-    "parents": [],
-    "note": "残す（動的な読み）: 計算方法の変更の『前回読んだ ID』の記録。次の実行が common/method_change.py で前回の出力から定数のキー名で読んで印を付ける（一覧の読みの形では拾えない）"
-   },
-   {
     "key": "method_change_prev_missing",
     "sources": [
      "docs/value-monitor/tanuki_valuation/data/{T}/history/{filename_safe}.json"
@@ -15768,7 +15852,7 @@
     "note": "残す（確認用）: 検証のテスト（tests/）がこのキーの値を検査する。人が読むのではなく、テストが読む"
    }
   ],
-  "written_key_count": 505,
+  "written_key_count": 501,
   "stale_keys": [
    {
     "key": "adj_net_income",
@@ -15819,9 +15903,22 @@
     ]
    },
    {
+    "key": "base",
+    "sources": [
+     "docs/value-monitor/tanuki_valuation/data/.watcher_state.json"
+    ]
+   },
+   {
     "key": "base_cagr",
     "sources": [
      "docs/value-monitor/tanuki_valuation/data/{T}/history/{filename_safe}.json"
+    ]
+   },
+   {
+    "key": "cagr_max",
+    "sources": [
+     "docs/value-monitor/tanuki_valuation/data/.watcher_state.json",
+     "docs/value-monitor/tanuki_valuation/data/{T}/latest.json"
     ]
    },
    {
@@ -15909,9 +16006,10 @@
     ]
    },
    {
-    "key": "filing_date",
+    "key": "fcf_swing",
     "sources": [
-     "docs/value-monitor/tanuki_valuation/data/{T}/history/{filename_safe}.json"
+     "docs/value-monitor/tanuki_valuation/data/.watcher_state.json",
+     "docs/value-monitor/tanuki_valuation/data/{T}/latest.json"
     ]
    },
    {
@@ -15999,6 +16097,20 @@
     "key": "max",
     "sources": [
      "docs/value-monitor/tanuki_valuation/data/{T}/history/{filename_safe}.json"
+    ]
+   },
+   {
+    "key": "method_after",
+    "sources": [
+     "docs/value-monitor/tanuki_valuation/data/.watcher_state.json",
+     "docs/value-monitor/tanuki_valuation/data/{T}/latest.json"
+    ]
+   },
+   {
+    "key": "method_before",
+    "sources": [
+     "docs/value-monitor/tanuki_valuation/data/.watcher_state.json",
+     "docs/value-monitor/tanuki_valuation/data/{T}/latest.json"
     ]
    },
    {
@@ -16101,6 +16213,20 @@
     "key": "software_system_reclassification",
     "sources": [
      "docs/value-monitor/tanuki_valuation/data/{T}/history/{filename_safe}.json"
+    ]
+   },
+   {
+    "key": "stage_after",
+    "sources": [
+     "docs/value-monitor/tanuki_valuation/data/.watcher_state.json",
+     "docs/value-monitor/tanuki_valuation/data/{T}/latest.json"
+    ]
+   },
+   {
+    "key": "stage_before",
+    "sources": [
+     "docs/value-monitor/tanuki_valuation/data/.watcher_state.json",
+     "docs/value-monitor/tanuki_valuation/data/{T}/latest.json"
     ]
    },
    {
@@ -16479,6 +16605,13 @@
       "status": "この段階の書き手あり",
       "lines": [
        501
+      ]
+     },
+     {
+      "key": "g",
+      "status": "この段階の書き手あり",
+      "lines": [
+       363
       ]
      },
      {
@@ -17840,429 +17973,429 @@
       "key": "action",
       "status": "この段階の書き手あり",
       "lines": [
-       851
+       867
       ]
      },
      {
       "key": "adj_net_income",
       "status": "書き手なし",
       "lines": [
-       837
+       853
       ]
      },
      {
       "key": "ai_concerns",
       "status": "この段階の書き手あり",
       "lines": [
-       880
+       896
       ]
      },
      {
       "key": "alpha",
       "status": "この段階の書き手あり",
       "lines": [
-       803
+       819
       ]
      },
      {
       "key": "alpha_uncapped",
       "status": "この段階の書き手あり",
       "lines": [
-       805
+       821
       ]
      },
      {
       "key": "alpha_was_capped",
       "status": "この段階の書き手あり",
       "lines": [
-       804
+       820
       ]
      },
      {
       "key": "analyst_count",
       "status": "この段階の書き手あり",
       "lines": [
-       1017,
-       1096,
-       1096
+       1033,
+       1113,
+       1113
       ]
      },
      {
       "key": "analyst_rec_key",
       "status": "この段階の書き手あり",
       "lines": [
-       1018
+       1034
       ]
      },
      {
       "key": "analyst_revenue_growth",
       "status": "この段階の書き手あり",
       "lines": [
-       1096,
-       1120
+       1113,
+       1137
       ]
      },
      {
       "key": "analyst_target_high",
       "status": "この段階の書き手あり",
       "lines": [
-       1016
+       1032
       ]
      },
      {
       "key": "analyst_target_low",
       "status": "この段階の書き手あり",
       "lines": [
-       1015
+       1031
       ]
      },
      {
       "key": "analyst_target_mean",
       "status": "この段階の書き手あり",
       "lines": [
-       1014
+       1030
       ]
      },
      {
       "key": "analyst_target_median",
       "status": "この段階の書き手あり",
       "lines": [
-       1013
+       1029
       ]
      },
      {
       "key": "analyst_vs_iv",
       "status": "この段階の書き手あり",
       "lines": [
-       1019
+       1035
       ]
      },
      {
       "key": "applied",
       "status": "この段階の書き手あり",
       "lines": [
-       834,
-       862,
-       929,
-       937
+       850,
+       878,
+       945,
+       953
       ]
      },
      {
       "key": "available",
       "status": "この段階の書き手あり",
       "lines": [
-       871
+       887
       ]
      },
      {
       "key": "base",
       "status": "この段階の書き手あり",
       "lines": [
-       872,
-       1337,
-       1337,
-       1552
+       888,
+       1356,
+       1356,
+       1571
       ]
      },
      {
       "key": "base_fcf",
       "status": "この段階の書き手あり",
       "lines": [
-       818
+       834
       ]
      },
      {
       "key": "base_wacc",
       "status": "この段階の書き手あり",
       "lines": [
-       1212
+       1230
       ]
      },
      {
       "key": "base_years",
       "status": "この段階の書き手あり",
       "lines": [
-       1212
+       1230
       ]
      },
      {
       "key": "basis_mix",
       "status": "この段階の書き手あり",
       "lines": [
-       1139,
-       1139,
-       1142
+       1157,
+       1157,
+       1160
       ]
      },
      {
       "key": "bear",
       "status": "この段階の書き手あり",
       "lines": [
-       873,
-       1338,
-       1338
+       889,
+       1357,
+       1357
       ]
      },
      {
       "key": "beta",
       "status": "この段階の書き手あり",
       "lines": [
-       971
+       987
       ]
      },
      {
       "key": "bs_adjustment",
       "status": "この段階の書き手あり",
       "lines": [
-       859
+       875
       ]
      },
      {
       "key": "bull",
       "status": "この段階の書き手あり",
       "lines": [
-       874,
-       1336,
-       1336
+       890,
+       1355,
+       1355
       ]
      },
      {
       "key": "calculation_date",
       "status": "この段階の書き手あり",
       "lines": [
-       798
+       814
       ]
      },
      {
       "key": "capex_note",
       "status": "この段階の書き手あり",
       "lines": [
-       1144,
-       1146
+       1162,
+       1164
       ]
      },
      {
       "key": "cash",
       "status": "この段階の書き手あり",
       "lines": [
-       863
+       879
       ]
      },
      {
       "key": "cash_and_equivalents",
       "status": "この段階の書き手あり",
       "lines": [
-       1638
+       1657
       ]
      },
      {
       "key": "clipped",
       "status": "この段階の書き手あり",
       "lines": [
-       1445
+       1464
       ]
      },
      {
       "key": "components",
       "status": "この段階の書き手あり",
       "lines": [
-       795,
-       805,
-       810,
        811,
-       817,
-       818,
-       819,
-       820,
-       888,
-       890,
-       891,
-       892,
-       893,
-       894,
-       895,
-       900,
-       900,
-       966,
-       967,
-       993,
-       994,
-       996,
-       997,
-       998,
-       999,
-       1008,
+       821,
+       826,
+       827,
+       833,
+       834,
+       835,
+       836,
+       904,
+       906,
+       907,
+       908,
+       909,
+       910,
+       911,
+       916,
+       916,
+       982,
+       983,
        1009,
        1010,
+       1012,
        1013,
        1014,
        1015,
-       1016,
-       1017,
-       1018,
-       1019,
+       1024,
+       1025,
+       1026,
        1029,
        1030,
        1031,
        1032,
-       1417,
-       1652,
-       1652,
-       1652,
-       1652,
-       1653
+       1033,
+       1034,
+       1035,
+       1045,
+       1046,
+       1047,
+       1048,
+       1436,
+       1671,
+       1671,
+       1671,
+       1671,
+       1672
       ]
      },
      {
       "key": "consensus_growth",
       "status": "この段階の書き手あり",
       "lines": [
-       1125,
-       1125,
-       1128
+       1143,
+       1143,
+       1146
       ]
      },
      {
       "key": "consensus_growth_clamped",
       "status": "この段階の書き手あり",
       "lines": [
-       1128
+       1146
       ]
      },
      {
       "key": "consensus_growth_raw",
       "status": "この段階の書き手あり",
       "lines": [
-       1128,
-       1128
+       1146,
+       1146
       ]
      },
      {
       "key": "conversion_rate",
       "status": "書き手なし",
       "lines": [
-       838,
-       938
+       854,
+       954
       ]
      },
      {
       "key": "count",
       "status": "この段階の書き手あり",
       "lines": [
-       827
+       843
       ]
      },
      {
       "key": "current_price",
       "status": "この段階の書き手あり",
       "lines": [
-       795
+       811
       ]
      },
      {
       "key": "cv",
       "status": "この段階の書き手あり",
       "lines": [
-       822
+       838
       ]
      },
      {
       "key": "dcf_components",
       "status": "この段階の書き手あり",
       "lines": [
-       802,
-       809
+       818,
+       825
       ]
      },
      {
       "key": "dcf_type",
       "status": "この段階の書き手あり",
       "lines": [
-       808
+       824
       ]
      },
      {
       "key": "detected",
       "status": "この段階の書き手あり",
       "lines": [
-       848
+       864
       ]
      },
      {
       "key": "diluted_shares",
       "status": "この段階の書き手あり",
       "lines": [
-       893,
-       999
+       909,
+       1015
       ]
      },
      {
       "key": "dilution_3yr_annual_pct",
       "status": "この段階の書き手あり",
       "lines": [
-       1618
+       1637
       ]
      },
      {
       "key": "dilution_comment",
       "status": "この段階の書き手あり",
       "lines": [
-       1621
+       1640
       ]
      },
      {
       "key": "dilution_severity",
       "status": "この段階の書き手あり",
       "lines": [
-       1620
+       1639
       ]
      },
      {
       "key": "dilution_window",
       "status": "この段階の書き手あり",
       "lines": [
-       1650,
-       1650,
-       1650
+       1669,
+       1669,
+       1669
       ]
      },
      {
       "key": "divergence_ratio",
       "status": "書き手なし",
       "lines": [
-       839,
-       930
+       855,
+       946
       ]
      },
      {
       "key": "divergence_warning",
       "status": "書き手なし",
       "lines": [
-       840
+       856
       ]
      },
      {
       "key": "down_30d",
       "status": "この段階の書き手あり",
       "lines": [
-       1105
+       1122
       ]
      },
      {
       "key": "dupont",
       "status": "この段階の書き手あり",
       "lines": [
-       1666
+       1685
       ]
      },
      {
       "key": "earnings_pending",
       "status": "この段階の書き手あり",
       "lines": [
-       1088,
-       1088,
-       1090,
-       1091
+       1104,
+       1104,
+       1106,
+       1107
       ]
      },
      {
@@ -18273,135 +18406,135 @@
        346,
        358,
        361,
-       1151
+       1169
       ]
      },
      {
       "key": "eps_change_pct",
       "status": "この段階の書き手あり",
       "lines": [
-       1105,
-       1105
+       1122,
+       1122
       ]
      },
      {
       "key": "eps_revision_mark",
       "status": "この段階の書き手あり",
       "lines": [
-       1101,
-       1101,
-       1102,
-       1104,
-       1105,
-       1105,
-       1105,
-       1105
+       1118,
+       1118,
+       1119,
+       1121,
+       1122,
+       1122,
+       1122,
+       1122
       ]
      },
      {
       "key": "estimated_fcf",
       "status": "この段階の書き手あり",
       "lines": [
-       836
+       852
       ]
      },
      {
       "key": "estimated_revenue",
       "status": "この段階の書き手あり",
       "lines": [
-       1423
+       1442
       ]
      },
      {
       "key": "excluded",
       "status": "この段階の書き手あり",
       "lines": [
-       1671
+       1690
       ]
      },
      {
       "key": "expected_return_pct",
       "status": "この段階の書き手あり",
       "lines": [
-       1377
+       1396
       ]
      },
      {
       "key": "fcf_2yr_avg",
       "status": "この段階の書き手あり",
       "lines": [
-       820,
-       820
+       836,
+       836
       ]
      },
      {
       "key": "fcf_5yr_avg",
       "status": "この段階の書き手あり",
       "lines": [
-       819,
-       819
+       835,
+       835
       ]
      },
      {
       "key": "fcf_base",
       "status": "この段階の書き手あり",
       "lines": [
-       816
+       832
       ]
      },
      {
       "key": "fcf_base_method",
       "status": "この段階の書き手あり",
       "lines": [
-       817
+       833
       ]
      },
      {
       "key": "fcf_base_used",
       "status": "この段階の書き手あり",
       "lines": [
-       818
+       834
       ]
      },
      {
       "key": "fcf_estimation",
       "status": "この段階の書き手あり",
       "lines": [
-       833,
-       1144,
-       1144,
-       1146
+       849,
+       1162,
+       1162,
+       1164
       ]
      },
      {
       "key": "fcf_multiple",
       "status": "この段階の書き手あり",
       "lines": [
-       1125,
-       1125,
-       1125,
-       1125
+       1143,
+       1143,
+       1143,
+       1143
       ]
      },
      {
       "key": "fcf_outlier",
       "status": "この段階の書き手あり",
       "lines": [
-       830
+       846
       ]
      },
      {
       "key": "fcf_value",
       "status": "この段階の書き手あり",
       "lines": [
-       856
+       872
       ]
      },
      {
       "key": "field",
       "status": "この段階の書き手あり",
       "lines": [
-       1151
+       1169
       ]
      },
      {
@@ -18409,240 +18542,241 @@
       "status": "この段階の書き手あり",
       "lines": [
        340,
-       1132
+       1150
       ]
      },
      {
       "key": "financial",
       "status": "この段階の書き手あり",
       "lines": [
-       900,
-       900
+       916,
+       916
       ]
      },
      {
       "key": "financial_health",
       "status": "この段階の書き手あり",
       "lines": [
-       1614
+       1633
       ]
      },
      {
       "key": "fiscal_year",
       "status": "この段階の書き手あり",
       "lines": [
-       855,
-       867
+       871,
+       883
       ]
      },
      {
       "key": "formula",
       "status": "この段階の書き手あり",
       "lines": [
-       799,
-       1070,
-       1070
+       815,
+       1086,
+       1086
       ]
      },
      {
       "key": "found",
       "status": "この段階の書き手あり",
       "lines": [
-       852
+       868
       ]
      },
      {
       "key": "future_value",
       "status": "この段階の書き手あり",
       "lines": [
-       1380,
-       1393
+       1399,
+       1412
       ]
      },
      {
       "key": "future_values",
       "status": "この段階の書き手あり",
       "lines": [
-       988
+       1004
       ]
      },
      {
       "key": "gap_analyst_pt",
       "status": "この段階の書き手あり",
       "lines": [
-       1120,
-       1120,
-       1120
+       1137,
+       1137,
+       1137,
+       1138
       ]
      },
      {
       "key": "gap_tanuki_pt",
       "status": "この段階の書き手あり",
       "lines": [
-       1120,
-       1120
+       1137,
+       1137
       ]
      },
      {
       "key": "growth",
       "status": "この段階の書き手あり",
       "lines": [
-       1425,
-       1443,
-       1563,
-       1563
+       1444,
+       1462,
+       1582,
+       1582
       ]
      },
      {
       "key": "growth_gap_pt",
       "status": "この段階の書き手あり",
       "lines": [
-       1093,
-       1095,
-       1095
+       1110,
+       1112,
+       1112
       ]
      },
      {
       "key": "growth_options",
       "status": "この段階の書き手あり",
       "lines": [
-       825
+       841
       ]
      },
      {
       "key": "growth_rate",
       "status": "この段階の書き手あり",
       "lines": [
-       1336,
-       1337,
-       1338,
-       1473,
-       1480,
-       1487
+       1355,
+       1356,
+       1357,
+       1492,
+       1499,
+       1506
       ]
      },
      {
       "key": "growth_sanity",
       "status": "この段階の書き手あり",
       "lines": [
-       990
+       1006
       ]
      },
      {
       "key": "growth_scenarios",
       "status": "この段階の書き手あり",
       "lines": [
-       980
+       996
       ]
      },
      {
       "key": "growth_years",
       "status": "この段階の書き手あり",
       "lines": [
-       977
+       993
       ]
      },
      {
       "key": "guidance_gap",
       "status": "この段階の書き手あり",
       "lines": [
-       1093,
-       1093,
-       1095,
-       1095,
-       1096,
-       1096,
-       1096,
-       1096,
-       1096,
-       1096,
-       1096,
-       1096,
-       1099
+       1110,
+       1110,
+       1112,
+       1112,
+       1113,
+       1113,
+       1113,
+       1113,
+       1113,
+       1113,
+       1113,
+       1113,
+       1116
       ]
      },
      {
       "key": "handset_growth_age",
       "status": "この段階の書き手あり",
       "lines": [
-       1110,
-       1110,
-       1110,
-       1112
+       1127,
+       1127,
+       1127,
+       1129
       ]
      },
      {
       "key": "high_growth_rate_used",
       "status": "この段階の書き手あり",
       "lines": [
-       888
+       904
       ]
      },
      {
       "key": "high_growth_years",
       "status": "この段階の書き手あり",
       "lines": [
-       890
+       906
       ]
      },
      {
       "key": "industry",
       "status": "この段階の書き手あり",
       "lines": [
-       895
+       911
       ]
      },
      {
       "key": "insider_buy_count",
       "status": "この段階の書き手あり",
       "lines": [
-       1029
+       1045
       ]
      },
      {
       "key": "insider_latest_date",
       "status": "この段階の書き手あり",
       "lines": [
-       1032
+       1048
       ]
      },
      {
       "key": "insider_net_direction",
       "status": "この段階の書き手あり",
       "lines": [
-       1031
+       1047
       ]
      },
      {
       "key": "insider_sell_count",
       "status": "この段階の書き手あり",
       "lines": [
-       1030
+       1046
       ]
      },
      {
       "key": "intrinsic_value_beta",
       "status": "この段階の書き手あり",
       "lines": [
-       791
+       807
       ]
      },
      {
       "key": "intrinsic_value_per_share",
       "status": "この段階の書き手あり",
       "lines": [
-       788,
-       1336,
-       1337,
-       1338,
-       1552
+       804,
+       1355,
+       1356,
+       1357,
+       1571
       ]
      },
      {
       "key": "intrinsic_value_rf",
       "status": "この段階の書き手あり",
       "lines": [
-       792
+       808
       ]
      },
      {
@@ -18656,49 +18790,49 @@
       "key": "items",
       "status": "この段階の書き手あり",
       "lines": [
-       854
+       870
       ]
      },
      {
       "key": "kind",
       "status": "この段階の書き手あり",
       "lines": [
-       1151
+       1169
       ]
      },
      {
       "key": "label",
       "status": "この段階の書き手あり",
       "lines": [
-       1080,
-       1090,
-       1112,
-       1365
+       1096,
+       1106,
+       1129,
+       1384
       ]
      },
      {
       "key": "latest_period_missing",
       "status": "この段階の書き手あり",
       "lines": [
-       1132,
-       1132,
-       1134,
-       1135
+       1150,
+       1150,
+       1152,
+       1153
       ]
      },
      {
       "key": "latest_revenue",
       "status": "この段階の書き手あり",
       "lines": [
-       997,
-       1417
+       1013,
+       1436
       ]
      },
      {
       "key": "layer3_period_end",
       "status": "この段階の書き手あり",
       "lines": [
-       1091
+       1107
       ]
      },
      {
@@ -18706,738 +18840,739 @@
       "status": "ほかの書き手あり",
       "lines": [
        356,
-       764,
-       1132,
-       1148,
-       1347,
-       1416
+       780,
+       1150,
+       1166,
+       1366,
+       1435
       ]
      },
      {
       "key": "long_term_debt",
       "status": "この段階の書き手あり",
       "lines": [
-       865
+       881
       ]
      },
      {
       "key": "ma_addback_detected_but_not_applied",
       "status": "書き手なし",
       "lines": [
-       847
+       863
       ]
      },
      {
       "key": "ma_addback_excluded",
       "status": "書き手なし",
       "lines": [
-       846
+       862
       ]
      },
      {
       "key": "marked",
       "status": "この段階の書き手あり",
       "lines": [
-       1102,
-       1104
+       1119,
+       1121
       ]
      },
      {
       "key": "market_cap_sec",
       "status": "この段階の書き手あり",
       "lines": [
-       1008
+       1024
       ]
      },
      {
       "key": "market_cap_source",
       "status": "この段階の書き手あり",
       "lines": [
-       1009
+       1025
       ]
      },
      {
       "key": "market_return",
       "status": "この段階の書き手あり",
       "lines": [
-       973,
-       1186
+       989,
+       1204
       ]
      },
      {
       "key": "match",
       "status": "この段階の書き手あり",
       "lines": [
-       1070,
-       1070
+       1086,
+       1086
       ]
      },
      {
       "key": "matrix",
       "status": "この段階の書き手あり",
       "lines": [
-       978
+       994
       ]
      },
      {
       "key": "maturity_profile",
       "status": "この段階の書き手あり",
       "lines": [
-       886,
-       890
+       902,
+       906
       ]
      },
      {
       "key": "method",
       "status": "この段階の書き手あり",
       "lines": [
-       817
+       833
       ]
      },
      {
       "key": "mixed",
       "status": "この段階の書き手あり",
       "lines": [
-       1139
+       1157
       ]
      },
      {
       "key": "model",
       "status": "この段階の書き手あり",
       "lines": [
-       882
+       898
       ]
      },
      {
       "key": "name",
       "status": "この段階の書き手あり",
       "lines": [
-       1429
+       1448
       ]
      },
      {
       "key": "net_cash",
       "status": "この段階の書き手あり",
       "lines": [
-       860
+       876
       ]
      },
      {
       "key": "net_cash_per_share",
       "status": "この段階の書き手あり",
       "lines": [
-       861
+       877
       ]
      },
      {
       "key": "net_debt",
       "status": "この段階の書き手あり",
       "lines": [
-       1616
+       1635
       ]
      },
      {
       "key": "next_earnings_date",
       "status": "この段階の書き手あり",
       "lines": [
-       1070,
-       1070,
-       1619
+       1086,
+       1086,
+       1638
       ]
      },
      {
       "key": "note",
       "status": "この段階の書き手あり",
       "lines": [
-       841,
-       850,
-       875,
-       1134,
-       1142
+       857,
+       866,
+       891,
+       1152,
+       1160
       ]
      },
      {
       "key": "outstanding_gap_pct",
       "status": "この段階の書き手あり",
       "lines": [
-       1652,
-       1652,
-       1652,
-       1652
+       1671,
+       1671,
+       1671,
+       1671
       ]
      },
      {
       "key": "overall",
       "status": "この段階の書き手あり",
       "lines": [
-       881
+       897
       ]
      },
      {
       "key": "per_adjusted_ttm",
       "status": "この段階の書き手あり",
       "lines": [
-       994
+       1010
       ]
      },
      {
       "key": "per_gaap_ttm_sec",
       "status": "この段階の書き手あり",
       "lines": [
-       993
+       1009
       ]
      },
      {
       "key": "phase1",
       "status": "この段階の書き手あり",
       "lines": [
-       890
+       906
       ]
      },
      {
       "key": "positive",
       "status": "この段階の書き手あり",
       "lines": [
-       797
+       813
       ]
      },
      {
       "key": "primary",
       "status": "この段階の書き手あり",
       "lines": [
-       981,
-       982
+       997,
+       998
       ]
      },
      {
       "key": "ps_ttm_sec",
       "status": "この段階の書き手あり",
       "lines": [
-       1010
+       1026
       ]
      },
      {
       "key": "pv_high",
       "status": "この段階の書き手あり",
       "lines": [
-       810
+       826
       ]
      },
      {
       "key": "pv_phase1",
       "status": "この段階の書き手あり",
       "lines": [
-       812
+       828
       ]
      },
      {
       "key": "pv_phase2",
       "status": "この段階の書き手あり",
       "lines": [
-       813
+       829
       ]
      },
      {
       "key": "pv_terminal",
       "status": "この段階の書き手あり",
       "lines": [
-       811
+       827
       ]
      },
      {
       "key": "rate",
       "status": "この段階の書き手あり",
       "lines": [
-       982,
-       1361,
-       1366,
-       1563,
-       1563
+       998,
+       1380,
+       1385,
+       1582,
+       1582
       ]
      },
      {
       "key": "rate_is_sector_default",
       "status": "書き手なし",
       "lines": [
-       937
+       953
       ]
      },
      {
       "key": "ratio",
       "status": "この段階の書き手あり",
       "lines": [
-       821,
-       822
+       837,
+       838
       ]
      },
      {
       "key": "raw_fcf",
       "status": "この段階の書き手あり",
       "lines": [
-       835
+       851
       ]
      },
      {
       "key": "raw_weighted_growth",
       "status": "この段階の書き手あり",
       "lines": [
-       1441,
-       1442
+       1460,
+       1461
       ]
      },
      {
       "key": "reason",
       "status": "この段階の書き手あり",
       "lines": [
-       1099,
-       1120,
-       1124,
-       1125,
-       1126,
-       1559,
-       1680,
-       1680
+       1116,
+       1137,
+       1142,
+       1143,
+       1144,
+       1578,
+       1699,
+       1699
       ]
      },
      {
       "key": "recommended_g",
       "status": "この段階の書き手あり",
       "lines": [
-       1444
+       1463
       ]
      },
      {
       "key": "return_metrics",
       "status": "この段階の書き手あり",
       "lines": [
-       989
+       1005
       ]
      },
      {
       "key": "revenue_ttm",
       "status": "この段階の書き手あり",
       "lines": [
-       996
+       1012
       ]
      },
      {
       "key": "revenue_ttm_end",
       "status": "この段階の書き手あり",
       "lines": [
-       998
+       1014
       ]
      },
      {
       "key": "reverse_g",
       "status": "この段階の書き手あり",
       "lines": [
-       1119,
-       1119,
-       1124,
-       1124,
-       1124,
-       1558
+       1136,
+       1136,
+       1142,
+       1142,
+       1142,
+       1577
       ]
      },
      {
       "key": "revisions_down_30d",
       "status": "この段階の書き手あり",
       "lines": [
-       1096,
-       1096
+       1113,
+       1113
       ]
      },
      {
       "key": "revisions_up_30d",
       "status": "この段階の書き手あり",
       "lines": [
-       1096,
-       1096
+       1113,
+       1113
       ]
      },
      {
       "key": "rice",
       "status": "この段階の書き手あり",
       "lines": [
-       870,
-       1474,
-       1474,
-       1474,
-       1481,
-       1481,
-       1481,
-       1488,
-       1488,
-       1488,
-       1497
+       886,
+       1493,
+       1493,
+       1493,
+       1500,
+       1500,
+       1500,
+       1507,
+       1507,
+       1507,
+       1516
       ]
      },
      {
       "key": "rice_adj",
       "status": "この段階の書き手あり",
       "lines": [
-       1475,
-       1475,
-       1475,
-       1482,
-       1482,
-       1482,
-       1489,
-       1489,
-       1489
+       1494,
+       1494,
+       1494,
+       1501,
+       1501,
+       1501,
+       1508,
+       1508,
+       1508
       ]
      },
      {
       "key": "rice_na_reason",
       "status": "この段階の書き手あり",
       "lines": [
-       1474,
-       1474,
-       1481,
-       1481,
-       1488,
-       1488
+       1493,
+       1493,
+       1500,
+       1500,
+       1507,
+       1507
       ]
      },
      {
       "key": "rice_per_ratio",
       "status": "この段階の書き手あり",
       "lines": [
-       1476,
-       1476,
-       1483,
-       1483,
-       1490,
-       1490
+       1495,
+       1495,
+       1502,
+       1502,
+       1509,
+       1509
       ]
      },
      {
       "key": "risk_free_rate",
       "status": "この段階の書き手あり",
       "lines": [
-       972
+       988
       ]
      },
      {
       "key": "roe_used",
       "status": "この段階の書き手あり",
       "lines": [
-       892
+       908
       ]
      },
      {
       "key": "rpo",
       "status": "この段階の書き手あり",
       "lines": [
-       966
+       982
       ]
      },
      {
       "key": "rpo_pv",
       "status": "この段階の書き手あり",
       "lines": [
-       967
+       983
       ]
      },
      {
       "key": "rule",
       "status": "この段階の書き手あり",
       "lines": [
-       849,
-       1151,
-       1151
+       865,
+       1169,
+       1169
       ]
      },
      {
       "key": "sbc_ttm",
       "status": "この段階の書き手あり",
       "lines": [
-       1617
+       1636
       ]
      },
      {
       "key": "scenario_valuations",
       "status": "この段階の書き手あり",
       "lines": [
-       987,
-       1552
+       1003,
+       1571
       ]
      },
      {
       "key": "score_comment",
       "status": "この段階の書き手あり",
       "lines": [
-       1080,
-       1080
+       1096,
+       1096
       ]
      },
      {
       "key": "sector",
       "status": "この段階の書き手あり",
       "lines": [
-       894
+       910
       ]
      },
      {
       "key": "segment",
       "status": "この段階の書き手あり",
       "lines": [
-       985
+       1001
       ]
      },
      {
       "key": "segment_growth_quarter",
       "status": "この段階の書き手あり",
       "lines": [
-       1449,
-       1449
+       1468,
+       1468
       ]
      },
      {
       "key": "segment_growth_source",
       "status": "この段階の書き手あり",
       "lines": [
-       1440
+       1459
       ]
      },
      {
       "key": "segments",
       "status": "この段階の書き手あり",
       "lines": [
-       1415
+       1434
       ]
      },
      {
       "key": "sensitivity",
       "status": "この段階の書き手あり",
       "lines": [
-       975
+       991
       ]
      },
      {
       "key": "shares_note",
       "status": "この段階の書き手あり",
       "lines": [
-       1653
+       1672
       ]
      },
      {
       "key": "shares_yr_3ago",
       "status": "この段階の書き手あり",
       "lines": [
-       1650
+       1669
       ]
      },
      {
       "key": "shares_yr_now",
       "status": "この段階の書き手あり",
       "lines": [
-       1650
+       1669
       ]
      },
      {
       "key": "short_term_debt",
       "status": "この段階の書き手あり",
       "lines": [
-       866
+       882
       ]
      },
      {
       "key": "short_term_investments",
       "status": "この段階の書き手あり",
       "lines": [
-       864
+       880
       ]
      },
      {
       "key": "source",
       "status": "この段階の書き手あり",
       "lines": [
-       981
+       997
       ]
      },
      {
       "key": "split_suspect",
       "status": "この段階の書き手あり",
       "lines": [
-       1651,
-       1651
+       1670,
+       1670
       ]
      },
      {
       "key": "status",
       "status": "この段階の書き手あり",
       "lines": [
-       1088,
-       1110,
-       1110
+       1104,
+       1127,
+       1127
       ]
      },
      {
       "key": "substituted_by_annual",
       "status": "この段階の書き手あり",
       "lines": [
-       1135
+       1153
       ]
      },
      {
       "key": "tanuki_growth",
       "status": "この段階の書き手あり",
       "lines": [
-       1096,
-       1120
+       1113,
+       1137
       ]
      },
      {
       "key": "tanuki_score",
       "status": "この段階の書き手あり",
       "lines": [
-       1052,
-       1052,
-       1080,
-       1080
+       1068,
+       1068,
+       1096,
+       1096
       ]
      },
      {
       "key": "terminal_growth_used",
       "status": "この段階の書き手あり",
       "lines": [
-       891
+       907
       ]
      },
      {
       "key": "total_debt",
       "status": "この段階の書き手あり",
       "lines": [
-       1638
+       1657
       ]
      },
      {
       "key": "total_pv",
       "status": "この段階の書き手あり",
       "lines": [
-       826
+       842
       ]
      },
      {
       "key": "total_transient_amount",
       "status": "この段階の書き手あり",
       "lines": [
-       853
+       869
       ]
      },
      {
       "key": "transient_evidence",
       "status": "この段階の書き手あり",
       "lines": [
-       852,
-       853,
-       854
+       868,
+       869,
+       870
       ]
      },
      {
       "key": "undetermined_label",
       "status": "この段階の書き手あり",
       "lines": [
-       1050,
-       1080,
-       1080
+       1066,
+       1096,
+       1096
       ]
      },
      {
       "key": "up_30d",
       "status": "この段階の書き手あり",
       "lines": [
-       1105
+       1122
       ]
      },
      {
       "key": "upside_band",
       "status": "この段階の書き手あり",
       "lines": [
-       797,
-       797
+       813,
+       813
       ]
      },
      {
       "key": "upside_context",
       "status": "この段階の書き手あり",
       "lines": [
-       1115,
-       1118,
-       1118,
-       1118,
-       1119,
-       1119,
-       1120,
-       1120,
-       1120,
-       1120,
-       1120,
-       1120,
-       1120,
-       1120,
-       1124,
-       1124,
-       1124,
-       1124,
-       1125,
-       1125,
-       1125,
-       1125,
-       1125,
-       1125,
-       1126,
-       1126,
-       1126,
-       1126,
-       1126,
-       1128,
-       1128,
-       1128,
-       1128,
-       1558,
-       1558,
-       1559,
-       1559
+       1132,
+       1135,
+       1135,
+       1135,
+       1136,
+       1136,
+       1137,
+       1137,
+       1137,
+       1137,
+       1137,
+       1137,
+       1137,
+       1137,
+       1138,
+       1142,
+       1142,
+       1142,
+       1142,
+       1143,
+       1143,
+       1143,
+       1143,
+       1143,
+       1143,
+       1144,
+       1144,
+       1144,
+       1144,
+       1144,
+       1146,
+       1146,
+       1146,
+       1146,
+       1577,
+       1577,
+       1578,
+       1578
       ]
      },
      {
       "key": "upside_percent",
       "status": "この段階の書き手あり",
       "lines": [
-       796
+       812
       ]
      },
      {
       "key": "upside_percent_beta",
       "status": "この段階の書き手あり",
       "lines": [
-       794,
-       1118,
-       1118,
-       1118
+       810,
+       1135,
+       1135,
+       1135
       ]
      },
      {
       "key": "upside_percent_rf",
       "status": "この段階の書き手あり",
       "lines": [
-       793
+       809
       ]
      },
      {
       "key": "v0",
       "status": "この段階の書き手あり",
       "lines": [
-       802
+       818
       ]
      },
      {
       "key": "v0_rm",
       "status": "この段階の書き手あり",
       "lines": [
-       802
+       818
       ]
      },
      {
@@ -19451,76 +19586,76 @@
       "key": "val_guard_marks",
       "status": "この段階の書き手あり",
       "lines": [
-       1148,
-       1148,
-       1151
+       1166,
+       1166,
+       1169
       ]
      },
      {
       "key": "validation",
       "status": "この段階の書き手あり",
       "lines": [
-       879
+       895
       ]
      },
      {
       "key": "value",
       "status": "この段階の書き手あり",
       "lines": [
-       970,
-       1125,
-       1125,
-       1126,
-       1126,
-       1126
+       986,
+       1143,
+       1143,
+       1144,
+       1144,
+       1144
       ]
      },
      {
       "key": "wacc",
       "status": "この段階の書き手あり",
       "lines": [
-       969,
-       1186
+       985,
+       1204
       ]
      },
      {
       "key": "wacc_values",
       "status": "この段階の書き手あり",
       "lines": [
-       976
+       992
       ]
      },
      {
       "key": "warnings",
       "status": "この段階の書き手あり",
       "lines": [
-       876
+       892
       ]
      },
      {
       "key": "weight",
       "status": "この段階の書き手あり",
       "lines": [
-       1422,
-       1443
+       1441,
+       1462
       ]
      },
      {
       "key": "years",
       "status": "この段階の書き手あり",
       "lines": [
-       890
+       906
       ]
      },
      {
       "key": "years_needed",
       "status": "この段階の書き手あり",
       "lines": [
-       1126,
-       1126,
-       1126,
-       1126,
-       1126
+       1144,
+       1144,
+       1144,
+       1144,
+       1144
       ]
      }
     ]
@@ -19533,14 +19668,14 @@
       "key": "key",
       "status": "この段階の書き手あり",
       "lines": [
-       2894
+       2915
       ]
      },
      {
       "key": "text",
       "status": "この段階の書き手あり",
       "lines": [
-       2883
+       2904
       ]
      }
     ]
@@ -19553,193 +19688,193 @@
       "key": "available",
       "status": "この段階の書き手あり",
       "lines": [
-       2784
+       2805
       ]
      },
      {
       "key": "base",
       "status": "この段階の書き手あり",
       "lines": [
-       2780
+       2801
       ]
      },
      {
       "key": "components",
       "status": "この段階の書き手あり",
       "lines": [
-       2788,
-       2810,
-       2811
+       2809,
+       2831,
+       2832
       ]
      },
      {
       "key": "deficit_quality",
       "status": "この段階の書き手あり",
       "lines": [
-       2796
+       2817
       ]
      },
      {
       "key": "error",
       "status": "この段階の書き手あり",
       "lines": [
-       2770,
-       2861
+       2791,
+       2882
       ]
      },
      {
       "key": "fcf_base_used",
       "status": "この段階の書き手あり",
       "lines": [
-       2810
+       2831
       ]
      },
      {
       "key": "fcf_estimation",
       "status": "この段階の書き手あり",
       "lines": [
-       2808
+       2829
       ]
      },
      {
       "key": "fcf_margin",
       "status": "この段階の書き手あり",
       "lines": [
-       2808
+       2829
       ]
      },
      {
       "key": "latest_revenue",
       "status": "この段階の書き手あり",
       "lines": [
-       2811
+       2832
       ]
      },
      {
       "key": "length",
       "status": "ほかの書き手あり",
       "lines": [
-       2684,
-       2715,
-       2725,
-       2731,
-       2740,
-       2853
+       2705,
+       2736,
+       2746,
+       2752,
+       2761,
+       2874
       ]
      },
      {
       "key": "note",
       "status": "この段階の書き手あり",
       "lines": [
-       2779,
-       2856
+       2800,
+       2877
       ]
      },
      {
       "key": "points",
       "status": "ほかの書き手あり",
       "lines": [
-       2852,
-       2853
+       2873,
+       2874
       ]
      },
      {
       "key": "revenue_growth_pct",
       "status": "ほかの書き手あり",
       "lines": [
-       2796
+       2817
       ]
      },
      {
       "key": "rice",
       "status": "この段階の書き手あり",
       "lines": [
-       2778,
-       2780
+       2799,
+       2801
       ]
      },
      {
       "key": "roe_10yr_avg",
       "status": "この段階の書き手あり",
       "lines": [
-       2788
+       2809
       ]
      },
      {
       "key": "runway",
       "status": "ほかの書き手あり",
       "lines": [
-       2793
+       2814
       ]
      },
      {
       "key": "runway_months",
       "status": "ほかの書き手あり",
       "lines": [
-       2793
+       2814
       ]
      },
      {
       "key": "status",
       "status": "この段階の書き手あり",
       "lines": [
-       2775
+       2796
       ]
      },
      {
       "key": "ticker",
       "status": "この段階の書き手あり",
       "lines": [
-       2660,
-       2674,
-       2684,
-       2702,
-       2709,
-       2715,
-       2719,
-       2732,
-       2735,
+       2681,
+       2695,
+       2705,
+       2723,
+       2730,
        2736,
        2740,
-       2743,
-       2748
+       2753,
+       2756,
+       2757,
+       2761,
+       2764,
+       2769
       ]
      },
      {
       "key": "tickers",
       "status": "この段階の書き手あり",
       "lines": [
-       2760,
-       2769
+       2781,
+       2790
       ]
      },
      {
       "key": "title",
       "status": "ほかの書き手あり",
       "lines": [
-       2855
+       2876
       ]
      },
      {
       "key": "type",
       "status": "この段階の書き手あり",
       "lines": [
-       2674,
-       2708
+       2695,
+       2729
       ]
      },
      {
       "key": "upside_percent",
       "status": "この段階の書き手あり",
       "lines": [
-       2777
+       2798
       ]
      },
      {
       "key": "value",
       "status": "この段階の書き手あり",
       "lines": [
-       2775
+       2796
       ]
      }
     ]
@@ -19872,481 +20007,600 @@
    },
    {
     "page": "docs/value-monitor/tanuki_valuation/stock.html",
-    "section": "（JSで作る要素 #growth-sanity-container）",
+    "section": "（JSで作る要素 #event-marks-row）",
     "keys": [
      {
-      "key": "_shares_source",
+      "key": "date",
       "status": "この段階の書き手あり",
       "lines": [
-       2126
+       757
       ]
      },
      {
-      "key": "amount",
+      "key": "events",
       "status": "この段階の書き手あり",
       "lines": [
-       1831
+       754
       ]
      },
      {
-      "key": "asset_turnover",
+      "key": "label",
       "status": "この段階の書き手あり",
       "lines": [
-       1700
-      ]
-     },
-     {
-      "key": "base",
-      "status": "この段階の書き手あり",
-      "lines": [
-       1789
-      ]
-     },
-     {
-      "key": "bear_multiplier",
-      "status": "この段階の書き手あり",
-      "lines": [
-       1736
-      ]
-     },
-     {
-      "key": "bull_multiplier",
-      "status": "この段階の書き手あり",
-      "lines": [
-       1737
-      ]
-     },
-     {
-      "key": "cagr_max",
-      "status": "この段階の書き手あり",
-      "lines": [
-       1789
-      ]
-     },
-     {
-      "key": "category",
-      "status": "この段階の書き手あり",
-      "lines": [
-       1830
-      ]
-     },
-     {
-      "key": "clipped",
-      "status": "この段階の書き手あり",
-      "lines": [
-       1748
-      ]
-     },
-     {
-      "key": "components",
-      "status": "この段階の書き手あり",
-      "lines": [
-       1734,
-       1735,
-       1736,
-       1737,
-       2005,
-       2005,
-       2126,
-       2248
-      ]
-     },
-     {
-      "key": "damodaran_industry",
-      "status": "この段階の書き手あり",
-      "lines": [
-       2294,
-       2294
-      ]
-     },
-     {
-      "key": "damodaran_year",
-      "status": "この段階の書き手あり",
-      "lines": [
-       2295,
-       2295
-      ]
-     },
-     {
-      "key": "delay_years",
-      "status": "この段階の書き手あり",
-      "lines": [
-       2050
-      ]
-     },
-     {
-      "key": "fcf",
-      "status": "この段階の書き手あり",
-      "lines": [
-       2193,
-       2203,
-       2217,
-       2217,
-       2223,
-       2223
-      ]
-     },
-     {
-      "key": "fcf_growth_cap",
-      "status": "この段階の書き手あり",
-      "lines": [
-       1735
-      ]
-     },
-     {
-      "key": "fcf_growth_floor",
-      "status": "この段階の書き手あり",
-      "lines": [
-       1734
-      ]
-     },
-     {
-      "key": "fcf_history",
-      "status": "この段階の書き手あり",
-      "lines": [
-       2191
-      ]
-     },
-     {
-      "key": "fcf_margin",
-      "status": "この段階の書き手あり",
-      "lines": [
-       2050
-      ]
-     },
-     {
-      "key": "fcf_swing",
-      "status": "この段階の書き手あり",
-      "lines": [
-       1788,
-       1789,
-       1789
-      ]
-     },
-     {
-      "key": "fcf_ttm_end",
-      "status": "この段階の書き手あり",
-      "lines": [
-       2248
-      ]
-     },
-     {
-      "key": "financial_leverage",
-      "status": "この段階の書き手あり",
-      "lines": [
-       1701
-      ]
-     },
-     {
-      "key": "floor",
-      "status": "この段階の書き手あり",
-      "lines": [
-       2199
-      ]
-     },
-     {
-      "key": "growth",
-      "status": "この段階の書き手あり",
-      "lines": [
-       1941,
-       1947
-      ]
-     },
-     {
-      "key": "growth_cap",
-      "status": "この段階の書き手あり",
-      "lines": [
-       1751,
-       1751
-      ]
-     },
-     {
-      "key": "growth_floor",
-      "status": "この段階の書き手あり",
-      "lines": [
-       1751
-      ]
-     },
-     {
-      "key": "insider_latest_date",
-      "status": "この段階の書き手あり",
-      "lines": [
-       2248
-      ]
-     },
-     {
-      "key": "item_name",
-      "status": "この段階の書き手あり",
-      "lines": [
-       1830
+       757
       ]
      },
      {
       "key": "length",
       "status": "ほかの書き手あり",
       "lines": [
-       2126,
-       2192,
-       2198,
-       2219,
-       2220,
-       2220
+       756,
+       758,
+       758
       ]
      },
      {
-      "key": "market_return",
+      "key": "marked",
       "status": "この段階の書き手あり",
       "lines": [
-       2016
+       754
       ]
      },
      {
-      "key": "method",
+      "key": "url",
       "status": "この段階の書き手あり",
       "lines": [
-       1849
+       757
       ]
-     },
+     }
+    ]
+   },
+   {
+    "page": "docs/value-monitor/tanuki_valuation/stock.html",
+    "section": "（JSで作る要素 #growth-sanity-container）",
+    "keys": [
      {
-      "key": "moat_phase1_years",
+      "key": "_shares_source",
       "status": "この段階の書き手あり",
       "lines": [
-       2005
+       2147
       ]
      },
      {
-      "key": "moat_score_source",
+      "key": "after",
       "status": "この段階の書き手あり",
       "lines": [
-       2005
+       1814
       ]
      },
      {
-      "key": "name",
+      "key": "amount",
       "status": "この段階の書き手あり",
       "lines": [
-       2046
+       1852
       ]
      },
      {
-      "key": "net_margin",
+      "key": "asset_turnover",
       "status": "この段階の書き手あり",
       "lines": [
-       1699
+       1719
       ]
      },
      {
-      "key": "next_earnings_date",
+      "key": "bear_multiplier",
       "status": "この段階の書き手あり",
       "lines": [
-       2248
+       1755
       ]
      },
      {
-      "key": "note",
+      "key": "before",
       "status": "この段階の書き手あり",
       "lines": [
-       2052,
-       2052
+       1814
       ]
      },
      {
-      "key": "op_margin",
+      "key": "bull_multiplier",
       "status": "この段階の書き手あり",
       "lines": [
-       1990
+       1756
       ]
      },
      {
-      "key": "options",
+      "key": "category",
       "status": "この段階の書き手あり",
       "lines": [
-       2043
+       1851
       ]
      },
      {
-      "key": "outstanding_gap_pct",
+      "key": "clipped",
       "status": "この段階の書き手あり",
       "lines": [
-       2126
+       1767
       ]
      },
      {
-      "key": "penetration",
+      "key": "components",
       "status": "この段階の書き手あり",
       "lines": [
-       2050
+       1753,
+       1754,
+       1755,
+       1756,
+       2026,
+       2026,
+       2147,
+       2269
       ]
      },
      {
-      "key": "period_label",
+      "key": "damodaran_industry",
+      "status": "この段階の書き手あり",
+      "lines": [
+       2315,
+       2315
+      ]
+     },
+     {
+      "key": "damodaran_year",
+      "status": "この段階の書き手あり",
+      "lines": [
+       2316,
+       2316
+      ]
+     },
+     {
+      "key": "date",
+      "status": "この段階の書き手あり",
+      "lines": [
+       1814
+      ]
+     },
+     {
+      "key": "delay_years",
+      "status": "この段階の書き手あり",
+      "lines": [
+       2071
+      ]
+     },
+     {
+      "key": "detail",
       "status": "この段階の書き手あり",
       "lines": [
        1811
       ]
      },
      {
-      "key": "phase1",
+      "key": "fcf",
       "status": "この段階の書き手あり",
       "lines": [
-       1941,
-       1941
+       2214,
+       2224,
+       2238,
+       2238,
+       2244,
+       2244
       ]
      },
      {
-      "key": "phase1_growth",
+      "key": "fcf_growth_cap",
       "status": "この段階の書き手あり",
       "lines": [
-       2293
+       1754
       ]
      },
      {
-      "key": "phase1_growth_auto_adjusted",
+      "key": "fcf_growth_floor",
       "status": "この段階の書き手あり",
       "lines": [
-       2267
+       1753
       ]
      },
      {
-      "key": "phase2",
+      "key": "fcf_history",
       "status": "この段階の書き手あり",
       "lines": [
-       1947,
-       1947
+       2212
       ]
      },
      {
-      "key": "probability",
+      "key": "fcf_margin",
       "status": "この段階の書き手あり",
       "lines": [
-       2050
+       2071
       ]
      },
      {
-      "key": "pv",
-      "status": "この段階の書き手あり",
-      "lines": [
-       2047
-      ]
-     },
-     {
-      "key": "raw_weighted_growth",
-      "status": "この段階の書き手あり",
-      "lines": [
-       1750,
-       1751
-      ]
-     },
-     {
-      "key": "recommended_g",
-      "status": "この段階の書き手あり",
-      "lines": [
-       1745,
-       1746,
-       2268
-      ]
-     },
-     {
-      "key": "recommended_g_median",
+      "key": "fcf_ttm_end",
       "status": "この段階の書き手あり",
       "lines": [
        2269
       ]
      },
      {
+      "key": "financial_leverage",
+      "status": "この段階の書き手あり",
+      "lines": [
+       1720
+      ]
+     },
+     {
+      "key": "floor",
+      "status": "この段階の書き手あり",
+      "lines": [
+       2220
+      ]
+     },
+     {
+      "key": "growth",
+      "status": "この段階の書き手あり",
+      "lines": [
+       1962,
+       1968
+      ]
+     },
+     {
+      "key": "growth_cap",
+      "status": "この段階の書き手あり",
+      "lines": [
+       1770,
+       1770
+      ]
+     },
+     {
+      "key": "growth_configured",
+      "status": "この段階の書き手あり",
+      "lines": [
+       1968,
+       1968
+      ]
+     },
+     {
+      "key": "growth_floor",
+      "status": "この段階の書き手あり",
+      "lines": [
+       1770
+      ]
+     },
+     {
+      "key": "insider_latest_date",
+      "status": "この段階の書き手あり",
+      "lines": [
+       2269
+      ]
+     },
+     {
+      "key": "item_name",
+      "status": "この段階の書き手あり",
+      "lines": [
+       1851
+      ]
+     },
+     {
+      "key": "iv_move",
+      "status": "この段階の書き手あり",
+      "lines": [
+       1807,
+       1808
+      ]
+     },
+     {
+      "key": "label",
+      "status": "この段階の書き手あり",
+      "lines": [
+       1811
+      ]
+     },
+     {
+      "key": "length",
+      "status": "ほかの書き手あり",
+      "lines": [
+       1815,
+       2147,
+       2213,
+       2219,
+       2240,
+       2241,
+       2241
+      ]
+     },
+     {
+      "key": "market_return",
+      "status": "この段階の書き手あり",
+      "lines": [
+       2037
+      ]
+     },
+     {
+      "key": "method",
+      "status": "この段階の書き手あり",
+      "lines": [
+       1870
+      ]
+     },
+     {
+      "key": "method_changed",
+      "status": "この段階の書き手あり",
+      "lines": [
+       1814
+      ]
+     },
+     {
+      "key": "moat_phase1_years",
+      "status": "この段階の書き手あり",
+      "lines": [
+       2026
+      ]
+     },
+     {
+      "key": "moat_score_source",
+      "status": "この段階の書き手あり",
+      "lines": [
+       2026
+      ]
+     },
+     {
+      "key": "name",
+      "status": "この段階の書き手あり",
+      "lines": [
+       2067
+      ]
+     },
+     {
+      "key": "net_margin",
+      "status": "この段階の書き手あり",
+      "lines": [
+       1718
+      ]
+     },
+     {
+      "key": "next_earnings_date",
+      "status": "この段階の書き手あり",
+      "lines": [
+       2269
+      ]
+     },
+     {
+      "key": "note",
+      "status": "この段階の書き手あり",
+      "lines": [
+       2073,
+       2073
+      ]
+     },
+     {
+      "key": "op_margin",
+      "status": "この段階の書き手あり",
+      "lines": [
+       2011
+      ]
+     },
+     {
+      "key": "options",
+      "status": "この段階の書き手あり",
+      "lines": [
+       2064
+      ]
+     },
+     {
+      "key": "other",
+      "status": "この段階の書き手あり",
+      "lines": [
+       1812,
+       1812
+      ]
+     },
+     {
+      "key": "outstanding_gap_pct",
+      "status": "この段階の書き手あり",
+      "lines": [
+       2147
+      ]
+     },
+     {
+      "key": "parts",
+      "status": "この段階の書き手あり",
+      "lines": [
+       1811,
+       1811,
+       1812
+      ]
+     },
+     {
+      "key": "penetration",
+      "status": "この段階の書き手あり",
+      "lines": [
+       2071
+      ]
+     },
+     {
+      "key": "period_label",
+      "status": "この段階の書き手あり",
+      "lines": [
+       1832
+      ]
+     },
+     {
+      "key": "phase1",
+      "status": "この段階の書き手あり",
+      "lines": [
+       1962,
+       1962
+      ]
+     },
+     {
+      "key": "phase1_growth",
+      "status": "この段階の書き手あり",
+      "lines": [
+       2314
+      ]
+     },
+     {
+      "key": "phase1_growth_auto_adjusted",
+      "status": "この段階の書き手あり",
+      "lines": [
+       2288
+      ]
+     },
+     {
+      "key": "phase2",
+      "status": "この段階の書き手あり",
+      "lines": [
+       1968,
+       1968,
+       1968,
+       1968
+      ]
+     },
+     {
+      "key": "probability",
+      "status": "この段階の書き手あり",
+      "lines": [
+       2071
+      ]
+     },
+     {
+      "key": "pv",
+      "status": "この段階の書き手あり",
+      "lines": [
+       2068
+      ]
+     },
+     {
+      "key": "ratio",
+      "status": "この段階の書き手あり",
+      "lines": [
+       1814
+      ]
+     },
+     {
+      "key": "raw_weighted_growth",
+      "status": "この段階の書き手あり",
+      "lines": [
+       1769,
+       1770
+      ]
+     },
+     {
+      "key": "recommended_g",
+      "status": "この段階の書き手あり",
+      "lines": [
+       1764,
+       1765,
+       2289
+      ]
+     },
+     {
+      "key": "recommended_g_median",
+      "status": "この段階の書き手あり",
+      "lines": [
+       2290
+      ]
+     },
+     {
       "key": "roe_decomposed",
       "status": "この段階の書き手あり",
       "lines": [
-       1689,
-       1689,
-       1689,
-       1702
+       1708,
+       1708,
+       1708,
+       1721
       ]
      },
      {
       "key": "rpo_adjustment",
       "status": "この段階の書き手あり",
       "lines": [
-       1989,
-       1990
+       2010,
+       2011
       ]
      },
      {
       "key": "rpo_incremental",
       "status": "この段階の書き手あり",
       "lines": [
-       1989
+       2010
       ]
      },
      {
       "key": "shares_note",
       "status": "この段階の書き手あり",
       "lines": [
-       2126,
-       2126
+       2147,
+       2147
       ]
      },
      {
       "key": "signals",
       "status": "この段階の書き手あり",
       "lines": [
-       2262
+       2283
       ]
      },
      {
       "key": "tam",
       "status": "この段階の書き手あり",
       "lines": [
-       2050
+       2071
       ]
      },
      {
       "key": "v0",
       "status": "この段階の書き手あり",
       "lines": [
-       1923,
-       1962,
-       2253,
-       2253
+       1944,
+       1983,
+       2274,
+       2274
+      ]
+     },
+     {
+      "key": "value",
+      "status": "この段階の書き手あり",
+      "lines": [
+       1811
       ]
      },
      {
       "key": "verdict",
       "status": "この段階の書き手あり",
       "lines": [
-       2261,
-       2291
+       2282,
+       2312
       ]
      },
      {
       "key": "wacc",
       "status": "この段階の書き手あり",
       "lines": [
-       2016
+       2037
       ]
      },
      {
       "key": "warnings",
       "status": "この段階の書き手あり",
       "lines": [
-       2264
+       2285
       ]
      },
      {
       "key": "year",
       "status": "この段階の書き手あり",
       "lines": [
-       2211,
-       2221,
-       2221
+       2232,
+       2242,
+       2242
       ]
      },
      {
       "key": "years",
       "status": "この段階の書き手あり",
       "lines": [
-       1941,
-       1947
+       1962,
+       1968
       ]
      }
     ]
@@ -20359,56 +20613,56 @@
       "key": "current_price",
       "status": "この段階の書き手あり",
       "lines": [
-       2551
+       2572
       ]
      },
      {
       "key": "date",
       "status": "この段階の書き手あり",
       "lines": [
-       2549
+       2570
       ]
      },
      {
       "key": "intrinsic_value_per_share",
       "status": "この段階の書き手あり",
       "lines": [
-       2550
+       2571
       ]
      },
      {
       "key": "invalid",
       "status": "この段階の書き手あり",
       "lines": [
-       2546
+       2567
       ]
      },
      {
       "key": "length",
       "status": "ほかの書き手あり",
       "lines": [
-       2547
+       2568
       ]
      },
      {
       "key": "ma200",
       "status": "この段階の書き手あり",
       "lines": [
-       2552
+       2573
       ]
      },
      {
       "key": "scenario_bear",
       "status": "この段階の書き手あり",
       "lines": [
-       2553
+       2574
       ]
      },
      {
       "key": "scenario_bull",
       "status": "この段階の書き手あり",
       "lines": [
-       2554
+       2575
       ]
      }
     ]
@@ -20592,78 +20846,78 @@
       "key": "alpha",
       "status": "この段階の書き手あり",
       "lines": [
-       2421
+       2442
       ]
      },
      {
       "key": "bs_adjustment",
       "status": "この段階の書き手あり",
       "lines": [
-       2423
+       2444
       ]
      },
      {
       "key": "components",
       "status": "この段階の書き手あり",
       "lines": [
-       2419,
-       2422
+       2440,
+       2443
       ]
      },
      {
       "key": "dcf_components",
       "status": "この段階の書き手あり",
       "lines": [
-       2418
+       2439
       ]
      },
      {
       "key": "diluted_shares",
       "status": "この段階の書き手あり",
       "lines": [
-       2422
+       2443
       ]
      },
      {
       "key": "growth_options",
       "status": "この段階の書き手あり",
       "lines": [
-       2420
+       2441
       ]
      },
      {
       "key": "net_cash_per_share",
       "status": "この段階の書き手あり",
       "lines": [
-       2423
+       2444
       ]
      },
      {
       "key": "rpo_pv",
       "status": "この段階の書き手あり",
       "lines": [
-       2419
+       2440
       ]
      },
      {
       "key": "total_pv",
       "status": "この段階の書き手あり",
       "lines": [
-       2420
+       2441
       ]
      },
      {
       "key": "v0",
       "status": "この段階の書き手あり",
       "lines": [
-       2418
+       2439
       ]
      },
      {
       "key": "v0_rm",
       "status": "この段階の書き手あり",
       "lines": [
-       2418
+       2439
       ]
      }
     ]
@@ -20676,53 +20930,53 @@
       "key": "intrinsic_value_rf_rate",
       "status": "この段階の書き手あり",
       "lines": [
-       2319,
-       2321
+       2340,
+       2342
       ]
      },
      {
       "key": "market_return",
       "status": "この段階の書き手あり",
       "lines": [
-       2316
+       2337
       ]
      },
      {
       "key": "risk_free_rate",
       "status": "この段階の書き手あり",
       "lines": [
-       2319
+       2340
       ]
      },
      {
       "key": "risk_free_rate_live_date",
       "status": "この段階の書き手あり",
       "lines": [
-       2322,
-       2323
+       2343,
+       2344
       ]
      },
      {
       "key": "risk_free_rate_live_source",
       "status": "この段階の書き手あり",
       "lines": [
-       2322
+       2343
       ]
      },
      {
       "key": "value",
       "status": "この段階の書き手あり",
       "lines": [
-       2324
+       2345
       ]
      },
      {
       "key": "wacc",
       "status": "この段階の書き手あり",
       "lines": [
-       2316,
-       2319,
-       2324
+       2337,
+       2340,
+       2345
       ]
      }
     ]
@@ -20857,84 +21111,32 @@
       ]
      },
      {
-      "key": "after",
-      "status": "この段階の書き手あり",
-      "lines": [
-       1793,
-       1794
-      ]
-     },
-     {
-      "key": "before",
-      "status": "この段階の書き手あり",
-      "lines": [
-       1793,
-       1794
-      ]
-     },
-     {
-      "key": "date",
-      "status": "この段階の書き手あり",
-      "lines": [
-       1793,
-       1794
-      ]
-     },
-     {
-      "key": "method_after",
-      "status": "この段階の書き手あり",
-      "lines": [
-       1793
-      ]
-     },
-     {
-      "key": "method_before",
-      "status": "この段階の書き手あり",
-      "lines": [
-       1793
-      ]
-     },
-     {
       "key": "pv_fcf_rm",
       "status": "この段階の書き手あり",
       "lines": [
-       2463
+       2484
       ]
      },
      {
       "key": "pv_phase1_rm",
       "status": "この段階の書き手あり",
       "lines": [
-       2454
+       2475
       ]
      },
      {
       "key": "pv_phase2_rm",
       "status": "この段階の書き手あり",
       "lines": [
-       2454
+       2475
       ]
      },
      {
       "key": "pv_tv_rm",
       "status": "この段階の書き手あり",
       "lines": [
-       2454,
-       2463
-      ]
-     },
-     {
-      "key": "stage_after",
-      "status": "この段階の書き手あり",
-      "lines": [
-       1794
-      ]
-     },
-     {
-      "key": "stage_before",
-      "status": "この段階の書き手あり",
-      "lines": [
-       1794
+       2475,
+       2484
       ]
      }
     ]

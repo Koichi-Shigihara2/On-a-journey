@@ -831,7 +831,7 @@ function render(d) {
   // v6.2: FCFベース判定
   const fcfBase = d.fcf_base || {};
   const fcfBaseMethod = fcfBase.method || d.components?.fcf_base_method || 'avg_5yr';
-  const fcfBaseUsed = fcfBase.base_fcf || d.components?.fcf_base_used || 0;
+  const fcfBaseUsed = d.components?.fcf_base_used ?? fcfBase.base_fcf ?? 0;
   const fcf5yr = fcfBase.fcf_5yr_avg ?? d.components?.fcf_5yr_avg ?? 0;
   const fcf2yr = fcfBase.fcf_2yr_avg ?? d.components?.fcf_2yr_avg ?? 0;
   const fcfRatio = fcfBase.ratio || 0;   // 後方互換（旧ratio）
@@ -1804,13 +1804,15 @@ function render(d) {
         </div>
 
         <!-- Step: FCF外れ値分析（条件付き） -->
-        ${d.fcf_swing ? (() => {
-          const b = d.fcf_swing.base, c = d.fcf_swing.cagr_max;
-          const st = {median:'通常', mix:'混合', decay:'逓減'};
-          const pc = v => v == null ? '—' : (v*100).toFixed(1) + '%';
-          return `<div class="calc-step fcf-flagged"><p class="formula-desc">⚠️ 大きな動き（参考表示。判定には使わない）${
-            b ? `<br>FCF の基準: ${fmtB(b.before)} → ${fmtB(b.after)}（方式 ${b.method_before} → ${b.method_after}、${b.date}）` : ''}${
-            c ? `<br>成長の上限: CAGR_max ${pc(c.before)} → ${pc(c.after)}（段 ${st[c.stage_before]} → ${st[c.stage_after]}、${c.date}）` : ''}</p></div>`;
+        ${d.iv_move ? (() => {
+          const m = d.iv_move;
+          const money = v => (v < 0 ? '-$' : '$') + Math.abs(v).toFixed(2);
+          const signed = v => (v < 0 ? '−$' : '+$') + Math.abs(v).toFixed(2);
+          const parts = m.parts ? m.parts.map(p => `${p.label} ${signed(p.value)}（${p.detail}）`) : [];
+          if (m.parts && Math.abs(m.other) >= 0.005) parts.push(`その他 ${signed(m.other)}`);
+          return `<div class="calc-step fcf-flagged"><p class="formula-desc">⚠️ 理論株価が大きく動いた（参考表示。判定には使わない）${
+            m.method_changed ? '・計算方法の変更を含む' : ''}<br>${money(m.before)} → ${money(m.after)}（${(m.ratio*100).toFixed(0)}%、${m.date}）<br>内訳: ${
+            parts.length ? parts.join('／') : '作れない（保存した値から理論株価を作り直せない）'}</p></div>`;
         })() : ''}
 
         ${fcfOutlierDetected ? `

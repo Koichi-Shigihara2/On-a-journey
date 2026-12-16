@@ -353,7 +353,7 @@ def tapering_g_end(recommended_g: float, blend_s: float, industry_g: float | Non
 
 
 def cagr_trigger_max(ttm_actual: float | None, cagr_3yr: float | None, cagr_5yr: float | None) -> float | None:
-    """CAGR_max: 逓減モデルとの混合 s を決める値（今の伸び・3年・5年CAGRのうち正のものの最大）。fcf_swing も読む"""
+    """CAGR_max: 逓減モデルとの混合 s を決める値（今の伸び・3年・5年CAGRのうち正のものの最大）"""
     vals = [v for v in (ttm_actual, cagr_3yr, cagr_5yr) if v is not None and v > 0]
     return max(vals) if vals else None
 
