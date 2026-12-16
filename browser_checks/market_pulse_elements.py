@@ -310,6 +310,16 @@ DOM_SNAPSHOT_JS = """
 """
 
 
+def date_line(latest: dict, key: str, date: Optional[str]) -> str:
+    """カードの基準日の行（index.htmlのdateLineHTML）: MM/DD。data_qualityで古いと分かる値は「古い」（説明つきなのでⓘが付く）"""
+    if not date:
+        return ""
+    dq = latest.get("data_quality") or {}
+    old = key in (dq.get("old_elements") or []) or ((dq.get("freshness") or {}).get(key) or {}).get("status") == "stale"
+    mmdd = f"{date[5:7]}/{date[8:10]}" if len(date) >= 10 else ""
+    return f"\n{mmdd}" + ("古いⓘ" if old else "")
+
+
 def _res(results: list, cls, element: str, expected: Any, actual: Any, passed: Optional[bool],
          layer: str = "描画", note: str = "") -> None:
     results.append(cls(element=element, expected=expected, actual=actual, passed=passed,
@@ -587,7 +597,8 @@ def run_market_pulse_element_checks(page, results: list, cls, now: Optional[date
             ctext += "同限月"
         elif it.get("roll_suspect"):
             ctext += "乗換?"
-        exp.append(f"{short}\n{val}{'※' if it.get('is_fallback') else ''}\n{ctext}" + (f"\n{prov_label(it)}" if it.get("provisional") else ""))
+        exp.append(f"{short}\n{val}{'※ⓘ' if it.get('is_fallback') else ''}\n{ctext}" + (f"\n{prov_label(it)}" if it.get("provisional") else "")
+                   + date_line(L, key, it.get("date")))
     _res(results, cls, "MP-25 指標6カード（段階1、#metricsRow の先頭6枚）", exp, dom["metricCards"][:6], dom["metricCards"][:6] == exp,
          note="1000以上はtoLocaleString(ja-JP, 小数0桁)。10年債はbp")
 
@@ -642,8 +653,9 @@ def run_market_pulse_element_checks(page, results: list, cls, now: Optional[date
     if rot:
         secs = sorted(rot["sectors"].items(), key=lambda kv: -kv[1]["momentum"])
         qja = {"Strong": "強い", "Improving": "強まりつつある", "Weakening": "弱まりつつある", "Weak": "弱い"}
+        pct = lambda x: "—" if x is None else ("+" if x >= 0 else "") + js_fixed(x, 2) + "%"
         exp = [[f"{s} {v['name']}", f"{v['quadrant']}（{qja[v['quadrant']]}）", js_fixed(v["ratio"], 2), js_fixed(v["momentum"], 2),
-                "—" if v["change_pct"] is None else ("+" if v["change_pct"] >= 0 else "") + js_fixed(v["change_pct"], 2) + "%"]
+                pct(v.get("change_pct")), pct(v.get("change_5d_pct"))]
                for s, v in secs]
         act = dom["tableRows"]["sectorTableInner"]
         _res(results, cls, "B-05 段階5 セクター4象限の表（#sectorTableInner）", f"{len(exp)}行", f"{len(act or [])}行", act == exp,

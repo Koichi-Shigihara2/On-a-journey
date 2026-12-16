@@ -389,14 +389,24 @@ class Model:
         avg = sum(diffs) / len(diffs)
         return 1 if avg > 0 else -1 if avg < 0 else 0
 
-    # computeCurrentScore（ステップ関数）
+    def known_rows(self, ind: str) -> tuple[list[dict], int]:
+        """8指標カードの基準日（05_score_history.json の current.as_of）の日までの行のうち、その日の米国東部時間23:59:59までに
+        公開済みのもの（05_main.py::score_from_index の定義）。戻り値は (行の列, 公開の締め切り)"""
+        d = date.fromisoformat(score_history_doc()["current"]["as_of"])
+        day = int(datetime(d.year, d.month, d.day, tzinfo=timezone.utc).timestamp() * 1000)
+        cut = int(datetime(d.year, d.month, d.day, 23, 59, 59, tzinfo=NY).timestamp() * 1000)
+        return [e for e in self.index.get(ind) or [] if e["d"] <= day and e["u"] <= cut], cut
+
+    # 8指標カードの中身（ステップ関数）
     def live_signals(self) -> list[dict]:
-        t = self.now
-        v = {k: self.latest_val(ind, t) for k, ind, _, _ in SCORE_INDS}
-        dates = {}
+        v, dates, trend = {}, {}, {}
         for k, ind, _, _ in SCORE_INDS:
-            e = self.latest_entry(ind, t)
-            dates[k] = iso_date(e["d"]) if e else None
+            rows, cut = self.known_rows(ind)
+            v[k] = self.val_at(rows[-1], cut) if rows else None
+            dates[k] = iso_date(rows[-1]["d"]) if rows else None
+            vals = [self.val_at(e, cut) for e in rows[-3:]]
+            diff = vals[-1] - vals[0] if len(vals) >= 2 else 0
+            trend[ind] = 1 if diff > 0 else -1 if diff < 0 else 0
         sig = []
         yc = v["yc"]
         s, g, lab = 50, "neutral", "—"
@@ -420,7 +430,7 @@ class Model:
         s, g, lab = 50, "neutral", "—"
         if ph is not None:
             lab = js_fixed(ph, 1)
-            s, g = step_sig(STEPS, "philly", ph, self.trend3("Philadelphia Fed Manufacturing"))
+            s, g = step_sig(STEPS, "philly", ph, trend["Philadelphia Fed Manufacturing"])
         sig.append(dict(key="philly", name="Philly Fed Mfg", val=lab, score=s, signal=g, weight=18, lead="先行3ヶ月", thresh="BULL≥+5 / BEAR<-10", obs=dates["philly"]))
         cf = v["cfnai"]
         s, g, lab = 50, "neutral", "—"
@@ -432,7 +442,7 @@ class Model:
         s, g, lab = 50, "neutral", "—"
         if cl is not None:
             lab = js_fixed(cl / 1000, 0) + "K"
-            s, g = step_sig(STEPS, "claims", cl, self.trend3("Initial Claims 4W MA"))
+            s, g = step_sig(STEPS, "claims", cl, trend["Initial Claims 4W MA"])
         sig.append(dict(key="claims", name="Initial Claims", val=lab, score=s, signal=g, weight=10, lead="先行1ヶ月", thresh="BULL≤215K / BEAR>300K", obs=dates["claims"]))
         mi = v["cbcc"]
         s, g, lab = 50, "neutral", "—"
@@ -585,7 +595,7 @@ COLLECT_JS = r"""() => {
 def collect(now_ms: int) -> tuple[dict, list, dict]:
     from playwright.sync_api import sync_playwright
 
-    server = subprocess.Popen([sys.executable, "-m", "http.server", str(PORT), "--directory", DOCS_DIR],
+    server = subprocess.Popen([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "local_site.py"), str(PORT), DOCS_DIR],
                               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     try:
         for _ in range(30):

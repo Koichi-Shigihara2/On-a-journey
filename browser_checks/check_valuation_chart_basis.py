@@ -12,9 +12,7 @@
      - 表の中央セル（.base-cell）がメイン理論株価（intrinsic_value_per_share）と一致する
      - 見出し（#sensBaseIvps）がメイン理論株価と一致する
      - 「WACC調整」スライダー（#waccSlider）が無い
-  3. ページエラー（pageerror・console error）が0件
-     （stock.htmlが絶対パスで取りにいく/On-a-journey/common/sec_data/normalized/の404は
-     ローカル配信だけの既知の差分として除外する。check_signal_consistency_section.pyと同じ扱い）
+  3. ページエラー（pageerror・console error）・HTTPの失敗が0件（配信は local_site.py。本番と同じ /On-a-journey/ のパス）
 
 期待値はlatest.jsonから独立に作る（画面のJSは使わない）。
 
@@ -40,7 +38,6 @@ REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PORT = 8795
 BASE_URL = f"http://127.0.0.1:{PORT}"
 STOCK_URL_TMPL = f"{BASE_URL}/value-monitor/tanuki_valuation/stock.html?ticker={{ticker}}"
-_KNOWN_PRE_EXISTING_404 = "/On-a-journey/common/sec_data/normalized/"
 
 
 def fmt_b(n: float) -> str:
@@ -57,7 +54,7 @@ def fmt_b(n: float) -> str:
 
 def start_server(docs_dir: str) -> subprocess.Popen:
     proc = subprocess.Popen(
-        [sys.executable, "-m", "http.server", str(PORT), "--directory", docs_dir],
+        [sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "local_site.py"), str(PORT), docs_dir],
         stdout=subprocess.DEVNULL,
         stderr=subprocess.DEVNULL,
     )
@@ -109,18 +106,13 @@ def check_ticker(browser, ticker: str, docs_dir: str) -> tuple[bool, list[str]]:
 
     page = browser.new_page(viewport={"width": 1300, "height": 1000})
     console_errors: list[str] = []
-    known_404 = 0
     unexpected_failed: list[str] = []
     page.on("console", lambda m: console_errors.append(m.text) if m.type == "error" else None)
     page.on("pageerror", lambda e: console_errors.append(str(e)))
 
     def on_response(resp):
-        nonlocal known_404
         if resp.status >= 400:
-            if _KNOWN_PRE_EXISTING_404 in resp.url:
-                known_404 += 1
-            else:
-                unexpected_failed.append(f"{resp.url} ({resp.status})")
+            unexpected_failed.append(f"{resp.url} ({resp.status})")
 
     page.on("response", on_response)
     page.goto(STOCK_URL_TMPL.format(ticker=ticker), wait_until="networkidle")
@@ -157,10 +149,8 @@ def check_ticker(browser, ticker: str, docs_dir: str) -> tuple[bool, list[str]]:
     if s["slider"]:
         ng.append("WACC調整スライダーが残っている")
 
-    res_fail = [e for e in console_errors if "Failed to load resource" in e]
-    other = [e for e in console_errors if "Failed to load resource" not in e]
-    unexplained = max(0, len(res_fail) - known_404)
-    errs = other + unexpected_failed + ([f"unexplained resource failure x{unexplained}"] if unexplained else [])
+    # HTTPの失敗はURLつきで unexpected_failed に入るので、URLの無い console の "Failed to load resource" は数えない
+    errs = [e for e in console_errors if "Failed to load resource" not in e] + unexpected_failed
     if errs:
         ng.append(f"ページエラー {len(errs)}件: {errs[:3]}")
     return (not ng), ng

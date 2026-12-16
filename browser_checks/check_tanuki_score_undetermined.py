@@ -27,7 +27,7 @@ TICKER = "ADBE"
 
 
 def main() -> int:
-    proc = subprocess.Popen([sys.executable, "-m", "http.server", str(PORT), "--directory", DOCS_DIR],
+    proc = subprocess.Popen([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "local_site.py"), str(PORT), DOCS_DIR],
                             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     try:
         for _ in range(50):

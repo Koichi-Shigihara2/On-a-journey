@@ -48,14 +48,9 @@ venv\Scripts\activate
 python browser_checks\check_dependency_map.py
 ```
 
-`docs/`全体をルート配信するローカルHTTPサーバー（`python -m http.server`、
-ポート8791）をスクリプト自身が起動・終了する。本番のGitHub Pagesルート
-配信と同じ相対パス構造で確認するため、`docs/`をそのままルートとして
-配信する（`docs/market-monitor/...`のようなサブパスではなく、
-`docs/`自体をサーバールートにする）。相対パスアセットが正しく解決できて
-いるかは、実行結果末尾の「consoleエラー0件」で間接確認できる
-（試験環境の配信構造が本番とズレていると404がconsoleエラーとして
-検出される）。
+配信は `local_site.py`（各スクリプトが子プロセスで起動・終了する）。本番の GitHub Pages と同じく
+`/On-a-journey/…` でも `docs/` の中身を返す（根のパスでも返す）。`python -m http.server` で `docs/` を配信するだけだと、
+画面の絶対パスの読み込みが404になり、本番では起きないエラーになる（2026-12-16）。
 
 終了コード0=全項目一致、1=不一致あり（または実行中に例外）。
 
@@ -109,8 +104,7 @@ python browser_checks\check_dependency_map.py
 TANUKI SCORE画面で、株価欠損により判定不能（`tanuki_score=UNDETERMINED`・`timing_score=null`）
 になった銘柄の表示を確認する。本番データにはその状態の銘柄が無いため、ADBEのlatest.jsonだけを
 ブラウザ側（`page.route`）で差し替える（ファイルは変更しない）。タイミング欄が「—」（0で埋めない）、
-分類カードに「判定不能」が出ること、consoleエラーが無いことを確認する。本番用の絶対パス
-（`/On-a-journey/…`、ロゴ画像）はローカル配信では404になるため除外している。
+分類カードに「判定不能」が出ること、consoleエラーが無いことを確認する。
 
 ## check_valuation_chart_basis.py（2026-10-06追加）
 
@@ -121,6 +115,6 @@ TANUKI VALUATIONの銘柄ページ（stock.html）で、メイン理論株価（
 - ウォーターフォール図（VALUATION COMPONENTS）: V₀の棒の高さ（Plotlyが前の棒を積んだ値）＝V₀のラベル＝`dcf_components.v0_rm`、
   P_tの棒の高さ・ラベル＝v0_rm＋RPO PV＋成長OPT PV、図の注記がRm基準
 - SENSITIVITY ANALYSIS: 表の中央セル＝見出し（`#sensBaseIvps`）＝`intrinsic_value_per_share`、WACC調整スライダーが無い
-- ページエラー0件（`/On-a-journey/common/sec_data/normalized/`の404はローカル配信だけの既知の差分として除外）
+- ページエラー・HTTPの失敗が0件
 
 `--docs-dir <別worktreeのdocs>`で、再生成したデータを別のworktreeで確かめられる（ポート8795）。

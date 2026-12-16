@@ -6,6 +6,7 @@ latest.json を差し替えて（ファイルは変えない）印が画面に�
 使い方: python browser_checks/check_eps_revision_mark.py
 """
 import json
+import os
 import subprocess
 import sys
 import time
@@ -26,7 +27,7 @@ def main():
     nomark = sorted(t for t, d in lat.items() if d.get("eps_revision_mark") and not d["eps_revision_mark"]["marked"])
     none = sorted(t for t, d in lat.items() if d.get("eps_revision_mark") is None)
     buys = sorted(t for t, d in lat.items() if d.get("tanuki_score") == "BUY")
-    srv = subprocess.Popen([sys.executable, "-m", "http.server", str(PORT), "--directory", str(DOCS)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    srv = subprocess.Popen([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "local_site.py"), str(PORT), str(DOCS)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     res, errors = [], []
     try:
         for _ in range(30):

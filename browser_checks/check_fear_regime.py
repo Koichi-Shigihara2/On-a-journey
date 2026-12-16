@@ -9,6 +9,7 @@
 import argparse
 import copy
 import json
+import os
 import subprocess
 import sys
 import time
@@ -31,7 +32,7 @@ def main():
     shots = Path(a.shots)
     shots.mkdir(parents=True, exist_ok=True)
     data = json.loads(JSON_PATH.read_text(encoding="utf-8"))
-    srv = subprocess.Popen([sys.executable, "-m", "http.server", str(PORT), "--directory", str(DOCS)],
+    srv = subprocess.Popen([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "local_site.py"), str(PORT), str(DOCS)],
                            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     results, errors = [], []
     try:

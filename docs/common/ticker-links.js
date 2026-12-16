@@ -6,6 +6,8 @@
  * - 登録銘柄リストにその銘柄が無いツールはグレーアウト（リンクにしない）
  * - リストを読めなかったツールはリンクとして出す
  *
+ * 公開: TickerLinks.render(X)・TickerLinks.has(ツールのkey, X)（そのツールの対象の銘柄か）
+ *
  * 使い方:
  *   <div data-ticker-links></div>
  *   <script src="/On-a-journey/common/ticker-links.js"></script>
@@ -95,7 +97,18 @@
     });
   }
 
-  window.TickerLinks = { render: render };
+  // そのツールに銘柄のページ・データがあるか（対象の判定は上の一覧の1か所）。一覧を読めなければ true（取りに行く）。
+  // ツールの対象外の銘柄のデータを取りに行かない（404を出さない）ために、他のページもこれを使う
+  function has(key, ticker) {
+    return loadLists().then(function (lists) {
+      for (var i = 0; i < TOOLS.length; i++) {
+        if (TOOLS[i].key === key) return !lists[i] || lists[i].indexOf(String(ticker).toUpperCase()) >= 0;
+      }
+      return true;
+    });
+  }
+
+  window.TickerLinks = { render: render, has: has };
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', function () { render(); });

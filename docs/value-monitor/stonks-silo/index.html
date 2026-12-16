@@ -385,6 +385,8 @@
 
 </div>
 
+<!-- 対象の銘柄の判定（TickerLinks.has）を下のスクリプトが使うので、先に読む -->
+<script src="/On-a-journey/common/ticker-links.js"></script>
 <script>
 // ---------------------------------------------------------------------------
 // Config
@@ -443,6 +445,7 @@ async function loadTanukiBadges(tickers) {
   };
   await Promise.allSettled(tickers.map(async ticker => {
     try {
+      if (!(await window.TickerLinks.has('tanuki', ticker))) return;   // TANUKIの対象外の銘柄はデータが無い
       const r = await fetch(`../tanuki_valuation/data/${ticker}/latest.json?t=${Date.now()}`);
       if (!r.ok) return;
       const d = await r.json();
@@ -622,7 +625,9 @@ async function toggleDetail(ticker) {
 
   // 追加I/K: tanuki latest.json から次回決算日・黒字転換目算を非同期注入
   try {
-    const tr = await fetch(`/On-a-journey/value-monitor/tanuki_valuation/data/${ticker}/latest.json`, {cache:'no-store'});
+    const tr = (await window.TickerLinks.has('tanuki', ticker))
+      ? await fetch(`/On-a-journey/value-monitor/tanuki_valuation/data/${ticker}/latest.json`, {cache:'no-store'})
+      : {ok: false};
     if (tr.ok) {
       const tk = await tr.json();
       // Addition I: 次回決算日
@@ -660,7 +665,9 @@ async function toggleDetail(ticker) {
 
   // 黒字化への道のり: Adj.EPS 非同期注入
   try {
-    const ar = await fetch(`/On-a-journey/value-monitor/adjusted_eps_analyzer/data/${ticker}/quarterly.json`, {cache:'no-store'});
+    const ar = (await window.TickerLinks.has('eps', ticker))
+      ? await fetch(`/On-a-journey/value-monitor/adjusted_eps_analyzer/data/${ticker}/quarterly.json`, {cache:'no-store'})
+      : {ok: false};
     if (ar.ok) {
       const aq = await ar.json();
       const quarters = aq.quarters || [];

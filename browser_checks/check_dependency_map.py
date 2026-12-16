@@ -206,7 +206,7 @@ def expected_hindenburg_active() -> tuple[Optional[bool], dict]:
 
 def start_server() -> subprocess.Popen:
     proc = subprocess.Popen(
-        [sys.executable, "-m", "http.server", str(PORT), "--directory", DOCS_DIR],
+        [sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "local_site.py"), str(PORT), DOCS_DIR],
         stdout=subprocess.DEVNULL,
         stderr=subprocess.DEVNULL,
     )
@@ -285,20 +285,23 @@ def run_browser_checks(report: RunReport) -> None:
         () => {
           const all = Array.from(document.querySelectorAll('*'));
           return all
-            .filter(e => e.tagName !== 'SCRIPT' && e.children.length === 0 && e.textContent
-                         && (e.textContent.includes('本日の実測値') || e.textContent.includes('補間表示')))
+            .filter(e => e.tagName !== 'SCRIPT' && e.textContent && e.textContent.includes('再計算の参考値'))
             .map(e => e.textContent);
         }
         """)
+        # 期待値は画面が読むファイルから（線＝recomputed。規則11: 画面は計算しない）
+        hist_path = os.path.join(DOCS_DIR, "market-monitor", "macro-pulse", "data", "05_score_history.json")
+        with open(hist_path, encoding="utf-8") as f:
+            exp_date, exp_value = json.load(f)["recomputed"][-1]
         chart_today_value = chart_info["lastPoint"]["value"][1] if chart_info else None
         chart_today_date = chart_info["lastPoint"]["value"][0] if chart_info else None
-        tooltip_has_note = any("本日の実測値" in t for t in tooltip_texts)
+        tooltip_has_note = bool(tooltip_texts)
         report.results.append(CheckResult(
             element="③ スコア推移チャート・tooltip",
-            expected=f"score={expected_score}, tooltip注記あり",
+            expected=f"score={exp_value} (date={exp_date}), tooltip注記あり",
             actual=f"score={chart_today_value} (date={chart_today_date}), tooltip注記={'あり' if tooltip_has_note else 'なし'}",
-            passed=(expected_score is not None and chart_today_value == expected_score and tooltip_has_note),
-            note="本日のチャート点はゲージと同一値・tooltipに「本日の実測値」注記が出ることを確認",
+            passed=(chart_today_value == exp_value and str(chart_today_date)[:10] == exp_date and tooltip_has_note),
+            note="線の最後の点＝05_score_history.json の recomputed の最後・tooltipに「再計算の参考値」が出ることを確認",
         ))
 
         # ⑤ Hollow Rally

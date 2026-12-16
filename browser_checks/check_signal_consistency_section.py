@@ -74,7 +74,7 @@ def pick_sparse_ticker() -> tuple[str | None, int | None]:
 
 def start_server() -> subprocess.Popen:
     proc = subprocess.Popen(
-        [sys.executable, "-m", "http.server", str(PORT), "--directory", DOCS_DIR],
+        [sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "local_site.py"), str(PORT), DOCS_DIR],
         stdout=subprocess.DEVNULL,
         stderr=subprocess.DEVNULL,
     )
@@ -88,33 +88,17 @@ def start_server() -> subprocess.Popen:
     raise RuntimeError("ローカルHTTPサーバーの起動に失敗しました")
 
 
-# stock.html:349が絶対パス`/On-a-journey/common/sec_data/normalized/...`を
-# fetchする（本番のGitHub Pagesベースパス前提）。本スクリプトはdocs/を
-# サーバールートとして配信するため、このURLだけは本番でも意味を持つ
-# 既知の環境差分であり、本チェックの対象（新設セクションのJSエラー）
-# とは無関係。check_dependency_map.pyのREADMEにも同種の注意書きあり。
-# Chromeのconsole「error」テキストにはURLが含まれない（"Failed to load
-# resource: the server responded with a status of 404 (File not found)"の
-# みで発生源不明）ため、response側でURLを突き合わせて除外する。
-_KNOWN_PRE_EXISTING_404 = "/On-a-journey/common/sec_data/normalized/"
-
-
 def check_ticker(browser, ticker: str, expect_data: bool) -> dict:
     page = browser.new_page()
     console_errors: list[str] = []
-    known_404_count = 0
     unexpected_failed_urls: list[tuple[str, int]] = []
 
     page.on("console", lambda msg: console_errors.append(msg.text) if msg.type == "error" else None)
     page.on("pageerror", lambda exc: console_errors.append(str(exc)))
 
     def on_response(resp):
-        nonlocal known_404_count
         if resp.status >= 400:
-            if _KNOWN_PRE_EXISTING_404 in resp.url:
-                known_404_count += 1
-            else:
-                unexpected_failed_urls.append((resp.url, resp.status))
+            unexpected_failed_urls.append((resp.url, resp.status))
 
     page.on("response", on_response)
     page.goto(STOCK_URL_TMPL.format(ticker=ticker), wait_until="networkidle")
@@ -129,13 +113,8 @@ def check_ticker(browser, ticker: str, expect_data: bool) -> dict:
     body_text = page.text_content("#signal-consistency-body") or ""
     chart_present = page.query_selector("#signal-consistency-chart") is not None
 
-    # console_errorsのうち「Failed to load resource」系は既知404の件数分だけ
-    # 差し引く（Chromeのconsoleテキストに発生元URLが含まれないため、件数で
-    # 相殺する近似。unexpected_failed_urlsがあれば別途errorsに追加する）
-    resource_fail_texts = [e for e in console_errors if "Failed to load resource" in e]
-    other_console_errors = [e for e in console_errors if "Failed to load resource" not in e]
-    unexplained_resource_fails = max(0, len(resource_fail_texts) - known_404_count)
-    errors = other_console_errors + [f"unexplained resource failure x{unexplained_resource_fails}"] * (1 if unexplained_resource_fails else 0) \
+    # HTTPの失敗はURLつきで unexpected_failed_urls に入るので、URLの無い console の "Failed to load resource" は数えない
+    errors = [e for e in console_errors if "Failed to load resource" not in e] \
         + [f"{url} ({status})" for url, status in unexpected_failed_urls]
 
     result = {
