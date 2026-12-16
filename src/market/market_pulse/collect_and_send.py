@@ -2045,6 +2045,12 @@ if __name__ == "__main__":
         print(f"[INFO] 事後分析の材料: {_pm.run_nightly(_now_utc)}")
     except Exception as e:
         print(f"[WARN] 事後分析の材料の作成に失敗: {type(e).__name__}: {e}")
+    # その材料からの原因の仮説（④、参考表示）。作ったら Discord に1行。失敗しても毎晩の実行は止めない
+    try:
+        import postmortem_hypotheses as _ph
+        print(f"[INFO] 事後分析の仮説: {_ph.run_nightly(_now_utc)}")
+    except Exception as e:
+        print(f"[WARN] 事後分析の仮説の作成に失敗: {type(e).__name__}: {e}")
     stage_result = build_stage_conclusions(
         structured_data, asset_flow_data, sentiment_data.get("breadth"), data_freshness.get("expected_close_date"),
         get_series=lambda sym, as_of, days: _md_series_as_of(sym, as_of, days=days), implb=implb, implc=implc,
@@ -2055,7 +2061,7 @@ if __name__ == "__main__":
     from common.market_data.calendar_universe import write_nyse_holidays   # MP-21: 画面の休場の行（data/nyse_holidays.json）
     write_nyse_holidays(os.path.join(DATA_DIR, "nyse_holidays.json"), now_utc=_now_utc)
 
-    # MP-28（指示書㉓）: AIの入力は確定した事実のJSONだけ（ニュースは渡さない）
+    # MP-28（指示書㉓）: 「AIの見解」の入力は確定した事実のJSONだけ（ニュースは渡さない。事後分析の仮説は別 → news_headlines.py の先頭の注記）
     ai_facts = build_ai_facts(stage_result, structured_data, sentiment_data, fear_greed_data, tech_pulse_data,
                               asset_flow_data, calc_credit(structured_data, asset_flow_data))
     report, haiku = analyse_market(ai_facts)
