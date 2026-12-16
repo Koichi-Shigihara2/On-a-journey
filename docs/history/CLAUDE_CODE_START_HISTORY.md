@@ -6,6 +6,10 @@
 
 ---
 
+## 2026-12-17 済んだ手順
+
+- 2026-12-17: **手順70 合格**。`docs/portfolio/scenario/CRWV/base.json` の `base_intrinsic_value` が 11.02（`00488d1883`、12-17 03:42 JST の TANUKI TAIL RSS Monitor が作り直した。PHASE2-CAP の公開前の回の 33.94 から）
+
 ## 2026-12-16 終業で「今の状態」から移した日付つきの行（2026-12-16〜2026-12-14）
 
 - 2026-12-16: fcf_swing を iv_move（理論株価 ±30% の動き＋内訳）に置き換えて公開（理論株価・判定の変化0、TANUKI VALUATION run 49722426249）。発火の確認は手順68
