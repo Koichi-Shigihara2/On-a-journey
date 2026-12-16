@@ -1921,6 +1921,13 @@ Phase 2の説明も「取得時検証6項目の実装」から「複数ソース
 - 欠けの原因が分かり、今後欠けない
 - 戻せる項目の扱いがチャット側で決まっている
 
+#### 調査と決定（2026-12-16）
+- **10-05 の欠けの原因**: その回の `Market_Pulse_Update`（run `37369996575`、10-05 20:28 UTC）が、GitHub のランナー未割り当て（"The job was not acquired by Runner of type hosted even after multiple attempts"）で、手順0件のまま15分で失敗した。同じ夜の Market Data Daily の1回も同じ理由（取得は先に済んでいて実害なし）
+- **10-01 以降の欠け**: 10-01〜12-15 の53取引日（NYSE）で、エントリが無いのは 10-05 だけ（同じ日が2つある日も無い）
+- **塞がっているか**: 原因は GitHub 側で、こちらでは防げない。検知は 10-07 から System Health の[J]が下流（Market Pulse を含む）を見る（[[EXTERNAL-TRIGGER-DOWNSTREAM-UNCHECKED-1]]）。**失敗した回を自動で取り直す仕組みは無い**（12-09 の取り直しの修正は日足の台帳の判定で、エントリには効かない）。自動の取り直しの案は IDEAS_AND_WATCH の [[EXTERNAL-TRIGGER-MARKETPULSE-RECHECK-1]]。手で直すなら、[J]の🔴を見たその日（日本時間。次の米国の引けの前）に `Market_Pulse_Update` を手で動かせば、その日のエントリができる見込み（未実証）
+- **決定（チャット側、2026-12-16）**: 欠けた日は埋め戻さない。事後分析の材料は `market_data.json` ではなく、`daily/`・5分足・見出しの保存から組む（[[MARKETPULSE-MOVE-POSTMORTEM-EPIC-1]] ③、`docs/architecture/MARKETPULSE_POSTMORTEM_STEP0.md`）
+- **状態**: 「今後欠けない」が満たされないので移していない。閉じ方（検知と手動で足りるとするか、自動の取り直しを作るか）はチャット側の判断待ち
+
 ---
 
 ### [MARKETPULSE-MOVE-POSTMORTEM-EPIC-1] 大きく動いた日（上昇・下落）の原因を事後に分析する
@@ -2009,6 +2016,8 @@ Phase 2の説明も「取得時検証6項目の実装」から「複数ソース
     → 今のcalendarはM7と保有・監視銘柄だけで時刻を持たない（`market_calendar.py:77`・`:125`）。寄与上位の決算の日時・実績の取り方は、着手時に読み取りで調べる
   - H 見出し: 前日の引け〜当日の引けの全件（ID・時刻ET・配信元・題名）
 - 前提: 1/8、①、②
+
+**STEP 0（2026-12-16、読み取りと試算だけ）:** `docs/architecture/MARKETPULSE_POSTMORTEM_STEP0.md`。材料は保存データでほぼ組める（寄与は指数との差 0.03pt 以内）。追加の取得は起動日の決算（Yahoo 最大10回）・経済指標1回・FRB 1回。案2つと決めること4つ。実装は未許可
 
 #### ④ [7/8] Grokによる原因の仮説
 - 方針の例外: 「ニュースはAIの入力に入れない」（`news_headlines.py:4`、`collect_and_send.py:1540`）の例外として、事後分析の表示に限り見出しの題名を渡す。判定・スコアには使わない
