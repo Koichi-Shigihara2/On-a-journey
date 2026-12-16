@@ -10,7 +10,7 @@ BACKLOG.md には、実害がある、または実害の確認が必要な不具
 ---
 
 ### [UI-STORY-REDESIGN-1] 全体の画面を、MARKET PULSEを参考に、画面が意図している機能がストーリーとして分かる形に直す
-**段階①（ナビ・HOME の6層の並べ替え）は実装（2026-12-16、ブランチ `ui-story-1`）。公開は撮影を見てから。**
+**段階①（ナビ・HOME の6層の並べ替え）は済（2026-12-16 公開）。**
 **設計・決定（2026-12-12）:** `docs/architecture/UI_STORY_DESIGN.md`（案A。層は ①地合い②景気③金利④候補⑤個別⑥保有。実装は 12-14 の公開の後。着手するときは BACKLOG へ移す）
 **優先度:** 低（将来の機能。着手は基盤の整備〈[[OUTPUT-INVENTORY-CHECK-1]]の各段階〉の後）
 **分類:** 表示の作り直しの案 / 全サブシステムの画面（`docs/`）
@@ -435,7 +435,7 @@ SGA（selling_general_and_administrative）・SM（selling_and_marketing）
 ---
 
 ### [MARKET-PULSE-NAV-SECTOR-VIEW-1] HOME・ナビの並びと、Market Pulseのセクター4象限の見やすさ
-**①（並び）は済（2026-12-16、ブランチ `ui-story-1`、[[UI-STORY-REDESIGN-1]] 段階①）。公開は撮影を見てから。** 並びは6層（①地合い〜⑥保有）で、定義は `docs/common/site-nav.js` の `LAYERS` の1か所。残りは②③
+**①（並び）は済（2026-12-16 公開、[[UI-STORY-REDESIGN-1]] 段階①）。** 並びは6層（①地合い〜⑥保有）で、定義は `docs/common/site-nav.js` の `LAYERS` の1か所。残りは②③
 **優先度:** 低（画面の要望。着手はBACKLOGが0件になった後）
 **登録日:** 2026-11-01
 **発見:** Koichiさんの希望（2026-11-01）

@@ -23,9 +23,9 @@
       { key: 'mp', label: 'Market Pulse', href: BASE + '/market-monitor/market-pulse/',
         cls: 'card-mp', tag: 'market summary', title: ['MARKET', 'PULSE'], desc: '今日の市場の強弱と資金の動き' }
     ] },
-    { name: '② 景気', question: '3〜6か月先に景気後退が来るか', items: [
+    { name: '② 景気', question: '景気後退が近づいているか', items: [
       { key: 'macro', label: 'MACRO PULSE', href: BASE + '/market-monitor/macro-pulse/',
-        cls: 'card-macro', tag: 'macro analysis', title: ['MACRO', 'PULSE'], desc: '3〜6か月先の景気後退リスク', status: 'LIVE · v6.0' }
+        cls: 'card-macro', tag: 'macro analysis', title: ['MACRO', 'PULSE'], desc: '景気後退の兆し', status: 'LIVE · v6.0' }
     ] },
     { name: '③ 金利', question: '次の利下げ・利上げはいつか', items: [
       { key: 'rates', label: '金利', href: BASE + '/market-monitor/rates/',
@@ -35,7 +35,7 @@
       { key: 'universe', label: '浅い段', href: BASE + '/value-monitor/universe_screen/',
         cls: 'card-universe', tag: 's&p500 screen', title: ['浅い段', 'S&P500'], desc: 'S&P500から深掘りする候補を探す' },
       { key: 'stonks', label: 'STONKS SILO', href: BASE + '/value-monitor/stonks-silo/',
-        cls: 'card-stonks', tag: 'discover · 10x candidates', title: ['STONKS', 'SILO'], desc: '赤字の成長企業から候補を探す' },
+        cls: 'card-stonks', tag: 'deficit growth', title: ['STONKS', 'SILO'], desc: '赤字の成長企業から候補を探す' },
       { key: 'eps', label: 'EPS Analyzer', href: BASE + '/value-monitor/adjusted_eps_analyzer/',
         cls: 'card-vm', tag: 'equity analysis', title: ['EPS', 'ANALYZER'], desc: '調整後EPSから割安な銘柄を探す' },
       { key: 'tanuki-score', label: 'TANUKI SCORE', href: BASE + '/value-monitor/tanuki_score/',
