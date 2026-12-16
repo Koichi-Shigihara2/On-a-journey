@@ -16,9 +16,17 @@
     .flag{color:#f59e0b;font-size:11px} .wrap{overflow-x:auto} h2{font-size:14px;margin:14px 0 6px}
     .k{font-size:11px;padding:1px 6px;border-radius:3px;border:1px solid var(--bdr);cursor:help}
     .k-invalid{color:#94a3b8}.k-na_industry{color:#a78bfa}.k-unavailable{color:#f59e0b}
+    /* 共通のヘッダー・ナビのための読み込み（site-theme.css）で、この画面の本文の大きさが変わらないようにする */
+    html body{font-size:13px !important}
+    header{margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
   </style>
+  <link rel="stylesheet" href="../../common/site-theme.css">
 </head>
-<body>
+<body data-tool="universe">
+  <header>
+    <a class="logo"></a>
+    <nav class="nav-links"></nav>
+  </header>
   <h1>浅い段のスクリーン（S&amp;P500）</h1>
   <p class="note">SEC の標準の項目と株価だけで機械的に出した数字の一覧です。<b>判定（BUY など）・理論株価・ファンダ点は出しません</b>（これらは深い段＝登録銘柄だけ）。
     「自分比」は、その銘柄自身の月末の倍率の履歴の中での現在の位置（0〜100、低いほど自分の過去より低い倍率）。異常な値は直さず「印」に出します。
@@ -146,6 +154,7 @@ fetch('data/shallow_summary.json?t=' + Date.now()).then(r => r.json()).then(d =>
   rows = d.rows; labels = d.kind_labels || {}; draw(); stat();
 }).catch(() => { document.getElementById('meta').textContent = 'データを取得できませんでした'; });
 </script>
+  <script src="../../common/site-header.js"></script>
   <script src="../../common/site-nav.js"></script>
 </body>
 </html>

@@ -51,6 +51,8 @@ body[data-tool="mp"]           { --acc: var(--tool-mp); }
 body[data-tool="macro"]        { --acc: var(--tool-macro); }
 body[data-tool="tanuki-score"] { --acc: var(--tool-tanuki-score); }
 body[data-tool="discover"]     { --acc: var(--tool-discover); }
+body[data-tool="rates"]        { --acc: var(--tool-home); }
+body[data-tool="universe"]     { --acc: var(--tool-discover); }
 body[data-tool="portfolio"]    { --acc: var(--tool-portfolio); }
 body[data-tool="tail"]         { --acc: var(--tool-tail); }
 body[data-tool="home"]         { --acc: var(--tool-home); }
@@ -75,17 +77,22 @@ a:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
 /* === 統一ナビゲーション === */
 .site-nav {
   display: flex;
-  align-items: center;
-  gap: 4px;
+  align-items: flex-end;
+  gap: 6px 3px;
   flex-wrap: wrap;
 }
+/* 層ごとのまとまり（小さい見出しの下にその層の画面を並べる。UI-STORY-REDESIGN-1 段階①） */
+.site-nav .nav-layer { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.site-nav .nav-layer + .nav-layer { border-left: 1px solid var(--bdr); padding-left: 3px; }
+.site-nav .nav-layer-name { font-size: 9px; letter-spacing: .04em; color: var(--mut); white-space: nowrap; padding: 0 4px; }
+.site-nav .nav-layer-links { display: flex; flex-wrap: wrap; gap: 0; }
 .site-nav a {
   font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: .08em;
+  font-size: 10px;
+  letter-spacing: .02em;
   color: var(--mut);
   text-decoration: none;
-  padding: 6px 10px;
+  padding: 5px 4px;
   border: 1px solid transparent;
   border-bottom: 1px solid transparent;
   transition: color .15s, border-color .15s, background .15s;
@@ -100,12 +107,6 @@ a:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
   border-bottom-color: var(--acc);
   background: color-mix(in oklab, var(--acc) 8%, transparent);
 }
-.site-nav .nav-sep {
-  width: 1px;
-  height: 14px;
-  background: var(--bdr);
-  margin: 0 4px;
-}
 /* スマホ幅ではナビを折り返さず、横スクロールの1行にする。ロゴの段の下に全幅で置く（NAV-MOBILE-1）。
  * 現在のツールは site-nav.js が見える位置までナビの中だけスクロールする */
 @media (max-width: 640px) {
@@ -113,6 +114,8 @@ a:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
   header:has(.site-nav) > :has(.site-nav) { flex: 1 1 100%; min-width: 0; max-width: 100%; }
   .site-nav { flex-wrap: nowrap; overflow-x: auto; min-width: 0; max-width: 100%; scrollbar-width: none; }
   .site-nav::-webkit-scrollbar { display: none; }
+  .site-nav .nav-layer { flex: 0 0 auto; }
+  .site-nav .nav-layer-links { flex-wrap: nowrap; }
 }
 
 /* === サブナビ（ツール内のサブページ。site-nav.js の置換対象外。NAV-LINK-INTEGRITY-1） ===
