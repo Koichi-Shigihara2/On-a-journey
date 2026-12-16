@@ -4,6 +4,15 @@
 
 ## 2026-12-16（完了）
 
+### [PHASE2-CAP-NOT-APPLIED-1] Phase2 の成長率の上限が、公開の理論株価に掛かっていない（CRWV）（2026-12-16 完了）
+**状態（2026-12-16）: 完了（公開・合格）**。案A＝上限を `maturity_config.get_maturity_profile` の1か所で掛け、`core_calculator.py` の直書きを消した（`45eb819ac2`、merge `6e93980078`）。TANUKI VALUATION run 49711775010（手で1回）で CRWV が 33.94→11.02・WATCH→SELL（`method_change` の印・Discord の 🛠 の節）、ほかの100銘柄の理論株価・判定の変化0。画面の Phase2 の札は「4年 @ 15.0%（設定 20.0%、セクター上限）」。TAIL の CRWV の DCF シナリオは次の RSS Monitor の実行で 11.02 になる（手元の生成で確認）。
+**型・処置:** 型B（同じ規則を2か所で違う形で適用）・直した
+**優先度:** 高
+**登録日:** 2026-12-16
+**発見・原因・範囲:** `docs/architecture/PHASE2_CAP_STEP0.md`（2026-05-22 から全版。決定は §7）。
+
+---
+
 ### [GROWTH-PREMIUM-REVERSE-DCF-UNIFY-1] GROWTH_PREMIUM の判定が、割り引きの無い1段の逆算（5年 CAGR）を使っていて、reverse_g と二重の規則になっている（2026-12-16 完了）
 **状態（2026-12-16）: 完了（公開・合格）**。案1＝GROWTH_PREMIUM の判定を廃止（入り口は TRIM）。kaihatsu `d5a747fbcb`（ブランチ `growth-premium-retire-1`）。TANUKI VALUATION run 49547702818（手で1回）で S が GROWTH_PREMIUM→TRIM（`method_change` の印・Discord 🛠）、ほかの理論株価・判定・funda・timing の変化 0（公開前 `dbb9e3ad61` と全銘柄を比較）。表示の写し2か所を `reverse_g` に、`consensus_growth_clamped` を stock.html が読む、CHECK-INV-3 の `implied_growth` は `common/reverse_growth.py` の1か所。SCORE 画面の GROWTH_PREMIUM カードは消し、ラベル・色・Classification は過去の記録のために残した。決定と実装・過去の記録の読み手の表: docs/architecture/GROWTH_PREMIUM_REVERSE_DCF_STEP0.md
 **型・処置:** 規則の二重・直す（登録だけ。実装しない）

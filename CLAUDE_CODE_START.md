@@ -5,7 +5,8 @@
 
 ## 今の状態（2026-12-15 終業。手順65 合格・EXPECTATIONS ① 公開・GROWTH_PREMIUM 廃止）
 
-- BACKLOG.md のアクティブは **28件**（`^### [` の機械カウント）。rcc NG 0・WARN 232〔12-15 の実測。うち +23 は別セッションの rates 画面の `macro_outlook.json` のキー〕、pytest 3474件通過・失敗0・skip 4（12-16）、audit 0。二重の規則（CHECK-INV-3 の検出器）は **NG 0・WARN 0**（2026-12-16 の実測。台帳 `KNOWN_DUPLICATE_RULES` は全段階で空、`CAGR_MAX_SWING` は skip_line）。コマンド: `env -u DISCORD_WEB_HOOK python -m pytest tests/ src/subport/day_trade/test_logic.py -q -p no:cacheprovider`（`PYTHONUTF8=1`。約5〜8分。長いので分けるときは`-k`で絞る）＋`common/sec_data/audit.py`＋`report_consistency_check.py --fail-on-ng`
+- BACKLOG.md のアクティブは **27件**（`^### [` の機械カウント）。rcc NG 0・WARN 232〔12-15 の実測。うち +23 は別セッションの rates 画面の `macro_outlook.json` のキー〕、pytest 3474件通過・失敗0・skip 4（12-16）、audit 0。二重の規則（CHECK-INV-3 の検出器）は **NG 0・WARN 0**（2026-12-16 の実測。台帳 `KNOWN_DUPLICATE_RULES` は全段階で空、`CAGR_MAX_SWING` は skip_line）。コマンド: `env -u DISCORD_WEB_HOOK python -m pytest tests/ src/subport/day_trade/test_logic.py -q -p no:cacheprovider`（`PYTHONUTF8=1`。約5〜8分。長いので分けるときは`-k`で絞る）＋`common/sec_data/audit.py`＋`report_consistency_check.py --fail-on-ng`
+- 2026-12-16: PHASE2-CAP-NOT-APPLIED-1 を公開（案A。CRWV が 33.94→11.02・WATCH→SELL、ほかの変化0、TANUKI VALUATION run 49711775010）→ BACKLOG_DONE へ
 - 2026-12-16: GROWTH-PREMIUM-REVERSE-DCF-UNIFY-1 を公開（案1。S が GROWTH_PREMIUM→TRIM、ほかの変化0、TANUKI VALUATION run 49547702818）→ BACKLOG_DONE へ（アクティブ26件）
 - 2026-12-15: 手順65 合格（IOT 28.40・DELL 209.52）。EXPECTATIONS-INVESTING-EPIC-1 ① を公開（逆算 (a)(b)(c)・金利感応度チェック廃止。理論株価・判定の変化0）。GROWTH-PREMIUM-REVERSE-DCF-UNIFY-1 を登録（アクティブ27件）
 - 2026-12-14: `INSTANCE-GAP-ANY-AGE-1`（instance から足す条件・TTM の窓・Q4 の別名）と FCF の基準・成長の上限の印（手順67）を公開。SMTC 21.22→41.80（WATCH→TRIM）・印は SMTC だけ。最初の回は9銘柄に偽の印が付き同日に直した（CHAT_RULES 事例49）。2026-12-15: 手順65 合格（IOT 28.40・DELL 209.52、IOT・DELL に印、INSTANCE-GAP-ANY-AGE-1 移設）
