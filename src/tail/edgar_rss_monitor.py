@@ -40,6 +40,7 @@ POSITIONS_INDEX   = os.path.join(DATA_DIR, "positions_index.json")
 POSITIONS_DIR     = os.path.join(DATA_DIR, "positions")
 RSS_STATE_PATH    = os.path.join(DATA_DIR, "rss_state.json")
 REVIEW_QUEUE_PATH = os.path.join(DATA_DIR, "review_queue.json")
+RSS_FETCH_STATUS_PATH = os.path.join(DATA_DIR, "rss_fetch_status.json")
 
 JST = ZoneInfo("Asia/Tokyo")
 
@@ -86,7 +87,7 @@ def _fetch_rss_form(cik: str, form_type: str) -> tuple:
     url = (
         "https://www.sec.gov/cgi-bin/browse-edgar"
         f"?action=getcompany&CIK={cik}&type={form_type}"
-        "&dateb=&owner=include&count=5&search_text=&output=atom"
+        "&dateb=&owner=include&count=10&search_text=&output=atom"   # SEC が受け付けるのは 10・20…（5 は HTTP 400）
     )
     try:
         r = sec_get(url, "TAIL RSS")
@@ -410,6 +411,7 @@ def process_ticker(
     state: Dict[str, Any],
     queue: Dict[str, Any],
     now_jst: datetime,
+    fetch_failures: Optional[List[str]] = None,
 ) -> List[Dict[str, Any]]:
     """
     RSS で最新提出を確認し、必要に応じてキューへ追加・遅延を記録。
@@ -418,6 +420,8 @@ def process_ticker(
     alerts: List[Dict[str, Any]] = []
 
     latest, failed = fetch_rss_latest(cik)
+    if failed and fetch_failures is not None:
+        fetch_failures.append(ticker)
     if latest is None:
         print(f"  [{ticker}] RSS 取得失敗 → スキップ")
         return alerts
@@ -521,6 +525,38 @@ def process_ticker(
     return alerts
 
 
+def report_fetch_failures(tickers: List[str], failed: List[str], now_jst: datetime, all_holdings: bool) -> None:
+    """RSS の取得の失敗を見えるようにする（2026-12-16。全銘柄が失敗しても success のまま、11月中旬から気づかなかった）。
+
+    - 全銘柄の実行の結果を RSS_FETCH_STATUS に残す。System Health の [F] が読み、失敗の銘柄があれば ⚠️ にする
+    - 全銘柄が失敗した実行は、ワークフローの最後の段（--assert-fetched）がこの記録を読んで失敗にする
+      （ここで終了コードを立てると、後ろの段と commit が飛ぶ）
+    """
+    if all_holdings:
+        os.makedirs(DATA_DIR, exist_ok=True)
+        with open(RSS_FETCH_STATUS_PATH, "w", encoding="utf-8") as f:
+            json.dump({"checked_at": now_jst.isoformat(), "tickers": len(tickers), "failed": failed},
+                      f, ensure_ascii=False, indent=2)
+    if not failed:
+        return
+    print(f"\n⚠ RSS の取得に失敗した銘柄: {len(failed)}/{len(tickers)}（{'・'.join(failed)}）")
+
+
+def assert_fetched() -> int:
+    """直近の全銘柄の実行で、全銘柄の取得が失敗していれば 1（記録が読めないときも 1）。"""
+    try:
+        with open(RSS_FETCH_STATUS_PATH, encoding="utf-8") as f:
+            status = json.load(f)
+        total, failed = int(status["tickers"]), status["failed"]
+    except (OSError, ValueError, KeyError, TypeError) as e:
+        print(f"::error::RSS の取得の記録が読めない: {type(e).__name__}: {e}")
+        return 1
+    if total and len(failed) >= total:
+        print(f"::error::RSS の取得が全銘柄（{total}）で失敗した（Run RSS monitor の段のログを読む）")
+        return 1
+    return 0
+
+
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 # エントリーポイント
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -583,7 +619,11 @@ def main() -> None:
         "--ticker", nargs="+",
         help="対象ティッカー（省略時は positions_index.json の全保有ポジションを自動取得）",
     )
+    parser.add_argument("--assert-fetched", action="store_true",
+                        help="監視はせず、直近の全銘柄の実行で取得が全部失敗していれば終了コード1（ワークフローの最後の段）")
     args = parser.parse_args()
+    if args.assert_fetched:
+        sys.exit(assert_fetched())
 
     now_jst = datetime.now(JST)
     print(f"TANUKI TAIL EDGAR RSS Monitor — {now_jst.strftime('%Y-%m-%d %H:%M:%S %Z')}")
@@ -615,13 +655,16 @@ def main() -> None:
 
     # RSS チェック
     print("\n── RSS チェック ──")
+    fetch_failures: List[str] = []
     for ticker in tickers:
         cik = cik_map.get(ticker)
         if not cik:
             print(f"  [{ticker}] CIK 不明 → スキップ")
+            fetch_failures.append(ticker)
             continue
-        alerts = process_ticker(ticker, cik, state, queue, now_jst)
+        alerts = process_ticker(ticker, cik, state, queue, now_jst, fetch_failures)
         all_alerts.extend(alerts)
+    report_fetch_failures(tickers, fetch_failures, now_jst, all_holdings=not args.ticker)
 
     # 保存
     save_state(state)

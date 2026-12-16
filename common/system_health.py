@@ -228,12 +228,25 @@ def check_f_tail() -> tuple[str, bool, str]:
 
     total  = len(thesis_tickers)
     n_miss = len(missing_ctrl)
-    ok     = n_miss == 0
+    rss_failed = _rss_fetch_failed()
+    ok     = n_miss == 0 and not rss_failed
     icon   = "✅" if ok else "⚠️ "
     detail = f"{total - n_miss}/{total}件 ctrl/latest.json 存在"
     if missing_ctrl:
         detail += f" (不足: {', '.join(missing_ctrl)})"
+    if rss_failed:
+        detail = f"RSSの取得失敗 {len(rss_failed)}銘柄 ({', '.join(rss_failed)}) / " + detail
     return f"{icon} {detail}", ok, detail
+
+
+def _rss_fetch_failed(path: Optional[str] = None) -> list:
+    """TAIL の RSS Monitor の直近の全銘柄の実行で、取得に失敗した銘柄（edgar_rss_monitor.py が書く。記録が無ければ空）。"""
+    path = path or os.path.join(os.path.dirname(_TAIL_POSITIONS), "rss_fetch_status.json")
+    try:
+        with open(path, encoding="utf-8") as f:
+            return list(json.load(f).get("failed") or [])
+    except (OSError, ValueError):
+        return []
 
 
 # ── G. HypeCore poc.json 健全性・鮮度 ────────────────────────────────

@@ -598,6 +598,7 @@ _TAIL.update(
         "docs/portfolio/tail/data/journal.json": "売買・仮説の見直しの記録（判断の日誌）。画面の入力から書く（人の入力）",
         "/tmp/tail_commit_message.txt": "TANUKI_TAIL_Position_Writeの1回の書き込みのcommitの件名（同じワークフローの後の段が git commit -F で読む）",
         "docs/portfolio/tail/data/rss_state.json": "SEC EDGARのRSSで見た銘柄ごとの最後の提出・確認の日時（新規提出・提出の遅れの判定に使う）。",
+        "docs/portfolio/tail/data/rss_fetch_status.json": "RSS Monitor の直近の全銘柄の実行で、取得に失敗した銘柄。ワークフローの最後の段（全銘柄の失敗は失敗にする）と System Health の [F] が読む",
         "docs/portfolio/tail/data/review_queue.json":
             "四半期のレビューを作る待ち行列（新規提出で積み、レビューを作ったら completed・古い期は superseded）",
         "docs/portfolio/tail/data/reviews/{T}_{Q}_review.json":

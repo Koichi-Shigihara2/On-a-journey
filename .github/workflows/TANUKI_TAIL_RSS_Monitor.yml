@@ -127,6 +127,7 @@ jobs:
           git config merge.ours.driver true
           # 保有銘柄の出来事の印（common/event_marks.py、[[EVENT-RISK-UNMODELED-1]]）
           if [ -d docs/common/event_marks ]; then git add docs/common/event_marks/; fi
+          if [ -f docs/portfolio/tail/data/rss_fetch_status.json ]; then git add docs/portfolio/tail/data/rss_fetch_status.json; fi
           git add docs/portfolio/tail/data/rss_state.json \
                   docs/portfolio/tail/data/review_queue.json \
                   docs/portfolio/tail/data/reviews/ \
@@ -140,3 +141,8 @@ jobs:
             git commit -m "chore: TANUKI TAIL RSS state 更新 $(date +'%Y-%m-%d')"
             bash .github/scripts/push_with_retry.sh kaihatsu
           fi
+
+      # 全銘柄の RSS の取得が失敗した実行は失敗にする（commit の後。2026-12-16）
+      - name: Fail when every RSS fetch failed
+        if: github.event.inputs.ticker == ''
+        run: python src/tail/edgar_rss_monitor.py --assert-fetched
