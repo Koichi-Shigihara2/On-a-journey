@@ -3,17 +3,15 @@
 > 2026-11-06 から細くした。**今の状態・未済の確認手順・決まりへの参照だけ**を置く（行数の上限は `tests/test_claude_code_start_thin.py`）。
 > 日付つきの記録・件数の推移・済んだ手順は `docs/history/CLAUDE_CODE_START_HISTORY.md`。終業のまとめは `PROJECT_STATUS.md`。
 
-## 今の状態（2026-12-15 終業。手順65 合格・EXPECTATIONS ① 公開・GROWTH_PREMIUM 廃止）
+## 今の状態（2026-12-16 終業）
 
-- BACKLOG.md のアクティブは **25件**（`^### [` の機械カウント）。rcc NG 0・WARN 232〔12-15 の実測。うち +23 は別セッションの rates 画面の `macro_outlook.json` のキー〕、pytest 3474件通過・失敗0・skip 4（12-16）、audit 0。二重の規則（CHECK-INV-3 の検出器）は **NG 0・WARN 0**（2026-12-16 の実測。台帳 `KNOWN_DUPLICATE_RULES` は全段階で空、`CAGR_MAX_SWING` は skip_line）。コマンド: `env -u DISCORD_WEB_HOOK python -m pytest tests/ src/subport/day_trade/test_logic.py -q -p no:cacheprovider`（`PYTHONUTF8=1`。約5〜8分。長いので分けるときは`-k`で絞る）＋`common/sec_data/audit.py`＋`report_consistency_check.py --fail-on-ng`
-- 2026-12-16: fcf_swing を iv_move（理論株価 ±30% の動き＋内訳）に置き換えて公開（理論株価・判定の変化0、TANUKI VALUATION run 49722426249）。発火の確認は手順68
-- 2026-12-16: PHASE2-CAP-NOT-APPLIED-1 を公開（案A。CRWV が 33.94→11.02・WATCH→SELL、ほかの変化0、TANUKI VALUATION run 49711775010）→ BACKLOG_DONE へ
-- 2026-12-16: MARKETPULSE-MOVE-POSTMORTEM-EPIC-1（大きく動いた日の事後分析 ①〜⑤）を公開 → BACKLOG_DONE へ（アクティブ25件）。発火の確認は手順69
-- 2026-12-16: GROWTH-PREMIUM-REVERSE-DCF-UNIFY-1 を公開（案1。S が GROWTH_PREMIUM→TRIM、ほかの変化0、TANUKI VALUATION run 49547702818）→ BACKLOG_DONE へ（アクティブ26件）
-- 2026-12-15: 手順65 合格（IOT 28.40・DELL 209.52）。EXPECTATIONS-INVESTING-EPIC-1 ① を公開（逆算 (a)(b)(c)・金利感応度チェック廃止。理論株価・判定の変化0）。GROWTH-PREMIUM-REVERSE-DCF-UNIFY-1 を登録（アクティブ27件）
-- 2026-12-14: `INSTANCE-GAP-ANY-AGE-1`（instance から足す条件・TTM の窓・Q4 の別名）と FCF の基準・成長の上限の印（手順67）を公開。SMTC 21.22→41.80（WATCH→TRIM）・印は SMTC だけ。最初の回は9銘柄に偽の印が付き同日に直した（CHAT_RULES 事例49）。2026-12-15: 手順65 合格（IOT 28.40・DELL 209.52、IOT・DELL に印、INSTANCE-GAP-ANY-AGE-1 移設）
+- BACKLOG.md のアクティブは **25件**（`^### [` の機械カウント）。ゲート: pytest 3523件通過・失敗0・skip 4、audit 0、rcc NG 0・WARN 232、browser_checks 7本通過。二重の規則（CHECK-INV-3）は NG 0・WARN 0。コマンド: `env -u DISCORD_WEB_HOOK python -m pytest tests/ src/subport/day_trade/test_logic.py -q -p no:cacheprovider`（`PYTHONUTF8=1`。約6〜8分。長いので分けるときは`-k`で絞る）＋`common/sec_data/audit.py`＋`report_consistency_check.py --fail-on-ng`
+- **12-16 に公開したもの**: ①出来事の印 `event_marks`（EVENT-RISK-UNMODELED-1）②TAIL の RSS Monitor の取得の修正 ③PHASE2-CAP（CRWV 33.94→11.02・WATCH→SELL）④理論株価の動きの印と内訳 `iv_move`（fcf_swing の置き換え）⑤UI-STORY-REDESIGN-1 段階①（ナビと HOME を6層に）⑥browser_checks の失敗4本と STONKS の 404 の修正 ⑦大きく動いた日の事後分析 ③〜⑤（材料・Grok の仮説・`market-pulse/postmortem.html`）。ほかに EXPECTATIONS ②・GROWTH-PREMIUM・二重の規則の台帳の直し
+- **発火待ち**: 手順68（`iv_move`）・手順69（事後分析の夜の回）。**明日の朝の確認**: 手順70（TAIL の CRWV の DCF シナリオ）
+- **持ち場の分担**: MACRO PULSE と金利の画面は**別のチャットが持つ**（このチャットでは直さない。worktree の `macro-outlook-1`・`rate-turn-screen-1`・`rates-*` と、ブランチ `feature/macro-pulse-*` も触らない）
+
 - **運用の決まり（2026-12-11）: Market Data Daily を手で動かすのは米国の引け（21:00Z ごろ。冬時間。引けの20分後の21:20Z 以降）の後だけ。** 取引時間中に動かすと、その日の足が暫定（`_provisional`・途中の値）で保存される（12-10 は手順62 で 15:30Z に動かし、全577行が途中の値になった）。起動ガードは、暫定の行を「終値がそろっている」に数えていたため、引けの後の起動 3回（20:25Z 以降）がすべて cancelled になった。ガードは暫定を数えないよう直した（`common/market_data/daily_guard.py`）。暫定の行は `python scripts/analysis/daily_intraday_rows_scan.py --out X` → `python common/market_data/fetcher.py --repair-provisional X` で確定値にできる
-- **未公開のコードの置き場所**: **無し**（12-15 終業。手順65 合格・EXPECTATIONS ① 公開・GROWTH_PREMIUM 廃止を kaihatsu に入れた。使い終えたブランチ instance-gap-ttm-reach-1・fcf-base-swing-mark-1・expectations-reverse-1・growth-premium-retire-1 は削除済み。残るブランチは別セッションの作業用〈macro-outlook-1・rate-turn-screen-1・rates-layout の worktree〉と古い過去の作業）
+- **未公開のコードの置き場所**: **このチャットの分は無し**（12-16 終業。役目を終えたブランチは削除済み）。kaihatsu に入っていないコミットが残るブランチ（`parser-layer3-*`・`pit-4`・`sec-*`・`tanuki-*`・`deficit-quality-adopt-1`・`dilution-unify-1`・`stonks-runway-ttm` の一部）は、中身を確かめていないので残した
 - 次の作業の順と注記は `PROJECT_STATUS.md` の「次の作業」が正
 - **終業の数の行数は `python tools/count_close.py` の出力だけを使う**（範囲: git の追跡の `.py` から `venv/`・`tests/`・`test_*` を除く。`tools/` は含める。定義は `PROJECT_STATUS.md`「終業の数の数え方の固定」）
 - 依頼文の見出しの【Opus】【Sonnet】に合わせて `/model` で切り替える（`CHAT_RULES.md`「モデルの使い分け」。付いていない依頼はOpus）
@@ -30,6 +28,11 @@
 ## 次回の確認手順（未済のものだけ。日時〈JST〉の順。番号は前のまま〈BACKLOGが番号を参照するため〉）
 
 済んだ手順・日付つきの確認の記録は `docs/history/CLAUDE_CODE_START_HISTORY.md`。各項目は「日時｜期限｜確認の手順」。
+
+70. **TAIL の CRWV の DCF シナリオが、PHASE2-CAP の後の値になったか**（`[[PHASE2-CAP-NOT-APPLIED-1]]`、2026-12-16 公開）
+   - 日時: 12-17 朝（12-16 08:00 UTC の定時の `TANUKI_TAIL_RSS_Monitor` が遅れて動いた後。`gh run list` で先に確かめる）
+   - 期限: 12-18
+   - 確認の手順: `docs/portfolio/scenario/CRWV/base.json` の `base_intrinsic_value` が **11.02**（12-16 終業時点は公開前の回が作った 33.94）。TAIL の画面の CRWV のシナリオも同じ値。違えば、その回のログの `tail_dcf_bridge` を読む。確かめたら、この手順を履歴へ移す
 
 69. **大きく動いた日の事後分析の材料の、夜の回での確認**（`[[MARKETPULSE-MOVE-POSTMORTEM-EPIC-1]]` ③④⑤、2026-12-16 公開。移設済み）
    - 日時: ①起動しない夜＝次の夜の回（12-17 朝）②発火待ち＝次に S&P500 か NASDAQ が ±2σ 動いた日の夜の回

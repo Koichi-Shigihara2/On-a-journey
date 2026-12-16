@@ -6,6 +6,17 @@
 
 ---
 
+## 2026-12-16 終業で「今の状態」から移した日付つきの行（2026-12-16〜2026-12-14）
+
+- 2026-12-16: fcf_swing を iv_move（理論株価 ±30% の動き＋内訳）に置き換えて公開（理論株価・判定の変化0、TANUKI VALUATION run 49722426249）。発火の確認は手順68
+- 2026-12-16: PHASE2-CAP-NOT-APPLIED-1 を公開（案A。CRWV が 33.94→11.02・WATCH→SELL、ほかの変化0、TANUKI VALUATION run 49711775010）→ BACKLOG_DONE へ
+- 2026-12-16: MARKETPULSE-MOVE-POSTMORTEM-EPIC-1（大きく動いた日の事後分析 ①〜⑤）を公開 → BACKLOG_DONE へ（アクティブ25件）。発火の確認は手順69
+- 2026-12-16: GROWTH-PREMIUM-REVERSE-DCF-UNIFY-1 を公開（案1。S が GROWTH_PREMIUM→TRIM、ほかの変化0、TANUKI VALUATION run 49547702818）→ BACKLOG_DONE へ（アクティブ26件）
+- 2026-12-15: 手順65 合格（IOT 28.40・DELL 209.52）。EXPECTATIONS-INVESTING-EPIC-1 ① を公開（逆算 (a)(b)(c)・金利感応度チェック廃止。理論株価・判定の変化0）。GROWTH-PREMIUM-REVERSE-DCF-UNIFY-1 を登録（アクティブ27件）
+- 2026-12-14: `INSTANCE-GAP-ANY-AGE-1`（instance から足す条件・TTM の窓・Q4 の別名）と FCF の基準・成長の上限の印（手順67）を公開。SMTC 21.22→41.80（WATCH→TRIM）・印は SMTC だけ。最初の回は9銘柄に偽の印が付き同日に直した（CHAT_RULES 事例49）。2026-12-15: 手順65 合格（IOT 28.40・DELL 209.52、IOT・DELL に印、INSTANCE-GAP-ANY-AGE-1 移設）
+
+---
+
 ## 2026-12-15 終業で「今の状態」から移した日付つきの行（2026-12-12〜2026-11-29）
 
 - 2026-12-12（土、文書と試算だけ。kaihatsu のコード・データ・ワークフローは変えていない）: **決まったこと**（記録は `docs/architecture/`）: ①`UI_STORY_DESIGN.md` §8＝案A（ナビ・HOMEの並べ替えと前段の結論の帯）、層は ①地合い②景気③金利④候補⑤個別⑥保有、金利は独立の画面、閲覧の記録は取らない ②`MACROPULSE_BACKTEST_STEP0.md` §11・§12＝後退（NBER）が主・窓12か月・定義Aが主、ALFRED の再試算で改定の偏りは結論を覆さない（評価できる後退は1〜3回）、STEP 1 は 成績の1行→合成スコアの成績→境目の見直し ③`EXPECTATIONS_INVESTING_STEP0.md` §7・§8＝案A（WACC・10年・三段・3つの問い）、`required_growth_rf` と「金利感応度チェック」は①で置き換え ④`TANUKI_FCF_BASE_SWING_STEP0.md` §7＝規則は変えず、FCF の基準 ±30% または `CAGR_max` の段の変化の印を参考表示に出す。**順番**: 12-13 手順63・64 → 12-14 instance-gap-ttm-reach-1 の公開（ブランチ `instance-gap-ttm-reach-1`、merge・scope の作り直し・method_change の note・FCF 基準の印〈手順67〉の merge・SEC Data Update を手で1回）→ 12-15 手順65 → EXPECTATIONS ①。BACKLOG に TANUKI-FCF-BASE-SWING-1 登録済み（アクティブ26件のまま）。APLD WARN-29/59 を片付けた（5952555f93・b8b7194173）。rcc NG 0・WARN 212、pytest 3410・skip 4（kaihatsu `8724b76d57`）。
