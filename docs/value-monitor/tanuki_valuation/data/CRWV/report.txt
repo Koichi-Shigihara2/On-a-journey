@@ -1,18 +1,17 @@
 CRWV INTEGRATED INVESTMENT REPORT
-Generated: 2026-12-16T09:41:25+09:00
+Generated: 2026-12-16T12:42:41+09:00
 Price: $41.24
 Validation_Status: PASS (品質ゲート: 全チェック通過)
 
 [1. TANUKI SCORE]
-Classification: WATCH
-Classification_Pre_Rounding: HOLD
+Classification: SELL
 Funda_Score: 45/100
 Timing_Score (components):
-  Deviation_Rate: -17.7%
+  Deviation_Rate: -73.3%
   MA200_Deviation: -51.0%
   HypeCore_Phase: Phase4 (期待剥落期)
-  Analyst_Consensus: Buy | Target: $105 median ($39-$268) | 41 analysts | vs IV: +209.3%
-Comment: DCF信頼性LOW(実績FCF赤字)のためupside依存判定を抑制→WATCH
+  Analyst_Consensus: Buy | Target: $105 median ($39-$268) | 41 analysts | vs IV: +853.1%
+Comment: 割高(-73%超)、FCFマイナス（投資フェーズ）、売上成長加速
 Definition:
 
 Funda_Score: Composite score of financial health,
@@ -33,7 +32,7 @@ Matrix: ④キャッシュ創出力系
 Quadrant: 左下
 Label: 割高×低FCF
 Key_Metric_Y: FCF_Margin = -141.3%
-Deviation_Rate: -17.7%
+Deviation_Rate: -73.3%
 Thresholds:
   RICE_Threshold: 3.0/1.0/0 (>=3.0=high, 1.0-3.0=medium, 0-1.0=low, <0=undefined OCF-negative)
   ROE_Threshold: 15% (above=high profitability)
@@ -58,14 +57,14 @@ Positive deviation = undervalued (intrinsic > current)
 
 [3. TANUKI VALUATION]
 Current_Price: $41.24
-Intrinsic_Value_BASE: $33.94
-Deviation_BASE: -17.7%
+Intrinsic_Value_BASE: $11.02
+Deviation_BASE: -73.3%
 Scenarios:
-BEAR: Growth=35.0%, IV=$7.65, Deviation=-81.5%
-BASE: Growth=50.0%, IV=$33.94, Deviation=-17.7%
-BULL: Growth=60.0%, IV=$54.39, Deviation=+31.9%
-Return_Outlook(BASE): 1年後: $50.91 (+23.4%) / 3年後: $114.55 (+177.8%) / 5年後: $257.73 (+525.0%)
-  5yr_Annualized_Return: +44.3%/yr
+BEAR: Growth=35.0%, IV=$-9.96, Deviation=-124.2%
+BASE: Growth=50.0%, IV=$11.02, Deviation=-73.3%
+BULL: Growth=60.0%, IV=$27.34, Deviation=-33.7%
+Return_Outlook(BASE): 1年後: $16.53 (-59.9%) / 3年後: $37.19 (-9.8%) / 5年後: $83.68 (+102.9%)
+  5yr_Annualized_Return: +15.2%/yr
 Growth_Rate_Rec: 64.9% (recommended)
 Growth_Rate_Parallel: 採用値 50.0%（segment_xbrl） / 参考 64.9%（実績CAGR等ベース）
   ⚠️ 実績YoY(直近最大4四半期平均)は125.7%だが、上限50%でクリップして採用（一時的な変動を複数年DCFへそのまま複利適用しないため。calculate_fcf_cagr()と同じ基準）。
@@ -74,9 +73,15 @@ TTM_YoY_Growth: 167.9%
 Discount_Rate_Primary: 10.00% (DCF discount rate used)
 WACC_CAPM_Reference: 12.00%
   参考①β込みWACC_IV: $-12.89 (Deviation: -131.2%)
-  参考②Rf理論上限_IV（Rf 4.84%、^TNX 2026-12-15）: $563.15 (Deviation: +1265.5%)
+  参考②Rf理論上限_IV（Rf 4.84%、^TNX 2026-12-15）: $415.68 (Deviation: +908.0%)
 Terminal_Growth_Rate: 3.5%
 Beta: 1.35
+Valuation_Gap_Analysis:
+  DCF_IV:           $11 (保守的FCFベース・現在実力値)
+  Market_Price:     $41
+  Gap:              -73% (市場が将来成長を先取り)
+  Current_FCF:      $0.72B
+  Implied_Growth:   68%/yr (理論株価と同じ式で、今の株価に合う phase1 の成長率)
 ⚠️ 構造的赤字銘柄: 5年・2年平均とも実績FCFが負です。
    [会計処理上の問題ではなく実際にキャッシュを消費している状態のため、
     以下のDCF/IVは参考値程度に留めてください。STONKS SILOの赤字銘柄
@@ -90,23 +95,23 @@ DCF_Reliability: LOW ⚠️ (FCF実績マイナス: revenue_floor適用, IV参�
   [Policy A: LOW時はBUY/TRIM/HOLD/WATCHをWATCHへ丸め。SELL/PASSは維持。
    FCF実績がマイナスのためIVはrevenue_floorベース推定値。IV絶対値より方向感参考用。]
 Guidance_Gap: 成長率 50.0% − アナリストの売上予想の伸び（次の会計年度・44人）107.7% = -57.7pt／EPS予想の改定（次の会計年度・30日）引き上げ16・引き下げ6
-Upside_Context: β込みWACCの上昇余地 -131%／逆算した成長率 53.7%・TANUKI 50.0%との差 -3.7pt・アナリストの売上予想 107.7%との差 +54.0pt／コンセンサスの売上成長 60.0% なら: 利益の水準が今の 0.90 倍／5 年続く
-DCF_FCF_PV: $17.55B (Ph1=$7.64B + Ph2=$9.91B, 5yr, pre-alpha, Rm=10%)
-Maturity_Profile: Phase1=4yr@0.0%, Phase2=4yr@20.0%
+Upside_Context: β込みWACCの上昇余地 -131%／逆算した成長率 67.7%・TANUKI 50.0%との差 -17.7pt・アナリストの売上予想 107.7%との差 +40.1pt／コンセンサスの売上成長 60.0% なら: 利益の水準が今の 1.13 倍／6 年続く
+DCF_FCF_PV: $15.33B (Ph1=$7.30B + Ph2=$8.04B, 5yr, pre-alpha, Rm=10%)
+Maturity_Profile: Phase1=4yr@0.0%, Phase2=4yr@15.0%
 DCF_Phase1_Taper: 50.0% → 15.0% (5yr linear taper to Phase2 growth, DCF-1b; path=50.0%, 41.2%, 32.5%, 23.8%, 15.0%)
-DCF_TV_PV:  $44.76B (terminal value present value, pre-alpha, Rm=10%)
-DCF_v0:     $62.31B (= FCF_PV + TV_PV, Rm=10% enterprise value)
+DCF_TV_PV:  $34.16B (terminal value present value, pre-alpha, Rm=10%)
+DCF_v0:     $49.50B (= FCF_PV + TV_PV, Rm=10% enterprise value)
 Alpha_Premium: 0.0000 (HypeCore expectation premium; Rm basis)
 RPO_PV: $0
 Growth_Option_PV: $0
-Equity_Value: $18.97B (= v0 + RPO_PV + GO_PV + Net_Cash $-43.34B)
+Equity_Value: $6.16B (= v0 + RPO_PV + GO_PV + Net_Cash $-43.34B)
 Shares_Used: 559.0M (source: sec_weighted)
-→ Intrinsic_Value: $33.94 (= Equity_Value ÷ Shares_Used)
+→ Intrinsic_Value: $11.02 (= Equity_Value ÷ Shares_Used)
 Sensitivity_Matrix (WACC×成長期間 → IV/share):
   WACC\Years  3yr  5yr  7yr
-  9.0%       $8.51  $58.31  $134.83
-  10.0%       $-6.09  $33.94  $94.43
-  11.0%       $-16.74  $16.26  $65.29
+  9.0%       $-7.52  $29.74  $84.99
+  10.0%       $-19.15  $11.02  $55.03
+  11.0%       $-27.64  $-2.61  $33.35
 Financial_Health:
   Net_Debt: $+43.34B (negative=net cash)
   Total_Debt: $47.52B  Cash: $4.12B  ST_Invest: $0.06B
@@ -338,7 +343,7 @@ Note: Uses ForwardEPS from yfinance (analyst consensus).
 Short_Report_Target: yes
 Short_Interest: 30.6%
 Institutional_Ownership: N/A (not in data source)
-Analyst_Consensus: Buy | Target: $105 median ($39-$268) | 41 analysts | vs IV: +209.3%
+Analyst_Consensus: Buy | Target: $105 median ($39-$268) | 41 analysts | vs IV: +853.1%
 Insider_Activity: Sell優勢 | 買い0件 / 売り68件 | 直近90日
 Runway_Months: 2.5
 Runway_Basis: 直近4四半期（営業CF−設備投資）・期末 2026-09-30
