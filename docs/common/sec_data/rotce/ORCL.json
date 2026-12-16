@@ -489,7 +489,7 @@
   {
    "end": "2025-11-30",
    "quarter_net_income": 6135000000,
-   "net_income_source": "net_income",
+   "net_income_source": "common_diluted",
    "ttm_net_income": 15425000000,
    "tce": -36016000000,
    "components": {
@@ -532,9 +532,9 @@
   },
   {
    "end": "2026-05-31",
-   "quarter_net_income": 4304000000,
-   "net_income_source": "net_income",
-   "ttm_net_income": 17065000000,
+   "quarter_net_income": 4223000000,
+   "net_income_source": "common_diluted",
+   "ttm_net_income": 16984000000,
    "tce": -27936000000,
    "components": {
     "stockholders_equity": 42508000000,
@@ -556,7 +556,7 @@
    "end": "2026-08-31",
    "quarter_net_income": 4679000000,
    "net_income_source": "common_diluted",
-   "ttm_net_income": 18817000000,
+   "ttm_net_income": 18736000000,
    "tce": -3678000000,
    "components": {
     "stockholders_equity": 66772000000,
@@ -575,34 +575,77 @@
    "shares": 3000000000.0,
    "shares_source": "quarterly_weighted",
    "reason": "tce_nonpositive"
+  },
+  {
+   "end": "2026-11-30",
+   "quarter_net_income": 4877000000,
+   "net_income_source": "common_diluted",
+   "ttm_net_income": 17478000000,
+   "tce": 10859000000,
+   "components": {
+    "stockholders_equity": 81235000000,
+    "stockholders_equity_tag": "StockholdersEquity",
+    "goodwill": 62193000000,
+    "intangible_assets_excl_goodwill": 3229000000,
+    "preferred_stock": 4954000000,
+    "intangible_assets_excl_goodwill_tag": "FiniteLivedIntangibleAssetsNet"
+   },
+   "filled_from_annual": true,
+   "filled_components": {
+    "intangible_assets_excl_goodwill": "2026-05-31"
+   },
+   "price": 110.44000244140625,
+   "price_date": "2026-11-30",
+   "shares": 3092000000.0,
+   "shares_source": "quarterly_weighted",
+   "tce_prev_quarter": -3678000000,
+   "prev_quarter_end": "2026-08-31",
+   "rotce": 1.7964821806796205,
+   "rotce_basis": "quarter_end_only",
+   "rotce_ttm": 1.6095404733400867,
+   "rotce_ttm_tce_avg": 10859000000.0,
+   "rotce_ttm_tce_ends": [
+    "2026-11-30"
+   ],
+   "rotce_ttm_basis": "avg1",
+   "market_cap": 341480487548.8281,
+   "tce_first_val": 10859000000,
+   "ptbv": 31.446771116016954
   }
  ],
  "notes": [],
  "current": {
-  "quarter_end": "2026-08-31",
-  "quarter_net_income": 4679000000,
+  "quarter_end": "2026-11-30",
+  "quarter_net_income": 4877000000,
   "net_income_source": "common_diluted",
-  "tce": -3678000000,
-  "tce_prev_quarter": null,
-  "prev_quarter_end": null,
-  "rotce": null,
-  "rotce_basis": null,
-  "ttm_net_income": 18817000000,
-  "rotce_ttm": null,
-  "rotce_ttm_basis": null,
-  "rotce_ttm_tce_ends": null,
+  "tce": 10859000000,
+  "tce_prev_quarter": -3678000000,
+  "prev_quarter_end": "2026-08-31",
+  "rotce": 1.7964821806796205,
+  "rotce_basis": "quarter_end_only",
+  "ttm_net_income": 17478000000,
+  "rotce_ttm": 1.6095404733400867,
+  "rotce_ttm_basis": "avg1",
+  "rotce_ttm_tce_ends": [
+   "2026-11-30"
+  ],
   "filled_from_annual": true,
   "filled_components": {
    "intangible_assets_excl_goodwill": "2026-05-31"
   },
-  "reason": "tce_nonpositive"
+  "price": 112.41999816894531,
+  "price_date": "2026-12-16",
+  "shares": 3092000000.0,
+  "shares_quarter_end": "2026-11-30",
+  "market_cap": 347602634338.3789,
+  "ptbv": 32.01055662016566
  },
  "percentile": {
-  "n_quarters": 0,
+  "n_quarters": 1,
   "n_excluded_assumed_zero": 0,
   "signal": null,
   "rotce_series": "rotce_ttm",
-  "reason": "tce_nonpositive"
+  "reason": "insufficient_quarters"
  },
  "tags": {
   "stockholders_equity": "StockholdersEquity",
@@ -611,7 +654,7 @@
   "preferred_stock": "PreferredStockValue",
   "minority_interest": "MinorityInterest"
  },
- "generated_at": "2026-12-16T06:28:30",
+ "generated_at": "2026-12-17T06:28:28",
  "method_change_applied": [
   "FCF-DEFINITION-SINGLE-SOURCE-1",
   "FCF-DEFINITION-SINGLE-SOURCE-1-2",
@@ -644,6 +687,7 @@
   "SEC-JOINT-FILING-PARENT-FACTS-1-1",
   "DA-TAG-SELECTION-RULES-1",
   "INSTANCE-GAP-ANY-AGE-1",
-  "GROWTH-PREMIUM-REVERSE-DCF-UNIFY-1"
+  "GROWTH-PREMIUM-REVERSE-DCF-UNIFY-1",
+  "PHASE2-CAP-NOT-APPLIED-1"
  ]
 }
