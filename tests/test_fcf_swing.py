@@ -6,7 +6,7 @@ import fcf_swing  # noqa: E402
 
 
 def _doc(base, s=0.0, method="avg_5yr", growth=0.1, mark=None):
-    d = {"fcf_base": {"base_fcf": base, "method": method}, "phase1_growth_original": growth,
+    d = {"components": {"fcf_base_used": base}, "fcf_base": {"base_fcf": base, "method": method}, "phase1_growth_original": growth,
          "growth_sanity": {"growth_blend_s": s, "rev_cagr_3yr": 0.05, "rev_cagr_5yr": None}}
     if mark is not None:
         d["fcf_swing"] = mark
@@ -42,3 +42,11 @@ def test_cagr_max_move_without_stage_change():
     assert (m["cagr_max"]["before"], m["cagr_max"]["after"], m["cagr_max"]["stage_after"]) == (0.15, 0.50, "median")
     assert "cagr_max" in fcf_swing.build(_doc(100.0, growth=0.15), _doc(100.0, growth=0.35), "d")
     assert fcf_swing.build(_doc(100.0, growth=0.15), _doc(100.0, growth=0.34), "d") is None
+
+
+def test_reads_the_base_the_valuation_used():
+    # ORCL 2026-12-16 の形: fcf_base.base_fcf は変わらず、外れ値の除外の後の基準が下がった
+    prev, cur = _doc(5.39e9), _doc(5.39e9)
+    prev["components"]["fcf_base_used"], cur["components"]["fcf_base_used"] = 6.19e9, 4.0e9
+    m = fcf_swing.build(prev, cur, "d")["base"]
+    assert (m["before"], m["after"]) == (6.19e9, 4.0e9)

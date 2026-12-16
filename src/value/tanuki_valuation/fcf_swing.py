@@ -1,7 +1,8 @@
 """FCF の基準・成長の上限が大きく動いた印（[[TANUKI-FCF-BASE-SWING-1]]。仕様は docs/architecture/TANUKI_FCF_BASE_SWING_STEP0.md §7）。
 
 参考表示だけ。理論株価・判定・funda・stage には使わない。判定はこのファイルの1か所。読むのは stock.html と score_watcher.py。
-  - base: FCF の基準（fcf_base.base_fcf）が前回の公開から ±30% 以上動いた
+  - base: 理論株価の計算が実際に使った FCF の基準（components.fcf_base_used）が前回の公開から ±30% 以上動いた
+    （fcf_base.base_fcf は外れ値の除外・R&D の資本化の前の値で、使った値と違う。2026-12-16 に ORCL で取り違えを直した。CHAT_RULES 事例49）
   - cagr_max: 逓減モデルとの混合 s の段（0／途中／1）が前回から変わった、または CAGR_max（growth_sanity.cagr_trigger_max）が
     前回から ±20 ポイント以上動いた（s は CAGR_max が 0.50 を超えるまで 0 なので、段だけでは 15%→50% を拾えない）
 印は、動いた後の値が変わらない間は持ち越す（同じ日の2回目の実行や翌日の実行で消えないように）。
@@ -30,7 +31,7 @@ def _read(doc: dict) -> dict:
     fb = doc.get("fcf_base") or {}
     gs = doc.get("growth_sanity") or {}
     return {
-        "base": fb.get("base_fcf"),
+        "base": (doc.get("components") or {}).get("fcf_base_used"),
         "method": fb.get("method"),
         "stage": _stage(gs.get("growth_blend_s")),
         "cagr_max": cagr_trigger_max(doc.get("phase1_growth_original"), gs.get("rev_cagr_3yr"), gs.get("rev_cagr_5yr")),

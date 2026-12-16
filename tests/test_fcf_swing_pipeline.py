@@ -44,3 +44,32 @@ def test_second_run_with_same_inputs_has_no_swing_mark(monkeypatch, tmp_path):
             docs.append(json.load(f))
     assert docs[1]["phase1_growth_original"] - 0.10 >= 0.20   # 前提: 元の成長率が CAGR_max を決めている
     assert docs[1]["fcf_swing"] is None
+
+
+def test_mark_follows_the_base_used_by_the_valuation(monkeypatch, tmp_path):
+    """基準を決めた後の調整（R&D の資本化）だけが変わると、fcf_base.base_fcf は同じで、使った基準だけが動く。印はそちらを見る。"""
+    from test_policy_a_floor_end_to_end import _rd
+    monkeypatch.setattr(pipeline, "check_growth_sanity",
+                        lambda *a, **k: {"rev_cagr_3yr": 0.10, "rev_cagr_5yr": 0.10, "growth_blend_s": 0.0})
+    monkeypatch.setattr(pipeline._fcf_swing, "cagr_trigger_max", load_growth_sanity_with_stub_xlrd().cagr_trigger_max)
+    monkeypatch.setattr(pipeline, "calc_fundamental_growth", lambda *a, **k: {})
+    financials = _financials(400e6, 500e6, [300e6, 350e6, 400e6, 450e6, 500e6])
+    pipe = _make_pipe(tmp_path)
+    pipe.output_dir = str(tmp_path / "out")
+    _write_stonks_json(tmp_path, {})
+    latest = os.path.join(pipe.output_dir, "SWINGT", "latest.json")
+    docs = []
+    for adjustment in (300e6, 0.0):
+        monkeypatch.setattr(core_calculator, "capitalize_rd", lambda ticker, sec_data_dir, a=adjustment: _rd(a))
+        calc = core_calculator.KoichiValuationCalculator()
+        calc.sec_data_dir = str(tmp_path)
+        v = calc.calculate_pt(financials)
+        assert "error" not in v, v.get("error")
+        pipe._save_result("SWINGT", json.loads(json.dumps(v, default=str)), financials)
+        with open(latest, encoding="utf-8") as f:
+            docs.append(json.load(f))
+    used = [d["components"]["fcf_base_used"] for d in docs]
+    assert docs[0]["fcf_base"]["base_fcf"] == docs[1]["fcf_base"]["base_fcf"]
+    assert used[0] - used[1] == 300e6 and 300e6 >= 0.30 * used[0]
+    assert (docs[1]["fcf_swing"]["base"]["before"], docs[1]["fcf_swing"]["base"]["after"]) == (used[0], used[1])
+
