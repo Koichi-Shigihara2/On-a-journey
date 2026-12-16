@@ -176,22 +176,39 @@ def reload_config() -> None:
 # 公開API（既存コードとの後方互換を維持）
 # ============================================================
 
-def get_maturity_profile(ticker: str) -> Dict[str, Any]:
+def phase2_cap(ticker: str, sector: Optional[str]) -> Optional[float]:
+    """Phase2 の成長率の上限（`_sector_caps`）。メガテックは `_mega_tech_cap`、ほかはセクターの値。無ければ None"""
+    _ensure_loaded()
+    caps = _MATURITY_CONFIG.get("_sector_caps") or {}
+    if is_mega_tech_ticker(ticker) and caps.get("_mega_tech_cap") is not None:
+        return caps["_mega_tech_cap"]
+    return caps.get(sector) if sector else None
+
+
+def get_maturity_profile(ticker: str, sector: Optional[str] = None) -> Dict[str, Any]:
     """
     銘柄の成熟プロファイルを取得
 
     Args:
         ticker: 銘柄コード
+        sector: 業種のセクター。Phase2 の成長率の上限を選ぶ
 
     Returns:
-        成熟プロファイルのdict（未定義の場合は _default を返す）
+        成熟プロファイルのdict（未定義の場合は _default を返す）。
+        Phase2 の成長率が上限を超えるときは `phase2.growth` が上限の値になり、設定の値は `phase2.growth_configured`。
+        上限を掛けるのはここ1か所（理論株価・感応度・逆算・内訳・表示はすべてこの戻り値を読む。[[PHASE2-CAP-NOT-APPLIED-1]]）
     """
     _ensure_loaded()
     profile = _MATURITY_CONFIG.get(ticker)
     if profile is None or ticker.startswith("_"):
         default = _MATURITY_CONFIG.get("_default", _DEFAULT_PROFILE)
         return default.copy()
-    return profile.copy()
+    out = profile.copy()
+    g = (out.get("phase2") or {}).get("growth")
+    cap = phase2_cap(ticker, sector)
+    if g is not None and cap is not None and g > cap:
+        out["phase2"] = {**out["phase2"], "growth": cap, "growth_configured": g}
+    return out
 
 
 def is_three_stage(ticker: str) -> bool:

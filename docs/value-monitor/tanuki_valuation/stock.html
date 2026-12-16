@@ -1963,7 +1963,7 @@ function render(d) {
               <div class="phase-card p2">
                 <div class="phase-label">Phase 2（移行期）</div>
                 <div style="font-size:9px;color:var(--mut);margin-top:1px">β込みWACC基準（参考）</div>
-                <div class="phase-detail">${maturity.phase2?.years || 0}年 @ ${fmtPct(maturity.phase2?.growth)}</div>
+                <div class="phase-detail">${maturity.phase2?.years || 0}年 @ ${fmtPct(maturity.phase2?.growth)}${maturity.phase2?.growth_configured != null ? `（設定 ${fmtPct(maturity.phase2.growth_configured)}、セクター上限）` : ''}</div>
                 <div class="phase-value">${fmtB(pvPhase2)}</div>
               </div>
               <div class="phase-card tv">

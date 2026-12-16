@@ -1873,6 +1873,15 @@ Phase 2の説明も「取得時検証6項目の実装」から「複数ソース
 
 ## 優先度：高
 
+### [PHASE2-CAP-NOT-APPLIED-1] Phase2 の成長率の上限が、公開の理論株価に掛かっていない（CRWV）
+**型・処置:** 型B（同じ規則を2か所で違う形で適用）・直す
+**優先度:** 高
+**分類:** TANUKI VALUATION（`maturity_config.py`・`core_calculator.py`・`stock.html`）
+**登録日:** 2026-12-16
+**発見・原因・範囲:** `docs/architecture/PHASE2_CAP_STEP0.md`（§1 経路、§2 全101銘柄で CRWV の1件、§4 2026-05-22 から）。決定は §7（案A）。
+
+---
+
 （[[DUPLICATE-RULES-ZERO-EPIC-1]]は2026-12-10、終わりの条件〈2026-12-10 時点の検出式で二重0・読み手の決まっていない出力0〉を満たして完了、BACKLOG_DONE.md「2026-12-10（完了）」参照。続きの TTM の窓〈profitability・rotce〉は 2026-12-11 に ID -6 で公開済み、FINDINGS.md の行は「済」）
 
 （[[MACRODATA-FRED-IMPORT-PATH-1]]は2026-11-01、次回の確認手順16の確認〈Macro Data Update 成功25件・System Health ✅・MACRO PULSEとMarket PulseのFREDの日付〉で完了、BACKLOG_DONE.md「2026-11-01（完了）」参照）

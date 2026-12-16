@@ -378,7 +378,7 @@ class KoichiValuationCalculator:
             terminal_growth = get_terminal_growth(ticker)
 
         if HAS_MATURITY_CONFIG and is_three_stage(ticker):
-            maturity_profile = get_maturity_profile(ticker)
+            maturity_profile = get_maturity_profile(ticker, sector)   # Phase2 の上限はこの中で掛かる
             p1 = maturity_profile["phase1"]
             p2 = maturity_profile["phase2"]
 
@@ -386,26 +386,6 @@ class KoichiValuationCalculator:
             phase2_growth = p2["growth"]
             phase1_years  = _moat_phase1_years  # ALPHA-REDESIGN-1: Moat Score連動
             phase2_years  = p2["years"]
-
-            # ③ Phase2成長率にセクター上限を適用
-            try:
-                import json as _json, pathlib as _pl
-                _cfg_path = _pl.Path(__file__).parent.parent.parent.parent / "config" / "maturity_config.json"
-                _cfg_all  = _json.loads(_cfg_path.read_text(encoding="utf-8"))
-                _caps     = _cfg_all.get("_sector_caps", {})
-                from maturity_config import is_mega_tech_ticker   # SECTOR-MASTER-ADOPT-1 段2: 業種のマスターの区分
-                _mega_cap = _caps.get("_mega_tech_cap")
-                if is_mega_tech_ticker(ticker) and _mega_cap is not None:
-                    _cap = _mega_cap
-                elif sector and sector in _caps:
-                    _cap = _caps[sector]
-                else:
-                    _cap = None
-                if _cap is not None and phase2_growth is not None and phase2_growth > _cap:
-                    print(f"   [{ticker}] Phase2上限適用: {phase2_growth:.1%} → {_cap:.1%} (sector={sector})")
-                    phase2_growth = _cap
-            except Exception:
-                pass
 
             # [[DCF-1b]]: Phase1はphase1_growth→phase2_growthへ線形逓減（calculator/dcf.py参照）
             print(f"   [{ticker}] DCF: 3段階  P1={phase1_years}yr@{phase1_growth:.1%}→{phase2_growth:.1%}(逓減)  P2={phase2_years}yr@{phase2_growth:.1%}  TV={terminal_growth:.1%}")
