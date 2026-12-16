@@ -1,0 +1,240 @@
+{
+  "ticker": "NVDA",
+  "quarter": "2026Q4",
+  "generated_at": "2026-12-16T11:08:10.365201+09:00",
+  "data_version": "0001045810-26-000101",
+  "filed_date": "2026-12-09",
+  "data_as_of": "2026-12-09",
+  "backfilled": false,
+  "backfilled_note": null,
+  "layer1_complete": true,
+  "layer2_complete": true,
+  "layer2_missing_kpis": [],
+  "stage2_json_valid": true,
+  "grok_call1_success": true,
+  "grok_call2_success": true,
+  "transcript_available": false,
+  "stage1": {
+    "health_score": 72,
+    "health_label": "WATCH",
+    "summary": "主要KPIは前年比・前四半期比ともに高成長を維持しているが、マクロ景気スコア37とHYスプレッド拡大がテーゼの持続性を脅かす可能性がある。",
+    "positives": [
+      "Data Center売上 YoY +110.1%・QoQ +20.9%と急拡大",
+      "Gross Profit・Operating IncomeのYoY倍増超え"
+    ],
+    "concerns": [
+      "R&D ExpenseのYoY +58.4%とコスト増加が加速",
+      "HY Spread +0.31と信用リスク拡大の兆候",
+      "取得単価169.35ドルを下回る株価水準"
+    ],
+    "recommendation": "WATCH",
+    "recommendation_reason": "KPI成長はテーゼ方向と一致するが、マクロ環境の悪化リスクを次期で確認する必要がある。",
+    "next_kpis": [
+      "Data Center売上（警戒ライン接近度確認）",
+      "Hyperscale売上",
+      "R&D Expenseの伸び率"
+    ],
+    "exit_distance": "遠い",
+    "exit_distance_reason": "AI関連売上の成長率は依然高く、エグジット閾値に到達していない。",
+    "optimism_bias_warning": "AI需要の継続に対する楽観バイアスに注意。マクロ指標悪化が成長を阻害する可能性を過小評価しやすい。"
+  },
+  "stage2": {
+    "ticker": "NVDA",
+    "quarter": "2026Q4",
+    "scenarios": {
+      "bear": {
+        "revenue_growth_y1": 0.2,
+        "revenue_growth_y2": 0.15,
+        "revenue_growth_y3": 0.12,
+        "terminal_growth": 0.025,
+        "operating_margin_terminal": 0.6,
+        "rationale": "競争激化とAI需要の頭打ちにより成長が鈍化。R&D費の急増が継続し、営業利益率は66.9%から低下。経営者発言は10%割り引いて解釈。",
+        "kpi_forecasts": {
+          "1年後": {
+            "Data Center売上": 129132000000,
+            "Compute and Networking売上": 127164000000,
+            "Hyperscale売上": 72163200000,
+            "Graphics売上": 11848800000,
+            "Research and Development Expense": 8195000000,
+            "Gross Profit": 103996800000,
+            "Operating Income Loss": 77520000000,
+            "営業利益率": 0.6,
+            "SBC": 2296800000,
+            "希薄化後EPS": 3.2393
+          },
+          "3年後": {
+            "Data Center売上": 162106000000,
+            "Compute and Networking売上": 159700000000,
+            "Hyperscale売上": 90600000000,
+            "Graphics売上": 14880000000,
+            "Research and Development Expense": 9834000000,
+            "Gross Profit": 130600000000,
+            "Operating Income Loss": 97500000000,
+            "営業利益率": 0.6,
+            "SBC": 2754000000,
+            "希薄化後EPS": 4.07
+          }
+        }
+      },
+      "base": {
+        "revenue_growth_y1": 0.35,
+        "revenue_growth_y2": 0.28,
+        "revenue_growth_y3": 0.22,
+        "terminal_growth": 0.03,
+        "operating_margin_terminal": 0.65,
+        "rationale": "AI需要は継続するが成長ペースは緩やかに低下。営業利益率は66.9%近辺を維持しつつ、R&D投資が利益を一部圧迫。経営者発言は10%割り引いて解釈。",
+        "kpi_forecasts": {
+          "1年後": {
+            "Data Center売上": 145273500000,
+            "Compute and Networking売上": 143059500000,
+            "Hyperscale売上": 81183600000,
+            "Graphics売上": 13329900000,
+            "Research and Development Expense": 8945000000,
+            "Gross Profit": 117018000000,
+            "Operating Income Loss": 94400000000,
+            "営業利益率": 0.65,
+            "SBC": 2505600000,
+            "希薄化後EPS": 3.6442
+          },
+          "3年後": {
+            "Data Center売上": 216700000000,
+            "Compute and Networking売上": 213400000000,
+            "Hyperscale売上": 121100000000,
+            "Graphics売上": 19890000000,
+            "Research and Development Expense": 11980000000,
+            "Gross Profit": 174500000000,
+            "Operating Income Loss": 142800000000,
+            "営業利益率": 0.65,
+            "SBC": 3340000000,
+            "希薄化後EPS": 5.44
+          }
+        }
+      },
+      "bull": {
+        "revenue_growth_y1": 0.5,
+        "revenue_growth_y2": 0.4,
+        "revenue_growth_y3": 0.3,
+        "terminal_growth": 0.035,
+        "operating_margin_terminal": 0.68,
+        "rationale": "AI需要が想定以上に拡大し、成長が継続。営業利益率は66.9%を維持またはやや上昇。ただし競争リスクを考慮し、経営者発言は10%割り引いて解釈。",
+        "kpi_forecasts": {
+          "1年後": {
+            "Data Center売上": 161415000000,
+            "Compute and Networking売上": 158955000000,
+            "Hyperscale売上": 90204000000,
+            "Graphics売上": 14811000000,
+            "Research and Development Expense": 9690000000,
+            "Gross Profit": 130002000000,
+            "Operating Income Loss": 109800000000,
+            "営業利益率": 0.68,
+            "SBC": 2714400000,
+            "希薄化後EPS": 4.0491
+          },
+          "3年後": {
+            "Data Center売上": 280900000000,
+            "Compute and Networking売上": 276700000000,
+            "Hyperscale売上": 157000000000,
+            "Graphics売上": 25780000000,
+            "Research and Development Expense": 14500000000,
+            "Gross Profit": 226200000000,
+            "Operating Income Loss": 191000000000,
+            "営業利益率": 0.68,
+            "SBC": 4000000000,
+            "希薄化後EPS": 7.06
+          }
+        }
+      }
+    },
+    "key_assumptions": [
+      "Data Center売上を主力とし、全売上項目に同一成長率を適用",
+      "営業利益率は66.9%を基準に各シナリオで調整（下落は最小限）",
+      "R&D Expenseは売上成長率の70%で成長",
+      "SBCとEPSは利益成長に連動して増加"
+    ],
+    "risk_factors": [
+      "競合他社のAIチップ台頭によるシェア低下リスク",
+      "R&D費の急増による利益率圧迫",
+      "地政学リスク（輸出規制）による中国売上減少",
+      "高バリュエーションによる株価変動リスク"
+    ]
+  },
+  "call2": {
+    "five_perspectives": {
+      "business_model": "Data Center売上$107.61B（YoY+110.1%、QoQ+20.9%）のうちHyperscale売上$60.14B（QoQ+23.5%）が占める割合が前四半期比でさらに上昇しており、Compute and Networking売上$105.97Bとの乖離が拡大。収益認識の質として、特定需要層への依存が固定化しつつある構造が、R&D Expense$7.45B（YoY+58.4%）の継続増加と整合しているかを確認する必要がある。",
+      "growth": "Data Center売上は3四半期連続でQoQ+18%以上を維持する一方、R&D ExpenseのQoQ増加率が+5.7%に鈍化。Gross Profit$86.68B（QoQ+20.1%）との連動が持続する背景として、Graphics売上$9.87B（QoQ+24.6%）の寄与が新たに確認されるが、成長加速の持続可能性はマクロ指標との乖離で再検証が必要。",
+      "competitive_advantage": "Data Center売上$107.61Bに対し、競合AMDのデータセンター事業規模が依然として追随できない水準であることがKPIから示唆されるが、Bloomberg（2026年12月）報道では複数ハイパースケーラーが自社ASIC開発を加速しており、NVIDIAの優位性がプロセス技術の均等化で侵食される可能性をKPI数値だけでは捉えきれていない。",
+      "management": "R&D Expenseが$7.45Bに達する中でOperating Income$77.52B（YoY+115.3%）を維持しているが、資本配分の結果としてR&D増加率の鈍化（QoQ+5.7%）がGross Profit Marginに与える影響を、過去の倍増トレンドからの転換点として評価する必要がある。",
+      "market": "景気スコア37（踊り場）とHY Spread+0.31の拡大が示す信用リスクに対し、Data Center売上YoY+110.1%がマクロ弱さを相殺している構造は、Building Permitsの継続低下（前月比-101）とInitial Claimsの改善（-3000）との整合性を、KPIトレンドから改めて紐づける必要がある。"
+    },
+    "entry_story_progress": "既存保有の継続判断材料として、Hyperscale売上$60.14Bの開示により主要クラウド事業者からの需要集中がさらに可視化されたが、Reuters（2026年11月）では複数ハイパースケーラーがGPU調達を多角化する動きが報じられており、顧客分散の進捗が前回からの変化として確認される。",
+    "market_attention": "市場ではNVIDIAのAI需要持続性と競合ASIC開発の影響が最も注目されており、Financial Times（2026年12月）ではHyperscale各社の自社チップ移行計画が、NVIDIA売上成長率に与える影響を分析する記事が複数掲載されている。",
+    "historical_analogy": {
+      "company": "Applied Materials",
+      "similarity": "特定顧客（当時の半導体メーカー）への設備投資集中とR&D固定費化が同時進行した点で、NVIDIAのHyperscale売上集中とR&D Expense増加パターンと類似。",
+      "outcome": "2000年代初頭の需要ピークアウト後にR&D負担が利益を圧迫し、事業構造の再編を余儀なくされた。",
+      "implication": "NVIDIAの場合もHyperscale売上$60.14B規模が示す特定需要のピークアウト時に、R&D Expenseの固定費化がGross ProfitのQoQ成長を阻害する転換点が訪れる可能性を、KPIの伸び率変化から先読みする必要がある。"
+    },
+    "macro_implications": "景気スコア37（踊り場）のもとでHY Spread拡大が信用リスクを示唆する中、Data Center売上QoQ+20.9%が企業投資のAIシフトで支えられている構造は、Yield Curveの変化（10Y-2Y:0.15）とBuilding Permits低下の影響を過小評価しやすい盲点となっている。",
+    "thesis_questions": [
+      "Hyperscale売上$60.14Bの顧客内訳が開示された場合でも、単一顧客依存の解消が全体需要のボラティリティ上昇を招く構造的変化を、現在のR&D Expense増加率だけで評価していないか。",
+      "競合他社のASIC開発進捗が2026Q4のKPIでData Center売上成長率を下回る水準に達した場合、NVIDIAのプロセス優位性が維持可能という前提が成立しなくなるリスクをどう見るか。",
+      "マクロ指標の弱さが企業投資のAIシフトで相殺される期間が2026年後半以降も続くという前提を、Initial Claimsの改善とPhiladelphia Fed Manufacturingの悪化（-14.60）と整合させる上で、設備投資全体の縮小を過小評価していないか。"
+    ],
+    "next_review_focus": [
+      "Hyperscale売上の顧客別内訳変化が分散または集中のどちらに動いたかを示す具体的な数値とその背景",
+      "R&D Expense増加率の鈍化が次四半期のGross Profit Marginに与える影響度が売上拡大を上回る水準に達したか否か",
+      "競合他社のデータセンター向け売上進捗とNVIDIAとの乖離が2026Q4のKPIで拡大したか否か"
+    ]
+  },
+  "kpi_snapshot": {
+    "Data Center売上": {
+      "2026Q4": 107610000000,
+      "2026Q3": 89023000000,
+      "2026Q2": 75246000000,
+      "2026Q1": null
+    },
+    "Compute and Networking売上": {
+      "2026Q4": 105970000000,
+      "2026Q3": 88299000000,
+      "2026Q2": 74550000000,
+      "2026Q1": null
+    },
+    "Hyperscale売上": {
+      "2026Q4": 60136000000,
+      "2026Q3": 48710000000,
+      "2026Q2": 37869000000,
+      "2026Q1": null
+    },
+    "Graphics売上": {
+      "2026Q4": 9874000000,
+      "2026Q3": 7922000000,
+      "2026Q2": 7065000000,
+      "2026Q1": null
+    },
+    "Research and Development Expense": {
+      "2026Q4": 7454000000,
+      "2026Q3": 7054000000,
+      "2026Q2": 6321000000,
+      "2026Q1": 5512000000
+    },
+    "Gross Profit": {
+      "2026Q4": 86676000000,
+      "2026Q3": 72142000000,
+      "2026Q2": 61157000000,
+      "2026Q1": 51093000000
+    },
+    "Operating Income Loss": {
+      "2026Q4": 77520000000,
+      "2026Q3": 63734000000,
+      "2026Q2": 53536000000,
+      "2026Q1": 44299000000
+    }
+  },
+  "layer3_snapshot": {},
+  "macro_snapshot": {
+    "score": "37",
+    "phase": "踊り場",
+    "stealth_signal": "supply"
+  },
+  "thesis_version": 1
+}
