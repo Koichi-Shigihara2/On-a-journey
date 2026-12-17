@@ -259,7 +259,7 @@ def latest_text(ticker: str, cik: Any, source: str, max_chars: Optional[int] = N
                 data_dir: Optional[str] = None) -> Tuple[Optional[str], Optional[str]]:
     """TAIL の text_kpi_extractor の読み（長さの違う2つの版は、ここで切る長さを渡す1つにした）。
     source="10-Q": 最新の 10-Q の MD&A と四半期の呼び名（例 2026Q3）。source="8-K": 最新の Item 2.02 の 8-K の EX-99.1 と提出日。
-    max_chars=None は全文（保存の上限まで）。submissions は event_marks と同じ取得（common/sec_data/submissions.py）。
+    max_chars=None は全文（保存の上限まで）。submissions は出来事の印と同じ取得（common/sec_data/submissions.py）。
     保存に無ければ get_or_fetch が取って保存する。取れない・節が無ければ (None, None)。"""
     if source == "10-Q":
         rows = recent_filings(str(cik), "10-Q", 1, label="TAIL EDGAR")
