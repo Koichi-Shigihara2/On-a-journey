@@ -218,6 +218,7 @@
     .sb-cnt b { font-family: var(--mono); }
     .v-grn { color: var(--grn); } .v-amb { color: var(--amb); } .v-gray { color: var(--mut); }
     .held-mk { align-self: flex-start; width: fit-content; font-family: var(--mono); font-size: 10px; color: var(--acc); border: 1px solid var(--acc); padding: 0 4px; margin-left: 4px; border-radius: 2px; }
+    .ckr-row { display: flex; align-items: center; gap: 2px; }
     .cat-act { font-size: 11px; color: var(--sub); margin: 2px 0 6px; line-height: 1.6; }
     .dtbl thead tr.grp td { font-family: var(--mono); font-size: 10px; color: var(--sub); text-align: center; border-bottom: 1px solid var(--bdr); padding: 4px 6px; letter-spacing: .05em; }
     .dtbl thead tr.grp td + td { border-left: 1px solid var(--bdr); }
@@ -720,7 +721,7 @@ function renderDetailTable() {
     const chips = stocks.length === 0
       ? '<span class="cat-empty">銘柄なし</span>'
       : stocks.map(s => `<a class="cat-chip" href="${T_BASE}stock.html?ticker=${s.ticker}">
-          <span class="ckr">${s.ticker}${heldMark(s.ticker)}</span>
+          <span class="ckr-row"><span class="ckr">${s.ticker}</span>${heldMark(s.ticker)}</span>
           <span class="csc">F:${s.funda} · T:${s.timing ?? '—'}</span>
           ${chipTag(key, s)}
           ${matrixBadge(s)}
