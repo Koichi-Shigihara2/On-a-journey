@@ -117,19 +117,30 @@ header{position:sticky;top:0;z-index:100;background:rgba(10,13,20,.95);backdrop-
 .mono{font-family:var(--mono)}.pos{color:var(--grn)}.neg{color:var(--red)}
 .s-badge{font-family:var(--mono);font-size:11px;padding:2px 8px;border:1px solid;display:inline-block;white-space:nowrap}
 .ph-badge{font-family:var(--mono);font-size:10px;white-space:nowrap}
+/* 推奨の色（全画面共通の4色: 緑=前向き・黄=中立/様子見・赤=慎重・灰=判定しない。同じ色の中では 塗り=強い・枠線=弱い） */
+.rb{display:inline-block;font-family:var(--sans);font-size:12px;font-weight:700;padding:1px 8px;border-radius:2px;border:1px solid;white-space:nowrap}
+.rb-g-f{background:rgba(16,185,129,.22);color:#10b981;border-color:#10b981}
+.rb-g-o{background:transparent;color:#10b981;border-color:#10b981}
+.rb-y-f{background:rgba(245,158,11,.22);color:#f59e0b;border-color:#f59e0b}
+.rb-y-o{background:transparent;color:#f59e0b;border-color:#f59e0b}
+.rb-r-f{background:rgba(244,63,94,.22);color:#f43f5e;border-color:#f43f5e}
+.rb-r-o{background:transparent;color:#f43f5e;border-color:#f43f5e}
+.held-mk{font-family:var(--mono);font-size:10px;color:var(--acc);border:1px solid var(--acc);padding:0 4px;margin-left:6px;border-radius:2px;vertical-align:middle}
+.about{margin:28px 0 0;border:1px solid var(--bdr);background:var(--sur)}
+.about summary{padding:10px 14px;cursor:pointer;font-weight:600;font-size:13px}
+.about dl{margin:0;padding:4px 16px 12px;font-size:12px;line-height:1.8}
+.about dt{color:var(--acc);font-family:var(--mono);font-size:11px;margin-top:6px}
+.about dd{margin:0;color:var(--mut)}
 .now-tag{font-family:var(--mono);font-size:9px;color:var(--acc);margin-left:6px}
 </style>
 </head>
 <body data-tool="hype">
 <header>
-  <a class="logo" href="/On-a-journey/"><img src="/On-a-journey/common/images/logo.png" alt="TANUKI" style="height:22px;width:auto;object-fit:contain;vertical-align:middle"><div class="logo-dot"></div><span class="logo-name">ON A JOURNEY</span></a>
+  <a class="logo" data-subtitle="期待と実体の関係性からハイプサイクル上の現在位置を判定する"></a>
   <nav class="nav-links"></nav>
 </header>
 <div class="shell">
-  <div class="page-title">
-    <div class="page-title-main">HYPE<span>CORE</span></div>
-    <div class="page-title-sub">期待と実体の関係性からハイプサイクル上の現在位置を判定する</div>
-  </div>
+  <div id="judgeMonth" style="font-family:var(--mono);font-size:11px;color:var(--mut);text-align:right;padding:6px 0 0"></div>
   <div class="ticker-bar">
     <span class="ticker-lbl">TICKER</span>
     <div id="tickerBtns" style="display:flex;flex-wrap:wrap;gap:6px"></div>
@@ -145,19 +156,19 @@ header{position:sticky;top:0;z-index:100;background:rgba(10,13,20,.95);backdrop-
     </div>
     <div class="hero-divider"></div>
     <div class="hero-cell">
-      <div class="hero-cell-lbl">ハイプステージ</div>
+      <div class="hero-cell-lbl" title="市場の期待が今どの段階にあるか（月に1回判定）">期待の段階</div>
       <div class="hero-cell-val" id="stageVal">—</div>
       <div class="hero-cell-sub" id="stageSub">—</div>
     </div>
     <div class="hero-divider"></div>
     <div class="hero-cell">
-      <div class="hero-cell-lbl">現在のフェーズ</div>
+      <div class="hero-cell-lbl" title="同じ段階の中で、入口・中盤・出口のどこにいるか">段階の中の位置</div>
       <div class="hero-cell-val" id="phaseVal">—</div>
       <div class="hero-cell-sub" id="phaseSub">—</div>
     </div>
     <div class="hero-divider"></div>
     <div class="hero-cell">
-      <div class="hero-cell-lbl">HypeCore 推奨 / 現在株価</div>
+      <div class="hero-cell-lbl" title="期待の段階とその変わり目から出す売買の目安。理論株価（割安・割高）は見ていないので、TANUKI SCORE の判定と食い違うことがある">推奨 / 現在株価</div>
       <div class="hero-cell-val" id="recVal">—</div>
       <div class="hero-cell-sub" id="recPrice">—</div>
     </div>
@@ -221,8 +232,8 @@ header{position:sticky;top:0;z-index:100;background:rgba(10,13,20,.95);backdrop-
   <div class="charts-wrap">
     <div class="chart-row">
       <div class="chart-hdr">
-        <span class="chart-title">株価推移 × ステージ判定</span>
-        <span class="chart-note" data-info="hype_stage_color">背景色=ステージ / ▼NOW=現在</span>
+        <span class="chart-title">株価推移 × 期待の段階</span>
+        <span class="chart-note" data-info="hype_stage_color">背景色=期待の段階 / ▼NOW=現在</span>
       </div>
       <div class="chart-wrap" style="height:240px"><canvas id="priceChart"></canvas></div>
     </div>
@@ -249,12 +260,22 @@ header{position:sticky;top:0;z-index:100;background:rgba(10,13,20,.95);backdrop-
     <div class="tbl-hdr">月次詳細データ（新しい順）</div>
     <table class="tbl">
       <thead><tr>
-        <th>月</th><th>ステージ</th><th>フェーズ</th>
-        <th>HypeCore推奨</th><th>MA200乖離</th><th>高値比</th><th>RSI</th><th>株価</th>
+        <th>月</th><th>期待の段階</th><th>段階の中の位置</th>
+        <th>推奨</th><th>MA200乖離</th><th>高値比</th><th>RSI</th><th>株価</th>
       </tr></thead>
       <tbody id="tableBody"></tbody>
     </table>
   </div>
+
+  <details class="about">
+    <summary>この画面について（何を、どう読むか）</summary>
+    <dl>
+      <dt>問い</dt><dd>この銘柄に対する市場の期待は、いま盛り上がりの途中か、過熱か、しぼみ始めか。期待と実体（売上・利益）の関係性からハイプサイクル上の現在位置を判定する。</dd>
+      <dt>考え方（4つの軸）</dt><dd><b>ライフサイクル</b>: 売上の伸び率で 黎明期・成熟期・拡大期・成長期 に分ける。<br><b>期待の段階</b>: 株価の位置と勢い（200日線からの乖離・高値からの下落・3か月の値動き・RSI）を中心に、決算への反応・アナリストの評価・予想PERなども加えて、S0 失望/蓄積期 → S1 期待覚醒期 → S2 期待拡大期 → S3 陶酔期 → S4 期待剥落期 のどこかを月に1回判定する。<br><b>段階の中の位置</b>: 同じ段階の中で、入口・中盤・出口のどこにいるか。<br><b>推奨</b>: 期待の段階と、前の月からの変わり目で決める売買の目安。理論株価（割安・割高）は見ていないので、TANUKI SCORE の判定と食い違うことがある。</dd>
+      <dt>読み方</dt><dd>上の4つの枠が今月の結論。その下のグラフで、株価の動きと段階の移り変わり（背景色）を重ねて見る。末尾の表は月ごとの記録。推奨の色は全画面共通で、緑＝前向き・黄＝中立／様子見・赤＝慎重、同じ色の中では塗り＝強い・枠線＝弱い。</dd>
+      <dt>この画面では分からないこと</dt><dd>割安か割高か（TANUKI VALUATION）、最終的に買ってよいか（TANUKI SCORE）。段階の判定が当たったかの答え合わせはまだ無い（作業手順29、2027年11月ごろの予定）。</dd>
+    </dl>
+  </details>
 </div>
 <script>
 const STAGES={
@@ -368,22 +389,47 @@ function buildRatio(d,lc,stage){
   return items;
 }
 
+// 推奨の言葉と色（一覧・個別で共通。判定の規則は getRec のまま）
+// 色: 緑=前向き・黄=中立/様子見・赤=慎重。同じ色の中では 塗り=強い・枠線=弱い
+const REC_META={
+  strong_buy:{t:'強い買い推奨',rb:'rb-g-f'},
+  buy:{t:'買い推奨',rb:'rb-g-f'},
+  hold:{t:'保有継続',rb:'rb-g-o'},
+  hold_warn:{t:'保有・要注意',rb:'rb-y-f'},
+  sell_prep:{t:'売り準備',rb:'rb-r-o'},
+  sell_now:{t:'売り推奨（転換直後）',rb:'rb-r-f'},
+  watch_bottom:{t:'様子見（底打ち兆候）',rb:'rb-y-o'},
+  near_bottom:{t:'売り継続・底は近い',held:'売りの流れが続く・底は近い',notHeld:'まだ買わない・底は近い',rb:'rb-y-o'},
+  sell:{t:'売り継続',rb:'rb-r-f'},
+  watch:{t:'様子見',rb:'rb-y-o'},
+};
+// 保有銘柄（PORTFOLIO の保有。MARKET PULSE の latest.json の watch_list.rows[].held を読む）
+let _held=new Set();
+const _heldReady=fetch('../../market-monitor/market-pulse/data/latest.json',{cache:'no-cache'})
+  .then(r=>r.ok?r.json():null).then(j=>{_held=new Set(((j?.watch_list?.rows)||[]).filter(r=>r.held).map(r=>r.ticker));}).catch(()=>{});
+function recText(key,ticker){
+  const m=REC_META[key]; if(!m) return '—';
+  if(m.held) return _held.has(ticker)?m.held:m.notHeld;
+  return m.t;
+}
+function heldMark(t){return _held.has(t)?'<span class="held-mk" title="PORTFOLIO の保有銘柄">保有</span>':'';}
+
 function getRec(d,prev){
   const ma=d.ma200_dev_local??0,fp=d.from_peak??0,s=d.stage,ps=prev?.stage??s;
   // [[HYPECORE-REALSTRONG-DUAL-IMPL-1]]: サーバー側detect_substage()の
   // real_strong判定結果をそのまま使う（独自の簡略版ANDのみ再実装は廃止）
   const real_strong=d.real_strong??false;
   const ma200_shrinking=(d.ma200_mom??0)>-5;
-  if(s===0&&ps===4)return{icon:'▲',title:'強い買い推奨',sub:'底値形成を確認。長期エントリーの好機。',c:sh(0)};
-  if(s===1)return{icon:'↑',title:'買い推奨',sub:'期待覚醒フェーズ。モメンタム回復を確認後エントリー。',c:sh(1)};
-  if(s===2)return{icon:'→',title:'保有継続',sub:'期待拡大フェーズ。過熱サインを監視しながら保有。',c:sh(2)};
-  if(s===3&&ma<50)return{icon:'⚠',title:'保有・要注意',sub:`陶酔期。MA200乖離${ma.toFixed(0)}%。ピークアウトに注意。`,c:sh(3)};
-  if(s===3&&ma>=50)return{icon:'↓',title:'売り準備',sub:`MA200を${ma.toFixed(0)}%超過。高値更新停止確認次第売り。`,c:sh(3)};
-  if(s===4&&ps===3)return{icon:'▼',title:'売り推奨（転換直後）',sub:'S3→S4の遷移を検出。ポジション縮小推奨。',c:sh(4)};
-  if(s===4&&real_strong&&ma200_shrinking)return{icon:'👀',title:'様子見（底打ち兆候）',sub:`実体は強く、MA200乖離の縮小が鈍化。打診買いの準備を始める。`,c:'#10b981'};
-  if(s===4&&real_strong)return{icon:'✋',title:'売り継続・底は近い',sub:`売上・EPSは強い。実体が下支えするため底打ちは比較的早い可能性。`,c:'#f59e0b'};
-  if(s===4)return{icon:'▼',title:'売り継続',sub:`高値から${Math.abs(fp).toFixed(0)}%下落。実体の回復を待つ。`,c:sh(4)};
-  return{icon:'−',title:'様子見',sub:'底値確認まで待機。',c:sh(0)};
+  if(s===0&&ps===4)return{icon:'▲',key:'strong_buy',title:recText('strong_buy',_ticker),sub:'底値形成を確認。長期エントリーの好機。',c:sh(0)};
+  if(s===1)return{icon:'↑',key:'buy',title:recText('buy',_ticker),sub:'期待覚醒フェーズ。モメンタム回復を確認後エントリー。',c:sh(1)};
+  if(s===2)return{icon:'→',key:'hold',title:recText('hold',_ticker),sub:'期待拡大フェーズ。過熱サインを監視しながら保有。',c:sh(2)};
+  if(s===3&&ma<50)return{icon:'⚠',key:'hold_warn',title:recText('hold_warn',_ticker),sub:`陶酔期。MA200乖離${ma.toFixed(0)}%。ピークアウトに注意。`,c:sh(3)};
+  if(s===3&&ma>=50)return{icon:'↓',key:'sell_prep',title:recText('sell_prep',_ticker),sub:`MA200を${ma.toFixed(0)}%超過。高値更新停止確認次第売り。`,c:sh(3)};
+  if(s===4&&ps===3)return{icon:'▼',key:'sell_now',title:recText('sell_now',_ticker),sub:'S3→S4の遷移を検出。ポジション縮小推奨。',c:sh(4)};
+  if(s===4&&real_strong&&ma200_shrinking)return{icon:'👀',key:'watch_bottom',title:recText('watch_bottom',_ticker),sub:`実体は強く、MA200乖離の縮小が鈍化。打診買いの準備を始める。`,c:'#10b981'};
+  if(s===4&&real_strong)return{icon:'✋',key:'near_bottom',title:recText('near_bottom',_ticker),sub:`売上・EPSは強い。実体が下支えするため底打ちは比較的早い可能性。`,c:'#f59e0b'};
+  if(s===4)return{icon:'▼',key:'sell',title:recText('sell',_ticker),sub:`高値から${Math.abs(fp).toFixed(0)}%下落。実体の回復を待つ。`,c:sh(4)};
+  return{icon:'−',key:'watch',title:recText('watch',_ticker),sub:'底値確認まで待機。',c:sh(0)};
 }
 
 function calcTrans(m,cur){
@@ -419,6 +465,8 @@ function render(data,ticker,tanukiLatest){
   const phaseColorMap={'入口':'#06b6d4','中盤':'#f59e0b','中盤A':'#f97316','中盤B':'#f59e0b','出口':'#a855f7'};
   const pc=phase?phaseColorMap[phase]||s.h:s.h;
 
+  // 段階の判定月
+  const jm=document.getElementById('judgeMonth'); if(jm&&lat.month) jm.textContent='段階の判定月 '+lat.month;
   // HERO BAR
   document.getElementById('lcVal').textContent=lcd.label;
   document.getElementById('lcVal').style.color=lcd.color;
@@ -430,8 +478,7 @@ function render(data,ticker,tanukiLatest){
   document.getElementById('phaseVal').textContent=phase?`${phase} ${lat.substage_label||''}`:s.n;
   document.getElementById('phaseVal').style.color=pc;
   document.getElementById('phaseSub').textContent=lat.substage_watch||'—';
-  document.getElementById('recVal').textContent=`${rec.icon} ${rec.title}`;
-  document.getElementById('recVal').style.color=rec.c;
+  document.getElementById('recVal').innerHTML=`<span class="rb ${REC_META[rec.key].rb}" style="font-size:20px;padding:2px 10px">${rec.icon} ${rec.title}</span>`;
   document.getElementById('recPrice').textContent=`$${(lat.price??0).toFixed(2)}`;
 
   // 期待の正体（折りたたみ）
@@ -531,7 +578,7 @@ function render(data,ticker,tanukiLatest){
       <td class="mono" style="font-size:13px;white-space:nowrap">${d.month}${isNow?'<span class="now-tag">◀ NOW</span>':''}</td>
       <td><span class="s-badge" style="color:${sc};border-color:${sc};background:${sc}18">S${d.stage} ${STAGES[d.stage]?.n}</span></td>
       <td class="ph-badge" style="color:${phC}">${d.substage_phase||'—'} ${d.substage_label||''}</td>
-      <td style="font-family:var(--mono);font-size:13px;color:${rec2.c};font-weight:700;white-space:nowrap">${rec2.icon} ${rec2.title}</td>
+      <td><span class="rb ${REC_META[rec2.key].rb}">${rec2.icon} ${rec2.title}</span></td>
       <td class="mono ${ma>=0?'pos':'neg'}" style="font-size:13px">${d.ma200_dev_local!=null?(ma>=0?'+':'')+ma.toFixed(1)+'%':'—'}</td>
       <td class="mono" style="font-size:13px;color:${fp<-15?'var(--red)':'var(--mut)'}">${d.from_peak!=null?(fp>=0?'+':'')+fp.toFixed(1)+'%':'—'}</td>
       <td class="mono" style="font-size:13px">${d.rsi!=null?d.rsi.toFixed(0):'—'}</td>
@@ -627,6 +674,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const bar = document.getElementById('tickerBtns');
   if (bar) {
     bar.innerHTML = `<span style="font-family:var(--mono);font-size:26px;font-weight:700;color:var(--acc);letter-spacing:.04em">${_ticker}</span>
+      <span id="companyName" style="font-size:13px;color:var(--mut);margin-left:10px"></span><span id="heldSlot"></span>
       <a href="index.html" style="font-size:12px;color:var(--mut);text-decoration:none;margin-left:12px">← 一覧に戻る</a>`;
   }
 });
@@ -640,9 +688,11 @@ document.addEventListener('DOMContentLoaded', () => {
   } catch(e) {}
   const companyName = companyNames[_ticker];
   if (companyName) {
-    const sub = document.querySelector('.page-title-sub');
-    if (sub) sub.textContent = `${_ticker} — ${companyName}`;
+    const sub = document.getElementById('companyName');
+    if (sub) sub.textContent = companyName;
   }
+  await _heldReady;
+  const hs = document.getElementById('heldSlot'); if (hs) hs.innerHTML = heldMark(_ticker);
   try {
     const r = await fetch(`data/${_ticker}_poc.json`);
     if (!r.ok) throw new Error(`${_ticker} のデータが見つかりません`);
@@ -657,6 +707,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 })();
 </script>
+<script src="/On-a-journey/common/site-header.js"></script>
 <script src="/On-a-journey/common/site-nav.js"></script>
 <script src="/On-a-journey/common/ticker-links.js"></script>
 <script src="/On-a-journey/common/info-tooltip.js"></script>

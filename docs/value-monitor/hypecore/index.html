@@ -79,43 +79,55 @@ tbody td{padding:5px 10px;vertical-align:middle}
 @keyframes spin{to{transform:rotate(360deg)}}
 .phase-tag{font-size:11px;color:var(--mut);display:inline-block;max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle}
 .num-pos{color:#10b981}
+/* 推奨の色（全画面共通の4色: 緑=前向き・黄=中立/様子見・赤=慎重・灰=判定しない。同じ色の中では 塗り=強い・枠線=弱い） */
+.rb{display:inline-block;font-family:var(--sans);font-size:12px;font-weight:700;padding:1px 8px;border-radius:2px;border:1px solid;white-space:nowrap}
+.rb-g-f{background:rgba(16,185,129,.22);color:#10b981;border-color:#10b981}
+.rb-g-o{background:transparent;color:#10b981;border-color:#10b981}
+.rb-y-f{background:rgba(245,158,11,.22);color:#f59e0b;border-color:#f59e0b}
+.rb-y-o{background:transparent;color:#f59e0b;border-color:#f59e0b}
+.rb-r-f{background:rgba(244,63,94,.22);color:#f43f5e;border-color:#f43f5e}
+.rb-r-o{background:transparent;color:#f43f5e;border-color:#f43f5e}
+.held-mk{font-family:var(--mono);font-size:10px;color:var(--acc);border:1px solid var(--acc);padding:0 4px;margin-left:6px;border-radius:2px;vertical-align:middle}
+.about{margin:28px 0 0;border:1px solid var(--bdr);background:var(--sur)}
+.about summary{padding:10px 14px;cursor:pointer;font-weight:600;font-size:13px}
+.about dl{margin:0;padding:4px 16px 12px;font-size:12px;line-height:1.8}
+.about dt{color:var(--acc);font-family:var(--mono);font-size:11px;margin-top:6px}
+.about dd{margin:0;color:var(--mut)}
+.rec-legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--mut);margin:-4px 0 16px}
+.rec-legend .lg{display:inline-flex;align-items:center;gap:4px}
+.rec-legend b{font-family:var(--mono);color:var(--txt);margin-left:2px}
+.rec-legend .lg-h{font-family:var(--mono);font-size:11px;letter-spacing:.1em}
 .num-neg{color:#f43f5e}
 .num-neu{color:var(--mut)}
 </style>
 </head>
 <body data-tool="hype">
 <header>
-  <a class="logo" href="/On-a-journey/">
-    <img src="/On-a-journey/common/images/logo.png" alt="TANUKI" style="height:22px;width:auto;object-fit:contain;vertical-align:middle">
-    <span class="logo-dot"></span>
-    <span class="logo-name">ON A JOURNEY</span>
-  </a>
+  <a class="logo" data-subtitle="期待と実体の関係性からハイプサイクル上の現在位置を判定する"></a>
   <nav class="nav-links"></nav>
 </header>
 <div class="last-updated" id="last-updated"></div>
 
 <div class="shell">
-  <div class="page-title">
-    <div class="page-title-main">HYPE<span>CORE</span></div>
-    <div class="page-title-sub">期待と実体の関係性からハイプサイクル上の現在位置を判定する</div>
-  </div>
 
   <div class="filter-bar">
     <span class="filter-lbl">STAGE</span>
     <button class="filter-btn active" data-filter="stage" data-val="all">ALL</button>
-    <button class="filter-btn" data-filter="stage" data-val="0">S0 失望</button>
-    <button class="filter-btn" data-filter="stage" data-val="1">S1 覚醒</button>
-    <button class="filter-btn" data-filter="stage" data-val="2">S2 拡大</button>
-    <button class="filter-btn" data-filter="stage" data-val="3">S3 陶酔</button>
-    <button class="filter-btn" data-filter="stage" data-val="4">S4 剥落</button>
+    <button class="filter-btn" data-filter="stage" data-val="0">S0 失望/蓄積期</button>
+    <button class="filter-btn" data-filter="stage" data-val="1">S1 期待覚醒期</button>
+    <button class="filter-btn" data-filter="stage" data-val="2">S2 期待拡大期</button>
+    <button class="filter-btn" data-filter="stage" data-val="3">S3 陶酔期</button>
+    <button class="filter-btn" data-filter="stage" data-val="4">S4 期待剥落期</button>
     <span class="filter-lbl" style="margin-left:8px">推奨</span>
     <button class="filter-btn active" data-filter="rec" data-val="all">ALL</button>
-    <button class="filter-btn" data-filter="rec" data-val="buy">買い</button>
-    <button class="filter-btn" data-filter="rec" data-val="hold">保有</button>
-    <button class="filter-btn" data-filter="rec" data-val="sell">売り</button>
+    <button class="filter-btn" data-filter="rec" data-val="buy" title="強い買い推奨・買い推奨">買い</button>
+    <button class="filter-btn" data-filter="rec" data-val="hold" title="保有継続・保有・要注意・売り継続・底は近い">保有</button>
+    <button class="filter-btn" data-filter="rec" data-val="watch" title="様子見（底打ち兆候）・様子見">様子見</button>
+    <button class="filter-btn" data-filter="rec" data-val="sell" title="売り準備・売り推奨（転換直後）・売り継続">売り</button>
     <input class="search-input" id="searchInput" placeholder="TICKER検索" autocomplete="off">
     <span class="count-badge" id="countBadge">— 銘柄</span>
   </div>
+  <div class="rec-legend" id="recLegend"></div>
 
   <div class="table-wrap">
     <table id="mainTable">
@@ -123,11 +135,11 @@ tbody td{padding:5px 10px;vertical-align:middle}
         <tr>
           <th data-col="ticker">TICKER</th>
           <th data-col="lc" data-priority="low">ライフサイクル</th>
-          <th data-col="stage" data-info="hype_stage_color">ステージ</th>
-          <th data-col="phase">フェーズ</th>
-          <th data-col="rec">推奨</th>
+          <th data-col="stage" data-info="hype_stage_color" title="市場の期待が今どの段階にあるか（月に1回判定）。S0 失望/蓄積期 → S1 期待覚醒期 → S2 期待拡大期 → S3 陶酔期 → S4 期待剥落期">期待の段階</th>
+          <th data-col="phase" title="同じ段階の中で、入口・中盤・出口のどこにいるか">段階の中の位置</th>
+          <th data-col="rec" title="期待の段階とその変わり目から出す売買の目安。割安・割高（理論株価）は見ていないので、TANUKI SCORE の判定と食い違うことがある">推奨</th>
           <th data-col="price">株価</th>
-          <th data-col="piv">株価÷IV</th>
+          <th data-col="piv" title="株価を理論株価（IV、TANUKI VALUATION）で割った倍率。1.0x で理論株価と同じ。各セルにポインタを合わせると VALUATION の乖離率（理論株価が株価より何%上か＝1÷倍率−1）が出る">株価÷IV</th>
           <th data-col="revyoy">売上YoY</th>
           <th data-col="rule40" data-priority="low">Rule of 40</th>
           <th data-col="ma200">MA200乖離</th>
@@ -139,10 +151,19 @@ tbody td{padding:5px 10px;vertical-align:middle}
       </tbody>
     </table>
   </div>
+  <details class="about">
+    <summary>この画面について（何を、どう読むか）</summary>
+    <dl>
+      <dt>問い</dt><dd>その銘柄に対する市場の期待は、いま盛り上がりの途中か、過熱か、しぼみ始めか。期待と実体（売上・利益）の関係性からハイプサイクル上の現在位置を判定する。</dd>
+      <dt>考え方（4つの軸）</dt><dd><b>ライフサイクル</b>: 売上の伸び率で、黎明期（0%以下）・成熟期（0〜15%）・拡大期（15〜40%）・成長期（40%超）に分ける。<br><b>期待の段階</b>: 株価の位置と勢い（200日線からの乖離・高値からの下落・3か月の値動き・RSI）を中心に、決算への反応・アナリストの評価・予想PERなども加えて、S0 失望/蓄積期 → S1 期待覚醒期 → S2 期待拡大期 → S3 陶酔期 → S4 期待剥落期 のどこかを月に1回判定する。<br><b>段階の中の位置</b>: 同じ段階の中で、入口・中盤・出口のどこにいるか。<br><b>推奨</b>: 期待の段階と、前の月からの変わり目で決める売買の目安。理論株価（割安・割高）は見ていない。そのため TANUKI SCORE の判定（理論株価を含めて決める）と食い違うことがある。</dd>
+      <dt>読み方</dt><dd>推奨の色は全画面共通で、緑＝前向き・黄＝中立／様子見・赤＝慎重。同じ色の中では、塗り＝強い、枠線＝弱い。「売り継続・底は近い」は、保有中なら「売りの流れが続く・底は近い」、未保有なら「まだ買わない・底は近い」と出す。「保有」の印は PORTFOLIO の保有銘柄。行を押すと個別の画面（段階の推移と月ごとの記録）に移る。</dd>
+      <dt>この画面では分からないこと</dt><dd>割安か割高か（TANUKI VALUATION）、最終的に買ってよいか（TANUKI SCORE）。段階の判定が当たったかの答え合わせはまだ無い（作業手順29、2027年11月ごろの予定）。</dd>
+    </dl>
+  </details>
 </div>
 
 <script>
-const STAGE_LABEL={0:'S0 失望',1:'S1 覚醒',2:'S2 拡大',3:'S3 陶酔',4:'S4 剥落'};
+const STAGE_LABEL={0:'S0 失望/蓄積期',1:'S1 期待覚醒期',2:'S2 期待拡大期',3:'S3 陶酔期',4:'S4 期待剥落期'};
 const STAGE_CLASS={0:'badge-s0',1:'badge-s1',2:'badge-s2',3:'badge-s3',4:'badge-s4'};
 const LC_LABEL={dawn:'黎明期',growth:'成長期',expand:'拡大期',mature:'成熟期'};
 
@@ -158,27 +179,49 @@ function detectLifecycle(data){
   return{stage,g,source:usedYf?'yf':'sec'};
 }
 
+// 推奨の言葉と色（一覧・個別で共通。判定の規則は getRec のまま）
+// 色: 緑=前向き・黄=中立/様子見・赤=慎重。同じ色の中では 塗り=強い・枠線=弱い
+const REC_META={
+  strong_buy:{t:'強い買い推奨',rb:'rb-g-f'},
+  buy:{t:'買い推奨',rb:'rb-g-f'},
+  hold:{t:'保有継続',rb:'rb-g-o'},
+  hold_warn:{t:'保有・要注意',rb:'rb-y-f'},
+  sell_prep:{t:'売り準備',rb:'rb-r-o'},
+  sell_now:{t:'売り推奨（転換直後）',rb:'rb-r-f'},
+  watch_bottom:{t:'様子見（底打ち兆候）',rb:'rb-y-o'},
+  near_bottom:{t:'売り継続・底は近い',held:'売りの流れが続く・底は近い',notHeld:'まだ買わない・底は近い',rb:'rb-y-o'},
+  sell:{t:'売り継続',rb:'rb-r-f'},
+  watch:{t:'様子見',rb:'rb-y-o'},
+};
+// 保有銘柄（PORTFOLIO の保有。MARKET PULSE の latest.json の watch_list.rows[].held を読む）
+let _held=new Set();
+const _heldReady=fetch('../../market-monitor/market-pulse/data/latest.json',{cache:'no-cache'})
+  .then(r=>r.ok?r.json():null).then(j=>{_held=new Set(((j?.watch_list?.rows)||[]).filter(r=>r.held).map(r=>r.ticker));}).catch(()=>{});
+function recText(key,ticker){
+  const m=REC_META[key]; if(!m) return '—';
+  if(m.held) return _held.has(ticker)?m.held:m.notHeld;
+  return m.t;
+}
+function heldMark(t){return _held.has(t)?'<span class="held-mk" title="PORTFOLIO の保有銘柄">保有</span>':'';}
+
 function getRec(d,prev){
   const ma=d.ma200_dev_local??0,fp=d.from_peak??0,s=d.stage,ps=prev?.stage??s;
   // [[HYPECORE-REALSTRONG-DUAL-IMPL-1]]: サーバー側detect_substage()の
   // real_strong判定結果をそのまま使う（独自の簡略版ANDのみ再実装は廃止）
   const real_strong=d.real_strong??false;
   const ma200_shrinking=(d.ma200_mom??0)>-5;
-  if(s===0&&ps===4)return{cat:'buy',text:'強い買い推奨'};
-  if(s===1)return{cat:'buy',text:'買い推奨'};
-  if(s===2)return{cat:'hold',text:'保有継続'};
-  if(s===3&&ma<50)return{cat:'hold',text:'保有・要注意'};
-  if(s===3&&ma>=50)return{cat:'sell',text:'売り準備'};
-  if(s===4&&ps===3)return{cat:'sell',text:'売り推奨'};
-  if(s===4&&real_strong&&ma200_shrinking)return{cat:'watch',text:'様子見（底打ち）'};
-  if(s===4&&real_strong)return{cat:'hold',text:'底は近い'};
-  if(s===4)return{cat:'sell',text:'売り継続'};
-  return{cat:'watch',text:'様子見'};
+  if(s===0&&ps===4)return{cat:'buy',key:'strong_buy'};
+  if(s===1)return{cat:'buy',key:'buy'};
+  if(s===2)return{cat:'hold',key:'hold'};
+  if(s===3&&ma<50)return{cat:'hold',key:'hold_warn'};
+  if(s===3&&ma>=50)return{cat:'sell',key:'sell_prep'};
+  if(s===4&&ps===3)return{cat:'sell',key:'sell_now'};
+  if(s===4&&real_strong&&ma200_shrinking)return{cat:'watch',key:'watch_bottom'};
+  if(s===4&&real_strong)return{cat:'hold',key:'near_bottom'};
+  if(s===4)return{cat:'sell',key:'sell'};
+  return{cat:'watch',key:'watch'};
 }
 
-function recClass(cat){
-  return{buy:'rec-buy',hold:'rec-hold',sell:'rec-sell',watch:'rec-watch'}[cat]||'rec-watch';
-}
 
 // HYPE-BUG-3: 推奨列ソート用の投資判断優先順位（強い推奨が上位）
 const REC_ORDER={buy:0,hold:1,watch:2,sell:3};
@@ -221,8 +264,9 @@ async function loadAll(){
   const results=await Promise.allSettled(
     ALL_TICKERS.map(t=>fetch(`data/${t}_poc.json`).then(r=>r.ok?r.json():null).catch(()=>null))
   );
+  await _heldReady;
   allRows=[];
-  let latestGeneratedAt='';
+  let latestGeneratedAt='', latestMonth='';
   for(let i=0;i<ALL_TICKERS.length;i++){
     const t=ALL_TICKERS[i];
     const data=results[i].status==='fulfilled'?results[i].value:null;
@@ -231,6 +275,8 @@ async function loadAll(){
     const lcInfo=detectLifecycle(data);
     const lc=lcInfo.stage;
     const rec=getRec(lat,prev);
+    rec.text=recText(rec.key,t);
+    if(lat.month&&lat.month>latestMonth) latestMonth=lat.month;
     if(data.generated_at&&data.generated_at>latestGeneratedAt) latestGeneratedAt=data.generated_at;
     allRows.push({
       ticker:t,
@@ -250,9 +296,19 @@ async function loadAll(){
   }
   if(latestGeneratedAt){
     const el=document.getElementById('last-updated');
-    if(el) el.textContent=toJST(latestGeneratedAt);
+    if(el) el.textContent=toJST(latestGeneratedAt)+(latestMonth?' ｜ 段階の判定月 '+latestMonth:'');
   }
+  renderLegend();
   renderTable();
+}
+
+// 推奨の内訳（ボタンの各まとまりに何が入るか・件数）
+function renderLegend(){
+  const el=document.getElementById('recLegend'); if(!el) return;
+  const groups=[['buy','買い',['strong_buy','buy']],['hold','保有',['hold','hold_warn','near_bottom']],['watch','様子見',['watch_bottom','watch']],['sell','売り',['sell_prep','sell_now','sell']]];
+  el.innerHTML=groups.map(([cat,lbl,keys])=>`<span class="lg"><span class="lg-h">${lbl}:</span>${keys.map(k=>{
+    const n=allRows.filter(r=>r.rec.key===k).length;
+    return `<span class="rb ${REC_META[k].rb}">${REC_META[k].t}</span><b>${n}</b>`;}).join(' ')}</span>`).join('');
 }
 
 function renderTable(){
@@ -288,13 +344,13 @@ function renderTable(){
   tbody.innerHTML=rows.map(r=>{
     const pivColor=r.piv!=null?(r.piv>2?'num-neg':r.piv<0.7?'num-pos':'num-neu'):'num-neu';
     return `<tr onclick="location.href='detail.html?ticker=${r.ticker}'">
-      <td><a class="ticker-link" href="detail.html?ticker=${r.ticker}" onclick="event.stopPropagation()">${r.ticker}</a></td>
+      <td><a class="ticker-link" href="detail.html?ticker=${r.ticker}" onclick="event.stopPropagation()">${r.ticker}</a>${heldMark(r.ticker)}</td>
       <td data-priority="low"><span class="badge badge-lc" style="font-size:10px" title="成長率${r.lcGrowth!=null?(r.lcGrowth>=0?'+':'')+r.lcGrowth.toFixed(1)+'%':'—'}（${r.lcSource==='yf'?'yfinance revenue_growth_yf':'SEC EDGAR rev_yoy（yf欠測時フォールバック）'}）">${r.lcLabel}</span></td>
       <td><span class="badge ${STAGE_CLASS[r.stage]}">${STAGE_LABEL[r.stage]}</span></td>
       <td><span class="phase-tag" title="${r.phase}${r.phaseLabel?' · '+r.phaseLabel:''}">${r.phase}${r.phaseLabel?' · '+r.phaseLabel:''}</span></td>
-      <td class="rec-cell"><span class="${recClass(r.rec.cat)}">${r.rec.text}</span></td>
+      <td class="rec-cell"><span class="rb ${REC_META[r.rec.key].rb}">${r.rec.text}</span></td>
       <td class="num-neu" style="font-family:var(--mono)">${r.price!=null?'$'+r.price.toFixed(2):'—'}</td>
-      <td class="num-neu ${pivColor}" style="font-family:var(--mono)">${r.piv!=null?r.piv.toFixed(2)+'x':'—'}</td>
+      <td class="num-neu ${pivColor}" style="font-family:var(--mono)"${r.piv!=null&&r.piv>0?` title="VALUATION の乖離率に直すと ${((1/r.piv-1)*100>=0?'+':'')+((1/r.piv-1)*100).toFixed(1)}%"`:''}>${r.piv!=null?r.piv.toFixed(2)+'x':'—'}</td>
       <td class="${numColor(r.revyoy)}" style="font-family:var(--mono)">${fmt(r.revyoy,1,true,'%')}</td>
       <td class="${numColor(r.rule40)}" data-priority="low" style="font-family:var(--mono)">${fmt(r.rule40,0,true,'%')}</td>
       <td class="${numColor(r.ma200)}" style="font-family:var(--mono)">${fmt(r.ma200,1,true,'%')}</td>
@@ -335,6 +391,7 @@ document.querySelectorAll('thead th[data-col]').forEach(th=>{
 
 loadAll();
 </script>
+<script src="/On-a-journey/common/site-header.js"></script>
 <script src="/On-a-journey/common/site-nav.js"></script>
 <script src="/On-a-journey/common/info-tooltip.js"></script>
 </body>
