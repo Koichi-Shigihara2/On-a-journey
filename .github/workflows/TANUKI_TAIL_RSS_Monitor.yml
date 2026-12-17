@@ -127,6 +127,7 @@ jobs:
           git config merge.ours.driver true
           # 保有銘柄の出来事の印（common/event_marks.py、[[EVENT-RISK-UNMODELED-1]]）
           if [ -d docs/common/event_marks ]; then git add docs/common/event_marks/; fi
+          if [ -d common/filing_text/data ]; then git add common/filing_text/data/; fi
           if [ -f docs/portfolio/tail/data/rss_fetch_status.json ]; then git add docs/portfolio/tail/data/rss_fetch_status.json; fi
           git add docs/portfolio/tail/data/rss_state.json \
                   docs/portfolio/tail/data/review_queue.json \

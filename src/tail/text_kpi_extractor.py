@@ -3,7 +3,7 @@
 TANUKI TAIL — text_kpi_extractor.py
 
 kpi_proposals/{ticker}_proposal.json の auto_fetchable=false のKPIを
-EDGAR 10-Q MD&A + 8-K Exhibit 99.1 のテキストからGrokで抽出する（Layer 3）。
+10-Q MD&A + 8-K Exhibit 99.1 のテキスト（common/filing_text の保存から読む）からGrokで抽出する（Layer 3）。
 
 使用方法:
     python src/tail/text_kpi_extractor.py --ticker PLTR
@@ -20,7 +20,6 @@ import json
 import re
 import time
 import argparse
-import requests
 from datetime import datetime
 from zoneinfo import ZoneInfo
 from typing import Optional, Dict, Any, List, Tuple
@@ -32,17 +31,14 @@ repo_root  = os.path.abspath(os.path.join(script_dir, "..", ".."))
 if repo_root not in sys.path:
     sys.path.insert(0, repo_root)
 from common.sec_data import tickers as _tickers_mod  # noqa: E402
-from common.external_api import ExternalApiError, grok_messages, grok_text, sec_get  # noqa: E402
-from common.sec_data.submissions import recent_filings  # noqa: E402
-from common.filing_text.extract import strip_html  # noqa: E402
+from common.external_api import ExternalApiError, grok_messages, grok_text  # noqa: E402
+from common.filing_text import store as _filing_store  # noqa: E402
 
 DATA_DIR          = os.path.join(repo_root, "docs", "portfolio", "tail", "data")
 KPI_DIR           = os.path.join(DATA_DIR, "kpi")
 KPI_PROPOSALS_DIR = os.path.join(DATA_DIR, "kpi_proposals")
 
 JST = ZoneInfo("Asia/Tokyo")
-
-EDGAR_BASE  = "https://www.sec.gov"
 
 XAI_API_KEY = os.getenv("XAI_API_KEY", "")
 # [[GROK-MODEL-PRICE-1]]: grok-4.3（grok-3-mini/grok-3は自動でgrok-4.3へ、grok-2-1212は廃止済み）。宛先・再試行は common/external_api.py
@@ -57,6 +53,8 @@ EXTRACT_SYSTEM = (
 )
 
 MAX_TEXT_CHARS = 12000
+MDA_CHARS = 8000          # 通常の抽出に渡す MD&A の長さ
+EX99_CHARS = 6000         # 同じく EX-99.1（以前の「冒頭6000字」）
 
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 # Grok API
@@ -102,247 +100,24 @@ def get_manual_kpis(proposal: Dict[str, Any]) -> List[Dict[str, Any]]:
 
 
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-# EDGAR テキスト取得
+# 本文は common/filing_text（保存）から読む（2026-12-18、[[STONKS-DEFICIT-REALITY-EPIC-1]] ③の続き）
+#   10-Q の MD&A・8-K の Exhibit 99.1 の取得と節の切り出しは store.latest_text の1か所。
+#   ここは切る長さを渡して読むだけ（以前は取得・切り出しの写しが長さの違う版を含め6つあった）。
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-def edgar_get(url: str) -> Optional[requests.Response]:
-    """EDGARから取る（common/external_api.py の sec_get。User-Agent・毎秒10件の制限・再試行）。失敗は None。"""
-    try:
-        resp = sec_get(url, "TAIL EDGAR")
-        resp.raise_for_status()
-        return resp
-    except Exception as e:
-        print(f"  [EDGAR] 取得失敗 {url}: {e}")
-        return None
-
-
-def get_recent_filings(cik: str, form_type: str, count: int = 5) -> List[Dict[str, Any]]:
-    """指定formのfilingを新しい順に取る。submissions の読みは common/sec_data/submissions.py の1か所
-    （[[EVENT-RISK-UNMODELED-1]]、2026-12-16）。"""
-    return recent_filings(cik, form_type, count, label="TAIL EDGAR")
-
-
-def extract_mda_section(text: str, max_chars: int = 8000) -> str:
-    # 目次に Item2/Item3 が連続して出るため、すべての "Item 2" 出現位置を探し
-    # 最も長いセクション（ToC外の本文）を選ぶ
-    item2_re = re.compile(r"(?i)item\s+2[\.\s]")
-    item3_re = re.compile(r"(?i)item\s+3[\.\s]")
-
-    starts = [m.start() for m in item2_re.finditer(text)]
-    if not starts:
-        return text[:max_chars]
-
-    best_start = starts[0]
-    best_length = 0
-    for s in starts:
-        m_end = item3_re.search(text, s + 200)
-        end = m_end.start() if m_end else s + max_chars * 2
-        length = end - s
-        if length > best_length:
-            best_length = length
-            best_start  = s
-
-    m_end = item3_re.search(text, best_start + 200)
-    end = m_end.start() if m_end else best_start + max_chars * 2
-    return text[best_start:end][:max_chars]
-
-
-def fetch_10q_mda(cik: str) -> Tuple[Optional[str], Optional[str]]:
-    """最新10-QのMD&Aテキストと四半期文字列(e.g. "2026Q1")を返す"""
-    filings = get_recent_filings(cik, "10-Q", count=1)
-    if not filings:
-        print("  [EDGAR] 10-Q が見つかりません")
-        return None, None
-
-    filing   = filings[0]
-    accn     = filing["accession"]
-    pdoc     = filing["primary_document"]
-    report   = filing["report_date"]
-    cik_int  = int(cik.lstrip("0") or "0")
-    accn_nd  = accn.replace("-", "")
-
-    if not pdoc:
-        print(f"  [EDGAR] primaryDocument なし ({accn})")
-        return None, None
-
-    url  = f"{EDGAR_BASE}/Archives/edgar/data/{cik_int}/{accn_nd}/{pdoc}"
-    print(f"  [EDGAR] 10-Q 取得: {url}")
-    resp = edgar_get(url)
-    if not resp:
-        return None, None
-
-    # inline XBRL は数MBになるため、後半だけ使う（MD&A は後半にある）
-    html = resp.text
-    if len(html) > 400_000:
-        # 前半の目次・財務諸表を飛ばして MD&A が存在しやすい中盤から取得
-        html = html[len(html) // 4:]
-    raw_text = strip_html(html)
-    mda_text = extract_mda_section(raw_text)
-
-    quarter = _report_date_to_quarter(report)
-    print(f"  [EDGAR] 10-Q MD&A 取得完了 ({len(mda_text)}文字, {quarter})")
-    return mda_text, quarter
-
-
-def fetch_8k_exhibit99(cik: str) -> Optional[str]:
-    """最新8-KのExhibit 99.1テキストを返す"""
-    filings = get_recent_filings(cik, "8-K", count=5)
-    if not filings:
-        print("  [EDGAR] 8-K が見つかりません")
-        return None
-
-    cik_int = int(cik.lstrip("0") or "0")
-
-    for filing in filings:
-        accn    = filing["accession"]
-        accn_nd = accn.replace("-", "")
-        idx_url = f"{EDGAR_BASE}/Archives/edgar/data/{cik_int}/{accn_nd}/{accn}-index.htm"
-        resp    = edgar_get(idx_url)
-        if not resp:
-            continue
-
-        # EX-99.1 のリンクを探す
-        m = re.search(
-            r'<td[^>]*>EX-99\.1</td>.*?<a[^>]+href="([^"]+)"',
-            resp.text, re.DOTALL | re.IGNORECASE
-        )
-        if not m:
-            continue
-
-        ex_path = m.group(1)
-        if not ex_path.startswith("http"):
-            ex_path = EDGAR_BASE + ex_path
-        ex_resp = edgar_get(ex_path)
-        if not ex_resp:
-            continue
-
-        text = strip_html(ex_resp.text)[:6000]
-        print(f"  [EDGAR] 8-K EX-99.1 取得完了 ({len(text)}文字)")
-        return text
-
-    print("  [EDGAR] 8-K EX-99.1 見つからず")
-    return None
+def read_text(ticker: str, cik: str, source: str, max_chars: Optional[int] = None) -> Tuple[Optional[str], Optional[str]]:
+    """source="10-Q" か "8-K" の最新の本文と呼び名（10-Q は四半期、8-K は提出日）。max_chars=None は全文。"""
+    return _filing_store.latest_text(ticker, cik, source, max_chars)
 
 
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 # キーワードアンカー抽出（[[TAIL-XBRL-SEGMENT-FETCHER-
 # NONDIMENSIONED-GAP-1]] Step5、2026-08-21⑨新設）
 #
-# fetch_10q_mda()/fetch_8k_exhibit99()の「冒頭N文字」方式では、
-# 開示が文書の後方（例: SOFIのNCO/NIMは10-Q本文の35,772文字目・
-# 102,602文字目付近）にある場合に取りこぼす。本セクションの関数群は
-# 全文（切り詰めなし）からキーワードを手がかりに該当箇所だけを
-# 切り出す追加経路で、既存関数は一切変更しない（後方互換・追加のみ）。
-# そのため下記2関数は既存のfetch_10q_mda()/fetch_8k_exhibit99()と
-# フェッチ手順が重複するが、意図的な複製である。
+# 「冒頭N文字」方式では、開示が文書の後方（例: SOFIのNCO/NIMは10-Q本文の
+# 35,772文字目・102,602文字目付近）にある場合に取りこぼす。下の関数は
+# 全文（切り詰めなし）からキーワードを手がかりに該当箇所だけを切り出す。
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-def fetch_10q_mda_full(cik: str) -> Tuple[Optional[str], Optional[str]]:
-    """最新10-QのMD&Aセクション全文（切り詰めなし）と四半期文字列を返す。
-
-    fetch_10q_mda()と同じ取得手順を踏むが、セクション境界の特定は
-    独自実装する。当初はextract_mda_section()をmax_chars引数を巨大な
-    値にして呼び出すことで再利用しようとしたが、同関数はmax_charsを
-    「Item3が見つからない場合のフォールバック長」の算出にも使っており
-    （`end = s + max_chars * 2`）、巨大なmax_charsを渡すと10-Q Part II
-    に存在する同名の"Item 2"（"Unregistered Sales of Equity
-    Securities..."、Part Iの本来のMD&Aより大幅に短い）のフォールバック
-    長が異常に肥大化し、誤ってPart II側が「最長セクション」として
-    選ばれてしまうバグを実機検証で発見した（SOFI 2026Q2で実測:
-    本来187,179文字のMD&Aが3,421文字のPart II断片にすり替わった）。
-    そのため本関数はextract_mda_section()を呼ばず、「Item3が見つから
-    ない場合は文書末尾までを長さとする」という妥当なフォールバックを
-    独自実装する（正規表現パターン自体はextract_mda_section()と同一で
-    重複するが、意図的な複製である）。
-    """
-    filings = get_recent_filings(cik, "10-Q", count=1)
-    if not filings:
-        print("  [EDGAR] 10-Q が見つかりません")
-        return None, None
-
-    filing  = filings[0]
-    accn    = filing["accession"]
-    pdoc    = filing["primary_document"]
-    report  = filing["report_date"]
-    cik_int = int(cik.lstrip("0") or "0")
-    accn_nd = accn.replace("-", "")
-
-    if not pdoc:
-        print(f"  [EDGAR] primaryDocument なし ({accn})")
-        return None, None
-
-    url  = f"{EDGAR_BASE}/Archives/edgar/data/{cik_int}/{accn_nd}/{pdoc}"
-    resp = edgar_get(url)
-    if not resp:
-        return None, None
-
-    html = resp.text
-    if len(html) > 400_000:
-        html = html[len(html) // 4:]
-    raw_text = strip_html(html)
-
-    item2_re = re.compile(r"(?i)item\s+2[.\s]")
-    item3_re = re.compile(r"(?i)item\s+3[.\s]")
-    starts = [m.start() for m in item2_re.finditer(raw_text)]
-    if not starts:
-        mda_full = raw_text
-    else:
-        best_start  = starts[0]
-        best_length = 0
-        for s in starts:
-            m_end = item3_re.search(raw_text, s + 200)
-            end   = m_end.start() if m_end else len(raw_text)
-            length = end - s
-            if length > best_length:
-                best_length = length
-                best_start  = s
-        m_end = item3_re.search(raw_text, best_start + 200)
-        end   = m_end.start() if m_end else len(raw_text)
-        mda_full = raw_text[best_start:end]
-
-    quarter = _report_date_to_quarter(report)
-    print(f"  [EDGAR] 10-Q MD&A 全文取得完了 ({len(mda_full)}文字, {quarter})")
-    return mda_full, quarter
-
-
-def fetch_8k_exhibit99_full(cik: str) -> Optional[str]:
-    """最新8-KのExhibit 99.1全文（切り詰めなし）を返す。"""
-    filings = get_recent_filings(cik, "8-K", count=5)
-    if not filings:
-        print("  [EDGAR] 8-K が見つかりません")
-        return None
-
-    cik_int = int(cik.lstrip("0") or "0")
-
-    for filing in filings:
-        accn    = filing["accession"]
-        accn_nd = accn.replace("-", "")
-        idx_url = f"{EDGAR_BASE}/Archives/edgar/data/{cik_int}/{accn_nd}/{accn}-index.htm"
-        resp    = edgar_get(idx_url)
-        if not resp:
-            continue
-
-        m = re.search(
-            r'<td[^>]*>EX-99\.1</td>.*?<a[^>]+href="([^"]+)"',
-            resp.text, re.DOTALL | re.IGNORECASE
-        )
-        if not m:
-            continue
-
-        ex_path = m.group(1)
-        if not ex_path.startswith("http"):
-            ex_path = EDGAR_BASE + ex_path
-        ex_resp = edgar_get(ex_path)
-        if not ex_resp:
-            continue
-
-        text = strip_html(ex_resp.text)
-        print(f"  [EDGAR] 8-K EX-99.1 全文取得完了 ({len(text)}文字)")
-        return text
-
-    print("  [EDGAR] 8-K EX-99.1 見つからず")
-    return None
-
 
 def extract_by_keyword_anchor(
     full_text: str,
@@ -374,8 +149,7 @@ def extract_by_keyword_anchor(
 
 
 # KPI名 → キーワードアンカー抽出の設定（優先順位付きフレーズ・検索
-# 対象ドキュメント）。fetch_10q_mda()/fetch_8k_exhibit99()の「冒頭N
-# 文字」方式で見つからなかったKPIのみ、このテーブルに登録があれば
+# 対象ドキュメント）。「冒頭N文字」方式で見つからなかったKPIのみ、このテーブルに登録があれば
 # 追加のフォールバック抽出を試みる（extract_layer3()参照）。
 # 登録の無いKPI・ティッカーには一切影響しない。
 KEYWORD_ANCHOR_CANDIDATES: Dict[str, Dict[str, Any]] = {
@@ -396,16 +170,6 @@ KEYWORD_ANCHOR_CANDIDATES: Dict[str, Dict[str, Any]] = {
         "sources": ["10-Q", "8-K"],
     },
 }
-
-
-def _report_date_to_quarter(report_date: str) -> str:
-    """'2026-03-31' → '2026Q1'"""
-    if not report_date or len(report_date) < 7:
-        return "不明"
-    year  = int(report_date[:4])
-    month = int(report_date[5:7])
-    q     = (month - 1) // 3 + 1
-    return f"{year}Q{q}"
 
 
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -469,26 +233,16 @@ def _try_keyword_anchor_fallback(
     if not targets:
         return {}
 
-    full_10q_text: Optional[str] = None
-    full_10q_fetched = False
-    full_8k_text: Optional[str] = None
-    full_8k_fetched = False
+    full_texts: Dict[str, Optional[str]] = {}
 
     snippets: Dict[str, str] = {}
     for k in targets:
         name = k["name"]
         spec = KEYWORD_ANCHOR_CANDIDATES[name]
         for source in spec["sources"]:
-            if source == "10-Q":
-                if not full_10q_fetched:
-                    full_10q_text, _q = fetch_10q_mda_full(cik)
-                    full_10q_fetched = True
-                text = full_10q_text
-            else:
-                if not full_8k_fetched:
-                    full_8k_text = fetch_8k_exhibit99_full(cik)
-                    full_8k_fetched = True
-                text = full_8k_text
+            if source not in full_texts:
+                full_texts[source] = read_text(ticker, cik, source)[0]
+            text = full_texts[source]
             if not text:
                 continue
             snippet = extract_by_keyword_anchor(text, spec["phrases"])
@@ -535,13 +289,13 @@ def extract_layer3(ticker: str, dry_run: bool = False) -> Optional[str]:
     for k in manual_kpis:
         print(f"    - {k['name']} (hint: {k.get('extraction_hint', '—')})")
 
-    # EDGAR テキスト取得
-    mda_text, quarter = fetch_10q_mda(cik)
+    # 本文は保存から読む（無ければ common/filing_text が取って保存する）
+    mda_text, quarter = read_text(ticker, cik, "10-Q", MDA_CHARS)
     if not mda_text:
         print(f"  [ERROR] 10-Q MD&A テキスト取得失敗")
         return None
 
-    ex99_text = fetch_8k_exhibit99(cik)
+    ex99_text, _filed = read_text(ticker, cik, "8-K", EX99_CHARS)
 
     # テキスト結合（最大MAX_TEXT_CHARS）
     combined = mda_text

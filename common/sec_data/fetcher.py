@@ -445,7 +445,7 @@ class SECFetcher:
             from common.filing_text import store
             if ticker.upper() not in store.target_tickers():
                 return
-            stats = store.sync(ticker, cik, recent)
+            stats = store.sync(ticker, cik, recent, press=ticker.upper() in store.press_tickers())
             if stats["fetched"] or stats["failed"] or stats["removed"]:
                 print(f"   [{ticker}] 開示の本文: 取得{stats['fetched']}・失敗{stats['failed']}・削除{stats['removed']}")
             # 保存した本文だけからリスクの印を作り直す（取得は増えない。前と同じなら書かない。common/risk_marks.py）

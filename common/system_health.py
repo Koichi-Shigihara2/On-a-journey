@@ -1285,7 +1285,7 @@ def _check_t(data_dir: Optional[str] = None, sec_data_dir: Optional[str] = None,
     except Exception as e:
         detail = f"対象の銘柄を読めない（{type(e).__name__}）"
         return result(f"⚠️  {detail}", False, detail)
-    problems, documents, proxies = [], 0, 0
+    problems, documents, proxies, presses = [], 0, 0, 0
     for t in tickers:
         records = [store.read_record(t, period, accn, data_dir) for accn, period in store.stored(t, data_dir).items()]
         if any(r is None for r in records):
@@ -1293,6 +1293,7 @@ def _check_t(data_dir: Optional[str] = None, sec_data_dir: Optional[str] = None,
         records = [r for r in records if r]
         documents += len(records)
         proxies += sum(r["form"] == store.PROXY_FORM for r in records)
+        presses += sum(r["form"] == store.PRESS_FORM for r in records)
         periodic = sorted((r for r in records if r["form"] in store.PERIODIC_FORMS), key=lambda r: r["report_date"])
         if not periodic:
             problems.append(f"{t} の 10-K・10-Q の保存が無い")
@@ -1311,7 +1312,7 @@ def _check_t(data_dir: Optional[str] = None, sec_data_dir: Optional[str] = None,
     if problems:
         detail = " / ".join(problems)
         return result(f"⚠️  {detail}", False, detail)
-    detail = f"{len(tickers)}銘柄・{documents}本（うち DEF 14A {proxies}本）"
+    detail = f"{len(tickers)}銘柄・{documents}本（うち DEF 14A {proxies}本・決算の発表文 {presses}本）"
     return result(f"✅ {detail}", True, detail)
 
 

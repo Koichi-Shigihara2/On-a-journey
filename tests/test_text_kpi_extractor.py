@@ -70,53 +70,61 @@ SAMPLE_8K_NIM = (
 
 
 # ─────────────────────────────────────────────
-# fetch_10q_mda_full(): Part I/Part II同名"Item 2"の誤選択バグの回帰確認
+# 本文は保存（common/filing_text）から読む。取得・切り出しの写しは持たない
 # ─────────────────────────────────────────────
 
-class TestFetch10qMdaFullSectionBoundary:
-    """fetch_10q_mda_full()が、10-Q Part II内の同名"Item 2"
-    （"Unregistered Sales of Equity Securities..."、短い）ではなく、
-    Part Iの本来のMD&A（長い）を正しく選ぶことを確認する。
+def _reader(ten_q, press):
+    """read_text の差し替え。呼ばれた source を記録する。"""
+    calls = []
 
-    2026-08-21⑨の実機検証で発見したバグの回帰防止テスト:
-    当初extract_mda_section()をmax_chars=10,000,000で呼び出して全文を
-    得ようとしたが、同関数はmax_charsを「Item3が見つからない場合の
-    フォールバック長」の算出（`end = s + max_chars * 2`）にも使って
-    おり、巨大なmax_charsを渡すとPart IIの短いセクションのフォール
-    バック長が異常に肥大化し、本来187,179文字あるはずのMD&Aが
-    3,421文字のPart II断片にすり替わっていた（SOFI 2026Q2で実測）。
-    """
+    def read(ticker, cik, source, max_chars=None):
+        calls.append(source)
+        text = ten_q if source == "10-Q" else press
+        return (text, "2026Q2" if source == "10-Q" else "2026-08-05") if text else (None, None)
+    read.calls = calls
+    return read
 
-    @staticmethod
-    def _mock_response(text: str):
-        resp = type("MockResp", (), {})()
-        resp.text = text
-        return resp
 
-    def test_selects_long_part1_mda_over_short_part2_item2(self):
-        real_mda_body = "REAL MDA CONTENT " * 200  # 十分に長い本文
-        synthetic_html = (
-            "<html><body>"
-            "Item 1. Financial Statements\n...\n"
-            "Item 2. Management s Discussion and Analysis of Financial Condition\n"
-            + real_mda_body +
-            "\nItem 3. Quantitative and Qualitative Disclosures About Market Risk\n...\n"
-            "Item 2. Unregistered Sales of Equity Securities and Use of Proceeds\nNone.\n"
-            "Item 3. Defaults Upon Senior Securities\nNone.\n"
-            "</body></html>"
-        )
-        with patch.object(tke, "get_recent_filings", return_value=[{
-                "accession": "0000000000-26-000001",
-                "primary_document": "dummy-20260630.htm",
-                "report_date": "2026-06-30",
-            }]), \
-             patch.object(tke, "edgar_get", return_value=self._mock_response(synthetic_html)):
-            mda_full, quarter = tke.fetch_10q_mda_full("0000000000")
+class TestReadsStoreOnly:
+    def test_no_own_fetch_or_section_cut_remains(self):
+        for name in ("edgar_get", "get_recent_filings", "extract_mda_section", "fetch_10q_mda", "fetch_10q_mda_full",
+                     "fetch_8k_exhibit99", "fetch_8k_exhibit99_full"):
+            assert not hasattr(tke, name), name
 
-        assert mda_full is not None
-        assert "REAL MDA CONTENT" in mda_full
-        assert "Unregistered Sales" not in mda_full
-        assert quarter == "2026Q2"
+    def test_part1_mda_is_selected_over_part2_item2(self, tmp_path, monkeypatch):
+        """10-Q の Part II の同名 "Item 2"（短い）ではなく Part I の MD&A を読む（2026-08-21⑨の回帰防止。節の切り出しは
+        common/filing_text/extract.py の1か所）。"""
+        from common.filing_text import store
+        body = "REAL MDA CONTENT " * 200
+        html = ("Item 1. Financial Statements\n...\nItem 2. Management s Discussion and Analysis of Financial Condition and Results of Operations\n"
+                + body + "\nItem 3. Quantitative and Qualitative Disclosures About Market Risk\n...\nItem 4. Controls and Procedures\n...\n"
+                "PART II. OTHER INFORMATION\nItem 1. Legal Proceedings\nNone.\nItem 2. Unregistered Sales of Equity Securities and Use of Proceeds\nNone.\n"
+                "Item 3. Defaults Upon Senior Securities\nNone.\n")
+        row = {"form": "10-Q", "accession": "0000000000-26-000001", "primary_document": "d.htm", "report_date": "2026-06-30",
+               "filing_date": "2026-08-05", "items": ""}
+        monkeypatch.setattr(store, "recent_filings", lambda *a, **k: [row])
+        monkeypatch.setattr(store, "fetch_document", lambda url: html)
+        text, quarter = store.latest_text("TST", "0000000000", "10-Q", None, str(tmp_path))
+        assert "REAL MDA CONTENT" in text and "Unregistered Sales" not in text and quarter == "2026Q2"
+        short, _ = store.latest_text("TST", "0000000000", "10-Q", 100, str(tmp_path))
+        assert len(short) == 100                      # 切る長さは呼ぶ側が渡す
+
+    def test_press_is_latest_item_2_02_8k_ex99(self, tmp_path, monkeypatch):
+        from common.filing_text import store
+        rows = [{"form": "8-K", "accession": "0000000000-26-000009", "primary_document": "x.htm", "report_date": "2026-08-20",
+                 "filing_date": "2026-08-20", "items": "5.02,9.01"},
+                {"form": "8-K", "accession": "0000000000-26-000008", "primary_document": "x.htm", "report_date": "2026-08-05",
+                 "filing_date": "2026-08-05", "items": "2.02,9.01"}]
+        monkeypatch.setattr(store, "recent_filings", lambda *a, **k: rows)
+        index = ('<table><tr><td>1</td><td>8-K</td><td><a href="/Archives/edgar/data/1/2/main.htm">main.htm</a></td><td>8-K</td></tr>'
+                 '<tr><td>2</td><td>PRESS</td><td><a href="/Archives/edgar/data/1/2/ex991.htm">ex991.htm</a></td><td>EX-99.1</td></tr>'
+                 '<tr><td>3</td><td>XBRL</td><td><a href="/Archives/edgar/data/1/2/x.xsd">x.xsd</a></td><td>EX-101.SCH</td></tr></table>')
+        monkeypatch.setattr(store, "fetch_html", lambda url: index)
+        seen = []
+        monkeypatch.setattr(store, "fetch_document", lambda url: seen.append(url) or "PRESS RELEASE TEXT " * 5)
+        text, filed = store.latest_text("TST", "0000000000", "8-K", 20, str(tmp_path))
+        assert text == ("PRESS RELEASE TEXT " * 5)[:20] and filed == "2026-08-05"      # 5.02 の 8-K ではなく 2.02
+        assert seen == ["https://www.sec.gov/Archives/edgar/data/1/2/ex991.htm"]
 
 
 # ─────────────────────────────────────────────
@@ -215,13 +223,13 @@ class TestKeywordAnchorFallbackNoSideEffect:
         not_found_kpis = [
             {"name": "正味貸倒率（NCO）", "extraction_hint": "net charge-off rate"},
         ]
-        with patch.object(tke, "fetch_10q_mda_full", return_value=(SAMPLE_10Q_NCO, "2026Q2")), \
-             patch.object(tke, "fetch_8k_exhibit99_full") as m_8k, \
+        reader = _reader(SAMPLE_10Q_NCO, "dummy 8-K text")
+        with patch.object(tke, "read_text", reader), \
              patch.object(tke, "call_grok", return_value='{"extracted_kpis": [], "not_found": []}'):
             tke._try_keyword_anchor_fallback(
                 "SOFI", "0001818874", "2026Q2", not_found_kpis
             )
-        m_8k.assert_not_called()
+        assert "8-K" not in reader.calls
 
     def test_returns_empty_dict_when_no_registered_kpi(self):
         """KEYWORD_ANCHOR_CANDIDATESに登録の無いKPIのみの場合、
@@ -230,15 +238,14 @@ class TestKeywordAnchorFallbackNoSideEffect:
         not_found_kpis = [
             {"name": "NDR（ネット・ダラー・リテンション）", "extraction_hint": "net dollar retention"}
         ]
-        with patch.object(tke, "fetch_10q_mda_full") as m_10q, \
-             patch.object(tke, "fetch_8k_exhibit99_full") as m_8k, \
+        reader = _reader("x", "y")
+        with patch.object(tke, "read_text", reader), \
              patch.object(tke, "call_grok") as m_grok:
             result = tke._try_keyword_anchor_fallback(
                 "DUMMY", "0000000000", "2026Q2", not_found_kpis
             )
         assert result == {}
-        m_10q.assert_not_called()
-        m_8k.assert_not_called()
+        assert reader.calls == []
         m_grok.assert_not_called()
 
     def test_calls_grok_only_when_snippet_found(self):
@@ -247,8 +254,7 @@ class TestKeywordAnchorFallbackNoSideEffect:
         not_found_kpis = [
             {"name": "純金利マージン（NIM）", "extraction_hint": None},
         ]
-        with patch.object(tke, "fetch_10q_mda_full", return_value=("no relevant content here", "2026Q2")), \
-             patch.object(tke, "fetch_8k_exhibit99_full", return_value="also nothing relevant"), \
+        with patch.object(tke, "read_text", _reader("no relevant content here", "also nothing relevant")), \
              patch.object(tke, "call_grok") as m_grok:
             result = tke._try_keyword_anchor_fallback(
                 "DUMMY", "0000000000", "2026Q2", not_found_kpis
@@ -275,8 +281,7 @@ class TestKeywordAnchorFallbackNoSideEffect:
           "not_found": []
         }'''
 
-        with patch.object(tke, "fetch_10q_mda_full", return_value=(SAMPLE_10Q_NCO + SAMPLE_10Q_NIM, "2026Q2")), \
-             patch.object(tke, "fetch_8k_exhibit99_full", return_value=SAMPLE_8K_NIM), \
+        with patch.object(tke, "read_text", _reader(SAMPLE_10Q_NCO + SAMPLE_10Q_NIM, SAMPLE_8K_NIM)), \
              patch.object(tke, "call_grok", return_value=mock_grok_response) as m_grok:
             result = tke._try_keyword_anchor_fallback(
                 "SOFI", "0001818874", "2026Q2", not_found_kpis

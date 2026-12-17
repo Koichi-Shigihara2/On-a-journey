@@ -106,7 +106,7 @@ def test_health_check_warns_when_latest_report_is_not_stored(tmp_path):
 
 
 def test_workflows_commit_the_store():
-    for name in ("SEC_Data_Update.yml", "TANUKI_TAIL_SEC_Items.yml", "TANUKI_TAIL_SEC_Ctrl.yml"):
+    for name in ("SEC_Data_Update.yml", "TANUKI_TAIL_SEC_Items.yml", "TANUKI_TAIL_SEC_Ctrl.yml", "TANUKI_TAIL_RSS_Monitor.yml"):
         with open(f"{store.REPO_ROOT}/.github/workflows/{name}", encoding="utf-8") as f:
             assert "git add common/filing_text/data/" in f.read()
 
@@ -123,3 +123,29 @@ def test_controls_section_skips_table_of_contents_and_reads_item_9a_for_10k():
     assert extract_controls("see Item 9A. Controls and Procedures here. " + k, "10-K").startswith("Item 9A. Controls and Procedures. We concluded")
     record = store.build_sections("10-Q", toc + body)
     assert record["controls"]["status"] == "ok" and record["controls"]["text"] == text
+
+
+def test_press_release_8k_is_kept_only_for_held_tickers_and_pruned_to_eight():
+    """8-K の Item 2.02 の Exhibit 99 は保有銘柄だけ・直近8本（8四半期）。Item 2.02 でない 8-K は対象外。"""
+    from common.filing_text import store
+    forms, items, accns, fdates = [], [], [], []
+    for i in range(12):
+        forms.append("8-K"); items.append("2.02,9.01" if i % 2 == 0 else "5.02"); accns.append(f"0000000000-26-{i:06d}"); fdates.append(f"2026-{12 - i:02d}-01")
+    recent = {"form": forms, "items": items, "accessionNumber": accns, "filingDate": fdates, "reportDate": [""] * 12, "primaryDocument": ["x.htm"] * 12}
+    assert store.wanted_filings(recent) == []                                   # 保有でない銘柄には取らない
+    rows = store.wanted_filings(recent, press=True)
+    assert [r["accession"] for r in rows] == accns[0::2]                         # 2.02 の6本だけ（8本に満たない）
+    assert store.is_earnings_8k({"form": "8-K", "items": "2.02,9.01"}) and not store.is_earnings_8k({"form": "8-K", "items": "12.02"})
+
+
+def test_press_release_without_ex99_is_stored_as_missing_and_not_refetched(tmp_path):
+    from common.filing_text import store
+    filing = {"accession": "0000000000-26-000001", "primary_document": "x.htm", "report_date": "", "filing_date": "2026-08-05", "items": "2.02"}
+    calls = []
+    rec = store.get_or_fetch("TST", "1", filing, "8-K", str(tmp_path), fetch=lambda u: calls.append(u), fetch_index=lambda u: "<html>no exhibits</html>")
+    assert rec["sections"]["press"]["status"] == "missing" and calls == []
+    assert store.load("TST", filing["accession"], str(tmp_path))                 # 次の回は保存から（取りに行かない）
+    # 提出の一覧ページが取れないときは何も書かない
+    other = dict(filing, accession="0000000000-26-000002")
+    assert store.get_or_fetch("TST", "1", other, "8-K", str(tmp_path), fetch_index=lambda u: None) is None
+    assert not store.load("TST", other["accession"], str(tmp_path))
