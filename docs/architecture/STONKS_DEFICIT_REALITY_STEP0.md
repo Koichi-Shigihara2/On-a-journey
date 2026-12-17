@@ -327,7 +327,8 @@ STEP 0 の試算と同じ結果になった。
 - 前後の比較（Grok は呼ばない。保有11銘柄の直近の `build_extract_prompt` に渡す本文）: **MD&A は11/11が一字も違わない**（12-17 の節の切れの直しは、この8000字の範囲には影響しなかった）。EX-99.1 は7/11が同じ、4銘柄（APP・CRWV・NVDA・ONDS）が違う。違う理由はすべて「旧は直近5本の 8-K の最初の EX-99.1 を決算かどうかを見ずに取っていた」こと（APP は 12-16 の買収の申し出、CRWV は 12-14 の資金調達の発表、NVDA は 11-23 の役員人事、ONDS は 12-09 の 8-K の画像のバイナリ）。新は直近の Item 2.02（決算の発表）の EX-99.1。APP は旧の取り方（提出一覧の表で EX-99.1 の「種類」の後ろの最初のリンク＝次の行の書類）だと提出全体の .txt を取っていたので、種類の行の中のリンクを取る形に直した
 - Grok は呼び直さない。次に新しい書類が出たとき（TAIL の pending）に、新しい本文で呼ばれるだけ。`layer3.json` の既存の値は変えていない
 - CHECK-INV-3: 10-Q の MD&A の切り出しの見出しの式（`mda_section_cut`、直書きと `_fw()` の2つの書き方）が当たるのは `common/filing_text/extract.py` の1か所だけ（旧 text_kpi_extractor は2か所に当たっていた）
-
+- **公開後の確認（2026-12-18、Grok の呼び出し 0 回）**: 旧い取り方（決算でない 8-K を読む）から作られた TAIL の KPI（Layer3）は無かった。APP・CRWV・NVDA・ONDS には `{T}_layer3.json` が一度も作られていない（git の履歴にも無い）。作ってある PLTR・SOFI・TSLA（10-22〜11-07 に作成）は、作ったときの直近の 8-K が Item 2.02 の決算（PLTR 11-02・SOFI 10-27・TSLA 10-21）で、旧の取り方でも決算の本文を読んでいた。TAIL のレビュー（Grok の健全度）は `{T}_layer3.json` と XBRL だけを読み、8-K の本文を自分では取らないので、取り違えは入っていない。作り直しは不要で、FINDINGS に足す行も無い
+  
 ## 7. 限界（①②の STEP 0 の時点）
 
 - ①の TANUKI への funda の効きは、`computed_runway_months` を差し替えて3銘柄（SOFI・COHR・AMZN）だけ確かめた。全銘柄の `chain`（TANUKI→HypeCore→TANUKI）の試算は、実装の後に scope を作るときに回す。
