@@ -1,19 +1,19 @@
 {
   "intrinsic_value_per_share": 25.214436926381936,
   "intrinsic_value_beta": 33.3,
-  "upside_percent_beta": -84.6,
-  "intrinsic_value_rf": 180.65,
-  "upside_percent_rf": -16.3,
+  "upside_percent_beta": -84.9,
+  "intrinsic_value_rf": 172.43,
+  "upside_percent_rf": -22.0,
   "reverse_growth": {
     "status": "ok",
-    "reverse_g": 0.41078368655248587,
+    "reverse_g": 0.41693943545210466,
     "reason": null,
     "consensus_growth": 0.017,
     "consensus_growth_raw": 0.017,
     "consensus_growth_clamped": false,
     "fcf_multiple": {
       "status": "ok",
-      "value": 4.474986643299417,
+      "value": 4.568071690255238,
       "reason": null
     },
     "years_needed": {
@@ -22,7 +22,7 @@
       "reason": "成長が40年続いても届かない（最大でも株価の12%）"
     }
   },
-  "intrinsic_value_rf_rate": 0.048949999809265135,
+  "intrinsic_value_rf_rate": 0.04970999717712402,
   "v0": 21037911364.480965,
   "v0_note": "v0はβ込みCAPMベース（intrinsic_value_betaの参考値）。メインの理論株価計算根拠はdcf_components.v0_rm（market_return 10%固定・βなし）を参照すること。",
   "alpha": 0.7,
@@ -38,31 +38,31 @@
     "1年後": {
       "future_value": 25.87,
       "value_growth_pct": 2.6,
-      "expected_return_pct": -88.0
+      "expected_return_pct": -88.3
     },
     "2年後": {
       "future_value": 26.56,
       "value_growth_pct": 5.4,
-      "expected_return_pct": -87.7
+      "expected_return_pct": -88.0
     },
     "3年後": {
       "future_value": 27.26,
       "value_growth_pct": 8.1,
-      "expected_return_pct": -87.4
+      "expected_return_pct": -87.7
     },
     "4年後": {
       "future_value": 27.97,
       "value_growth_pct": 10.9,
-      "expected_return_pct": -87.0
+      "expected_return_pct": -87.4
     },
     "5年後": {
       "future_value": 28.71,
       "value_growth_pct": 13.9,
-      "expected_return_pct": -86.7
+      "expected_return_pct": -87.0
     }
   },
-  "upside_percent": -88.3,
-  "calculation_date": "2026-12-17T06:44:34+09:00",
+  "upside_percent": -88.6,
+  "calculation_date": "2026-12-18T06:43:41+09:00",
   "formula": "Koichi式 v8.2.0（動的WACC + two_stage DCF + FCFベース自動判定 + 成長オプション）",
   "dcf_type": "two_stage",
   "growth": {
@@ -233,7 +233,7 @@
       "total_transient_amount": 232000000,
       "ai_assessment": {
         "assessment": "transient",
-        "reasoning": "すべての項目の理由欄に『一過性の事業再編費用』と明記されており、事業運営上の一時的な費用と判断できる。"
+        "reasoning": "すべての項目の理由欄に「一過性の事業再編費用」と明記されており、事業再編に伴う一時的費用と判断される。"
       }
     },
     "action": "flagged",
@@ -343,7 +343,7 @@
     "roe_10yr_avg": 0.2919913205352972,
     "roe_years_used": 10,
     "roe_outlier_adj": false,
-    "current_price": 215.94000244140625,
+    "current_price": 221.11000061035156,
     "latest_revenue": 37442000000.0,
     "rpo": 18798000000,
     "beta": 0.849,
@@ -375,22 +375,22 @@
     "rpo_pv": 0.0,
     "growth_option_pv": 0,
     "alpha_uncapped": 1.226363546248248,
-    "per_gaap_ttm_sec": 9.774255357245728,
+    "per_gaap_ttm_sec": 10.008268887524705,
     "per_forward_yf": 23.065449,
-    "market_cap_sec": 68928048779.29688,
+    "market_cap_sec": 70578312194.82422,
     "market_cap_source": "sec",
-    "market_cap_yf_gap": 0.04865262835802753,
+    "market_cap_yf_gap": 0.02413301299234938,
     "shares_wd": 319200000.0,
     "shares_issued": 0.0,
     "shares_note": "cover_not_after_period_end:2026-09-30",
     "shares_cover": 317358518.0,
     "shares_cover_date": "2026-09-30",
     "outstanding_gap_pct": -0.6,
-    "per_adjusted_ttm": 8.65,
+    "per_adjusted_ttm": 8.85,
     "peg": 2.11,
-    "ps_ttm_sec": 2.0505756166864066,
+    "ps_ttm_sec": 2.099670143238657,
     "ev_ebitda": 9.267,
-    "ma200": 227.61217834472657,
+    "ma200": 227.4279013824463,
     "forward_eps": 9.87451,
     "next_quarter_eps": 2.45,
     "analyst_target_median": 256.0,
@@ -409,7 +409,7 @@
     "revenue_ttm_end": "2026-09-30",
     "analyst_vs_iv": 915.3,
     "max_eps": 23.1727,
-    "per_max_eps_ttm": 9.3,
+    "per_max_eps_ttm": 9.5,
     "max_eps_reliability": "HIGH",
     "max_eps_ttm_end": "2026-09-30",
     "max_eps_shares": 319600000.0,
@@ -496,13 +496,13 @@
     "overall": "PASS",
     "ai_comment": null
   },
-  "risk_free_rate_live": 0.048949999809265135,
-  "risk_free_rate_live_date": "2026-12-16",
+  "risk_free_rate_live": 0.04970999717712402,
+  "risk_free_rate_live_date": "2026-12-17",
   "risk_free_rate_live_source": "tnx",
   "tanuki_score": "WATCH",
   "funda_score": 25,
   "score_comment": "DCF信頼性LOW(ベースが混在（事業の分離・売却等による組み替え）)のためupside依存判定を抑制→WATCH",
-  "timing_score": 40,
+  "timing_score": 25,
   "upside_band": {
     "key": "rich",
     "label": "割高",
@@ -510,7 +510,7 @@
   },
   "sell_reason": null,
   "pre_rounding_score": "HOLD",
-  "pre_rounding_comment": "割高(-88%超)、FCF黒字",
+  "pre_rounding_comment": "割高(-89%超)、FCF黒字",
   "rounded_by_policy": "B",
   "undetermined_reason": null,
   "undetermined_label": null,
@@ -624,7 +624,7 @@
   },
   "computed_runway_basis": "ttm",
   "computed_runway_ttm_end": "2026-09-30",
-  "net_current_assets_ratio": -0.0086,
+  "net_current_assets_ratio": -0.0084,
   "dupont": {
     "ni_ttm": 7052000000,
     "revenue_ttm": 33614000000,
@@ -699,12 +699,12 @@
     "estimates_fetched_at": "2026-12-14T04:30:30.075708+00:00"
   },
   "upside_context": {
-    "upside_percent_beta": -84.6,
-    "reverse_g": 0.41078368655248587,
+    "upside_percent_beta": -84.9,
+    "reverse_g": 0.41693943545210466,
     "tanuki_growth": 0.0264,
     "analyst_revenue_growth": 0.017,
-    "gap_tanuki_pt": -38.4,
-    "gap_analyst_pt": -39.4,
+    "gap_tanuki_pt": -39.1,
+    "gap_analyst_pt": -40.0,
     "status": "ok",
     "reason": null,
     "consensus_growth": 0.017,
@@ -712,7 +712,7 @@
     "consensus_growth_clamped": false,
     "fcf_multiple": {
       "status": "ok",
-      "value": 4.474986643299417,
+      "value": 4.568071690255238,
       "reason": null
     },
     "years_needed": {
@@ -724,7 +724,7 @@
   "handset_growth_age": {
     "status": "fresh",
     "updated": "2026-07-20",
-    "age_days": 150,
+    "age_days": 151,
     "label": null
   },
   "growth_sanity": {
@@ -754,7 +754,7 @@
     "fcf_margin_bear_multiplier": 1.0,
     "fcf_margin_note": null
   },
-  "erp": -0.0032,
+  "erp": -0.0051,
   "dilution_severity": "positive",
   "dilution_comment": "自社株買いによる株主還元 ✅"
 }
