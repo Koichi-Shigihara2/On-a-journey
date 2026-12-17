@@ -214,16 +214,18 @@ class TestBreakevenCell:
 
     def test_lines_rules(self):
         body = self._func("breakevenLines")
-        assert "if (pp.hidden_profit_already) lines.push({text: 'OCF ✓'" in body
-        assert "else if (pp.ocf_breakeven_year) lines.push({text: `OCF ${String(pp.ocf_breakeven_year).slice(-2)}年`" in body
+        assert "if (pp.hidden_profit_already) lines.push({text: '営業CF 黒字済'" in body
+        assert "else if (pp.ocf_breakeven_year) lines.push({text: `営業CF ${pp.ocf_breakeven_year}年見込`" in body
         # 会計の黒字化は収益の部品の値（op_breakeven_*。旧 gaap_breakeven_* は読み替えの保険）。[[DEFICIT-QUALITY-ADOPT-1]]
-        assert "if (opR === 'ACHIEVED') lines.push({text: '営業 ✓', color: 'var(--grn)'});" in body
-        assert "else if (opY) lines.push({text: `営業 ${String(opY).slice(-2)}年`" in body
+        assert "if (opR === 'ACHIEVED') lines.push({text: '営業利益 黒字済', color: 'var(--grn)'});" in body
+        assert "else if (opY) lines.push({text: `営業利益 ${opY}年見込`" in body
         # 営業 ✓ は営業の年より先に判定する（ACHIEVEDのときop_breakeven_yearはNone）
         assert body.index("'ACHIEVED'") < body.index("else if (opY)")
 
     def test_cell_dash_when_no_lines(self):
-        assert "if (!lines.length) return '—';" in self._func("breakevenCell")
+        # UI共通化（12-17）: 「—」を「推定できない」の言葉に
+        assert "if (!lines.length) return '<span" in self._func("breakevenCell")
+        assert ">推定できない</span>';" in self._func("breakevenCell")
 
     def test_sort_ocf_achieved_first(self):
         body = self._func("breakevenSortVal")
@@ -259,4 +261,4 @@ class TestBreakevenCell:
         assert "OCF達成済=100/推定年まで1年以内=90・2年=80・3年=65・4〜5年=50/5年超=30/改善傾向なし=20/推定不能=OCF金額の傾向で上限50" in html
 
     def test_tooltip_mentions_gaap_achieved(self):
-        assert "「純益 ✓」はGAAP純利益がすでにプラス" in self._html()
+        assert "「黒字済」はすでにプラス" in self._html()

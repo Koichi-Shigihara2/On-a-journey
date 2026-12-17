@@ -89,10 +89,34 @@
 
     /* Verdict badges */
     .badge{font-family:var(--mono);font-size:8px;letter-spacing:.12em;padding:3px 8px;border:1px solid;display:inline-block}
-    .badge-10x{color:#f43f5e;border-color:rgba(244,63,94,.4);background:rgba(244,63,94,.08)}
-    .badge-promising{color:#f59e0b;border-color:rgba(245,158,11,.4);background:rgba(245,158,11,.08)}
-    .badge-watch{color:#64748b;border-color:rgba(100,116,139,.4);background:rgba(100,116,139,.08)}
-    .badge-avoid{color:#374151;border-color:rgba(55,65,81,.4);background:rgba(55,65,81,.08)}
+    /* 段階の色（全画面共通の4色: 緑=前向き・黄=中立/様子見・赤=慎重。同じ色の中では 塗り=強い・枠線=弱い） */
+    .badge-10x{color:#10b981;border-color:#10b981;background:rgba(16,185,129,.22)}
+    .badge-promising{color:#10b981;border-color:#10b981;background:transparent}
+    .badge-watch{color:#f59e0b;border-color:#f59e0b;background:rgba(245,158,11,.12)}
+    .badge-avoid{color:#f43f5e;border-color:#f43f5e;background:transparent}
+    /* SCORE の判定の札（TANUKI SCORE と同じ言葉・色） */
+    .sc-chip{font-family:var(--mono);font-size:9px;padding:1px 5px;border-radius:2px;border:1px solid;white-space:nowrap}
+    .sc-chip .sc-k{font-size:7px;opacity:.75;margin-right:3px;letter-spacing:.05em}
+    .sc-BUY{color:#10b981;border-color:#10b981;background:rgba(16,185,129,.22)}
+    .sc-WATCH{color:#f59e0b;border-color:#f59e0b;background:rgba(245,158,11,.22)}
+    .sc-HOLD{color:#f59e0b;border-color:#f59e0b;background:transparent}
+    .sc-TRIM{color:#f43f5e;border-color:#f43f5e;background:transparent}
+    .sc-SELL{color:#f43f5e;border-color:#f43f5e;background:rgba(244,63,94,.22)}
+    .sc-PASS{color:#94a3b8;border-color:#94a3b8;background:transparent}
+    /* 結論の帯・この画面について（全画面共通の型） */
+    .sum-band{background:var(--sur);border:1px solid var(--bdr);border-left:3px solid var(--acc,#3b82f6);padding:10px 18px;margin:0 0 24px}
+    .sum-band .sb-title{font-family:var(--mono);font-size:15px;font-weight:700;margin-bottom:2px}
+    .sb-row{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;font-size:13px;padding:6px 0;border-top:1px solid var(--bdr)}
+    .sb-row:first-of-type{border-top:none}
+    .sb-k{color:var(--mut);font-family:var(--mono);font-size:12px;min-width:170px}
+    .sb-k a{color:var(--mut);text-decoration:none;border-bottom:1px dotted var(--mut)}
+    .sb-v{color:var(--txt)} .sb-v b{font-family:var(--mono)}
+    .v-grn{color:var(--grn)} .v-amb{color:var(--amb)} .v-gray{color:var(--mut)}
+    .about{margin:28px 0 0;border:1px solid var(--bdr);background:var(--sur)}
+    .about summary{padding:10px 14px;cursor:pointer;font-weight:600;font-size:13px}
+    .about dl{margin:0;padding:4px 16px 12px;font-size:12px;line-height:1.8}
+    .about dt{color:var(--acc,#3b82f6);font-family:var(--mono);font-size:11px;margin-top:6px}
+    .about dd{margin:0;color:var(--mut)}
 
     /* Deficit badge */
     .def-badge{font-family:var(--mono);font-size:8px;letter-spacing:.1em;padding:2px 7px;border:1px solid}
@@ -236,26 +260,24 @@
 <div class="shell">
 
   <header>
-    <a href="/On-a-journey/" class="logo">
-      <img src="/On-a-journey/common/images/logo.png" alt="TANUKI" style="height:30px;width:auto;object-fit:contain">
-      <span class="logo-dot"></span>
-      ON A JOURNEY
-    </a>
+    <a class="logo" data-no-subtitle></a>
     <nav class="nav-links"></nav>
   </header>
 
   <div class="hero">
     <div class="hero-left">
       <div class="hero-label">Value Monitor · Early-Stage Growth</div>
-      <div class="hero-title">STONKS<br><span>SILO</span></div>
       <div class="hero-sub">「次のPLTR $7を見つけ、次のSRGAを避ける」<br>良い赤字・生存能力・隠れ黒字化の3本柱で成長初期銘柄を評価。</div>
     </div>
     <div class="hero-meta">
-      PRICE UPDATED<br><span id="hero-updated">—</span><br><br>
-      FINANCIALS<br><span id="hero-financials">—</span><br><br>
-      COVERAGE<br><span id="hero-count">—</span> TICKERS
+      株価 <span id="hero-updated">—</span><br>
+      財務 <span id="hero-financials">—</span><br>
+      対象 <span id="hero-count">—</span> 銘柄
     </div>
   </div>
+
+  <!-- 今日の結論 -->
+  <div id="stonks-summary"></div>
 
   <!-- Guide -->
   <div class="guide">
@@ -265,41 +287,41 @@
     <div class="guide-body" id="guide-body">
       <div class="guide-grid">
         <div class="guide-col">
-          <div class="guide-col-head">VERDICT</div>
-          <div class="guide-col-body">総合判定。<br>10x CANDIDATE / PROMISING / WATCH / AVOID の4段階。スコア加重で算出。</div>
+          <div class="guide-col-head">総合判定</div>
+          <div class="guide-col-body">急成長候補 / バランス有望 / 条件付き観察 / 基準未達 の4段階。スコア加重で算出。</div>
         </div>
         <div class="guide-col">
-          <div class="guide-col-head">DEFICIT</div>
-          <div class="guide-col-body">赤字の質。<br>粗利率・R&D比率・売上成長から「投資中の赤字か、単なる損失か」を判定。</div>
+          <div class="guide-col-head">赤字品質</div>
+          <div class="guide-col-body">赤字の質。良い赤字 / 要観察 / 悪い赤字 / 純利益黒字。<br>粗利率・R&D比率・売上成長から「投資中の赤字か、単なる損失か」を判定。</div>
         </div>
         <div class="guide-col">
-          <div class="guide-col-head">RUNWAY</div>
-          <div class="guide-col-body">資金余命。<br>現金 ÷ 月次バーンレート。12ヶ月未満は赤表示。∞ はバーンなし。</div>
+          <div class="guide-col-head">生存期間</div>
+          <div class="guide-col-body">資金余命。<br>現金 ÷ 月次バーンレート。12ヶ月未満は赤表示。∞ はバーンなし。「CF黒字」は営業CFから設備投資を引いてもプラスで、現金が減っていない（月数は出さない）。</div>
         </div>
         <div class="guide-col">
-          <div class="guide-col-head">OCF TREND</div>
-          <div class="guide-col-body">営業CFの金額の推移。<br>加速中 / 改善中 / 横ばい / 悪化中。黒字化に向かっているかの点数は、OCFマージンの回帰による推定で別に出す（SCORE参照）。</div>
+          <div class="guide-col-head">CF改善</div>
+          <div class="guide-col-body">営業CFの金額の推移。<br>加速中 / 改善中 / 横ばい / 悪化中。黒字化に向かっているかの点数は、OCFマージンの回帰による推定で別に出す（スコア参照）。</div>
         </div>
         <div class="guide-col">
-          <div class="guide-col-head">SCORE</div>
+          <div class="guide-col-head">スコア</div>
           <div class="guide-col-body">0〜100の総合スコア。①赤字品質②生存能力③黒字化パスの加重平均。③はOCFマージン（営業CF÷売上）の回帰で推定した黒字化年までの近さ（OCF達成済100〜改善傾向なし20）。</div>
         </div>
       </div>
       <div class="guide-signals">
         <div class="guide-signal">
           <div class="guide-signal-head pos">▲ 買いシグナル</div>
-          <div class="guide-signal-body">DEFICIT が QUALITY / GROWTH-INVEST ・ RUNWAY が24M以上 ・ OCF TREND が IMPROVING ・ SCORE 70以上が揃えば注目候補。</div>
+          <div class="guide-signal-body">赤字品質が「良い赤字」・生存期間が24ヶ月以上（CF黒字・∞を含む）・CF改善が「改善中」か「加速中」・スコア70以上が揃えば注目候補。</div>
         </div>
         <div class="guide-signal">
           <div class="guide-signal-head neg">▼ 回避シグナル</div>
-          <div class="guide-signal-body">RUNWAY が12M未満（赤）・ DEFICIT が PURE-LOSS ・ OCF TREND が DECLINING の組み合わせは資金切れリスク大。</div>
+          <div class="guide-signal-body">生存期間が12ヶ月未満（赤）・赤字品質が「悪い赤字」・CF改善が「悪化中」の組み合わせは資金切れリスク大。</div>
         </div>
       </div>
     </div>
   </div>
 
   <!-- Filters -->
-  <div class="sec">screening</div>
+  <div class="sec">絞り込み</div>
   <div class="filters">
     <button class="filter-btn active" data-filter="ALL">ALL</button>
     <button class="filter-btn" data-filter="10x_CANDIDATE">急成長候補</button>
@@ -358,7 +380,7 @@
           </th>
           <th class="r" data-sort="be">
             <span class="th-inner" style="justify-content:flex-end">
-              <span class="tip-wrap">黒字化<span class="tip-icon" onclick="event.stopPropagation()">?</span><span class="tip-box" style="left:auto;right:0;transform:none">2つの基準で示す。上の段「OCF」＝営業キャッシュフロー、下の段「純益」＝GAAP純利益。「OCF ✓」は営業CFがすでにプラス、「純益 ✓」はGAAP純利益がすでにプラス。「27年」等は、過去の年次トレンドを線形外挿してゼロを超える予測年（推定）。推定が無い基準の段は出さない。「—」はどちらの基準でも予測年が出ない（改善傾向なし・データ不足・5年超など）ことを示す</span></span>
+              <span class="tip-wrap">黒字化<span class="tip-icon" onclick="event.stopPropagation()">?</span><span class="tip-box" style="left:auto;right:0;transform:none">2つの基準で示す。上の段「営業CF」＝営業キャッシュフロー、下の段「営業利益」＝会計上の営業利益。「黒字済」はすでにプラス。「2027年見込」等は、過去のトレンドを伸ばしてゼロを超える予測年（推定）。推定が無い基準の段は出さない。「推定できない」はどちらの基準でも予測年が出ない（改善傾向なし・データ不足・5年超など）ことを示す</span></span>
               <span class="sort-arr" onclick="setSort('be')" style="color:var(--mut)"> ⇅</span>
             </span>
           </th>
@@ -377,6 +399,17 @@
   </div>
 
   <div id="detail-panel"></div>
+
+  <details class="about">
+    <summary>この画面について（何を、どう読むか）</summary>
+    <dl>
+      <dt>問い</dt><dd>この赤字は将来の成長への投資か、ただの損失か。黒字になる前に資金が尽きないか。「次のPLTR $7を見つけ、次のSRGAを避ける」。</dd>
+      <dt>考え方</dt><dd>3本柱の加重平均で0〜100点。①赤字の質（粗利率・研究開発費の比率・売上成長）②生存期間（現金÷毎月の資金流出）③黒字化への道（営業CFマージンの推移から黒字化の年を推定）。点数で4段階（急成長候補／バランス有望／条件付き観察／基準未達）に分ける。</dd>
+      <dt>読み方</dt><dd>段階と点数で候補を拾い、生存期間が12ヶ月未満（赤）と営業CFの悪化中を避ける。買い／回避シグナルの条件は「使い方」にあり、当てはまる銘柄の数は頭の帯に出る。銘柄名の横の小さな札は TANUKI SCORE の判定で、押すと VALUATION の個別ページへ。色は全画面共通で、緑＝前向き・黄＝中立／様子見・赤＝慎重・灰＝判定しない（同じ色の中では塗り＝強い・枠線＝弱い）。</dd>
+      <dt>この画面では分からないこと</dt><dd>黒字化の年は過去の傾きを伸ばした推定で、外れることがある。決算データの更新は週1回（株価は毎日）。割安かどうか（TANUKI VALUATION）と、最終的に買ってよいか（TANUKI SCORE）。</dd>
+      <dt>用語: 生存期間の「CF黒字」</dt><dd>営業CFから設備投資を引いてもプラスで、現金が減っていない銘柄。資金が減らないので月数は出さない。</dd>
+    </dl>
+  </details>
 
   <footer>
     <div class="ft-left">Stonks Silo · On-a-journey</div>
@@ -431,11 +464,48 @@ async function loadData() {
     if (unknownAsOf) finEl.innerHTML += ` <span style="color:var(--mut)">（不明 ${unknownAsOf}）</span>`;
 
     render();
+    renderSummary();
     loadTanukiBadges(Object.keys(allData));
   } catch(e) {
     document.getElementById('tbl-body').innerHTML =
       `<tr><td colspan="9" class="empty">データ読み込みエラー: ${e.message}</td></tr>`;
   }
+}
+
+// 市場の地合いは MARKET PULSE の買いの判断（BUY チェックリスト）の結論を読む（SCORE と同じ表し方）
+function buyVerdict(bc, fg) {
+  if (!bc) return { text: '—', cls: 'v-gray' };
+  const f = bc.fg_score ?? fg;
+  if (!bc.triggered) return { text: `点検しない（F&G ${f != null ? Math.round(f) : '—'}。25以下で点検）`, cls: 'v-gray' };
+  return { text: `${bc.action}（確認3つのうち${bc.points}つ）`, cls: (bc.action || '').startsWith('BUY') ? 'v-grn' : 'v-amb' };
+}
+// 買い／回避シグナル（「使い方」の条件をそのまま数える。判定・点数は変えない）
+function buySignal(d) {
+  const dq = d.deficit_quality || {}, pp = d.profitability_path || {}, r = runwayDisplay(d.runway);
+  const longRunway = r.kind === 'cfpos' || r.kind === 'inf' || (r.kind === 'months' && r.months >= 24);
+  return dq.verdict === 'GOOD_DEFICIT' && longRunway && ['IMPROVING','ACCELERATING'].includes(pp.ocf_trend) && (d.overall_score ?? 0) >= 70;
+}
+function avoidSignal(d) {
+  const dq = d.deficit_quality || {}, pp = d.profitability_path || {}, r = runwayDisplay(d.runway);
+  return r.kind === 'months' && r.months < 12 && dq.verdict === 'BAD_DEFICIT' && pp.ocf_trend === 'DETERIORATING';
+}
+async function renderSummary() {
+  const el = document.getElementById('stonks-summary');
+  if (!el) return;
+  let mkt = null;
+  try { const mr = await fetch('../../market-monitor/market-pulse/data/latest.json', { cache: 'no-cache' }); if (mr.ok) mkt = await mr.json(); } catch (_) {}
+  const bv = buyVerdict(mkt?.buy_checklist, mkt?.fear_greed?.score);
+  const ents = Object.entries(allData);
+  const buy = ents.filter(([, d]) => buySignal(d)).map(([t]) => t);
+  const avoid = ents.filter(([, d]) => avoidSignal(d)).map(([t]) => t);
+  const V = [['10x_CANDIDATE','badge-10x','急成長候補'],['PROMISING','badge-promising','バランス有望'],['WATCH','badge-watch','条件付き観察'],['AVOID','badge-avoid','基準未達']];
+  const lst = a => a.length ? `（${a.join('・')}）` : '';
+  el.innerHTML = `<div class="sum-band">
+    <div class="sb-title">今日の結論</div>
+    <div class="sb-row"><span class="sb-k"><a href="../../market-monitor/market-pulse/#buy">市場の買いの判断（MARKET PULSE）</a></span><span class="sb-v ${bv.cls}">${bv.text}</span></div>
+    <div class="sb-row"><span class="sb-k">段階ごとの件数</span><span class="sb-v">${V.map(([k, c, l]) => `<span class="badge ${c}" style="font-size:9px">${l}</span> <b>${ents.filter(([, d]) => d.overall_verdict === k).length}</b>`).join('　')}</span></div>
+    <div class="sb-row"><span class="sb-k">シグナル（条件は「使い方」）</span><span class="sb-v"><span style="color:var(--grn)">▲ 買いシグナル</span> <b>${buy.length}</b>${lst(buy)}　<span style="color:var(--red)">▼ 回避シグナル</span> <b>${avoid.length}</b>${lst(avoid)}</span></div>
+  </div>`;
 }
 
 async function loadTanukiBadges(tickers) {
@@ -453,8 +523,10 @@ async function loadTanukiBadges(tickers) {
       if (!score) return;
       const el = document.getElementById(`tscore-${ticker}`);
       if (!el) return;
-      const col = SCORE_COLOR[score] || '#94a3b8';
-      el.innerHTML = `<span style="background:rgba(0,0,0,0.4);color:${col};font-family:var(--mono);font-size:9px;padding:1px 5px;border-radius:3px;border:1px solid ${col}40">${score}</span>`;
+      // TANUKI SCORE の判定（SCORE 画面と同じ言葉・色。TRIM＝赤枠線など）
+      const und = score === 'UNDETERMINED';
+      const cls = SCORE_COLOR[score] ? `sc-${score}` : 'sc-PASS';
+      el.innerHTML = `<span class="sc-chip ${cls}"${und ? ' style="border-style:dashed"' : ''} title="TANUKI SCORE の判定"><span class="sc-k">SCORE</span>${und ? '判定不能' : score}</span>`;
     } catch(_) {}
   }));
 }
@@ -996,7 +1068,8 @@ function buildDetail(ticker, d) {
 
   // 結論レイヤー用
   const verdictLabelMap = {'10x_CANDIDATE':'急成長候補','PROMISING':'バランス有望','WATCH':'条件付き観察','AVOID':'基準未達'};
-  const verdictColorMap = {'10x_CANDIDATE':['#f43f5e','rgba(244,63,94,.5)','rgba(244,63,94,.1)'],'PROMISING':['#f59e0b','rgba(245,158,11,.5)','rgba(245,158,11,.1)'],'WATCH':['#64748b','rgba(100,116,139,.5)','rgba(100,116,139,.1)'],'AVOID':['#374151','rgba(55,65,81,.5)','rgba(55,65,81,.1)']};
+  // 段階の色（全画面共通の4色）: 急成長候補=緑塗り・バランス有望=緑枠線・条件付き観察=黄・基準未達=赤枠線
+  const verdictColorMap = {'10x_CANDIDATE':['#10b981','#10b981','rgba(16,185,129,.22)'],'PROMISING':['#10b981','#10b981','transparent'],'WATCH':['#f59e0b','#f59e0b','rgba(245,158,11,.12)'],'AVOID':['#f43f5e','#f43f5e','transparent']};
   const verdictLabel = verdictLabelMap[d.overall_verdict] || d.overall_verdict || '—';
   const [vc, vbc, vbg] = verdictColorMap[d.overall_verdict] || ['#64748b','rgba(100,116,139,.5)','rgba(100,116,139,.1)'];
   const defLabelMap = {'GOOD_DEFICIT':'良い赤字','WATCH':'要観察','BAD_DEFICIT':'悪い赤字','PROFITABLE':'純利益黒字'};
@@ -1465,17 +1538,17 @@ function deficitBadge(v) {
 function breakevenLines(pp) {
   pp = pp || {};
   const lines = [];
-  if (pp.hidden_profit_already) lines.push({text: 'OCF ✓', color: 'var(--grn)'});
-  else if (pp.ocf_breakeven_year) lines.push({text: `OCF ${String(pp.ocf_breakeven_year).slice(-2)}年`, color: 'var(--txt)'});
+  if (pp.hidden_profit_already) lines.push({text: '営業CF 黒字済', color: 'var(--grn)'});
+  else if (pp.ocf_breakeven_year) lines.push({text: `営業CF ${pp.ocf_breakeven_year}年見込`, color: 'var(--txt)'});
   // [[STONKS-BREAKEVEN-GAAP-ACHIEVED-HIDDEN-1]]（2026-10-10）: 純利益がすでにプラスなら「純益 ✓」（以前は段が出ず、SPIRは「—」だった）
   const opR = pp.op_breakeven_reason ?? pp.gaap_breakeven_reason, opY = pp.op_breakeven_year ?? pp.gaap_breakeven_year;
-  if (opR === 'ACHIEVED') lines.push({text: '営業 ✓', color: 'var(--grn)'});
-  else if (opY) lines.push({text: `営業 ${String(opY).slice(-2)}年`, color: 'var(--txt)'});
+  if (opR === 'ACHIEVED') lines.push({text: '営業利益 黒字済', color: 'var(--grn)'});
+  else if (opY) lines.push({text: `営業利益 ${opY}年見込`, color: 'var(--txt)'});
   return lines;
 }
 function breakevenCell(pp) {
   const lines = breakevenLines(pp);
-  if (!lines.length) return '—';
+  if (!lines.length) return '<span style="color:var(--mut);font-size:10px" title="どちらの基準でも黒字化の年を推定できない（改善傾向なし・データ不足・5年超など）">推定できない</span>';
   return `<div style="display:flex;flex-direction:column;align-items:flex-end;gap:1px">${lines.map(l =>
     `<span style="color:${l.color};font-family:var(--mono);font-size:10px;white-space:nowrap">${l.text}</span>`).join('')}</div>`;
 }
@@ -1555,11 +1628,11 @@ function trendCell(t) {
   return `<span style="font-family:var(--mono);font-size:10px;color:${color}">${label}</span>`;
 }
 
+// 点数の色は段階の色に合わせる（≥75 急成長候補・≥55 バランス有望＝緑、≥35 条件付き観察＝黄、<35 基準未達＝赤）
 function scoreColor(s) {
-  if (s >= 75) return 'var(--red)';
-  if (s >= 55) return 'var(--amb)';
-  if (s >= 35) return 'var(--mut)';
-  return '#374151';
+  if (s >= 55) return 'var(--grn)';
+  if (s >= 35) return 'var(--amb)';
+  return 'var(--red)';
 }
 
 // 営業利益（TTM）の報告値と調整後を並べる（[[STONKS-PROFITABILITY-ADJUSTED-DISPLAY-1]]）。差がある銘柄（applied）だけ。
@@ -1690,6 +1763,7 @@ function formatSummary(text) {
 loadData();
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script src="/On-a-journey/common/site-header.js"></script>
 <script src="/On-a-journey/common/site-nav.js"></script>
 <script src="/On-a-journey/common/info-tooltip.js"></script>
 </body>
