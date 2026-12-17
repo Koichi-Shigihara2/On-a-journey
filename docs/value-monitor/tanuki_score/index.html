@@ -130,35 +130,36 @@
 
     /* ── 7-cat cards & badges ── */
     .cat-row.top4 { grid-template-columns: repeat(4, 1fr); }
-    .cat-card.buy      { border-color: rgba(34,197,94,.35); }
-    .cat-card.watch-cat{ border-color: rgba(234,179,8,.35); }
-    .cat-card.hold     { border-color: rgba(59,130,246,.35); }
+    .cat-card.buy      { border-color: rgba(16,185,129,.55); }
+    .cat-card.watch-cat{ border-color: rgba(245,158,11,.55); }
+    .cat-card.hold     { border-color: rgba(245,158,11,.3); }
     .cat-card.growth-premium { border-color: rgba(20,184,166,.35); }
-    .cat-card.trim     { border-color: rgba(249,115,22,.35); }
-    .cat-card.sell     { border-color: rgba(239,68,68,.35); }
-    .cat-card.pass     { border-color: rgba(71,85,105,.25); }
-    .buy       .cat-label { color: #22c55e; }
-    .watch-cat .cat-label { color: #eab308; }
-    .hold      .cat-label { color: #3b82f6; }
+    .cat-card.trim     { border-color: rgba(244,63,94,.3); }
+    .cat-card.sell     { border-color: rgba(244,63,94,.55); }
+    .cat-card.pass     { border-color: rgba(100,116,139,.3); }
+    .buy       .cat-label { color: var(--grn); }
+    .watch-cat .cat-label { color: var(--amb); }
+    .hold      .cat-label { color: var(--amb); }
     .growth-premium .cat-label { color: #14b8a6; }
-    .trim      .cat-label { color: #f97316; }
-    .sell      .cat-label { color: #ef4444; }
-    .pass      .cat-label { color: #475569; }
-    .buy       .cat-chip .ckr { color: #22c55e; }
-    .watch-cat .cat-chip .ckr { color: #eab308; }
-    .hold      .cat-chip .ckr { color: #3b82f6; }
+    .trim      .cat-label { color: var(--red); }
+    .sell      .cat-label { color: var(--red); }
+    .pass      .cat-label { color: var(--mut); }
+    .buy       .cat-chip .ckr { color: var(--grn); }
+    .watch-cat .cat-chip .ckr { color: var(--amb); }
+    .hold      .cat-chip .ckr { color: var(--amb); }
     .growth-premium .cat-chip .ckr { color: #14b8a6; }
-    .trim      .cat-chip .ckr { color: #f97316; }
-    .sell      .cat-chip .ckr { color: #ef4444; }
-    .pass      .cat-chip .ckr { color: #475569; }
-    .badge-BUY  { background: rgba(34,197,94,.12);  color: #22c55e; }
-    .badge-WATCH{ background: rgba(234,179,8,.12);  color: #eab308; }
-    .badge-HOLD { background: rgba(59,130,246,.12); color: #3b82f6; }
-    .badge-GROWTH_PREMIUM { background: rgba(20,184,166,.12); color: #14b8a6; }
-    .badge-TRIM { background: rgba(249,115,22,.12); color: #f97316; }
-    .badge-SELL { background: rgba(239,68,68,.10);  color: #ef4444; }
-    .badge-PASS { background: rgba(71,85,105,.10);  color: #475569; }
-    .badge-UNDETERMINED { background: rgba(148,163,184,.12); color: #94a3b8; }
+    .trim      .cat-chip .ckr { color: var(--red); }
+    .sell      .cat-chip .ckr { color: var(--red); }
+    .pass      .cat-chip .ckr { color: var(--mut); }
+    /* 判定の4色（全画面の決まり）: 緑＝前向き・黄＝中立/様子見・赤＝慎重・灰＝判定しない。同じ色の中は 塗り＝強い・枠線＝弱い */
+    .badge-BUY  { background: rgba(16,185,129,.22); color: var(--grn); border: 1px solid var(--grn); }
+    .badge-GROWTH_PREMIUM { background: transparent; color: var(--grn); border: 1px solid var(--grn); }
+    .badge-WATCH{ background: rgba(245,158,11,.22); color: var(--amb); border: 1px solid var(--amb); }
+    .badge-HOLD { background: transparent; color: var(--amb); border: 1px solid var(--amb); }
+    .badge-TRIM { background: transparent; color: var(--red); border: 1px solid var(--red); }
+    .badge-SELL { background: rgba(244,63,94,.22); color: var(--red); border: 1px solid var(--red); }
+    .badge-PASS { background: transparent; color: var(--mut); border: 1px solid var(--mut); }
+    .badge-UNDETERMINED { background: transparent; color: var(--mut); border: 1px dashed var(--mut); }
     .chip-tags {
       font-size: 9px; color: #94a3b8; margin-top: 2px;
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 130px;
@@ -179,13 +180,13 @@
     .sv-table tbody tr:hover { background: var(--sur2); }
     .sv-table td { padding: 6px 12px; }
     .sv-badge { font-family: var(--mono); font-size: 11px; padding: 2px 7px; border-radius: 3px; border: 1px solid; white-space: nowrap; }
-    .sv-badge.sv-buy            { background: rgba(16,185,129,.15); color: #10b981; border-color: rgba(16,185,129,.3); }
-    .sv-badge.sv-growth-premium { background: rgba(16,185,129,.1);  color: #10b981; border-color: rgba(16,185,129,.2); }
-    .sv-badge.sv-watch          { background: rgba(59,130,246,.15); color: #3b82f6; border-color: rgba(59,130,246,.3); }
-    .sv-badge.sv-hold           { background: rgba(100,116,139,.15);color: #94a3b8; border-color: rgba(100,116,139,.3); }
-    .sv-badge.sv-trim           { background: rgba(245,158,11,.15); color: #f59e0b; border-color: rgba(245,158,11,.3); }
-    .sv-badge.sv-sell           { background: rgba(244,63,94,.15);  color: #f43f5e; border-color: rgba(244,63,94,.3); }
-    .sv-badge.sv-pass           { background: rgba(100,116,139,.1); color: var(--sub); border-color: rgba(100,116,139,.2); }
+    .sv-badge.sv-buy            { background: rgba(16,185,129,.22); color: var(--grn); border-color: var(--grn); }
+    .sv-badge.sv-growth-premium { background: transparent;          color: var(--grn); border-color: var(--grn); }
+    .sv-badge.sv-watch          { background: rgba(245,158,11,.22); color: var(--amb); border-color: var(--amb); }
+    .sv-badge.sv-hold           { background: transparent;          color: var(--amb); border-color: var(--amb); }
+    .sv-badge.sv-trim           { background: transparent;          color: var(--red); border-color: var(--red); }
+    .sv-badge.sv-sell           { background: rgba(244,63,94,.22);  color: var(--red); border-color: var(--red); }
+    .sv-badge.sv-pass           { background: transparent;          color: var(--mut); border-color: var(--mut); }
     .sv-lowsample               { color: var(--mut); font-style: italic; }
 
     /* accordion */
@@ -200,6 +201,44 @@
     footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--bdr); text-align: center; font-size: 11px; color: var(--mut); }
     footer a { color: var(--acc); text-decoration: none; }
     .last-updated { font-family: var(--mono); font-size: 11px; color: var(--mut); text-align: right; padding: 6px 0 0; }
+    /* 表題（MARKET PULSE と同じ見た目）・結論の帯・保有の印・表の列のまとまり（UI共通化 2026-12-17） */
+    .sec { font-size: 15px; font-weight: 700; color: var(--txt); letter-spacing: .04em; }
+    .sec-note { font-size: 12px; color: var(--mut); margin: -6px 0 10px; line-height: 1.7; }
+    .sum-band { background: var(--sur); border: 1px solid var(--bdr); border-left: 3px solid var(--acc); padding: 12px 18px; margin-top: 14px; }
+    .sum-band .sb-title { font-family: var(--mono); font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+    .sb-row { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; font-size: 13px; padding: 7px 0; border-top: 1px solid var(--bdr); }
+    .sb-row:first-of-type { border-top: none; }
+    .sb-k { color: var(--mut); font-family: var(--mono); font-size: 12px; min-width: 170px; }
+    .sb-k a { color: var(--mut); text-decoration: none; border-bottom: 1px dotted var(--mut); }
+    .sb-k a:hover { color: var(--acc); }
+    .sb-v { color: var(--txt); }
+    .sb-n { font-family: var(--mono); font-size: 12px; color: var(--sub); }
+    .sb-n strong { color: var(--txt); }
+    .sb-cnt { display: inline-flex; align-items: center; gap: 4px; margin-right: 10px; white-space: nowrap; }
+    .sb-cnt b { font-family: var(--mono); }
+    .v-grn { color: var(--grn); } .v-amb { color: var(--amb); } .v-gray { color: var(--mut); }
+    .held-mk { align-self: flex-start; width: fit-content; font-family: var(--mono); font-size: 10px; color: var(--acc); border: 1px solid var(--acc); padding: 0 4px; margin-left: 4px; border-radius: 2px; }
+    .cat-act { font-size: 11px; color: var(--sub); margin: 2px 0 6px; line-height: 1.6; }
+    .dtbl thead tr.grp td { font-family: var(--mono); font-size: 10px; color: var(--sub); text-align: center; border-bottom: 1px solid var(--bdr); padding: 4px 6px; letter-spacing: .05em; }
+    .dtbl thead tr.grp td + td { border-left: 1px solid var(--bdr); }
+    /* 区分ごとの銘柄は1区分1行の横長カードにし、銘柄の札を横に並べて詰める（12-17 本人「スカスカ」） */
+    #cat-board .cat-row.top3 { grid-template-columns: 1fr; gap: 6px; }
+    #cat-board .cat-card { display: grid; grid-template-columns: 230px 1fr; column-gap: 14px; padding: 8px 10px; }
+    #cat-board .cat-head, #cat-board .cat-desc, #cat-board .cat-act { grid-column: 1; }
+    #cat-board .cat-chips { grid-column: 2; grid-row: 1 / span 4; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 4px; align-content: start; }
+    #cat-board .cat-chip { min-width: 0; overflow: hidden; }
+    #cat-board .cat-desc { font-size: 10.5px; line-height: 1.5; }
+    #cat-board .cat-act { margin-bottom: 0; }
+    .sum-band { padding: 8px 14px; }
+    .sum-band .sb-title { margin-bottom: 0; }
+    .sb-row { padding: 4px 0; }
+    .sb-k { min-width: 0; }
+    @media (max-width: 760px) { #cat-board .cat-card { grid-template-columns: 1fr; } #cat-board .cat-chips { grid-column: 1; grid-row: auto; } }
+    .about { margin: 28px 0 0; border: 1px solid var(--bdr); background: var(--sur); }
+    .about summary { padding: 10px 14px; cursor: pointer; font-weight: 600; font-size: 13px; }
+    .about dl { margin: 0; padding: 4px 16px 12px; font-size: 12px; line-height: 1.8; }
+    .about dt { color: var(--acc); font-family: var(--mono); font-size: 11px; margin-top: 6px; }
+    .about dd { margin: 0; color: var(--sub); }
   </style>
   <link rel="stylesheet" href="../../common/site-theme.css">
 </head>
@@ -214,15 +253,27 @@
   <div id="mkt-summary"><div class="loading"><span class="spin"></span>市場データを取得中...</div></div>
   <div id="cat-board"></div>
   <div id="rice-matrix"></div>
+  <div class="sec">事業の質の内訳</div>
+  <div class="sec-note">区分の判定には使っていない内訳。ROE を3つに分けたもの、有形の資本に対する収益性、よくある投資の罠の当てはまり。開くと表が出ます。</div>
   <div id="dupont-panel"></div>
   <div id="rotce-panel"></div>
   <div id="trap-panel"></div>
   <div id="detail-tbl"></div>
 
-  <!-- ④ 判定実績バックテスト -->
+  <!-- 答え合わせ（判定実績） -->
   <div class="sv-wrap">
     <div id="score-verify-section"></div>
   </div>
+
+  <details class="about">
+    <summary>この画面について（何を、どう読むか）</summary>
+    <dl>
+      <dt>問い</dt><dd>登録している銘柄のうち、今仕込んでよいもの・待つもの・持ち続けるもの・一部利確を考えるものはどれか。</dd>
+      <dt>考え方</dt><dd>2つの点数で分ける。事業の質（ファンダ。売上と EPS の伸び、Rule of 40、FCF を 0〜100点に）と、買う時期のよさ（タイミング。理論株価との差、期待の段階、市場の恐怖・強欲を 0〜100点に）。理論株価は TANUKI VALUATION、期待の段階は HYPE CORE から受け取る。区分の規則は「区分ごとの銘柄」の各カードに書いてある。</dd>
+      <dt>読み方</dt><dd>色は全画面共通で、緑＝前向き・黄＝中立／様子見・赤＝慎重・灰＝判定しない。同じ色の中では、塗り＝強い、枠線＝弱い（例: SELL は赤の塗り、TRIM は赤の枠線）。「保有」の印は PORTFOLIO の保有銘柄。末尾の「答え合わせ」で、過去の判定のその後を確かめられる。</dd>
+      <dt>この画面では分からないこと</dt><dd>理論株価の内訳（TANUKI VALUATION の個別ページ）、なぜその期待の段階なのか（HYPE CORE）、登録していない S&amp;P500 の銘柄（浅い段）。</dd>
+    </dl>
+  </details>
 
   <footer>
     <p>TANUKI SCORE | Part of <a href="/On-a-journey/">ON A JOURNEY</a> Investment Suite</p>
@@ -256,23 +307,43 @@ function pct(v, dec = 1) {
   const s = (v >= 0 ? '+' : '') + v.toFixed(dec) + '%';
   return `<span class="${v >= 0 ? 'pos' : 'neg'}">${s}</span>`;
 }
-function mktMessage(fg) {
-  if (fg < 30) return '🔴 極度の恐怖 — 歴史的な仕込み場。全ての仕込み時銘柄を検討';
-  if (fg < 50) return '🟠 恐怖 — 仕込み時銘柄への打診買いチャンス';
-  if (fg < 70) return '🟡 中立 — 仕込み待ち銘柄の監視継続。急がない';
-  return '🟢 強欲 — 利確検討銘柄の整理タイミング';
+// 市場の地合いは独自の規則を持たず、MARKET PULSE の買いの判断（BUY チェックリスト）の結論を読む（12-13 決定）
+function buyVerdict(bc, fg) {
+  if (!bc) return { text: '—', cls: 'v-gray' };
+  const f = bc.fg_score ?? fg;
+  if (!bc.triggered) return { text: `点検しない（F&G ${f != null ? Math.round(f) : '—'}。25以下で点検）`, cls: 'v-gray' };
+  return { text: `${bc.action}（確認3つのうち${bc.points}つ）`, cls: (bc.action || '').startsWith('BUY') ? 'v-grn' : 'v-amb' };
 }
 
+// 区分の説明は pipeline.py（_compute_tanuki_score）の規則どおり。判定はここでは計算しない（latest.json を読むだけ）
+// 色は4色（緑＝前向き・黄＝中立/様子見・赤＝慎重・灰＝判定しない）。fill=true は塗り（強い）、false は枠線（弱い）
 const CAT_META = {
-  BUY:  { label:'BUY',  icon:'🟢', color:'#22c55e', cls:'buy',       badge:'badge-BUY',   desc:'ファンダ≥50 · 割安(>20%) · タイミング≥50 — 今仕込んでもよい' },
-  WATCH:{ label:'WATCH',icon:'🟡', color:'#eab308', cls:'watch-cat', badge:'badge-WATCH',  desc:'ファンダ≥50 · 割安(0-20%) — 購入候補ウォッチリスト' },
-  HOLD: { label:'HOLD', icon:'🔵', color:'#3b82f6', cls:'hold',      badge:'badge-HOLD',   desc:'ファンダ良好 · 許容範囲内 — 保有継続・新規不要' },
-  GROWTH_PREMIUM: { label:'GROWTH_PREMIUM', icon:'🟩', color:'#14b8a6', cls:'growth-premium', badge:'badge-GROWTH_PREMIUM', desc:'（2026-12-16 に廃止。過去の記録の表示のみ）割高判定だが現在成長率が逆算必要成長率を上回る — TRIMの例外' },
-  TRIM: { label:'TRIM', icon:'🟠', color:'#f97316', cls:'trim',      badge:'badge-TRIM',   desc:'ファンダ良好 · 割高(-30%超) · 陶酔期以降 — 一部利確検討' },
-  SELL: { label:'SELL', icon:'🔴', color:'#ef4444', cls:'sell',      badge:'badge-SELL',   desc:'ファンダ劣化 または 長期下落トレンド — 保有再考' },
-  PASS: { label:'PASS', icon:'⬛', color:'#475569', cls:'pass',      badge:'badge-PASS',   desc:'ファンダ<25 — 対象外' },
-  UNDETERMINED: { label:'判定不能', icon:'⚪', color:'#94a3b8', cls:'pass', badge:'badge-UNDETERMINED', desc:'株価が取れない、または理論株価が0以下で、割安度を判定できない — 理由は各銘柄に表示' },
+  BUY:  { label:'BUY',  icon:'', color:'#10b981', fill:true,  cls:'buy',       badge:'badge-BUY',   desc:'ファンダ50点以上・理論株価より20%を超えて割安・タイミング50点以上',
+          act:['仕込んでよい', '買い増してよい'] },
+  WATCH:{ label:'WATCH',icon:'', color:'#f59e0b', fill:true,  cls:'watch-cat', badge:'badge-WATCH',  desc:'ファンダ50点以上で、理論株価より割安（0%以上）だが、買いの条件（20%超の割安・タイミング50点以上）には届かない。理論株価の信頼性が低い銘柄（実績FCFが赤字で下限を使った、FCFの外れ値が残る）も、割安・割高にかかわらずここに入る',
+          act:['買い候補として見守る', '持ち続け、買い増しは待つ'] },
+  HOLD: { label:'HOLD', icon:'', color:'#f59e0b', fill:false, cls:'hold',      badge:'badge-HOLD',   desc:'ファンダ25〜49点。または、ファンダ50点以上で理論株価より割高（0%未満）だが、利確の条件には当たらない',
+          act:['新しくは買わない', '持ち続ける'] },
+  GROWTH_PREMIUM: { label:'GROWTH_PREMIUM', icon:'', color:'#10b981', fill:false, cls:'growth-premium', badge:'badge-GROWTH_PREMIUM', desc:'（2026-12-16 に廃止。過去の記録の表示のみ）割高判定だが現在成長率が逆算必要成長率を上回る — TRIMの例外',
+          act:['—', '—'] },
+  TRIM: { label:'TRIM', icon:'', color:'#f43f5e', fill:false, cls:'trim',      badge:'badge-TRIM',   desc:'ファンダ50点以上で、理論株価より30%を超えて割高、かつ期待の段階が陶酔期以降',
+          act:['割高。今は買わない', '一部利確を検討'] },
+  SELL: { label:'SELL', icon:'', color:'#f43f5e', fill:true,  cls:'sell',      badge:'badge-SELL',   desc:'事業の悪化（売上が前年割れ・Rule of 40 が20未満・FCF がマイナスか予想が基準の8割未満）、または下落の流れ（期待の段階が崩壊期・割高・200日線より10%超下・ファンダ50点未満）',
+          act:['買わない', '売却を検討'] },
+  PASS: { label:'PASS', icon:'', color:'#64748b', fill:false, cls:'pass',      badge:'badge-PASS',   desc:'ファンダ25点未満。対象外',
+          act:['対象外', '対象外（保有の理由を見直す）'] },
+  UNDETERMINED: { label:'判定不能', icon:'', color:'#64748b', fill:false, cls:'pass', badge:'badge-UNDETERMINED', desc:'株価が取れない、または理論株価が0以下で、割安度を判定できない。理由は各銘柄に表示',
+          act:['判定できない', '判定できない'] },
 };
+const CAT_COLOR = Object.fromEntries(Object.entries(CAT_META).map(([k, m]) => [k, m.color]));
+// 点（DuPont・投資の罠の表、地図）: 塗りの区分は塗りの丸、枠線の区分は輪
+function catDotHtml(cat) {
+  const m = CAT_META[cat] || CAT_META.PASS;
+  return `<span style="display:inline-block;width:8px;height:8px;border-radius:50%;box-sizing:border-box;${m.fill ? `background:${m.color}` : `border:1.5px solid ${m.color}`};margin-right:4px"></span>`;
+}
+// 保有銘柄（PORTFOLIO の保有。MARKET PULSE の latest.json の watch_list.rows[].held を読む）
+let _held = new Set();
+function heldMark(t) { return _held.has(t) ? ' <span class="held-mk" title="PORTFOLIO の保有銘柄">保有</span>' : ''; }
 
 // ─── Sortable table state ─────────────────────────────────────
 let _stocks  = [];
@@ -344,8 +415,8 @@ function renderDetailTable() {
                   : s.fcf > 0    ? '<span class="fcf-ok" style="font-family:var(--mono)">✓</span>'
                                  : '<span class="fcf-ng" style="font-family:var(--mono)">✗</span>';
     return `<tr>
-      <td><a class="tkr-a" href="${T_BASE}stock.html?ticker=${s.ticker}">${s.ticker}</a></td>
-      <td><span class="cat-badge ${m.badge}">${m.icon} ${m.label}</span></td>
+      <td><a class="tkr-a" href="${T_BASE}stock.html?ticker=${s.ticker}">${s.ticker}</a>${heldMark(s.ticker)}</td>
+      <td><span class="cat-badge ${m.badge}">${m.label}</span></td>
       <td class="sc-num ${scClass(s.funda)}">${s.funda}</td>
       <td class="sc-num ${scClass(s.timing)}">${s.timing ?? '—'}</td>
       <td class="num">${pct(s.revYoy)}</td>
@@ -366,10 +437,12 @@ function renderDetailTable() {
   }).join('');
 
   document.getElementById('detail-tbl').innerHTML = `
-    <div class="sec">③ 全銘柄詳細 — ヘッダークリックでソート</div>
+    <div class="sec">全銘柄の表</div>
+    <div class="sec-note">列の見出しを押すと並べ替え。上の段は列のまとまり。</div>
     <div class="tbl-wrap">
       <table class="dtbl">
-        <thead><tr>
+        <thead><tr class="grp"><td colspan="2">銘柄と区分</td><td colspan="2">2つの点数</td><td colspan="4">事業の質</td><td colspan="5">割安さ（理論株価・PER）</td><td colspan="4">前提・予想との差（参考）</td><td>期待の段階</td></tr>
+        <tr>
           ${thArr('ticker','銘柄')}
           ${thArr('cat','分類')}
           ${thArr('funda','ファンダ')}
@@ -393,7 +466,7 @@ function renderDetailTable() {
       </table>
     </div>
     <div class="tbl-note">
-      ファンダ/タイミング: 0–100pt · 🟢75+ 🟡50+ ⚪25+ · 売上成長/EPS成長/TANUKI乖離は最新期<br>
+      ファンダ/タイミング: 0–100点。数字の色は 緑75以上・黄50以上・灰25以上。売上成長・EPS成長・TANUKI乖離（理論株価との差）は最新期<br>
       Fwd = 実績PERがなく予想PERを表示（乖離は算出しない）<br>
       上昇余地（β込み）= 割引率をβ込みWACCにした上昇余地（参考。メインは10%固定）／成長率−逆算(pt) = TANUKIの成長率 − 今の株価に理論株価が一致する成長率（他の前提は今のまま。解けない銘柄は空欄）<br>
       成長率−予想(pt) = TANUKIの成長率 − アナリストの売上予想の伸び（次の会計年度）。↑↓はEPS予想の改定（次の会計年度・30日）の引き上げ・引き下げの件数。参考表示で、理論株価・判定には入れていません
@@ -418,19 +491,11 @@ function renderDetailTable() {
   const vix     = mkt?.indicators?.['VIX指数']?.value ?? 20;
   const riskOff = mkt?.credit?.risk_off_score         ?? 50;
   const mktDate = (mkt?.date ?? '').slice(0, 10);
-  document.getElementById('last-updated').textContent = toJST(mkt?.date ?? '');
-
-  // ① Market summary
-  document.getElementById('mkt-summary').innerHTML = `
-    <div class="sec">① 市場の今 <span style="font-size:10px;color:var(--mut);margin-left:4px">${mktDate}</span></div>
-    <div class="mkt-bar">
-      <div class="mkt-phase">${mktMessage(fg)}</div>
-      <div class="mkt-stats">
-        <div class="mkt-stat">FG <strong style="color:${fg<30?'var(--red)':fg<50?'var(--amb)':fg<70?'var(--sub)':'var(--grn)'}">${fg.toFixed(0)}</strong></div>
-        <div class="mkt-stat">VIX <strong style="color:${vix>35?'var(--red)':vix>25?'var(--amb)':vix>20?'var(--sub)':'var(--grn)'}">${vix.toFixed(1)}</strong></div>
-        <div class="mkt-stat">Risk-Off <strong style="color:${riskOff>=67?'var(--red)':riskOff>=40?'var(--amb)':'var(--grn)'}">${riskOff}</strong></div>
-      </div>
-    </div>`;
+  const closeDate = mkt?.data_quality?.expected_close_date || mktDate;
+  document.getElementById('last-updated').textContent = (closeDate ? '市場データは米国終値 ' + closeDate + ' ｜ ' : '') + toJST(mkt?.date ?? '');
+  _held = new Set(((mkt?.watch_list?.rows) || []).filter(r => r.held).map(r => r.ticker));
+  const bv = buyVerdict(mkt?.buy_checklist, mkt?.fear_greed?.score);
+  const mktNums = `<span class="sb-n">F&amp;G <strong style="color:${fg<30?'var(--red)':fg<50?'var(--amb)':fg<70?'var(--sub)':'var(--grn)'}">${fg.toFixed(0)}</strong> ・ VIX <strong style="color:${vix>35?'var(--red)':vix>25?'var(--amb)':vix>20?'var(--sub)':'var(--grn)'}">${vix.toFixed(1)}</strong> ・ リスクオフの度合い <strong style="color:${riskOff>=67?'var(--red)':riskOff>=40?'var(--amb)':'var(--grn)'}">${riskOff}</strong> / 100</span>`;
 
   // 2. Tickers
   let tickers = [];
@@ -575,7 +640,21 @@ function renderDetailTable() {
     }
   });
 
-  // ② Category board
+  // 結論の帯
+  const BAND_KEYS = ['BUY','WATCH','HOLD','TRIM','SELL','PASS'].concat(cats.UNDETERMINED.length ? ['UNDETERMINED'] : []);
+  const heldWarn = [...cats.TRIM, ...cats.SELL].filter(s => _held.has(s.ticker));
+  document.getElementById('mkt-summary').innerHTML = `
+    <div class="sum-band">
+      <div class="sb-title">今日の結論</div>
+      <div class="sb-row"><span class="sb-k"><a href="#cat-board">区分ごとの件数</a></span>
+        <span class="sb-v">${BAND_KEYS.map(k => `<span class="sb-cnt"><span class="cat-badge ${CAT_META[k].badge}">${CAT_META[k].label}</span><b>${cats[k].length}</b></span>`).join('')}</span></div>
+      <div class="sb-row"><span class="sb-k"><a href="../../market-monitor/market-pulse/#buy">市場の買いの判断（MARKET PULSE）</a></span>
+        <span class="sb-v ${bv.cls}" id="mktBuyVerdict">${bv.text}</span>${mktNums}</div>
+      <div class="sb-row"><span class="sb-k">保有中で TRIM・SELL</span>
+        <span class="sb-v">${heldWarn.length ? heldWarn.map(s => `<a class="tkr-a" href="${T_BASE}stock.html?ticker=${s.ticker}">${s.ticker}</a>（${CAT_META[s.cat].label}: ${CAT_META[s.cat].act[1]}）`).join('・') : 'なし'}</span></div>
+    </div>`;
+
+  // 区分ごとの銘柄
   // ARCH-SCORE-SYNC-1: MATRIX象限はpipeline.py(_compute_matrix_position)が
   // 計算済みのs.matrixInfo（matrix/label/qx/qy）をそのまま使う。JS側での再計算は廃止。
   const MATRIX_PREFIX = { '①投資効率系':'①', '②収益性系':'②', '③成長性系':'③', '④キャッシュ創出力系':'④' };
@@ -641,7 +720,7 @@ function renderDetailTable() {
     const chips = stocks.length === 0
       ? '<span class="cat-empty">銘柄なし</span>'
       : stocks.map(s => `<a class="cat-chip" href="${T_BASE}stock.html?ticker=${s.ticker}">
-          <span class="ckr">${s.ticker}</span>
+          <span class="ckr">${s.ticker}${heldMark(s.ticker)}</span>
           <span class="csc">F:${s.funda} · T:${s.timing ?? '—'}</span>
           ${chipTag(key, s)}
           ${matrixBadge(s)}
@@ -650,10 +729,11 @@ function renderDetailTable() {
         </a>`).join('');
     return `<div class="cat-card ${m.cls}">
       <div class="cat-head">
-        <span class="cat-label">${m.icon} ${m.label}</span>
+        <span class="cat-label"><span class="cat-badge ${m.badge}">${m.label}</span></span>
         <span class="cat-count">${stocks.length}銘柄</span>
       </div>
       <div class="cat-desc">${m.desc}</div>
+      <div class="cat-act">未保有なら「${m.act[0]}」／保有中なら「${m.act[1]}」</div>
       <div class="cat-chips">${chips}</div>
     </div>`;
   }
@@ -673,7 +753,7 @@ function renderDetailTable() {
         </a>`).join('');
     return `<div class="cat-card ${m.cls}">
       <div class="cat-head ronogai-toggle" id="${id}-toggle" onclick="toggleCat('${id}')">
-        <span class="cat-label">${m.icon} ${m.label}</span>
+        <span class="cat-label"><span class="cat-badge ${m.badge}">${m.label}</span></span>
         <span class="cat-count">${stocks.length}銘柄 <span class="tog-arrow">▼</span></span>
       </div>
       <div class="cat-desc">${m.desc}</div>
@@ -683,11 +763,11 @@ function renderDetailTable() {
 
   document.getElementById('cat-board').innerHTML = `
     <div class="sec sec-accordion" onclick="toggleCatBoard()">
-      投資アクション早見表
-      <span id="cat-board-arrow" style="font-size:11px;color:var(--mut);margin-left:8px">▶ 展開して見る</span>
+      区分ごとの銘柄
+      <span id="cat-board-arrow" style="font-size:11px;color:var(--mut);margin-left:8px;font-weight:400">▲ 折りたたむ</span>
     </div>
-    <div id="cat-board-body" style="display:none">
-      <div class="board-desc">ファンダメンタル評価（ファンダスコア）× 市場タイミング（乖離率・フェーズ）の2軸でアクションを分類。自分の銘柄がどのセルにいるかを確認する。</div>
+    <div id="cat-board-body" style="display:block">
+      <div class="board-desc">事業の質（ファンダ）と買う時期のよさ（タイミング）の2つの点数に、理論株価との差と期待の段階を合わせて、6つの区分（と判定不能）に分ける。各カードの説明が区分の規則。F はファンダ、T はタイミングの点数。</div>
       <!-- GROWTH_PREMIUM のカードは 2026-12-16 に消した（判定を廃止）。ラベル・色・SCORE_TYPES は過去の記録（score_history）の表示のために残す -->
       <div class="cat-row top3">
         ${catCard('BUY',   cats.BUY)}
@@ -854,8 +934,8 @@ function renderScoreVerify(allEntries) {
   const noData = `<tr><td colspan="99" style="text-align:center;color:var(--mut);padding:16px">データなし（pipeline.py 実行後に表示）</td></tr>`;
 
   el.innerHTML = `
-    <h2 class="section-title sv-section-toggle" onclick="toggleScoreVerify()">
-      ④ 判定実績 — TANUKI SCORE バックテスト
+    <h2 class="sec sv-section-toggle" onclick="toggleScoreVerify()">
+      答え合わせ: 過去の判定のその後
       <span class="sv-toggle-hint" id="sv-arrow">▲ 折りたたむ</span>
     </h2>
     <div id="sv-body">
@@ -910,11 +990,6 @@ function renderDuPontPanel() {
 
   if (rows.length === 0) { el.innerHTML = ''; return; }
 
-  const CAT_COLOR = {
-    BUY:'#4ade80', GROWTH_PREMIUM:'#14b8a6', WATCH:'#facc15',
-    HOLD:'#94a3b8', TRIM:'#fb923c', SELL:'#f87171', PASS:'#475569',
-  };
-
   const pct = v => v == null ? '—' : (v * 100).toFixed(1) + '%';
   const x2  = v => v == null ? '—' : v.toFixed(2) + 'x';
 
@@ -933,7 +1008,7 @@ function renderDuPontPanel() {
     const roeColor = dp.roe_decomposed >= 0.15 ? '#4ade80'
                    : dp.roe_decomposed >= 0     ? '#facc15'
                    :                              '#f87171';
-    const catDot = `<span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${CAT_COLOR[s.cat]||'#475569'};margin-right:4px"></span>`;
+    const catDot = catDotHtml(s.cat);
     // ROE-DUPONT-3: |ROE|>100%（一過性要因/特殊資本構成の可能性）・reliability=LOW の視覚フラグ
     const isExtreme = Math.abs(dp.roe_decomposed ?? 0) > 1.0;
     const isLowReliability = dp.reliability === 'LOW';
@@ -962,7 +1037,7 @@ function renderDuPontPanel() {
   el.innerHTML = `
   <details style="margin:18px 0 10px;border:1px solid var(--border);border-radius:6px;overflow:hidden">
     <summary style="padding:10px 14px;cursor:pointer;background:var(--surface);font-weight:600;font-size:13px;list-style:none">
-      ▶ DuPont分解 — ROE = 純利益率 × 資産回転率 × 財務レバレッジ（${rows.length}銘柄）
+      ▶ ROE の分解（DuPont）: ROE = 純利益率 × 資産回転率 × 財務レバレッジ（${rows.length}銘柄）
     </summary>
     <div style="padding:10px 14px;overflow-x:auto">
       <p style="font-size:11px;color:var(--mut);margin:0 0 8px">
@@ -1078,7 +1153,7 @@ async function renderRotcePanel(tickers) {
   el.innerHTML = `
   <details style="margin:10px 0 10px;border:1px solid var(--border);border-radius:6px;overflow:hidden">
     <summary style="padding:10px 14px;cursor:pointer;background:var(--surface);font-weight:600;font-size:13px;list-style:none">
-      ▶ ROTCE × P/TBV（参考表示・判定には使っていない／${pts.length}銘柄）
+      ▶ 有形の資本に対する収益性と株価（ROTCE × P/TBV、${pts.length}銘柄）
     </summary>
     <div style="padding:10px 14px">
       <p style="font-size:11px;color:var(--mut);margin:0 0 8px;line-height:1.6">
@@ -1273,11 +1348,6 @@ function renderTrapPanel() {
     lv === 'medium' ? '🟡' :
     lv === 'low'    ? '🟢' :
     '<span style="color:var(--mut)">–</span>';
-  const CAT_COLOR = {
-    BUY:'#4ade80', GROWTH_PREMIUM:'#14b8a6', WATCH:'#facc15',
-    HOLD:'#94a3b8', TRIM:'#fb923c', SELL:'#f87171', PASS:'#475569',
-  };
-
   const computed = _stocks.map(s => {
     const traps = computeTraps(s);
     const trapCount = TRAP_KEYS.filter(k => traps[k].level !== 'none').length;
@@ -1310,7 +1380,7 @@ function renderTrapPanel() {
   };
 
   const rows = visible.map(s => {
-    const catDot   = `<span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${CAT_COLOR[s.cat] || '#475569'};margin-right:4px"></span>`;
+    const catDot   = catDotHtml(s.cat);
     const cntColor = s.trapCount >= 3 ? 'var(--red)' : s.trapCount >= 2 ? 'var(--amb)' : s.trapCount >= 1 ? '#facc15' : 'var(--mut)';
     const cells    = TRAP_KEYS.map(k => {
       const t   = s.traps[k];
@@ -1331,7 +1401,7 @@ function renderTrapPanel() {
   el.innerHTML = `
   <details style="margin:10px 0 10px;border:1px solid var(--border);border-radius:6px;overflow:hidden">
     <summary style="padding:10px 14px;cursor:pointer;background:var(--surface);font-weight:600;font-size:13px;list-style:none">
-      ▶ 投資トラップ検出 — Phase1: 6種（${withTraps.length}銘柄に検出）
+      ▶ 投資の罠（6種）の当てはまり（${withTraps.length}銘柄に検出）
     </summary>
     <div style="padding:8px 14px 4px;overflow-x:auto">
       <p style="font-size:11px;color:var(--mut);margin:0 0 8px">
@@ -1410,11 +1480,6 @@ function renderRiceMatrix() {
   const yHigh = ty(RICE_HIGH);
   const yLow  = ty(RICE_LOW);
 
-  const CAT_COLOR = {
-    BUY: '#4ade80', GROWTH_PREMIUM: '#14b8a6',
-    WATCH: '#facc15', HOLD: '#94a3b8',
-    TRIM: '#fb923c', SELL: '#f87171', PASS: '#475569',
-  };
 
   // 高効率帯(RICE>=3) / 中効率帯(1〜3) / 低効率帯(<1) の3バンド × 割安/割高
   const q1  = `<rect x="${x0.toFixed(1)}" y="${mt}" width="${(ml+pw-x0).toFixed(1)}" height="${(yHigh-mt).toFixed(1)}" fill="rgba(20,83,45,0.22)"/>`;
@@ -1474,7 +1539,7 @@ function renderRiceMatrix() {
     const ring = (p.yCapped || p.yFloored) ? `<circle cx="${cx}" cy="${cy}" r="7.5" fill="none" stroke="${col}" stroke-width="1" opacity="0.5"/>` : '';
     return `<g style="cursor:pointer" onclick="location.href='${T_BASE}stock.html?ticker=${p.ticker}'">
       ${ring}
-      <circle cx="${cx}" cy="${cy}" r="5.5" fill="${col}" fill-opacity="0.82" stroke="#0f172a" stroke-width="1"/>
+      <circle cx="${cx}" cy="${cy}" r="5.5" fill="${(CAT_META[p.cat] || {}).fill ? col : '#0f172a'}" fill-opacity="0.82" stroke="${(CAT_META[p.cat] || {}).fill ? '#0f172a' : col}" stroke-width="${(CAT_META[p.cat] || {}).fill ? 1 : 1.8}"/>
       <text x="${cx}" y="${(parseFloat(cy)-7.5).toFixed(1)}" text-anchor="middle" font-family="monospace" font-size="8.5" fill="${col}" opacity="0.88" pointer-events="none">${p.ticker}</text>
       <title>${p.ticker}  乖離率: ${upsideStr}  RICE: ${riceStr}  ${p.cat}</title>
     </g>`;
@@ -1511,12 +1576,10 @@ function renderRiceMatrix() {
     </g>`;
   }).join('');
 
-  const legendItems = [
-    ['BUY','#4ade80'],['WATCH','#facc15'],['HOLD','#94a3b8'],['TRIM','#fb923c'],['SELL','#f87171'],['PASS','#475569']
-  ];
-  const legendHTML = legendItems.map(([lbl,col]) =>
+  const legendItems = ['BUY','WATCH','HOLD','TRIM','SELL','PASS'].map(k => [k, CAT_META[k].color, CAT_META[k].fill]);
+  const legendHTML = legendItems.map(([lbl,col,fill]) =>
     `<span style="display:inline-flex;align-items:center;gap:4px;margin-right:12px">
-      <svg width="10" height="10" style="display:inline-block"><circle cx="5" cy="5" r="4.5" fill="${col}" opacity="0.85"/></svg>
+      <svg width="10" height="10" style="display:inline-block"><circle cx="5" cy="5" r="${fill ? 4.5 : 3.8}" fill="${fill ? col : 'none'}" stroke="${fill ? 'none' : col}" stroke-width="1.5" opacity="0.85"/></svg>
       <span style="font-size:10px;color:#94a3b8">${lbl}</span>
     </span>`
   ).join('');
@@ -1543,9 +1606,8 @@ function renderRiceMatrix() {
     : '';
 
   el.innerHTML = `
-    <div class="sec">② RICE × 乖離率マトリクス
-      <span style="font-size:10px;color:var(--mut);font-weight:400;margin-left:6px">RICE有効 ${allPoints.length}銘柄 ｜ Y軸対数 ｜ 第1象限（右上）が割安×高効率(RICE≥3)</span>
-    </div>
+    <div class="sec">割安さと投資効率の地図（RICE × 理論株価との差）</div>
+    <div class="sec-note">横は理論株価との差（右ほど割安）、縦は RICE（投資効率、対数）。右上ほど割安で効率が高い（RICE 3以上）。RICE が計算できた ${allPoints.length}銘柄。点を押すと個別ページへ。</div>
     <div style="padding:8px 0;overflow-x:auto">${svg}</div>
     ${overNote}
     ${zeroNote}
