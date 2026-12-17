@@ -221,7 +221,7 @@ STEP 0 の試算と同じ結果になった。
 
 依頼: ③ MD&A の本文の保存（場所は `common/`・対象は STONKS の17銘柄と保有9銘柄・Results of Operations と Liquidity and Capital Resources の節）、④ 開示本文からのリスクの印（参考表示だけ。判定・理論株価に入れない。4種: 事業継続の疑義・内部統制の重大な不備・人員削減と再編〈8-K〉・ATM の残りと四半期の売却額。表示は STONKS と TAIL）。
 **限界（先に）**: この環境に `SEC_USER_AGENT_EMAIL` が無く、**SEC の本文は1本も取っていない**（値は会話・文書に書かない決まり）。大きさ・取得の回数は設計値と既存コードから出した。印の試しは、手元の材料（`company_facts.json` の XBRL・保存済みの TAIL の `ctrl/`・BACKLOG の経緯に書かれた原本の確認）で出した。本文の実測が要る所は §6-6 に「実測で確かめること」として分けた。
-**対象の決め方**: `results.json` の `tickers`（17）∪ `positions_index.json`（9）。重なる CRWV・SOUN を除いて **24銘柄**。銘柄名は手で書かず、この2つの一覧から導く。
+**対象の決め方**: `results.json` の `tickers`（17）∪ `positions_index.json`（9）。重なる CRWV・SOUN を除いて **24銘柄**（設計時）。**実装時（2026-12-17）は 27（STONKS 19 ∪ 保有 11、重なる CRWV・ONDS・SOUN）**。以下の「24銘柄」は設計時の数。銘柄名は手で書かず、この2つの一覧から導く。
 
 ### 6-1. 今の仕組み（コードで確認）
 

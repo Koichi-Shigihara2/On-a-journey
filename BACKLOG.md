@@ -2801,6 +2801,15 @@ EPS 予想の改定（上方・下方）を、見通しの悪化の印として�
 
 （[[DAILY-BAR-REFRESH-1]]は2026-12-10、実装・公開済みで完了、BACKLOG_DONE.md「2026-12-10（完了）」参照）
 
+### [TAIL-ITEM-CROSSREF-CUT-1] TAIL の3項目の抜粋が、本文中の「Item 8 参照」などの相互参照で節を途中で切る
+**状態:** 未着手（登録のみ。今回は直さない）
+**型・処置:** 型B（抽出）。`common/filing_text/extract.py` の `extract_item_section` は `skip_cross_refs` で相互参照を飛ばせる（保存側は使用済み）。TAIL の抜粋（`src/tail/sec_items_fetcher.py` の `_section_text`）は置き換え前と出力を変えないため、旧い規則のまま
+**優先度:** 低〜中
+**分類:** TAIL / `src/tail/sec_items_fetcher.py`
+**登録日:** 2026-12-17
+**関連:** [[TAIL-SEC-ITEMS-1]]、FINDINGS 2026-12-17 の行、[[STONKS-DEFICIT-REALITY-EPIC-1]] ③
+**内容:** 保存側では相互参照で切れた28節（AVAV・ESTC の 10-K MD&A が297字など）を直した。TAIL の抜粋は先頭2,000字までしか使わず、今の保有11銘柄では切れる位置が後ろなので実害は小さい。直すときは `skip_cross_refs=True` にして、「変更なし」の判定（`no_change_re`）の範囲が変わる銘柄を前後で比べる
+
 ## 優先度：低（アイデア段階）
 
 （[[MARKETDATA-DAILY-ROW-WRITE-1]]は2026-11-04、次回の確認手順24の本番の確認で完了、BACKLOG_DONE.md「2026-11-04（完了）」参照）

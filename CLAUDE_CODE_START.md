@@ -5,7 +5,7 @@
 
 ## 今の状態（2026-12-16 終業）
 
-- BACKLOG.md のアクティブは **25件**（`^### [` の機械カウント）。ゲート: pytest 3523件通過・失敗0・skip 4、audit 0、rcc NG 0・WARN 232、browser_checks 7本通過。二重の規則（CHECK-INV-3）は NG 0・WARN 0。コマンド: `env -u DISCORD_WEB_HOOK python -m pytest tests/ src/subport/day_trade/test_logic.py -q -p no:cacheprovider`（`PYTHONUTF8=1`。約6〜8分。長いので分けるときは`-k`で絞る）＋`common/sec_data/audit.py`＋`report_consistency_check.py --fail-on-ng`
+- BACKLOG.md のアクティブは **26件**（`^### [` の機械カウント）。ゲート: pytest 3523件通過・失敗0・skip 4、audit 0、rcc NG 0・WARN 232、browser_checks 7本通過。二重の規則（CHECK-INV-3）は NG 0・WARN 0。コマンド: `env -u DISCORD_WEB_HOOK python -m pytest tests/ src/subport/day_trade/test_logic.py -q -p no:cacheprovider`（`PYTHONUTF8=1`。約6〜8分。長いので分けるときは`-k`で絞る）＋`common/sec_data/audit.py`＋`report_consistency_check.py --fail-on-ng`
 - **12-16 に公開したもの**: ①出来事の印 `event_marks`（EVENT-RISK-UNMODELED-1）②TAIL の RSS Monitor の取得の修正 ③PHASE2-CAP（CRWV 33.94→11.02・WATCH→SELL）④理論株価の動きの印と内訳 `iv_move`（fcf_swing の置き換え）⑤UI-STORY-REDESIGN-1 段階①（ナビと HOME を6層に）⑥browser_checks の失敗4本と STONKS の 404 の修正 ⑦大きく動いた日の事後分析 ③〜⑤（材料・Grok の仮説・`market-pulse/postmortem.html`）。ほかに EXPECTATIONS ②・GROWTH-PREMIUM・二重の規則の台帳の直し
 - **発火待ち**: 手順68（`iv_move`）・手順69（事後分析の夜の回）。手順70 は 12-17 に合格
 - **持ち場の分担**: MACRO PULSE と金利の画面は**別のチャットが持つ**（このチャットでは直さない。worktree の `macro-outlook-1`・`rate-turn-screen-1`・`rates-*` と、ブランチ `feature/macro-pulse-*` も触らない）
