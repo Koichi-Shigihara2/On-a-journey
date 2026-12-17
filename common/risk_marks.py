@@ -11,7 +11,7 @@
   material_weakness 内部統制の重要な欠陥。state = identified（認めている）／remediated（是正済みと書いてある）
   atm              市場で随時売る増資枠（ATM）。state = program（枠か売却の文がある）。金額は
                    出さない（残りの枠・四半期の売却額の抜き出しは AI が要るので今回は作らない。金額は evidence の原文を読む）
-人員削減・再編は作らない（8-K の Item 2.05 は common/event_marks.py が印にする。同じ出来事を二重に印にしない）。
+人員削減・再編は作らない（8-K の Item 2.05 は出来事の印（docs/common/ の出来事の印のほう）が持つ。同じ出来事を二重に印にしない）。
 「could」「may」「if we」など仮定の文（リスク要因の定型）は印にしない。誤り・取りこぼしがある（参考表示）。
 """
 import os
