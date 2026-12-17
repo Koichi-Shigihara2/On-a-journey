@@ -110,7 +110,7 @@
     {
      "file": "src/tail/text_kpi_extractor.py",
      "func": "extract_layer3",
-     "line": 618
+     "line": 372
     }
    ],
    "writers_outside_layer": [],
@@ -743,6 +743,10 @@
      "reader_files": 5
     },
     {
+     "key": "form",
+     "reader_files": 5
+    },
+    {
      "key": "item4_excerpt",
      "reader_files": 3
     },
@@ -782,7 +786,7 @@
     },
     {
      "file": "common/system_health.py",
-     "line": 1537,
+     "line": 1538,
      "func": "main",
      "how": "保存済みファイル",
      "via": "common/system_health.py::check_f_tail",
@@ -790,7 +794,7 @@
     },
     {
      "file": "common/system_health.py",
-     "line": 1664,
+     "line": 1665,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "common/system_health.py::check_f_tail",
@@ -926,8 +930,8 @@
    "launched_by": [
     ".github/workflows/TANUKI_TAIL_SEC_Ctrl.yml"
    ],
-   "files_tracked": 50,
-   "top_keys_sampled_files": 50,
+   "files_tracked": 51,
+   "top_keys_sampled_files": 51,
    "top_keys": [
     {
      "key": "effective",
@@ -939,6 +943,10 @@
     },
     {
      "key": "filing_date",
+     "reader_files": 5
+    },
+    {
+     "key": "form",
      "reader_files": 5
     },
     {
@@ -985,7 +993,7 @@
     },
     {
      "file": "common/system_health.py",
-     "line": 1537,
+     "line": 1538,
      "func": "main",
      "how": "保存済みファイル",
      "via": "common/system_health.py::check_f_tail",
@@ -993,7 +1001,7 @@
     },
     {
      "file": "common/system_health.py",
-     "line": 1664,
+     "line": 1665,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "common/system_health.py::check_f_tail",
@@ -1773,7 +1781,7 @@
     },
     {
      "file": "src/tail/text_kpi_extractor.py",
-     "line": 92,
+     "line": 90,
      "func": "load_proposal",
      "how": "保存済みファイル",
      "via": "grep",
@@ -1781,7 +1789,7 @@
     },
     {
      "file": "src/tail/text_kpi_extractor.py",
-     "line": 96,
+     "line": 94,
      "func": "load_proposal",
      "how": "保存済みファイル",
      "via": "AST",
@@ -1789,7 +1797,7 @@
     },
     {
      "file": "src/tail/text_kpi_extractor.py",
-     "line": 527,
+     "line": 281,
      "func": "extract_layer3",
      "how": "保存済みファイル",
      "via": "src/tail/text_kpi_extractor.py::load_proposal",
@@ -1797,7 +1805,7 @@
     },
     {
      "file": "src/tail/text_kpi_extractor.py",
-     "line": 642,
+     "line": 396,
      "func": "main",
      "how": "保存済みファイル",
      "via": "src/tail/text_kpi_extractor.py::load_proposal",
@@ -1805,7 +1813,7 @@
     },
     {
      "file": "src/tail/text_kpi_extractor.py",
-     "line": 654,
+     "line": 408,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "src/tail/text_kpi_extractor.py::load_proposal",
@@ -2162,8 +2170,16 @@
    "readers": [
     {
      "file": "common/filing_text/store.py",
-     "line": 51,
+     "line": 59,
      "func": "target_tickers",
+     "how": "保存済みファイル",
+     "via": "src/tail/edgar_rss_monitor.py::get_monitored_tickers",
+     "type": "Python"
+    },
+    {
+     "file": "common/filing_text/store.py",
+     "line": 65,
+     "func": "press_tickers",
      "how": "保存済みファイル",
      "via": "src/tail/edgar_rss_monitor.py::get_monitored_tickers",
      "type": "Python"
@@ -2179,6 +2195,14 @@
     {
      "file": "common/sec_data/fetcher.py",
      "line": 446,
+     "func": "SECFetcher._update_filing_text",
+     "how": "保存済みファイル",
+     "via": "src/tail/edgar_rss_monitor.py::get_monitored_tickers",
+     "type": "Python"
+    },
+    {
+     "file": "common/sec_data/fetcher.py",
+     "line": 448,
      "func": "SECFetcher._update_filing_text",
      "how": "保存済みファイル",
      "via": "src/tail/edgar_rss_monitor.py::get_monitored_tickers",
@@ -2274,7 +2298,7 @@
     },
     {
      "file": "common/system_health.py",
-     "line": 1329,
+     "line": 1330,
      "func": "_check_u",
      "how": "保存済みファイル",
      "via": "src/tail/edgar_rss_monitor.py::get_monitored_tickers",
@@ -2581,7 +2605,31 @@
      "how": "直接"
     },
     {
+     "page": "docs/value-monitor/adjusted_eps_analyzer/index.html",
+     "how": "経由（src/market/market_pulse/collect_and_send.py → docs/market-monitor/market-pulse/data/latest.json）"
+    },
+    {
+     "page": "docs/value-monitor/hypecore/detail.html",
+     "how": "経由（src/market/market_pulse/collect_and_send.py → docs/market-monitor/market-pulse/data/latest.json）"
+    },
+    {
+     "page": "docs/value-monitor/hypecore/index.html",
+     "how": "経由（src/market/market_pulse/collect_and_send.py → docs/market-monitor/market-pulse/data/latest.json）"
+    },
+    {
+     "page": "docs/value-monitor/stonks-silo/index.html",
+     "how": "経由（src/market/market_pulse/collect_and_send.py → docs/market-monitor/market-pulse/data/latest.json）"
+    },
+    {
      "page": "docs/value-monitor/tanuki_score/index.html",
+     "how": "経由（src/market/market_pulse/collect_and_send.py → docs/market-monitor/market-pulse/data/latest.json）"
+    },
+    {
+     "page": "docs/value-monitor/tanuki_valuation/index.html",
+     "how": "経由（src/market/market_pulse/collect_and_send.py → docs/market-monitor/market-pulse/data/latest.json）"
+    },
+    {
+     "page": "docs/value-monitor/tanuki_valuation/stock.html",
      "how": "経由（src/market/market_pulse/collect_and_send.py → docs/market-monitor/market-pulse/data/latest.json）"
     }
    ],
@@ -3217,8 +3265,8 @@
    "launched_by": [
     ".github/workflows/TANUKI_TAIL_RSS_Monitor.yml"
    ],
-   "files_tracked": 52,
-   "top_keys_sampled_files": 52,
+   "files_tracked": 53,
+   "top_keys_sampled_files": 53,
    "top_keys": [
     {
      "key": "backfilled",
@@ -3477,7 +3525,7 @@
    "readers": [
     {
      "file": ".github/workflows/TANUKI_TAIL_RSS_Monitor.yml",
-     "line": 130,
+     "line": 131,
      "func": "",
      "how": "保存済みファイル",
      "via": "grep",
@@ -3509,7 +3557,7 @@
     },
     {
      "file": "common/system_health.py",
-     "line": 1537,
+     "line": 1538,
      "func": "main",
      "how": "保存済みファイル",
      "via": "common/system_health.py::_rss_fetch_failed",
@@ -3517,7 +3565,7 @@
     },
     {
      "file": "common/system_health.py",
-     "line": 1664,
+     "line": 1665,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "common/system_health.py::_rss_fetch_failed",
@@ -3883,6 +3931,10 @@
      "reader_files": 7
     },
     {
+     "key": "form",
+     "reader_files": 6
+    },
+    {
      "key": "item4_excerpt",
      "reader_files": 3
     },
@@ -3938,7 +3990,7 @@
     },
     {
      "file": "common/system_health.py",
-     "line": 1537,
+     "line": 1538,
      "func": "main",
      "how": "保存済みファイル",
      "via": "common/system_health.py::check_f_tail",
@@ -3946,7 +3998,7 @@
     },
     {
      "file": "common/system_health.py",
-     "line": 1664,
+     "line": 1665,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "common/system_health.py::check_f_tail",
@@ -4297,8 +4349,8 @@
    "launched_by": [
     ".github/workflows/TANUKI_TAIL_SEC_Items.yml"
    ],
-   "files_tracked": 248,
-   "top_keys_sampled_files": 248,
+   "files_tracked": 249,
+   "top_keys_sampled_files": 249,
    "top_keys": [
     {
      "key": "accession",
@@ -4327,6 +4379,10 @@
     {
      "key": "filing_date",
      "reader_files": 10
+    },
+    {
+     "key": "form",
+     "reader_files": 6
     },
     {
      "key": "item4_excerpt",
@@ -4392,7 +4448,7 @@
     },
     {
      "file": "common/system_health.py",
-     "line": 1537,
+     "line": 1538,
      "func": "main",
      "how": "保存済みファイル",
      "via": "common/system_health.py::check_f_tail",
@@ -4400,7 +4456,7 @@
     },
     {
      "file": "common/system_health.py",
-     "line": 1664,
+     "line": 1665,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "common/system_health.py::check_f_tail",
@@ -5486,7 +5542,7 @@
    "dir": "src/tail",
    "file": "src/tail/text_kpi_extractor.py",
    "decision": "残す（2026-10-22）",
-   "lines": 654,
+   "lines": 408,
    "workflows": [
     ".github/workflows/TANUKI_TAIL_RSS_Monitor.yml"
    ],
@@ -5716,6 +5772,7 @@
      "docs/portfolio/tail/data/ctrl/{T}/latest.json",
      "docs/portfolio/tail/data/ctrl/{T}/{Q}.json",
      "docs/portfolio/tail/data/kpi/{T}_layer2.json",
+     "docs/portfolio/tail/data/kpi/{T}_layer3.json",
      "docs/portfolio/tail/data/kpi_proposals/{T}_proposal.json",
      "docs/portfolio/tail/data/review_queue.json",
      "docs/portfolio/tail/data/reviews/{T}_{Q}_review.json",
@@ -5967,6 +6024,7 @@
      "docs/portfolio/tail/data/ctrl/{T}/{Q}.json",
      "docs/portfolio/tail/data/journal.json",
      "docs/portfolio/tail/data/kpi/{T}_layer2.json",
+     "docs/portfolio/tail/data/kpi/{T}_layer3.json",
      "docs/portfolio/tail/data/kpi_proposals/{T}_proposal.json",
      "docs/portfolio/tail/data/positions/{T}_thesis.json",
      "docs/portfolio/tail/data/positions_index.json",
@@ -6025,6 +6083,7 @@
      "docs/portfolio/tail/data/ctrl/{T}/latest.json",
      "docs/portfolio/tail/data/ctrl/{T}/{Q}.json",
      "docs/portfolio/tail/data/kpi/{T}_layer2.json",
+     "docs/portfolio/tail/data/kpi/{T}_layer3.json",
      "docs/portfolio/tail/data/kpi_proposals/{T}_proposal.json",
      "docs/portfolio/tail/data/review_queue.json",
      "docs/portfolio/tail/data/reviews/{T}_{Q}_review.json",
@@ -6278,6 +6337,7 @@
      "docs/portfolio/tail/data/ctrl/{T}/latest.json",
      "docs/portfolio/tail/data/ctrl/{T}/{Q}.json",
      "docs/portfolio/tail/data/kpi/{T}_layer2.json",
+     "docs/portfolio/tail/data/kpi/{T}_layer3.json",
      "docs/portfolio/tail/data/kpi_proposals/{T}_proposal.json",
      "docs/portfolio/tail/data/review_queue.json",
      "docs/portfolio/tail/data/reviews/{T}_{Q}_review.json",
@@ -6373,6 +6433,7 @@
      "docs/portfolio/tail/data/ctrl/{T}/latest.json",
      "docs/portfolio/tail/data/ctrl/{T}/{Q}.json",
      "docs/portfolio/tail/data/kpi/{T}_layer2.json",
+     "docs/portfolio/tail/data/kpi/{T}_layer3.json",
      "docs/portfolio/tail/data/kpi_proposals/{T}_proposal.json",
      "docs/portfolio/tail/data/review_queue.json",
      "docs/portfolio/tail/data/reviews/{T}_{Q}_review.json",
@@ -6528,6 +6589,7 @@
      "docs/portfolio/tail/data/ctrl/{T}/latest.json",
      "docs/portfolio/tail/data/ctrl/{T}/{Q}.json",
      "docs/portfolio/tail/data/kpi/{T}_layer2.json",
+     "docs/portfolio/tail/data/kpi/{T}_layer3.json",
      "docs/portfolio/tail/data/kpi_proposals/{T}_proposal.json",
      "docs/portfolio/tail/data/review_queue.json",
      "docs/portfolio/tail/data/reviews/{T}_{Q}_review.json",
@@ -6741,6 +6803,7 @@
      "docs/portfolio/tail/data/ctrl/{T}/latest.json",
      "docs/portfolio/tail/data/ctrl/{T}/{Q}.json",
      "docs/portfolio/tail/data/kpi/{T}_layer2.json",
+     "docs/portfolio/tail/data/kpi/{T}_layer3.json",
      "docs/portfolio/tail/data/kpi_proposals/{T}_proposal.json",
      "docs/portfolio/tail/data/review_queue.json",
      "docs/portfolio/tail/data/reviews/{T}_{Q}_review.json",
@@ -7130,6 +7193,7 @@
      "docs/portfolio/tail/data/ctrl/{T}/latest.json",
      "docs/portfolio/tail/data/ctrl/{T}/{Q}.json",
      "docs/portfolio/tail/data/kpi/{T}_layer2.json",
+     "docs/portfolio/tail/data/kpi/{T}_layer3.json",
      "docs/portfolio/tail/data/kpi_proposals/{T}_proposal.json",
      "docs/portfolio/tail/data/review_queue.json",
      "docs/portfolio/tail/data/reviews/{T}_{Q}_review.json",
@@ -7451,6 +7515,7 @@
      "docs/portfolio/tail/data/ctrl/{T}/latest.json",
      "docs/portfolio/tail/data/ctrl/{T}/{Q}.json",
      "docs/portfolio/tail/data/kpi/{T}_layer2.json",
+     "docs/portfolio/tail/data/kpi/{T}_layer3.json",
      "docs/portfolio/tail/data/kpi_proposals/{T}_proposal.json",
      "docs/portfolio/tail/data/prediction_history.json",
      "docs/portfolio/tail/data/review_queue.json",
@@ -7893,6 +7958,7 @@
      "docs/portfolio/tail/data/ctrl/{T}/{Q}.json",
      "docs/portfolio/tail/data/journal.json",
      "docs/portfolio/tail/data/kpi/{T}_layer2.json",
+     "docs/portfolio/tail/data/kpi/{T}_layer3.json",
      "docs/portfolio/tail/data/kpi_proposals/{T}_proposal.json",
      "docs/portfolio/tail/data/positions/{T}_thesis.json",
      "docs/portfolio/tail/data/positions_index.json",
@@ -7968,6 +8034,7 @@
      "docs/portfolio/tail/data/ctrl/{T}/latest.json",
      "docs/portfolio/tail/data/ctrl/{T}/{Q}.json",
      "docs/portfolio/tail/data/kpi/{T}_layer2.json",
+     "docs/portfolio/tail/data/kpi/{T}_layer3.json",
      "docs/portfolio/tail/data/kpi_proposals/{T}_proposal.json",
      "docs/portfolio/tail/data/review_queue.json",
      "docs/portfolio/tail/data/reviews/{T}_{Q}_review.json",
@@ -8138,6 +8205,7 @@
      "docs/portfolio/tail/data/ctrl/{T}/latest.json",
      "docs/portfolio/tail/data/ctrl/{T}/{Q}.json",
      "docs/portfolio/tail/data/kpi/{T}_layer2.json",
+     "docs/portfolio/tail/data/kpi/{T}_layer3.json",
      "docs/portfolio/tail/data/kpi_proposals/{T}_proposal.json",
      "docs/portfolio/tail/data/review_queue.json",
      "docs/portfolio/tail/data/reviews/{T}_{Q}_review.json",
@@ -8166,6 +8234,7 @@
      "docs/portfolio/tail/data/ctrl/{T}/latest.json",
      "docs/portfolio/tail/data/ctrl/{T}/{Q}.json",
      "docs/portfolio/tail/data/kpi/{T}_layer2.json",
+     "docs/portfolio/tail/data/kpi/{T}_layer3.json",
      "docs/portfolio/tail/data/kpi_proposals/{T}_proposal.json",
      "docs/portfolio/tail/data/review_queue.json",
      "docs/portfolio/tail/data/reviews/{T}_{Q}_review.json",
@@ -8480,6 +8549,7 @@
      "docs/portfolio/tail/data/ctrl/{T}/latest.json",
      "docs/portfolio/tail/data/ctrl/{T}/{Q}.json",
      "docs/portfolio/tail/data/kpi/{T}_layer2.json",
+     "docs/portfolio/tail/data/kpi/{T}_layer3.json",
      "docs/portfolio/tail/data/kpi_proposals/{T}_proposal.json",
      "docs/portfolio/tail/data/review_queue.json",
      "docs/portfolio/tail/data/reviews/{T}_{Q}_review.json",
@@ -8764,6 +8834,7 @@
      "docs/portfolio/tail/data/ctrl/{T}/latest.json",
      "docs/portfolio/tail/data/ctrl/{T}/{Q}.json",
      "docs/portfolio/tail/data/kpi/{T}_layer2.json",
+     "docs/portfolio/tail/data/kpi/{T}_layer3.json",
      "docs/portfolio/tail/data/kpi_proposals/{T}_proposal.json",
      "docs/portfolio/tail/data/review_queue.json",
      "docs/portfolio/tail/data/reviews/{T}_{Q}_review.json",
@@ -8956,6 +9027,7 @@
      "docs/portfolio/tail/data/ctrl/{T}/latest.json",
      "docs/portfolio/tail/data/ctrl/{T}/{Q}.json",
      "docs/portfolio/tail/data/kpi/{T}_layer2.json",
+     "docs/portfolio/tail/data/kpi/{T}_layer3.json",
      "docs/portfolio/tail/data/kpi_proposals/{T}_proposal.json",
      "docs/portfolio/tail/data/review_queue.json",
      "docs/portfolio/tail/data/reviews/{T}_{Q}_review.json",
@@ -9364,6 +9436,7 @@
      "docs/portfolio/tail/data/ctrl/{T}/latest.json",
      "docs/portfolio/tail/data/ctrl/{T}/{Q}.json",
      "docs/portfolio/tail/data/kpi/{T}_layer2.json",
+     "docs/portfolio/tail/data/kpi/{T}_layer3.json",
      "docs/portfolio/tail/data/kpi_proposals/{T}_proposal.json",
      "docs/portfolio/tail/data/review_queue.json",
      "docs/portfolio/tail/data/reviews/{T}_{Q}_review.json",
@@ -9787,6 +9860,7 @@
      "docs/portfolio/tail/data/ctrl/{T}/latest.json",
      "docs/portfolio/tail/data/ctrl/{T}/{Q}.json",
      "docs/portfolio/tail/data/kpi/{T}_layer2.json",
+     "docs/portfolio/tail/data/kpi/{T}_layer3.json",
      "docs/portfolio/tail/data/kpi_proposals/{T}_proposal.json",
      "docs/portfolio/tail/data/prediction_history.json",
      "docs/portfolio/tail/data/review_queue.json",
@@ -10242,6 +10316,7 @@
      "docs/portfolio/tail/data/ctrl/{T}/latest.json",
      "docs/portfolio/tail/data/ctrl/{T}/{Q}.json",
      "docs/portfolio/tail/data/kpi/{T}_layer2.json",
+     "docs/portfolio/tail/data/kpi/{T}_layer3.json",
      "docs/portfolio/tail/data/kpi_proposals/{T}_proposal.json",
      "docs/portfolio/tail/data/review_queue.json",
      "docs/portfolio/tail/data/reviews/{T}_{Q}_review.json",
@@ -10419,6 +10494,7 @@
      "docs/portfolio/tail/data/ctrl/{T}/{Q}.json",
      "docs/portfolio/tail/data/journal.json",
      "docs/portfolio/tail/data/kpi/{T}_layer2.json",
+     "docs/portfolio/tail/data/kpi/{T}_layer3.json",
      "docs/portfolio/tail/data/kpi_proposals/{T}_proposal.json",
      "docs/portfolio/tail/data/positions/{T}_thesis.json",
      "docs/portfolio/tail/data/positions_index.json",
@@ -10951,7 +11027,7 @@
     "note": "残す（記録）: 作り直せない。AIの呼び出し・入力のそろい方の品質の印（作った時点の結果）。画面には出していない（[[UI-STORY-REDESIGN-1]]）"
    }
   ],
-  "written_key_count": 175,
+  "written_key_count": 176,
   "stale_keys": [
    {
     "key": "auto_fetchable",

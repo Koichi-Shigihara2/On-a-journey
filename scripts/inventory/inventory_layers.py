@@ -985,6 +985,11 @@ _COMMON.update(
         {"id": "going_concern_text", "name": "事業継続の疑義の検出式（開示の本文の語）",
          "patterns": [r"r[\"'][^\"']*substantial\\s?(?:\\s\+)?doubt"],
          "exclude": r"^(?:browser_checks|scripts/analysis)/"},
+        # 2026-12-18 [[STONKS-DEFICIT-REALITY-EPIC-1]] ③の続き: 10-Q の MD&A（Item 2〜Item 3）の切り出しは common/filing_text/extract.py の1か所
+        # （TAIL の text_kpi_extractor は保存から読む）。見出しの正規表現の2つの書き方（直書きと _fw()）を式にした
+        {"id": "mda_section_cut", "name": "10-Q の MD&A（Item 2）の切り出しの見出しの式",
+         "patterns": [r"item\\s\+2\[", r"_fw\(\"item\"\)\s*\+\s*r\"\\s\+\"\s*\+\s*_fw\(\"2\"\)"],
+         "exclude": r"^(?:browser_checks|scripts/analysis)/"},
         {"id": "atm_text", "name": "ATM（市場で随時売る増資枠）の検出式（開示の本文の語）",
          "patterns": [r"r[\"'][^\"']*at\[- \]the\[- \]market"],
          "exclude": r"^(?:browser_checks|scripts/analysis)/"},
@@ -1007,8 +1012,8 @@ _COMMON.update(
         "Discord（DISCORD_WEB_HOOK）": "System Health の通知（毎日の実行の結果）",
         "docs/common/event_marks/{T}.json": "提出の一覧から作る出来事の印（直近1年。event_marks.py、[[EVENT-RISK-UNMODELED-1]]）。週1の SEC_Data_Update と平日の TAIL の RSS Monitor が書き、"
                                             "TAIL の一覧・個別、VALUATION 個別の画面と Discord の通知が読む。参考表示で、判定・理論株価には入れない",
-        "common/filing_text/data/{T}/{Q}_{accession}.json.gz": "開示の本文の保存（10-K・10-Q の MD&A・リスク要因・内部統制〔10-Q の Item 4／10-K の Item 9A〕の節と法的手続きの抜粋、直近8本。DEF 14A の全文は直近1本。common/filing_text/store.py、[[STONKS-DEFICIT-REALITY-EPIC-1]] ③）。"
-                                                             "週1の SEC_Data_Update と TAIL の SEC Items・SEC Ctrl が足す。今の読み手は TAIL の3項目（抜粋）・TAIL の ctrl（内部統制の節）・common/risk_marks.py（リスクの印）・System Health の [T]。"
+        "common/filing_text/data/{T}/{Q}_{accession}.json.gz": "開示の本文の保存（10-K・10-Q の MD&A・リスク要因・内部統制〔10-Q の Item 4／10-K の Item 9A〕の節と法的手続きの抜粋、直近8本。DEF 14A の全文は直近1本。保有銘柄は 8-K の Item 2.02 の Exhibit 99.1〔決算の発表文〕も直近8本。common/filing_text/store.py、[[STONKS-DEFICIT-REALITY-EPIC-1]] ③）。"
+                                                             "週1の SEC_Data_Update と TAIL の SEC Items・SEC Ctrl が足す。今の読み手は TAIL の3項目（抜粋）・TAIL の ctrl（内部統制の節）・TAIL の text_kpi_extractor（10-Q の MD&A と決算の発表文）・common/risk_marks.py（リスクの印）・System Health の [T]。"
                                                              "これから作る読み手: [[EXPECTATIONS-INVESTING-EPIC-1]] ③（弱気シナリオ）・[[EVENT-RISK-UNMODELED-1]] の本文の印（DEF 14A）",
         "docs/common/risk_marks/{T}.json": "開示の本文から作るリスクの印（事業継続の疑義・内部統制の重要な欠陥・ATM。直近8四半期。common/risk_marks.py、[[STONKS-DEFICIT-REALITY-EPIC-1]] ④）。"
                                            "週1の SEC_Data_Update が本文の保存の直後に作り直す（取得は増えない）。今の読み手は System Health の [U]。"

@@ -319,6 +319,15 @@ STEP 0 の試算と同じ結果になった。
 - **risk_marks**: 77件・27銘柄で変わらない。変わったのは AVGO だけ（12-16 提出の 10-K 2026FY が新しく入り、直近8本の窓が1本ずれた。切れの直しとは無関係。保存の節は直す前から相互参照を飛ばしていた）
 - **TAIL の3項目**: 保有11銘柄で189ファイル中2つだけ変わった（AVGO の 10-K 2026FY の MD&A の抜粋 302→2,007字。切れの直しによる正しい変化）
 
+### 6-10. text_kpi_extractor を保存の読みに・決算の発表文（8-K Exhibit 99.1）を保存に（2026-12-18、ブランチ `filing-text-3`）
+
+- 保存に足したもの: 保有銘柄（`watch_tickers()["held"]` の11銘柄）の 8-K のうち Item 2.02 の Exhibit 99.1（決算の発表文）、直近8本。節は `press` の1つ（85本・gzip 0.8MB、取得は書類85本＋一覧ページ85本＋submissions 11回・約70秒、失敗0）。`store.get_or_fetch` の1か所が取る。EX-99.1 が無い 8-K は節を `missing` で残し取り直さない
+- `text_kpi_extractor` は `store.latest_text(ticker, cik, source, max_chars)` の読み1つ（10-Q の MD&A・8-K の Exhibit 99.1。切る長さは呼ぶ側が渡す。通常は 8000字・6000字、キーワードアンカーは全文）。取得・切り出しの写し6つ（`edgar_get`・`get_recent_filings`・`extract_mda_section`・`fetch_10q_mda(_full)`・`fetch_8k_exhibit99(_full)`）と `_report_date_to_quarter`・`requests`・`sec_get` の import を消した（268行消し・22行足し。`keyword_anchor` の補助は残した）。submissions は event_marks と同じ `common/sec_data/submissions.py`
+- 保存の書き手は SEC_Data_Update（保有銘柄の press を足す）と、TAIL の RSS Monitor（text_kpi_extractor が `get_or_fetch` で足す。ワークフローに `git add common/filing_text/data/` を足した）。SEC Items・SEC Ctrl と同じく、同じ書類は同じバイト列になるので rebase で衝突しない
+- 前後の比較（Grok は呼ばない。保有11銘柄の直近の `build_extract_prompt` に渡す本文）: **MD&A は11/11が一字も違わない**（12-17 の節の切れの直しは、この8000字の範囲には影響しなかった）。EX-99.1 は7/11が同じ、4銘柄（APP・CRWV・NVDA・ONDS）が違う。違う理由はすべて「旧は直近5本の 8-K の最初の EX-99.1 を決算かどうかを見ずに取っていた」こと（APP は 12-16 の買収の申し出、CRWV は 12-14 の資金調達の発表、NVDA は 11-23 の役員人事、ONDS は 12-09 の 8-K の画像のバイナリ）。新は直近の Item 2.02（決算の発表）の EX-99.1。APP は旧の取り方（提出一覧の表で EX-99.1 の「種類」の後ろの最初のリンク＝次の行の書類）だと提出全体の .txt を取っていたので、種類の行の中のリンクを取る形に直した
+- Grok は呼び直さない。次に新しい書類が出たとき（TAIL の pending）に、新しい本文で呼ばれるだけ。`layer3.json` の既存の値は変えていない
+- CHECK-INV-3: 10-Q の MD&A の切り出しの見出しの式（`mda_section_cut`、直書きと `_fw()` の2つの書き方）が当たるのは `common/filing_text/extract.py` の1か所だけ（旧 text_kpi_extractor は2か所に当たっていた）
+
 ## 7. 限界（①②の STEP 0 の時点）
 
 - ①の TANUKI への funda の効きは、`computed_runway_months` を差し替えて3銘柄（SOFI・COHR・AMZN）だけ確かめた。全銘柄の `chain`（TANUKI→HypeCore→TANUKI）の試算は、実装の後に scope を作るときに回す。

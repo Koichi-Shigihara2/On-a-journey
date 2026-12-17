@@ -165,7 +165,7 @@
     },
     {
      "file": "common/system_health.py",
-     "line": 1610,
+     "line": 1611,
      "func": "main",
      "how": "保存済みファイル",
      "via": "common/health_history.py::load_history",
@@ -173,7 +173,7 @@
     },
     {
      "file": "common/system_health.py",
-     "line": 1664,
+     "line": 1665,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "common/health_history.py::load_history",
@@ -252,22 +252,25 @@
     {
      "file": "common/filing_text/store.py",
      "func": "_save",
-     "line": 163
+     "line": 226
     }
    ],
    "writers_outside_layer": [],
    "launched_by": [
+    ".github/workflows/Beta_Config_Update.yml",
     ".github/workflows/SEC_Data_Update.yml",
+    ".github/workflows/TANUKI_TAIL_RSS_Monitor.yml",
     ".github/workflows/TANUKI_TAIL_SEC_Ctrl.yml",
-    ".github/workflows/TANUKI_TAIL_SEC_Items.yml"
+    ".github/workflows/TANUKI_TAIL_SEC_Items.yml",
+    ".github/workflows/TANUKI_VALUATION_Update.yml"
    ],
-   "files_tracked": 241,
-   "top_keys_sampled_files": 241,
+   "files_tracked": 325,
+   "top_keys_sampled_files": 325,
    "top_keys": [],
    "readers": [
     {
      "file": "common/filing_text/store.py",
-     "line": 69,
+     "line": 92,
      "func": "record_path",
      "how": "保存済みファイル",
      "via": "grep",
@@ -275,7 +278,7 @@
     },
     {
      "file": "common/filing_text/store.py",
-     "line": 83,
+     "line": 106,
      "func": "read_record",
      "how": "保存済みファイル",
      "via": "AST",
@@ -283,7 +286,7 @@
     },
     {
      "file": "common/filing_text/store.py",
-     "line": 92,
+     "line": 115,
      "func": "load",
      "how": "保存済みファイル",
      "via": "common/filing_text/store.py::read_record",
@@ -291,7 +294,7 @@
     },
     {
      "file": "common/filing_text/store.py",
-     "line": 137,
+     "line": 190,
      "func": "get_or_fetch",
      "how": "保存済みファイル",
      "via": "common/filing_text/store.py::read_record",
@@ -299,7 +302,7 @@
     },
     {
      "file": "common/filing_text/store.py",
-     "line": 169,
+     "line": 232,
      "func": "prune",
      "how": "保存済みファイル",
      "via": "common/filing_text/store.py::read_record",
@@ -307,7 +310,7 @@
     },
     {
      "file": "common/filing_text/store.py",
-     "line": 174,
+     "line": 237,
      "func": "prune",
      "how": "保存済みファイル",
      "via": "common/filing_text/store.py::record_path",
@@ -315,7 +318,7 @@
     },
     {
      "file": "common/filing_text/store.py",
-     "line": 184,
+     "line": 248,
      "func": "sync",
      "how": "保存済みファイル",
      "via": "common/filing_text/store.py::read_record",
@@ -323,7 +326,7 @@
     },
     {
      "file": "common/filing_text/store.py",
-     "line": 186,
+     "line": 250,
      "func": "sync",
      "how": "保存済みファイル",
      "via": "common/filing_text/store.py::read_record",
@@ -331,8 +334,16 @@
     },
     {
      "file": "common/filing_text/store.py",
-     "line": 190,
+     "line": 254,
      "func": "sync",
+     "how": "保存済みファイル",
+     "via": "common/filing_text/store.py::read_record",
+     "type": "Python"
+    },
+    {
+     "file": "common/filing_text/store.py",
+     "line": 273,
+     "func": "latest_text",
      "how": "保存済みファイル",
      "via": "common/filing_text/store.py::read_record",
      "type": "Python"
@@ -387,7 +398,7 @@
     },
     {
      "file": "common/system_health.py",
-     "line": 1339,
+     "line": 1340,
      "func": "_check_u",
      "how": "保存済みファイル",
      "via": "common/filing_text/store.py::read_record",
@@ -395,7 +406,7 @@
     },
     {
      "file": "common/system_health.py",
-     "line": 1559,
+     "line": 1560,
      "func": "main",
      "how": "保存済みファイル",
      "via": "common/filing_text/store.py::read_record",
@@ -403,7 +414,7 @@
     },
     {
      "file": "common/system_health.py",
-     "line": 1561,
+     "line": 1562,
      "func": "main",
      "how": "保存済みファイル",
      "via": "common/filing_text/store.py::read_record",
@@ -411,7 +422,7 @@
     },
     {
      "file": "common/system_health.py",
-     "line": 1664,
+     "line": 1665,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "common/filing_text/store.py::read_record",
@@ -525,6 +536,38 @@
      "file": "tests/test_filing_text.py",
      "line": 105,
      "func": "test_health_check_warns_when_latest_report_is_not_stored",
+     "how": "保存済みファイル",
+     "via": "common/filing_text/store.py::read_record",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_filing_text.py",
+     "line": 145,
+     "func": "test_press_release_without_ex99_is_stored_as_missing_and_not_refetched",
+     "how": "保存済みファイル",
+     "via": "common/filing_text/store.py::read_record",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_filing_text.py",
+     "line": 147,
+     "func": "test_press_release_without_ex99_is_stored_as_missing_and_not_refetched",
+     "how": "保存済みファイル",
+     "via": "common/filing_text/store.py::read_record",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_filing_text.py",
+     "line": 150,
+     "func": "test_press_release_without_ex99_is_stored_as_missing_and_not_refetched",
+     "how": "保存済みファイル",
+     "via": "common/filing_text/store.py::read_record",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_filing_text.py",
+     "line": 151,
+     "func": "test_press_release_without_ex99_is_stored_as_missing_and_not_refetched",
      "how": "保存済みファイル",
      "via": "common/filing_text/store.py::read_record",
      "type": "テスト"
@@ -650,6 +693,22 @@
      "how": "その場で計算",
      "via": "common/filing_text/store.py::load",
      "type": "テスト"
+    },
+    {
+     "file": "tests/test_filing_text.py",
+     "line": 147,
+     "func": "test_press_release_without_ex99_is_stored_as_missing_and_not_refetched",
+     "how": "その場で計算",
+     "via": "common/filing_text/store.py::load",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_filing_text.py",
+     "line": 151,
+     "func": "test_press_release_without_ex99_is_stored_as_missing_and_not_refetched",
+     "how": "その場で計算",
+     "via": "common/filing_text/store.py::load",
+     "type": "テスト"
     }
    ],
    "producers": [
@@ -673,7 +732,7 @@
    "reader_count_test": 4,
    "reader_count_compute": 0,
    "group": "2件以上",
-   "note": "開示の本文の保存（10-K・10-Q の MD&A・リスク要因・内部統制〔10-Q の Item 4／10-K の Item 9A〕の節と法的手続きの抜粋、直近8本。DEF 14A の全文は直近1本。common/filing_text/store.py、[[STONKS-DEFICIT-REALITY-EPIC-1]] ③）。週1の SEC_Data_Update と TAIL の SEC Items・SEC Ctrl が足す。今の読み手は TAIL の3項目（抜粋）・TAIL の ctrl（内部統制の節）・common/risk_marks.py（リスクの印）・System Health の [T]。これから作る読み手: [[EXPECTATIONS-INVESTING-EPIC-1]] ③（弱気シナリオ）・[[EVENT-RISK-UNMODELED-1]] の本文の印（DEF 14A）",
+   "note": "開示の本文の保存（10-K・10-Q の MD&A・リスク要因・内部統制〔10-Q の Item 4／10-K の Item 9A〕の節と法的手続きの抜粋、直近8本。DEF 14A の全文は直近1本。保有銘柄は 8-K の Item 2.02 の Exhibit 99.1〔決算の発表文〕も直近8本。common/filing_text/store.py、[[STONKS-DEFICIT-REALITY-EPIC-1]] ③）。週1の SEC_Data_Update と TAIL の SEC Items・SEC Ctrl が足す。今の読み手は TAIL の3項目（抜粋）・TAIL の ctrl（内部統制の節）・TAIL の text_kpi_extractor（10-Q の MD&A と決算の発表文）・common/risk_marks.py（リスクの印）・System Health の [T]。これから作る読み手: [[EXPECTATIONS-INVESTING-EPIC-1]] ③（弱気シナリオ）・[[EVENT-RISK-UNMODELED-1]] の本文の印（DEF 14A）",
    "decision": "残す（2026-11-27）"
   },
   {
@@ -830,7 +889,7 @@
     },
     {
      "file": "common/system_health.py",
-     "line": 1543,
+     "line": 1544,
      "func": "main",
      "how": "保存済みファイル",
      "via": "common/sec_data/registration_validator.py::_load_monitor_tickers",
@@ -838,7 +897,7 @@
     },
     {
      "file": "common/system_health.py",
-     "line": 1664,
+     "line": 1665,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "common/sec_data/registration_validator.py::_load_monitor_tickers",
@@ -2435,7 +2494,7 @@
     },
     {
      "file": "docs/value-monitor/tanuki_valuation/stock.html",
-     "line": 752,
+     "line": 781,
      "func": "",
      "how": "保存済みファイル",
      "via": "grep",
@@ -3697,7 +3756,7 @@
     },
     {
      "file": "common/system_health.py",
-     "line": 1335,
+     "line": 1336,
      "func": "_check_u",
      "how": "保存済みファイル",
      "via": "common/risk_marks.py::load",
@@ -3705,7 +3764,7 @@
     },
     {
      "file": "common/system_health.py",
-     "line": 1561,
+     "line": 1562,
      "func": "main",
      "how": "保存済みファイル",
      "via": "common/risk_marks.py::load",
@@ -3713,7 +3772,7 @@
     },
     {
      "file": "common/system_health.py",
-     "line": 1664,
+     "line": 1665,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "common/risk_marks.py::load",
@@ -3850,7 +3909,7 @@
     },
     {
      "file": "docs/value-monitor/tanuki_score/index.html",
-     "line": 243,
+     "line": 295,
      "func": "",
      "how": "保存済みファイル",
      "via": "grep",
@@ -4164,6 +4223,36 @@
    "duplicated": false
   },
   {
+   "id": "mda_section_cut",
+   "name": "10-Q の MD&A（Item 2）の切り出しの見出しの式",
+   "patterns": [
+    "item\\\\s\\+2\\[",
+    "_fw\\(\\\"item\\\"\\)\\s*\\+\\s*r\\\"\\\\s\\+\\\"\\s*\\+\\s*_fw\\(\\\"2\\\"\\)"
+   ],
+   "sites": [
+    {
+     "file": "common/filing_text/extract.py",
+     "line": 65,
+     "text": "re.compile(r\"(?i)\" + _fw(\"item\") + r\"\\s+\" + _fw(\"2\") + r\"[\\.\\s]\"),"
+    },
+    {
+     "file": "common/filing_text/extract.py",
+     "line": 69,
+     "text": "\"quarterly_next_res\": [re.compile(r\"(?i)\" + _fw(\"item\") + r\"\\s+\" + _fw(\"2\") + r\"[\\.\\s]\")],"
+    },
+    {
+     "file": "common/filing_text/extract.py",
+     "line": 96,
+     "text": "\"quarterly_item_re\":  re.compile(r\"(?i)\" + _fw(\"item\") + r\"\\s+\" + _fw(\"2\") + r\"[\\.\\s]\"),"
+    }
+   ],
+   "files": [
+    "common/filing_text/extract.py"
+   ],
+   "in_layer": true,
+   "duplicated": false
+  },
+  {
    "id": "atm_text",
    "name": "ATM（市場で随時売る増資枠）の検出式（開示の本文の語）",
    "patterns": [
@@ -4364,8 +4453,7 @@
    "lines": 313,
    "workflows": [],
    "code": [
-    "src/tail/sec_items_fetcher.py",
-    "src/tail/text_kpi_extractor.py"
+    "src/tail/sec_items_fetcher.py"
    ],
    "same_dir": [
     "common/filing_text/store.py"
@@ -4380,21 +4468,23 @@
    "dir": "common/filing_text",
    "file": "common/filing_text/store.py",
    "decision": "残す（2026-11-27）",
-   "lines": 191,
+   "lines": 280,
    "workflows": [],
    "code": [
     "common/risk_marks.py",
     "common/sec_data/fetcher.py",
     "common/system_health.py",
     "src/tail/sec_ctrl_fetcher.py",
-    "src/tail/sec_items_fetcher.py"
+    "src/tail/sec_items_fetcher.py",
+    "src/tail/text_kpi_extractor.py"
    ],
    "same_dir": [],
    "tests": [
     "tests/test_event_marks.py",
     "tests/test_filing_text.py",
     "tests/test_risk_marks.py",
-    "tests/test_tail_sec_ctrl_fetcher.py"
+    "tests/test_tail_sec_ctrl_fetcher.py",
+    "tests/test_text_kpi_extractor.py"
    ]
   },
   {
@@ -4816,7 +4906,7 @@
    "dir": "common",
    "file": "common/system_health.py",
    "decision": "残す（2026-11-27）",
-   "lines": 1664,
+   "lines": 1665,
    "workflows": [
     ".github/workflows/System_Health.yml"
    ],
