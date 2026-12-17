@@ -7,11 +7,11 @@
 - 投資判断: 読み手（その場で計算を含む、テストを除く）に`src/value/tanuki_valuation/`・`src/value/tanuki_score/`・`src/value/hypecore/`・`src/tail/`があれば「効く」
 - 残す／消す: 段階1の判断（2026-11-27、[[OUTPUT-INVENTORY-COMMON-LAYER-1]]）。common直下の出力8と、ファイルを書かない部品10を一覧にした。読み手0件の出力は無い。読み手のいないキー（誰も読まないキー54・部品のキー4）は、消さず『残す』とその理由を下に書いた（消すのは読み手が0と確かめてから。キーを書く側のテストが検証する値・根拠の記録・公開前の定義v2の入力なので、消すと後で作り直せない）
 
-**件数**: 出力 12（ファイル 11・人が見るもの 1）／読み手0件 0／テストだけ 0／1件 1／2件以上 10／規則の二重 0（検出式 0種のうち。common直下のファイルを含むもの 0）
+**件数**: 出力 13（ファイル 12・人が見るもの 1）／読み手0件 0／テストだけ 0／1件 1／2件以上 11／規則の二重 0（検出式 0種のうち。common直下のファイルを含むもの 0）
 
-**誰も読まないキー**: **38**（この段階のJSONのキーで今の書き手のコードにある 217 のうち。下の「誰も読まないキー」。今の書き手のコードに無いキー 0 は数えない）
+**誰も読まないキー**: **41**（この段階のJSONのキーで今の書き手のコードにある 224 のうち。下の「誰も読まないキー」。今の書き手のコードに無いキー 0 は数えない）
 
-**止める条件**（1割）: 書き手が外にもある・書き手のパスを決めきれない 0＋0件（0.0%）、読み方を決めきれない読み込み 5件＋ファイル名で当たった行 1件／解決できた読み込み 182件＋ファイル名で当たった行 26件（2.8%）→ 当たらない
+**止める条件**（1割）: 書き手が外にもある・書き手のパスを決めきれない 0＋0件（0.0%）、読み方を決めきれない読み込み 5件＋ファイル名で当たった行 1件／解決できた読み込み 183件＋ファイル名で当たった行 27件（2.8%）→ 当たらない
 
 読み手の照合（2026-10-21から）: ファイル名で当たった行は、その行のパスを組み立て（os.path.join・f文字列・Path の /・モジュールの定数・JS の + と定数・ワークフローの代入）までたどって解決し、出力のパスの型と全体で照合する。同じ名前の別のフォルダのファイルを読む行・ファイル名を比べるだけの行は読み手にしない。ワークフローの cp・rsync で写したファイルを読む行は、元の出力の読み手とする
 
@@ -24,13 +24,14 @@
 |---|---|---|---|---|---|---|---|---|
 | 1件 | `docs/common/stage_v2/{T}.json`<br>（103ファイル） | HypeCore の stage の定義v2の並行計算（stage_v2.py。公開前の並行運用。読み手は multiples の部品側の1件で、切り替えは STAGE-V2-ROLLOUT-1） | `stage_v2.py:build` | 1 | — | — | — | 残す（2026-11-27） |
 | 2件以上 | `common/_health_history.json`<br>（1ファイル） | System Health の日ごとの結果の記録（health_history.py） | `health_history.py:save_history` | 3・テスト3 | — | — | — | 残す（2026-11-27） |
-| 2件以上 | `common/filing_text/data/{T}/{Q}_{accession}.json.gz`<br>（240ファイル） | 開示の本文の保存（10-K・10-Q の MD&A とリスク要因の節・法的手続きの抜粋、直近8本。DEF 14A の全文は直近1本。common/filing_text/store.py、[[STONKS-DEFICIT-REALITY-EPIC-1]] ③）。週1の SEC_Data_Update と TAIL の SEC Items が足す。今の読み手は TAIL の3項目（抜粋）と System Health の [T]。これから作る読み手: 同 EPIC ④（リスクの印）・[[EXPECTATIONS-INVESTING-EPIC-1]] ③（弱気シナリオ）・[[EVENT-RISK-UNMODELED-1]] の本文の印（DEF 14A） | `filing_text/store.py:_save` | 4・テスト3 | portfolio/tail/detail.html（経由）<br>portfolio/tail/index.html（経由） | 効く: 保有銘柄の監視（TANUKI TAIL） | — | 残す（2026-11-27） |
+| 2件以上 | `common/filing_text/data/{T}/{Q}_{accession}.json.gz`<br>（240ファイル） | 開示の本文の保存（10-K・10-Q の MD&A とリスク要因の節・法的手続きの抜粋、直近8本。DEF 14A の全文は直近1本。common/filing_text/store.py、[[STONKS-DEFICIT-REALITY-EPIC-1]] ③）。週1の SEC_Data_Update と TAIL の SEC Items が足す。今の読み手は TAIL の3項目（抜粋）と System Health の [T]。これから作る読み手: 同 EPIC ④（リスクの印）・[[EXPECTATIONS-INVESTING-EPIC-1]] ③（弱気シナリオ）・[[EVENT-RISK-UNMODELED-1]] の本文の印（DEF 14A） | `filing_text/store.py:_save` | 5・テスト4 | portfolio/tail/detail.html（経由）<br>portfolio/tail/index.html（経由） | 効く: 保有銘柄の監視（TANUKI TAIL） | — | 残す（2026-11-27） |
 | 2件以上 | `config/monitor_tickers.yaml`<br>（1ファイル） | 監視銘柄の一覧（人の入力。register_ticker.py の登録で足す）。市場データの取得・SEC・EPS ANALYZER・System Health が読む | `registration/register_ticker.py:step7_monitor_register` | 5・テスト6 | value-monitor/adjusted_eps_analyzer/index.html（経由）<br>value-monitor/adjusted_eps_analyzer/stock.html（経由）<br>value-monitor/adjusted_eps_analyzer/tickers.html（経由）<br>value-monitor/stonks-silo/index.html（経由）<br>value-monitor/tanuki_score/index.html（経由） | — | — | 残す（2026-11-27） |
 | 2件以上 | `config/sector_master.json`<br>（1ファイル） | 業種のマスター（銘柄ごとの業種・区分と、業種の名前の規則の写し）。書き手は sector_master.py（yfinance の sector・industry を主、SEC の SIC を控え）。読み手は tickers の区分を使う各所（TANUKI・EPS ANALYZER・STONKS SILO・定義v2・収益の段階・System Health）。rules の写しは人が読む控えで、正は sector_master.py の定数 | `sector_master.py:write` | 18・テスト6 | portfolio/index.html（経由）<br>portfolio/tail/detail.html（経由）<br>portfolio/tail/index.html（経由）<br>value-monitor/adjusted_eps_analyzer/index.html（経由）<br>value-monitor/adjusted_eps_analyzer/stock.html（経由）<br>value-monitor/adjusted_eps_analyzer/tickers.html（経由）<br>value-monitor/hypecore/detail.html（経由）<br>value-monitor/stonks-silo/index.html（経由）<br>value-monitor/tanuki_score/index.html（経由）<br>value-monitor/tanuki_valuation/index.html（経由）<br>value-monitor/tanuki_valuation/stock.html（経由） | 効く: 理論株価・判定（TANUKI VALUATION） | AS-IS-059 | 残す（2026-11-27） |
 | 2件以上 | `config/split_price_ledger.json`<br>（1ファイル） | 株価の系列の分割の調整と split_history.yaml の比の食い違い（HON型）の台帳。multiples.py が書き、その分割の日より前の月の倍率を判定不能にする | `multiples.py:build`<br>`multiples.py:build` | 3・テスト1 | value-monitor/universe_screen/index.html（経由） | — | — | 残す（2026-11-27） |
 | 2件以上 | `docs/common/event_marks/{T}.json`<br>（103ファイル） | 提出の一覧から作る出来事の印（直近1年。event_marks.py、[[EVENT-RISK-UNMODELED-1]]）。週1の SEC_Data_Update と平日の TAIL の RSS Monitor が書き、TAIL の一覧・個別、VALUATION 個別の画面と Discord の通知が読む。参考表示で、判定・理論株価には入れない | `event_marks.py:save` | 6・テスト1 | portfolio/tail/detail.html（直接）<br>portfolio/tail/index.html（直接）<br>value-monitor/tanuki_valuation/stock.html（直接） | 効く: 保有銘柄の監視（TANUKI TAIL） | — | 残す（2026-11-27） |
 | 2件以上 | `docs/common/multiples/{T}.json`<br>（103ファイル） | 倍率の履歴（月末ごと、2021-01〜）。PER・EV/売上・EV/粗利・5年平均の利益の倍率・P/TBV を根拠つきで持つ（multiples.py）。株数は shares_base.py のとおり。TANUKI の分母・時価総額・STONKS SILO・HypeCore・定義v2が読む | `multiples.py:build` | 7・テスト2 | index.html（経由）<br>portfolio/index.html（経由）<br>value-monitor/hypecore/detail.html（経由）<br>value-monitor/hypecore/index.html（経由）<br>value-monitor/stonks-silo/index.html（経由）<br>value-monitor/tanuki_score/index.html（経由）<br>value-monitor/tanuki_valuation/stock.html（経由）<br>value-monitor/universe_screen/index.html（経由） | 効く: 理論株価・判定（TANUKI VALUATION）・HypeCore（TANUKI のtiming・判定の入力） | — | 残す（2026-11-27） |
 | 2件以上 | `docs/common/profitability.json`<br>（1ファイル） | 収益の段階（黒字・黒字化目前・赤字）・黒字化の見込み・構造的赤字・赤字の質の点数（TTM の営業利益から。profitability.py）。定義v2・STONKS SILO・画面が読む。回帰の傾き・点・R² 等は根拠の記録 | `profitability.py:write` | 9・テスト6 | portfolio/index.html（経由）<br>portfolio/tail/detail.html（経由）<br>portfolio/tail/index.html（経由）<br>value-monitor/adjusted_eps_analyzer/index.html（経由）<br>value-monitor/adjusted_eps_analyzer/stock.html（経由）<br>value-monitor/hypecore/detail.html（経由）<br>value-monitor/stonks-silo/index.html（経由）<br>value-monitor/tanuki_score/index.html（経由）<br>value-monitor/tanuki_valuation/index.html（経由）<br>value-monitor/tanuki_valuation/stock.html（経由） | 効く: 理論株価・判定（TANUKI VALUATION） | — | 残す（2026-11-27） |
+| 2件以上 | `docs/common/risk_marks/{T}.json`<br>（27ファイル） | 開示の本文から作るリスクの印（事業継続の疑義・内部統制の重要な欠陥・ATM。直近8四半期。common/risk_marks.py、[[STONKS-DEFICIT-REALITY-EPIC-1]] ④）。週1の SEC_Data_Update が本文の保存の直後に作り直す（取得は増えない）。今の読み手は System Health の [U]。これから作る読み手: STONKS・TAIL の画面（UI 共通化の側。読み方は docs/architecture/RISK_MARKS_UI_MEMO.md）。参考表示で、判定・理論株価・funda・stage には入れない | `risk_marks.py:update_ticker` | 2・テスト3 | — | — | — | 残す（2026-11-27） |
 | 2件以上 | `docs/common/sector_class.json`<br>（1ファイル） | 景気循環株・金融・区分なしの区分（銘柄→区分）。sector_master.py が config/sector_master.json から公開用に書き、TANUKI SCORE の画面が読む | `sector_master.py:write_public` | 2・テスト1 | value-monitor/tanuki_score/index.html（直接） | — | — | 残す（2026-11-27） |
 | 2件以上 | `docs/market-monitor/macro-pulse/data/05_signal_steps.json`<br>（1ファイル） | MACRO PULSE のシグナルの段の表（step_rules.py の定数の公開用の写し）。画面が読む | `step_rules.py:write_signal_steps_json` | 3・テスト2 | market-monitor/macro-pulse/index.html（直接） | — | — | 残す（2026-11-27） |
 
@@ -51,22 +52,24 @@
 - 起動元: .github/workflows/System_Health.yml
 - 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `_comment`(1)・`days`(3)・`last_run`(1)・`overall`(2)・`problems`(2)
 - Python・保存済みファイル: `common/health_history.py` 行 27・37
-- Python・保存済みファイル: `common/system_health.py` 行 1568・1621（経由 `common/health_history.py::load_history`）
+- Python・保存済みファイル: `common/system_health.py` 行 1610・1664（経由 `common/health_history.py::load_history`）
 - ワークフロー・保存済みファイル: `.github/workflows/System_Health.yml` 行 12
 - テスト・保存済みファイル: `tests/test_health_history.py` 行 142（経由 `common/health_history.py::load_history`）
 - テスト・保存済みファイル: `tests/test_sec_freshness.py` 行 505（経由 `common/health_history.py::load_history`）
-- テスト・保存済みファイル: `tests/test_system_health_workflow_monitor.py` 行 304・312・444・457（経由 `common/health_history.py::load_history`）
+- テスト・保存済みファイル: `tests/test_system_health_workflow_monitor.py` 行 306・314・446・459（経由 `common/health_history.py::load_history`）
 
 ### `common/filing_text/data/{T}/{Q}_{accession}.json.gz`（2件以上）
 - 起動元: .github/workflows/SEC_Data_Update.yml・.github/workflows/TANUKI_TAIL_SEC_Items.yml
-- Python・保存済みファイル: `common/filing_text/store.py` 行 70・84・93・136・168・173・183・185・189（経由 `common/filing_text/store.py::read_record`、`common/filing_text/store.py::record_path`）
-- Python・保存済みファイル: `common/sec_data/fetcher.py` 行 448（経由 `common/filing_text/store.py::read_record`）
-- Python・保存済みファイル: `common/system_health.py` 行 1290・1521・1621（経由 `common/filing_text/store.py::read_record`）
+- Python・保存済みファイル: `common/filing_text/store.py` 行 69・83・92・135・167・172・182・184・188（経由 `common/filing_text/store.py::read_record`、`common/filing_text/store.py::record_path`）
+- Python・保存済みファイル: `common/risk_marks.py` 行 154・191・201（経由 `common/filing_text/store.py::read_record`）
+- Python・保存済みファイル: `common/sec_data/fetcher.py` 行 448・453（経由 `common/filing_text/store.py::read_record`）
+- Python・保存済みファイル: `common/system_health.py` 行 1290・1339・1559・1561・1664（経由 `common/filing_text/store.py::read_record`）
 - Python・保存済みファイル: `src/tail/sec_items_fetcher.py` 行 190（経由 `common/filing_text/store.py::read_record`）
 - テスト・その場で計算: `tests/test_filing_text.py` 行 67・70・79（経由 `common/filing_text/store.py::load`）
 - テスト・保存済みファイル: `tests/test_filing_text.py` 行 64・65・67・70・76・78・79・87・88・95・100・105（経由 `common/filing_text/store.py::read_record`）
+- テスト・保存済みファイル: `tests/test_risk_marks.py` 行 74・80・82・89・90・91・95（経由 `common/filing_text/store.py::read_record`）
 - テスト・保存済みファイル: `tests/test_sec_freshness.py` 行 505（経由 `common/filing_text/store.py::read_record`）
-- テスト・保存済みファイル: `tests/test_system_health_workflow_monitor.py` 行 304・312・444・457（経由 `common/filing_text/store.py::read_record`）
+- テスト・保存済みファイル: `tests/test_system_health_workflow_monitor.py` 行 306・314・446・459（経由 `common/filing_text/store.py::read_record`）
 - 画面（経由（src/tail/sec_items_fetcher.py → docs/portfolio/tail/data/{item_key}/{T}/latest.json））: `docs/portfolio/tail/detail.html`
 - 画面（経由（src/tail/sec_items_fetcher.py → docs/portfolio/tail/data/{item_key}/{T}/index.json））: `docs/portfolio/tail/index.html`
 
@@ -75,14 +78,14 @@
 - Python・保存済みファイル: `common/market_data/fetcher.py` 行 51・1324・1612・1625・1637・1692・1699・1704・1717（経由 `common/market_data/fetcher.py::get_monitor_tickers`）
 - Python・保存済みファイル: `common/registration/register_ticker.py` 行 101
 - Python・保存済みファイル: `common/sec_data/registration_validator.py` 行 53・73・449・653・667・669（経由 `common/sec_data/registration_validator.py::_load_monitor_tickers`）
-- Python・保存済みファイル: `common/system_health.py` 行 798・1505・1621（経由 `common/sec_data/registration_validator.py::_load_monitor_tickers`）
+- Python・保存済みファイル: `common/system_health.py` 行 798・1543・1664（経由 `common/sec_data/registration_validator.py::_load_monitor_tickers`）
 - Python・保存済みファイル: `src/value/adjusted_eps_analyzer/pipeline.py` 行 989・1100（経由 `src/value/adjusted_eps_analyzer/pipeline.py::run`）
 - テスト・保存済みファイル: `tests/test_eps_run_status.py` 行 95・115・125・133・151・160・174（経由 `src/value/adjusted_eps_analyzer/pipeline.py::run`）
 - テスト・保存済みファイル: `tests/test_market_data_fetcher.py` 行 245・267・280・290・319・335・350・361・371・393・401・422 ほか17（経由 `common/market_data/fetcher.py::get_monitor_tickers`）
 - テスト・保存済みファイル: `tests/test_market_data_refresh.py` 行 249（経由 `common/market_data/fetcher.py::get_monitor_tickers`）
 - テスト・保存済みファイル: `tests/test_sec_freshness.py` 行 505（経由 `common/sec_data/registration_validator.py::_load_monitor_tickers`）
 - テスト・保存済みファイル: `tests/test_system_health_ticker_audit.py` 行 71・80・88・96・106・114・120・133・141・154・165・174 ほか6（経由 `common/sec_data/registration_validator.py::_load_monitor_tickers`）
-- テスト・保存済みファイル: `tests/test_system_health_workflow_monitor.py` 行 304・312・444・457（経由 `common/sec_data/registration_validator.py::_load_monitor_tickers`）
+- テスト・保存済みファイル: `tests/test_system_health_workflow_monitor.py` 行 306・314・446・459（経由 `common/sec_data/registration_validator.py::_load_monitor_tickers`）
 - 画面（経由（src/value/adjusted_eps_analyzer/pipeline.py → docs/value-monitor/adjusted_eps_analyzer/data/summary.json））: `docs/value-monitor/adjusted_eps_analyzer/index.html`
 - 画面（経由（src/value/adjusted_eps_analyzer/pipeline.py → docs/value-monitor/adjusted_eps_analyzer/data/summary.json））: `docs/value-monitor/adjusted_eps_analyzer/stock.html`
 - 画面（経由（src/value/adjusted_eps_analyzer/pipeline.py → docs/value-monitor/adjusted_eps_analyzer/data/summary.json））: `docs/value-monitor/adjusted_eps_analyzer/tickers.html`
@@ -140,7 +143,7 @@
 ### `docs/common/event_marks/{T}.json`（2件以上）
 - 起動元: .github/workflows/SEC_Data_Update.yml・.github/workflows/TANUKI_TAIL_RSS_Monitor.yml
 - 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `events`(6)・`ticker`(6)・`updated_at`(2)
-- Python・保存済みファイル: `common/event_marks.py` 行 96・102・116（経由 `common/event_marks.py::load`）
+- Python・保存済みファイル: `common/event_marks.py` 行 91・97・111（経由 `common/event_marks.py::load`）
 - Python・保存済みファイル: `common/sec_data/fetcher.py` 行 354・433（経由 `common/event_marks.py::load`）
 - Python・保存済みファイル: `src/tail/edgar_rss_monitor.py` 行 598・681（経由 `common/event_marks.py::load`）
 - JS・HTML・保存済みファイル: `docs/portfolio/tail/detail.html` 行 353
@@ -197,6 +200,15 @@
 - 画面（経由（src/value/stonks_silo/pipeline.py → docs/value-monitor/stonks-silo/data/results.json））: `docs/value-monitor/tanuki_score/index.html`
 - 画面（経由（src/value/tanuki_valuation/pipeline.py → docs/value-monitor/tanuki_valuation/data/tickers.json））: `docs/value-monitor/tanuki_valuation/index.html`
 - 画面（経由（src/value/stonks_silo/pipeline.py → docs/value-monitor/stonks-silo/data/results.json））: `docs/value-monitor/tanuki_valuation/stock.html`
+
+### `docs/common/risk_marks/{T}.json`（2件以上）
+- 起動元: .github/workflows/SEC_Data_Update.yml
+- 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `latest`(3)・`latest_filing_date`(1)・`latest_period`(3)・`marks`(2)・`periods_read`(2)・`rule_version`(2)・`ticker`(4)
+- Python・保存済みファイル: `common/risk_marks.py` 行 177・183
+- Python・保存済みファイル: `common/system_health.py` 行 1335・1561・1664（経由 `common/risk_marks.py::load`）
+- テスト・保存済みファイル: `tests/test_risk_marks.py` 行 78・82・89・91・95（経由 `common/risk_marks.py::load`、`common/risk_marks.py::path_for`）
+- テスト・保存済みファイル: `tests/test_sec_freshness.py` 行 505（経由 `common/risk_marks.py::load`）
+- テスト・保存済みファイル: `tests/test_system_health_workflow_monitor.py` 行 306・314・446・459（経由 `common/risk_marks.py::load`）
 
 ### `docs/common/sector_class.json`（2件以上）
 - 起動元: .github/workflows/Market_Data_Weekly_Update.yml・.github/workflows/SEC_Data_Update.yml
@@ -360,6 +372,7 @@
 この段階の出力のJSON（全ファイル、入れ子8段まで）のキーのうち、テストを除くコード（.py・.js・.html。書き手のファイルを含む）に読みの形（`.key`・`['key']`〈代入でない〉・`.get('key')`）で出てこないもの。銘柄名・日付など小文字を含まないキーは除く。Pythonで`for k in d`・`d.items()`のように回して読むものは拾えないので、消す前にキーの名前でgrepする
 
 - `_comment`（`common/_health_history.json`）: 残す（記録）: System Health の日ごとの結果の記録（health_history.py）。過去の日の結果は作り直せない
+- `atm`（`docs/common/risk_marks/{T}.json`）: これから作る: STONKS・TAIL の画面のリスクの印の表示（UI 共通化の側。読み方は docs/architecture/RISK_MARKS_UI_MEMO.md）。今は System Health の [U] が latest の状態を全体で読む
 - `basis_ends`（`docs/common/profitability.json`）: 残す（監査用）: 黒字化の予測の根拠（回帰の傾き・点・R²・基準の四半期）。予測年が動いた理由を、人（Claude Code）が profitability.json の根拠で確かめる（SOUN の 2026→2030 など）。画面は段階と年数だけ読む
 - `breakeven_method`（`docs/common/profitability.json`）: 残す（監査用）: 黒字化の予測の根拠（回帰の傾き・点・R²・基準の四半期）。予測年が動いた理由を、人（Claude Code）が profitability.json の根拠で確かめる（SOUN の 2026→2030 など）。画面は段階と年数だけ読む
 - `breakeven_min_r2`（`docs/common/profitability.json`）: 残す（監査用）: 黒字化の予測の根拠（回帰の傾き・点・R²・基準の四半期）。予測年が動いた理由を、人（Claude Code）が profitability.json の根拠で確かめる（SOUN の 2026→2030 など）。画面は段階と年数だけ読む
@@ -377,11 +390,13 @@
 - `forward_pe_snapshot_date`（`docs/common/multiples/{T}.json`）: 残す（記録）: 作り直せない。その月末に取った先行PERの値と日付（Yahooは過去の値を返さない）
 - `g_f`（`docs/common/stage_v2/{T}.json`）: これから作る: [[STAGE-V2-ROLLOUT-1]]（定義v2の並行計算の根拠。切り替えで読み手を作る）
 - `g_m`（`docs/common/stage_v2/{T}.json`）: これから作る: [[STAGE-V2-ROLLOUT-1]]（定義v2の並行計算の根拠。切り替えで読み手を作る）
+- `going_concern`（`docs/common/risk_marks/{T}.json`）: これから作る: STONKS・TAIL の画面のリスクの印の表示（UI 共通化の側。読み方は docs/architecture/RISK_MARKS_UI_MEMO.md）。今は System Health の [U] が latest の状態を全体で読む
 - `impairment`（`docs/common/profitability.json`）: 残す（監査用）: 黒字化の予測から除いた分の種類別の内訳（by_kind のキー名）。画面・report.txt は exclusions（文）を読む。除外の額が合わないとき、人（Claude Code）が種類別の額をこのファイルで確かめる
 - `l_industry`（`docs/common/stage_v2/{T}.json`）: これから作る: [[STAGE-V2-ROLLOUT-1]]（定義v2の並行計算の根拠。切り替えで読み手を作る）
 - `l_own`（`docs/common/stage_v2/{T}.json`）: これから作る: [[STAGE-V2-ROLLOUT-1]]（定義v2の並行計算の根拠。切り替えで読み手を作る）
 - `last_run`（`common/_health_history.json`）: 残す（記録）: System Health の日ごとの結果の記録（health_history.py）。過去の日の結果は作り直せない
 - `margins`（`docs/common/profitability.json`）: 残す（監査用）: 黒字化の予測の根拠（回帰の傾き・点・R²・基準の四半期）。予測年が動いた理由を、人（Claude Code）が profitability.json の根拠で確かめる（SOUN の 2026→2030 など）。画面は段階と年数だけ読む
+- `material_weakness`（`docs/common/risk_marks/{T}.json`）: これから作る: STONKS・TAIL の画面のリスクの印の表示（UI 共通化の側。読み方は docs/architecture/RISK_MARKS_UI_MEMO.md）。今は System Health の [U] が latest の状態を全体で読む
 - `multiple_type`（`docs/common/stage_v2/{T}.json`）: これから作る: [[STAGE-V2-ROLLOUT-1]]（定義v2の並行計算の根拠。切り替えで読み手を作る）
 - `near_horizon_quarters`（`docs/common/profitability.json`）: 残す（監査用）: 黒字化の予測の根拠（回帰の傾き・点・R²・基準の四半期）。予測年が動いた理由を、人（Claude Code）が profitability.json の根拠で確かめる（SOUN の 2026→2030 など）。画面は段階と年数だけ読む
 - `net_income_5y_years`（`docs/common/multiples/{T}.json`）: 残す（監査用）: 倍率の分母・株数の時点の根拠。倍率の履歴の点が疑わしいとき、人（Claude Code）が common/multiples の月末の行で確かめる

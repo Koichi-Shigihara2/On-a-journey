@@ -165,7 +165,7 @@
     },
     {
      "file": "common/system_health.py",
-     "line": 1568,
+     "line": 1610,
      "func": "main",
      "how": "保存済みファイル",
      "via": "common/health_history.py::load_history",
@@ -173,7 +173,7 @@
     },
     {
      "file": "common/system_health.py",
-     "line": 1621,
+     "line": 1664,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "common/health_history.py::load_history",
@@ -197,7 +197,7 @@
     },
     {
      "file": "tests/test_system_health_workflow_monitor.py",
-     "line": 304,
+     "line": 306,
      "func": "test_main_one_line_shows_j_and_k_in_full",
      "how": "保存済みファイル",
      "via": "common/health_history.py::load_history",
@@ -205,7 +205,7 @@
     },
     {
      "file": "tests/test_system_health_workflow_monitor.py",
-     "line": 312,
+     "line": 314,
      "func": "test_main_warning_only_j_exits_zero",
      "how": "保存済みファイル",
      "via": "common/health_history.py::load_history",
@@ -213,7 +213,7 @@
     },
     {
      "file": "tests/test_system_health_workflow_monitor.py",
-     "line": 444,
+     "line": 446,
      "func": "test_main_overall_severity_matches_discord_and_exit_code",
      "how": "保存済みファイル",
      "via": "common/health_history.py::load_history",
@@ -221,7 +221,7 @@
     },
     {
      "file": "tests/test_system_health_workflow_monitor.py",
-     "line": 457,
+     "line": 459,
      "func": "test_main_red_label_of_other_check_is_critical",
      "how": "保存済みファイル",
      "via": "common/health_history.py::load_history",
@@ -252,7 +252,7 @@
     {
      "file": "common/filing_text/store.py",
      "func": "_save",
-     "line": 162
+     "line": 161
     }
    ],
    "writers_outside_layer": [],
@@ -266,7 +266,7 @@
    "readers": [
     {
      "file": "common/filing_text/store.py",
-     "line": 70,
+     "line": 69,
      "func": "record_path",
      "how": "保存済みファイル",
      "via": "grep",
@@ -274,7 +274,7 @@
     },
     {
      "file": "common/filing_text/store.py",
-     "line": 84,
+     "line": 83,
      "func": "read_record",
      "how": "保存済みファイル",
      "via": "AST",
@@ -282,7 +282,7 @@
     },
     {
      "file": "common/filing_text/store.py",
-     "line": 93,
+     "line": 92,
      "func": "load",
      "how": "保存済みファイル",
      "via": "common/filing_text/store.py::read_record",
@@ -290,7 +290,7 @@
     },
     {
      "file": "common/filing_text/store.py",
-     "line": 136,
+     "line": 135,
      "func": "get_or_fetch",
      "how": "保存済みファイル",
      "via": "common/filing_text/store.py::read_record",
@@ -298,7 +298,7 @@
     },
     {
      "file": "common/filing_text/store.py",
-     "line": 168,
+     "line": 167,
      "func": "prune",
      "how": "保存済みファイル",
      "via": "common/filing_text/store.py::read_record",
@@ -306,7 +306,7 @@
     },
     {
      "file": "common/filing_text/store.py",
-     "line": 173,
+     "line": 172,
      "func": "prune",
      "how": "保存済みファイル",
      "via": "common/filing_text/store.py::record_path",
@@ -314,7 +314,7 @@
     },
     {
      "file": "common/filing_text/store.py",
-     "line": 183,
+     "line": 182,
      "func": "sync",
      "how": "保存済みファイル",
      "via": "common/filing_text/store.py::read_record",
@@ -322,7 +322,7 @@
     },
     {
      "file": "common/filing_text/store.py",
-     "line": 185,
+     "line": 184,
      "func": "sync",
      "how": "保存済みファイル",
      "via": "common/filing_text/store.py::read_record",
@@ -330,8 +330,32 @@
     },
     {
      "file": "common/filing_text/store.py",
-     "line": 189,
+     "line": 188,
      "func": "sync",
+     "how": "保存済みファイル",
+     "via": "common/filing_text/store.py::read_record",
+     "type": "Python"
+    },
+    {
+     "file": "common/risk_marks.py",
+     "line": 154,
+     "func": "build",
+     "how": "保存済みファイル",
+     "via": "common/filing_text/store.py::read_record",
+     "type": "Python"
+    },
+    {
+     "file": "common/risk_marks.py",
+     "line": 191,
+     "func": "update_ticker",
+     "how": "保存済みファイル",
+     "via": "common/filing_text/store.py::read_record",
+     "type": "Python"
+    },
+    {
+     "file": "common/risk_marks.py",
+     "line": 201,
+     "func": "update_all",
      "how": "保存済みファイル",
      "via": "common/filing_text/store.py::read_record",
      "type": "Python"
@@ -339,6 +363,14 @@
     {
      "file": "common/sec_data/fetcher.py",
      "line": 448,
+     "func": "SECFetcher._update_filing_text",
+     "how": "保存済みファイル",
+     "via": "common/filing_text/store.py::read_record",
+     "type": "Python"
+    },
+    {
+     "file": "common/sec_data/fetcher.py",
+     "line": 453,
      "func": "SECFetcher._update_filing_text",
      "how": "保存済みファイル",
      "via": "common/filing_text/store.py::read_record",
@@ -354,7 +386,15 @@
     },
     {
      "file": "common/system_health.py",
-     "line": 1521,
+     "line": 1339,
+     "func": "_check_u",
+     "how": "保存済みファイル",
+     "via": "common/filing_text/store.py::read_record",
+     "type": "Python"
+    },
+    {
+     "file": "common/system_health.py",
+     "line": 1559,
      "func": "main",
      "how": "保存済みファイル",
      "via": "common/filing_text/store.py::read_record",
@@ -362,7 +402,15 @@
     },
     {
      "file": "common/system_health.py",
-     "line": 1621,
+     "line": 1561,
+     "func": "main",
+     "how": "保存済みファイル",
+     "via": "common/filing_text/store.py::read_record",
+     "type": "Python"
+    },
+    {
+     "file": "common/system_health.py",
+     "line": 1664,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "common/filing_text/store.py::read_record",
@@ -473,6 +521,62 @@
      "type": "テスト"
     },
     {
+     "file": "tests/test_risk_marks.py",
+     "line": 74,
+     "func": "test_build_reads_only_stored_periodic_filings_and_writes_only_when_changed",
+     "how": "保存済みファイル",
+     "via": "common/filing_text/store.py::read_record",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_risk_marks.py",
+     "line": 80,
+     "func": "test_build_reads_only_stored_periodic_filings_and_writes_only_when_changed",
+     "how": "保存済みファイル",
+     "via": "common/filing_text/store.py::read_record",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_risk_marks.py",
+     "line": 82,
+     "func": "test_build_reads_only_stored_periodic_filings_and_writes_only_when_changed",
+     "how": "保存済みファイル",
+     "via": "common/filing_text/store.py::read_record",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_risk_marks.py",
+     "line": 89,
+     "func": "test_health_check_u_warns_for_missing_or_stale_marks",
+     "how": "保存済みファイル",
+     "via": "common/filing_text/store.py::read_record",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_risk_marks.py",
+     "line": 90,
+     "func": "test_health_check_u_warns_for_missing_or_stale_marks",
+     "how": "保存済みファイル",
+     "via": "common/filing_text/store.py::read_record",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_risk_marks.py",
+     "line": 91,
+     "func": "test_health_check_u_warns_for_missing_or_stale_marks",
+     "how": "保存済みファイル",
+     "via": "common/filing_text/store.py::read_record",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_risk_marks.py",
+     "line": 95,
+     "func": "test_health_check_u_warns_for_missing_or_stale_marks",
+     "how": "保存済みファイル",
+     "via": "common/filing_text/store.py::read_record",
+     "type": "テスト"
+    },
+    {
      "file": "tests/test_sec_freshness.py",
      "line": 505,
      "func": "test_main_exits_one_when_m_is_critical",
@@ -482,7 +586,7 @@
     },
     {
      "file": "tests/test_system_health_workflow_monitor.py",
-     "line": 304,
+     "line": 306,
      "func": "test_main_one_line_shows_j_and_k_in_full",
      "how": "保存済みファイル",
      "via": "common/filing_text/store.py::read_record",
@@ -490,7 +594,7 @@
     },
     {
      "file": "tests/test_system_health_workflow_monitor.py",
-     "line": 312,
+     "line": 314,
      "func": "test_main_warning_only_j_exits_zero",
      "how": "保存済みファイル",
      "via": "common/filing_text/store.py::read_record",
@@ -498,7 +602,7 @@
     },
     {
      "file": "tests/test_system_health_workflow_monitor.py",
-     "line": 444,
+     "line": 446,
      "func": "test_main_overall_severity_matches_discord_and_exit_code",
      "how": "保存済みファイル",
      "via": "common/filing_text/store.py::read_record",
@@ -506,7 +610,7 @@
     },
     {
      "file": "tests/test_system_health_workflow_monitor.py",
-     "line": 457,
+     "line": 459,
      "func": "test_main_red_label_of_other_check_is_critical",
      "how": "保存済みファイル",
      "via": "common/filing_text/store.py::read_record",
@@ -556,8 +660,8 @@
    "decision_effect": [
     "保有銘柄の監視（TANUKI TAIL）"
    ],
-   "reader_count": 4,
-   "reader_count_test": 3,
+   "reader_count": 5,
+   "reader_count_test": 4,
    "reader_count_compute": 0,
    "group": "2件以上",
    "note": "開示の本文の保存（10-K・10-Q の MD&A とリスク要因の節・法的手続きの抜粋、直近8本。DEF 14A の全文は直近1本。common/filing_text/store.py、[[STONKS-DEFICIT-REALITY-EPIC-1]] ③）。週1の SEC_Data_Update と TAIL の SEC Items が足す。今の読み手は TAIL の3項目（抜粋）と System Health の [T]。これから作る読み手: 同 EPIC ④（リスクの印）・[[EXPECTATIONS-INVESTING-EPIC-1]] ③（弱気シナリオ）・[[EVENT-RISK-UNMODELED-1]] の本文の印（DEF 14A）",
@@ -717,7 +821,7 @@
     },
     {
      "file": "common/system_health.py",
-     "line": 1505,
+     "line": 1543,
      "func": "main",
      "how": "保存済みファイル",
      "via": "common/sec_data/registration_validator.py::_load_monitor_tickers",
@@ -725,7 +829,7 @@
     },
     {
      "file": "common/system_health.py",
-     "line": 1621,
+     "line": 1664,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "common/sec_data/registration_validator.py::_load_monitor_tickers",
@@ -1197,7 +1301,7 @@
     },
     {
      "file": "tests/test_system_health_workflow_monitor.py",
-     "line": 304,
+     "line": 306,
      "func": "test_main_one_line_shows_j_and_k_in_full",
      "how": "保存済みファイル",
      "via": "common/sec_data/registration_validator.py::_load_monitor_tickers",
@@ -1205,7 +1309,7 @@
     },
     {
      "file": "tests/test_system_health_workflow_monitor.py",
-     "line": 312,
+     "line": 314,
      "func": "test_main_warning_only_j_exits_zero",
      "how": "保存済みファイル",
      "via": "common/sec_data/registration_validator.py::_load_monitor_tickers",
@@ -1213,7 +1317,7 @@
     },
     {
      "file": "tests/test_system_health_workflow_monitor.py",
-     "line": 444,
+     "line": 446,
      "func": "test_main_overall_severity_matches_discord_and_exit_code",
      "how": "保存済みファイル",
      "via": "common/sec_data/registration_validator.py::_load_monitor_tickers",
@@ -1221,7 +1325,7 @@
     },
     {
      "file": "tests/test_system_health_workflow_monitor.py",
-     "line": 457,
+     "line": 459,
      "func": "test_main_red_label_of_other_check_is_critical",
      "how": "保存済みファイル",
      "via": "common/sec_data/registration_validator.py::_load_monitor_tickers",
@@ -2239,7 +2343,7 @@
     {
      "file": "common/event_marks.py",
      "func": "save",
-     "line": 143
+     "line": 138
     }
    ],
    "writers_outside_layer": [],
@@ -2266,7 +2370,7 @@
    "readers": [
     {
      "file": "common/event_marks.py",
-     "line": 96,
+     "line": 91,
      "func": "path_for",
      "how": "保存済みファイル",
      "via": "grep",
@@ -2274,7 +2378,7 @@
     },
     {
      "file": "common/event_marks.py",
-     "line": 102,
+     "line": 97,
      "func": "load",
      "how": "保存済みファイル",
      "via": "AST",
@@ -2282,7 +2386,7 @@
     },
     {
      "file": "common/event_marks.py",
-     "line": 116,
+     "line": 111,
      "func": "update_ticker",
      "how": "保存済みファイル",
      "via": "common/event_marks.py::load",
@@ -3520,6 +3624,186 @@
    "decision": "残す（2026-11-27）"
   },
   {
+   "path": "docs/common/risk_marks/{T}.json",
+   "kind": "ファイル",
+   "writers": [
+    {
+     "file": "common/risk_marks.py",
+     "func": "update_ticker",
+     "line": 196
+    }
+   ],
+   "writers_outside_layer": [],
+   "launched_by": [
+    ".github/workflows/SEC_Data_Update.yml"
+   ],
+   "files_tracked": 27,
+   "top_keys_sampled_files": 27,
+   "top_keys": [
+    {
+     "key": "latest",
+     "reader_files": 3
+    },
+    {
+     "key": "latest_filing_date",
+     "reader_files": 1
+    },
+    {
+     "key": "latest_period",
+     "reader_files": 3
+    },
+    {
+     "key": "marks",
+     "reader_files": 2
+    },
+    {
+     "key": "periods_read",
+     "reader_files": 2
+    },
+    {
+     "key": "rule_version",
+     "reader_files": 2
+    },
+    {
+     "key": "ticker",
+     "reader_files": 4
+    }
+   ],
+   "readers": [
+    {
+     "file": "common/risk_marks.py",
+     "line": 177,
+     "func": "path_for",
+     "how": "保存済みファイル",
+     "via": "grep",
+     "type": "Python"
+    },
+    {
+     "file": "common/risk_marks.py",
+     "line": 183,
+     "func": "load",
+     "how": "保存済みファイル",
+     "via": "AST",
+     "type": "Python"
+    },
+    {
+     "file": "common/system_health.py",
+     "line": 1335,
+     "func": "_check_u",
+     "how": "保存済みファイル",
+     "via": "common/risk_marks.py::load",
+     "type": "Python"
+    },
+    {
+     "file": "common/system_health.py",
+     "line": 1561,
+     "func": "main",
+     "how": "保存済みファイル",
+     "via": "common/risk_marks.py::load",
+     "type": "Python"
+    },
+    {
+     "file": "common/system_health.py",
+     "line": 1664,
+     "func": "<module>",
+     "how": "保存済みファイル",
+     "via": "common/risk_marks.py::load",
+     "type": "Python"
+    },
+    {
+     "file": "tests/test_risk_marks.py",
+     "line": 78,
+     "func": "test_build_reads_only_stored_periodic_filings_and_writes_only_when_changed",
+     "how": "保存済みファイル",
+     "via": "common/risk_marks.py::path_for",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_risk_marks.py",
+     "line": 82,
+     "func": "test_build_reads_only_stored_periodic_filings_and_writes_only_when_changed",
+     "how": "保存済みファイル",
+     "via": "common/risk_marks.py::load",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_risk_marks.py",
+     "line": 89,
+     "func": "test_health_check_u_warns_for_missing_or_stale_marks",
+     "how": "保存済みファイル",
+     "via": "common/risk_marks.py::load",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_risk_marks.py",
+     "line": 91,
+     "func": "test_health_check_u_warns_for_missing_or_stale_marks",
+     "how": "保存済みファイル",
+     "via": "common/risk_marks.py::load",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_risk_marks.py",
+     "line": 95,
+     "func": "test_health_check_u_warns_for_missing_or_stale_marks",
+     "how": "保存済みファイル",
+     "via": "common/risk_marks.py::load",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_sec_freshness.py",
+     "line": 505,
+     "func": "test_main_exits_one_when_m_is_critical",
+     "how": "保存済みファイル",
+     "via": "common/risk_marks.py::load",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_system_health_workflow_monitor.py",
+     "line": 306,
+     "func": "test_main_one_line_shows_j_and_k_in_full",
+     "how": "保存済みファイル",
+     "via": "common/risk_marks.py::load",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_system_health_workflow_monitor.py",
+     "line": 314,
+     "func": "test_main_warning_only_j_exits_zero",
+     "how": "保存済みファイル",
+     "via": "common/risk_marks.py::load",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_system_health_workflow_monitor.py",
+     "line": 446,
+     "func": "test_main_overall_severity_matches_discord_and_exit_code",
+     "how": "保存済みファイル",
+     "via": "common/risk_marks.py::load",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_system_health_workflow_monitor.py",
+     "line": 459,
+     "func": "test_main_red_label_of_other_check_is_critical",
+     "how": "保存済みファイル",
+     "via": "common/risk_marks.py::load",
+     "type": "テスト"
+    }
+   ],
+   "readers_compute": [],
+   "producers": [],
+   "screens": [],
+   "definitions": [],
+   "decision_effect": [],
+   "reader_count": 2,
+   "reader_count_test": 3,
+   "reader_count_compute": 0,
+   "group": "2件以上",
+   "note": "開示の本文から作るリスクの印（事業継続の疑義・内部統制の重要な欠陥・ATM。直近8四半期。common/risk_marks.py、[[STONKS-DEFICIT-REALITY-EPIC-1]] ④）。週1の SEC_Data_Update が本文の保存の直後に作り直す（取得は増えない）。今の読み手は System Health の [U]。これから作る読み手: STONKS・TAIL の画面（UI 共通化の側。読み方は docs/architecture/RISK_MARKS_UI_MEMO.md）。参考表示で、判定・理論株価・funda・stage には入れない",
+   "decision": "残す（2026-11-27）"
+  },
+  {
    "path": "docs/common/sector_class.json",
    "kind": "ファイル",
    "writers": [
@@ -3861,17 +4145,17 @@
    "dir": "common",
    "file": "common/event_marks.py",
    "decision": "残す（2026-11-27）",
-   "lines": 164,
+   "lines": 159,
    "workflows": [],
    "code": [
     "src/tail/edgar_rss_monitor.py"
    ],
    "same_dir": [
-    "common/filing_text/store.py",
     "common/sec_data/fetcher.py"
    ],
    "tests": [
-    "tests/test_event_marks.py"
+    "tests/test_event_marks.py",
+    "tests/test_risk_marks.py"
    ]
   },
   {
@@ -3991,16 +4275,18 @@
    "dir": "common/filing_text",
    "file": "common/filing_text/store.py",
    "decision": "残す（2026-11-27）",
-   "lines": 190,
+   "lines": 189,
    "workflows": [],
    "code": [
+    "common/risk_marks.py",
     "common/sec_data/fetcher.py",
     "common/system_health.py",
     "src/tail/sec_items_fetcher.py"
    ],
    "same_dir": [],
    "tests": [
-    "tests/test_filing_text.py"
+    "tests/test_filing_text.py",
+    "tests/test_risk_marks.py"
    ]
   },
   {
@@ -4066,6 +4352,7 @@
     "common/macro_data/fetcher.py",
     "common/market_data/calendar_universe.py",
     "common/market_data/fetcher.py",
+    "common/risk_marks.py",
     "common/step_rules.py"
    ],
    "tests": [
@@ -4264,6 +4551,21 @@
    ]
   },
   {
+   "dir": "common",
+   "file": "common/risk_marks.py",
+   "decision": "残す（2026-11-27）",
+   "lines": 207,
+   "workflows": [],
+   "code": [],
+   "same_dir": [
+    "common/sec_data/fetcher.py",
+    "common/system_health.py"
+   ],
+   "tests": [
+    "tests/test_risk_marks.py"
+   ]
+  },
+  {
    "dir": "common/screening",
    "file": "common/screening/dcf_validity_checker.py",
    "decision": "残す（2026-11-27）",
@@ -4404,7 +4706,7 @@
    "dir": "common",
    "file": "common/system_health.py",
    "decision": "残す（2026-11-27）",
-   "lines": 1621,
+   "lines": 1664,
    "workflows": [
     ".github/workflows/System_Health.yml"
    ],
@@ -4422,6 +4724,7 @@
     "tests/test_market_pulse_latest.py",
     "tests/test_market_pulse_postmortem.py",
     "tests/test_notify.py",
+    "tests/test_risk_marks.py",
     "tests/test_sec_freshness.py",
     "tests/test_sec_update_ticker_failure.py",
     "tests/test_system_health_daily_validation.py",
@@ -4520,10 +4823,10 @@
  ],
  "deleted": [],
  "stop_condition": {
-  "outputs": 12,
+  "outputs": 13,
   "outputs_with_writer_outside_layer": [],
   "unresolved_write_sites": [],
-  "python_read_sites_into_layer_resolved": 182,
+  "python_read_sites_into_layer_resolved": 183,
   "python_read_sites_unresolved_in_files_mentioning_sec_data": [
    {
     "file": "common/method_change.py",
@@ -4556,7 +4859,7 @@
     "path": "<?>"
    }
   ],
-  "name_hit_sites_resolved": 26,
+  "name_hit_sites_resolved": 27,
   "name_hit_sites_undetermined": [
    {
     "file": "src/value/tanuki_valuation/maturity_config.py",
@@ -5428,6 +5731,13 @@
     "note": "残す（記録）: System Health の日ごとの結果の記録（health_history.py）。過去の日の結果は作り直せない"
    },
    {
+    "key": "atm",
+    "sources": [
+     "docs/common/risk_marks/{T}.json"
+    ],
+    "note": "これから作る: STONKS・TAIL の画面のリスクの印の表示（UI 共通化の側。読み方は docs/architecture/RISK_MARKS_UI_MEMO.md）。今は System Health の [U] が latest の状態を全体で読む"
+   },
+   {
     "key": "basis_ends",
     "sources": [
      "docs/common/profitability.json"
@@ -5547,6 +5857,13 @@
     "note": "これから作る: [[STAGE-V2-ROLLOUT-1]]（定義v2の並行計算の根拠。切り替えで読み手を作る）"
    },
    {
+    "key": "going_concern",
+    "sources": [
+     "docs/common/risk_marks/{T}.json"
+    ],
+    "note": "これから作る: STONKS・TAIL の画面のリスクの印の表示（UI 共通化の側。読み方は docs/architecture/RISK_MARKS_UI_MEMO.md）。今は System Health の [U] が latest の状態を全体で読む"
+   },
+   {
     "key": "impairment",
     "sources": [
      "docs/common/profitability.json"
@@ -5580,6 +5897,13 @@
      "docs/common/profitability.json"
     ],
     "note": "残す（監査用）: 黒字化の予測の根拠（回帰の傾き・点・R²・基準の四半期）。予測年が動いた理由を、人（Claude Code）が profitability.json の根拠で確かめる（SOUN の 2026→2030 など）。画面は段階と年数だけ読む"
+   },
+   {
+    "key": "material_weakness",
+    "sources": [
+     "docs/common/risk_marks/{T}.json"
+    ],
+    "note": "これから作る: STONKS・TAIL の画面のリスクの印の表示（UI 共通化の側。読み方は docs/architecture/RISK_MARKS_UI_MEMO.md）。今は System Health の [U] が latest の状態を全体で読む"
    },
    {
     "key": "multiple_type",
@@ -5687,7 +6011,7 @@
     "note": "残す（監査用）: 黒字化の予測の根拠（回帰の傾き・点・R²・基準の四半期）。予測年が動いた理由を、人（Claude Code）が profitability.json の根拠で確かめる（SOUN の 2026→2030 など）。画面は段階と年数だけ読む"
    }
   ],
-  "written_key_count": 217,
+  "written_key_count": 224,
   "stale_keys": []
  }
 }

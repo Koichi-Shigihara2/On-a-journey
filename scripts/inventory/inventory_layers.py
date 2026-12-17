@@ -997,6 +997,9 @@ _COMMON.update(
         "common/filing_text/data/{T}/{Q}_{accession}.json.gz": "開示の本文の保存（10-K・10-Q の MD&A とリスク要因の節・法的手続きの抜粋、直近8本。DEF 14A の全文は直近1本。common/filing_text/store.py、[[STONKS-DEFICIT-REALITY-EPIC-1]] ③）。"
                                                              "週1の SEC_Data_Update と TAIL の SEC Items が足す。今の読み手は TAIL の3項目（抜粋）と System Health の [T]。"
                                                              "これから作る読み手: 同 EPIC ④（リスクの印）・[[EXPECTATIONS-INVESTING-EPIC-1]] ③（弱気シナリオ）・[[EVENT-RISK-UNMODELED-1]] の本文の印（DEF 14A）",
+        "docs/common/risk_marks/{T}.json": "開示の本文から作るリスクの印（事業継続の疑義・内部統制の重要な欠陥・ATM。直近8四半期。common/risk_marks.py、[[STONKS-DEFICIT-REALITY-EPIC-1]] ④）。"
+                                           "週1の SEC_Data_Update が本文の保存の直後に作り直す（取得は増えない）。今の読み手は System Health の [U]。"
+                                           "これから作る読み手: STONKS・TAIL の画面（UI 共通化の側。読み方は docs/architecture/RISK_MARKS_UI_MEMO.md）。参考表示で、判定・理論株価・funda・stage には入れない",
         "common/_health_history.json": "System Health の日ごとの結果の記録（health_history.py）",
         "docs/market-monitor/macro-pulse/data/05_signal_steps.json": "MACRO PULSE のシグナルの段の表（step_rules.py の定数の公開用の写し）。画面が読む",
     },
@@ -1017,6 +1020,8 @@ _COMMON.update(
            for k in ("daily_close", "daily_date", "expected_factor", "observed_factor", "price_factor", "price_factor_reason", "recorded_price")},
         **{k: "残す（記録）: System Health の日ごとの結果の記録（health_history.py）。過去の日の結果は作り直せない"
            for k in ("_comment", "last_run", "problems")},
+        **{k: "これから作る: STONKS・TAIL の画面のリスクの印の表示（UI 共通化の側。読み方は docs/architecture/RISK_MARKS_UI_MEMO.md）。今は System Health の [U] が latest の状態を全体で読む"
+           for k in ("atm", "going_concern", "material_weakness")},
         "rules": "残す（監査用）: この JSON を作った規則の記録（回帰の方法・点の数・R²の下限・時点の基準・足し戻しの規則）。黒字化の予測の規則を変えた前後の比較のとき、人（Claude Code）が profitability.json で確かめる",
         "etf": "残す（写し）: 業種→ETF の写し。tests/test_sector_master.py が定数との一致を検査する（Market Pulse の sector_rotation.py は自分の SECTOR_MAP を持つ）",
     },

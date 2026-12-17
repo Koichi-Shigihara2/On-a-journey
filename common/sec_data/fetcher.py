@@ -448,6 +448,9 @@ class SECFetcher:
             stats = store.sync(ticker, cik, recent)
             if stats["fetched"] or stats["failed"] or stats["removed"]:
                 print(f"   [{ticker}] 開示の本文: 取得{stats['fetched']}・失敗{stats['failed']}・削除{stats['removed']}")
+            # 保存した本文だけからリスクの印を作り直す（取得は増えない。前と同じなら書かない。common/risk_marks.py）
+            from common import risk_marks
+            risk_marks.update_ticker(ticker)
         except Exception as e:  # noqa: BLE001
             print(f"   [{ticker}] [WARN] 開示の本文の保存に失敗: {type(e).__name__}: {e}")
 

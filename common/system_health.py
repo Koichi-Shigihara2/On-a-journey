@@ -1315,6 +1315,44 @@ def _check_t(data_dir: Optional[str] = None, sec_data_dir: Optional[str] = None,
     return result(f"✅ {detail}", True, detail)
 
 
+def _check_u(out_dir: Optional[str] = None, data_dir: Optional[str] = None, tickers: Optional[list] = None) -> dict:
+    """リスクの印（common/risk_marks.py、docs/common/risk_marks/）の本番の読み手（[[STONKS-DEFICIT-REALITY-EPIC-1]] ④）。
+    対象の銘柄ごとに、印のファイルが無い・最新の 10-K・10-Q の期が保存の本文より古い・規則の版が古いなら⚠️（🔴にはしない。
+    次の SEC_Data_Update で作り直す）。詳細に今ある印（疑義あり・欠陥あり・ATM）を並べる。"""
+    from common import risk_marks as rm
+    from common.filing_text import store
+
+    def result(label, ok, detail):
+        return {"label": label, "ok": ok, "detail": detail, "critical": False}
+
+    try:
+        tickers = tickers if tickers is not None else store.target_tickers()
+    except Exception as e:
+        detail = f"対象の銘柄を読めない（{type(e).__name__}）"
+        return result(f"⚠️  {detail}", False, detail)
+    problems, marked = [], []
+    for t in tickers:
+        saved = rm.load(t, out_dir)
+        if saved is None:
+            problems.append(f"{t} の印のファイルが無い")
+            continue
+        periodic = [r for r in (store.read_record(t, p, a, data_dir) for a, p in store.stored(t, data_dir).items())
+                    if r and r["form"] in store.PERIODIC_FORMS]
+        newest = max(periodic, key=lambda r: (r["report_date"], r["filing_date"]), default=None)
+        if newest and saved.get("latest_period") != newest["period"]:
+            problems.append(f"{t} の印は {saved.get('latest_period')} まで（保存の本文は {newest['period']}）")
+        if saved.get("rule_version") != rm.RULE_VERSION:
+            problems.append(f"{t} の印の規則の版が古い")
+        now = [k for k, v in (saved.get("latest") or {}).items() if v in ("doubt", "identified", "program")]
+        if now:
+            marked.append(f"{t}:{'・'.join(now)}")
+    if problems:
+        detail = " / ".join(problems)
+        return result(f"⚠️  {detail}", False, detail)
+    detail = f"{len(tickers)}銘柄 最新の印あり: {', '.join(marked) if marked else 'なし'}"
+    return result(f"✅ {detail}", True, detail)
+
+
 def build_one_line(run_date: str, results: dict, summary: str = "") -> str:
     """Discord の1行。summary は「⚠️ 3件（うち 🆕 1件、最長6日連続）」（common/health_history.py）。あれば状態の後ろに置く"""
     severity = _overall_severity(results)
@@ -1324,7 +1362,7 @@ def build_one_line(run_date: str, results: dict, summary: str = "") -> str:
         "A": "SEC", "B": "Score", "C": "Latest", "D": "Actions", "E": "Silo",
         "F": "Tail", "G": "Hype", "H": "Config", "I": "EPS", "J": "CronRuns",
         "K": "TickerAudit", "L": "MacroData", "M": "SecFresh", "N": "Headlines", "O": "Intraday",
-        "P": "ExtChange", "Q": "Fresh", "R": "DailyVal", "S": "Materials", "T": "FilingText",
+        "P": "ExtChange", "Q": "Fresh", "R": "DailyVal", "S": "Materials", "T": "FilingText", "U": "RiskMarks",
     }
     for key, label in labels.items():
         r = results.get(key, {})
@@ -1520,6 +1558,8 @@ def main() -> int:
     label_s, ok_s, det_s = s_["label"], s_["ok"], s_["detail"]
     t_ = _check_t()
     label_t, ok_t, det_t = t_["label"], t_["ok"], t_["detail"]
+    u_ = _check_u()
+    label_u, ok_u, det_u = u_["label"], u_["ok"], u_["detail"]
 
     results = {
         "A": {"ok": ok_a, "short": det_a.split("件")[0] + "件" if "件" in det_a else det_a[:10]},
@@ -1552,10 +1592,12 @@ def main() -> int:
         "S": {"ok": ok_s, "short": det_s},
         # T（開示の本文の保存、[[STONKS-DEFICIT-REALITY-EPIC-1]] ③）も切らない（どの銘柄かが通知から読めるように）
         "T": {"ok": ok_t, "short": det_t},
+        # U（リスクの印、[[STONKS-DEFICIT-REALITY-EPIC-1]] ④）も切らない（どの銘柄にどの印かが通知から読めるように）
+        "U": {"ok": ok_u, "short": det_u},
     }
     labels = {"A": label_a, "B": label_b, "C": label_c, "D": label_d, "E": label_e, "F": label_f, "G": label_g,
               "H": label_h, "I": label_i, "J": label_j, "K": label_k, "L": label_l, "M": label_m,
-              "N": label_n, "O": label_o, "P": label_p, "Q": label_q, "R": label_r, "S": label_s, "T": label_t}
+              "N": label_n, "O": label_o, "P": label_p, "Q": label_q, "R": label_r, "S": label_s, "T": label_t, "U": label_u}
     for key, r in results.items():
         r["severity"] = _item_severity(labels[key], r["ok"])
     # Jは自身の判定（⚪初回待ちを含む）の絵文字をそのまま使う
@@ -1596,6 +1638,7 @@ def main() -> int:
         print(f"[R] DailyValidation: {label_r}")
         print(f"[S] Materials:     {label_s}")
         print(f"[T] FilingText:    {label_t}")
+        print(f"[U] RiskMarks:     {label_u}")
         print(f"Overall: {_overall_text(severity, n_problem)}")
         if summary:
             print(f"継続: {summary}")

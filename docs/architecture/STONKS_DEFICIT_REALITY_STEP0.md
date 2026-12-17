@@ -300,6 +300,17 @@ STEP 0 の試算と同じ結果になった。
 - TAIL の書類の読み出しは 132回（44本×3）→ 保存にある間は0回
 - 残り: `sec_ctrl_fetcher`（Item 4／9A）と `text_kpi_extractor`（10-Q の MD&A）は自分で取っている（§6 の寄せ直しの対象は TAIL の3項目だけ）
 
+### 6-8. ④のデータの側の実装と試算（2026-12-17、ブランチ `filing-risk-marks-1`）
+
+- 規則は `common/risk_marks.py`（`common/filing_text/` の隣の1か所）。読むのは保存した 10-K・10-Q の MD&A とリスク要因だけ（取得は増えない。DEF 14A は読まない）。出力は `docs/common/risk_marks/{T}.json` だけ（27銘柄・約109KB）。書き手は週1の SEC_Data_Update（本文の保存の直後に作り直す。前と同じなら書かない）。判定・理論株価・funda・stage には入れない（`tests/test_risk_marks.py` が、読むファイルを書き手・fetcher・System Health だけに固定する）
+- 印は3つ: **事業継続の疑義**（`doubt`／`alleviated`／`unclear`。「could」「may」「if we」の仮定の文と、財務諸表の作成の前提の「going concern」は印にしない）、**内部統制の重要な欠陥**（`identified`／`remediated`。定義の文・仮定の文は印にしない）、**ATM**（`program`。枠か売却の文がある銘柄。**金額は作らない**＝(c) の Grok は使っていない。文は原文のまま `evidence`）。**人員削減・再編は作らない**（8-K の Item 2.05 は `event_marks` の領分）
+- 読み手: 本番は System Health の [U] RiskMarks（印のファイルが無い・最新の期が本文の保存より古い・規則の版が古い→⚠️。詳細に今の警告・注意の銘柄）。画面は UI 共通化の側（読み方は `RISK_MARKS_UI_MEMO.md`）。出力の一覧に「これから作る読み手」として書いた
+- 試算（27銘柄・各直近8本まで。印77件、14銘柄）: 内部統制の欠陥 identified 19・remediated 2（10銘柄）、ATM program 50（9銘柄）、疑義 doubt 2・alleviated 4（ONDS・RCAT の2銘柄。今の期に疑義ありの銘柄は0）
+  - 既知の出来事: **SOUN・CRWV の内部統制の欠陥**を拾った（保存済みの `ctrl/{T}/latest.json` の `effective=false` と一致。`ctrl` の保有11銘柄で `false` は SOUN・CRWV・NVDA の3つ、`true` の8銘柄は印なしで、11銘柄すべて一致）。**SOUN の ATM**（8期）・CRWV の ATM（2026Q3 の Equity Distribution Agreement）を拾った。ONDS の疑義は 2024FY・2025Q1 が「あり」、2025Q2 から「解消」（原文: `no longer exists`）
+  - **SOUN の人員削減（8-K 2026-11-05）は拾わない**（作らない）。`event_marks` が 2.05 として印にしている。`risk_marks` には 8-K の種類が無いので、**同じ出来事の二重の印は0**（ESTC・NET・S の 2.05 も同じ）
+  - 取りこぼしの例: ATM は「枠か売却の文」だけを見るので、MD&A が「ATM」と書かない銘柄は付かない（ASTS は 2026Q2 以降の本文に ATM の文が無く、今は付かない）。金額が要る使い方（時価総額比）は AI（Grok）を許可したあとの段（④-4）
+- 残り: ATM の金額（(c)）、画面（UI 共通化）、TAIL の SEC Items の回では印を作り直さない（日曜の SEC_Data_Update で追いつく）
+
 ## 7. 限界（①②の STEP 0 の時点）
 
 - ①の TANUKI への funda の効きは、`computed_runway_months` を差し替えて3銘柄（SOFI・COHR・AMZN）だけ確かめた。全銘柄の `chain`（TANUKI→HypeCore→TANUKI）の試算は、実装の後に scope を作るときに回す。
