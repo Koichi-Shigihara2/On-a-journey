@@ -24,7 +24,7 @@
 |---|---|---|---|---|---|---|---|---|
 | 1件 | `docs/common/stage_v2/{T}.json`<br>（103ファイル） | HypeCore の stage の定義v2の並行計算（stage_v2.py。公開前の並行運用。読み手は multiples の部品側の1件で、切り替えは STAGE-V2-ROLLOUT-1） | `stage_v2.py:build` | 1 | — | — | — | 残す（2026-11-27） |
 | 2件以上 | `common/_health_history.json`<br>（1ファイル） | System Health の日ごとの結果の記録（health_history.py） | `health_history.py:save_history` | 3・テスト3 | — | — | — | 残す（2026-11-27） |
-| 2件以上 | `common/filing_text/data/{T}/{Q}_{accession}.json.gz`<br>（240ファイル） | 開示の本文の保存（10-K・10-Q の MD&A とリスク要因の節・法的手続きの抜粋、直近8本。DEF 14A の全文は直近1本。common/filing_text/store.py、[[STONKS-DEFICIT-REALITY-EPIC-1]] ③）。週1の SEC_Data_Update と TAIL の SEC Items が足す。今の読み手は TAIL の3項目（抜粋）と System Health の [T]。これから作る読み手: 同 EPIC ④（リスクの印）・[[EXPECTATIONS-INVESTING-EPIC-1]] ③（弱気シナリオ）・[[EVENT-RISK-UNMODELED-1]] の本文の印（DEF 14A） | `filing_text/store.py:_save` | 5・テスト4 | portfolio/tail/detail.html（経由）<br>portfolio/tail/index.html（経由） | 効く: 保有銘柄の監視（TANUKI TAIL） | — | 残す（2026-11-27） |
+| 2件以上 | `common/filing_text/data/{T}/{Q}_{accession}.json.gz`<br>（241ファイル） | 開示の本文の保存（10-K・10-Q の MD&A・リスク要因・内部統制〔10-Q の Item 4／10-K の Item 9A〕の節と法的手続きの抜粋、直近8本。DEF 14A の全文は直近1本。common/filing_text/store.py、[[STONKS-DEFICIT-REALITY-EPIC-1]] ③）。週1の SEC_Data_Update と TAIL の SEC Items・SEC Ctrl が足す。今の読み手は TAIL の3項目（抜粋）・TAIL の ctrl（内部統制の節）・common/risk_marks.py（リスクの印）・System Health の [T]。これから作る読み手: [[EXPECTATIONS-INVESTING-EPIC-1]] ③（弱気シナリオ）・[[EVENT-RISK-UNMODELED-1]] の本文の印（DEF 14A） | `filing_text/store.py:_save` | 6・テスト4 | portfolio/tail/detail.html（経由）<br>portfolio/tail/index.html（経由） | 効く: 保有銘柄の監視（TANUKI TAIL） | — | 残す（2026-11-27） |
 | 2件以上 | `config/monitor_tickers.yaml`<br>（1ファイル） | 監視銘柄の一覧（人の入力。register_ticker.py の登録で足す）。市場データの取得・SEC・EPS ANALYZER・System Health が読む | `registration/register_ticker.py:step7_monitor_register` | 5・テスト6 | value-monitor/adjusted_eps_analyzer/index.html（経由）<br>value-monitor/adjusted_eps_analyzer/stock.html（経由）<br>value-monitor/adjusted_eps_analyzer/tickers.html（経由）<br>value-monitor/stonks-silo/index.html（経由）<br>value-monitor/tanuki_score/index.html（経由） | — | — | 残す（2026-11-27） |
 | 2件以上 | `config/sector_master.json`<br>（1ファイル） | 業種のマスター（銘柄ごとの業種・区分と、業種の名前の規則の写し）。書き手は sector_master.py（yfinance の sector・industry を主、SEC の SIC を控え）。読み手は tickers の区分を使う各所（TANUKI・EPS ANALYZER・STONKS SILO・定義v2・収益の段階・System Health）。rules の写しは人が読む控えで、正は sector_master.py の定数 | `sector_master.py:write` | 18・テスト6 | portfolio/index.html（経由）<br>portfolio/tail/detail.html（経由）<br>portfolio/tail/index.html（経由）<br>value-monitor/adjusted_eps_analyzer/index.html（経由）<br>value-monitor/adjusted_eps_analyzer/stock.html（経由）<br>value-monitor/adjusted_eps_analyzer/tickers.html（経由）<br>value-monitor/hypecore/detail.html（経由）<br>value-monitor/stonks-silo/index.html（経由）<br>value-monitor/tanuki_score/index.html（経由）<br>value-monitor/tanuki_valuation/index.html（経由）<br>value-monitor/tanuki_valuation/stock.html（経由） | 効く: 理論株価・判定（TANUKI VALUATION） | AS-IS-059 | 残す（2026-11-27） |
 | 2件以上 | `config/split_price_ledger.json`<br>（1ファイル） | 株価の系列の分割の調整と split_history.yaml の比の食い違い（HON型）の台帳。multiples.py が書き、その分割の日より前の月の倍率を判定不能にする | `multiples.py:build`<br>`multiples.py:build` | 3・テスト1 | value-monitor/universe_screen/index.html（経由） | — | — | 残す（2026-11-27） |
@@ -59,11 +59,12 @@
 - テスト・保存済みファイル: `tests/test_system_health_workflow_monitor.py` 行 306・314・446・459（経由 `common/health_history.py::load_history`）
 
 ### `common/filing_text/data/{T}/{Q}_{accession}.json.gz`（2件以上）
-- 起動元: .github/workflows/SEC_Data_Update.yml・.github/workflows/TANUKI_TAIL_SEC_Items.yml
-- Python・保存済みファイル: `common/filing_text/store.py` 行 69・83・92・135・167・172・182・184・188（経由 `common/filing_text/store.py::read_record`、`common/filing_text/store.py::record_path`）
+- 起動元: .github/workflows/SEC_Data_Update.yml・.github/workflows/TANUKI_TAIL_SEC_Ctrl.yml・.github/workflows/TANUKI_TAIL_SEC_Items.yml
+- Python・保存済みファイル: `common/filing_text/store.py` 行 69・83・92・137・169・174・184・186・190（経由 `common/filing_text/store.py::read_record`、`common/filing_text/store.py::record_path`）
 - Python・保存済みファイル: `common/risk_marks.py` 行 210・247・257（経由 `common/filing_text/store.py::read_record`）
 - Python・保存済みファイル: `common/sec_data/fetcher.py` 行 448・453（経由 `common/filing_text/store.py::read_record`）
 - Python・保存済みファイル: `common/system_health.py` 行 1290・1339・1559・1561・1664（経由 `common/filing_text/store.py::read_record`）
+- Python・保存済みファイル: `src/tail/sec_ctrl_fetcher.py` 行 160（経由 `common/filing_text/store.py::read_record`）
 - Python・保存済みファイル: `src/tail/sec_items_fetcher.py` 行 190（経由 `common/filing_text/store.py::read_record`）
 - テスト・その場で計算: `tests/test_filing_text.py` 行 67・70・79（経由 `common/filing_text/store.py::load`）
 - テスト・保存済みファイル: `tests/test_filing_text.py` 行 64・65・67・70・76・78・79・87・88・95・100・105（経由 `common/filing_text/store.py::read_record`）
@@ -71,7 +72,7 @@
 - テスト・保存済みファイル: `tests/test_sec_freshness.py` 行 505（経由 `common/filing_text/store.py::read_record`）
 - テスト・保存済みファイル: `tests/test_system_health_workflow_monitor.py` 行 306・314・446・459（経由 `common/filing_text/store.py::read_record`）
 - 画面（経由（src/tail/sec_items_fetcher.py → docs/portfolio/tail/data/{item_key}/{T}/latest.json））: `docs/portfolio/tail/detail.html`
-- 画面（経由（src/tail/sec_items_fetcher.py → docs/portfolio/tail/data/{item_key}/{T}/index.json））: `docs/portfolio/tail/index.html`
+- 画面（経由（src/tail/sec_ctrl_fetcher.py → docs/portfolio/tail/data/ctrl/{T}/index.json））: `docs/portfolio/tail/index.html`
 
 ### `config/monitor_tickers.yaml`（2件以上）
 - 起動元: ワークフローから書き手を呼ぶ参照が見つからない

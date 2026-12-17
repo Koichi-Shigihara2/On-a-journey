@@ -149,13 +149,18 @@ def test_ctrl_reads_item9a_when_10k_is_newer(monkeypatch):
                 "due to a material weakness.</p>" + "<p>x</p>" * 100 + "<p>Item 9B. Other Information</p>")
 
     monkeypatch.setattr(scf, "_get_recent_filings", filings)
-    monkeypatch.setattr(scf, "_edgar_get", lambda url: R())
+    from common.filing_text import store
+    from common.filing_text.extract import extract_item9a_ctrl, strip_html
+    # 本文は common/filing_text の保存から読む（ctrl は自分で取らない）。保存の中身は取得した本文から作る
+    monkeypatch.setattr(scf._filing_store, "get_or_fetch", lambda ticker, cik, filing, form, *a, **k: {
+        "sections": store.build_sections(form, strip_html(R.text))})
     monkeypatch.setattr(scf, "_stored_latest", lambda t: None)
     monkeypatch.setattr(scf, "_translate_excerpt", lambda *a, **k: None)
     out = scf.fetch_ctrl("X", "1")
     assert out["form"] == "10-K" and out["effective"] is False
     assert out["item4_excerpt"].startswith("Item 9A. Controls and Procedures. Our disclosure")
-    assert scf._extract_item9a_ctrl("Item 4. Controls and Procedures") == ""
+    assert extract_item9a_ctrl("Item 4. Controls and Procedures") == ""
+    assert not hasattr(scf, "_edgar_get") and not hasattr(scf, "_extract_item9a_ctrl")      # 自分で本文を取る写しは無い
 
 
 def test_event_marks_are_not_read_by_judgement_code():

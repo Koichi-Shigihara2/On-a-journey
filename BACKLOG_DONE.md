@@ -2,6 +2,20 @@
 
 ---
 
+## 2026-12-17（完了）
+
+### [TAIL-ITEM-CROSSREF-CUT-1] TAIL の3項目の抜粋が、本文中の「Item 8 参照」などの相互参照で節を途中で切る （2026-12-17 完了）
+**状態（2026-12-17）: 完了**（ブランチ `filing-text-2`。公開は報告を見てから）
+**型・処置:** 型B（抽出）。`common/filing_text/extract.py` の `extract_item_section` は `skip_cross_refs` で相互参照を飛ばせる（保存側は使用済み）。TAIL の抜粋（`src/tail/sec_items_fetcher.py` の `_section_text`）は置き換え前と出力を変えないため、旧い規則のまま
+**優先度:** 低〜中
+**分類:** TAIL / `src/tail/sec_items_fetcher.py`
+**登録日:** 2026-12-17
+**関連:** [[TAIL-SEC-ITEMS-1]]、FINDINGS 2026-12-17 の行、[[STONKS-DEFICIT-REALITY-EPIC-1]] ③
+**内容:** 保存側では相互参照で切れた28節（AVAV・ESTC の 10-K MD&A が297字など）を直した。TAIL の抜粋は先頭2,000字までしか使わず、今の保有11銘柄では切れる位置が後ろなので実害は小さい。直すときは `skip_cross_refs=True` にして、「変更なし」の判定（`no_change_re`）の範囲が変わる銘柄を前後で比べる
+**結果:** `extract_item_section` の既定を「本文中の相互参照を飛ばして、見出しの Item だけを境目にする」に直した（保存も TAIL の抜粋も同じ規則の1か所）。27銘柄・213本（10-K 52・10-Q 161）の MD&A・リスク要因426節のうち、直す前に短く切れていたのは28節（10-K の MD&A 22・10-Q のリスク要因 6〔NET〕）。TAIL の3項目の出力は保有11銘柄で189ファイル中2つだけ変わった（AVGO の 10-K 2026FY の MD&A の抜粋 302→2,007字。切れの直しによる正しい変化）。詳しくは `STONKS_DEFICIT_REALITY_STEP0.md` §6-9
+
+---
+
 ## 2026-12-16（完了）
 
 ### [MARKET-PULSE-NAV-SECTOR-VIEW-1] HOME・ナビの並びと、Market Pulseのセクター4象限の見やすさ （2026-12-16 完了）

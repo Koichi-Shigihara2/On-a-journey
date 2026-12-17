@@ -186,7 +186,7 @@ def extract_item_section(text: str, item_re: re.Pattern, next_res: List[re.Patte
                           restrict_after_re: Optional[re.Pattern] = None,
                           anchor_window: int = 3000,
                           max_chars: int = 20000,
-                          skip_cross_refs: bool = False) -> Tuple[Optional[int], str]:
+                          skip_cross_refs: bool = True) -> Tuple[Optional[int], str]:
     """
     Itemセクションを抽出する汎用関数（`sec_ctrl_fetcher.py::_extract_item4_ctrl()`
     の一般化版、[[TAIL-SEC-ITEMS-1]]）。
@@ -237,7 +237,7 @@ def extract_item_section(text: str, item_re: re.Pattern, next_res: List[re.Patte
         end = min(end, len(norm_text))
         segment = norm_text[s:end]
         if anchor_re.search(segment[:anchor_window]):
-            if skip_cross_refs:     # 開始の選び方は上のまま。終わりだけ相互参照を飛ばす（保存の本文が途中で切れないように）
+            if skip_cross_refs:     # 開始の選び方は上のまま。終わりだけ、本文中の相互参照（「see Item 8」）を飛ばして見出しの Item だけを境目にする
                 end = _section_end(norm_text, s, next_res)
                 end = min(end if end is not None else s + max_chars * 3, len(norm_text))
             orig_s = orig_pos[s]
@@ -245,3 +245,69 @@ def extract_item_section(text: str, item_re: re.Pattern, next_res: List[re.Patte
             return orig_s, text[orig_s:orig_end][:max_chars]
 
     return None, ""
+
+
+# --- 内部統制の節（10-Q の Item 4・10-K の Item 9A「Controls and Procedures」）---
+# 以前は src/tail/sec_ctrl_fetcher.py にあった（2026-12-17 に中身を変えずに移した。TAIL の ctrl は保存を読むだけ）。
+CONTROLS_CHARS = 6000
+
+
+_ITEM_ANY_RE = re.compile(r"(?i)\bitem\s+\d{1,2}[ab]?[\.\s]")
+
+
+def _controls_toc_entry(text: str, start: int) -> bool:
+    """目次の行らしいか（見出しの直後 300 文字に「Part II」か、別の Item の見出しが3つ以上続く）。"""
+    head = text[start:start + 300]
+    return bool(re.search(r"(?i)part\s+ii\b", head)) or len(_ITEM_ANY_RE.findall(head)) >= 3
+
+
+def extract_item4_ctrl(text: str, max_chars: int = CONTROLS_CHARS) -> str:
+    """
+    Part I Item 4 「Controls and Procedures」セクションを抽出する。
+    10-Q には Part II Item 4 (Mine Safety) も存在するため、
+    「Controls and Procedures」を含むもっとも長い Item 4 区間を選ぶ。
+    目次の行（先頭の「Item 4. Controls and Procedures 37 PART II …」）は候補から外す。
+    以前の ctrl は、書類（HTML）が大きいときに前の 35% を捨てて目次を避けていた（HTML の大きさは保存の本文からは分からない）。
+    同じ結果になることを、保存してある TAIL の ctrl の抜粋28本（10-Q）で確かめた（2026-12-17）。
+    """
+    item4_re   = re.compile(r"(?i)item\s+4[\.\s]")
+    item5_re   = re.compile(r"(?i)item\s+5[\.\s]")
+    ctrl_re    = re.compile(r"(?i)controls?\s+and\s+procedures?")
+
+    starts = [m.start() for m in item4_re.finditer(text) if not _controls_toc_entry(text, m.start())]
+    if not starts:
+        return ""
+
+    best_text  = ""
+    best_len   = 0
+    for s in starts:
+        m_end = item5_re.search(text, s + 200)
+        end   = m_end.start() if m_end else s + max_chars * 3
+        segment = text[s:end]
+        if ctrl_re.search(segment) and len(segment) > best_len:
+            best_len  = len(segment)
+            best_text = segment
+
+    if not best_text:
+        best_text = text[starts[0]:starts[0] + max_chars * 2]
+
+    return best_text[:max_chars]
+
+
+def extract_item9a_ctrl(text: str, max_chars: int = CONTROLS_CHARS) -> str:
+    """10-K の Part II Item 9A「Controls and Procedures」を抽出する。無ければ空（本文の先頭で代えない）。
+    「Item 9A」の直後に見出しがある箇所のうち、後ろに「Item 9B」が続く（目次の行より離れている）最後のものを選ぶ
+    （目次と本文中の参照は本体より前にあり、署名・証明書の中の参照には Item 9B が続かない）。"""
+    head_re = re.compile(r"(?i)item\s*9\s*a\b[\s\.\:\-\u2013\u2014]{0,10}controls?\s+and\s+procedures?")
+    end_re  = re.compile(r"(?i)item\s*9\s*b\b")
+    best = ""
+    for m in head_re.finditer(text):
+        m_end = end_re.search(text, m.end())
+        if m_end and m_end.start() - m.start() >= 200:
+            best = text[m.start():min(m_end.start(), m.start() + max_chars)]
+    return best
+
+
+def extract_controls(document: str, form: str) -> str:
+    """保存する内部統制の節。10-K は Item 9A（無ければ空）、10-Q は Item 4。"""
+    return extract_item9a_ctrl(document) if form == "10-K" else extract_item4_ctrl(document)

@@ -15,14 +15,12 @@ TANUKI TAIL — sec_ctrl_fetcher.py  (SEC-CTRL-1)
 
 import os
 import json
-import re
 import time
 import sys
 from datetime import datetime
 from zoneinfo import ZoneInfo
 from typing import Optional, List, Tuple, Dict, Any
 
-import requests
 
 # ── パス設定 ──────────────────────────────────────────────────
 script_dir = os.path.dirname(os.path.abspath(__file__))
@@ -31,9 +29,9 @@ repo_root  = os.path.abspath(os.path.join(script_dir, "..", ".."))
 if repo_root not in sys.path:
     sys.path.insert(0, repo_root)
 from common.sec_data import tickers as _tickers_mod  # noqa: E402
-from common.external_api import ExternalApiError, grok_messages, grok_text, sec_get  # noqa: E402
+from common.external_api import ExternalApiError, grok_messages, grok_text  # noqa: E402
 from common.sec_data.submissions import recent_filings  # noqa: E402
-from common.filing_text.extract import strip_html as _strip_html  # noqa: E402
+from common.filing_text import store as _filing_store  # noqa: E402
 from common.risk_marks import assess_controls  # noqa: E402
 
 DATA_DIR     = os.path.join(repo_root, "docs", "portfolio", "tail", "data")
@@ -90,67 +88,11 @@ def _translate_excerpt(text: str, item_description: str) -> Optional[str]:
 # EDGAR ユーティリティ
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-def _edgar_get(url: str) -> Optional[requests.Response]:
-    """EDGARから取る（common/external_api.py の sec_get。User-Agent・毎秒10件の制限・再試行）。失敗は None。"""
-    try:
-        resp = sec_get(url, "TAIL EDGAR")
-        resp.raise_for_status()
-        return resp
-    except Exception as e:
-        print(f"  [EDGAR] 取得失敗 {url}: {e}")
-        return None
-
-
 def _get_recent_filings(cik: str, form: str = "10-Q", count: int = 1,
                          after_date: Optional[str] = None) -> List[Dict[str, Any]]:
     """指定formのfilingを新しい順に取る。submissions の読みは common/sec_data/submissions.py の1か所
     （[[EVENT-RISK-UNMODELED-1]]、2026-12-16）。after_date 指定時は report_date がその日より後のものだけ。"""
     return recent_filings(cik, form, count, after_date, "TAIL EDGAR")
-
-
-def _extract_item4_ctrl(text: str, max_chars: int = 6000) -> str:
-    """
-    Part I Item 4 「Controls and Procedures」セクションを抽出する。
-    10-Q には Part II Item 4 (Mine Safety) も存在するため、
-    「Controls and Procedures」を含むもっとも長い Item 4 区間を選ぶ。
-    """
-    # Item 4 全出現箇所を取得
-    item4_re   = re.compile(r"(?i)item\s+4[\.\s]")
-    item5_re   = re.compile(r"(?i)item\s+5[\.\s]")
-    ctrl_re    = re.compile(r"(?i)controls?\s+and\s+procedures?")
-
-    starts = [m.start() for m in item4_re.finditer(text)]
-    if not starts:
-        return text[:max_chars]
-
-    best_text  = ""
-    best_len   = 0
-    for s in starts:
-        m_end = item5_re.search(text, s + 200)
-        end   = m_end.start() if m_end else s + max_chars * 3
-        segment = text[s:end]
-        if ctrl_re.search(segment) and len(segment) > best_len:
-            best_len  = len(segment)
-            best_text = segment
-
-    if not best_text:
-        best_text = text[starts[0]:starts[0] + max_chars * 2]
-
-    return best_text[:max_chars]
-
-
-def _extract_item9a_ctrl(text: str, max_chars: int = 6000) -> str:
-    """10-K の Part II Item 9A「Controls and Procedures」を抽出する。無ければ空（本文の先頭で代えない）。
-    「Item 9A」の直後に見出しがある箇所のうち、後ろに「Item 9B」が続く（目次の行より離れている）最後のものを選ぶ
-    （目次と本文中の参照は本体より前にあり、署名・証明書の中の参照には Item 9B が続かない）。"""
-    head_re = re.compile(r"(?i)item\s*9\s*a\b[\s\.\:\-\u2013\u2014]{0,10}controls?\s+and\s+procedures?")
-    end_re  = re.compile(r"(?i)item\s*9\s*b\b")
-    best = ""
-    for m in head_re.finditer(text):
-        m_end = end_re.search(text, m.end())
-        if m_end and m_end.start() - m.start() >= 200:
-            best = text[m.start():min(m_end.start(), m.start() + max_chars)]
-    return best
 
 
 def _report_date_to_quarter(report_date: str) -> str:
@@ -204,38 +146,23 @@ def fetch_ctrl(ticker: str, cik: str):
     form    = "10-K" if is_annual else "10-Q"
     filing  = (annual if is_annual else quarterly)[0]
     accn    = filing["accession"]
-    pdoc    = filing["primary_document"]
     report  = filing["report_date"]
     filed   = filing["filing_date"]
-    cik_int = int(cik.lstrip("0") or "0")
-    accn_nd = accn.replace("-", "")
 
-    # 保存済みと同じ10-Qなら、本文の取得・Grokの翻訳・書き込みをしない（毎週fetched_atだけが変わるcommitを作らない）
+    # 保存済みと同じ10-Qなら、本文の読み・Grokの翻訳・書き込みをしない（毎週fetched_atだけが変わるcommitを作らない）
     stored = _stored_latest(ticker)
     if (stored and stored.get("quarter") == _report_date_to_quarter(report)
             and stored.get("filing_date") == filed):
         print(f"  [{ticker}] 変更なし（保存済みと同じ{form}: {stored.get('quarter')} 提出 {filed}）")
         return UNCHANGED
 
-    if not pdoc:
-        print(f"  [{ticker}] primaryDocument なし ({accn})")
+    # 本文は common/filing_text の保存から読む（無ければその1か所が取って保存する。自分では取らない）
+    record = _filing_store.get_or_fetch(ticker, cik, filing, form)
+    if not record:
         return None
-
-    url  = f"{EDGAR_BASE}/Archives/edgar/data/{cik_int}/{accn_nd}/{pdoc}"
-    print(f"  [{ticker}] {form} 取得: {url}")
-    resp = _edgar_get(url)
-    if not resp:
-        return None
-
-    html = resp.text
-    # ファイルサイズが大きい場合、Controls and Procedures は後半にある
-    if len(html) > 600_000 and not is_annual:     # 10-K は Item 9A が切れるので全体を読む
-        # 後半60%を対象にする
-        html = html[int(len(html) * 0.35):]
-
-    raw_text   = _strip_html(html)
-    item4_text = _extract_item9a_ctrl(raw_text) if is_annual else _extract_item4_ctrl(raw_text)
     item_name  = "Item 9A" if is_annual else "Item 4"
+    section    = (record.get("sections") or {}).get("controls") or {}
+    item4_text = section.get("text") or ""
     print(f"  [{ticker}] {item_name} 抽出: {len(item4_text)}文字")
     if not item4_text:
         print(f"  [{ticker}] {item_name} が見つからない（{form}）")

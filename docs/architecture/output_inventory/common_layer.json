@@ -252,16 +252,17 @@
     {
      "file": "common/filing_text/store.py",
      "func": "_save",
-     "line": 161
+     "line": 163
     }
    ],
    "writers_outside_layer": [],
    "launched_by": [
     ".github/workflows/SEC_Data_Update.yml",
+    ".github/workflows/TANUKI_TAIL_SEC_Ctrl.yml",
     ".github/workflows/TANUKI_TAIL_SEC_Items.yml"
    ],
-   "files_tracked": 240,
-   "top_keys_sampled_files": 240,
+   "files_tracked": 241,
+   "top_keys_sampled_files": 241,
    "top_keys": [],
    "readers": [
     {
@@ -290,7 +291,7 @@
     },
     {
      "file": "common/filing_text/store.py",
-     "line": 135,
+     "line": 137,
      "func": "get_or_fetch",
      "how": "保存済みファイル",
      "via": "common/filing_text/store.py::read_record",
@@ -298,7 +299,7 @@
     },
     {
      "file": "common/filing_text/store.py",
-     "line": 167,
+     "line": 169,
      "func": "prune",
      "how": "保存済みファイル",
      "via": "common/filing_text/store.py::read_record",
@@ -306,18 +307,10 @@
     },
     {
      "file": "common/filing_text/store.py",
-     "line": 172,
+     "line": 174,
      "func": "prune",
      "how": "保存済みファイル",
      "via": "common/filing_text/store.py::record_path",
-     "type": "Python"
-    },
-    {
-     "file": "common/filing_text/store.py",
-     "line": 182,
-     "func": "sync",
-     "how": "保存済みファイル",
-     "via": "common/filing_text/store.py::read_record",
      "type": "Python"
     },
     {
@@ -330,7 +323,15 @@
     },
     {
      "file": "common/filing_text/store.py",
-     "line": 188,
+     "line": 186,
+     "func": "sync",
+     "how": "保存済みファイル",
+     "via": "common/filing_text/store.py::read_record",
+     "type": "Python"
+    },
+    {
+     "file": "common/filing_text/store.py",
+     "line": 190,
      "func": "sync",
      "how": "保存済みファイル",
      "via": "common/filing_text/store.py::read_record",
@@ -412,6 +413,14 @@
      "file": "common/system_health.py",
      "line": 1664,
      "func": "<module>",
+     "how": "保存済みファイル",
+     "via": "common/filing_text/store.py::read_record",
+     "type": "Python"
+    },
+    {
+     "file": "src/tail/sec_ctrl_fetcher.py",
+     "line": 160,
+     "func": "fetch_ctrl",
      "how": "保存済みファイル",
      "via": "common/filing_text/store.py::read_record",
      "type": "Python"
@@ -653,18 +662,18 @@
     },
     {
      "page": "docs/portfolio/tail/index.html",
-     "how": "経由（src/tail/sec_items_fetcher.py → docs/portfolio/tail/data/{item_key}/{T}/index.json）"
+     "how": "経由（src/tail/sec_ctrl_fetcher.py → docs/portfolio/tail/data/ctrl/{T}/index.json）"
     }
    ],
    "definitions": [],
    "decision_effect": [
     "保有銘柄の監視（TANUKI TAIL）"
    ],
-   "reader_count": 5,
+   "reader_count": 6,
    "reader_count_test": 4,
    "reader_count_compute": 0,
    "group": "2件以上",
-   "note": "開示の本文の保存（10-K・10-Q の MD&A とリスク要因の節・法的手続きの抜粋、直近8本。DEF 14A の全文は直近1本。common/filing_text/store.py、[[STONKS-DEFICIT-REALITY-EPIC-1]] ③）。週1の SEC_Data_Update と TAIL の SEC Items が足す。今の読み手は TAIL の3項目（抜粋）と System Health の [T]。これから作る読み手: 同 EPIC ④（リスクの印）・[[EXPECTATIONS-INVESTING-EPIC-1]] ③（弱気シナリオ）・[[EVENT-RISK-UNMODELED-1]] の本文の印（DEF 14A）",
+   "note": "開示の本文の保存（10-K・10-Q の MD&A・リスク要因・内部統制〔10-Q の Item 4／10-K の Item 9A〕の節と法的手続きの抜粋、直近8本。DEF 14A の全文は直近1本。common/filing_text/store.py、[[STONKS-DEFICIT-REALITY-EPIC-1]] ③）。週1の SEC_Data_Update と TAIL の SEC Items・SEC Ctrl が足す。今の読み手は TAIL の3項目（抜粋）・TAIL の ctrl（内部統制の節）・common/risk_marks.py（リスクの印）・System Health の [T]。これから作る読み手: [[EXPECTATIONS-INVESTING-EPIC-1]] ③（弱気シナリオ）・[[EVENT-RISK-UNMODELED-1]] の本文の印（DEF 14A）",
    "decision": "残す（2026-11-27）"
   },
   {
@@ -4352,10 +4361,9 @@
    "dir": "common/filing_text",
    "file": "common/filing_text/extract.py",
    "decision": "残す（2026-11-27）",
-   "lines": 247,
+   "lines": 313,
    "workflows": [],
    "code": [
-    "src/tail/sec_ctrl_fetcher.py",
     "src/tail/sec_items_fetcher.py",
     "src/tail/text_kpi_extractor.py"
    ],
@@ -4363,25 +4371,30 @@
     "common/filing_text/store.py"
    ],
    "tests": [
-    "tests/test_filing_text.py"
+    "tests/test_event_marks.py",
+    "tests/test_filing_text.py",
+    "tests/test_tail_sec_ctrl_fetcher.py"
    ]
   },
   {
    "dir": "common/filing_text",
    "file": "common/filing_text/store.py",
    "decision": "残す（2026-11-27）",
-   "lines": 189,
+   "lines": 191,
    "workflows": [],
    "code": [
     "common/risk_marks.py",
     "common/sec_data/fetcher.py",
     "common/system_health.py",
+    "src/tail/sec_ctrl_fetcher.py",
     "src/tail/sec_items_fetcher.py"
    ],
    "same_dir": [],
    "tests": [
+    "tests/test_event_marks.py",
     "tests/test_filing_text.py",
-    "tests/test_risk_marks.py"
+    "tests/test_risk_marks.py",
+    "tests/test_tail_sec_ctrl_fetcher.py"
    ]
   },
   {

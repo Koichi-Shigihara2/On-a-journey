@@ -5,13 +5,13 @@
 
 ## 今の状態（2026-12-16 終業）
 
-- BACKLOG.md のアクティブは **26件**（`^### [` の機械カウント）。ゲート: pytest 3523件通過・失敗0・skip 4、audit 0、rcc NG 0・WARN 232、browser_checks 7本通過。二重の規則（CHECK-INV-3）は NG 0・WARN 0。コマンド: `env -u DISCORD_WEB_HOOK python -m pytest tests/ src/subport/day_trade/test_logic.py -q -p no:cacheprovider`（`PYTHONUTF8=1`。約6〜8分。長いので分けるときは`-k`で絞る）＋`common/sec_data/audit.py`＋`report_consistency_check.py --fail-on-ng`
+- BACKLOG.md のアクティブは **25件**（`^### [` の機械カウント）。ゲート: pytest 3523件通過・失敗0・skip 4、audit 0、rcc NG 0・WARN 232、browser_checks 7本通過。二重の規則（CHECK-INV-3）は NG 0・WARN 0。コマンド: `env -u DISCORD_WEB_HOOK python -m pytest tests/ src/subport/day_trade/test_logic.py -q -p no:cacheprovider`（`PYTHONUTF8=1`。約6〜8分。長いので分けるときは`-k`で絞る）＋`common/sec_data/audit.py`＋`report_consistency_check.py --fail-on-ng`
 - **12-16 に公開したもの**: ①出来事の印 `event_marks`（EVENT-RISK-UNMODELED-1）②TAIL の RSS Monitor の取得の修正 ③PHASE2-CAP（CRWV 33.94→11.02・WATCH→SELL）④理論株価の動きの印と内訳 `iv_move`（fcf_swing の置き換え）⑤UI-STORY-REDESIGN-1 段階①（ナビと HOME を6層に）⑥browser_checks の失敗4本と STONKS の 404 の修正 ⑦大きく動いた日の事後分析 ③〜⑤（材料・Grok の仮説・`market-pulse/postmortem.html`）。ほかに EXPECTATIONS ②・GROWTH-PREMIUM・二重の規則の台帳の直し
 - **発火待ち**: 手順68（`iv_move`）・手順69（事後分析の夜の回）。手順70 は 12-17 に合格
 - **持ち場の分担**: MACRO PULSE と金利の画面は**別のチャットが持つ**（このチャットでは直さない。worktree の `macro-outlook-1`・`rate-turn-screen-1`・`rates-*` と、ブランチ `feature/macro-pulse-*` も触らない）
 
 - **運用の決まり（2026-12-11）: Market Data Daily を手で動かすのは米国の引け（21:00Z ごろ。冬時間。引けの20分後の21:20Z 以降）の後だけ。** 取引時間中に動かすと、その日の足が暫定（`_provisional`・途中の値）で保存される（12-10 は手順62 で 15:30Z に動かし、全577行が途中の値になった）。起動ガードは、暫定の行を「終値がそろっている」に数えていたため、引けの後の起動 3回（20:25Z 以降）がすべて cancelled になった。ガードは暫定を数えないよう直した（`common/market_data/daily_guard.py`）。暫定の行は `python scripts/analysis/daily_intraday_rows_scan.py --out X` → `python common/market_data/fetcher.py --repair-provisional X` で確定値にできる
-- **未公開のコードの置き場所**: ブランチ `filing-text-1`（開示の本文の保存、`[[STONKS-DEFICIT-REALITY-EPIC-1]]` ③、2026-12-17）。kaihatsu に入っていないコミットが残るブランチ（`parser-layer3-*`・`pit-4`・`sec-*`・`tanuki-*`・`deficit-quality-adopt-1`・`dilution-unify-1`・`stonks-runway-ttm` の一部）は、中身を確かめていないので残した
+- **未公開のコードの置き場所**: ブランチ `filing-text-2`（開示の本文の保存に内部統制の節を足す・節の切れの直し・TAIL の ctrl の取得を保存の読みに、`[[STONKS-DEFICIT-REALITY-EPIC-1]]` ③の続き、2026-12-17。公開は報告を見てから）。kaihatsu に入っていないコミットが残るブランチ（`parser-layer3-*`・`pit-4`・`sec-*`・`tanuki-*`・`deficit-quality-adopt-1`・`dilution-unify-1`・`stonks-runway-ttm` の一部）は、中身を確かめていないので残した
 - 次の作業の順と注記は `PROJECT_STATUS.md` の「次の作業」が正
 - **終業の数の行数は `python tools/count_close.py` の出力だけを使う**（範囲: git の追跡の `.py` から `venv/`・`tests/`・`test_*` を除く。`tools/` は含める。定義は `PROJECT_STATUS.md`「終業の数の数え方の固定」）
 - 依頼文の見出しの【Opus】【Sonnet】に合わせて `/model` で切り替える（`CHAT_RULES.md`「モデルの使い分け」。付いていない依頼はOpus）

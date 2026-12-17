@@ -108,9 +108,9 @@
 - 起動元: .github/workflows/TANUKI_TAIL_SEC_Ctrl.yml
 - 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `effective`(3)・`fetched_at`(3)・`filing_date`(5)・`item4_excerpt`(3)・`item4_excerpt_ja`(2)・`material_weaknesses`(2)・`quarter`(2)・`report_date`(3)・`significant_deficiencies`(2)・`ticker`(4)
 - Python・保存済みファイル: `common/system_health.py` 行 226・1537・1664（経由 `common/system_health.py::check_f_tail`）
-- Python・保存済みファイル: `src/tail/sec_ctrl_fetcher.py` 行 184・186・214（経由 `src/tail/sec_ctrl_fetcher.py::_stored_latest`）
+- Python・保存済みファイル: `src/tail/sec_ctrl_fetcher.py` 行 126・128・153（経由 `src/tail/sec_ctrl_fetcher.py::_stored_latest`）
 - JS・HTML・保存済みファイル: `docs/portfolio/tail/index.html` 行 895・1403
-- テスト・保存済みファイル: `tests/test_event_marks.py` 行 155（経由 `src/tail/sec_ctrl_fetcher.py::_stored_latest`）
+- テスト・保存済みファイル: `tests/test_event_marks.py` 行 159（経由 `src/tail/sec_ctrl_fetcher.py::_stored_latest`）
 - テスト・保存済みファイル: `tests/test_sec_freshness.py` 行 505（経由 `common/system_health.py::check_f_tail`）
 - テスト・保存済みファイル: `tests/test_system_health_workflow_monitor.py` 行 306・314・446・459（経由 `common/system_health.py::check_f_tail`）
 - テスト・保存済みファイル: `tests/test_tail_rss_fetch_failure.py` 行 48（経由 `common/system_health.py::check_f_tail`）
@@ -119,9 +119,9 @@
 - 起動元: .github/workflows/TANUKI_TAIL_SEC_Ctrl.yml
 - 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `effective`(3)・`fetched_at`(3)・`filing_date`(5)・`item4_excerpt`(3)・`item4_excerpt_ja`(2)・`material_weaknesses`(2)・`quarter`(2)・`quarters`(2)・`report_date`(3)・`significant_deficiencies`(2)・`ticker`(4)
 - Python・保存済みファイル: `common/system_health.py` 行 226・1537・1664（経由 `common/system_health.py::check_f_tail`）
-- Python・保存済みファイル: `src/tail/sec_ctrl_fetcher.py` 行 184・186・214（経由 `src/tail/sec_ctrl_fetcher.py::_stored_latest`）
+- Python・保存済みファイル: `src/tail/sec_ctrl_fetcher.py` 行 126・128・153（経由 `src/tail/sec_ctrl_fetcher.py::_stored_latest`）
 - JS・HTML・保存済みファイル: `docs/portfolio/tail/index.html` 行 895・1395・1402・1403・2436
-- テスト・保存済みファイル: `tests/test_event_marks.py` 行 155（経由 `src/tail/sec_ctrl_fetcher.py::_stored_latest`）
+- テスト・保存済みファイル: `tests/test_event_marks.py` 行 159（経由 `src/tail/sec_ctrl_fetcher.py::_stored_latest`）
 - テスト・保存済みファイル: `tests/test_output_inventory_check.py` 行 475
 - テスト・保存済みファイル: `tests/test_sec_freshness.py` 行 505（経由 `common/system_health.py::check_f_tail`）
 - テスト・保存済みファイル: `tests/test_system_health_workflow_monitor.py` 行 306・314・446・459（経由 `common/system_health.py::check_f_tail`）
@@ -193,14 +193,14 @@
 - Python・保存済みファイル: `src/market/market_pulse/postmortem_page.py` 行 106・148・164（経由 `src/tail/edgar_rss_monitor.py::get_monitored_tickers`）
 - Python・保存済みファイル: `src/market/market_pulse/sector_rotation.py` 行 236・272（経由 `src/tail/edgar_rss_monitor.py::get_monitored_tickers`）
 - Python・保存済みファイル: `src/tail/edgar_rss_monitor.py` 行 39・240・274・311・317・635・636・694（経由 `src/tail/edgar_rss_monitor.py::get_excluded_positions`、`src/tail/edgar_rss_monitor.py::get_monitored_tickers`）
-- Python・保存済みファイル: `src/tail/sec_ctrl_fetcher.py` 行 41・289・308・370（経由 `src/tail/sec_ctrl_fetcher.py::load_tail_tickers`）
+- Python・保存済みファイル: `src/tail/sec_ctrl_fetcher.py` 行 39・216・235・297（経由 `src/tail/sec_ctrl_fetcher.py::load_tail_tickers`）
 - Python・保存済みファイル: `src/tail/workflow_write.py` 行 32
 - JS・HTML・保存済みファイル: `docs/common/ticker-links.js` 行 39
 - JS・HTML・保存済みファイル: `docs/portfolio/tail/detail.html` 行 386
 - JS・HTML・保存済みファイル: `docs/portfolio/tail/index.html` 行 867
 - テスト・保存済みファイル: `tests/test_check41_registration_ng.py` 行 89（経由 `src/tail/edgar_rss_monitor.py::get_monitored_tickers`）
 - テスト・保存済みファイル: `tests/test_registration_consistency_gate.py` 行 65・72・78・83（経由 `src/tail/edgar_rss_monitor.py::get_monitored_tickers`）
-- テスト・保存済みファイル: `tests/test_tail_sec_ctrl_fetcher.py` 行 26・74
+- テスト・保存済みファイル: `tests/test_tail_sec_ctrl_fetcher.py` 行 26・81
 - テスト・保存済みファイル: `tests/test_tail_workflow_write.py` 行 27
 - 画面（経由（src/market/market_pulse/collect_and_send.py → docs/market-monitor/market-pulse/data/market_data.json））: `docs/market-monitor/market-pulse/index.html`
 - 画面（経由（src/market/market_pulse/postmortem_page.py → docs/market-monitor/market-pulse/data/postmortem/index.json））: `docs/market-monitor/market-pulse/postmortem.html`
@@ -262,7 +262,7 @@
 ### `docs/portfolio/tail/data/{item_key}/{T}/index.json`（2件以上）
 - 起動元: .github/workflows/TANUKI_TAIL_SEC_Items.yml
 - 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `periods`(1)・`quarters`(2)
-- Python・保存済みファイル: `src/tail/sec_ctrl_fetcher.py` 行 337・345・370（経由 `src/tail/sec_ctrl_fetcher.py::main`）
+- Python・保存済みファイル: `src/tail/sec_ctrl_fetcher.py` 行 264・272・297（経由 `src/tail/sec_ctrl_fetcher.py::main`）
 - JS・HTML・保存済みファイル: `docs/portfolio/tail/index.html` 行 1395
 - テスト・保存済みファイル: `tests/test_output_inventory_check.py` 行 475
 - テスト・保存済みファイル: `tests/test_tail_sec_items_fetcher.py` 行 188・196・197
@@ -271,11 +271,11 @@
 - 起動元: .github/workflows/TANUKI_TAIL_SEC_Items.yml
 - 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `accession`(3)・`changed`(3)・`effective`(4)・`excerpt`(2)・`excerpt_ja`(2)・`fetched_at`(3)・`filing_date`(7)・`item4_excerpt`(3)・`item4_excerpt_ja`(2)・`item_key`(1)・`material_weaknesses`(3)・`period`(3)・`quarter`(3)・`report_date`(4)・`segment_outlook`(1)・`significant_deficiencies`(3)・`source`(3)・`ticker`(8)
 - Python・保存済みファイル: `common/system_health.py` 行 226・1537・1664（経由 `common/system_health.py::check_f_tail`）
-- Python・保存済みファイル: `src/tail/sec_ctrl_fetcher.py` 行 184・186・214・325・336・370（経由 `src/tail/sec_ctrl_fetcher.py::_stored_latest`、`src/tail/sec_ctrl_fetcher.py::main`）
+- Python・保存済みファイル: `src/tail/sec_ctrl_fetcher.py` 行 126・128・153・252・263・297（経由 `src/tail/sec_ctrl_fetcher.py::_stored_latest`、`src/tail/sec_ctrl_fetcher.py::main`）
 - Python・保存済みファイル: `tools/sim/sim.py` 行 193・195・205・215・216・245・262・263・303・305・310（経由 `tools/sim/sim.py::_latest`、`tools/sim/sim.py::_tickers`、`tools/sim/sim.py::cmd_scope`）
 - JS・HTML・保存済みファイル: `docs/portfolio/tail/detail.html` 行 340
 - JS・HTML・保存済みファイル: `docs/portfolio/tail/index.html` 行 895・1403
-- テスト・保存済みファイル: `tests/test_event_marks.py` 行 155（経由 `src/tail/sec_ctrl_fetcher.py::_stored_latest`）
+- テスト・保存済みファイル: `tests/test_event_marks.py` 行 159（経由 `src/tail/sec_ctrl_fetcher.py::_stored_latest`）
 - テスト・保存済みファイル: `tests/test_registration_consistency_gate.py` 行 169
 - テスト・保存済みファイル: `tests/test_sec_freshness.py` 行 505（経由 `common/system_health.py::check_f_tail`）
 - テスト・保存済みファイル: `tests/test_sim_tools.py` 行 16・25・26・36・37・38（経由 `tests/test_sim_tools.py::_put`）
@@ -288,12 +288,12 @@
 - 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `accession`(5)・`changed`(3)・`effective`(4)・`excerpt`(4)・`excerpt_ja`(4)・`fetched_at`(5)・`filing_date`(10)・`item4_excerpt`(3)・`item4_excerpt_ja`(2)・`item_key`(3)・`material_weaknesses`(3)・`period`(6)・`periods`(2)・`quarter`(5)・`quarters`(5)・`report_date`(6)・`segment_outlook`(1)・`significant_deficiencies`(3)・`source`(4)・`ticker`(11)
 - Python・保存済みファイル: `common/system_health.py` 行 226・1537・1664（経由 `common/system_health.py::check_f_tail`）
 - Python・保存済みファイル: `scripts/method_change_scope.py` 行 131・138・171・253・262（経由 `scripts/method_change_scope.py::load_snapshot`）
-- Python・保存済みファイル: `src/tail/sec_ctrl_fetcher.py` 行 184・186・214・325・335・336・337・345・370（経由 `src/tail/sec_ctrl_fetcher.py::_stored_latest`、`src/tail/sec_ctrl_fetcher.py::main`）
+- Python・保存済みファイル: `src/tail/sec_ctrl_fetcher.py` 行 126・128・153・252・262・263・264・272・297（経由 `src/tail/sec_ctrl_fetcher.py::_stored_latest`、`src/tail/sec_ctrl_fetcher.py::main`）
 - Python・保存済みファイル: `src/tail/sec_items_fetcher.py` 行 166・168・176・221・271・388・395（経由 `src/tail/sec_items_fetcher.py::_stored_period`）
 - Python・保存済みファイル: `tools/sim/sim.py` 行 174・178・182・193・195・205・215・216・245・262・263・301 ほか3（経由 `tools/sim/sim.py::_latest`、`tools/sim/sim.py::_tickers`、`tools/sim/sim.py::cmd_eps` ほか）
 - JS・HTML・保存済みファイル: `docs/portfolio/tail/detail.html` 行 340
 - JS・HTML・保存済みファイル: `docs/portfolio/tail/index.html` 行 895・1395・1402・1403・2436
-- テスト・保存済みファイル: `tests/test_event_marks.py` 行 155（経由 `src/tail/sec_ctrl_fetcher.py::_stored_latest`）
+- テスト・保存済みファイル: `tests/test_event_marks.py` 行 159（経由 `src/tail/sec_ctrl_fetcher.py::_stored_latest`）
 - テスト・保存済みファイル: `tests/test_fcf_notes_and_fv_year.py` 行 31・32・44・50・58・60（経由 `tests/test_fcf_notes_and_fv_year.py::_eps_dir`）
 - テスト・保存済みファイル: `tests/test_output_inventory_check.py` 行 475
 - テスト・保存済みファイル: `tests/test_reference_check.py` 行 24
@@ -661,7 +661,7 @@ HTMLの`<!-- 見出し -->`の行で区切った区画ごとに、画面が読�
 
 候補: 段階のフォルダの.pyのうち、ワークフロー・ほかのコード・同じフォルダのどれからも呼ばれないもの（名前を挙げた候補は無い）
 
-候補は0件。見たファイル（12ファイル・6,574行）はどれも、ワークフロー・ほかのコード・同じフォルダのどれかから呼ばれる:
+候補は0件。見たファイル（12ファイル・6,501行）はどれも、ワークフロー・ほかのコード・同じフォルダのどれかから呼ばれる:
 
 | ファイル | 行数 | ワークフロー | ほかのコード | 同じフォルダ | テスト |
 |---|---|---|---|---|---|
@@ -670,7 +670,7 @@ HTMLの`<!-- 見出し -->`の行で区切った区画ごとに、画面が読�
 | `prediction_tracker.py` | 221 | `.github/workflows/TANUKI_TAIL_RSS_Monitor.yml` | — | — | 3件 |
 | `quarterly_review_generator.py` | 1,864 | `.github/workflows/TANUKI_TAIL_RSS_Monitor.yml` | `common/sec_data/report_consistency_check.py` | — | 5件 |
 | `review_status.py` | 121 | — | — | `src/tail/prediction_tracker.py`<br>`src/tail/quarterly_review_generator.py`<br>`src/tail/tail_dcf_bridge.py` | 2件 |
-| `sec_ctrl_fetcher.py` | 370 | `.github/workflows/TANUKI_TAIL_SEC_Ctrl.yml` | — | `src/tail/sec_items_fetcher.py` | 2件 |
+| `sec_ctrl_fetcher.py` | 297 | `.github/workflows/TANUKI_TAIL_SEC_Ctrl.yml` | — | `src/tail/sec_items_fetcher.py` | 3件 |
 | `sec_items_fetcher.py` | 455 | `.github/workflows/TANUKI_TAIL_SEC_Items.yml` | — | — | 3件 |
 | `tail_dcf_bridge.py` | 349 | `.github/workflows/TANUKI_TAIL_RSS_Monitor.yml` | — | `src/tail/quarterly_review_generator.py` | 3件 |
 | `text_kpi_extractor.py` | 654 | `.github/workflows/TANUKI_TAIL_RSS_Monitor.yml` | — | — | 1件 |

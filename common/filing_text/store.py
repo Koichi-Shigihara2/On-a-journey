@@ -2,7 +2,7 @@
 
 - 対象: STONKS SILO の銘柄 ∪ 保有・TAIL の銘柄（一覧から導く。銘柄名は手で書かない）
 - 保存: common/filing_text/data/{T}/{期}_{accession}.json.gz。10-K・10-Q は直近8本（8四半期）、DEF 14A は直近1本
-- 10-K・10-Q は MD&A とリスク要因の節だけ（全文は持たない）。法的手続きは TAIL の画面の抜粋（先頭2,000字）だけ
+- 10-K・10-Q は MD&A・リスク要因・内部統制（10-Q の Item 4／10-K の Item 9A。TAIL の ctrl が読む）の節だけ（全文は持たない）。法的手続きは TAIL の画面の抜粋（先頭2,000字）だけ
 - 取るのは保存に無い書類だけ（新しい提出が出たときだけ）。submissions は呼び出し側が持っている応答を使う
   （週1の SEC_Data_Update は common/sec_data/fetcher.py の応答、TAIL は common/sec_data/submissions.py）
 - 取れなかった書類は何も書かない（次の回にまた取る）。見出しが見つからない節は status=missing で残す（埋めない）
@@ -14,13 +14,13 @@ from datetime import datetime
 from typing import Any, Callable, Dict, List, Optional
 
 from common.external_api import sec_get
-from common.filing_text.extract import SECTION_PATTERNS, extract_item_section, strip_html
+from common.filing_text.extract import CONTROLS_CHARS, SECTION_PATTERNS, extract_controls, extract_item_section, strip_html
 from common.sec_data.submissions import filing_rows, filing_url
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 DATA_DIR = os.path.join(REPO_ROOT, "common", "filing_text", "data")
 
-EXTRACTOR_VERSION = 1           # 切り出しの規則を変えたら上げる（保存を取り直す）
+EXTRACTOR_VERSION = 2           # 切り出しの規則を変えたら上げる（保存を取り直す）
 PERIODIC_FORMS = ("10-K", "10-Q")
 PROXY_FORM = "DEF 14A"
 KEEP_PERIODIC = 8               # 直近8四半期（10-K・10-Q 合わせて8本）
@@ -114,6 +114,8 @@ def build_sections(form: str, document: str) -> Dict[str, Dict[str, Any]]:
             restrict_after_re=cfg.get(f"{prefix}_restrict_after_re"), max_chars=cap, skip_cross_refs=True,
         )
         out[key] = _section(text, start, cap, key == "legal_proceedings")
+    controls = extract_controls(document, form)       # 10-Q の Item 4・10-K の Item 9A（TAIL の ctrl が読む。長さの上限は切り出しの中）
+    out["controls"] = _section(controls, 0 if controls else None, CONTROLS_CHARS, True)
     return out
 
 

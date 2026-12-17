@@ -59,6 +59,13 @@ class _Resp:
     text = "<html><p>Item 4. Controls and Procedures</p><p>Our disclosure controls and procedures were effective as of June 30, 2026.</p></html>"
 
 
+def _stored_record(ticker, cik, filing, form, *a, **k):
+    """common/filing_text の保存から読む（ctrl は自分で取らない）。保存の中身は取得した本文から作る。"""
+    from common.filing_text import store
+    from common.filing_text.extract import strip_html
+    return {"sections": store.build_sections(form, strip_html(_Resp.text))}
+
+
 def _no_fetch(*a, **k):
     raise AssertionError("保存済みと同じ10-Qなのに本文を取得した")
 
@@ -98,7 +105,7 @@ def test_all_unchanged_week_exits_zero_and_writes_nothing(tail, monkeypatch, cap
     before = {p: open(p, encoding="utf-8").read() for p in (str(tail / t / "latest.json") for t in _TEN)}
     monkeypatch.setattr(scf._tickers_mod, "get_cik", lambda t: "0000000001")
     monkeypatch.setattr(scf, "_get_recent_filings", lambda *a, **k: _filing())
-    monkeypatch.setattr(scf, "_edgar_get", _no_fetch)
+    monkeypatch.setattr(scf._filing_store, "get_or_fetch", _no_fetch)
     scf.main()   # SystemExitを出さない＝終了コード0
     out = capsys.readouterr().out
     assert "完了: 10 成功（更新 0 / 変更なし 10） / 0 失敗" in out
@@ -113,7 +120,7 @@ def test_new_filing_is_written_and_same_quarter_other_date_is_refetched(tail, mo
     monkeypatch.setattr(scf, "POS_IDX_PATH", _write_index(tail, ["PLTR", "SOFI", "TSLA", "APGE"]))
     monkeypatch.setattr(scf._tickers_mod, "get_cik", lambda t: "0000000001")
     monkeypatch.setattr(scf, "_get_recent_filings", lambda *a, **k: _filing())
-    monkeypatch.setattr(scf, "_edgar_get", lambda *a, **k: _Resp())
+    monkeypatch.setattr(scf._filing_store, "get_or_fetch", _stored_record)
     scf.main()
     out = capsys.readouterr().out
     assert "完了: 4 成功（更新 3 / 変更なし 1） / 0 失敗" in out
@@ -130,7 +137,7 @@ def test_cik_missing_and_fetch_failure_count_as_failures_but_run_succeeds(tail, 
         _store(tail, t)
     monkeypatch.setattr(scf._tickers_mod, "get_cik", lambda t: None if t == "PLTR" else "0000000001")
     monkeypatch.setattr(scf, "_get_recent_filings", lambda *a, **k: _filing())
-    monkeypatch.setattr(scf, "_edgar_get", lambda *a, **k: None)   # SOFIの本文の取得に失敗
+    monkeypatch.setattr(scf._filing_store, "get_or_fetch", lambda *a, **k: None)   # SOFIの本文の取得（保存）に失敗
     scf.main()   # 成功が1銘柄以上あるので終了コード0
     out = capsys.readouterr().out
     assert "完了: 8 成功（更新 0 / 変更なし 8） / 2 失敗" in out

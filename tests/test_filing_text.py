@@ -39,17 +39,17 @@ def _quarters(n):
             for i in range(n)]
 
 
-def test_cross_reference_does_not_cut_the_stored_section_but_old_rule_is_unchanged():
+def test_cross_reference_does_not_cut_the_section_by_default():
     cfg = SECTION_PATTERNS["mda"]
     args = (_10k("cash"), cfg["annual_item_re"], cfg["annual_next_res"], cfg["annual_anchor_re"])
-    _, old = extract_item_section(*args, max_chars=100_000)
-    _, new = extract_item_section(*args, max_chars=100_000, skip_cross_refs=True)
-    assert "Liquidity and Capital Resources" not in old          # 「Part II, Item 8.」の手前で切れる（TAIL の抜粋の規則）
+    _, old = extract_item_section(*args, max_chars=100_000, skip_cross_refs=False)       # 直す前の規則
+    _, new = extract_item_section(*args, max_chars=100_000)                              # 既定＝見出しの Item だけを境目にする
+    assert "Liquidity and Capital Resources" not in old          # 「Part II, Item 8.」の手前で切れる（直す前の規則）
     assert "Liquidity and Capital Resources cash" in new and "Quantitative" not in new
     assert new.startswith(old)
-    # 保存の節に今の規則をもう一度かけると、全文から切ったものと同じになる
+    # 保存の節に同じ規則をもう一度かけても、同じ節になる（TAIL の抜粋は保存の節から作る）
     _, again = extract_item_section(new, *args[1:], max_chars=100_000)
-    assert again == old
+    assert again == new
 
 
 def test_sync_fetches_only_new_filings_and_keeps_two_sections(tmp_path):
@@ -65,7 +65,7 @@ def test_sync_fetches_only_new_filings_and_keeps_two_sections(tmp_path):
     assert store.sync("TEST", "1", _recent(rows), str(tmp_path), fetch) == {"fetched": 0, "stored": 2, "failed": 0, "removed": 0}
     assert len(calls) == 2
     annual = store.load("TEST", "0001-26-000001", str(tmp_path))
-    assert set(annual["sections"]) == {"mda", "risk_factors", "legal_proceedings"} and annual["period"] == "2025FY"
+    assert set(annual["sections"]) == {"mda", "risk_factors", "legal_proceedings", "controls"} and annual["period"] == "2025FY"
     assert annual["sections"]["legal_proceedings"]["chars"] == store.LEGAL_CHARS
     proxy = store.load("TEST", "0001-26-000002", str(tmp_path))
     assert proxy["period"] == "2026DEF14A" and set(proxy["sections"]) == {"proxy"}
@@ -106,6 +106,20 @@ def test_health_check_warns_when_latest_report_is_not_stored(tmp_path):
 
 
 def test_workflows_commit_the_store():
-    for name in ("SEC_Data_Update.yml", "TANUKI_TAIL_SEC_Items.yml"):
+    for name in ("SEC_Data_Update.yml", "TANUKI_TAIL_SEC_Items.yml", "TANUKI_TAIL_SEC_Ctrl.yml"):
         with open(f"{store.REPO_ROOT}/.github/workflows/{name}", encoding="utf-8") as f:
             assert "git add common/filing_text/data/" in f.read()
+
+
+def test_controls_section_skips_table_of_contents_and_reads_item_9a_for_10k():
+    from common.filing_text.extract import extract_controls
+    toc = "Item 4.\nControls and Procedures\n37\nPART II OTHER INFORMATION\nItem 1.\nLegal Proceedings\n38\nItem 1A.\nRisk Factors\n38\n"
+    body = ("filler " * 300 + "\nITEM 4. CONTROLS AND PROCEDURES\nOur disclosure controls and procedures were effective as of June 30, 2026. "
+            + "more " * 200 + "\nITEM 5. OTHER INFORMATION\nNone.\n")
+    text = extract_controls(toc + body, "10-Q")
+    assert text.startswith("ITEM 4. CONTROLS AND PROCEDURES") and "were effective" in text and len(text) <= store.CONTROLS_CHARS
+    assert extract_controls("nothing here", "10-Q") == ""                         # 見出しが無ければ空（本文の先頭で代えない）
+    k = "Item 9A. Controls and Procedures. We concluded controls were not effective. " + "x " * 200 + "Item 9B. Other Information"
+    assert extract_controls("see Item 9A. Controls and Procedures here. " + k, "10-K").startswith("Item 9A. Controls and Procedures. We concluded")
+    record = store.build_sections("10-Q", toc + body)
+    assert record["controls"]["status"] == "ok" and record["controls"]["text"] == text
