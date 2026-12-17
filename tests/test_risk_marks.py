@@ -105,6 +105,7 @@ def test_risk_marks_are_not_read_by_judgement_code():
         "common/risk_marks.py",                # 書き手
         "common/sec_data/fetcher.py",          # 週1の書き手の呼び出し
         "common/system_health.py",             # 本番の読み手 [U]
+        "src/tail/sec_ctrl_fetcher.py",        # TAIL の ctrl が内部統制の判定 assess_controls を呼ぶ（TAIL の表示用。判定・理論株価には入れない）
     }
     assert set(out) - {p for p in out if p.startswith("scripts/inventory/")} <= allowed, out
     with open(f"{REPO}/common/risk_marks.py", encoding="utf-8") as f:
