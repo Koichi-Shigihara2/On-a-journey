@@ -338,7 +338,7 @@
     },
     {
      "file": "common/risk_marks.py",
-     "line": 154,
+     "line": 210,
      "func": "build",
      "how": "保存済みファイル",
      "via": "common/filing_text/store.py::read_record",
@@ -346,7 +346,7 @@
     },
     {
      "file": "common/risk_marks.py",
-     "line": 191,
+     "line": 247,
      "func": "update_ticker",
      "how": "保存済みファイル",
      "via": "common/filing_text/store.py::read_record",
@@ -354,7 +354,7 @@
     },
     {
      "file": "common/risk_marks.py",
-     "line": 201,
+     "line": 257,
      "func": "update_all",
      "how": "保存済みファイル",
      "via": "common/filing_text/store.py::read_record",
@@ -3630,7 +3630,7 @@
     {
      "file": "common/risk_marks.py",
      "func": "update_ticker",
-     "line": 196
+     "line": 252
     }
    ],
    "writers_outside_layer": [],
@@ -3672,7 +3672,7 @@
    "readers": [
     {
      "file": "common/risk_marks.py",
-     "line": 177,
+     "line": 233,
      "func": "path_for",
      "how": "保存済みファイル",
      "via": "grep",
@@ -3680,7 +3680,7 @@
     },
     {
      "file": "common/risk_marks.py",
-     "line": 183,
+     "line": 239,
      "func": "load",
      "how": "保存済みファイル",
      "via": "AST",
@@ -4078,7 +4078,102 @@
    "decision": "残す（2026-11-27）"
   }
  ],
- "rules": [],
+ "rules": [
+  {
+   "id": "internal_control_text",
+   "name": "内部統制の重要な欠陥・有効性の検出式（開示の本文の語）",
+   "patterns": [
+    "r[\\\"'][^\\\"']*(?:material\\\\s\\+weakness|material weakness|not\\\\s\\+effective)"
+   ],
+   "sites": [
+    {
+     "file": "common/risk_marks.py",
+     "line": 34,
+     "text": "r\"\\b(?:could|may|might|would|can|if we|if our|if the company|in the future|future financial statements|any material weak"
+    },
+    {
+     "file": "common/risk_marks.py",
+     "line": 46,
+     "text": "r\"(were\\s+not\\s+effective|was\\s+not\\s+effective|\""
+    },
+    {
+     "file": "common/risk_marks.py",
+     "line": 47,
+     "text": "r\"not\\s+effective\\s+as\\s+of|concluded\\s+.{0,60}not\\s+effective)\","
+    },
+    {
+     "file": "common/risk_marks.py",
+     "line": 65,
+     "text": "r\"material\\s+weakness(?:es)?\","
+    },
+    {
+     "file": "common/risk_marks.py",
+     "line": 69,
+     "text": "r\"material weakness(?:es)?[^.]{0,80}(?:has|have|had|was|were) (?:been )?(?:fully |successfully )?remediated\""
+    },
+    {
+     "file": "common/risk_marks.py",
+     "line": 70,
+     "text": "r\"|remediation of (?:the|these|our)[^.]{0,40}material weakness(?:es)?[^.]{0,40}(?:was|were|has been|have been) (?:comple"
+    },
+    {
+     "file": "common/risk_marks.py",
+     "line": 72,
+     "text": "r\"\\b(?:we|company|management)\\b[^.]{0,60}\\b(?:identified|concluded|determined|reported|disclosed)\\b[^.]{0,100}material w"
+    },
+    {
+     "file": "common/risk_marks.py",
+     "line": 73,
+     "text": "r\"|(?:existing|identified|previously identified|following) material weakness\""
+    },
+    {
+     "file": "common/risk_marks.py",
+     "line": 74,
+     "text": "r\"|remediat\\w+ (?:of )?(?:the |these |our )?(?:existing |identified |previously identified )?material weakness\""
+    },
+    {
+     "file": "common/risk_marks.py",
+     "line": 75,
+     "text": "r\"|as a result of (?:these|the|this|the above|such) material weakness\", re.I)"
+    }
+   ],
+   "files": [
+    "common/risk_marks.py"
+   ],
+   "in_layer": true,
+   "duplicated": false
+  },
+  {
+   "id": "going_concern_text",
+   "name": "事業継続の疑義の検出式（開示の本文の語）",
+   "patterns": [
+    "r[\\\"'][^\\\"']*substantial\\\\s?(?:\\\\s\\+)?doubt"
+   ],
+   "sites": [],
+   "files": [],
+   "in_layer": false,
+   "duplicated": false
+  },
+  {
+   "id": "atm_text",
+   "name": "ATM（市場で随時売る増資枠）の検出式（開示の本文の語）",
+   "patterns": [
+    "r[\\\"'][^\\\"']*at\\[- \\]the\\[- \\]market"
+   ],
+   "sites": [
+    {
+     "file": "common/risk_marks.py",
+     "line": 79,
+     "text": "r\"at[- ]the[- ]market|\\bATM (?:offering|program|facility|agreement|equity)\""
+    }
+   ],
+   "files": [
+    "common/risk_marks.py"
+   ],
+   "in_layer": true,
+   "duplicated": false
+  }
+ ],
  "non_production_code": [
   {
    "dir": "common/screening",
@@ -4554,9 +4649,11 @@
    "dir": "common",
    "file": "common/risk_marks.py",
    "decision": "残す（2026-11-27）",
-   "lines": 207,
+   "lines": 263,
    "workflows": [],
-   "code": [],
+   "code": [
+    "src/tail/sec_ctrl_fetcher.py"
+   ],
    "same_dir": [
     "common/sec_data/fetcher.py",
     "common/system_health.py"

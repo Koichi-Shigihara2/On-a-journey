@@ -41,8 +41,30 @@ _GC_RELIEVED_RE = re.compile(
     r"no longer exists?|alleviat|(?:does|do|did) not raise|no substantial doubt|has been (?:resolved|removed|eliminated)", re.I)
 _GC_DOUBT_RE = re.compile(r"raise[sd]? substantial doubt|there is substantial doubt|substantial doubt (?:about|exists|remains)", re.I)
 
+# --- 内部統制（TAIL の ctrl〈src/tail/sec_ctrl_fetcher.py〉も assess_controls を呼ぶ。検出式はここの1か所） ---
+_RE_NOT_EFFECTIVE = re.compile(
+    r"(were\s+not\s+effective|was\s+not\s+effective|"
+    r"not\s+effective\s+as\s+of|concluded\s+.{0,60}not\s+effective)",
+    re.IGNORECASE,
+)
+_RE_SIG_DEFICIENCY = re.compile(
+    r"significant\s+deficienc(?:y|ies)",
+    re.IGNORECASE,
+)
+_RE_EFFECTIVE = re.compile(
+    r"(were\s+effective"
+    r"|was\s+effective"
+    r"|are\s+effective"
+    r"|were\b.{0,80}\beffective\b"
+    r"|concluded\s+.{0,120}effective\s+as\s+of"
+    r")",
+    re.I | re.S,
+)
 # --- material weakness ---
-_MW_RE = re.compile(r"material weakness", re.I)
+_MW_RE = re.compile(
+    r"material\s+weakness(?:es)?",
+    re.IGNORECASE,
+)
 _MW_REMEDIATED_RE = re.compile(
     r"material weakness(?:es)?[^.]{0,80}(?:has|have|had|was|were) (?:been )?(?:fully |successfully )?remediated"
     r"|remediation of (?:the|these|our)[^.]{0,40}material weakness(?:es)?[^.]{0,40}(?:was|were|has been|have been) (?:completed|concluded)", re.I)
@@ -67,6 +89,40 @@ _PAGE_NOISE_RE = re.compile(r"\b\d{1,3}\s+Table\s+of\s+Contents\b|\bTable\s+of\s
 def sentences(text: str) -> List[str]:
     """文に分ける。ページの区切りの「34 Table of Contents」は文の途中に混ざるので外す。"""
     return _SPLIT_RE.split(re.sub(r"\s+", " ", _PAGE_NOISE_RE.sub(" ", text or "")).strip())
+
+
+def _extract_snippets(text: str, pattern: "re.Pattern", context: int = 200) -> List[str]:
+    """パターンに一致する語の前後 context 文字を返す（重複除去）"""
+    seen, result = set(), []
+    for m in pattern.finditer(text):
+        start = max(0, m.start() - context)
+        end = min(len(text), m.end() + context)
+        snippet = text[start:end].strip()
+        key = snippet[:80]
+        if key not in seen:
+            seen.add(key)
+            result.append(snippet)
+    return result
+
+
+def assess_controls(text: str) -> Dict[str, Any]:
+    """内部統制の節（TAIL の ctrl は 10-Q の Item 4・10-K の Item 9A）の文から、有効性・弱点を判定する。
+    effective = True（開示統制は有効）／False（無効）／None（判定不能）。
+    呼ぶ側が対象の節・銘柄を決める（ctrl は保有の Item 4・9A。risk_marks は27銘柄の MD&A・リスク要因）。"""
+    not_eff = bool(_RE_NOT_EFFECTIVE.search(text))
+    eff = bool(_RE_EFFECTIVE.search(text))
+    has_mw = bool(_MW_RE.search(text))
+    if not_eff:
+        effective = False
+    elif eff and not has_mw:
+        effective = True
+    else:
+        effective = None
+    return {
+        "effective": effective,
+        "material_weaknesses": _extract_snippets(text, _MW_RE),
+        "significant_deficiencies": _extract_snippets(text, _RE_SIG_DEFICIENCY),
+    }
 
 
 def _clip(s: str, pattern: "re.Pattern") -> str:

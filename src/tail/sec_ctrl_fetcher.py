@@ -34,6 +34,7 @@ from common.sec_data import tickers as _tickers_mod  # noqa: E402
 from common.external_api import ExternalApiError, grok_messages, grok_text, sec_get  # noqa: E402
 from common.sec_data.submissions import recent_filings  # noqa: E402
 from common.filing_text.extract import strip_html as _strip_html  # noqa: E402
+from common.risk_marks import assess_controls  # noqa: E402
 
 DATA_DIR     = os.path.join(repo_root, "docs", "portfolio", "tail", "data")
 CTRL_DIR     = os.path.join(DATA_DIR, "ctrl")
@@ -48,29 +49,7 @@ XAI_API_KEY = os.getenv("XAI_API_KEY", "")
 # [[GROK-MODEL-PRICE-1]]: grok-4.3（grok-3-mini/grok-3は自動でgrok-4.3へ、grok-2-1212は廃止済み）。宛先・再試行は common/external_api.py
 GROK_MODEL = "grok-4.3"
 
-# ── シグナル検出パターン ──────────────────────────────────────
-_RE_NOT_EFFECTIVE = re.compile(
-    r"(were\s+not\s+effective|was\s+not\s+effective|"
-    r"not\s+effective\s+as\s+of|concluded\s+.{0,60}not\s+effective)",
-    re.IGNORECASE,
-)
-_RE_MATERIAL_WEAKNESS = re.compile(
-    r"material\s+weakness(?:es)?",
-    re.IGNORECASE,
-)
-_RE_SIG_DEFICIENCY = re.compile(
-    r"significant\s+deficienc(?:y|ies)",
-    re.IGNORECASE,
-)
-_RE_EFFECTIVE = re.compile(
-    r"(were\s+effective"
-    r"|was\s+effective"
-    r"|are\s+effective"
-    r"|were\b.{0,80}\beffective\b"
-    r"|concluded\s+.{0,120}effective\s+as\s+of"
-    r")",
-    re.I | re.S,
-)
+# ── シグナル検出（有効性・弱点の判定は common/risk_marks.py::assess_controls の1か所。ここは Item 4・9A の節を渡すだけ） ──
 
 
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -187,48 +166,9 @@ def _report_date_to_quarter(report_date: str) -> str:
 # 解析
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-def _extract_sentences(text: str, pattern: re.Pattern, context: int = 200) -> List[str]:
-    """パターンに一致する文の前後 context 文字を返す（重複除去）"""
-    seen   = set()
-    result = []
-    for m in pattern.finditer(text):
-        start = max(0, m.start() - context)
-        end   = min(len(text), m.end() + context)
-        snippet = text[start:end].strip()
-        key = snippet[:80]
-        if key not in seen:
-            seen.add(key)
-            result.append(snippet)
-    return result
-
-
 def _analyze_ctrl_text(item4_text: str) -> Dict[str, Any]:
-    """
-    Item4 テキストから有効性・弱点を判定する。
-    effective = True  → 開示統制は有効
-    effective = False → 開示統制は無効（または判定不能）
-    """
-    # 「not effective」が先に一致するか確認
-    not_eff    = bool(_RE_NOT_EFFECTIVE.search(item4_text))
-    eff        = bool(_RE_EFFECTIVE.search(item4_text))
-    has_mw     = bool(_RE_MATERIAL_WEAKNESS.search(item4_text))
-    has_sd     = bool(_RE_SIG_DEFICIENCY.search(item4_text))
-
-    if not_eff:
-        effective = False
-    elif eff and not has_mw:
-        effective = True
-    else:
-        effective = None  # 判定不能
-
-    mw_snippets = _extract_sentences(item4_text, _RE_MATERIAL_WEAKNESS)
-    sd_snippets = _extract_sentences(item4_text, _RE_SIG_DEFICIENCY)
-
-    return {
-        "effective":               effective,
-        "material_weaknesses":     mw_snippets,
-        "significant_deficiencies": sd_snippets,
-    }
+    """Item 4（10-K は Item 9A）の文から有効性・弱点を判定する（判定は assess_controls）。"""
+    return assess_controls(item4_text)
 
 
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

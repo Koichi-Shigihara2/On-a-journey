@@ -116,3 +116,19 @@ def test_risk_marks_are_not_read_by_judgement_code():
 def test_sec_data_update_commits_the_marks():
     with open(f"{REPO}/.github/workflows/SEC_Data_Update.yml", encoding="utf-8") as f:
         assert "docs/common/risk_marks/" in f.read()
+
+
+def test_ctrl_and_risk_marks_share_one_control_judgement():
+    """内部統制の検出式は risk_marks.py の1か所。TAIL の ctrl は assess_controls を呼ぶだけ（出力は前後で同じ）。"""
+    import re
+    from src.tail import sec_ctrl_fetcher as scf
+    text = ("Our disclosure controls were not effective as of September 30, 2026 because of a material weakness. "
+            "We also noted a significant deficiency.")
+    assert scf._analyze_ctrl_text(text) == rm.assess_controls(text)
+    got = rm.assess_controls(text)
+    assert got["effective"] is False and len(got["material_weaknesses"]) == 1 and len(got["significant_deficiencies"]) == 1
+    assert rm.assess_controls("Our disclosure controls were effective as of June 30.")["effective"] is True
+    assert rm.assess_controls("Nothing about controls.")["effective"] is None
+    with open(f"{REPO}/src/tail/sec_ctrl_fetcher.py", encoding="utf-8") as f:
+        src = f.read()
+    assert not re.search(r"re\.compile\([^)]*(?:weakness|effective)", src) and "assess_controls" in src

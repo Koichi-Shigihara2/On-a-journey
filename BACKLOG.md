@@ -1989,7 +1989,7 @@ Phase 2の説明も「取得時検証6項目の実装」から「複数ソース
 
 #### ④ [4/4] 開示本文からリスクの印を立てる（新機能・参考表示のみ）。**この EPIC の残りは④だけ（①②③は公開済み）**
 - 対象: 事業継続の疑義（going concern）、内部統制のmaterial weakness、人員削減・再編（8-K）、株式売出し枠（ATM）の残りと四半期の売却額
-- **データの側を実装（2026-12-17、ブランチ `filing-risk-marks-1`、未公開）:** `common/risk_marks.py` → `docs/common/risk_marks/{T}.json`（疑義・内部統制の欠陥・ATM の有無。金額なし）。人員削減は `event_marks` のまま（二重なし）。本番の読み手は System Health [U]。画面は UI 共通化の側（`docs/architecture/RISK_MARKS_UI_MEMO.md`）。残り＝ATM の金額（Grok の許可が要る）・画面。詳しくは `STONKS_DEFICIT_REALITY_STEP0.md` §6-8
+- **データの側は公開済み（2026-12-17、ブランチ `filing-risk-marks-1`）。この EPIC は④のデータの側までで済。残りは別項目（画面＝UI 共通化のチャットが `docs/architecture/RISK_MARKS_UI_MEMO.md` を読んで作る、ATM の金額＝Grok の許可後）:** `common/risk_marks.py` → `docs/common/risk_marks/{T}.json`（疑義・内部統制の欠陥・ATM の有無。金額なし）。人員削減は `event_marks` のまま（二重なし）。内部統制の判定は `risk_marks.assess_controls` の1か所（TAIL の ctrl もこれを呼ぶ。CHECK-INV-3 に検出式を登録済み）。本番の読み手は System Health [U]。**画面は `RISK_MARKS_UI_MEMO.md` を UI 共通化のチャットに渡す**。残り＝ATM の金額（Grok の許可が要る）。詳しくは `STONKS_DEFICIT_REALITY_STEP0.md` §6-8
 - 原則: AIや規則での抜き出しは参考表示にとどめ、判定・理論株価の計算には入れない（FCF-OUTLIER-QUAL-1と同じ）
 - ATMの残りは[[DILUTION-DEFINITION-UNIFY-1]]の希薄化（定義v2の増資÷時価総額）とのつなぎ方を決める
 - 決めること（Koichi）: 表示する画面（STONKSのみ か TANUKI TAILも）、印の種類

@@ -975,7 +975,20 @@ _COMMON.update(
     OUTSIDE_HINT="common", OUTSIDE_PREFIXES=("common/", "docs/common/", "config/"),
     READ_PREFIXES=("common", "docs/common", "config"),
     READ_HINT="common", NAME_SHORT="common直下", TITLE="common直下の出力の一覧（段階1）",
-    KNOWN_DUPLICATE_RULES=[], RULES=[], DELETED=[], DECISIONS={},
+    KNOWN_DUPLICATE_RULES=[], DELETED=[], DECISIONS={},
+    # 2026-12-17 [[STONKS-DEFICIT-REALITY-EPIC-1]] ④: 開示の本文のリスクの印の検出式は common/risk_marks.py の1か所
+    # （TAIL の ctrl〈sec_ctrl_fetcher〉も同じ式を呼ぶ）。検出式の文字列（raw 文字列の中の語）を式にした
+    RULES=[
+        {"id": "internal_control_text", "name": "内部統制の重要な欠陥・有効性の検出式（開示の本文の語）",
+         "patterns": [r"r[\"'][^\"']*(?:material\\s\+weakness|material weakness|not\\s\+effective)"],
+         "exclude": r"^(?:browser_checks|scripts/analysis)/"},
+        {"id": "going_concern_text", "name": "事業継続の疑義の検出式（開示の本文の語）",
+         "patterns": [r"r[\"'][^\"']*substantial\\s?(?:\\s\+)?doubt"],
+         "exclude": r"^(?:browser_checks|scripts/analysis)/"},
+        {"id": "atm_text", "name": "ATM（市場で随時売る増資枠）の検出式（開示の本文の語）",
+         "patterns": [r"r[\"'][^\"']*at\[- \]the\[- \]market"],
+         "exclude": r"^(?:browser_checks|scripts/analysis)/"},
+    ],
     DECISION_DEFAULT="残す（2026-11-27）",
     DECISION_NOTE="段階1の判断（2026-11-27、[[OUTPUT-INVENTORY-COMMON-LAYER-1]]）。common直下の出力8と、ファイルを書かない部品10を一覧にした。"
                   "読み手0件の出力は無い。読み手のいないキー（誰も読まないキー54・部品のキー4）は、消さず『残す』とその理由を下に書いた"

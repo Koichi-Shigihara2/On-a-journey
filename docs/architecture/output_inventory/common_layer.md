@@ -7,7 +7,7 @@
 - 投資判断: 読み手（その場で計算を含む、テストを除く）に`src/value/tanuki_valuation/`・`src/value/tanuki_score/`・`src/value/hypecore/`・`src/tail/`があれば「効く」
 - 残す／消す: 段階1の判断（2026-11-27、[[OUTPUT-INVENTORY-COMMON-LAYER-1]]）。common直下の出力8と、ファイルを書かない部品10を一覧にした。読み手0件の出力は無い。読み手のいないキー（誰も読まないキー54・部品のキー4）は、消さず『残す』とその理由を下に書いた（消すのは読み手が0と確かめてから。キーを書く側のテストが検証する値・根拠の記録・公開前の定義v2の入力なので、消すと後で作り直せない）
 
-**件数**: 出力 13（ファイル 12・人が見るもの 1）／読み手0件 0／テストだけ 0／1件 1／2件以上 11／規則の二重 0（検出式 0種のうち。common直下のファイルを含むもの 0）
+**件数**: 出力 13（ファイル 12・人が見るもの 1）／読み手0件 0／テストだけ 0／1件 1／2件以上 11／規則の二重 0（検出式 3種のうち。common直下のファイルを含むもの 0）
 
 **誰も読まないキー**: **41**（この段階のJSONのキーで今の書き手のコードにある 224 のうち。下の「誰も読まないキー」。今の書き手のコードに無いキー 0 は数えない）
 
@@ -61,7 +61,7 @@
 ### `common/filing_text/data/{T}/{Q}_{accession}.json.gz`（2件以上）
 - 起動元: .github/workflows/SEC_Data_Update.yml・.github/workflows/TANUKI_TAIL_SEC_Items.yml
 - Python・保存済みファイル: `common/filing_text/store.py` 行 69・83・92・135・167・172・182・184・188（経由 `common/filing_text/store.py::read_record`、`common/filing_text/store.py::record_path`）
-- Python・保存済みファイル: `common/risk_marks.py` 行 154・191・201（経由 `common/filing_text/store.py::read_record`）
+- Python・保存済みファイル: `common/risk_marks.py` 行 210・247・257（経由 `common/filing_text/store.py::read_record`）
 - Python・保存済みファイル: `common/sec_data/fetcher.py` 行 448・453（経由 `common/filing_text/store.py::read_record`）
 - Python・保存済みファイル: `common/system_health.py` 行 1290・1339・1559・1561・1664（経由 `common/filing_text/store.py::read_record`）
 - Python・保存済みファイル: `src/tail/sec_items_fetcher.py` 行 190（経由 `common/filing_text/store.py::read_record`）
@@ -204,7 +204,7 @@
 ### `docs/common/risk_marks/{T}.json`（2件以上）
 - 起動元: .github/workflows/SEC_Data_Update.yml
 - 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `latest`(3)・`latest_filing_date`(1)・`latest_period`(3)・`marks`(2)・`periods_read`(2)・`rule_version`(2)・`ticker`(4)
-- Python・保存済みファイル: `common/risk_marks.py` 行 177・183
+- Python・保存済みファイル: `common/risk_marks.py` 行 233・239
 - Python・保存済みファイル: `common/system_health.py` 行 1335・1561・1664（経由 `common/risk_marks.py::load`）
 - テスト・保存済みファイル: `tests/test_risk_marks.py` 行 78・82・89・91・95（経由 `common/risk_marks.py::load`、`common/risk_marks.py::path_for`）
 - テスト・保存済みファイル: `tests/test_sec_freshness.py` 行 505（経由 `common/risk_marks.py::load`）
@@ -444,6 +444,8 @@
 
 | 規則 | ファイル数 | 場所 | common直下を含む |
 |---|---|---|---|
+
+1か所だけのもの: 内部統制の重要な欠陥・有効性の検出式（開示の本文の語）（1）・事業継続の疑義の検出式（開示の本文の語）（0）・ATM（市場で随時売る増資枠）の検出式（開示の本文の語）（1）
 
 ## 本番外のコード（common/screening）
 
