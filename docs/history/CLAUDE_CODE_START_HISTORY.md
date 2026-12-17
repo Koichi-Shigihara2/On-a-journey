@@ -8,6 +8,8 @@
 
 ## 2026-12-17 済んだ手順
 
+- 2026-12-17: **手順69 ① 合格**。12-16 夜の回（Market_Pulse_Update run 49909444817、success）のログに「事後分析の材料: 2026-12-16: 起動しない（S&P500 +0.9σ・NASDAQ +0.8σ）」。`docs/market-monitor/market-pulse/data/materials/` は公開の commit（12-16）の後に増えていない。②（±2σの夜）は発火待ちのまま
+- 2026-12-17: STONKS-DEFICIT-REALITY-EPIC-1 ③（開示の本文の保存）を公開（`fab4609b52`）。残りは④だけ
 - 2026-12-17: **手順70 合格**。`docs/portfolio/scenario/CRWV/base.json` の `base_intrinsic_value` が 11.02（`00488d1883`、12-17 03:42 JST の TANUKI TAIL RSS Monitor が作り直した。PHASE2-CAP の公開前の回の 33.94 から）
 
 ## 2026-12-16 終業で「今の状態」から移した日付つきの行（2026-12-16〜2026-12-14）

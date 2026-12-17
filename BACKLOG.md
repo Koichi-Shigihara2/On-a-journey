@@ -1981,13 +1981,13 @@ Phase 2の説明も「取得時検証6項目の実装」から「複数ソース
 - **営業利益に含まれる、現金を伴わない評価損益で回帰が歪む。** 保有のSOUNは2026-11-05にR² 0.393で「見込み不明」だったが、2026-11-19の`profitability.json`ではR² 0.696・0.72四半期で「黒字化目前」に戻った。営業利益が条件付き対価（アーンアウト）の評価損益で振れる（2025/Q1 +128.1M、2025/Q4 +42.6M、9か月2026で評価益67.1M）一方、営業CFは4四半期続けて悪化（−21.9→−26.3→−33.7→−36.0M）しており、10-Qの実態（会社の目標は2027年後半に調整後EBITDA黒字）と合わない。決めること（Koichi）: (a) 営業利益から評価損益のタグ（BusinessCombinationContingentConsideration系）を除く、(b) 回帰の軸を営業CFの率にする、(c) 両方を出して食い違いを印にする。STEP 0で、評価損益のある銘柄が98銘柄中いくつか、タグが取れるかを調べる
 
 #### ③ [3/4] MD&Aの本文を保存する（設計の拡張）
-**実装（2026-12-17、ブランチ `filing-text-1`、未公開）:** `common/filing_text/`（`extract.py`＝切り出し、`store.py`＝取得と保存）。10-K・10-Q は MD&A とリスク要因の2節＋法的手続きの抜粋を直近8本、DEF 14A は全文を直近1本。対象は STONKS SILO ∪ 保有・TAIL（今は27銘柄、240本、gzip 13MB）。取得は週1の SEC_Data_Update（submissions の同じ応答）と TAIL の SEC Items、本番の読み手は TAIL の3項目と System Health [T]。理論株価・判定の変化0（101銘柄）。公開後の確認＝最初の日曜の SEC_Data_Update と月曜の TAIL SEC Items の回で、取得の失敗0・[T] ✅・TAIL の3項目が変わらないこと。詳しくは `STONKS_DEFICIT_REALITY_STEP0.md` §6-7
+**公開済み（2026-12-17、`fab4609b52`。ブランチ `filing-text-1`）:** `common/filing_text/`（`extract.py`＝切り出し、`store.py`＝取得と保存）。10-K・10-Q は MD&A とリスク要因の2節＋法的手続きの抜粋を直近8本、DEF 14A は全文を直近1本。対象は STONKS SILO ∪ 保有・TAIL（今は27銘柄、240本、gzip 13MB）。取得は週1の SEC_Data_Update（submissions の同じ応答）と TAIL の SEC Items、本番の読み手は TAIL の3項目と System Health [T]。理論株価・判定の変化0（101銘柄）。公開後の確認＝最初の日曜の SEC_Data_Update と月曜の TAIL SEC Items の回で、取得の失敗0・[T] ✅・TAIL の3項目が変わらないこと。詳しくは `STONKS_DEFICIT_REALITY_STEP0.md` §6-7
 - 現状: `sec_items_fetcher.py`は本文を最大60,000文字取得するが、保存するのは`section_text[:2000]`だけで、MD&Aでは冒頭の定型文（将来見通しの注意書き・会社概要）だけが残る。対象は保有銘柄（TAIL）だけで、STONKSの銘柄は無い
 - やること: 結果の説明（Results of Operations）と資金（Liquidity and Capital Resources）の節を保存する。対象をSTONKSの銘柄にも広げるか、共通部品（フェーズG）にするかを決める
 - 本文の保存の対象に **DEF 14A** も足す（[[EVENT-RISK-UNMODELED-1]] の本文が要る印〈関連当事者・親族・議決権〉の材料。`EVENT_RISK_STEP0.md` §6-4、2026-12-16 決定）
 - 決めること（Koichi）: 保存の場所（TAILの下 か common の下）、対象銘柄の範囲
 
-#### ④ [4/4] 開示本文からリスクの印を立てる（新機能・参考表示のみ）
+#### ④ [4/4] 開示本文からリスクの印を立てる（新機能・参考表示のみ）。**この EPIC の残りは④だけ（①②③は公開済み）**
 - 対象: 事業継続の疑義（going concern）、内部統制のmaterial weakness、人員削減・再編（8-K）、株式売出し枠（ATM）の残りと四半期の売却額
 - 原則: AIや規則での抜き出しは参考表示にとどめ、判定・理論株価の計算には入れない（FCF-OUTLIER-QUAL-1と同じ）
 - ATMの残りは[[DILUTION-DEFINITION-UNIFY-1]]の希薄化（定義v2の増資÷時価総額）とのつなぎ方を決める
