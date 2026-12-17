@@ -193,17 +193,18 @@
       font-family: var(--mono);
       text-align: right;
     }
+    .about { margin: 28px 0 0; border: 1px solid var(--bdr); background: var(--sur); }
+    .about summary { padding: 10px 14px; cursor: pointer; font-weight: 600; font-size: 13px; }
+    .about dl { margin: 0; padding: 4px 16px 12px; font-size: 12px; line-height: 1.8; }
+    .about dt { color: var(--acc); font-family: var(--mono); font-size: 11px; margin-top: 6px; }
+    .about dd { margin: 0; color: var(--mut); }
   </style>
   <link rel="stylesheet" href="../../common/site-theme.css">
 </head>
 <body data-tool="eps">
 <div class="shell">
   <header>
-    <a href="/On-a-journey/" class="logo" aria-label="Go to home">
-      <img src="../../common/images/logo.png" alt="TANUKI" style="height:30px; width:auto; object-fit:contain">
-      <span class="logo-dot"></span>
-      Adjusted EPS Analyzer
-    </a>
+    <a class="logo"></a>
     <div class="hdr-r">
       <div class="nav-links"></div>
       <div class="search-box">
@@ -223,13 +224,23 @@
           <th>会社名</th>
           <th>最新決算日</th>
           <th>GAAP EPS</th>
-          <th>Adjusted EPS</th>
+          <th>調整後 EPS</th>
           <th>YoY成長率</th>
-          <th>AdjEPS信頼性</th>
+          <th title="差分比率の大きさで分けた区分（なし・小・中・大）。過大調整は調整後がGAAPより小さい">調整の大きさ</th>
         </tr>
       </thead>
     </table>
   </div>
+
+  <details class="about">
+    <summary>この画面について（何を、どう読むか）</summary>
+    <dl>
+      <dt>問い</dt><dd>決算書の利益（GAAP EPS）は、その会社の稼ぐ力を正しく表しているか。調整後の利益との差は「実力が隠れている」サインか、「見せ方が甘い」サインか。</dd>
+      <dt>考え方</dt><dd>SEC の決算データから調整項目（株式報酬・買収の償却・一過性の費用など）を抜き出し、税の効果を引いて調整後EPSを出す（会社が公表する Non-GAAP EPS ではなく自前の計算）。差分比率＝（調整後−GAAP）÷｜GAAP｜。差分比率が50%超で理論株価より10%以上安い銘柄を「過小評価候補」、差分比率が−20%未満の銘柄を「過大評価注意」とする。「理論株価との差」は TANUKI VALUATION の値を借りている。</dd>
+      <dt>読み方</dt><dd>ダッシュボードで差の大きい銘柄を拾い、個別で調整の中身（何を足し戻したか、毎期続くか）、PER、経営者の実行力、ROTCE を見る。色は全画面共通で、緑＝前向き・黄＝中立／中身を確かめる・赤＝慎重・灰＝判定しない。</dd>
+      <dt>この画面では分からないこと</dt><dd>足し戻した費用が本当に一時的か（株式報酬は毎期出る実費）。GAAP がゼロに近いと差分比率が極端に大きくなる（例: 数万%）。決算データの更新は週1回で、決算の後にしか変わらない。割安かどうかの最終判断は TANUKI SCORE。</dd>
+    </dl>
+  </details>
 </div>
 
 <!-- スクリプト -->
@@ -276,14 +287,18 @@
         {
           data: 'health',
           render: function(data) {
-            const health = data || 'Good';
-            let cls = 'health-';
-            if (health === 'Excellent') cls += 'Excellent';
-            else if (health === 'Good') cls += 'Good';
-            else if (health === 'Caution') cls += 'Caution';
-            else if (health === 'Warning') cls += 'Warning';
-            else cls += 'Error';
-            return '<span class="health-badge ' + cls + '" title="Excellent:調整ゼロ / Good:一過性のみ / Caution:一部疑義 / Warning:信頼性低">' + health + '</span>';
+            // 区分の言葉（調整なし・調整小・調整中・調整大・過大調整）は summary.json のまま。表示だけ「調整の大きさ」の1語にする
+            const health = data || '—';
+            const LABEL = { '調整なし': 'なし', '調整小': '小', '調整中': '中', '調整大': '大' };
+            const STYLE = {
+              '調整なし': 'background:rgba(16,185,129,.15);color:var(--grn)',
+              '調整小': 'background:rgba(16,185,129,.10);color:#6ee7b7',
+              '調整中': 'background:rgba(245,158,11,.15);color:var(--amb)',
+              '調整大': 'background:rgba(244,63,94,.25);color:var(--red);font-weight:700;border:1px solid rgba(244,63,94,.4)',
+              '過大調整': 'background:rgba(244,63,94,.15);color:var(--red)'
+            };
+            const st = STYLE[health] || 'background:rgba(100,116,139,.15);color:var(--mut)';
+            return '<span class="health-badge" style="' + st + '" title="なし: 差分0% / 小: 1〜20% / 中: 21〜80% / 大: 81%以上 / 過大調整: 調整後がGAAPより小さい（' + health + '）">' + (LABEL[health] || health) + '</span>';
           }
         }
       ],
@@ -316,6 +331,7 @@
     }
   });
 </script>
+  <script src="../../common/site-header.js"></script>
   <script src="../../common/site-nav.js"></script>
 </body>
 </html>

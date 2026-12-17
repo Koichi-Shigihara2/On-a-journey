@@ -361,18 +361,30 @@
     @media (max-width: 1100px) {
       .hdr-right { width: 100%; justify-content: flex-end; }
     }
+
+    /* この画面について・用語（全画面共通の型） */
+    .about, .terms { margin: 28px 0 0; border: 1px solid var(--bdr); background: var(--sur); }
+    .about summary, .terms summary { padding: 10px 14px; cursor: pointer; font-weight: 600; font-size: 13px; }
+    .about dl, .terms dl { margin: 0; padding: 4px 16px 12px; font-size: 12px; line-height: 1.8; }
+    .about dt, .terms dt { color: var(--acc); font-family: var(--mono); font-size: 11px; margin-top: 6px; }
+    .about dd, .terms dd { margin: 0; color: var(--sub, var(--mut)); }
+    .sum-band { background: var(--sur); border: 1px solid var(--bdr); border-left: 3px solid var(--acc); padding: 10px 18px; margin: 14px 0 6px; }
+    .sum-band .sb-title { font-family: var(--mono); font-size: 15px; font-weight: 700; margin-bottom: 2px; }
+    .sb-row { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; font-size: 13px; padding: 6px 0; border-top: 1px solid var(--bdr); }
+    .sb-row:first-of-type { border-top: none; }
+    .sb-k { color: var(--mut); font-family: var(--mono); font-size: 12px; min-width: 170px; }
+    .sb-k a { color: var(--mut); text-decoration: none; border-bottom: 1px dotted var(--mut); }
+    .sb-v { color: var(--txt); }
+    .sb-v b { font-family: var(--mono); }
+    .v-grn { color: var(--grn); } .v-amb { color: var(--amb); } .v-gray { color: var(--mut); }
 </style>
   <link rel="stylesheet" href="../../common/site-theme.css">
 </head>
 <body data-tool="eps">
   <!-- ヘッダー -->
-  <div class="hdr">
+  <header class="hdr">
     <div class="hdr-inner">
-      <a href="../../" class="logo">
-        <img src="../../common/images/logo.png" alt="AEA" style="height:26px;width:auto;object-fit:contain">
-        <span class="logo-dot"></span>
-        Adjusted EPS Analyzer
-      </a>
+      <a class="logo"></a>
       <div class="hdr-right" style="display:flex;align-items:center;gap:20px;flex-wrap:wrap;justify-content:flex-end">
         <nav class="nav-links"></nav>
         <div class="search-row">
@@ -381,7 +393,7 @@
         </div>
       </div>
     </div>
-  </div>
+  </header>
 
   <div class="shell">
     <nav data-sub-nav><a href="index.html">ダッシュボード</a><a href="tickers.html">銘柄一覧</a></nav>
@@ -408,11 +420,14 @@
           </div>
         </div>
         <div class="ticker-meta">
-          <span style="font-family:var(--mono);font-size:9px;color:var(--mut);letter-spacing:.06em;margin-right:2px">AdjEPS信頼性</span>
-          <span id="health-badge" class="health-badge badge-調整なし" title="調整なし: 差分0%&#10;調整小: 差分1〜20%（過小評価リスク低）&#10;調整中: 差分21〜80%（実力が見えにくい可能性）&#10;調整大: 差分81%以上（過小評価注目）&#10;過大調整: Adj &lt; GAAP（過大評価注意）&#10;Error: 分析不能">調整なし</span>
+          <span style="font-family:var(--mono);font-size:9px;color:var(--mut);letter-spacing:.06em;margin-right:2px">調整の大きさ</span>
+          <span id="health-badge" class="health-badge badge-調整なし" title="なし: 差分0%&#10;小: 差分1〜20%（過小評価リスク低）&#10;中: 差分21〜80%（実力が見えにくい可能性）&#10;大: 差分81%以上（過小評価注目）&#10;過大調整: Adj &lt; GAAP（過大評価注意）&#10;Error: 分析不能">なし</span>
           <span class="last-updated" id="last-updated"></span>
         </div>
       </div>
+
+      <!-- この銘柄の結論（帯） -->
+      <div id="eps-band"></div>
 
       <!-- メトリクスカード -->
       <div class="metrics-grid">
@@ -567,6 +582,24 @@
         <div class="scrollable-adjustments" id="adjustments-accordion"></div>
       </div>
 
+      <details class="terms" id="terms">
+        <summary>用語と計算方法</summary>
+        <dl>
+          <dt>ROTCE・P/TBV</dt><dd id="rotce-terms"></dd>
+          <dt>確信度</dt><dd>調整項目ごとに、AI がその費用を一時的と見る確からしさ（一過性確信度）。記録は AI 分析を行った四半期（今は最新の四半期）だけにあり、それより古い四半期は「記録なし」。</dd>
+        </dl>
+      </details>
+
+      <details class="about">
+        <summary>この画面について（何を、どう読むか）</summary>
+        <dl>
+      <dt>問い</dt><dd>決算書の利益（GAAP EPS）は、その会社の稼ぐ力を正しく表しているか。調整後の利益との差は「実力が隠れている」サインか、「見せ方が甘い」サインか。</dd>
+      <dt>考え方</dt><dd>SEC の決算データから調整項目（株式報酬・買収の償却・一過性の費用など）を抜き出し、税の効果を引いて調整後EPSを出す（会社が公表する Non-GAAP EPS ではなく自前の計算）。差分比率＝（調整後−GAAP）÷｜GAAP｜。差分比率が50%超で理論株価より10%以上安い銘柄を「過小評価候補」、差分比率が−20%未満の銘柄を「過大評価注意」とする。「理論株価との差」は TANUKI VALUATION の値を借りている。</dd>
+      <dt>読み方</dt><dd>ダッシュボードで差の大きい銘柄を拾い、個別で調整の中身（何を足し戻したか、毎期続くか）、PER、経営者の実行力、ROTCE を見る。色は全画面共通で、緑＝前向き・黄＝中立／中身を確かめる・赤＝慎重・灰＝判定しない。</dd>
+      <dt>この画面では分からないこと</dt><dd>足し戻した費用が本当に一時的か（株式報酬は毎期出る実費）。GAAP がゼロに近いと差分比率が極端に大きくなる（例: 数万%）。決算データの更新は週1回で、決算の後にしか変わらない。割安かどうかの最終判断は TANUKI SCORE。</dd>
+        </dl>
+      </details>
+
     </div><!-- /#content -->
   </div><!-- /.shell -->
 
@@ -650,7 +683,7 @@
           ? `${currentTicker} — ${companyName}`
           : currentTicker;
         document.getElementById('last-updated').innerText =
-          `最終更新: ${new Date(quarterlyData.last_updated).toLocaleDateString('ja-JP')}`;
+          `${new Date(quarterlyData.last_updated).toLocaleDateString('ja-JP')}`;
 
         setInitialDateRange(quarterlyData.quarters);
         // ページ内検索で切り替えたときも URL の ?ticker= を合わせる（履歴は増やさない）
@@ -667,12 +700,33 @@
         switchTab('quarterly');
         updateTanukiInfo(tanukiData);
         renderExecutionMetrics(quarterlyData.execution_metrics);
-        renderRotce(currentTicker);
+        Promise.resolve(renderRotce(currentTicker)).catch(() => {}).finally(renderEpsBand);
       } catch (error) {
         console.error('Error:', error);
         showLoading(false);
         document.getElementById('error').style.display = 'block';
       }
+    }
+
+    // この銘柄の結論（帯）: 調整の大きさ／PER（調整後とGAAPの差）／自社比の目安。各区画が出した値をそのまま並べる（新しい計算はしない）
+    function renderEpsBand() {
+      const el = document.getElementById('eps-band');
+      if (!el) return;
+      const txt = id => { const e = document.getElementById(id); return e ? e.innerText.trim() : ''; };
+      const vis = id => { const e = document.getElementById(id); return e && e.style.display !== 'none'; };
+      const hb = document.getElementById('health-badge');
+      const per = vis('per-comparison') && txt('per-gaap') !== '—'
+        ? `GAAP ${txt('per-gaap')} → 調整後 ${txt('per-adj')}（差 ${txt('per-delta')}${txt('per-delta-exp') ? '、' + txt('per-delta-exp') : ''}）`
+        : '—';
+      const sigEl = document.getElementById('rotce-signal');
+      const sig = vis('rotce-panel') && sigEl && sigEl.innerText.trim() !== '—'
+        ? `<span style="color:${sigEl.style.color || 'var(--txt)'}">${sigEl.innerText.trim()}</span>（ROTCE・P/TBV）` : '—';
+      el.innerHTML = `<div class="sum-band">
+        <div class="sb-title">この銘柄の結論</div>
+        <div class="sb-row"><span class="sb-k">調整の大きさ</span><span class="sb-v">${hb ? `<span class="${hb.className}">${hb.innerText}</span>` : '—'}</span></div>
+        <div class="sb-row"><span class="sb-k"><a href="#per-comparison">PER（調整後とGAAPの差）</a></span><span class="sb-v">${per}</span></div>
+        <div class="sb-row"><span class="sb-k"><a href="#rotce-panel">自社の過去と比べた目安</a></span><span class="sb-v">${sig}</span></div>
+      </div>`;
     }
 
     function renderExecutionMetrics(metrics) {
@@ -927,8 +981,9 @@
       const filledNow = cur.filled_from_annual && cur.ptbv != null
         ? `直近値は、期末日に無い控除項目（${Object.keys(cur.filled_components || {}).map(c => ROTCE_COMPONENT_LABEL[c] || c).join('・')}）を年度末の値で補っています。` : '';
       document.getElementById('rotce-foot').innerHTML =
-        '参考表示です。TANUKI SCORE・TANUKI VALUATIONの判定や計算には使っていません。' + filledNow + '<br>'
-        + 'ROTCE＝その四半期の普通株主帰属純利益（希薄化後。タグが無い四半期は純利益）×4÷有形自己資本（前の四半期末と当四半期末の平均。前の四半期末が無い・マイナスなら当四半期末だけ）。'
+        '参考表示です。TANUKI SCORE・TANUKI VALUATIONの判定や計算には使っていません。' + filledNow + '計算方法と目安の決め方は末尾の<a href="#terms" onclick="document.getElementById(\'terms\').open=true" style="color:var(--acc)">「用語と計算方法」</a>。';
+      document.getElementById('rotce-terms').innerHTML =
+        'ROTCE＝その四半期の普通株主帰属純利益（希薄化後。タグが無い四半期は純利益）×4÷有形自己資本（前の四半期末と当四半期末の平均。前の四半期末が無い・マイナスなら当四半期末だけ）。'
         + '参考（TTM）＝直近4四半期の普通株主帰属純利益（同上）の合計÷有形自己資本（当四半期末と過去4つの四半期末、計5つの平均。取れない・マイナスの期末は除いて平均）。自社比の目安のROTCEはこの値で比べる（四半期の年率は一過性の四半期を4倍にするため）。'
         + 'ROTCEのグラフの縦軸は、その銘柄の系列の5〜95パーセンタイルと会社発表の値の範囲。外れた点は端に寄せた赤い▲▼（カーソルで実際の値）。'
         + '有形自己資本＝純資産−優先株−のれん−無形資産（純資産が非支配持分込みのときは非支配持分も引く）。'
@@ -1191,14 +1246,15 @@
       const commentEl = document.getElementById('ai-comment');
       const sourcesEl = document.getElementById('ai-sources');
       if (!ai) {
-        badge.innerText   = '調整なし';
+        badge.innerText   = 'なし';
         badge.className   = 'health-badge badge-調整なし';
         commentEl.innerHTML = '<span style="color:var(--mut)">分析コメント準備中</span>';
         sourcesEl.innerHTML = '';
         return;
       }
       const h = ai.health || '調整なし';
-      badge.innerText = h;
+      // 区分の言葉はデータのまま。表示だけ「調整の大きさ: 中」のように1語にする（「調整中」が作業中に読めるため）
+      badge.innerText = ({ '調整なし': 'なし', '調整小': '小', '調整中': '中', '調整大': '大' })[h] || h;
       badge.className = `health-badge badge-${h.replace(/[（）\s]/g, '')}`;
       commentEl.innerHTML = `<p>${ai.comment || '分析コメント準備中'}</p>`;
       if (ai.sources && ai.sources.length) {
@@ -1456,7 +1512,7 @@
                    <span class="conf-bar-bg"><span class="conf-bar-fill" style="width:${(conf*100).toFixed(0)}%;background-position:${((1-conf)*100).toFixed(0)}% 0"></span></span>
                    <span class="conf-val">${(conf*100).toFixed(0)}%</span>
                  </span>`
-              : '<span style="color:var(--mut);font-size:10px">-</span>';
+              : '<span style="color:var(--mut);font-size:10px" title="AI 分析を行った四半期（最新）だけに確信度の記録がある">記録なし</span>';
             html += `<tr>
               <td>${item.item_name}</td>
               <td class="amt-cell">+$${(item.net_amount/1e6).toFixed(1)}M</td>
@@ -1535,6 +1591,7 @@
       loadTicker();
     };
   </script>
+  <script src="../../common/site-header.js"></script>
   <script src="../../common/ticker-links.js"></script>
   <script src="../../common/site-nav.js"></script>
 </body>

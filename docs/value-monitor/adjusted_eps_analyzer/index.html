@@ -38,8 +38,25 @@
     .sec { font-family: var(--mono); font-size: 15px; font-weight: 700; color: var(--mut); margin: 28px 0 14px; display: flex; align-items: center; gap: 10px; }
     .sec::after { content: ''; flex: 1; height: 1px; background: var(--bdr); }
     .sec.grn { color: var(--grn); }
+    .sec.amb { color: var(--amb); }
     .sec.red { color: var(--red); }
 
+
+    /* この画面について・用語（全画面共通の型） */
+    .about, .terms { margin: 28px 0 0; border: 1px solid var(--bdr); background: var(--sur); }
+    .about summary, .terms summary { padding: 10px 14px; cursor: pointer; font-weight: 600; font-size: 13px; }
+    .about dl, .terms dl { margin: 0; padding: 4px 16px 12px; font-size: 12px; line-height: 1.8; }
+    .about dt, .terms dt { color: var(--acc); font-family: var(--mono); font-size: 11px; margin-top: 6px; }
+    .about dd, .terms dd { margin: 0; color: var(--sub, var(--mut)); }
+    .sum-band { background: var(--sur); border: 1px solid var(--bdr); border-left: 3px solid var(--acc); padding: 10px 18px; margin: 14px 0 6px; }
+    .sum-band .sb-title { font-family: var(--mono); font-size: 15px; font-weight: 700; margin-bottom: 2px; }
+    .sb-row { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; font-size: 13px; padding: 6px 0; border-top: 1px solid var(--bdr); }
+    .sb-row:first-of-type { border-top: none; }
+    .sb-k { color: var(--mut); font-family: var(--mono); font-size: 12px; min-width: 170px; }
+    .sb-k a { color: var(--mut); text-decoration: none; border-bottom: 1px dotted var(--mut); }
+    .sb-v { color: var(--txt); }
+    .sb-v b { font-family: var(--mono); }
+    .v-grn { color: var(--grn); } .v-amb { color: var(--amb); } .v-gray { color: var(--mut); }
     .card { background: var(--sur); border: 1px solid var(--bdr); padding: 18px 20px; }
 
     /* ── ピン表示セクション ── */
@@ -53,8 +70,8 @@
       text-decoration: none; color: var(--txt); cursor: pointer;
       transition: border-color .15s;
     }
-    .pin-chip.opp { border-color: rgba(16,185,129,.4); background: rgba(16,185,129,.06); color: var(--txt); }
-    .pin-chip.opp:hover { border-color: var(--grn); color: var(--grn); }
+    .pin-chip.opp { border-color: rgba(245,158,11,.5); background: rgba(245,158,11,.08); color: var(--txt); }
+    .pin-chip.opp:hover { border-color: var(--amb); color: var(--amb); }
     .pin-chip.ovr { border-color: rgba(244,63,94,.35); background: rgba(244,63,94,.05); color: var(--txt); }
     .pin-chip.ovr:hover { border-color: var(--red); color: var(--red); }
     .pin-chip-ratio { font-size: 12px; color: var(--mut); }
@@ -109,7 +126,7 @@
     /* ── バッジ ── */
     .health-badge { display: inline-block; font-family: var(--mono); font-size: 13px; padding: 4px 10px; border-radius: 2px; }
     .sm-badge { display: inline-block; font-family: var(--mono); font-size: 13px; padding: 4px 10px; border-radius: 2px; margin-left: 4px; vertical-align: middle; white-space: nowrap; }
-    .badge-opp  { background: rgba(16,185,129,.15); color: var(--grn); }
+    .badge-opp  { background: rgba(245,158,11,.15); color: var(--amb); }
     .badge-tran { background: rgba(245,158,11,.15);  color: var(--amb); }
     .badge-warn { background: rgba(244,63,94,.15);   color: var(--red); }
 
@@ -165,9 +182,20 @@
   <nav data-sub-nav><a href="index.html" class="active">ダッシュボード</a><a href="tickers.html">銘柄一覧</a></nav>
   <div class="last-updated" id="last-updated"></div>
 
+  <div id="eps-summary"></div>
   <div id="dashboard-content">
     <div class="empty"><span class="spin"></span>データを読み込み中...</div>
   </div>
+
+  <details class="about">
+    <summary>この画面について（何を、どう読むか）</summary>
+    <dl>
+      <dt>問い</dt><dd>決算書の利益（GAAP EPS）は、その会社の稼ぐ力を正しく表しているか。調整後の利益との差は「実力が隠れている」サインか、「見せ方が甘い」サインか。</dd>
+      <dt>考え方</dt><dd>SEC の決算データから調整項目（株式報酬・買収の償却・一過性の費用など）を抜き出し、税の効果を引いて調整後EPSを出す（会社が公表する Non-GAAP EPS ではなく自前の計算）。差分比率＝（調整後−GAAP）÷｜GAAP｜。差分比率が50%超で理論株価より10%以上安い銘柄を「過小評価候補」、差分比率が−20%未満の銘柄を「過大評価注意」とする。「理論株価との差」は TANUKI VALUATION の値を借りている。</dd>
+      <dt>読み方</dt><dd>ダッシュボードで差の大きい銘柄を拾い、個別で調整の中身（何を足し戻したか、毎期続くか）、PER、経営者の実行力、ROTCE を見る。色は全画面共通で、緑＝前向き・黄＝中立／中身を確かめる・赤＝慎重・灰＝判定しない。</dd>
+      <dt>この画面では分からないこと</dt><dd>足し戻した費用が本当に一時的か（株式報酬は毎期出る実費）。GAAP がゼロに近いと差分比率が極端に大きくなる（例: 数万%）。決算データの更新は週1回で、決算の後にしか変わらない。割安かどうかの最終判断は TANUKI SCORE。</dd>
+    </dl>
+  </details>
 </div>
 
 <script>
@@ -199,6 +227,15 @@ function fmtDiff(v) { return v == null ? '—' : (v >= 0 ? '+$' : '-$') + Math.a
 function fmtRatio(v)  { return v != null ? (v >= 0 ? '+' : '') + v.toFixed(1) + '%' : '—'; }
 function fmtPct(v)    { return v != null ? (v >= 0 ? '+' : '') + (v * 100).toFixed(1) + '%' : '—'; }
 function fmtGrowth(v) { return v != null ? (v >= 0 ? '+' : '') + (v * 100).toFixed(1) + '%' : '—'; }
+
+
+// 市場の地合いは MARKET PULSE の買いの判断（BUY チェックリスト）の結論を読む（SCORE と同じ表し方）
+function buyVerdict(bc, fg) {
+  if (!bc) return { text: '—', cls: 'v-gray' };
+  const f = bc.fg_score ?? fg;
+  if (!bc.triggered) return { text: `点検しない（F&G ${f != null ? Math.round(f) : '—'}。25以下で点検）`, cls: 'v-gray' };
+  return { text: `${bc.action}（確認3つのうち${bc.points}つ）`, cls: (bc.action || '').startsWith('BUY') ? 'v-grn' : 'v-amb' };
+}
 
 // ── 投資機会スコア計算 ──
 function calcOppScore(t) {
@@ -266,12 +303,29 @@ function toggleTranFilter() {
 
     let html = '';
 
+    // ── 今日の結論（帯） ──
+    let mkt = null;
+    try { const mr = await fetch('../../market-monitor/market-pulse/data/latest.json', { cache: 'no-cache' }); if (mr.ok) mkt = await mr.json(); } catch (_) {}
+    const bv = buyVerdict(mkt?.buy_checklist, mkt?.fear_greed?.score);
+    const bigAdj = tickers.filter(t => t.health === '調整大');
+    const tranN = tickers.filter(t => t.gaap_to_adj_positive).length;
+    document.getElementById('eps-summary').innerHTML = `
+      <div class="sum-band">
+        <div class="sb-title">今日の結論</div>
+        <div class="sb-row"><span class="sb-k"><a href="../../market-monitor/market-pulse/#buy">市場の買いの判断（MARKET PULSE）</a></span><span class="sb-v ${bv.cls}">${bv.text}</span></div>
+        <div class="sb-row"><span class="sb-k">調整の大きさで拾った銘柄</span><span class="sb-v">
+          <span style="color:var(--amb)">過小評価候補</span> <b>${oppGroup.length}</b> ・
+          調整が大きい（調整大） <b>${bigAdj.length}</b> ・
+          <span style="color:var(--red)">調整で悪く見える（過大評価注意）</span> <b>${warnGroup.length}</b> ・
+          黒字転換 <b>${tranN}</b>（全 ${tickers.length} 銘柄）</span></div>
+      </div>`;
+
     // ── ピン表示：2軸グループ ──
     if (oppGroup.length > 0 || warnGroup.length > 0) {
       html += '<div class="pin-section">';
 
       if (oppGroup.length > 0) {
-        html += '<div class="sec grn">👁 過小評価候補 — Non-GAAP調整で実力が隠れている可能性</div>';
+        html += '<div class="sec amb">👁 過小評価候補 — 調整で実力が隠れている可能性（中身を個別で確かめる）</div>';
         html += '<div class="pin-group"><div class="pin-chips">';
         oppGroup.forEach(t => {
           const dr = t.deviation_rate != null ? fmtPct(t.deviation_rate) : '—';
@@ -279,7 +333,7 @@ function toggleTranFilter() {
           html += `<a class="pin-chip opp" href="stock.html?ticker=${t.ticker}">
             <strong>${t.ticker}</strong>
             <span class="pin-chip-ratio">差分${fmtRatio(t.eps_ratio)}</span>
-            <span class="pin-chip-dev ${drClass}" title="TANUKI乖離率">${dr}</span>
+            <span class="pin-chip-dev ${drClass}" title="理論株価との差（VALUATION）">${dr}</span>
           </a>`;
         });
         html += '</div></div>';
@@ -303,7 +357,7 @@ function toggleTranFilter() {
     // ── 投資機会ランキング ──
     html += '<div class="sec opp-section-toggle" onclick="toggleOppSection()">🎯 投資機会ランキング<span class="opp-toggle-hint" id="opp-arrow">▲ 折りたたむ</span></div>';
     html += '<div id="opp-body">';
-    html += '<div class="opp-desc">投資機会スコア = EPS調整品質 × 成長率 × 割安度の3軸複合評価。スコアが高い銘柄ほど「良い利益成長が市場に未評価」の可能性が高い。</div>';
+    html += '<div class="opp-desc">投資機会スコア＝（差分比率〔500%で頭打ち〕÷500 ＋ YoY成長〔300%で頭打ち〕÷300）÷2。理論株価より安ければ（理論株価との差がプラス）1.3倍。対象は差分比率20%超か黒字転換の銘柄で、上位5つを出す。点は最高（1.3）を100ptとした値。差分比率が大きいほど点が上がるので、調整の質の良さは測っていない。この計算は作り直す予定。</div>';
     html += '<div class="card" style="margin-bottom:24px"><ul class="opp-list">';
     if (rankCandidates.length === 0) {
       html += '<li class="empty" style="padding:10px 0">対象銘柄なし</li>';
@@ -328,7 +382,7 @@ function toggleTranFilter() {
           <div class="opp-metrics">
             <span class="opp-m">差分比率 <strong style="color:var(--grn)">${fmtRatio(t.eps_ratio)}</strong></span>
             <span class="opp-m">YoY成長 <strong style="color:${(t.yoy_growth||0)>=0?'var(--grn)':'var(--red)'}">${fmtGrowth(t.yoy_growth)}</strong></span>
-            <span class="opp-m">乖離率 <strong style="color:${devCol}">${devTxt}</strong></span>
+            <span class="opp-m">理論株価との差 <strong style="color:${devCol}">${devTxt}</strong></span>
           </div>
         </li>`;
       });
@@ -352,7 +406,7 @@ function toggleTranFilter() {
     html += '<th data-tip="Adj EPS − GAAP EPS。プラス＝GAAPで実力が過小評価されている可能性">差分額</th>';
     html += '<th data-tip="差分額 ÷ |GAAP EPS| × 100。高いほどGAAPと実力の乖離が大きい">差分比率</th>';
     html += '<th data-tip="調整後EPSの前年同期比成長率。企業の実力ベースの成長を測る">YoY成長</th>';
-    html += '<th data-tip="TANUKIの理論株価と現在株価の乖離率。プラス＝割安、マイナス＝割高">乖離率</th>';
+    html += '<th data-tip="TANUKI VALUATION の理論株価と現在株価の差（乖離率）。プラス＝割安、マイナス＝割高">理論株価との差（VALUATION）</th>';
     html += '<th data-tip="EPS差分比率に基づく分類。調整大ほどNon-GAAP調整が大きく市場の誤認リスクが高い">調整区分</th>';
     html += '</tr></thead><tbody>';
 
@@ -363,7 +417,7 @@ function toggleTranFilter() {
       const diffNeg = (t.eps_diff || 0) < 0;
 
       const tranBadge = isTran ? '<span class="sm-badge badge-tran">⚡黒字転換</span>' : '';
-      const oppBadge  = isOpp  ? '<span class="sm-badge badge-opp">👁 投資機会候補</span>' : '';
+      const oppBadge  = isOpp  ? '<span class="sm-badge badge-opp">👁 過小評価候補</span>' : '';
       const warnBadge = isOver ? '<span class="sm-badge badge-warn">⚠️ 過大評価注意</span>' : '';
 
       const diffStyle  = diffNeg ? 'color:var(--red)' : 'color:var(--grn)';
