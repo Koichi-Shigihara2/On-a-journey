@@ -95,7 +95,27 @@
     .method-card code{font-family:var(--mono);font-size:10px;color:var(--acc);background:var(--sur2);padding:2px 6px;border-radius:3px}
 
     /* ── 凡例セクション ── */
-    .legend{margin-top:40px;padding-top:28px;border-top:1px solid var(--bdr)}
+    .legend{margin-top:20px}
+    /* UI共通化（2026-12-17）: 判定の4色（緑＝前向き・黄＝中立/様子見・赤＝慎重・灰＝判定しない。同じ色の中は 塗り＝強い・枠線＝弱い。TANUKI SCORE と同じ） */
+    .cat-badge{font-family:var(--mono);font-size:10px;padding:1px 6px;border-radius:3px;white-space:nowrap;display:inline-block}
+    .badge-BUY{background:rgba(16,185,129,.22);color:var(--grn);border:1px solid var(--grn)}
+    .badge-WATCH{background:rgba(245,158,11,.22);color:var(--amb);border:1px solid var(--amb)}
+    .badge-HOLD{color:var(--amb);border:1px solid var(--amb)}
+    .badge-TRIM{color:var(--red);border:1px solid var(--red)}
+    .badge-SELL{background:rgba(244,63,94,.22);color:var(--red);border:1px solid var(--red)}
+    .badge-PASS{color:var(--mut);border:1px solid var(--mut)}
+    .badge-UNDETERMINED{color:var(--mut);border:1px dashed var(--mut)}
+    .cat-act{display:block;font-size:10px;color:var(--mut);margin-top:2px;white-space:normal;line-height:1.35;min-width:80px;max-width:84px}
+    .held-mk{font-family:var(--mono);font-size:9px;color:var(--acc);border:1px solid var(--acc);padding:0 3px;margin-left:4px;border-radius:2px}
+    .page-note{font-size:12px;color:var(--mut);line-height:1.7;margin:12px 0 4px}
+    .page-note a{color:var(--acc)}
+    details.terms{margin-top:36px;border:1px solid var(--bdr);background:var(--sur)}
+    details.terms>summary{padding:10px 14px;cursor:pointer;font-weight:600;font-size:13px}
+    details.terms>.terms-body{padding:4px 16px 16px}
+    details.terms .methodology{margin-top:8px;padding-top:0;border-top:none}
+    .about dl{margin:0;padding:4px 2px 0;font-size:12px;line-height:1.8}
+    .about dt{color:var(--acc);font-family:var(--mono);font-size:11px;margin-top:6px}
+    .about dd{margin:0;color:var(--mut)}
     .legend-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px;margin-top:4px}
     .legend-card{background:var(--sur);border:1px solid var(--bdr);border-radius:8px;padding:20px}
     .legend-card h3{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--acc);margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--bdr)}
@@ -133,9 +153,8 @@
   <div class="last-updated" id="last-updated"></div>
 
   <div class="hero">
-    <h1 class="hero-title">TANUKI VALUATION</h1>
     <p class="hero-subtitle">
-      SEC実績データから動的WACC・3段階DCF・成長オプションを統合し、本質的価値を算出。FCFベースは銘柄特性に応じ自動判定。
+      SEC の実績から将来のフリーキャッシュフローを見積もり、3段階の DCF で今の価値に割り戻して、1株あたりの理論株価を出す。割引率は10%に固定（β込みは参考）。成長オプション・受注残・手元の現金などを足す。FCF の基準（5年平均か直近2年平均か）は銘柄ごとに自動で選ぶ。
     </p>
     <div class="formula-preview">
       <code>P<sub>t</sub> = V<sub>0</sub> × (1 + α) + RPO<sub>PV</sub> + GO<sub>PV</sub> &nbsp;|&nbsp; RICE = (G × VC_Factor × Q × CF) / WACC</code>
@@ -146,10 +165,6 @@
     <div class="stat-item">
       <div class="stat-value" id="total-tickers">--</div>
       <div class="stat-label">銘柄数</div>
-    </div>
-    <div class="stat-item">
-      <div class="stat-value" id="last-update">--</div>
-      <div class="stat-label">最終更新</div>
     </div>
     <div class="stat-item">
       <div class="stat-value" id="avg-moat">--</div>
@@ -166,6 +181,7 @@
       <thead>
         <tr>
           <th data-col="ticker"  data-type="str"  style="text-align:left">TICKER</th>
+          <th data-col="score"   data-type="str"  style="text-align:left" title="TANUKI SCORE の判定（理論株価との差に、事業の質・買う時期のよさ・期待の段階を合わせたもの）">判定<br><span style="font-weight:400;opacity:.6">SCORE</span></th>
           <th data-col="price"   data-type="num">現在株価</th>
           <th data-col="ivps"    data-type="num">理論株価<br><span style="font-weight:400;opacity:.6">BASE</span><span data-info="tvidx_ivps_base"></span></th>
           <th data-col="ivps_beta" data-type="num">理論株価<br><span style="font-weight:400;opacity:.6">β込み</span><span data-info="tvidx_ivps_beta"></span></th>
@@ -175,24 +191,39 @@
           <th data-col="rice_per" data-type="num">RICE/PER<span data-info="tvidx_rice_per"></span></th>
           <th data-col="ma200"   data-type="num">200MA<br><span style="font-weight:400;opacity:.6">乖離</span><span data-info="tvidx_ma200"></span></th>
           <th data-col="growth"  data-type="num">成長率<br><span style="font-weight:400;opacity:.6">BASE</span><span data-info="tvidx_growth"></span></th>
-          <th data-col="wacc"    data-type="num" class="grp-border">株主資本コスト(Ke)<span data-info="tvidx_wacc"></span></th>
+          <th data-col="wacc"    data-type="num" class="grp-border">株主資本<br>コスト(Ke)<span data-info="tvidx_wacc"></span></th>
           <th data-col="q"       data-type="num">Q<br><span style="font-weight:400;opacity:.6">OCF/NI</span><span data-info="tvidx_q"></span></th>
           <th data-col="cf"      data-type="num">CF<br><span style="font-weight:400;opacity:.6">投資効率</span><span data-info="tvidx_cf"></span></th>
           <th data-col="date"    data-type="str"  class="grp-border">更新日</th>
         </tr>
       </thead>
       <tbody id="table-body">
-        <tr><td colspan="14" id="status-msg">読み込み中...</td></tr>
+        <tr><td colspan="15" id="status-msg">読み込み中...</td></tr>
       </tbody>
     </table>
   </div>
 
+  <p class="page-note">行を押すと個別ページへ。この画面は理論株価と割安・割高を見るところで、買う・売るの判定は <a href="../tanuki_score/">TANUKI SCORE</a>、市場の地合いは <a href="../../market-monitor/market-pulse/#buy">MARKET PULSE の買いの判断</a> を読みます。</p>
+
+  <details class="terms about">
+    <summary>この画面について（何を、どう読むか）</summary>
+    <div class="terms-body"><dl>
+      <dt>問い</dt><dd>この銘柄の理論株価はいくらで、今の株価と比べて割安か割高か。その理論株価はどう組み立てたか。</dd>
+      <dt>考え方</dt><dd>会社が将来生み出すお金（フリーキャッシュフロー）を SEC の実績から見積もり、今の価値に割り戻す（3段階 DCF）。割引率は10%に固定し、市場の気分（β）を入れない値をメインにする。そこに成長の見込み・未実現の事業（成長オプション）・手元の現金などを足す。</dd>
+      <dt>読み方</dt><dd>乖離率がプラスなら割安、マイナスなら割高。β込みは参考値。RICE は、投資がどれだけ効率よく成長に変わっているかを銘柄どうしで比べる値。判定の色は全画面共通（緑＝前向き・黄＝中立／様子見・赤＝慎重・灰＝判定しない。同じ色の中は塗り＝強い、枠線＝弱い）。</dd>
+      <dt>この画面では分からないこと</dt><dd>今買うべきかの判定の理由（TANUKI SCORE）、市場の期待の段階（HYPE CORE）、調整後 EPS の質（EPS ANALYZER）。</dd>
+    </dl></div>
+  </details>
+
+  <details class="terms">
+    <summary>用語と計算方法（計算の方法・列とバッジの説明・読み方の注意）</summary>
+    <div class="terms-body">
   <div class="methodology">
-    <h2 class="section-title">METHODOLOGY</h2>
+    <h2 class="section-title">計算の方法</h2>
     <div class="method-grid">
       <div class="method-card">
-        <h3>動的WACC（CAPM）</h3>
-        <p>銘柄別β × 市場リスクプレミアムで個別のWACCを算出。高β銘柄ほど厳しく割引される。<br><code>WACC = Rf + β × (Rm - Rf)</code></p>
+        <h3>割引率（メインは10%固定・β込みは参考）</h3>
+        <p>メインの理論株価は割引率を10%（Rm）に固定し、βを入れない。参考の「β込み」は銘柄別βで株主資本コスト（Ke）を出して割り引く。高β銘柄ほど厳しく割り引かれる。<br><code>Ke = Rf + β × (Rm - Rf)</code></p>
       </div>
       <div class="method-card">
         <h3>FCFベース自動判定</h3>
@@ -226,7 +257,7 @@
   </div>
 
   <div class="legend">
-    <h2 class="section-title">TABLE LEGEND — 列・バッジの説明</h2>
+    <h2 class="section-title">列とバッジの説明</h2>
     <div class="legend-grid">
 
       <!-- 列の説明 -->
@@ -247,7 +278,7 @@
 
         <div class="legend-item">
           <div class="legend-term">乖離率</div>
-          <div class="legend-desc">（理論株価BASE − 現在株価）÷ 現在株価。プラスなら割安、マイナスなら割高を示す。Koichi式では「Extreme Fear + 乖離率がプラスかつ拡大傾向」が強い買いシグナル。</div>
+          <div class="legend-desc">（理論株価BASE − 現在株価）÷ 現在株価。プラスなら割安、マイナスなら割高を示す。買う時期の判断はこの列だけでは決めない（銘柄は TANUKI SCORE の判定、市場の地合いは MARKET PULSE の買いの判断を見る）。</div>
           <div class="legend-formula">乖離率 = (理論株価 − 現在株価) / 現在株価</div>
         </div>
 
@@ -265,9 +296,19 @@
         </div>
 
         <div class="legend-item">
-          <div class="legend-term">WACC</div>
-          <div class="legend-desc">加重平均資本コスト。CAPMで動的計算。高いほど将来FCFが厳しく割引されるため理論株価が低くなる。銘柄別βをbeta_config.jsonで設定。</div>
-          <div class="legend-formula">WACC = Rf + β × (Rm − Rf) &nbsp; Rf=4.3% / Rm=10%</div>
+          <div class="legend-term">株主資本コスト（Ke）</div>
+          <div class="legend-desc">CAPM で出した資本コスト。「理論株価 β込み」の割引率に使い、メインの理論株価（10%固定・βなし）には使わない。高いほど将来の FCF が厳しく割り引かれる。銘柄別βは beta_config.json で設定。</div>
+          <div class="legend-formula">Ke = Rf + β × (Rm − Rf) &nbsp; Rf=4.3% / Rm=10%</div>
+        </div>
+
+        <div class="legend-item">
+          <div class="legend-term">Moat</div>
+          <div class="legend-desc">経済的な濠（競争優位）の強さ。粗利率・ROIC の超過幅（資本コスト比）・FCF マージンの3つを合わせた 0〜1 の点数。高いほど DCF の高成長期（Phase1）を長く置く。有効な指標が2つ未満の銘柄は中立の 0.5（※印）で、平均 Moat には入れない。</div>
+        </div>
+
+        <div class="legend-item">
+          <div class="legend-term">判定（TANUKI SCORE）</div>
+          <div class="legend-desc">TANUKI SCORE の判定をそのまま出す（この画面では計算しない）。横の言葉は、未保有と保有中（PORTFOLIO の保有銘柄に「保有」の印）で出し分ける。区分の規則は TANUKI SCORE の「区分ごとの銘柄」に書いてある。</div>
         </div>
       </div>
 
@@ -334,7 +375,7 @@
         </div>
 
         <div class="legend-item">
-          <div class="legend-term">KO のように バッジなし</div>
+          <div class="legend-term">バッジなし</div>
           <div class="legend-desc">セグメント設定・成長オプション・2年FCF採用のいずれもない銘柄。FCF CAGRまたはデフォルト成長率を使用。</div>
         </div>
       </div>
@@ -346,7 +387,7 @@
         <div class="legend-item">
           <div class="legend-term">RICEは絶対値ではなく相対比較で使う</div>
           <div class="legend-desc">RICEは「投資効率の純粋な測定指標」として設計されている。単独では割高・割安を判定できず、銘柄間の相対比較（どの銘柄が効率よく成長を再生産しているか）に使用する。</div>
-          <div class="legend-note">総合的な割高・割安判定はRICEを含む複数指標の組み合わせで将来設計予定。</div>
+          <div class="legend-note">割高・割安と事業の質を合わせた判定は <a href="../tanuki_score/" style="color:var(--acc)">TANUKI SCORE</a> で行う。</div>
         </div>
 
         <div class="legend-item">
@@ -361,17 +402,18 @@
 
         <div class="legend-item">
           <div class="legend-term">データソース</div>
-          <div class="legend-desc">財務データはSEC EDGAR（10-K/XBRL）から自動取得。株価・β・株式数はyfinance。計算は毎週GitHub Actionsで自動更新される。</div>
-          <div class="legend-note">KOのみ更新日が古い場合がある（段階的対応中）。</div>
+          <div class="legend-desc">財務データは SEC EDGAR（10-K/10-Q の XBRL）から週1回取り込む。株価・β・株式数は yfinance。理論株価は毎営業日、株価の更新の後に GitHub Actions で計算し直す。</div>
         </div>
       </div>
 
     </div>
   </div>
+    </div>
+  </details>
 
   <footer>
     <p>TANUKI VALUATION | Part of <a href="/On-a-journey/">ON A JOURNEY</a> Investment Suite</p>
-    <p style="margin-top:8px">データソース: SEC EDGAR + yfinance | 計算: Koichi式 v8.0</p>
+    <p style="margin-top:8px">データソース: SEC EDGAR + yfinance</p>
   </footer>
 </div>
 
@@ -382,6 +424,22 @@ const fmtNum  = (n) => n != null ? n.toFixed(2) : '—';
 const fmtDlr  = (n) => n != null && n > 0 ? '$' + n.toFixed(2) : '—';
 const fmtDate = (d) => d ? d.slice(0, 10).slice(5).replace('-', '/') : '—';
 
+// TANUKI SCORE の判定（latest.json の tanuki_score を読むだけ）。行動の言葉は [未保有, 保有中]（SCORE の画面と同じ）
+const SCORE_META = {
+  BUY: ['BUY', '仕込んでよい', '買い増してよい'], WATCH: ['WATCH', '買い候補として見守る', '持ち続け、買い増しは待つ'],
+  HOLD: ['HOLD', '新しくは買わない', '持ち続ける'], TRIM: ['TRIM', '割高。今は買わない', '一部利確を検討'],
+  SELL: ['SELL', '買わない', '売却を検討'], PASS: ['PASS', '対象外', '対象外（保有の理由を見直す）'],
+  UNDETERMINED: ['判定不能', '判定できない', '判定できない'],
+};
+const SCORE_ORDER = { BUY: 'a', WATCH: 'b', HOLD: 'c', TRIM: 'd', SELL: 'e', PASS: 'f', UNDETERMINED: 'g' };
+let HELD = new Set();   // PORTFOLIO の保有銘柄（MARKET PULSE の latest.json の watch_list.rows[].held）
+function scoreCell(r) {
+  const m = SCORE_META[r.score];
+  const held = HELD.has(r.ticker);
+  const mk = held ? '<span class="held-mk" title="PORTFOLIO の保有銘柄">保有</span>' : '';
+  if (!m) return '<span class="muted">—</span>' + mk;
+  return `<span class="cat-badge badge-${r.score}">${m[0]}</span>${mk}<span class="cat-act">${held ? m[2] : m[1]}</span>`;
+}
 // ── ソート状態 ──
 let sortCol = 'upside';
 let sortDir = -1;  // -1=降順, 1=昇順
@@ -420,7 +478,7 @@ function buildRows(results) {
     const hasSeg   = d.growth_scenarios?.primary?.source === 'segment_weighted';
 
     return {
-      ticker: r.ticker,
+      ticker: r.ticker, score: d.tanuki_score ?? null, _score: SCORE_ORDER[d.tanuki_score] ?? null,
       _price: price, _ivps: ivps, _ivps_beta: ivps_beta,
       _upside: upside, _rice: rice, _rice_per: rice_per,
       _ma200: ma200_dev_md, _growth: growth, _moat: moat,
@@ -434,7 +492,7 @@ function buildRows(results) {
 
 function sortRows() {
   const colMap = {
-    ticker: '_ticker_str', price: '_price', ivps: '_ivps',
+    ticker: '_ticker_str', score: '_score', price: '_price', ivps: '_ivps',
     ivps_beta: '_ivps_beta', upside: '_upside',
     rice: '_rice', rice_per: '_rice_per', ma200: '_ma200',
     growth: '_growth', moat: '_moat', wacc: '_wacc',
@@ -456,7 +514,7 @@ function renderTable() {
   tbody.innerHTML = '';
 
   if (tableRows.length === 0) {
-    tbody.innerHTML = '<tr><td colspan="14" id="status-msg">データがありません</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="15" id="status-msg">データがありません</td></tr>';
     return;
   }
 
@@ -483,6 +541,7 @@ function renderTable() {
 
     tr.innerHTML = `
       <td>${r.ticker}${badges}</td>
+      <td style="text-align:left">${scoreCell(r)}</td>
       <td>${fmtDlr(r.price)}</td>
       <td>${fmtDlr(r.ivps)}</td>
       <td>${r.ivps_beta > 0 ? fmtDlr(r.ivps_beta) : '—'}</td>
@@ -555,6 +614,10 @@ async function loadTickers() {
     })
   );
 
+  try {
+    const mr = await fetch('../../market-monitor/market-pulse/data/latest.json', { cache: 'no-cache' });
+    if (mr.ok) { const m = await mr.json(); HELD = new Set(((m.watch_list?.rows) || []).filter(x => x.held).map(x => x.ticker)); }
+  } catch (e) {}
   const valid = results.filter(r => r && r.data?.intrinsic_value_per_share > 0);
 
   buildRows(valid);
@@ -567,7 +630,6 @@ async function loadTickers() {
   document.getElementById('total-tickers').textContent = valid.length || '--';
 
   const dates = valid.map(r => r.data.calculation_date).filter(Boolean).sort();
-  document.getElementById('last-update').textContent = dates.at(-1) || '--';
   document.getElementById('last-updated').textContent = toJST(dates.at(-1));
 
   // [[MOAT-SCORE-PARTIAL-NULL-1]]（2026-08-16追記）: moat_score=0.5の
