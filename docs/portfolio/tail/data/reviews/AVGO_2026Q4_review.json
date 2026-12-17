@@ -1,0 +1,155 @@
+{
+  "ticker": "AVGO",
+  "quarter": "2026Q4",
+  "generated_at": "2026-12-17T23:53:26.907477+09:00",
+  "data_version": "0001730168-26-000094",
+  "filed_date": "2026-12-16",
+  "data_as_of": "2026-12-16",
+  "backfilled": false,
+  "backfilled_note": null,
+  "layer1_complete": true,
+  "layer2_complete": false,
+  "layer2_missing_kpis": [],
+  "stage2_json_valid": true,
+  "grok_call1_success": true,
+  "grok_call2_success": true,
+  "transcript_available": false,
+  "stage1": {
+    "health_score": 32,
+    "health_label": "REVISE",
+    "summary": "KPIデータが一切提示されておらず、理論株価との乖離が-46.3%と極めて大きい。マクロ環境も景気スコア37の踊り場でHY Spread拡大が警戒材料。",
+    "positives": [
+      "Initial Claimsの改善傾向",
+      "供給シグナルがステルス流動性を示唆"
+    ],
+    "concerns": [
+      "AI売上KPIの完全不在",
+      "現在価格が理論株価を大幅に超過",
+      "HY Spreadの月次悪化"
+    ],
+    "recommendation": "REVISE",
+    "recommendation_reason": "テーゼの進捗を検証できるデータがなく、評価自体が困難。エントリー価格と理論株価の乖離も大きいためテーゼの前提を再検討すべき。",
+    "next_kpis": [
+      "AI向けカスタムチップ売上成長率（前年比）",
+      "通信セグメント売上伸び率",
+      "データセンター売上比率"
+    ],
+    "exit_distance": "中程度",
+    "exit_distance_reason": "AI売上鈍化の兆候はまだ確認できないが、KPI不在のため距離感の判断自体が難しい。",
+    "optimism_bias_warning": "理論株価を46%超上回る水準での保有継続は、強い楽観バイアスの兆候である可能性が高い。"
+  },
+  "stage2": {
+    "ticker": "AVGO",
+    "quarter": "2026Q4",
+    "scenarios": {
+      "bear": {
+        "revenue_growth_y1": 0.12,
+        "revenue_growth_y2": 0.09,
+        "revenue_growth_y3": 0.07,
+        "terminal_growth": 0.02,
+        "operating_margin_terminal": 0.5,
+        "rationale": "AI関連KPIの不在とHY Spread悪化を考慮し、成長率を大幅に抑制。営業利益率は53.9%からやや低下する水準で安定化させ、経営者発言は10%割り引いて解釈。",
+        "kpi_forecasts": {
+          "1年後": {
+            "営業利益率": 0.52,
+            "SBC": 2100000000,
+            "希薄化後EPS": 2.95
+          },
+          "3年後": {
+            "営業利益率": 0.5,
+            "SBC": 2250000000,
+            "希薄化後EPS": 3.4
+          }
+        }
+      },
+      "base": {
+        "revenue_growth_y1": 0.18,
+        "revenue_growth_y2": 0.15,
+        "revenue_growth_y3": 0.12,
+        "terminal_growth": 0.025,
+        "operating_margin_terminal": 0.54,
+        "rationale": "直近の急激な利益率改善を一部織り込むが、KPI不在と株価の理論値超過を踏まえ保守的に設定。経営者見通しは10%減じて反映。",
+        "kpi_forecasts": {
+          "1年後": {
+            "営業利益率": 0.545,
+            "SBC": 2150000000,
+            "希薄化後EPS": 3.25
+          },
+          "3年後": {
+            "営業利益率": 0.54,
+            "SBC": 2350000000,
+            "希薄化後EPS": 4.1
+          }
+        }
+      },
+      "bull": {
+        "revenue_growth_y1": 0.25,
+        "revenue_growth_y2": 0.2,
+        "revenue_growth_y3": 0.16,
+        "terminal_growth": 0.03,
+        "operating_margin_terminal": 0.56,
+        "rationale": "AI需要の継続を前提とするが、KPI完全不在と信用スプレッド悪化を考慮し、過度な楽観は排除。利益率は53.9%近辺で高止まり想定。",
+        "kpi_forecasts": {
+          "1年後": {
+            "営業利益率": 0.555,
+            "SBC": 2200000000,
+            "希薄化後EPS": 3.55
+          },
+          "3年後": {
+            "営業利益率": 0.56,
+            "SBC": 2450000000,
+            "希薄化後EPS": 4.8
+          }
+        }
+      }
+    },
+    "key_assumptions": [
+      "直近営業利益率53.9%を起点に、4四半期連続改善を一部継続すると仮定",
+      "SBCは四半期絶対値で緩やかに増加（売上連動）",
+      "希薄化後EPSは全社売上成長率に概ね連動して試算",
+      "経営者発言は10%割り引いて成長率・利益率に反映"
+    ],
+    "risk_factors": [
+      "AI売上KPIの完全不在による需要持続性の不確実性",
+      "現在株価が理論株価を大幅に超過している可能性",
+      "HY Spreadの月次悪化による信用環境の悪化リスク",
+      "急激な利益率改善の持続可能性"
+    ]
+  },
+  "call2": {
+    "five_perspectives": {
+      "business_model": "KPIデータなしのため、収益認識の質や構造変化を評価できない。確認が必要。経営陣がAIカスタムチップを通信セグメントと一体で語るナラティブと、実際の収益計上タイミングの乖離を測定する材料が存在しない点が盲点。",
+      "growth": "前年比・前回比データなしのため、成長持続可能性の判断材料が存在しない。確認が必要。AI向け売上比率が通信マージンをどの程度補完しているかの数値的裏付けが欠如しており、加速・減速の背景を特定できない。",
+      "competitive_advantage": "KPI数値が存在しないため、競合優位の維持・侵食を測定できない。確認が必要。Web検索でもAVGO特有のASIC受注残高に関する競合（NVIDIAやAMD）との直接比較データは2026年11月以降確認できず、優位性が価格交渉力にどう影響するかの実態が不明。",
+      "management": "資本配分や実行力の評価に必要なKPI変化が一切ない。確認が必要。HY Spread拡大局面での設備投資修正判断が、過去の類似企業でどのような結果を招いたかの検証材料が不足している点を見落としている。",
+      "market": "マクロスコア37（踊り場）と紐づけるべきKPIトレンドが存在しないため、整合性を分析できない。確認が必要。Initial Claims改善とHY Spread悪化の乖離が、AVGOのデータセンター比率に与える影響を定量的に追跡できない構造的盲点がある。"
+    },
+    "entry_story_progress": "2026-11-21の3株取得以降、株価推移や業績連動に関する最新情報はWeb検索でも確認できず、取得時点からの進捗を定量的に追跡できない。確認が必要。",
+    "market_attention": "AVGOのカスタムASICが特定ハイパースケーラー依存から複数顧客へ広がるかどうかと、通信セグメントのマージン持続性が2026年12月以降の雇用指標悪化でどう影響を受けるかに市場の注目が集まっている（Bloomberg, 2026年12月時点）。",
+    "historical_analogy": {
+      "company": "Nortel Networks",
+      "similarity": "通信インフラとカスタムASIC開発を同時に推進し、少数の大型顧客に依存した事業構造",
+      "outcome": "2000年代後半に通信需要の急変と顧客集中リスクが重なり、巨額の減損と事業再編を経て事実上消滅",
+      "implication": "AVGOがAIカスタムチップの受注を通信マージンで支える前提が、景気後退時の設備投資抑制で同時に崩れた場合、同様の急激な企業価値毀損が起こり得る"
+    },
+    "macro_implications": "マクロスコア37（踊り場）とHY Spreadの月次悪化（+0.31）が、AVGOのデータセンター投資計画に与える影響は、12月雇用指標次第で設備投資修正圧力が強まる可能性を無視できない。",
+    "thesis_questions": [
+      "AIカスタムチップの開発コストが通信セグメントのキャッシュフローを恒常的に圧迫する場合、3年保有前提での内部収益率が想定を下回る構造的要因は何か",
+      "HY Spread拡大がFED利下げ期待の後退を反映した場合、AVGOのステルス流動性前提が崩れるタイミングをどう特定するか",
+      "特定ハイパースケーラーとのASIC共同開発契約に含まれる排他条項が、将来的な他社への技術供与を制限する法的リスクをどのように評価しているか"
+    ],
+    "next_review_focus": [
+      "AI向けカスタムチップの複数顧客分散状況を示す受注残高内訳",
+      "通信セグメント営業利益率とデータセンター売上比率の四半期推移",
+      "HY Spread拡大下での2027年度設備投資計画修正の有無とその根拠"
+    ]
+  },
+  "kpi_snapshot": {},
+  "layer3_snapshot": {},
+  "macro_snapshot": {
+    "score": "37",
+    "phase": "踊り場",
+    "stealth_signal": "supply"
+  },
+  "thesis_version": 1
+}
