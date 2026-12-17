@@ -225,6 +225,35 @@
     .chart-container { margin-top: 40px; }
     #valuation-chart { width: 100%; height: 320px; background: var(--sur); border: 1px solid var(--bdr); border-radius: 8px; }
 
+    /* UI共通化（2026-12-17）: 結論の帯・段の表題・判定の4色（緑＝前向き・黄＝中立/様子見・赤＝慎重・灰＝判定しない。塗り＝強い・枠線＝弱い） */
+    .sum-band { margin: 18px 0 6px; background: var(--sur); border: 1px solid var(--bdr); border-left: 3px solid var(--acc); padding: 8px 14px; }
+    .sum-band .sb-title { font-family: var(--mono); font-size: 14px; font-weight: 700; color: var(--txt); }
+    .sb-row { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; font-size: 13px; padding: 5px 0; border-top: 1px solid var(--bdr); }
+    .sb-row:first-of-type { border-top: none; }
+    .sb-k { color: var(--mut); font-family: var(--mono); font-size: 12px; min-width: 200px; }
+    .sb-k a { color: var(--mut); text-decoration: none; border-bottom: 1px dotted var(--mut); }
+    .sb-v { color: var(--txt); }
+    .sb-sub { font-size: 11px; color: var(--mut); }
+    .v-grn { color: var(--green); } .v-amb { color: var(--yellow); } .v-red { color: var(--red); } .v-gray { color: var(--mut); }
+    .cat-badge { font-family: var(--mono); font-size: 11px; padding: 1px 7px; border-radius: 3px; white-space: nowrap; }
+    .badge-BUY { background: rgba(16,185,129,.22); color: var(--green); border: 1px solid var(--green); }
+    .badge-WATCH { background: rgba(245,158,11,.22); color: var(--yellow); border: 1px solid var(--yellow); }
+    .badge-HOLD { color: var(--yellow); border: 1px solid var(--yellow); }
+    .badge-TRIM { color: var(--red); border: 1px solid var(--red); }
+    .badge-SELL { background: rgba(244,63,94,.22); color: var(--red); border: 1px solid var(--red); }
+    .badge-PASS, .badge-GROWTH_PREMIUM { color: var(--mut); border: 1px solid var(--mut); }
+    .badge-UNDETERMINED { color: var(--mut); border: 1px dashed var(--mut); }
+    .held-mk { font-family: var(--mono); font-size: 10px; color: var(--acc); border: 1px solid var(--acc); padding: 0 4px; border-radius: 2px; }
+    .stage-grp { margin-top: 40px; }
+    .stage-grp > .stage-h { font-size: 17px; font-weight: 700; color: var(--txt); display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
+    .stage-grp > .stage-h::after { content: ''; flex: 1; height: 1px; background: var(--bdr); }
+    .stage-grp > .stage-note { font-size: 12px; color: var(--mut); line-height: 1.7; margin-bottom: 14px; }
+    .stage-grp .chart-container, .stage-grp .calc-section { margin-top: 16px !important; }
+    details.about { margin-top: 36px; border: 1px solid var(--bdr); background: var(--sur); }
+    details.about summary { padding: 10px 14px; cursor: pointer; font-weight: 600; font-size: 13px; }
+    details.about dl { margin: 0; padding: 4px 16px 12px; font-size: 12px; line-height: 1.8; }
+    details.about dt { color: var(--acc); font-family: var(--mono); font-size: 11px; margin-top: 6px; }
+    details.about dd { margin: 0; color: var(--mut); }
     footer { margin-top: 60px; padding: 24px 0; border-top: 1px solid var(--bdr); font-size: 12px; color: var(--mut); text-align: center; }
 
     .toggle-arrow { font-size: 10px; color: var(--mut); transition: transform .2s; }
@@ -761,12 +790,106 @@ async function loadAndRenderEventMarks() {
   } catch (e) { /* 記録が無ければ出さない */ }
 }
 
+// ─── 理由の流れの順に区画を並べ替える（UI共通化 2026-12-17。区画の中身・計算は変えない。要素を移すだけ） ───
+const STAGES = [
+  ['stg1', '理論株価と今の株価', 'メインの理論株価（割引率10%固定・βなし）と今の株価、その差（乖離率）。β込み・金利の上限は参考。',
+    ['.value-display']],
+  ['stg2', '理論株価の組み立て', 'どの数字から理論株価を組み立てたか。計算の内訳（成長率・FCF の基準・DCF・受注残・α・成長オプション・現金）、価値の構成、成長率の根拠とセグメント。',
+    ['#calc-section', '#components-section', '#growth-sanity-container', '#segment-block']],
+  ['stg3', '前提がずれたら', '割引率や高成長の年数が変わったとき、成長が強気・弱気に振れたときの理論株価。',
+    ['.sensitivity-section', '#scenario-section']],
+  ['stg4', '市場の見方との比較', 'アナリストの予想・EPS 予想の改定・今の株価が織り込む成長率（逆算）・目標株価・倍率・インサイダー。どれも参考表示で、理論株価・判定には入れていない。',
+    ['#guidance-gap-row', '#eps-revision-row', '#upside-context-row', '#reverse-dcf-block', '#valMetricsRow', '#analyst-target', '#analyst-target-missing', '#insider-row']],
+  ['stg5', '事業の質', '投資の効率（RICE）、財務の健全性、ROE の分解、FCF とキャッシュフローの推移。RICE の区画の「① 強い買い候補」などは、RICE と理論株価との差だけで見た位置で、判定ではない（判定は上の結論の帯）。',
+    ['#rice-section', '#fh-block', '#dupont-block', '#fcf-bars-block', '#cf-waterfall-section']],
+  ['stg6', '期待の段階との整合', 'HYPE CORE の期待の段階と、ほかのシグナルが同じ向きか。MATRIX×HYPE の言葉は、RICE・割安さ・期待の段階の組み合わせで見た位置で、判定ではない。',
+    ['#hype-signal-row', '#signal-consistency-section', '#hype-history-section']],
+  ['stg7', '理論株価の推移', '理論株価と株価のこれまで。',
+    ['#history-chart-section']],
+  ['stgRef', '参考: 全銘柄の中の位置', '登録している全銘柄の中で、この銘柄がどこにいるか（4つのマトリクス）。',
+    ['#all-matrices-section', '#ai-report-row']],
+];
+const SCORE_ACT = {   // [未保有, 保有中]（TANUKI SCORE の画面と同じ言葉）
+  BUY: ['仕込んでよい', '買い増してよい'], WATCH: ['買い候補として見守る', '持ち続け、買い増しは待つ'],
+  HOLD: ['新しくは買わない', '持ち続ける'], TRIM: ['割高。今は買わない', '一部利確を検討'],
+  SELL: ['買わない', '売却を検討'], PASS: ['対象外', '対象外（保有の理由を見直す）'], UNDETERMINED: ['判定できない', '判定できない'],
+};
+function arrangeStages(d) {
+  const app = document.getElementById('app');
+  const footer = app.querySelector(':scope > footer');
+  const hero = app.querySelector(':scope > .hero');
+  if (!footer || !hero) return;
+  // 結論の帯（ティッカーの見出しの直後）
+  const band = document.createElement('div');
+  band.className = 'sum-band';
+  band.id = 'conclusion-band';
+  const sc = d.tanuki_score;
+  band.innerHTML = `<div class="sb-title">この銘柄の結論</div>
+    <div class="sb-row"><span class="sb-k"><a href="../tanuki_score/">判定（TANUKI SCORE）</a></span>
+      <span class="sb-v">${sc ? `<span class="cat-badge badge-${sc}">${sc === 'UNDETERMINED' ? '判定不能' : sc}</span> <span id="band-act">${(SCORE_ACT[sc] || ['—'])[0]}</span><span id="band-held"></span>` : '—'}</span>
+      <span class="sb-sub">${d.score_comment ? escHtmlS(d.score_comment) : ''}</span></div>
+    <div class="sb-row"><span class="sb-k"><a href="../../market-monitor/market-pulse/#buy">市場の買いの判断（MARKET PULSE）</a></span><span class="sb-v" id="band-market">—</span></div>
+    <div class="sb-row"><span class="sb-k"><a href="../hypecore/">期待の段階（HYPE CORE）</a></span><span class="sb-v" id="band-hype">—</span></div>
+    <div class="sb-row"><span class="sb-k">EPS 予想の改定</span><span class="sb-v">${d.eps_revision_mark ? (d.eps_revision_mark.marked ? '<span class="v-red">見通し悪化の印</span>' : '<span class="v-gray">印なし</span>') : '<span class="v-gray">確認できない</span>'}</span></div>`;
+  const th = hero.querySelector('.ticker-header');
+  if (th) th.after(band); else hero.prepend(band);
+  // 段ごとに区画を移す
+  for (const [id, title, note, sels] of STAGES) {
+    const grp = document.createElement('section');
+    grp.className = 'stage-grp'; grp.id = id;
+    grp.innerHTML = `<div class="stage-h">${title}</div><div class="stage-note">${note}</div>`;
+    let n = 0;
+    for (const sel of sels) { const el = app.querySelector(sel); if (el) { grp.appendChild(el); n++; } }
+    if (n) footer.before(grp);
+  }
+  // この画面について
+  const about = document.createElement('details');
+  about.className = 'about';
+  about.innerHTML = `<summary>この画面について（何を、どう読むか）</summary><dl>
+    <dt>問い</dt><dd>この銘柄の理論株価はいくらで、今の株価と比べて割安か割高か。その理論株価はどう組み立てたか。</dd>
+    <dt>考え方</dt><dd>会社が将来生み出すお金（フリーキャッシュフロー）を SEC の実績から見積もり、今の価値に割り戻す（3段階 DCF）。割引率は10%に固定し、市場の気分（β）を入れない値をメインにする。そこに成長の見込み・未実現の事業（成長オプション）・手元の現金などを足す。</dd>
+    <dt>読み方</dt><dd>上から「結論 → 理論株価と今の株価 → 組み立て → 前提がずれたら → 市場の見方 → 事業の質 → 期待の段階 → 推移」の順。判定は結論の帯の TANUKI SCORE だけで、ほかの区画の言葉（「強い買い候補」「様子見」など）はその見方での位置。色は全画面共通（緑＝前向き・黄＝中立／様子見・赤＝慎重・灰＝判定しない。塗り＝強い、枠線＝弱い）。</dd>
+    <dt>この画面では分からないこと</dt><dd>判定の理由の全体（TANUKI SCORE）、期待の段階の理由（HYPE CORE）、調整後 EPS の質（EPS ANALYZER）。</dd></dl>`;
+  footer.before(about);
+  fillBandAsync(d);
+}
+function escHtmlS(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+async function fillBandAsync(d) {
+  try {
+    const r = await fetch('../../market-monitor/market-pulse/data/latest.json', { cache: 'no-cache' });
+    if (r.ok) {
+      const m = await r.json();
+      const held = ((m.watch_list?.rows) || []).some(x => x.held && x.ticker === ticker);
+      const act = SCORE_ACT[d.tanuki_score];
+      if (held && act) {
+        const a = document.getElementById('band-act'); if (a) a.textContent = act[1];
+        const h = document.getElementById('band-held'); if (h) h.innerHTML = ' <span class="held-mk" title="PORTFOLIO の保有銘柄">保有</span>';
+      }
+      const bc = m.buy_checklist, el = document.getElementById('band-market');
+      if (el && bc) {
+        el.innerHTML = !bc.triggered
+          ? `<span class="v-gray">点検しない（F&amp;G ${bc.fg_score != null ? Math.round(bc.fg_score) : '—'}。25以下で点検）</span>`
+          : `<span class="${(bc.action || '').startsWith('BUY') ? 'v-grn' : 'v-amb'}">${escHtmlS(bc.action)}（確認3つのうち${bc.points}つ）</span>`;
+      }
+    }
+  } catch (e) {}
+  try {
+    const r = await fetch(`../hypecore/data/${ticker}_poc.json`, { cache: 'no-cache' });
+    if (r.ok) {
+      const h = await r.json(); const last = (h.monthly || []).at(-1);
+      const el = document.getElementById('band-hype');
+      if (el && last) el.textContent = [last.stage_label, last.substage_label].filter(Boolean).join('・') || '—';
+    }
+  } catch (e) {}
+}
+
 async function loadData() {
   try {
     const response = await fetch(`data/${ticker}/latest.json`, { cache: 'no-cache' });
     if (!response.ok) throw new Error('Data not found');
     globalData = await response.json();
     render(globalData);
+    arrangeStages(globalData);
     applySharedNav();
     loadAndRenderEventMarks();
     loadAndRenderMatrices();
@@ -1083,7 +1206,7 @@ function render(d) {
       </div>
       <div class="header-right" style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
         <nav class="nav-links"></nav>
-        <div class="version-tag">${(d.formula || '').match(/v[\d.]+/) ? (d.formula.match(/v[\d.]+/)[0]) : 'v6.2'} | ${toJST(calcDate)}${d.next_earnings_date ? ` | 次回決算: ${d.next_earnings_date}` : ''}</div>
+        ${d.next_earnings_date ? `<div class="version-tag">次回決算: ${d.next_earnings_date}</div>` : ''}
       </div>
     </header>
     <div class="last-updated">${toJST(calcDate)}</div>
@@ -1093,7 +1216,7 @@ function render(d) {
       <div class="ticker-header">
         <span class="ticker-symbol">${ticker}${companyNames[ticker] ? ` — ${companyNames[ticker]}` : ''}</span>
         <div class="ticker-tags">
-          ${clsMeta ? `<span class="tag cls-${d.tanuki_score}" title="${d.score_comment ? d.score_comment.replace(/"/g, '&quot;') : ''}">${clsMeta.icon} ${clsMeta.label}${d.tanuki_score==='UNDETERMINED'&&d.undetermined_label?'（'+d.undetermined_label+'）':''}</span>` : ''}
+          ${clsMeta ? `<span class="tag cat-badge badge-${d.tanuki_score}" title="${d.score_comment ? d.score_comment.replace(/"/g, '&quot;') : ''}">${clsMeta.label}${d.tanuki_score==='UNDETERMINED'&&d.undetermined_label?'（'+d.undetermined_label+'）':''}</span>` : ''}
           <span class="tag dcf">${dcfTag}</span>
           <span class="tag fcf">${fcfTag}</span>
           ${goCount > 0 ? `<span class="tag go">成長OPT ${goCount}件</span>` : ''}
@@ -1311,7 +1434,7 @@ function render(d) {
 
       <!-- ── アナリスト目標株価 ── -->
       ${atMedian != null ? `
-      <div style="margin-top:16px;background:var(--sur);border:1px solid var(--bdr);border-radius:12px;padding:20px">
+      <div id="analyst-target" style="margin-top:16px;background:var(--sur);border:1px solid var(--bdr);border-radius:12px;padding:20px">
         <div style="font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.08em;margin-bottom:12px">アナリスト目標株価</div>
         <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:start">
           <div>
@@ -1340,14 +1463,14 @@ function render(d) {
 
       <!-- ── インサイダー取引 ── -->
       ${insBuy != null ? `
-      <div style="margin-top:12px;background:var(--sur);border:1px solid var(--bdr);border-radius:12px;padding:14px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+      <div id="insider-row" style="margin-top:12px;background:var(--sur);border:1px solid var(--bdr);border-radius:12px;padding:14px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap">
         <div style="font-size:11px;color:var(--mut);white-space:nowrap;text-transform:uppercase;letter-spacing:.08em">インサイダー 直近90日</div>
         <div style="font-size:13px;color:var(--txt)">買い <strong>${insBuy}</strong>件 / 売り <strong>${insSell}</strong>件</div>
         <div style="font-size:14px;font-weight:700;color:${insDirColor}">→ ${insDir}</div>
         ${insDate ? `<div style="font-size:11px;color:var(--mut);margin-left:auto">最終: ${insDate}</div>` : ''}
       </div>` : ''}
 
-      <div class="future-section">
+      <div class="future-section" id="scenario-section">
         <h3 class="section-title">将来価値予測（シナリオ別）</h3>
         ${(() => {
           // シナリオ定義（segment_weightedの場合のみBEAR/BASE/BULL、それ以外はBASEのみ）
@@ -1430,7 +1553,7 @@ function render(d) {
 
       <div id="growth-sanity-container"></div>
 
-      ${(() => {
+      <div id="segment-block">${(() => {
         const segs = d.segments;
         if (!segs || segs.length === 0) return '';
         const totalRev = d.components?.latest_revenue || 0;
@@ -1471,10 +1594,10 @@ function render(d) {
             })() : ''}
           </div>
         </div>`;
-      })()}
+      })()}</div>
 
       ${riceAvailable ? `
-      <div class="future-section">
+      <div class="future-section" id="rice-section">
         <h3 class="section-title">RICE RATIO（投資効率指標）</h3>
         <table class="future-table">
           <thead>
@@ -1567,7 +1690,7 @@ function render(d) {
       </div>
       ` : ''}
 
-      ${(() => {
+      <div id="reverse-dcf-block">${(() => {
         const _baseIv = d.scenario_valuations?.base?.intrinsic_value_per_share || ivps;
         const _devPct = currentPrice > 0 && _baseIv > 0 ? (_baseIv - currentPrice) / currentPrice * 100 : null;
         if (_devPct === null || _devPct > -50) return '';
@@ -1599,7 +1722,7 @@ function render(d) {
         html += '<div style="margin-top:8px;font-size:10px;color:var(--mut)">織り込む成長は、理論株価と同じ式（割引率 Rm）で、今の株価に合う phase1 の成長率（「上昇余地の補足」の①と同じ値）</div>';
         html += '</div>';
         return html;
-      })()}
+      })()}</div>
     </div>
 
     <!-- HYPECOREフェーズ履歴（パイプライン実行後から蓄積） -->
@@ -1617,7 +1740,7 @@ function render(d) {
     </div>
 
     <!-- 統合レポート（AI用）ボタン -->
-    <div style="margin-top:16px;text-align:right">
+    <div id="ai-report-row" style="margin-top:16px;text-align:right">
       <button id="report-btn" onclick="openReportModal()" style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.15);color:var(--txt);font-family:var(--mono);font-size:12px;padding:6px 14px;border-radius:4px;cursor:pointer;letter-spacing:.04em">📋 統合レポート（AI用）</button>
     </div>
 
@@ -1629,7 +1752,7 @@ function render(d) {
     </div>
 
     <!-- FINANCIAL HEALTH カード -->
-    ${(() => {
+    <div id="fh-block">${(() => {
       const fh = d.financial_health;
       if (!fh) return '';
       const nd = fh.net_debt;
@@ -1678,10 +1801,10 @@ function render(d) {
           </div>
         </div>
       </div>`;
-    })()}
+    })()}</div>
 
     <!-- DUPONT ANALYSIS -->
-    ${(() => {
+    <div id="dupont-block">${(() => {
       const dp = d.dupont;
       if (!dp) return '';
       // DuPont観測性統一（2026-08-29）: dp.excluded=trueは計算不能を明示する
@@ -1721,9 +1844,9 @@ function render(d) {
           ${card('ROE（分解値）',                   fmtPct(dp.roe_decomposed),      '純利益率 × 回転率 × レバレッジ', roeCol, 'tscore_dupont_roe_color')}
         </div>
       </div>`;
-    })()}
+    })()}</div>
 
-    <div class="calc-section">
+    <div class="calc-section" id="calc-section">
       <h2 class="section-title">CALCULATION BREAKDOWN</h2>
       <div class="calc-flow">
 
@@ -2152,15 +2275,6 @@ function render(d) {
           </div>
         </div>
 
-        <!-- ═══ Layer 2: 市場心理・行動経済学的要因 ═══ -->
-        <div class="layer-header layer-expect">
-          <span class="layer-label">Layer 2</span>
-          <span class="layer-title">市場心理・行動経済学的要因</span>
-          <span class="layer-desc">モメンタム・センチメント等の非合理的価格要因（将来実装予定）</span>
-        </div>
-        <div style="padding:10px 16px;color:var(--mut);font-size:12px;font-family:var(--mono);">
-          ── 現時点では未実装 ──
-        </div>
         <!-- ═══ 参考: 市場リスク調整 ═══ -->
         <div class="layer-header layer-ref">
           <span class="layer-label">参考</span>
@@ -2201,14 +2315,14 @@ function render(d) {
       <div id="history-chart" style="width:100%;height:340px;background:var(--sur);border:1px solid var(--bdr);border-radius:8px;"></div>
     </div>
 
-    <div class="chart-container">
+    <div class="chart-container" id="components-section">
       <h2 class="section-title">VALUATION COMPONENTS</h2>
       <div id="valuation-chart"></div>
       <div id="valuation-chart-note" style="font-size:11px;color:var(--mut);margin-top:6px"></div>
     </div>
 
     <!-- FCF過去5年バーチャート -->
-    ${(() => {
+    <div id="fcf-bars-block">${(() => {
       const hist = d.fcf_history;
       if (!hist || hist.length === 0) return '';
       const vals = hist.map(h => h.fcf);
@@ -2255,7 +2369,7 @@ function render(d) {
           ${bars}
         </svg>
       </div>`;
-    })()}
+    })()}</div>
 
     <section id="cf-waterfall-section" class="chart-container" style="display:none">
       <h2 class="section-title">キャッシュフロー分析</h2>
@@ -2265,7 +2379,7 @@ function render(d) {
     </section>
 
     <footer>
-      <p>計算日: ${toJST(calcDate)} | ${formula}</p>
+      <p>計算日: ${toJST(calcDate)}</p>
       <p style="margin-top:6px;font-size:11px;color:var(--mut)">財務基準 ${d.fcf_ttm_end || '—'} ｜ 生成 ${calcDate !== '—' ? calcDate.slice(0,10) : '—'} ｜ 次回決算 ${d.next_earnings_date || '—'} ｜ インサイダー ${d.components?.insider_latest_date || '—'}</p>
       <p style="margin-top:8px"><a href="index.html" style="color:var(--acc);text-decoration:none">銘柄一覧に戻る</a></p>
     </footer>
