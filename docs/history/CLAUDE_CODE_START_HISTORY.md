@@ -12,6 +12,12 @@
 - 2026-12-17: STONKS-DEFICIT-REALITY-EPIC-1 ③（開示の本文の保存）を公開（`fab4609b52`）。残りは④だけ
 - 2026-12-17: **手順70 合格**。`docs/portfolio/scenario/CRWV/base.json` の `base_intrinsic_value` が 11.02（`00488d1883`、12-17 03:42 JST の TANUKI TAIL RSS Monitor が作り直した。PHASE2-CAP の公開前の回の 33.94 から）
 
+## 2026-12-17 終業で「今の状態」から移した日付つきの行（2026-12-16）
+
+- **12-16 に公開したもの**: ①出来事の印 `event_marks`（EVENT-RISK-UNMODELED-1）②TAIL の RSS Monitor の取得の修正 ③PHASE2-CAP（CRWV 33.94→11.02・WATCH→SELL）④理論株価の動きの印と内訳 `iv_move`（fcf_swing の置き換え）⑤UI-STORY-REDESIGN-1 段階①（ナビと HOME を6層に）⑥browser_checks の失敗4本と STONKS の 404 の修正 ⑦大きく動いた日の事後分析 ③〜⑤（材料・Grok の仮説・`market-pulse/postmortem.html`）。ほかに EXPECTATIONS ②・GROWTH-PREMIUM・二重の規則の台帳の直し
+
+---
+
 ## 2026-12-16 終業で「今の状態」から移した日付つきの行（2026-12-16〜2026-12-14）
 
 - 2026-12-16: fcf_swing を iv_move（理論株価 ±30% の動き＋内訳）に置き換えて公開（理論株価・判定の変化0、TANUKI VALUATION run 49722426249）。発火の確認は手順68
