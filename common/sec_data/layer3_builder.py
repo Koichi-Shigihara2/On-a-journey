@@ -723,16 +723,50 @@ def _apply_partial_sum_period_rules(merged: list, pair: tuple) -> list:
 #   食い違いは採らず、total_tag_conflict の印を付ける（10-10 の share_unit_fix で MSCI は大きい方でなく小さい方が正しかった。
 #   「大きい方が正」とは限らないので、入れ子の関係があるときだけ）
 # 範囲: D&A の範囲はキャペックスの範囲にそろえる。増加分・核燃料の償却を含む行（AccretionNet）は、キャペックスがその資産を含む銘柄だけ
-#   下の登録で採る。登録の無い銘柄は採らず印を付ける
+#   da_range_includes_accretion で採る（銘柄・期ごとの機械的な判定。登録の一覧は持たない）。含まない期は採らず印を付ける
 DA_TOTAL_LEVELS = ("DepreciationAndAmortization", "DepreciationDepletionAndAmortization", "DepreciationAmortizationAndAccretionNet")
 DA_OTHER_TAG = "OtherDepreciationAndAmortization"
 DA_ACCRETION_TAG = DA_TOTAL_LEVELS[2]
 DA_HIERARCHY_TOLERANCE = 0.05          # 5%以内の差は丸め（ALAB: 5.0 対 5.1）で、入れ子の食い違いとしない
-DA_RANGE_WITH_ACCRETION = {
-    "CEG": "CF の行は『Depreciation, amortization, and accretion, including nuclear fuel…』。キャペックス（Capital expenditures）に核燃料の取得が入る（10-K FY2025）",
-    "VST": "CF の行 D&A がこのタグ（原本 2019: 1,876）。キャペックスに核燃料の購入が入る",
-    "SOUN": "このタグが CF の D&A の行そのもの（原本 2025: 34.130。増加分は無い）。DepreciationDepletionAndAmortization は注記の一部（1.0）",
-}
+DA_ACCRETION_OBJECT = re.compile(r"NuclearFuel", re.I)   # 増加分の対象（核燃料の取得）のタグ。キャペックスと別の行で払う会社は、その分がキャペックスに入らない
+
+
+def da_range_includes_accretion(ticker: str, end: str) -> bool:
+    """期末 end の D&A に、増加分を含む行（DepreciationAmortizationAndAccretionNet）を採ってよいか（範囲の判定は1か所）。
+    Layer3 のキャペックス（cf_lines の ppe＋software）が増加分の対象を含むかで決める。対象（核燃料の取得）の行が、投資CFの区分に
+    キャペックスと別にある（対象のタグ・払い出しの値あり）期は含まない（その分は D&A の増加分の行に入っていても、キャペックスに無い）。
+    別の行が無ければ、取得はキャペックスの行に入っている（CEG・VST。SOUN は対象が無く、この行が D&A の行そのもの）。
+    cf_lines の記録が無い期（2021年より前等）は、同じ銘柄のほかの期に別の行があれば含まない"""
+    ends, covered = _da_object_line_ends(ticker)
+    if end in ends:
+        return False
+    if end in covered:
+        return True
+    return not ends
+
+
+_DA_OBJECT_CACHE: dict = {}
+
+
+def _da_object_line_ends(ticker: str) -> tuple:
+    """(対象の別の行に値のある期末の集合, cf_lines の記録がある期末の集合)。銘柄ごとに1回だけ読む"""
+    if ticker not in _DA_OBJECT_CACHE:
+        from .cf_lines import line_kinds, load_records
+        ends: set = set()
+        covered: set = set()
+        for rec in load_records(ticker).values():
+            if rec.get("status") != "ok":
+                continue
+            for kind, x in line_kinds(rec):
+                if kind == "total":
+                    covered |= {k.split("~")[-1] for k in x["values"]}
+                    continue
+                local = x["concept"].split(":", 1)[-1]
+                if kind in ("ppe", "software") or not DA_ACCRETION_OBJECT.search(local) or re.search(r"Proceed|Sale", local):
+                    continue
+                ends |= {k.split("~")[-1] for k, v in x["values"].items() if v}
+        _DA_OBJECT_CACHE[ticker] = (ends, covered)
+    return _DA_OBJECT_CACHE[ticker]
 
 
 def _da_key(e: dict) -> tuple:
@@ -800,14 +834,17 @@ def _apply_da_scope_rules(ticker: str, per_tag_normalized: list, used_concepts: 
         del per_tag[i], used[i]
 
     # ── 規則5・範囲 ──
-    registered = ticker in DA_RANGE_WITH_ACCRETION
     levels = [t for t in DA_TOTAL_LEVELS if t in used]
     by = {t: live(series(t)) for t in levels}
     drop: dict = {t: set() for t in levels}
     keys = {k for t in levels for k in by[t]}
+    acc_ok: set = set()                                          # 増加分を含む行を採ってよい期（範囲の判定）
     for k in keys:
         present = [t for t in levels if k in by[t]]
-        eligible = [t for t in present if registered or t != DA_ACCRETION_TAG]
+        in_range = DA_ACCRETION_TAG in present and da_range_includes_accretion(ticker, k[0])
+        if in_range:
+            acc_ok.add(k)
+        eligible = [t for t in present if t != DA_ACCRETION_TAG or in_range]
         if not eligible:
             continue
         cur = eligible[0]
@@ -820,19 +857,19 @@ def _apply_da_scope_rules(ticker: str, per_tag_normalized: list, used_concepts: 
             elif hv < cv * (1 - DA_HIERARCHY_TOLERANCE):         # 入れ子の向きが逆: 採らず印
                 drop[h].add(k)
                 by[cur][k]["total_tag_conflict"] = h
-        if not registered and DA_ACCRETION_TAG in present and k in by[DA_ACCRETION_TAG]:
+        if DA_ACCRETION_TAG in present and not in_range:
             av = by[DA_ACCRETION_TAG][k]["val"]
             if av > by[cur][k]["val"] * (1 + DA_HIERARCHY_TOLERANCE):
-                by[cur][k]["total_tag_conflict"] = DA_ACCRETION_TAG   # 範囲の登録が無い: 増加分を含む行は採らず印
+                by[cur][k]["total_tag_conflict"] = DA_ACCRETION_TAG   # 範囲に含まれない期: 増加分を含む行は採らず印
     for t in levels:
-        if t == DA_ACCRETION_TAG and not registered:
+        if t == DA_ACCRETION_TAG:
             continue
         put(t, [e for e in series(t) if e.get("is_ytd") or _da_key(e) not in drop[t]])
     if DA_ACCRETION_TAG in used:
         i = used.index(DA_ACCRETION_TAG)
-        s = per_tag[i]
+        s = [e for e in per_tag[i] if not e.get("is_ytd") and _da_key(e) in acc_ok and _da_key(e) not in drop[DA_ACCRETION_TAG]]
         del per_tag[i], used[i]
-        if registered and s:
+        if s:
             per_tag.insert(0, s)                                 # 採った期は合計のタグの扱い（和より先）
             used.insert(0, DA_ACCRETION_TAG)
     return per_tag, used

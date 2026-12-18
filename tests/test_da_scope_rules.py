@@ -80,13 +80,46 @@ def test_rule5_equal_values_change_nothing():
     assert vals(res, DA) and vals(res, DDA)
 
 
-def test_scope_accretion_row_only_for_registered_tickers():
+def test_scope_accretion_row_adopted_when_capex_includes_the_object(monkeypatch):
+    monkeypatch.setattr(L, "da_range_includes_accretion", lambda t, end: True)
     series = {DDA: [ent("2025-12-31", 1986.0, DDA)], ACC: [ent("2025-12-31", 2950.0, ACC)]}
-    reg = run("VST", **series)
-    assert vals(reg, ACC) == {("2025-12-31", True): 2950.0} and vals(reg, DDA) == {} and reg[1][0] == ACC
-    unreg = run("XXX", **series)
-    assert ACC not in unreg[1] and vals(unreg, DDA) == {("2025-12-31", True): 1986.0}
-    assert unreg[0][unreg[1].index(DDA)][0]["total_tag_conflict"] == ACC
+    res = run("XXX", **series)
+    assert vals(res, ACC) == {("2025-12-31", True): 2950.0} and vals(res, DDA) == {} and res[1][0] == ACC
+
+
+def test_scope_accretion_row_not_adopted_when_capex_excludes_the_object(monkeypatch):
+    monkeypatch.setattr(L, "da_range_includes_accretion", lambda t, end: False)
+    res = run("XXX", **{DDA: [ent("2025-12-31", 1986.0, DDA)], ACC: [ent("2025-12-31", 2950.0, ACC)]})
+    assert ACC not in res[1] and vals(res, DDA) == {("2025-12-31", True): 1986.0}
+    assert res[0][res[1].index(DDA)][0]["total_tag_conflict"] == ACC
+
+
+def test_scope_is_decided_per_period(monkeypatch):
+    monkeypatch.setattr(L, "da_range_includes_accretion", lambda t, end: end == "2025-12-31")
+    res = run("XXX", **{DDA: [ent("2024-12-31", 1800.0, DDA), ent("2025-12-31", 1986.0, DDA)],
+                        ACC: [ent("2024-12-31", 2500.0, ACC), ent("2025-12-31", 2950.0, ACC)]})
+    assert vals(res, ACC) == {("2025-12-31", True): 2950.0} and vals(res, DDA) == {("2024-12-31", True): 1800.0}
+
+
+def test_range_judgment_object_line_outside_capex_excludes_only_those_periods(monkeypatch):
+    rec = {"status": "ok", "lines": [
+        {"concept": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment", "values": {"2024-01-01~2024-12-31": 5.0, "2025-01-01~2025-12-31": 6.0}},
+        {"concept": "us-gaap:PaymentsToAcquireNuclearFuel", "values": {"2025-01-01~2025-12-31": 2.0, "2024-01-01~2024-12-31": 0.0}},
+        {"concept": "us-gaap:ProceedsFromNuclearFuel", "values": {"2024-01-01~2024-12-31": 1.0}},
+        {"concept": "us-gaap:NetCashProvidedByUsedInInvestingActivities", "values": {"2024-01-01~2024-12-31": -4.0, "2025-01-01~2025-12-31": -8.0}}]}
+    import common.sec_data.cf_lines as C
+    monkeypatch.setattr(C, "load_records", lambda t, *a, **k: {"a1": rec})
+    monkeypatch.setattr(L, "_DA_OBJECT_CACHE", {})
+    assert L.da_range_includes_accretion("XXX", "2024-12-31") is True       # 別の行は値0、売却の行は対象外
+    assert L.da_range_includes_accretion("XXX", "2025-12-31") is False      # 別の行で払っている
+    assert L.da_range_includes_accretion("XXX", "2019-12-31") is False      # 記録の無い期: 同じ銘柄に別の行があれば含まない
+
+
+@pytest.mark.parametrize("ticker", ["CEG", "VST", "SOUN"])
+def test_real_range_judgment_includes_accretion_for_ceg_vst_soun(ticker):
+    # 前は登録の一覧（CEG・VST・SOUN）だった。機械的な判定でも同じ結果（キャペックスと別の核燃料の行が無い）
+    for end in ("2019-12-31", "2023-12-31", "2025-12-31"):
+        assert L.da_range_includes_accretion(ticker, end) is True
 
 
 def test_quarterly_keys_are_independent_of_annual_keys():
