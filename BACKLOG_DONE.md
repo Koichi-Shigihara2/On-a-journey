@@ -2,6 +2,33 @@
 
 ---
 
+## 2026-12-18（完了）
+
+### [EXPECTATIONS-INVESTING-EPIC-1] 市場が織り込んだ期待の逆算・コンセンサスとの差・弱気シナリオがない （2026-12-18 完了）
+**状態（2026-12-18）: 完了**。①（2026-12-15 公開）・②（2026-12-16）・③（弱気シナリオ）は案A（`risk_marks` の見出しの変化・流動性の文・evidence の並び、ブランチ bear-a-1）と案B（保有11銘柄の弱気の筋書き `docs/common/ai_reference/bear_story/`・System Health [V]・TAIL RSS Monitor の step、ブランチ bear-b-1）まで 2026-12-18 に実装・公開。Grok の使用量はワークフローごとに `common/ai_usage/` へ記録。**画面は UI共通化のチャットに渡す**（`RISK_MARKS_UI_MEMO.md`「リスク要因の見出しの変化と流動性の文」「弱気の筋書き」）。経緯・試算・費用は `EXPECTATIONS_INVESTING_STEP0.md` §9。
+**STEP 0・決定（2026-12-12）:** `docs/architecture/EXPECTATIONS_INVESTING_STEP0.md`（案A。①は WACC・10年・三段・3つの問い、`required_growth_rf`・「金利感応度チェック」は①で置き換え。実装は 12-14 の公開と TANUKI-FCF-BASE-SWING-1 の印の後）
+**型・処置:** 新機能・設計から
+**優先度:** 中
+**分類:** TANUKI VALUATION・HypeCore・TANUKI TAIL
+**登録日:** 2026-11-22
+**発見:** 2026-11-22 チャット（F&G 9.6のExtreme Fearで週明けに買う株を検討し、On-a-journeyの出力を外部の決算・ニュースと突き合わせた）
+**着手条件:** 上の行列の後
+
+#### 内容
+- ①（済、2026-12-15） ① 期待の逆算: `required_growth_rf`は割引率が安全資産の金利のため全銘柄が大きなマイナス（NVDA −26%・INTU −38%・NOW −30%）で、銘柄の間で差が出ない。判定にも使っていない。成長率だけで、利益率・投資効率・成長の続く年数に分解していない
+- ②（済、2026-12-16） コンセンサスとの差: アナリスト予想・会社見通しを持っていない（[[TANUKI-GUIDANCE-REVISION-BLIND-1]]と関係）
+- ③（済、2026-12-18） 弱気シナリオ: 年次報告書からの組み立てがない（TAILはリスク要因・訴訟・MD&Aの冒頭2,000文字だけ。[[STONKS-DEFICIT-REALITY-EPIC-1]]の③と関係）
+- AIでの組み立ては参考表示にとどめ、判定・IVに入れない（FCF-OUTLIER-QUAL-1と同じ原則）
+- 3つのサブシステムにかかわるので、全体の設計から始める
+
+#### 投資判断への影響
+今あり（良い事業と良い投資を区別できない）
+
+#### 規模の見込み
+大
+
+---
+
 ## 2026-12-17（完了）
 
 ### [TAIL-ITEM-CROSSREF-CUT-1] TAIL の3項目の抜粋が、本文中の「Item 8 参照」などの相互参照で節を途中で切る （2026-12-17 完了）

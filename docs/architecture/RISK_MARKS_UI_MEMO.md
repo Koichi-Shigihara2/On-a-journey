@@ -59,13 +59,16 @@
 読むキーと順番:
 1. `label` — 画面に必ず添える文言（「AI の要約・参考（判定・理論株価には入っていません）」）。`generated_at`・`docs`（どの書類を読んだか。`risk_factors`＝見出しの書類、`liquidity`＝流動性の文の書類）・`basis.period`（「2026Q3 の 10-Q 時点」の表示に使う）
 2. `points[]` — 弱気の点（最大4。重い順）。1件は:
-   - `title`・`why`（日本語。**2文まで**。`why` の中に `R5`・`E1` のような ID が出ることがある＝下の `evidence[].id` の札と対応する。札を表示するなら残し、出さないなら `\b[RNKPEL]\d+\b` を外す）・`weight`（`大`／`中`／`小`）
+   - `title`・`why`（日本語。**2文まで**。プロンプト版2〔2026-12-18〕で `why` に ID・項目名は書かない指示。漏れた点は `id_in_why` が true）・`weight`（`大`／`中`／`小`）
    - `speculative` — true は推測の語（「示唆」「可能性」「おそれ」など）を含む点。**薄く出す**（例: 文字色を弱く、「推測を含む」の小さな札）。27%強の点が true（11銘柄 32点中 11点）
    - `evidence[]` — 根拠の**原文**。`id`・`kind`（`risk_factor_heading`／`new_risk_factor_heading`／`risk_mark`／`proxy_mark`／`event`／`liquidity`）・`text`（原文。英語のまま）・`source`（書類と期、または 8-K の日付）。**AI の `why` より原文を主役にして、折りたたみで出す**
    - `mitigating[]` — 和らげる材料（`point` と、その `evidence[]`）。**空のことが多い**（32点中4点だけ）。空のときは `no_mitigation_reason`（探した範囲の1文）を小さく出してよい
 3. `dropped[]` — 検査で捨てた点（`title`・`reason`）。画面には出さない（デバッグ・System Health 用）。`insufficient`＝true なら材料が足りず点が無い（`reason`）
 4. 「事実」と「推測」を混ぜない: `evidence` の `text` は事実（会社の書類の文）、`why` は AI の整理。見た目で分ける
 5. 出さないもの: `usage`・`material_sha`・`dropped_mitigating`・`prompt_version`・`model`
+
+**題名は呼ぶたびに揺れる**（同じ材料でも `title` の言い方が変わり、点の入れ替わりもある。試しでは題名の完全一致 1/10、根拠 ID の重なり約7割）。**根拠の原文（`evidence[].text`）を主に見せ、`title`・`why` は従にする**（題名を固定のラベル・並べ替えのキー・件数の集計・履歴の比較に使わない。点の数も「AI の参考」の目安で、増減を悪化・改善と読まない）。
+`id_in_why` — true は `why` に材料の ID（R1・E2 など）や項目名（marked・state など）が残った点（プロンプト版2では書かない指示だが、漏れたとき）。true の点は `why` を出さず、`title` と `evidence` だけを出すか、点ごと薄くする。
 
 画面の約束: ①「AI の要約・参考」と明示 ②各点に原文の根拠を折りたたみで ③判定・理論株価の隣に置くだけで混ぜない ④`risk_marks` の印・見出しの変化・流動性の文（規則で拾った事実）と並べるときは、事実の区画を先に、AI の区画を後に。
 更新の時機: 保存の最新の 10-K・10-Q が変わったとき（TAIL RSS Monitor、平日 17:00 JST）だけ。`generated_at` が古くても書類が変わっていなければ正しい。
