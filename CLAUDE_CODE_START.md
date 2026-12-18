@@ -11,7 +11,7 @@
 - **持ち場の分担**: **画面の作業はすべて UI共通化のチャット。このチャットは土台とデータ**（コード・保存・検査・出力の一覧。画面に出す部分は読み方のメモ〈例: `docs/architecture/RISK_MARKS_UI_MEMO.md`〉を渡す）。MACRO PULSE と金利の画面は**別のチャットが持つ**（このチャットでは直さない。worktree の `macro-outlook-1`・`rate-turn-screen-1`・`rates-*` と、ブランチ `feature/macro-pulse-*` も触らない）
 
 - **運用の決まり（2026-12-11）: Market Data Daily を手で動かすのは米国の引け（21:00Z ごろ。冬時間。引けの20分後の21:20Z 以降）の後だけ。** 取引時間中に動かすと、その日の足が暫定（`_provisional`・途中の値）で保存される（12-10 は手順62 で 15:30Z に動かし、全577行が途中の値になった）。起動ガードは、暫定の行を「終値がそろっている」に数えていたため、引けの後の起動 3回（20:25Z 以降）がすべて cancelled になった。ガードは暫定を数えないよう直した（`common/market_data/daily_guard.py`）。暫定の行は `python scripts/analysis/daily_intraday_rows_scan.py --out X` → `python common/market_data/fetcher.py --repair-provisional X` で確定値にできる
-- **未公開のコードの置き場所**: ブランチ `proxy-marks-1`（DEF 14A の印〈関連当事者・親族・議決権の集中〉を `common/risk_marks.py` に・rcc の「KPIの準備なし」・TAIL 銘柄追加手順の直し、`[[EVENT-RISK-UNMODELED-1]]` の本文の印、2026-12-18。公開は報告を見てから）。**承認待ち**: AVGO・ONDS の TAIL の KPI の提案〈Grok 2回・約 $0.03〉（手順 T2→T4→T5）。kaihatsu に入っていないコミットが残るブランチ（`parser-layer3-*`・`pit-4`・`sec-*`・`tanuki-*`・`deficit-quality-adopt-1`・`dilution-unify-1`・`stonks-runway-ttm` の一部）は、中身を確かめていないので残した
+- **未公開のコードの置き場所**: 今、このチャットの未公開のコードは無い（`proxy-marks-1` は 12-18 に kaihatsu へ入れた）。AVGO・ONDS の TAIL の提案（Grok）は仮のテーゼ（`provisional_note`）なので、テーゼを本決めしたら `kpi_proposer.py` で作り直す。kaihatsu に入っていないコミットが残るブランチ（`parser-layer3-*`・`pit-4`・`sec-*`・`tanuki-*`・`deficit-quality-adopt-1`・`dilution-unify-1`・`stonks-runway-ttm` の一部）は、中身を確かめていないので残した
 - 次の作業の順と注記は `PROJECT_STATUS.md` の「次の作業」が正
 - **終業の数の行数は `python tools/count_close.py` の出力だけを使う**（範囲: git の追跡の `.py` から `venv/`・`tests/`・`test_*` を除く。`tools/` は含める。定義は `PROJECT_STATUS.md`「終業の数の数え方の固定」）
 - 依頼文の見出しの【Opus】【Sonnet】に合わせて `/model` で切り替える（`CHAT_RULES.md`「モデルの使い分け」。付いていない依頼はOpus）
@@ -32,7 +32,7 @@
 71. **開示の本文の保存とリスクの印の、最初の週次の回の確認**（`[[STONKS-DEFICIT-REALITY-EPIC-1]]` ③・④のデータの側、2026-12-17 公開）
    - 日時: ①12-20（日）の `SEC_Data_Update` の後 ②12-21（月）の `TANUKI_TAIL_SEC_Items`（10:20 JST）・`TANUKI_TAIL_SEC_Ctrl`（10:00 JST）の後
    - 期限: 12-22
-   - 確認の手順: ① `gh run list --workflow SEC_Data_Update.yml` が success。ログの「開示の本文: 取得n・失敗0」が失敗0（新しい 10-Q・10-K・DEF 14A が無い銘柄は何も出ない）。commit に `common/filing_text/data/`・`docs/common/risk_marks/` が入るのは新しい提出があった銘柄だけ。② 翌日の System Health の `[T] FilingText` と `[U] RiskMarks` が ✅（⚠️ の銘柄があれば `common/system_health.py` の詳細を読む。取り直しは次の SEC_Data_Update に任せる）。TAIL の SEC Items・SEC Ctrl は success で、ログに「開示の本文を取得」が出ない（保存から読む）。`docs/portfolio/tail/data/ctrl/` の差は新しい提出の銘柄だけ。確かめたら、この手順を履歴へ移す
+   - 確認の手順: ① `gh run list --workflow SEC_Data_Update.yml` が success。ログの「開示の本文: 取得n・失敗0」が失敗0（新しい 10-Q・10-K・DEF 14A が無い銘柄は何も出ない）。commit に `common/filing_text/data/`・`docs/common/risk_marks/` が入るのは新しい提出があった銘柄だけ。② 翌日の System Health の `[T] FilingText`（決算の発表文〈保有の 8-K Exhibit 99.1〉の本数も出る）と `[U] RiskMarks` が ✅（**[U] は DEF 14A の分〈proxy。関連当事者・親族・議決権の集中。最新の委任状まで作ってあるか〉も同じ ✅ に含まれる**。detail に「銘柄:voting_control=controlled」などが並ぶ）（⚠️ の銘柄があれば `common/system_health.py` の詳細を読む。取り直しは次の SEC_Data_Update に任せる）。TAIL の SEC Items・SEC Ctrl は success で、ログに「開示の本文を取得」が出ない（保存から読む）。`docs/portfolio/tail/data/ctrl/` の差は新しい提出の銘柄だけ。確かめたら、この手順を履歴へ移す
 
 69. **大きく動いた日の事後分析の材料の、夜の回での確認**（`[[MARKETPULSE-MOVE-POSTMORTEM-EPIC-1]]` ③④⑤、2026-12-16 公開。移設済み）
    - 日時: （①は12-17に合格、履歴へ）②発火待ち＝次に S&P500 か NASDAQ が ±2σ 動いた日の夜の回
