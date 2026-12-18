@@ -2413,10 +2413,11 @@ Layer3の保持期間（[[LAYER3-RETENTION-PERIOD-1]]）・日足の履歴（[[M
 - MRVL の10-Kのキャッシュフロー計算書は「Depreciation and amortization」348.6M（2026年度）・304.3M・299.8M と「Amortization of acquired intangible assets」942.0M・1,052.6M・1,097.9M の2行で、合計 1,290.6M・1,356.9M・1,397.7M。Layer3 は `Depreciation+AmortizationOfIntangibleAssets`（部分概念の足し算）で 1,163.7M・1,229.6M・1,246.1M と、原本より約10%小さい（全体のタグ `DepreciationAndAmortization` があるのに使っていない）。parser は減価償却だけの 221.7M・177.0M・148.2M で、段3で Layer3 の値に置き換えた（理論株価 +2.9%）
 - 関係: [[DA-TAG-SELECTION-RULES-1]]（完了。規則1＝合計のタグが部分の1つに5%以内で一致し部分の和の90%未満なら和に替える、規則2・3）。MRVL は合計のタグ（348.6M）が部分の和より小さく、無形資産の償却を含まない別の行なので、規則1〜3のどれにも当たらない。「合計のタグ」と「無形資産の償却の行」を足すべき型で、規則を足すか銘柄別の指定かは着手のときに決める
 - 同じ形の銘柄がほかにないかは、着手のときに全銘柄で見る（原本の2行の和と Layer3 の年次 D&A を比べる）
+- **STEP 0（2026-12-18、`docs/architecture/LAYER3_DA_PARTIAL_STEP0.md`）**: 欠けの原因は MRVL の CF の1行目が `OtherDepreciationAndAmortization`（候補に無い）であること。規則1〜3の誤りではなく、規則4（Other＋償却）・規則5（合計のタグの食い違いは大きい方）が要る。全銘柄で年次56期・13銘柄（原本の確認: FICO・JOBY・HWM・ELF・SOUN・VST・MRVL は一致、ESTC は誤検出）。案A（規則を足す・推奨）・案B（CF の営業CFの区分の行を取る）。決めてほしい: 案A で進めるか・CEG の定義
 - **PARSER-LAYER3 の段4の前に片付ける**（[[PARSER-LAYER3-SINGLE-SOURCE-1]]）
 
 #### 投資判断への影響
-小さい（MRVL の FCF の見積もりの D&A。原本に近づけると理論株価がさらに動く可能性）
+小さい。最新の年次の D&A は `g_fundamental`（RR×ROIC）に入り、試算では FICO +2.3%・CEG +0.7%、判定の変化0・保有の変化0（STEP 0 §4）。TTM の D&A は表示だけ
 
 #### 規模の見込み
 小
