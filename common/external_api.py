@@ -5,7 +5,9 @@ common/external_api.py
 そろえるのは通信の部分だけ: 宛先・タイムアウト・再試行（429・5xx・通信の失敗は待って再試行。回数と待ち時間は下の1つの設定）・
 失敗の戻り値の形・ログ。プロンプト・モデル・温度・応答の読み方は呼び出し側に残す。
 
-  - Grok（xAI）: grok_request(payload) が応答のJSONを返す。失敗は ExternalApiError。トークンの使用量をログに出す。
+  - Grok（xAI）: grok_request(payload) が応答のJSONを返す。失敗は ExternalApiError。トークンの使用量をログに出し、
+    呼び出しごとに1行を月ごとの JSONL（common/ai_usage/ の月ごとのファイル。ts・label・model・入力・キャッシュ入力・出力・推論のトークン・
+    概算の費用 USD）へ追記する（Grok の費用の記録の1か所。書けなくても呼び出しは止めない。集計は scripts/ai_usage_summary.py）。
     Grokが使えないときに画面・データに出す代わりの文は GROK_UNAVAILABLE_TEXT の1つ
   - SEC（EDGAR）: sec_get(url) が応答を返す（404等はそのまま。429・5xxは再試行し、それでもだめなら最後の応答）。
     User-Agent は環境変数 SEC_USER_AGENT_EMAIL から作り、無ければ止める（架空のアドレスで続けない）。毎秒10件の制限を守る
@@ -27,6 +29,7 @@ JSONを期待する呼び出し（expect_json=True。Grok・FREDは常に、SEC�
 import json
 import os
 import time
+from datetime import datetime, timezone
 from typing import Any, Dict, Optional
 
 import requests
@@ -41,6 +44,10 @@ GROK_URL = "https://api.x.ai/v1/chat/completions"
 SEC_MIN_INTERVAL_SEC = 0.11              # SECは毎秒10件まで
 FRED_URL = "https://api.stlouisfed.org/fred/"
 FRB_URL = "https://www.federalreserve.gov"
+AI_USAGE_DIR_ENV = "AI_USAGE_LOG_DIR"    # 使用量の記録の置き場（既定は common/ai_usage。テストは conftest で一時の場所に向ける）
+AI_USAGE_DEFAULT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "ai_usage")
+# 費用の単価（USD / 100万トークン。grok-4.3 の実測 MARKETPULSE_POSTMORTEM_STEP0 §9.1）。応答に cost_in_usd_ticks（1e10 で 1 USD）があればそちらを使う
+GROK_PRICE_PER_M = {"input": 1.25, "cached_input": 0.20, "output": 2.50}
 WEB_USER_AGENT = "Mozilla/5.0"           # web_get で headers を渡さないときの User-Agent
 GROK_UNAVAILABLE_TEXT = "AI（Grok）の解説は取得できませんでした"
 SEC_USER_AGENT_ENV = "SEC_USER_AGENT_EMAIL"
@@ -110,7 +117,40 @@ def grok_request(payload: Dict[str, Any], label: str, api_key: Optional[str] = N
     u = data.get("usage") or {}
     print(f"  [grok] {label}: model={payload.get('model')} prompt_tokens={u.get('prompt_tokens')} "
           f"completion_tokens={u.get('completion_tokens')} total_tokens={u.get('total_tokens')}")
+    _log_grok_usage(label, payload.get("model"), u)
     return data
+
+
+def grok_cost_usd(usage: Dict[str, Any]) -> Optional[float]:
+    """応答の usage から概算の費用（USD）。cost_in_usd_ticks があればそれ、無ければ単価×トークン（推論のトークンは出力に含まれる）。"""
+    ticks = usage.get("cost_in_usd_ticks")
+    if isinstance(ticks, (int, float)):
+        return round(ticks / 1e10, 6)
+    prompt, out = usage.get("prompt_tokens"), usage.get("completion_tokens")
+    if not isinstance(prompt, (int, float)) or not isinstance(out, (int, float)):
+        return None
+    cached = (usage.get("prompt_tokens_details") or {}).get("cached_tokens") or 0
+    reasoning = (usage.get("completion_tokens_details") or {}).get("reasoning_tokens") or 0
+    p = GROK_PRICE_PER_M
+    return round(((prompt - cached) * p["input"] + cached * p["cached_input"] + (out + reasoning) * p["output"]) / 1e6, 6)
+
+
+def _log_grok_usage(label: str, model: Optional[str], usage: Dict[str, Any]) -> None:
+    """Grok の1回の呼び出しの使用量を、月ごとの JSONL に1行追記する。書けなくても呼び出しは止めない。"""
+    try:
+        now = datetime.now(timezone.utc)
+        d = os.environ.get(AI_USAGE_DIR_ENV) or AI_USAGE_DEFAULT_DIR
+        os.makedirs(d, exist_ok=True)
+        row = {"ts": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "label": label, "model": model,
+               "prompt_tokens": usage.get("prompt_tokens"),
+               "cached_tokens": (usage.get("prompt_tokens_details") or {}).get("cached_tokens"),
+               "completion_tokens": usage.get("completion_tokens"),
+               "reasoning_tokens": (usage.get("completion_tokens_details") or {}).get("reasoning_tokens"),
+               "cost_usd": grok_cost_usd(usage)}
+        with open(os.path.join(d, now.strftime("%Y-%m") + ".jsonl"), "a", encoding="utf-8", newline="\n") as f:
+            f.write(json.dumps(row, ensure_ascii=False) + "\n")
+    except OSError as e:
+        print(f"  [grok] 使用量の記録に失敗（呼び出しは成功）: {e}")
 
 
 def grok_text(messages: list, model: str, label: str, api_key: Optional[str] = None, **params) -> str:

@@ -20,6 +20,10 @@ import pytest
 # テストは本物のSECを呼ばないが、呼び出し口（common/external_api.sec_get）を通るテストのために試験用の値を入れる
 os.environ.setdefault("SEC_USER_AGENT_EMAIL", "tests@example.invalid")
 
+# [[AI-USAGE-LOG-1]]（2026-12-18）: Grok の使用量の記録（common/ai_usage）をテストがリポジトリに書かないよう、一時の場所に向ける
+import tempfile  # noqa: E402
+os.environ.setdefault("AI_USAGE_LOG_DIR", tempfile.mkdtemp(prefix="ai_usage_test_"))
+
 _NO_MOCK_MODULES = ("data_fetcher", "core_calculator", "validator", "growth_sanity", "xlrd")
 
 

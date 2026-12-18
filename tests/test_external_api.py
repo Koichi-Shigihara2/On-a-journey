@@ -183,3 +183,27 @@ def test_web_get_text_is_not_json_checked_but_json_call_is(monkeypatch, no_wait)
     monkeypatch.setattr(ea.requests, "get", _seq([_Resp(200, raw=_HTML), _Resp(200, {"score": {"score": 40}})], calls))
     assert ea.web_get("https://feargreedchart.com/api/", "F&G", expect_json=True).json()["score"]["score"] == 40
     assert len(calls) == 2
+
+
+def test_grok_usage_is_logged_one_line_per_call_and_a_failed_log_does_not_stop_the_call(monkeypatch, tmp_path):
+    import json
+    body = {"choices": [{"message": {"content": "x"}}], "usage": {"prompt_tokens": 1000, "completion_tokens": 200,
+            "prompt_tokens_details": {"cached_tokens": 100}, "completion_tokens_details": {"reasoning_tokens": 50}}}
+
+    class R:
+        status_code = 200
+        text = "{}"
+        def json(self):
+            return body
+    monkeypatch.setattr(ea, "_request", lambda *a, **k: R())
+    monkeypatch.setenv(ea.AI_USAGE_DIR_ENV, str(tmp_path))
+    ea.grok_request({"model": "grok-4.3"}, "テスト label", api_key="k")
+    ea.grok_request({"model": "grok-4.3"}, "テスト label", api_key="k")
+    lines = [json.loads(x) for f in tmp_path.glob("*.jsonl") for x in f.read_text(encoding="utf-8").splitlines()]
+    assert len(lines) == 2 and lines[0]["label"] == "テスト label" and lines[0]["prompt_tokens"] == 1000 and lines[0]["cached_tokens"] == 100
+    assert lines[0]["cost_usd"] == round((900 * 1.25 + 100 * 0.20 + 250 * 2.50) / 1e6, 6)       # 推論のトークンは出力に足す
+    assert ea.grok_cost_usd({"cost_in_usd_ticks": 52756000}) == 0.005276
+    bad = tmp_path / "file"
+    bad.write_text("x")
+    monkeypatch.setenv(ea.AI_USAGE_DIR_ENV, str(bad / "sub"))       # 書けない場所でも呼び出しは返る
+    assert ea.grok_request({"model": "grok-4.3"}, "t", api_key="k") == body
