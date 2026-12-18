@@ -74,5 +74,24 @@ companyfacts のタグ（MRVL）:
 
 **案B: CF計算書の営業CFの区分の行を取る**（`cf_lines.py` を投資CFの区分から営業CFの区分に広げ、D&A の行を原本どおりに合計する）。タグの付け方に依らず原本と一致するが、2021年より前の申告は取れず（タグの規則のまま）、取得量と行の分類の表が増える。案Aで足りない会社（独自の行分け）が出たときの次の手。
 
-## 6. 決めてほしいこと
-- 案A で進めてよいか。CEG の定義（増加分を含む行を D&A に使うか）は別に決める。
+## 6. 決定（2026-12-19）と実装
+
+**案A を採る。** 条件は3つ。
+
+1. **規則5は、入れ子の関係があるときだけ**: 大きい方が合計の概念で、小さい方がその一部の概念のときだけ大きい方を採る（`DepreciationAndAmortization` ⊂ `DepreciationDepletionAndAmortization` ⊂ `DepreciationAmortizationAndAccretionNet`）。入れ子の向きが逆の食い違い（上位が小さい）は採らず、エントリに `total_tag_conflict` の印を付ける。5%以内の差は丸めとして入れ子の食い違いにしない（ALAB: 5.0 対 5.1）。
+   理由: **「大きい方が正」とは限らない**。2026-10-10 の `share_unit_fix.py`（LAYER2-SHARES-UNIT-THOUSANDS-1）で、同じ期の食い違う2値のうち MSCI は小さい方が正しかった。大きさでなく、概念の入れ子で決める。
+2. **D&A の範囲はキャペックスの範囲にそろえる**: 増加分・核燃料の償却を含む行（`DepreciationAmortizationAndAccretionNet`）は、キャペックスがその資産を含む銘柄だけ採る（`DA_RANGE_WITH_ACCRETION` に理由つきで登録: CEG・VST・SOUN）。CEG は 10-K FY2025 で『Capital expenditures』に核燃料の取得が入る（支出の約29%）ことと、CF の行が『Depreciation, amortization, and accretion, including nuclear fuel and energy contract amortization』（2,601M）であることを確かめた。登録の無い銘柄は採らず `total_tag_conflict` を付ける。
+3. **規則4**: `OtherDepreciationAndAmortization`＋無形資産の償却（償却が Other より大きい期だけ。ESTC は対象外）。Other と同じ値の合計のタグ（MRVL FY22・FY23）は部分なので和に替える。和どうしは大きい方。
+
+実装: `common/sec_data/layer3_builder.py` の `_apply_da_scope_rules`（DA-TAG-SELECTION-RULES-1 の規則と同じ1か所。`_add_partial_sum_series` の後・優先順位のマージの前）。候補に `OtherDepreciationAndAmortization`・`DepreciationAmortizationAndAccretionNet` を足したが、単独では採らない（材料だけ。再タグの突き合わせの相手からも外した）。テスト: `tests/test_da_scope_rules.py`（MRVL 4期・FICO・JOBY・HWM・ELF・SOUN・VST が原本の CF の行と一致、ESTC・MSCI は変わらない）。
+
+### 全銘柄の前後比較（Layer3 の D&A、101銘柄）
+- 変わる期: **年次 47・四半期 110、11銘柄**（VST・MRVL・CEG・SOUN・AMD・JOBY・ELF・HWM・FICO・AAPL・APLD）。この11銘柄以外は1期も変わらない（ESTC・MSCI・ONDS・FLYW・ALAB を含む）。
+- 年次の2つの見方との一致: STEP 0 の探索（56期）のうち、ESTC 9・ONDS 1 は誤検出か未確認で変えず、AMD の2020・2021（Other 単独の期）も変えない。
+- 年次ファイル（parser）への追従（段3の置き換え）: **37セル・8銘柄**（VST 9・ELF 6・CEG 6・JOBY 5・MRVL 4・SOUN 4・FICO 2・APLD 1）。HWM・AMD の年次は凍結で変わらない。AAPL 2016 は置き換わらなかった（原因は未確認。FINDINGS）。TTM は 7銘柄（AMD・CEG・HWM・JOBY・MRVL・SOUN・VST）。
+- `total_tag_conflict` の印: CPRT・CRM・DDOG・ONDS・SOUN の一部の期（採らずに印のみ。値は変わらない）。
+
+### 理論株価・判定・保有（`tools/sim` の `chain`、前後）
+- 理論株価が変わる銘柄: **FICO 886.16→906.92（+2.3%）、CEG −40.01→−40.30（+0.7%）**。ほかは変化 0。
+- **判定の変化 0。保有銘柄（ADBE・APP・AVGO・CELH・CRWV・NVDA・ONDS・PLTR・SOFI・SOUN・TSLA）は +0.0%**。
+- scope（`config/method_change.json`、ID `LAYER3-DA-PARTIAL-CONCEPT-MRVL-1`）: 7銘柄（`fcf_estimation.da` が変わる AMD ほか。判定・funda・乖離率・理論株価・stage が変わるのは CEG・FICO の2つ）。
