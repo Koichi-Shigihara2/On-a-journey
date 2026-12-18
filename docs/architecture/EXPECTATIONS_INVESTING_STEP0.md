@@ -204,3 +204,4 @@ STONKS-DEFICIT-REALITY-EPIC-1 ③の設計（`STONKS_DEFICIT_REALITY_STEP0.md` �
 3. TAIL の Call 2 の出典の指示は外す（「材料に無い外部の出典・報道は書かない」に替える）。
 実装: 案A はブランチ `bear-a-1`（`risk_factor_changes`・`liquidity`・`evidence` の並び、`rule_version` 3、画面のメモは `RISK_MARKS_UI_MEMO.md`）。案B は別の依頼。
 案A の試算（27銘柄、10-K）: 新しい見出しの件数 中央値6・0件1銘柄・1〜5件9・6〜15件12・16件以上3（比べられた25銘柄）。10-Q は比べられた14銘柄で、中央値0.5（0件が7）。節の頭の誤りを直す前は、10-K の「新しい見出し」が7銘柄で誤って増えていた（合計 91件→65件。JOBY 25→9 が最大）。
+**案A は済（2026-12-18、`bear-a-1`）。次は案B**（保有11銘柄、`common/ai_reference/bear_story/`（未実装）、§9-3 の型）。Call 2 の出典・Web検索の指示は外した。TAIL の古い抜粋11件は新しい節から作り直した（日本語訳の Grok 11回）。
