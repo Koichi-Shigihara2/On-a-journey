@@ -16,6 +16,10 @@ def strip_html(html: str) -> str:
     text = re.sub(r"&gt;",    ">", text)
     text = re.sub(r"&#\d+;",  " ", text)
     text = re.sub(r"\s{3,}",  "\n", text)
+    # 文の途中の改行（タグの境目に元の改行・空白が続いて「\n」になったもの。ONDS の見出し「Investing⏎in our common⏎stock…」）を空白に戻す。
+    # 前の行が文の終わり・コロン・閉じ括弧で終わらず、次の行が小文字で始まるときだけ（見出し・項目・表の行は大文字か記号で始まるので触れない）。
+    # 1文字を1文字に替えるので、節の長さ（chars）は変わらない（2026-12-18）
+    text = re.sub(r"(?<=[^\s.!?:;\"”’)\]])\n(?=[a-z])", " ", text)
     return text.strip()
 
 

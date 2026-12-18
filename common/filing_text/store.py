@@ -22,7 +22,7 @@ from common.sec_data.submissions import filing_rows, filing_url, recent_filings
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 DATA_DIR = os.path.join(REPO_ROOT, "common", "filing_text", "data")
 
-EXTRACTOR_VERSION = 3           # 切り出しの規則を変えたら上げる（保存を取り直す）
+EXTRACTOR_VERSION = 4           # 切り出しの規則を変えたら上げる（保存を取り直す）
 PERIODIC_FORMS = ("10-K", "10-Q")
 PROXY_FORM = "DEF 14A"
 KEEP_PERIODIC = 8               # 直近8四半期（10-K・10-Q 合わせて8本）

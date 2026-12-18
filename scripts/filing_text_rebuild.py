@@ -34,11 +34,12 @@ def main(argv):
                 new = {**old, "extractor_version": store.EXTRACTOR_VERSION}
             for key in new["sections"]:
                 a, b = old["sections"].get(key) or {}, new["sections"][key]
-                if (a.get("status"), a.get("chars"), (a.get("text") or "")[:80]) != (b.get("status"), b.get("chars"), (b.get("text") or "")[:80]):
+                if (a.get("status"), a.get("chars"), a.get("text")) != (b.get("status"), b.get("chars"), b.get("text")):       # 本文の全部を比べる（改行だけの違いも拾う）
                     changed += 1
                     print(json.dumps({"t": t, "period": period, "form": old["form"], "section": key,
                                       "before": [a.get("status"), a.get("chars"), (a.get("text") or "")[:80]],
-                                      "after": [b.get("status"), b.get("chars"), (b.get("text") or "")[:80]]}, ensure_ascii=False))
+                                      "after": [b.get("status"), b.get("chars"), (b.get("text") or "")[:80]],
+                                      "lines": [(a.get("text") or "").count("\n"), (b.get("text") or "").count("\n")]}, ensure_ascii=False))
             if not dry:
                 store._save(new, None)
     print(f"変わった節 {changed}・取得失敗 {failed}{'（dry）' if dry else ''}")
