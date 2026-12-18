@@ -26,7 +26,7 @@
   "cf": {
     "operating_cash_flow": 1386000000,
     "capital_expenditure": 114000000,
-    "depreciation_and_amortization": 699000000,
+    "depreciation_and_amortization": 835000000,
     "stock_based_compensation": 0,
     "buyback": 0,
     "free_cash_flow": 1272000000
@@ -162,8 +162,8 @@
     "depreciation_and_amortization": {
       "accn": "0001692819-20-000005",
       "filed": "2020-02-28",
-      "is_own_data": false,
-      "fy_tag": 2019
+      "is_own_data": true,
+      "source": "layer3_val"
     },
     "stock_based_compensation": {
       "accn": "0001692819-20-000005",
@@ -191,5 +191,8 @@
       "is_own_data": false,
       "fy_tag": 2019
     }
+  },
+  "replace_marks": {
+    "depreciation_and_amortization": "annual_layer3_definition"
   }
 }
