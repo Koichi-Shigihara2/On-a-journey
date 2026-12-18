@@ -639,5 +639,84 @@
       "source": "layer3",
       "layer3_field": "cash_and_equivalents"
     }
+  ],
+  "AVGO": [
+    {
+      "kpi_name": "Semiconductor Solutions売上",
+      "change_risk": "medium",
+      "tag_history": [
+        {
+          "tag": "avgo:SemiconductorSolutionsMember",
+          "valid_from": "2010-01-01",
+          "valid_to": null
+        }
+      ],
+      "fallback_tags": [],
+      "fallback_action": "alert",
+      "revenue_tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+      "dimension": "us-gaap:StatementBusinessSegmentsAxis"
+    },
+    {
+      "kpi_name": "Infrastructure Software売上",
+      "change_risk": "medium",
+      "tag_history": [
+        {
+          "tag": "avgo:InfrastructureSoftwareMember",
+          "valid_from": "2010-01-01",
+          "valid_to": null
+        }
+      ],
+      "fallback_tags": [],
+      "fallback_action": "alert",
+      "revenue_tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+      "dimension": "us-gaap:StatementBusinessSegmentsAxis"
+    },
+    {
+      "kpi_name": "アジア太平洋地域売上",
+      "change_risk": "medium",
+      "tag_history": [
+        {
+          "tag": "srt:AsiaPacificMember",
+          "valid_from": "2010-01-01",
+          "valid_to": null
+        }
+      ],
+      "fallback_tags": [],
+      "fallback_action": "alert",
+      "revenue_tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+      "dimension": "srt:StatementGeographicalAxis"
+    },
+    {
+      "kpi_name": "全社売上高",
+      "change_risk": "medium",
+      "source": "layer3",
+      "layer3_field": "revenue"
+    },
+    {
+      "kpi_name": "研究開発費",
+      "change_risk": "medium",
+      "source": "layer3",
+      "layer3_field": "research_and_development"
+    }
+  ],
+  "ONDS": [
+    {
+      "kpi_name": "現金及び現金等価物残高",
+      "change_risk": "medium",
+      "source": "layer3",
+      "layer3_field": "cash_and_equivalents"
+    },
+    {
+      "kpi_name": "発行済普通株式数",
+      "change_risk": "medium",
+      "source": "layer3",
+      "layer3_field": "shares_diluted"
+    },
+    {
+      "kpi_name": "営業活動によるキャッシュフロー",
+      "change_risk": "medium",
+      "source": "layer3",
+      "layer3_field": "operating_cash_flow"
+    }
   ]
 }

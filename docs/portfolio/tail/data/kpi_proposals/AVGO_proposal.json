@@ -1,0 +1,93 @@
+{
+  "ticker": "AVGO",
+  "generated_at": "2026-12-18T09:39:12.764744+09:00",
+  "thesis_version": 1,
+  "proposed_kpis": [
+    {
+      "name": "Semiconductor Solutions売上",
+      "description": "AIカスタムチップを含む半導体事業の四半期売上高",
+      "source": "EDGAR XBRL",
+      "warning_threshold": "前年比成長率35%以下",
+      "exit_threshold": "前年比成長率20%未満が2四半期連続",
+      "related_exit_condition": "AI 向け売上の伸びの鈍化",
+      "auto_fetchable": true,
+      "extraction_hint": null,
+      "xbrl_tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+      "xbrl_dimension": "us-gaap:StatementBusinessSegmentsAxis",
+      "xbrl_member": "avgo:SemiconductorSolutionsMember",
+      "layer2_name": null
+    },
+    {
+      "name": "Semiconductor Solutions売上成長率",
+      "description": "AI関連半導体売上の前年同期比成長率",
+      "source": "EDGAR XBRL",
+      "warning_threshold": "35%以下",
+      "exit_threshold": "20%未満が2四半期連続",
+      "related_exit_condition": "AI 向け売上の伸びの鈍化",
+      "auto_fetchable": true,
+      "extraction_hint": null,
+      "xbrl_tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+      "xbrl_dimension": "us-gaap:StatementBusinessSegmentsAxis",
+      "xbrl_member": "avgo:SemiconductorSolutionsMember",
+      "layer2_name": "Semiconductor Solutions売上"
+    },
+    {
+      "name": "Infrastructure Software売上",
+      "description": "通信・インフラソフトウェア事業の四半期売上高",
+      "source": "EDGAR XBRL",
+      "warning_threshold": "前年比成長率15%以下",
+      "exit_threshold": "前年比成長率5%未満が2四半期連続",
+      "related_exit_condition": "AI 向け売上の伸びの鈍化",
+      "auto_fetchable": true,
+      "extraction_hint": null,
+      "xbrl_tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+      "xbrl_dimension": "us-gaap:StatementBusinessSegmentsAxis",
+      "xbrl_member": "avgo:InfrastructureSoftwareMember",
+      "layer2_name": null
+    },
+    {
+      "name": "全社売上高",
+      "description": "Broadcom全体の四半期売上高",
+      "source": "EDGAR XBRL",
+      "warning_threshold": "前年比成長率25%以下",
+      "exit_threshold": "前年比成長率15%未満が2四半期連続",
+      "related_exit_condition": "AI 向け売上の伸びの鈍化",
+      "auto_fetchable": true,
+      "extraction_hint": null,
+      "xbrl_tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+      "xbrl_dimension": null,
+      "xbrl_member": null,
+      "layer2_name": null
+    },
+    {
+      "name": "研究開発費",
+      "description": "AIカスタムチップ開発のための四半期研究開発費",
+      "source": "EDGAR XBRL",
+      "warning_threshold": "売上比15%超",
+      "exit_threshold": "売上比12%未満が2四半期連続",
+      "related_exit_condition": "AI 向け売上の伸びの鈍化",
+      "auto_fetchable": true,
+      "extraction_hint": null,
+      "xbrl_tag": "us-gaap:ResearchAndDevelopmentExpense",
+      "xbrl_dimension": null,
+      "xbrl_member": null,
+      "layer2_name": null
+    },
+    {
+      "name": "アジア太平洋地域売上",
+      "description": "AI需要の大きいアジア太平洋地域の四半期売上高",
+      "source": "EDGAR XBRL",
+      "warning_threshold": "前年比成長率30%以下",
+      "exit_threshold": "前年比成長率15%未満が2四半期連続",
+      "related_exit_condition": "AI 向け売上の伸びの鈍化",
+      "auto_fetchable": true,
+      "extraction_hint": null,
+      "xbrl_tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+      "xbrl_dimension": "srt:StatementGeographicalAxis",
+      "xbrl_member": "srt:AsiaPacificMember",
+      "layer2_name": null
+    }
+  ],
+  "rejected_kpis": [],
+  "provisional_note": "テーゼは（仮）（2026-12-11 に仮置き）。テーゼを本決めしたら提案を作り直す（kpi_proposer.py --ticker AVGO）"
+}
