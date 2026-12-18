@@ -433,7 +433,8 @@ def retag_alias_rows(company_facts: dict, concept: str, raw_entries: list, unit:
     for r in sorted(raw_entries, key=lambda r: r.get("filed") or ""):
         if r.get("start"):
             prior[(r["start"], r["end"])] = r
-    cand_set = set(candidates)
+    # 規則4・5の材料だけの候補（単独では採らない）は別名の相手から外さない（FLYW: 付け替え先が Other のとき、DDA の最新期を取りこぼす）
+    cand_set = set(candidates) - {DA_OTHER_TAG, DA_ACCRETION_TAG}
     extra: list = []
     for accn in sorted(newer):
         found: list = []
@@ -650,6 +651,8 @@ def _merge_candidate_entries(
     if field_name in PARTIAL_SUM_FIELDS:
         per_tag_normalized, used_concepts = _add_partial_sum_series(
             per_tag_normalized, used_concepts, PARTIAL_SUM_FIELDS[field_name])
+        per_tag_normalized, used_concepts = _apply_da_scope_rules(
+            ticker, per_tag_normalized, used_concepts, PARTIAL_SUM_FIELDS[field_name])
 
     merged = _merge_normalized_by_priority(per_tag_normalized)
     if field_name in PARTIAL_SUM_FIELDS:
@@ -708,6 +711,131 @@ def _apply_partial_sum_period_rules(merged: list, pair: tuple) -> list:
             out.append(e)
     out.extend(e for e in kept if e.get("is_ytd"))
     return sorted(out, key=lambda x: x["end"])
+
+
+# ━━━ D&A の規則4・5・範囲（[[LAYER3-DA-PARTIAL-CONCEPT-MRVL-1]]、2026-12-19。docs/architecture/LAYER3_DA_PARTIAL_STEP0.md「決定」）━━━
+# 規則4（足りない部分）: CF の D&A の行が OtherDepreciationAndAmortization（MRVL）で、無形資産の償却が別の行のとき、
+#   Depreciation（有形の減価償却。Other の一部）＋償却では Other の残りが欠ける。Other＋償却を和の候補にする。
+#   償却が Other より大きい期だけ（償却が Other に入っているなら足すと二重。ESTC は Other 12.3M・償却 9.2M で対象外）。
+#   Other と同じ値の合計のタグ（MRVL の DepreciationAndAmortization は Other だけ）は部分なので和に替える。和どうしは大きい方
+# 規則5（合計の入れ子）: DepreciationAndAmortization ⊂ DepreciationDepletionAndAmortization ⊂ DepreciationAmortizationAndAccretionNet。
+#   大きい方が合計の概念で小さい方がその一部のときだけ、大きい方を採る（FICO・JOBY・HWM・ELF）。入れ子の向きが逆（上位が小さい）の
+#   食い違いは採らず、total_tag_conflict の印を付ける（10-10 の share_unit_fix で MSCI は大きい方でなく小さい方が正しかった。
+#   「大きい方が正」とは限らないので、入れ子の関係があるときだけ）
+# 範囲: D&A の範囲はキャペックスの範囲にそろえる。増加分・核燃料の償却を含む行（AccretionNet）は、キャペックスがその資産を含む銘柄だけ
+#   下の登録で採る。登録の無い銘柄は採らず印を付ける
+DA_TOTAL_LEVELS = ("DepreciationAndAmortization", "DepreciationDepletionAndAmortization", "DepreciationAmortizationAndAccretionNet")
+DA_OTHER_TAG = "OtherDepreciationAndAmortization"
+DA_ACCRETION_TAG = DA_TOTAL_LEVELS[2]
+DA_HIERARCHY_TOLERANCE = 0.05          # 5%以内の差は丸め（ALAB: 5.0 対 5.1）で、入れ子の食い違いとしない
+DA_RANGE_WITH_ACCRETION = {
+    "CEG": "CF の行は『Depreciation, amortization, and accretion, including nuclear fuel…』。キャペックス（Capital expenditures）に核燃料の取得が入る（10-K FY2025）",
+    "VST": "CF の行 D&A がこのタグ（原本 2019: 1,876）。キャペックスに核燃料の購入が入る",
+    "SOUN": "このタグが CF の D&A の行そのもの（原本 2025: 34.130。増加分は無い）。DepreciationDepletionAndAmortization は注記の一部（1.0）",
+}
+
+
+def _da_key(e: dict) -> tuple:
+    return (e["end"], bool(e.get("is_annual")))
+
+
+def _apply_da_scope_rules(ticker: str, per_tag_normalized: list, used_concepts: list, pair: tuple) -> tuple:
+    """D&A の規則4・5・範囲（上のコメント）。マージの前、_add_partial_sum_series の後に呼ぶ。値は変えず、採らない期を除く"""
+    per_tag = list(per_tag_normalized)
+    used = list(used_concepts)
+    d_tag, a_tag = pair
+
+    def series(tag: str) -> list:
+        return per_tag[used.index(tag)] if tag in used else []
+
+    def put(tag: str, lst: list) -> None:
+        per_tag[used.index(tag)] = lst
+
+    def live(lst: list) -> dict:
+        return {_da_key(e): e for e in lst if not e.get("is_ytd") and e.get("val")}
+
+    # ── 規則4 ──
+    oth, amo = live(series(DA_OTHER_TAG)), live(series(a_tag))
+    sum2: dict = {}
+    for k, oe in oth.items():
+        ae = amo.get(k)
+        if ae is None or not (ae["val"] > oe["val"] > 0):
+            continue
+        n = dict(oe)
+        n.pop("_asof", None)
+        n["val"] = oe["val"] + ae["val"]
+        n["first_val"] = (oe["first_val"] + ae["first_val"]
+                          if oe.get("first_val") is not None and ae.get("first_val") is not None else n["val"])
+        n["first_filed"] = max(x for x in (oe.get("first_filed"), ae.get("first_filed")) if x) if (
+            oe.get("first_filed") or ae.get("first_filed")) else None
+        n["source_tag"] = DA_OTHER_TAG + "+" + a_tag
+        n["partial_sum"] = True
+        sum2[k] = n
+    sum1_name = d_tag + "+" + a_tag
+    if sum2:
+        s1 = live(series(sum1_name))
+        for k in list(sum2):
+            if k in s1 and s1[k]["val"] >= sum2[k]["val"]:
+                del sum2[k]
+        if sum1_name in used:
+            put(sum1_name, [e for e in series(sum1_name) if e.get("is_ytd") or _da_key(e) not in sum2])
+        for t in DA_TOTAL_LEVELS[:2]:
+            if t not in used:
+                continue
+            kept = []
+            for e in series(t):
+                k = _da_key(e)
+                if (k in sum2 and not e.get("is_ytd") and e.get("val")
+                        and abs(e["val"] - oth[k]["val"]) <= PARTIAL_TOTAL_TOLERANCE * abs(e["val"])):
+                    sum2[k]["total_tag_was_partial"] = t       # 合計のタグが Other だけ（MRVL FY22・FY23）
+                    continue
+                kept.append(e)
+            put(t, kept)
+        if sum2:
+            pos = min(used.index(t) for t in (d_tag, a_tag, sum1_name) if t in used) if any(t in used for t in (d_tag, a_tag, sum1_name)) else len(used)
+            per_tag.insert(pos, sorted(sum2.values(), key=lambda x: x["end"]))
+            used.insert(pos, DA_OTHER_TAG + "+" + a_tag)
+    if DA_OTHER_TAG in used:                                   # Other は部分の材料だけ。単独では採らない
+        i = used.index(DA_OTHER_TAG)
+        del per_tag[i], used[i]
+
+    # ── 規則5・範囲 ──
+    registered = ticker in DA_RANGE_WITH_ACCRETION
+    levels = [t for t in DA_TOTAL_LEVELS if t in used]
+    by = {t: live(series(t)) for t in levels}
+    drop: dict = {t: set() for t in levels}
+    keys = {k for t in levels for k in by[t]}
+    for k in keys:
+        present = [t for t in levels if k in by[t]]
+        eligible = [t for t in present if registered or t != DA_ACCRETION_TAG]
+        if not eligible:
+            continue
+        cur = eligible[0]
+        for h in eligible[1:]:
+            hv, cv = by[h][k]["val"], by[cur][k]["val"]
+            if hv > cv * (1 + DA_HIERARCHY_TOLERANCE):
+                drop[cur].add(k)                                 # 大きい方が合計・小さい方がその一部
+                by[h][k]["total_tag_adopted_over"] = cur
+                cur = h
+            elif hv < cv * (1 - DA_HIERARCHY_TOLERANCE):         # 入れ子の向きが逆: 採らず印
+                drop[h].add(k)
+                by[cur][k]["total_tag_conflict"] = h
+        if not registered and DA_ACCRETION_TAG in present and k in by[DA_ACCRETION_TAG]:
+            av = by[DA_ACCRETION_TAG][k]["val"]
+            if av > by[cur][k]["val"] * (1 + DA_HIERARCHY_TOLERANCE):
+                by[cur][k]["total_tag_conflict"] = DA_ACCRETION_TAG   # 範囲の登録が無い: 増加分を含む行は採らず印
+    for t in levels:
+        if t == DA_ACCRETION_TAG and not registered:
+            continue
+        put(t, [e for e in series(t) if e.get("is_ytd") or _da_key(e) not in drop[t]])
+    if DA_ACCRETION_TAG in used:
+        i = used.index(DA_ACCRETION_TAG)
+        s = per_tag[i]
+        del per_tag[i], used[i]
+        if registered and s:
+            per_tag.insert(0, s)                                 # 採った期は合計のタグの扱い（和より先）
+            used.insert(0, DA_ACCRETION_TAG)
+    return per_tag, used
 
 
 def _add_partial_sum_series(per_tag_normalized: list, used_concepts: list, pair: tuple) -> tuple:

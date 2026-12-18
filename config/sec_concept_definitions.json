@@ -60,9 +60,11 @@
         "DepreciationAndAmortization",
         "DepreciationDepletionAndAmortization",
         "Depreciation",
-        "AmortizationOfIntangibleAssets"
+        "AmortizationOfIntangibleAssets",
+        "OtherDepreciationAndAmortization",
+        "DepreciationAmortizationAndAccretionNet"
       ],
-      "_note": "2026-07-24 SCHEMA-DA-FALLBACK-MISSING-1対応。primaryはDepreciationAndAmortization（Depletion除外、実際の成長率計算消費箇所の前提と一致）。DepreciationDepletionAndAmortizationは資源セクター銘柄（FCX/XOM/SCCO/CAT/HON等、Depletion込みタグのみ報告）向けの意図的なフォールバックとして2番目に維持する（完全除外するとこれらの銘柄でDA値が空になるため）。両タグは会計上厳密には異なる概念（Depletion込み/除外）である点に留意"
+      "_note": "2026-12-19 LAYER3-DA-PARTIAL-CONCEPT-MRVL-1: 後ろの2つは単独では採らない（Other＝規則4の部分の材料、AccretionNet＝規則5・範囲の登録銘柄だけ。layer3_builder._apply_da_scope_rules）。 2026-07-24 SCHEMA-DA-FALLBACK-MISSING-1対応。primaryはDepreciationAndAmortization（Depletion除外、実際の成長率計算消費箇所の前提と一致）。DepreciationDepletionAndAmortizationは資源セクター銘柄（FCX/XOM/SCCO/CAT/HON等、Depletion込みタグのみ報告）向けの意図的なフォールバックとして2番目に維持する（完全除外するとこれらの銘柄でDA値が空になるため）。両タグは会計上厳密には異なる概念（Depletion込み/除外）である点に留意"
     },
     "revenue": {
       "category": "flow",
