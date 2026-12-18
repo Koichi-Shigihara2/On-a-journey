@@ -1,0 +1,188 @@
+"""parser の年次（annual_{YYYY}.json）の「定義の違い」のセルを Layer3 の val で置き換える1か所（[[PARSER-LAYER3-SINGLE-SOURCE-1]] 段3、2026-12-18）。
+
+対象は、parser の値が Layer3 の `val`（最新の申告）とも `first_val`（その期を最初に申告した値）とも違うセルだけ
+（タグの選び方・合算の規則が違う。例: ZS・GEV・MSCI・MRVL の D&A〈parser は減価償却だけ、Layer3 は無形資産の償却も足す〉、
+MSCI の2018・2019年のキャペックス〈parser は有形固定資産だけ、Layer3 は cf_lines の規則でソフトウェアの資産計上も足す〉、
+SOFI・RKLB の2020年の純資産〈合併前の SPAC の値〉）。改訂（parser が first_val と同じ）は置き換えない（段4・5。基準の混在を作らないため）。
+丸め（相対差 0.1% 未満）・符号だけの違いも置き換えない。
+
+置き換えない（parser のまま）もの:
+  - 凍結した年・項目（fixed_registry.json の fields_snapshot。確認済みの入力）
+  - Layer3 の val が 0 で parser が 0 でないセル（0 で埋めない。bs_lines の「行なし」の0）
+  - 非負の項目が正→負になる置き換え
+  - EPS・株数（分割の調整の基準は段4で決める）・RPO（Layer3 は四半期だけ）
+置き換えたセルは record["replace_marks"][項目] = ANNUAL_MARK と {区分}_provenance[項目] の source に残す。
+キャペックス・営業CFを置き換えたら FCF は fcf.py の式で作り直す。
+
+期末日は、parser の年次のファイルには無いので、その年の各項目の値と一致する Layer3 の年次エントリの期末日の多数決で決める
+（quarterly_bs.resolve_period_end と同じ規則、年次のエントリを使う）。決まらない年（Layer3 が持たない古い年）は置き換えない。
+
+書き手はここだけ: SECParser.parse_and_save が保存の前に呼ぶ（このファイルは値を作るだけでファイルを書かない）。手元で既存のファイルに当てるときは
+`python tools/sim/annual_layer3_apply.py [TICKER ...]`（SECは呼ばない）。
+"""
+from __future__ import annotations
+
+import collections
+import os
+import sys
+from typing import Any, Dict, List, Optional, Set, Tuple
+
+REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+if REPO not in sys.path:
+    sys.path.insert(0, REPO)
+
+from common.sec_data.quarterly_bs import (  # noqa: E402  段1・段2の規則と同じ部品を使う（新しい規則は作らない）
+    MIN_VOTE_SHARE, MIN_VOTES, NONNEG_FIELDS, PARSER_TO_LAYER3, SPLIT_FIELDS, _build_store, _near,
+)
+from common.sec_data.val_guard import get_suspect  # noqa: E402
+
+DATA_DIR = os.path.join(REPO, "common", "sec_data", "data")
+ANNUAL_MARK = "annual_layer3_definition"
+ROUND_REL = 1e-3          # 相対差がこれ未満は丸め（置き換えない）
+# 置き換える項目: 年次の全項目から EPS・株数（段4）と RPO（Layer3 は四半期だけ）を除く
+REPLACED_FIELDS = {k for k in PARSER_TO_LAYER3 if k not in SPLIT_FIELDS and k != ("other", "rpo")}
+FCF_INPUTS = {("cf", "operating_cash_flow"), ("cf", "capital_expenditure")}
+
+
+def annual_entries(store: Dict[str, Any], field: str) -> List[Dict[str, Any]]:
+    """Layer3 の年次のエントリ（フロー項目は is_annual、ストック項目は累計でないもの）"""
+    d = (store.get("fields") or {}).get(field)
+    if not d:
+        return []
+    stock = d.get("category") == "stock"
+    out = []
+    for e in d.get("entries") or []:
+        if e.get("val") is None:
+            continue
+        if stock:
+            if e.get("is_ytd"):
+                continue
+        elif not e.get("is_annual"):
+            continue
+        out.append(e)
+    return out
+
+
+def resolve_annual_end(record: Dict[str, Any], store: Dict[str, Any]) -> Optional[str]:
+    votes: collections.Counter = collections.Counter()
+    n_vals = 0
+    for (sec, f), lf in PARSER_TO_LAYER3.items():
+        v = (record.get(sec) or {}).get(f)
+        if v is None:
+            continue
+        n_vals += 1
+        if v == 0:
+            continue
+        for en in {e["end"] for e in annual_entries(store, lf) if _near(e["val"], v)}:
+            votes[en] += 1
+    try:
+        ly = int(str(record.get("period"))[:4])
+    except (TypeError, ValueError):
+        ly = None
+    votes = collections.Counter({en: n for en, n in votes.items() if ly is None or abs(int(en[:4]) - ly) <= 1})
+    if not votes or votes.most_common(1)[0][1] < max(MIN_VOTES, int(MIN_VOTE_SHARE * n_vals)):
+        return None
+    return votes.most_common(1)[0][0]
+
+
+def replace_record(record: Dict[str, Any], store: Dict[str, Any], frozen: Optional[Set[str]] = None) -> List[Tuple[str, Any, Any]]:
+    """record（年次）の定義の違いのセルを Layer3 の val で置き換える（その場で）。戻り値: [(項目, 前, 後)]。frozen は凍結した項目名"""
+    if not record.get("bs") and not record.get("pl") and not record.get("cf"):
+        return []
+    end = resolve_annual_end(record, store)
+    if not end:
+        return []
+    frozen = frozen or set()
+    changed: List[Tuple[str, Any, Any]] = []
+    for (sec, f), lf in PARSER_TO_LAYER3.items():
+        if (sec, f) not in REPLACED_FIELDS or f in frozen:
+            continue
+        target = record.get(sec) or {}
+        pv = target.get(f)
+        if pv is None:
+            continue
+        cand = [e for e in annual_entries(store, lf) if e["end"] == end]
+        if not cand:
+            continue
+        e = cand[-1]
+        v3 = e["val"]
+        if v3 == pv or _near(v3, pv):
+            continue
+        if v3 == 0:
+            continue                                                    # 0 で埋めない
+        if abs(v3 - pv) / max(abs(pv), 1e-9) < ROUND_REL and abs(pv) > 1e3:
+            continue                                                    # 丸め
+        fv = e.get("first_val")
+        if fv is not None and _near(fv, pv):
+            continue                                                    # 改訂（parser は原本と同じ）は段4・5
+        if (sec, f) in NONNEG_FIELDS and pv > 0 and v3 < 0:
+            continue
+        target[f] = v3
+        record.setdefault("replace_marks", {})[f] = ANNUAL_MARK if not get_suspect(e) else f"{ANNUAL_MARK}+val_suspect:{get_suspect(e)}"
+        prov = record.setdefault(f"{sec}_provenance", {})
+        prov[f] = {"accn": e.get("accn"), "filed": e.get("filed"), "is_own_data": True, "source": "layer3_val"}
+        changed.append((f"{sec}.{f}", pv, v3))
+    changed = _keep_gross_profit_identity(record, store, end, changed, frozen)
+    if any((s, f) in FCF_INPUTS for s, f in (tuple(c[0].split(".")) for c in changed)):
+        from common.sec_data.parser import SECParser
+        SECParser._set_free_cash_flow(record)
+    return changed
+
+
+GP_TOL = 1e-3
+
+
+def _gp_ok(rev: Any, cogs: Any, gp: Any) -> bool:
+    return None in (rev, cogs, gp) or abs(rev - cogs - gp) <= GP_TOL * max(abs(rev), 1.0)
+
+
+def _keep_gross_profit_identity(record: Dict[str, Any], store: Dict[str, Any], end: str,
+                                changed: List[Tuple[str, Any, Any]], frozen: Set[str]) -> List[Tuple[str, Any, Any]]:
+    """売上・売上原価だけを置き換えて 売上−売上原価＝粗利 が崩れる（rcc WARN-46）ときは、Layer3 の3つがそろって整合していれば
+    粗利も Layer3 の val にし、そうでなければ売上・売上原価の置き換えを取り消す（parser の整合した組のまま）"""
+    moved = {c[0]: c for c in changed if c[0] in ("pl.revenue", "pl.cost_of_revenue")}
+    if not moved:
+        return changed
+    pl = record.get("pl") or {}
+    if _gp_ok(pl.get("revenue"), pl.get("cost_of_revenue"), pl.get("gross_profit")):
+        return changed
+
+    def l3(f: str) -> Any:
+        c = [e for e in annual_entries(store, f) if e["end"] == end]
+        return c[-1]["val"] if c else None
+    if _gp_ok(l3("revenue"), l3("cost_of_revenue"), l3("gross_profit")) and l3("gross_profit") is not None \
+            and "gross_profit" not in (record.get("replace_marks") or {}) and "gross_profit" not in frozen:
+        old = pl.get("gross_profit")
+        pl["gross_profit"] = l3("gross_profit")
+        record["replace_marks"]["gross_profit"] = ANNUAL_MARK
+        record.setdefault("pl_provenance", {})["gross_profit"] = {"source": "layer3_val", "is_own_data": True}
+        return changed + [("pl.gross_profit", old, pl["gross_profit"])]
+    moved = {c[0]: c for c in changed if c[0] in ("pl.revenue", "pl.cost_of_revenue", "pl.gross_profit")}
+    for name, (_, before, _a) in moved.items():
+        f = name.split(".")[1]
+        pl[f] = before
+        record["replace_marks"].pop(f, None)
+        (record.get("pl_provenance") or {}).pop(f, None)
+    if not record["replace_marks"]:
+        record.pop("replace_marks")
+    return [c for c in changed if c[0] not in moved]
+
+
+def frozen_fields(ticker: str, year: Any) -> Set[str]:
+    from common.sec_data.parser import _load_fixed_registry
+    return set((_load_fixed_registry().get(ticker, {}).get(str(year)) or {}).get("fields_snapshot", []))
+
+
+def replace_from_layer3(ticker: str, parsed: Dict[str, Any], store: Optional[Dict[str, Any]] = None) -> int:
+    """parse_company_facts の戻り（parsed['annual']）に同じ置き換えを当てる。置き換えたセルの数"""
+    annual = (parsed or {}).get("annual") or {}
+    if not annual:
+        return 0
+    store = store if store is not None else _build_store(ticker)
+    if not store:
+        return 0
+    n = 0
+    for year, rec in annual.items():
+        rec.setdefault("period", year)
+        n += len(replace_record(rec, store, frozen_fields(ticker, year)))
+    return n

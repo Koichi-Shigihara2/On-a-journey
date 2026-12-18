@@ -4128,8 +4128,11 @@ class SECParser:
         parsed = self.parse_company_facts(ticker)
         if parsed:
             # [[PARSER-LAYER3-SINGLE-SOURCE-1]] 段1: 四半期のBSは Layer3 の val から作る（書き手は quarterly_bs.py の1か所）
-            from common.sec_data import quarterly_bs
-            quarterly_bs.replace_from_layer3(ticker, parsed)
+            from common.sec_data import annual_layer3, quarterly_bs
+            store = quarterly_bs._build_store(ticker)
+            quarterly_bs.replace_from_layer3(ticker, parsed, store)
+            # 段3（2026-12-18）: 年次は「定義の違い」のセルだけ Layer3 の val に（改訂は段4・5。書き手は annual_layer3.py の1か所）
+            annual_layer3.replace_from_layer3(ticker, parsed, store)
             self.save_parsed_data(ticker, parsed)
         return parsed
 
