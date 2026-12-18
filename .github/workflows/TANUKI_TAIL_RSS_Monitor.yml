@@ -82,6 +82,13 @@ jobs:
             echo "pending なし → layer3 スキップ"
           fi
 
+      # 保有銘柄の弱気の筋書き（AI の参考表示。保存の最新の 10-K・10-Q が前回と変わった銘柄だけ Grok を呼ぶ。変わらなければ呼ばない。
+      # [[EXPECTATIONS-INVESTING-EPIC-1]] ③ 案B、common/ai_reference/bear_story_build.py。1回の上限 11 回。失敗しても実行は続ける）
+      - name: Run bear_story (new 10-Q/10-K only)
+        env:
+          XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
+        run: python common/ai_reference/bear_story_build.py || echo "bear_story 失敗（前のファイルを残す。System Health [V] で見る）"
+
       - name: Run quarterly review generator (pending only)
         env:
           XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
@@ -128,6 +135,8 @@ jobs:
           # 保有銘柄の出来事の印（common/event_marks.py、[[EVENT-RISK-UNMODELED-1]]）
           if [ -d docs/common/event_marks ]; then git add docs/common/event_marks/; fi
           if [ -d common/filing_text/data ]; then git add common/filing_text/data/; fi
+          if [ -d docs/common/ai_reference ]; then git add docs/common/ai_reference/; fi
+          if [ -d common/ai_usage ]; then git add common/ai_usage/; fi
           if [ -f docs/portfolio/tail/data/rss_fetch_status.json ]; then git add docs/portfolio/tail/data/rss_fetch_status.json; fi
           git add docs/portfolio/tail/data/rss_state.json \
                   docs/portfolio/tail/data/review_queue.json \

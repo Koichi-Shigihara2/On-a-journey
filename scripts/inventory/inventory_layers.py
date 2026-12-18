@@ -1015,6 +1015,7 @@ _COMMON.update(
         "common/filing_text/data/{T}/{Q}_{accession}.json.gz": "開示の本文の保存（10-K・10-Q の MD&A・リスク要因・内部統制〔10-Q の Item 4／10-K の Item 9A〕の節と法的手続きの抜粋、直近8本。DEF 14A の全文は直近1本。保有銘柄は 8-K の Item 2.02 の Exhibit 99.1〔決算の発表文〕も直近8本。common/filing_text/store.py、[[STONKS-DEFICIT-REALITY-EPIC-1]] ③）。"
                                                              "週1の SEC_Data_Update と TAIL の SEC Items・SEC Ctrl が足す。今の読み手は TAIL の3項目（抜粋）・TAIL の ctrl（内部統制の節）・TAIL の text_kpi_extractor（10-Q の MD&A と決算の発表文）・common/risk_marks.py（リスクの印）・System Health の [T]。"
                                                              "これから作る読み手: [[EXPECTATIONS-INVESTING-EPIC-1]] ③（弱気シナリオ）・[[EVENT-RISK-UNMODELED-1]] の本文の印（DEF 14A）",
+        "docs/common/ai_reference/bear_story/{T}.json": "保有銘柄の弱気の筋書き（AI〔Grok〕の参考表示。[[EXPECTATIONS-INVESTING-EPIC-1]] ③ 案B）。材料は保存した本文の見出し・risk_marks・event_marks。点ごとに材料の原文の ID に結びつけ、コードの後処理（材料に無い ID・根拠なし・材料に無い数値の点は捨てる）を通ったものだけを残す。書き手は TAIL RSS Monitor（common/ai_reference/bear_story_build.py。保存の最新の 10-K・10-Q が変わったときだけ）。今の読み手は System Health の [V]。画面は UI 共通化の側（読み方は docs/architecture/RISK_MARKS_UI_MEMO.md）。判定・理論株価には入れない（tests/test_bear_story.py で固定）",
         "docs/common/risk_marks/{T}.json": "開示の本文から作るリスクの印（事業継続の疑義・内部統制の重要な欠陥・ATM〔直近8四半期〕と、DEF 14A の関連当事者の取引・親族・議決権の集中〔proxy。直近1本〕。common/risk_marks.py、[[STONKS-DEFICIT-REALITY-EPIC-1]] ④・[[EVENT-RISK-UNMODELED-1]]）。"
                                            "週1の SEC_Data_Update が本文の保存の直後に作り直す（取得は増えない）。今の読み手は System Health の [U]。"
                                            "これから作る読み手: STONKS・TAIL の画面（UI 共通化の側。読み方は docs/architecture/RISK_MARKS_UI_MEMO.md）。参考表示で、判定・理論株価・funda・stage には入れない",
@@ -1042,8 +1043,9 @@ _COMMON.update(
            for k in ("atm", "going_concern", "material_weakness")},
         **{k: "これから作る: [[EVENT-RISK-UNMODELED-1]]（DEF 14A の印〈関連当事者の取引・親族・議決権の集中〉の画面の表示。UI 共通化の側。読み方は docs/architecture/RISK_MARKS_UI_MEMO.md）。今は System Health の [U] が proxy.latest の状態を全銘柄で並べる"
            for k in ("family", "related_party", "top_voting_pct", "voting_control")},
-        **{k: "これから作る: [[EXPECTATIONS-INVESTING-EPIC-1]] ③（弱気シナリオの案A。新しく出た・消えたリスク要因の見出しと MD&A の流動性の文の画面の表示。UI 共通化の側。読み方は docs/architecture/RISK_MARKS_UI_MEMO.md「リスク要因の見出しの変化と流動性の文」）。判定・理論株価には入れない"
-           for k in ("risk_factor_changes", "liquidity", "new_count", "removed_count", "vs_period", "vs_accession", "vs_titles", "titles", "new", "removed", "sentences")},
+        **{k: "これから作る: [[EXPECTATIONS-INVESTING-EPIC-1]] ③（弱気シナリオの案A・案B。新しく出た・消えたリスク要因の見出しと MD&A の流動性の文の画面の表示。UI 共通化の側。読み方は docs/architecture/RISK_MARKS_UI_MEMO.md「リスク要因の見出しの変化と流動性の文」）。判定・理論株価には入れない"
+           for k in ("risk_factor_changes", "liquidity", "new_count", "removed_count", "vs_period", "vs_accession", "vs_titles", "titles", "new", "removed", "sentences",
+                     "material_sha", "prior", "speculative", "points", "dropped", "dropped_mitigating", "no_mitigation_reason", "mitigating", "weight", "evidence", "label", "basis", "insufficient", "reason", "docs", "usage")},
         "rules": "残す（監査用）: この JSON を作った規則の記録（回帰の方法・点の数・R²の下限・時点の基準・足し戻しの規則）。黒字化の予測の規則を変えた前後の比較のとき、人（Claude Code）が profitability.json で確かめる",
         "etf": "残す（写し）: 業種→ETF の写し。tests/test_sector_master.py が定数との一致を検査する（Market Pulse の sector_rotation.py は自分の SECTOR_MAP を持つ）",
     },

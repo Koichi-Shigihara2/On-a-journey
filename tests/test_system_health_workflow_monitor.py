@@ -291,6 +291,8 @@ def _patch_main(monkeypatch, j, k_ok=True, k_detail="すべて正常"):
     monkeypatch.setattr(sh, "_check_t", lambda: {"label": "✅", "ok": True, "detail": "OK", "critical": False})
     # [U]（リスクの印）も実データを読むため、正常に固定する
     monkeypatch.setattr(sh, "_check_u", lambda: {"label": "✅", "ok": True, "detail": "OK", "critical": False})
+    # [V]（弱気の筋書き）も実データを読むため、正常に固定する
+    monkeypatch.setattr(sh, "_check_v", lambda: {"label": "✅", "ok": True, "detail": "OK", "critical": False})
     sent = []
     monkeypatch.setattr(sh, "post_discord", lambda text: sent.append(text) or False)
     monkeypatch.setattr(sys, "argv", ["system_health.py", "--quiet"])

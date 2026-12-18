@@ -1361,6 +1361,42 @@ def _check_u(out_dir: Optional[str] = None, data_dir: Optional[str] = None, tick
     return result(f"✅ {detail}", True, detail)
 
 
+def _check_v(out_dir: Optional[str] = None, data_dir: Optional[str] = None, tickers: Optional[list] = None) -> dict:
+    """弱気の筋書き（common/ai_reference/bear_story_build.py、docs/common/ai_reference/bear_story/）の本番の読み手
+    （[[EXPECTATIONS-INVESTING-EPIC-1]] ③ 案B）。保有銘柄ごとに、ファイルが無い・保存の最新の 10-K・10-Q より古い・プロンプトの版が古いなら⚠️
+    （🔴にはしない。次の TAIL RSS Monitor で作り直す）。詳細に点の数・検査で捨てた点の数を並べる（捨てた点が多いと材料か指示が悪い）。"""
+    from common.ai_reference import bear_story_build as bs
+    from common.filing_text import store
+
+    def result(label, ok, detail):
+        return {"label": label, "ok": ok, "detail": detail, "critical": False}
+
+    try:
+        tickers = tickers if tickers is not None else store.press_tickers()
+    except Exception as e:
+        detail = f"対象の銘柄を読めない（{type(e).__name__}）"
+        return result(f"⚠️  {detail}", False, detail)
+    problems, lines = [], []
+    for t in tickers:
+        saved, basis = bs.load(t, out_dir), bs.basis_for(t, data_dir)
+        if basis is None:
+            continue
+        if saved is None:
+            problems.append(f"{t} の弱気の筋書きのファイルが無い")
+            continue
+        sb = saved.get("basis") or {}
+        if sb.get("prompt_version") != basis["prompt_version"]:
+            problems.append(f"{t} の弱気の筋書きのプロンプトの版が古い")
+        elif sb.get("accession") != basis["accession"]:
+            problems.append(f"{t} の弱気の筋書きは {sb.get('period')} まで（保存の本文は {basis['period']}）")
+        lines.append(f"{t}:点{len(saved.get('points') or [])}・捨{len(saved.get('dropped') or [])}")
+    if problems:
+        detail = " / ".join(problems)
+        return result(f"⚠️  {detail}", False, detail)
+    detail = f"{len(lines)}銘柄 最新 {', '.join(lines)}"
+    return result(f"✅ {detail}", True, detail)
+
+
 def build_one_line(run_date: str, results: dict, summary: str = "") -> str:
     """Discord の1行。summary は「⚠️ 3件（うち 🆕 1件、最長6日連続）」（common/health_history.py）。あれば状態の後ろに置く"""
     severity = _overall_severity(results)
@@ -1370,7 +1406,7 @@ def build_one_line(run_date: str, results: dict, summary: str = "") -> str:
         "A": "SEC", "B": "Score", "C": "Latest", "D": "Actions", "E": "Silo",
         "F": "Tail", "G": "Hype", "H": "Config", "I": "EPS", "J": "CronRuns",
         "K": "TickerAudit", "L": "MacroData", "M": "SecFresh", "N": "Headlines", "O": "Intraday",
-        "P": "ExtChange", "Q": "Fresh", "R": "DailyVal", "S": "Materials", "T": "FilingText", "U": "RiskMarks",
+        "P": "ExtChange", "Q": "Fresh", "R": "DailyVal", "S": "Materials", "T": "FilingText", "U": "RiskMarks", "V": "BearStory",
     }
     for key, label in labels.items():
         r = results.get(key, {})
@@ -1568,6 +1604,8 @@ def main() -> int:
     label_t, ok_t, det_t = t_["label"], t_["ok"], t_["detail"]
     u_ = _check_u()
     label_u, ok_u, det_u = u_["label"], u_["ok"], u_["detail"]
+    v_ = _check_v()
+    label_v, ok_v, det_v = v_["label"], v_["ok"], v_["detail"]
 
     results = {
         "A": {"ok": ok_a, "short": det_a.split("件")[0] + "件" if "件" in det_a else det_a[:10]},
@@ -1602,10 +1640,12 @@ def main() -> int:
         "T": {"ok": ok_t, "short": det_t},
         # U（リスクの印、[[STONKS-DEFICIT-REALITY-EPIC-1]] ④）も切らない（どの銘柄にどの印かが通知から読めるように）
         "U": {"ok": ok_u, "short": det_u},
+        # V（弱気の筋書き、[[EXPECTATIONS-INVESTING-EPIC-1]] ③ 案B）も切らない（どの銘柄が古いかが通知から読めるように）
+        "V": {"ok": ok_v, "short": det_v},
     }
     labels = {"A": label_a, "B": label_b, "C": label_c, "D": label_d, "E": label_e, "F": label_f, "G": label_g,
               "H": label_h, "I": label_i, "J": label_j, "K": label_k, "L": label_l, "M": label_m,
-              "N": label_n, "O": label_o, "P": label_p, "Q": label_q, "R": label_r, "S": label_s, "T": label_t, "U": label_u}
+              "N": label_n, "O": label_o, "P": label_p, "Q": label_q, "R": label_r, "S": label_s, "T": label_t, "U": label_u, "V": label_v}
     for key, r in results.items():
         r["severity"] = _item_severity(labels[key], r["ok"])
     # Jは自身の判定（⚪初回待ちを含む）の絵文字をそのまま使う

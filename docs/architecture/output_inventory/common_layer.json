@@ -165,7 +165,7 @@
     },
     {
      "file": "common/system_health.py",
-     "line": 1618,
+     "line": 1658,
      "func": "main",
      "how": "保存済みファイル",
      "via": "common/health_history.py::load_history",
@@ -173,7 +173,7 @@
     },
     {
      "file": "common/system_health.py",
-     "line": 1672,
+     "line": 1712,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "common/health_history.py::load_history",
@@ -197,7 +197,7 @@
     },
     {
      "file": "tests/test_system_health_workflow_monitor.py",
-     "line": 306,
+     "line": 308,
      "func": "test_main_one_line_shows_j_and_k_in_full",
      "how": "保存済みファイル",
      "via": "common/health_history.py::load_history",
@@ -205,7 +205,7 @@
     },
     {
      "file": "tests/test_system_health_workflow_monitor.py",
-     "line": 314,
+     "line": 316,
      "func": "test_main_warning_only_j_exits_zero",
      "how": "保存済みファイル",
      "via": "common/health_history.py::load_history",
@@ -213,7 +213,7 @@
     },
     {
      "file": "tests/test_system_health_workflow_monitor.py",
-     "line": 446,
+     "line": 448,
      "func": "test_main_overall_severity_matches_discord_and_exit_code",
      "how": "保存済みファイル",
      "via": "common/health_history.py::load_history",
@@ -221,7 +221,7 @@
     },
     {
      "file": "tests/test_system_health_workflow_monitor.py",
-     "line": 459,
+     "line": 461,
      "func": "test_main_red_label_of_other_check_is_critical",
      "how": "保存済みファイル",
      "via": "common/health_history.py::load_history",
@@ -268,6 +268,70 @@
    "top_keys_sampled_files": 325,
    "top_keys": [],
    "readers": [
+    {
+     "file": "common/ai_reference/bear_story_build.py",
+     "line": 68,
+     "func": "_latest_periodic",
+     "how": "保存済みファイル",
+     "via": "common/filing_text/store.py::read_record",
+     "type": "Python"
+    },
+    {
+     "file": "common/ai_reference/bear_story_build.py",
+     "line": 74,
+     "func": "basis_for",
+     "how": "保存済みファイル",
+     "via": "common/filing_text/store.py::read_record",
+     "type": "Python"
+    },
+    {
+     "file": "common/ai_reference/bear_story_build.py",
+     "line": 96,
+     "func": "material",
+     "how": "保存済みファイル",
+     "via": "common/filing_text/store.py::read_record",
+     "type": "Python"
+    },
+    {
+     "file": "common/ai_reference/bear_story_build.py",
+     "line": 102,
+     "func": "material",
+     "how": "保存済みファイル",
+     "via": "common/filing_text/store.py::read_record",
+     "type": "Python"
+    },
+    {
+     "file": "common/ai_reference/bear_story_build.py",
+     "line": 247,
+     "func": "build_one",
+     "how": "保存済みファイル",
+     "via": "common/filing_text/store.py::read_record",
+     "type": "Python"
+    },
+    {
+     "file": "common/ai_reference/bear_story_build.py",
+     "line": 253,
+     "func": "build_one",
+     "how": "保存済みファイル",
+     "via": "common/filing_text/store.py::read_record",
+     "type": "Python"
+    },
+    {
+     "file": "common/ai_reference/bear_story_build.py",
+     "line": 260,
+     "func": "stale",
+     "how": "保存済みファイル",
+     "via": "common/filing_text/store.py::read_record",
+     "type": "Python"
+    },
+    {
+     "file": "common/ai_reference/bear_story_build.py",
+     "line": 297,
+     "func": "<module>",
+     "how": "保存済みファイル",
+     "via": "common/filing_text/store.py::read_record",
+     "type": "Python"
+    },
     {
      "file": "common/filing_text/store.py",
      "line": 92,
@@ -414,7 +478,15 @@
     },
     {
      "file": "common/system_health.py",
-     "line": 1567,
+     "line": 1381,
+     "func": "_check_v",
+     "how": "保存済みファイル",
+     "via": "common/filing_text/store.py::read_record",
+     "type": "Python"
+    },
+    {
+     "file": "common/system_health.py",
+     "line": 1603,
      "func": "main",
      "how": "保存済みファイル",
      "via": "common/filing_text/store.py::read_record",
@@ -422,7 +494,7 @@
     },
     {
      "file": "common/system_health.py",
-     "line": 1569,
+     "line": 1605,
      "func": "main",
      "how": "保存済みファイル",
      "via": "common/filing_text/store.py::read_record",
@@ -430,7 +502,7 @@
     },
     {
      "file": "common/system_health.py",
-     "line": 1672,
+     "line": 1712,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "common/filing_text/store.py::read_record",
@@ -467,6 +539,22 @@
      "how": "保存済みファイル",
      "via": "common/filing_text/store.py::read_record",
      "type": "Python"
+    },
+    {
+     "file": "tests/test_bear_story.py",
+     "line": 34,
+     "func": "_material",
+     "how": "保存済みファイル",
+     "via": "common/filing_text/store.py::read_record",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_bear_story.py",
+     "line": 43,
+     "func": "test_material_has_ids_new_headings_liquidity_and_events",
+     "how": "保存済みファイル",
+     "via": "common/filing_text/store.py::read_record",
+     "type": "テスト"
     },
     {
      "file": "tests/test_filing_text.py",
@@ -694,7 +782,7 @@
     },
     {
      "file": "tests/test_system_health_workflow_monitor.py",
-     "line": 306,
+     "line": 308,
      "func": "test_main_one_line_shows_j_and_k_in_full",
      "how": "保存済みファイル",
      "via": "common/filing_text/store.py::read_record",
@@ -702,7 +790,7 @@
     },
     {
      "file": "tests/test_system_health_workflow_monitor.py",
-     "line": 314,
+     "line": 316,
      "func": "test_main_warning_only_j_exits_zero",
      "how": "保存済みファイル",
      "via": "common/filing_text/store.py::read_record",
@@ -710,7 +798,7 @@
     },
     {
      "file": "tests/test_system_health_workflow_monitor.py",
-     "line": 446,
+     "line": 448,
      "func": "test_main_overall_severity_matches_discord_and_exit_code",
      "how": "保存済みファイル",
      "via": "common/filing_text/store.py::read_record",
@@ -718,7 +806,7 @@
     },
     {
      "file": "tests/test_system_health_workflow_monitor.py",
-     "line": 459,
+     "line": 461,
      "func": "test_main_red_label_of_other_check_is_critical",
      "how": "保存済みファイル",
      "via": "common/filing_text/store.py::read_record",
@@ -784,8 +872,8 @@
    "decision_effect": [
     "保有銘柄の監視（TANUKI TAIL）"
    ],
-   "reader_count": 7,
-   "reader_count_test": 4,
+   "reader_count": 8,
+   "reader_count_test": 5,
    "reader_count_compute": 0,
    "group": "2件以上",
    "note": "開示の本文の保存（10-K・10-Q の MD&A・リスク要因・内部統制〔10-Q の Item 4／10-K の Item 9A〕の節と法的手続きの抜粋、直近8本。DEF 14A の全文は直近1本。保有銘柄は 8-K の Item 2.02 の Exhibit 99.1〔決算の発表文〕も直近8本。common/filing_text/store.py、[[STONKS-DEFICIT-REALITY-EPIC-1]] ③）。週1の SEC_Data_Update と TAIL の SEC Items・SEC Ctrl が足す。今の読み手は TAIL の3項目（抜粋）・TAIL の ctrl（内部統制の節）・TAIL の text_kpi_extractor（10-Q の MD&A と決算の発表文）・common/risk_marks.py（リスクの印）・System Health の [T]。これから作る読み手: [[EXPECTATIONS-INVESTING-EPIC-1]] ③（弱気シナリオ）・[[EVENT-RISK-UNMODELED-1]] の本文の印（DEF 14A）",
@@ -945,7 +1033,7 @@
     },
     {
      "file": "common/system_health.py",
-     "line": 1551,
+     "line": 1587,
      "func": "main",
      "how": "保存済みファイル",
      "via": "common/sec_data/registration_validator.py::_load_monitor_tickers",
@@ -953,7 +1041,7 @@
     },
     {
      "file": "common/system_health.py",
-     "line": 1672,
+     "line": 1712,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "common/sec_data/registration_validator.py::_load_monitor_tickers",
@@ -1425,7 +1513,7 @@
     },
     {
      "file": "tests/test_system_health_workflow_monitor.py",
-     "line": 306,
+     "line": 308,
      "func": "test_main_one_line_shows_j_and_k_in_full",
      "how": "保存済みファイル",
      "via": "common/sec_data/registration_validator.py::_load_monitor_tickers",
@@ -1433,7 +1521,7 @@
     },
     {
      "file": "tests/test_system_health_workflow_monitor.py",
-     "line": 314,
+     "line": 316,
      "func": "test_main_warning_only_j_exits_zero",
      "how": "保存済みファイル",
      "via": "common/sec_data/registration_validator.py::_load_monitor_tickers",
@@ -1441,7 +1529,7 @@
     },
     {
      "file": "tests/test_system_health_workflow_monitor.py",
-     "line": 446,
+     "line": 448,
      "func": "test_main_overall_severity_matches_discord_and_exit_code",
      "how": "保存済みファイル",
      "via": "common/sec_data/registration_validator.py::_load_monitor_tickers",
@@ -1449,7 +1537,7 @@
     },
     {
      "file": "tests/test_system_health_workflow_monitor.py",
-     "line": 459,
+     "line": 461,
      "func": "test_main_red_label_of_other_check_is_critical",
      "how": "保存済みファイル",
      "via": "common/sec_data/registration_validator.py::_load_monitor_tickers",
@@ -2461,6 +2549,238 @@
    "decision": "残す（2026-11-27）"
   },
   {
+   "path": "docs/common/ai_reference/bear_story/{T}.json",
+   "kind": "ファイル",
+   "writers": [
+    {
+     "file": "common/ai_reference/bear_story_build.py",
+     "func": "update_all",
+     "line": 286
+    }
+   ],
+   "writers_outside_layer": [],
+   "launched_by": [
+    ".github/workflows/TANUKI_TAIL_RSS_Monitor.yml"
+   ],
+   "files_tracked": 11,
+   "top_keys_sampled_files": 11,
+   "top_keys": [
+    {
+     "key": "basis",
+     "reader_files": 3
+    },
+    {
+     "key": "docs",
+     "reader_files": 3
+    },
+    {
+     "key": "dropped",
+     "reader_files": 3
+    },
+    {
+     "key": "dropped_mitigating",
+     "reader_files": 2
+    },
+    {
+     "key": "generated_at",
+     "reader_files": 3
+    },
+    {
+     "key": "insufficient",
+     "reader_files": 2
+    },
+    {
+     "key": "label",
+     "reader_files": 5
+    },
+    {
+     "key": "material_sha",
+     "reader_files": 1
+    },
+    {
+     "key": "model",
+     "reader_files": 1
+    },
+    {
+     "key": "points",
+     "reader_files": 3
+    },
+    {
+     "key": "prompt_version",
+     "reader_files": 2
+    },
+    {
+     "key": "reason",
+     "reader_files": 3
+    },
+    {
+     "key": "ticker",
+     "reader_files": 4
+    },
+    {
+     "key": "usage",
+     "reader_files": 1
+    }
+   ],
+   "readers": [
+    {
+     "file": "common/ai_reference/bear_story_build.py",
+     "line": 224,
+     "func": "path_for",
+     "how": "保存済みファイル",
+     "via": "grep",
+     "type": "Python"
+    },
+    {
+     "file": "common/ai_reference/bear_story_build.py",
+     "line": 229,
+     "func": "load",
+     "how": "保存済みファイル",
+     "via": "AST",
+     "type": "Python"
+    },
+    {
+     "file": "common/ai_reference/bear_story_build.py",
+     "line": 260,
+     "func": "stale",
+     "how": "保存済みファイル",
+     "via": "common/ai_reference/bear_story_build.py::load",
+     "type": "Python"
+    },
+    {
+     "file": "common/ai_reference/bear_story_build.py",
+     "line": 298,
+     "func": "<module>",
+     "how": "保存済みファイル",
+     "via": "common/ai_reference/bear_story_build.py::load",
+     "type": "Python"
+    },
+    {
+     "file": "common/system_health.py",
+     "line": 1381,
+     "func": "_check_v",
+     "how": "保存済みファイル",
+     "via": "common/ai_reference/bear_story_build.py::load",
+     "type": "Python"
+    },
+    {
+     "file": "common/system_health.py",
+     "line": 1607,
+     "func": "main",
+     "how": "保存済みファイル",
+     "via": "common/ai_reference/bear_story_build.py::load",
+     "type": "Python"
+    },
+    {
+     "file": "common/system_health.py",
+     "line": 1712,
+     "func": "<module>",
+     "how": "保存済みファイル",
+     "via": "common/ai_reference/bear_story_build.py::load",
+     "type": "Python"
+    },
+    {
+     "file": "tests/test_bear_story.py",
+     "line": 86,
+     "func": "test_rebuild_only_when_the_latest_periodic_filing_changes",
+     "how": "保存済みファイル",
+     "via": "common/ai_reference/bear_story_build.py::load",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_bear_story.py",
+     "line": 90,
+     "func": "test_rebuild_only_when_the_latest_periodic_filing_changes",
+     "how": "保存済みファイル",
+     "via": "common/ai_reference/bear_story_build.py::load",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_bear_story.py",
+     "line": 94,
+     "func": "test_rebuild_only_when_the_latest_periodic_filing_changes",
+     "how": "保存済みファイル",
+     "via": "common/ai_reference/bear_story_build.py::load",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_bear_story.py",
+     "line": 99,
+     "func": "test_health_check_v_follows_the_latest_filing",
+     "how": "保存済みファイル",
+     "via": "common/ai_reference/bear_story_build.py::load",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_bear_story.py",
+     "line": 101,
+     "func": "test_health_check_v_follows_the_latest_filing",
+     "how": "保存済みファイル",
+     "via": "common/ai_reference/bear_story_build.py::load",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_bear_story.py",
+     "line": 104,
+     "func": "test_health_check_v_follows_the_latest_filing",
+     "how": "保存済みファイル",
+     "via": "common/ai_reference/bear_story_build.py::load",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_sec_freshness.py",
+     "line": 505,
+     "func": "test_main_exits_one_when_m_is_critical",
+     "how": "保存済みファイル",
+     "via": "common/ai_reference/bear_story_build.py::load",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_system_health_workflow_monitor.py",
+     "line": 308,
+     "func": "test_main_one_line_shows_j_and_k_in_full",
+     "how": "保存済みファイル",
+     "via": "common/ai_reference/bear_story_build.py::load",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_system_health_workflow_monitor.py",
+     "line": 316,
+     "func": "test_main_warning_only_j_exits_zero",
+     "how": "保存済みファイル",
+     "via": "common/ai_reference/bear_story_build.py::load",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_system_health_workflow_monitor.py",
+     "line": 448,
+     "func": "test_main_overall_severity_matches_discord_and_exit_code",
+     "how": "保存済みファイル",
+     "via": "common/ai_reference/bear_story_build.py::load",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_system_health_workflow_monitor.py",
+     "line": 461,
+     "func": "test_main_red_label_of_other_check_is_critical",
+     "how": "保存済みファイル",
+     "via": "common/ai_reference/bear_story_build.py::load",
+     "type": "テスト"
+    }
+   ],
+   "readers_compute": [],
+   "producers": [],
+   "screens": [],
+   "definitions": [],
+   "decision_effect": [],
+   "reader_count": 2,
+   "reader_count_test": 3,
+   "reader_count_compute": 0,
+   "group": "2件以上",
+   "note": "保有銘柄の弱気の筋書き（AI〔Grok〕の参考表示。[[EXPECTATIONS-INVESTING-EPIC-1]] ③ 案B）。材料は保存した本文の見出し・risk_marks・event_marks。点ごとに材料の原文の ID に結びつけ、コードの後処理（材料に無い ID・根拠なし・材料に無い数値の点は捨てる）を通ったものだけを残す。書き手は TAIL RSS Monitor（common/ai_reference/bear_story_build.py。保存の最新の 10-K・10-Q が変わったときだけ）。今の読み手は System Health の [V]。画面は UI 共通化の側（読み方は docs/architecture/RISK_MARKS_UI_MEMO.md）。判定・理論株価には入れない（tests/test_bear_story.py で固定）",
+   "decision": "残す（2026-11-27）"
+  },
+  {
    "path": "docs/common/event_marks/{T}.json",
    "kind": "ファイル",
    "writers": [
@@ -2480,11 +2800,11 @@
    "top_keys": [
     {
      "key": "events",
-     "reader_files": 6
+     "reader_files": 8
     },
     {
      "key": "ticker",
-     "reader_files": 6
+     "reader_files": 8
     },
     {
      "key": "updated_at",
@@ -2492,6 +2812,46 @@
     }
    ],
    "readers": [
+    {
+     "file": "common/ai_reference/bear_story_build.py",
+     "line": 82,
+     "func": "_events",
+     "how": "保存済みファイル",
+     "via": "AST",
+     "type": "Python"
+    },
+    {
+     "file": "common/ai_reference/bear_story_build.py",
+     "line": 126,
+     "func": "material",
+     "how": "保存済みファイル",
+     "via": "common/ai_reference/bear_story_build.py::_events",
+     "type": "Python"
+    },
+    {
+     "file": "common/ai_reference/bear_story_build.py",
+     "line": 247,
+     "func": "build_one",
+     "how": "保存済みファイル",
+     "via": "common/ai_reference/bear_story_build.py::_events",
+     "type": "Python"
+    },
+    {
+     "file": "common/ai_reference/bear_story_build.py",
+     "line": 279,
+     "func": "update_all",
+     "how": "保存済みファイル",
+     "via": "common/ai_reference/bear_story_build.py::_events",
+     "type": "Python"
+    },
+    {
+     "file": "common/ai_reference/bear_story_build.py",
+     "line": 297,
+     "func": "<module>",
+     "how": "保存済みファイル",
+     "via": "common/ai_reference/bear_story_build.py::_events",
+     "type": "Python"
+    },
     {
      "file": "common/event_marks.py",
      "line": 91,
@@ -2571,6 +2931,38 @@
      "how": "保存済みファイル",
      "via": "common/event_marks.py::load",
      "type": "Python"
+    },
+    {
+     "file": "tests/test_bear_story.py",
+     "line": 34,
+     "func": "_material",
+     "how": "保存済みファイル",
+     "via": "common/ai_reference/bear_story_build.py::_events",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_bear_story.py",
+     "line": 38,
+     "func": "test_material_has_ids_new_headings_liquidity_and_events",
+     "how": "保存済みファイル",
+     "via": "common/ai_reference/bear_story_build.py::_events",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_bear_story.py",
+     "line": 43,
+     "func": "test_material_has_ids_new_headings_liquidity_and_events",
+     "how": "保存済みファイル",
+     "via": "common/ai_reference/bear_story_build.py::_events",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_bear_story.py",
+     "line": 47,
+     "func": "test_postprocess_drops_unsupported_points_and_marks_speculation",
+     "how": "保存済みファイル",
+     "via": "common/ai_reference/bear_story_build.py::_events",
+     "type": "テスト"
     },
     {
      "file": "tests/test_event_marks.py",
@@ -2657,8 +3049,8 @@
    "decision_effect": [
     "保有銘柄の監視（TANUKI TAIL）"
    ],
-   "reader_count": 6,
-   "reader_count_test": 1,
+   "reader_count": 7,
+   "reader_count_test": 2,
    "reader_count_compute": 0,
    "group": "2件以上",
    "note": "提出の一覧から作る出来事の印（直近1年。event_marks.py、[[EVENT-RISK-UNMODELED-1]]）。週1の SEC_Data_Update と平日の TAIL の RSS Monitor が書き、TAIL の一覧・個別、VALUATION 個別の画面と Discord の通知が読む。参考表示で、判定・理論株価には入れない",
@@ -3832,7 +4224,7 @@
     },
     {
      "file": "common/system_health.py",
-     "line": 1569,
+     "line": 1605,
      "func": "main",
      "how": "保存済みファイル",
      "via": "common/risk_marks.py::load",
@@ -3840,7 +4232,7 @@
     },
     {
      "file": "common/system_health.py",
-     "line": 1672,
+     "line": 1712,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "common/risk_marks.py::load",
@@ -3912,7 +4304,7 @@
     },
     {
      "file": "tests/test_system_health_workflow_monitor.py",
-     "line": 306,
+     "line": 308,
      "func": "test_main_one_line_shows_j_and_k_in_full",
      "how": "保存済みファイル",
      "via": "common/risk_marks.py::load",
@@ -3920,7 +4312,7 @@
     },
     {
      "file": "tests/test_system_health_workflow_monitor.py",
-     "line": 314,
+     "line": 316,
      "func": "test_main_warning_only_j_exits_zero",
      "how": "保存済みファイル",
      "via": "common/risk_marks.py::load",
@@ -3928,7 +4320,7 @@
     },
     {
      "file": "tests/test_system_health_workflow_monitor.py",
-     "line": 446,
+     "line": 448,
      "func": "test_main_overall_severity_matches_discord_and_exit_code",
      "how": "保存済みファイル",
      "via": "common/risk_marks.py::load",
@@ -3936,7 +4328,7 @@
     },
     {
      "file": "tests/test_system_health_workflow_monitor.py",
-     "line": 459,
+     "line": 461,
      "func": "test_main_red_label_of_other_check_is_critical",
      "how": "保存済みファイル",
      "via": "common/risk_marks.py::load",
@@ -4378,6 +4770,32 @@
  ],
  "non_production_scanned": [
   {
+   "dir": "common/ai_reference",
+   "file": "common/ai_reference/__init__.py",
+   "decision": "残す（2026-11-27）",
+   "lines": 5,
+   "workflows": [],
+   "code": [],
+   "same_dir": [],
+   "tests": []
+  },
+  {
+   "dir": "common/ai_reference",
+   "file": "common/ai_reference/bear_story_build.py",
+   "decision": "残す（2026-11-27）",
+   "lines": 302,
+   "workflows": [
+    ".github/workflows/TANUKI_TAIL_RSS_Monitor.yml"
+   ],
+   "code": [
+    "common/system_health.py"
+   ],
+   "same_dir": [],
+   "tests": [
+    "tests/test_bear_story.py"
+   ]
+  },
+  {
    "dir": "common",
    "file": "common/dilution.py",
    "decision": "残す（2026-11-27）",
@@ -4444,7 +4862,7 @@
    "dir": "common",
    "file": "common/external_api.py",
    "decision": "残す（2026-11-27）",
-   "lines": 198,
+   "lines": 238,
    "workflows": [],
    "code": [
     "src/market/macro_pulse/05_main.py",
@@ -4471,6 +4889,7 @@
     "tools/sim/sim.py"
    ],
    "same_dir": [
+    "common/ai_reference/bear_story_build.py",
     "common/filing_text/store.py",
     "common/macro_data/fetcher.py",
     "common/market_data/calendar_universe.py",
@@ -4560,6 +4979,7 @@
    "lines": 280,
    "workflows": [],
    "code": [
+    "common/ai_reference/bear_story_build.py",
     "common/risk_marks.py",
     "common/sec_data/fetcher.py",
     "common/system_health.py",
@@ -4570,6 +4990,7 @@
    ],
    "same_dir": [],
    "tests": [
+    "tests/test_bear_story.py",
     "tests/test_event_marks.py",
     "tests/test_filing_text.py",
     "tests/test_risk_marks.py",
@@ -4635,6 +5056,7 @@
     "src/market/rates/rate_turn.py"
    ],
    "same_dir": [
+    "common/ai_reference/bear_story_build.py",
     "common/event_marks.py",
     "common/health_history.py",
     "common/macro_data/fetcher.py",
@@ -4848,10 +5270,12 @@
     "src/tail/sec_ctrl_fetcher.py"
    ],
    "same_dir": [
+    "common/ai_reference/bear_story_build.py",
     "common/sec_data/fetcher.py",
     "common/system_health.py"
    ],
    "tests": [
+    "tests/test_bear_story.py",
     "tests/test_risk_marks.py"
    ]
   },
@@ -4996,13 +5420,14 @@
    "dir": "common",
    "file": "common/system_health.py",
    "decision": "残す（2026-11-27）",
-   "lines": 1672,
+   "lines": 1712,
    "workflows": [
     ".github/workflows/System_Health.yml"
    ],
    "code": [],
    "same_dir": [],
    "tests": [
+    "tests/test_bear_story.py",
     "tests/test_discord_user_agent.py",
     "tests/test_eps_run_status.py",
     "tests/test_external_watch.py",
@@ -5113,10 +5538,17 @@
  ],
  "deleted": [],
  "stop_condition": {
-  "outputs": 13,
+  "outputs": 14,
   "outputs_with_writer_outside_layer": [],
-  "unresolved_write_sites": [],
-  "python_read_sites_into_layer_resolved": 183,
+  "unresolved_write_sites": [
+   {
+    "file": "common/external_api.py",
+    "line": 150,
+    "func": "_log_grok_usage",
+    "path": "common/ai_usage/<?>.jsonl"
+   }
+  ],
+  "python_read_sites_into_layer_resolved": 185,
   "python_read_sites_unresolved_in_files_mentioning_sec_data": [
    {
     "file": "common/method_change.py",
@@ -5149,7 +5581,7 @@
     "path": "<?>"
    }
   ],
-  "name_hit_sites_resolved": 27,
+  "name_hit_sites_resolved": 29,
   "name_hit_sites_undetermined": [
    {
     "file": "src/value/tanuki_valuation/maturity_config.py",
@@ -5158,8 +5590,8 @@
     "text": "path = os.path.join(_find_config_dir(), \"sector_master.json\")"
    }
   ],
-  "ratio_writer": 0.0,
-  "ratio_reader": 0.028,
+  "ratio_writer": 0.067,
+  "ratio_reader": 0.027,
   "threshold": 0.1,
   "hit": false
  },
@@ -5916,6 +6348,7 @@
    "kind": "functions",
    "what": "外部API（Grok・SEC・FRED）の呼び出し口（2026-10-24、EXTERNAL-API-CLIENT-UNIFY-1）。ファイルは書かない",
    "callers": [
+    "common/ai_reference/bear_story_build.py",
     "common/filing_text/store.py",
     "common/macro_data/fetcher.py",
     "common/market_data/calendar_universe.py",
@@ -6189,18 +6622,18 @@
     "note": "残す（記録）: System Health の日ごとの結果の記録（health_history.py）。過去の日の結果は作り直せない"
    },
    {
-    "key": "liquidity",
-    "sources": [
-     "docs/common/risk_marks/{T}.json"
-    ],
-    "note": "これから作る: [[EXPECTATIONS-INVESTING-EPIC-1]] ③（弱気シナリオの案A。新しく出た・消えたリスク要因の見出しと MD&A の流動性の文の画面の表示。UI 共通化の側。読み方は docs/architecture/RISK_MARKS_UI_MEMO.md「リスク要因の見出しの変化と流動性の文」）。判定・理論株価には入れない"
-   },
-   {
     "key": "margins",
     "sources": [
      "docs/common/profitability.json"
     ],
     "note": "残す（監査用）: 黒字化の予測の根拠（回帰の傾き・点・R²・基準の四半期）。予測年が動いた理由を、人（Claude Code）が profitability.json の根拠で確かめる（SOUN の 2026→2030 など）。画面は段階と年数だけ読む"
+   },
+   {
+    "key": "material_sha",
+    "sources": [
+     "docs/common/ai_reference/bear_story/{T}.json"
+    ],
+    "note": "これから作る: [[EXPECTATIONS-INVESTING-EPIC-1]] ③（弱気シナリオの案A・案B。新しく出た・消えたリスク要因の見出しと MD&A の流動性の文の画面の表示。UI 共通化の側。読み方は docs/architecture/RISK_MARKS_UI_MEMO.md「リスク要因の見出しの変化と流動性の文」）。判定・理論株価には入れない"
    },
    {
     "key": "material_weakness",
@@ -6235,7 +6668,7 @@
     "sources": [
      "docs/common/risk_marks/{T}.json"
     ],
-    "note": "これから作る: [[EXPECTATIONS-INVESTING-EPIC-1]] ③（弱気シナリオの案A。新しく出た・消えたリスク要因の見出しと MD&A の流動性の文の画面の表示。UI 共通化の側。読み方は docs/architecture/RISK_MARKS_UI_MEMO.md「リスク要因の見出しの変化と流動性の文」）。判定・理論株価には入れない"
+    "note": "これから作る: [[EXPECTATIONS-INVESTING-EPIC-1]] ③（弱気シナリオの案A・案B。新しく出た・消えたリスク要因の見出しと MD&A の流動性の文の画面の表示。UI 共通化の側。読み方は docs/architecture/RISK_MARKS_UI_MEMO.md「リスク要因の見出しの変化と流動性の文」）。判定・理論株価には入れない"
    },
    {
     "key": "observed_factor",
@@ -6273,6 +6706,13 @@
     "note": "残す（監査用）: 分割の調整の台帳の根拠。分割の調整を確かめるとき、人（Claude Code）が台帳（config/split_price_ledger.json）と突き合わせて読む（price_factor は multiples.py が台帳から読む〈動的〉）"
    },
    {
+    "key": "prior",
+    "sources": [
+     "docs/common/ai_reference/bear_story/{T}.json"
+    ],
+    "note": "これから作る: [[EXPECTATIONS-INVESTING-EPIC-1]] ③（弱気シナリオの案A・案B。新しく出た・消えたリスク要因の見出しと MD&A の流動性の文の画面の表示。UI 共通化の側。読み方は docs/architecture/RISK_MARKS_UI_MEMO.md「リスク要因の見出しの変化と流動性の文」）。判定・理論株価には入れない"
+   },
+   {
     "key": "problems",
     "sources": [
      "common/_health_history.json"
@@ -6298,21 +6738,7 @@
     "sources": [
      "docs/common/risk_marks/{T}.json"
     ],
-    "note": "これから作る: [[EXPECTATIONS-INVESTING-EPIC-1]] ③（弱気シナリオの案A。新しく出た・消えたリスク要因の見出しと MD&A の流動性の文の画面の表示。UI 共通化の側。読み方は docs/architecture/RISK_MARKS_UI_MEMO.md「リスク要因の見出しの変化と流動性の文」）。判定・理論株価には入れない"
-   },
-   {
-    "key": "risk_factor_changes",
-    "sources": [
-     "docs/common/risk_marks/{T}.json"
-    ],
-    "note": "これから作る: [[EXPECTATIONS-INVESTING-EPIC-1]] ③（弱気シナリオの案A。新しく出た・消えたリスク要因の見出しと MD&A の流動性の文の画面の表示。UI 共通化の側。読み方は docs/architecture/RISK_MARKS_UI_MEMO.md「リスク要因の見出しの変化と流動性の文」）。判定・理論株価には入れない"
-   },
-   {
-    "key": "sentences",
-    "sources": [
-     "docs/common/risk_marks/{T}.json"
-    ],
-    "note": "これから作る: [[EXPECTATIONS-INVESTING-EPIC-1]] ③（弱気シナリオの案A。新しく出た・消えたリスク要因の見出しと MD&A の流動性の文の画面の表示。UI 共通化の側。読み方は docs/architecture/RISK_MARKS_UI_MEMO.md「リスク要因の見出しの変化と流動性の文」）。判定・理論株価には入れない"
+    "note": "これから作る: [[EXPECTATIONS-INVESTING-EPIC-1]] ③（弱気シナリオの案A・案B。新しく出た・消えたリスク要因の見出しと MD&A の流動性の文の画面の表示。UI 共通化の側。読み方は docs/architecture/RISK_MARKS_UI_MEMO.md「リスク要因の見出しの変化と流動性の文」）。判定・理論株価には入れない"
    },
    {
     "key": "shares_end",
@@ -6327,6 +6753,13 @@
      "docs/common/profitability.json"
     ],
     "note": "残す（監査用）: 黒字化の予測の根拠（回帰の傾き・点・R²・基準の四半期）。予測年が動いた理由を、人（Claude Code）が profitability.json の根拠で確かめる（SOUN の 2026→2030 など）。画面は段階と年数だけ読む"
+   },
+   {
+    "key": "speculative",
+    "sources": [
+     "docs/common/ai_reference/bear_story/{T}.json"
+    ],
+    "note": "これから作る: [[EXPECTATIONS-INVESTING-EPIC-1]] ③（弱気シナリオの案A・案B。新しく出た・消えたリスク要因の見出しと MD&A の流動性の文の画面の表示。UI 共通化の側。読み方は docs/architecture/RISK_MARKS_UI_MEMO.md「リスク要因の見出しの変化と流動性の文」）。判定・理論株価には入れない"
    },
    {
     "key": "stage_reason",
@@ -6354,7 +6787,7 @@
     "sources": [
      "docs/common/risk_marks/{T}.json"
     ],
-    "note": "これから作る: [[EXPECTATIONS-INVESTING-EPIC-1]] ③（弱気シナリオの案A。新しく出た・消えたリスク要因の見出しと MD&A の流動性の文の画面の表示。UI 共通化の側。読み方は docs/architecture/RISK_MARKS_UI_MEMO.md「リスク要因の見出しの変化と流動性の文」）。判定・理論株価には入れない"
+    "note": "これから作る: [[EXPECTATIONS-INVESTING-EPIC-1]] ③（弱気シナリオの案A・案B。新しく出た・消えたリスク要因の見出しと MD&A の流動性の文の画面の表示。UI 共通化の側。読み方は docs/architecture/RISK_MARKS_UI_MEMO.md「リスク要因の見出しの変化と流動性の文」）。判定・理論株価には入れない"
    },
    {
     "key": "top_voting_pct",
@@ -6375,24 +6808,24 @@
     "sources": [
      "docs/common/risk_marks/{T}.json"
     ],
-    "note": "これから作る: [[EXPECTATIONS-INVESTING-EPIC-1]] ③（弱気シナリオの案A。新しく出た・消えたリスク要因の見出しと MD&A の流動性の文の画面の表示。UI 共通化の側。読み方は docs/architecture/RISK_MARKS_UI_MEMO.md「リスク要因の見出しの変化と流動性の文」）。判定・理論株価には入れない"
+    "note": "これから作る: [[EXPECTATIONS-INVESTING-EPIC-1]] ③（弱気シナリオの案A・案B。新しく出た・消えたリスク要因の見出しと MD&A の流動性の文の画面の表示。UI 共通化の側。読み方は docs/architecture/RISK_MARKS_UI_MEMO.md「リスク要因の見出しの変化と流動性の文」）。判定・理論株価には入れない"
    },
    {
     "key": "vs_period",
     "sources": [
      "docs/common/risk_marks/{T}.json"
     ],
-    "note": "これから作る: [[EXPECTATIONS-INVESTING-EPIC-1]] ③（弱気シナリオの案A。新しく出た・消えたリスク要因の見出しと MD&A の流動性の文の画面の表示。UI 共通化の側。読み方は docs/architecture/RISK_MARKS_UI_MEMO.md「リスク要因の見出しの変化と流動性の文」）。判定・理論株価には入れない"
+    "note": "これから作る: [[EXPECTATIONS-INVESTING-EPIC-1]] ③（弱気シナリオの案A・案B。新しく出た・消えたリスク要因の見出しと MD&A の流動性の文の画面の表示。UI 共通化の側。読み方は docs/architecture/RISK_MARKS_UI_MEMO.md「リスク要因の見出しの変化と流動性の文」）。判定・理論株価には入れない"
    },
    {
     "key": "vs_titles",
     "sources": [
      "docs/common/risk_marks/{T}.json"
     ],
-    "note": "これから作る: [[EXPECTATIONS-INVESTING-EPIC-1]] ③（弱気シナリオの案A。新しく出た・消えたリスク要因の見出しと MD&A の流動性の文の画面の表示。UI 共通化の側。読み方は docs/architecture/RISK_MARKS_UI_MEMO.md「リスク要因の見出しの変化と流動性の文」）。判定・理論株価には入れない"
+    "note": "これから作る: [[EXPECTATIONS-INVESTING-EPIC-1]] ③（弱気シナリオの案A・案B。新しく出た・消えたリスク要因の見出しと MD&A の流動性の文の画面の表示。UI 共通化の側。読み方は docs/architecture/RISK_MARKS_UI_MEMO.md「リスク要因の見出しの変化と流動性の文」）。判定・理論株価には入れない"
    }
   ],
-  "written_key_count": 243,
+  "written_key_count": 273,
   "stale_keys": []
  }
 }
