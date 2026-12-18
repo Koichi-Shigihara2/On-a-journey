@@ -13,6 +13,15 @@
    - `atm`: `none`／`program`（市場で随時売る増資枠か売却の文がある。**注意**。金額は出さない）
 3. `marks[]` — 保存にある期（直近8本）ごとの印。新しい順。1件は `kind`・`state`・`marked`（警告・注意に使うなら true）・`period`・`form`・`filing_date`・`accession`・`evidence`（原文の文を最大2つ）。**詳細の欄・ツールチップは `evidence` を原文のまま出す**（読む人が確かめられる。訳さない）
 4. `periods_read` — 読んだ期。「直近8四半期のうち n 期」の表示や、印が付いた期が連続か（`marks` の `period` と突き合わせる）に使う
+5. `proxy` — **DEF 14A（委任状。直近1本）の印**（2026-12-18、`rule_version` 2。ガバナンス。**参考表示**）。`proxy` が null の銘柄は DEF 14A の保存が無い。
+   - `proxy.period`・`proxy.filing_date` — どの委任状か（見出しの「2026年の委任状」）
+   - `proxy.latest` — `{related_party, family, voting_control}`（**一覧・カードの印はこれだけで足りる**）
+     - `related_party`: `none`／`disclosed`（「関連当事者の取引」の節に、取引の語と金額のある文がある。**注意**。相手と額は `evidence` の原文）／`none_stated`（無いと書いてある。印にしない）
+     - `family`: `none`／`disclosed`（役員・取締役の親族の雇用や取引。**注意**。例: 「CEO の兄弟が従業員」）
+     - `voting_control`: `none`／`controlled`（controlled company、または1人・1組が議決権の50%以上。**注意**）／`concentrated`（議決権の30%以上。PLTR の Class F 49.999999% など）／`dual_class`（1株10票など票の違う種類。**情報**）
+   - `proxy.marks[]` — 印ごとの `kind`・`state`・`marked`・`evidence`（原文の文、最大2つ）・`count`（related_party・family の該当文の数）・`top_voting_pct`（voting_control。文にある最大の割合）
+   - 画面のひな形: カードには `related_party` の `count` と `evidence[0]` を1行、`voting_control` は状態の語（「議決権が集中」など）を添える。**金額の合計は出さない**（原文の金額を並べるだけ。相手の名前の取り出しは作っていない）
+   - 規則の限界: 関連当事者は「関連当事者の取引」の節の中だけを読む（報酬の表を拾わないため）。節の見出しが特殊な銘柄は取りこぼす。S（SentinelOne）は表紙に2種類の株があるが、委任状に票の比が書かれていないので印が付かない
 
 ## 出さないもの・注意
 - **金額は出ない**（ATM の残り・四半期の売却額は AI が要るので作っていない。`evidence` の原文を読む）
@@ -21,5 +30,9 @@
 - 同じ印を `marked == true` の `marks` から件数にするときは、期が違うだけの同じ文を数えない（期ごとに1件）
 - 今の本番の読み手は System Health の `[U] RiskMarks`（画面ができたらこのメモの順で読む。出力の一覧の「これから作る読み手」を更新する）
 
-## 今の中身（2026-12-17）
+## 今の中身（2026-12-17。DEF 14A の印は末尾）
 27銘柄中14銘柄に印（77件）。`latest` が警告・注意: CRWV（欠陥・ATM）・SOUN（欠陥・ATM）・NVDA（欠陥）・JOBY・RKLB・SITM（ATM）。疑義は ONDS（2024FY・2025Q1 に疑義、2025Q2 から解消）・RCAT（解消）が過去の期にあるだけで、今の期に疑義ありの銘柄は無い。
+
+## DEF 14A の印の今の中身（2026-12-18、27銘柄）
+- `voting_control`: 8銘柄。controlled＝APP・ASTS（88.31%）・NET（51%）、concentrated＝PLTR（Class F 49.999999%）、dual_class＝CRWV・GTLB・RBRK・SOUN
+- `related_party`: 18銘柄に disclosed（金額と相手は原文）。`family`: 5銘柄（APP・CRWV・NVDA・SOFI・SOUN）

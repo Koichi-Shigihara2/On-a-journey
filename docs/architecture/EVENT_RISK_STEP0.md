@@ -120,3 +120,10 @@ PORTFOLIO の列は、出来事の印が使われるのを見てから決める�
 ### 試算（2026-12-16 の応答、101銘柄・直近1年）
 一覧は `docs/architecture/EVENT_MARKS_TRIAL_2026-12-16.csv`（印のある出来事と、保有の印なしの 5.02）。
 印は **26件・18銘柄**（2.05 が12、5.02 が9、4.01 が2、4.02 が2、NT 10-Q が1）。保有の印は12件（ADBE 3・NVDA 4・SOUN 3・AVGO 1・ONDS 1）。印なしの 5.02 は保有20件・ほか220件（ほかは本文を読んでいない）。
+
+## 実装（2026-12-18、ブランチ `proxy-marks-1`。決定 §6-4 の本文の印）
+- 規則は **`common/risk_marks.py` の1か所**（`marks_for_proxy`）。出来事の印〈`common/event_marks.py`〉でなく risk_marks にした理由: ①材料は提出の一覧でなく保存した本文の文（原文を `evidence` に残す形が risk_marks と同じ）②書き手は本文の保存の直後（SEC_Data_Update）で risk_marks と同じ ③System Health の読み手 [U]・UI のメモ（`RISK_MARKS_UI_MEMO.md`）が同じ置き場。出来事の印は 8-K の項目・提出日だけで作る。新しい置き場は作らない（`docs/common/risk_marks/{T}.json` の `proxy` に足した。`rule_version` 2）
+- 印: `related_party`（「関連当事者の取引」の節の窓の中の、取引の語と金額のある文。報酬・業績・$120,000 の閾値の文は除く）・`family`（「〜の兄弟・息子・娘で、従業員・顧問」の文。「親族関係は無い」の定型文と定義の文は除く）・`voting_control`（controlled company／議決権50%以上＝controlled、30%以上＝concentrated、1株10票などの種類＝dual_class）
+- 保存した27銘柄の DEF 14A での試算: 議決権 8銘柄（controlled＝APP・ASTS・NET、concentrated＝PLTR、dual_class＝CRWV・GTLB・RBRK・SOUN）、関連当事者 18銘柄、親族 5銘柄（APP・CRWV・NVDA・SOFI・SOUN）、印なし 7銘柄（ADBE・AVGO・ESTC・FROG・IONQ・RCAT・S。S は表紙に2種類の株があるが委任状に票の比が書かれていない）
+- 既知の例との照合: 表紙に2種類以上の株がある27銘柄中9銘柄（APP・ASTS・CRWV・GTLB・NET・PLTR・RBRK・S・SOUN）のうち8銘柄に議決権の印（S だけ付かない。101銘柄で22の分は同じ割合）。関連当事者の XBRL がある銘柄（27銘柄中 RKLB・TSLA）は両方に関連当事者の印。親族は STEP 0 の例（SOUN の CEO の兄弟）が付く
+- 判定・理論株価には入れない（tests/test_risk_marks.py の読み手の固定は変えず）。本番の読み手は System Health [U]（最新の DEF 14A まで作ってあるか・今ある印）。画面は `RISK_MARKS_UI_MEMO.md` の5を UI 共通化のチャットへ

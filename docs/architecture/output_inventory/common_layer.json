@@ -165,7 +165,7 @@
     },
     {
      "file": "common/system_health.py",
-     "line": 1611,
+     "line": 1618,
      "func": "main",
      "how": "保存済みファイル",
      "via": "common/health_history.py::load_history",
@@ -173,7 +173,7 @@
     },
     {
      "file": "common/system_health.py",
-     "line": 1665,
+     "line": 1672,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "common/health_history.py::load_history",
@@ -350,7 +350,7 @@
     },
     {
      "file": "common/risk_marks.py",
-     "line": 210,
+     "line": 343,
      "func": "build",
      "how": "保存済みファイル",
      "via": "common/filing_text/store.py::read_record",
@@ -358,7 +358,7 @@
     },
     {
      "file": "common/risk_marks.py",
-     "line": 247,
+     "line": 387,
      "func": "update_ticker",
      "how": "保存済みファイル",
      "via": "common/filing_text/store.py::read_record",
@@ -366,7 +366,7 @@
     },
     {
      "file": "common/risk_marks.py",
-     "line": 257,
+     "line": 397,
      "func": "update_all",
      "how": "保存済みファイル",
      "via": "common/filing_text/store.py::read_record",
@@ -406,7 +406,15 @@
     },
     {
      "file": "common/system_health.py",
-     "line": 1560,
+     "line": 1349,
+     "func": "_check_u",
+     "how": "保存済みファイル",
+     "via": "common/filing_text/store.py::read_record",
+     "type": "Python"
+    },
+    {
+     "file": "common/system_health.py",
+     "line": 1567,
      "func": "main",
      "how": "保存済みファイル",
      "via": "common/filing_text/store.py::read_record",
@@ -414,7 +422,7 @@
     },
     {
      "file": "common/system_health.py",
-     "line": 1562,
+     "line": 1569,
      "func": "main",
      "how": "保存済みファイル",
      "via": "common/filing_text/store.py::read_record",
@@ -422,7 +430,7 @@
     },
     {
      "file": "common/system_health.py",
-     "line": 1665,
+     "line": 1672,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "common/filing_text/store.py::read_record",
@@ -624,6 +632,30 @@
      "file": "tests/test_risk_marks.py",
      "line": 95,
      "func": "test_health_check_u_warns_for_missing_or_stale_marks",
+     "how": "保存済みファイル",
+     "via": "common/filing_text/store.py::read_record",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_risk_marks.py",
+     "line": 183,
+     "func": "test_proxy_marks_are_in_the_file_and_health_check_u_follows_the_newest_proxy",
+     "how": "保存済みファイル",
+     "via": "common/filing_text/store.py::read_record",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_risk_marks.py",
+     "line": 186,
+     "func": "test_proxy_marks_are_in_the_file_and_health_check_u_follows_the_newest_proxy",
+     "how": "保存済みファイル",
+     "via": "common/filing_text/store.py::read_record",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_risk_marks.py",
+     "line": 189,
+     "func": "test_proxy_marks_are_in_the_file_and_health_check_u_follows_the_newest_proxy",
      "how": "保存済みファイル",
      "via": "common/filing_text/store.py::read_record",
      "type": "テスト"
@@ -889,7 +921,7 @@
     },
     {
      "file": "common/system_health.py",
-     "line": 1544,
+     "line": 1551,
      "func": "main",
      "how": "保存済みファイル",
      "via": "common/sec_data/registration_validator.py::_load_monitor_tickers",
@@ -897,7 +929,7 @@
     },
     {
      "file": "common/system_health.py",
-     "line": 1665,
+     "line": 1672,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "common/sec_data/registration_validator.py::_load_monitor_tickers",
@@ -1515,7 +1547,7 @@
     },
     {
      "file": "common/sec_data/report_consistency_check.py",
-     "line": 2774,
+     "line": 2780,
      "func": "check_ticker",
      "how": "保存済みファイル",
      "via": "common/sector_master.py::load",
@@ -3698,7 +3730,7 @@
     {
      "file": "common/risk_marks.py",
      "func": "update_ticker",
-     "line": 252
+     "line": 392
     }
    ],
    "writers_outside_layer": [],
@@ -3729,8 +3761,12 @@
      "reader_files": 2
     },
     {
+     "key": "proxy",
+     "reader_files": 3
+    },
+    {
      "key": "rule_version",
-     "reader_files": 2
+     "reader_files": 3
     },
     {
      "key": "ticker",
@@ -3740,7 +3776,7 @@
    "readers": [
     {
      "file": "common/risk_marks.py",
-     "line": 233,
+     "line": 373,
      "func": "path_for",
      "how": "保存済みファイル",
      "via": "grep",
@@ -3748,7 +3784,7 @@
     },
     {
      "file": "common/risk_marks.py",
-     "line": 239,
+     "line": 379,
      "func": "load",
      "how": "保存済みファイル",
      "via": "AST",
@@ -3764,7 +3800,7 @@
     },
     {
      "file": "common/system_health.py",
-     "line": 1562,
+     "line": 1569,
      "func": "main",
      "how": "保存済みファイル",
      "via": "common/risk_marks.py::load",
@@ -3772,7 +3808,7 @@
     },
     {
      "file": "common/system_health.py",
-     "line": 1665,
+     "line": 1672,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "common/risk_marks.py::load",
@@ -3814,6 +3850,22 @@
      "file": "tests/test_risk_marks.py",
      "line": 95,
      "func": "test_health_check_u_warns_for_missing_or_stale_marks",
+     "how": "保存済みファイル",
+     "via": "common/risk_marks.py::load",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_risk_marks.py",
+     "line": 186,
+     "func": "test_proxy_marks_are_in_the_file_and_health_check_u_follows_the_newest_proxy",
+     "how": "保存済みファイル",
+     "via": "common/risk_marks.py::load",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_risk_marks.py",
+     "line": 189,
+     "func": "test_proxy_marks_are_in_the_file_and_health_check_u_follows_the_newest_proxy",
      "how": "保存済みファイル",
      "via": "common/risk_marks.py::load",
      "type": "テスト"
@@ -3868,7 +3920,7 @@
    "reader_count_test": 3,
    "reader_count_compute": 0,
    "group": "2件以上",
-   "note": "開示の本文から作るリスクの印（事業継続の疑義・内部統制の重要な欠陥・ATM。直近8四半期。common/risk_marks.py、[[STONKS-DEFICIT-REALITY-EPIC-1]] ④）。週1の SEC_Data_Update が本文の保存の直後に作り直す（取得は増えない）。今の読み手は System Health の [U]。これから作る読み手: STONKS・TAIL の画面（UI 共通化の側。読み方は docs/architecture/RISK_MARKS_UI_MEMO.md）。参考表示で、判定・理論株価・funda・stage には入れない",
+   "note": "開示の本文から作るリスクの印（事業継続の疑義・内部統制の重要な欠陥・ATM〔直近8四半期〕と、DEF 14A の関連当事者の取引・親族・議決権の集中〔proxy。直近1本〕。common/risk_marks.py、[[STONKS-DEFICIT-REALITY-EPIC-1]] ④・[[EVENT-RISK-UNMODELED-1]]）。週1の SEC_Data_Update が本文の保存の直後に作り直す（取得は増えない）。今の読み手は System Health の [U]。これから作る読み手: STONKS・TAIL の画面（UI 共通化の側。読み方は docs/architecture/RISK_MARKS_UI_MEMO.md）。参考表示で、判定・理論株価・funda・stage には入れない",
    "decision": "残す（2026-11-27）"
   },
   {
@@ -4156,52 +4208,52 @@
    "sites": [
     {
      "file": "common/risk_marks.py",
-     "line": 34,
+     "line": 40,
      "text": "r\"\\b(?:could|may|might|would|can|if we|if our|if the company|in the future|future financial statements|any material weak"
     },
     {
      "file": "common/risk_marks.py",
-     "line": 46,
+     "line": 52,
      "text": "r\"(were\\s+not\\s+effective|was\\s+not\\s+effective|\""
     },
     {
      "file": "common/risk_marks.py",
-     "line": 47,
+     "line": 53,
      "text": "r\"not\\s+effective\\s+as\\s+of|concluded\\s+.{0,60}not\\s+effective)\","
     },
     {
      "file": "common/risk_marks.py",
-     "line": 65,
+     "line": 71,
      "text": "r\"material\\s+weakness(?:es)?\","
     },
     {
      "file": "common/risk_marks.py",
-     "line": 69,
+     "line": 75,
      "text": "r\"material weakness(?:es)?[^.]{0,80}(?:has|have|had|was|were) (?:been )?(?:fully |successfully )?remediated\""
     },
     {
      "file": "common/risk_marks.py",
-     "line": 70,
+     "line": 76,
      "text": "r\"|remediation of (?:the|these|our)[^.]{0,40}material weakness(?:es)?[^.]{0,40}(?:was|were|has been|have been) (?:comple"
     },
     {
      "file": "common/risk_marks.py",
-     "line": 72,
+     "line": 78,
      "text": "r\"\\b(?:we|company|management)\\b[^.]{0,60}\\b(?:identified|concluded|determined|reported|disclosed)\\b[^.]{0,100}material w"
     },
     {
      "file": "common/risk_marks.py",
-     "line": 73,
+     "line": 79,
      "text": "r\"|(?:existing|identified|previously identified|following) material weakness\""
     },
     {
      "file": "common/risk_marks.py",
-     "line": 74,
+     "line": 80,
      "text": "r\"|remediat\\w+ (?:of )?(?:the |these |our )?(?:existing |identified |previously identified )?material weakness\""
     },
     {
      "file": "common/risk_marks.py",
-     "line": 75,
+     "line": 81,
      "text": "r\"|as a result of (?:these|the|this|the above|such) material weakness\", re.I)"
     }
    ],
@@ -4261,7 +4313,7 @@
    "sites": [
     {
      "file": "common/risk_marks.py",
-     "line": 79,
+     "line": 85,
      "text": "r\"at[- ]the[- ]market|\\bATM (?:offering|program|facility|agreement|equity)\""
     }
    ],
@@ -4752,7 +4804,7 @@
    "dir": "common",
    "file": "common/risk_marks.py",
    "decision": "残す（2026-11-27）",
-   "lines": 263,
+   "lines": 403,
    "workflows": [],
    "code": [
     "src/tail/sec_ctrl_fetcher.py"
@@ -4906,7 +4958,7 @@
    "dir": "common",
    "file": "common/system_health.py",
    "decision": "残す（2026-11-27）",
-   "lines": 1665,
+   "lines": 1672,
    "workflows": [
     ".github/workflows/System_Health.yml"
    ],
@@ -6015,6 +6067,13 @@
     "note": "残す（監査用）: 黒字化の予測から除いた分の種類別の内訳（by_kind のキー名）。画面・report.txt は exclusions（文）を読む。除外の額が合わないとき、人（Claude Code）が種類別の額をこのファイルで確かめる"
    },
    {
+    "key": "family",
+    "sources": [
+     "docs/common/risk_marks/{T}.json"
+    ],
+    "note": "これから作る: [[EVENT-RISK-UNMODELED-1]]（DEF 14A の印〈関連当事者の取引・親族・議決権の集中〉の画面の表示。UI 共通化の側。読み方は docs/architecture/RISK_MARKS_UI_MEMO.md）。今は System Health の [U] が proxy.latest の状態を全銘柄で並べる"
+   },
+   {
     "key": "fcf_points",
     "sources": [
      "docs/common/profitability.json"
@@ -6176,6 +6235,13 @@
     "note": "残す（監査用）: 分割の調整の台帳の根拠。分割の調整を確かめるとき、人（Claude Code）が台帳（config/split_price_ledger.json）と突き合わせて読む（price_factor は multiples.py が台帳から読む〈動的〉）"
    },
    {
+    "key": "related_party",
+    "sources": [
+     "docs/common/risk_marks/{T}.json"
+    ],
+    "note": "これから作る: [[EVENT-RISK-UNMODELED-1]]（DEF 14A の印〈関連当事者の取引・親族・議決権の集中〉の画面の表示。UI 共通化の側。読み方は docs/architecture/RISK_MARKS_UI_MEMO.md）。今は System Health の [U] が proxy.latest の状態を全銘柄で並べる"
+   },
+   {
     "key": "shares_end",
     "sources": [
      "docs/common/multiples/{T}.json"
@@ -6209,9 +6275,23 @@
      "docs/common/profitability.json"
     ],
     "note": "残す（監査用）: 黒字化の予測の根拠（回帰の傾き・点・R²・基準の四半期）。予測年が動いた理由を、人（Claude Code）が profitability.json の根拠で確かめる（SOUN の 2026→2030 など）。画面は段階と年数だけ読む"
+   },
+   {
+    "key": "top_voting_pct",
+    "sources": [
+     "docs/common/risk_marks/{T}.json"
+    ],
+    "note": "これから作る: [[EVENT-RISK-UNMODELED-1]]（DEF 14A の印〈関連当事者の取引・親族・議決権の集中〉の画面の表示。UI 共通化の側。読み方は docs/architecture/RISK_MARKS_UI_MEMO.md）。今は System Health の [U] が proxy.latest の状態を全銘柄で並べる"
+   },
+   {
+    "key": "voting_control",
+    "sources": [
+     "docs/common/risk_marks/{T}.json"
+    ],
+    "note": "これから作る: [[EVENT-RISK-UNMODELED-1]]（DEF 14A の印〈関連当事者の取引・親族・議決権の集中〉の画面の表示。UI 共通化の側。読み方は docs/architecture/RISK_MARKS_UI_MEMO.md）。今は System Health の [U] が proxy.latest の状態を全銘柄で並べる"
    }
   ],
-  "written_key_count": 224,
+  "written_key_count": 230,
   "stale_keys": []
  }
 }
