@@ -149,3 +149,16 @@ def test_press_release_without_ex99_is_stored_as_missing_and_not_refetched(tmp_p
     other = dict(filing, accession="0000000000-26-000002")
     assert store.get_or_fetch("TST", "1", other, "8-K", str(tmp_path), fetch_index=lambda u: None) is None
     assert not store.load("TST", other["accession"], str(tmp_path))
+
+
+def test_section_does_not_start_at_a_cross_reference_in_an_earlier_item():
+    """Item 1 の本文中の「Refer to Item 1A. Risk Factors」「titled Item 1A. Risk Factors」を節の開始にしない（2026-12-18、10-K 13本で節の頭が Item 1 の途中だった）。"""
+    cfg = SECTION_PATTERNS["risk_factors"]
+    doc = ("Item 1. Business\nSee the section titled Item 1A. Risk Factors in this report. Human Capital\nOur employees " + "z " * 80 + "\n"
+           "Refer to Item 1A. Risk Factors\nfor a discussion. Included in Part I, Item 1A. Risk Factors of this report.\n"
+           "Item 1A. Risk Factors\nThe real section starts here. " + "risk " * 100 + "\nItem 1B. Unresolved Staff Comments\nNone.\n")
+    args = (doc, cfg["annual_item_re"], cfg["annual_next_res"], cfg["annual_anchor_re"])
+    _, new = extract_item_section(*args, max_chars=100_000)
+    assert new.startswith("Item 1A. Risk Factors\nThe real section starts here.") and "Human Capital" not in new
+    _, old = extract_item_section(*args, max_chars=100_000, skip_cross_refs=False)       # 直す前の規則は Item 1 の途中から始まる
+    assert "Human Capital" in old

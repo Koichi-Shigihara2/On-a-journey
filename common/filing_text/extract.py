@@ -165,7 +165,7 @@ def _looks_like_toc_entry(norm_text: str, start: int, next_res: List[re.Pattern]
 
 # 次の見出しに見えて実は本文中の相互参照（「see Item 1B」「included in Part II, Item 8」）の手前の形。
 # 見出しの「PART II」は改行で分かれるので、同じ行で続くものだけを参照とみなす
-_CROSS_REF_BEFORE_RE = re.compile(r'(?i)(?:\b(?:in|see|under|to|of|with|and|the|from|within|as)\s+|\bpart\s+i{1,2}(?:,\s*|[ \t]+)|[,(“‘]\s*|\s"\s*)$')
+_CROSS_REF_BEFORE_RE = re.compile(r'(?i)(?:\b(?:in|see|under|to|of|with|and|the|from|within|as|titled|entitled|captioned|caption|section|sections|including|also)\s+|\bpart\s+i{1,2}(?:,\s*|[ \t]+)|[,(“‘]\s*|\s"\s*)$')
 
 
 def _section_end(norm_text: str, start: int, next_res: List[re.Pattern]) -> Optional[int]:
@@ -227,6 +227,8 @@ def extract_item_section(text: str, item_re: re.Pattern, next_res: List[re.Patte
     for s in starts:
         if _looks_like_toc_entry(norm_text, s, next_res):
             continue
+        if skip_cross_refs and _CROSS_REF_BEFORE_RE.search(norm_text[max(0, s - 40):s]):
+            continue        # 前の Item の本文中の相互参照（「Refer to Item 1A. Risk Factors」「included in Part I, Item 1A」）を開始にしない（2026-12-18、10-K 13本で節の頭が Item 1 の途中になっていた）
         end = None
         for nre in next_res:
             m = nre.search(norm_text, s + 200)
