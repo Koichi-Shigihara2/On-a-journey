@@ -3582,3 +3582,7 @@ Update workflows実装・本番消費者8ファイル中3/8切替完了〉へ既
    - ⑦ IOT・DELL の latest.json に `fcf_swing` の印が付き（想定: IOT は FCF の基準 107→225M、DELL は基準 5.16B→7.99B と CAGR_max 15%→50%）、Discord の通知文に「大きな動き（参考）」が出る
    - 動かないとき: 12-15 に instance が読まれない（age が7日に届かない・SEC が既に入れた）は問題ない。理論株価が試算と違うときは、前日までの株価・新しい提出の差かを `scripts/method_change_scope.py` の前後で切り分ける
    - 結果: 合格（2026-12-15）。SEC Data Update 49498267136（手で起動、定時は日曜だけ）→HypeCore・TANUKI 49499992314・49501819676。①`[IOT]`・`[DELL] instance から追加: 入らない提出` が出た②TTM の最新は IOT 2026-10-31 売上 1,972.7M・DELL 2026-10-30 売上 179,129M③IOT 28.40（FCF 基準 225.4M）・DELL 209.52（基準 7.99B・成長率 7.7%・REVIEW）・SMTC 41.80・APLD −8.02、`latest_period_missing` なし④IOT の HypeCore stage 4→3⑤IOT・DELL に 🛠 なし、Discord に判定の変化（IOT WATCH→TRIM・DELL WATCH→HOLD）が出た⑥IOT・DELL の `shares_cover_date` 2026-09-01→2026-12-01⑦`fcf_swing`: IOT 基準 107→225M、DELL 基準 5.16→7.99B・CAGR_max 15%→50%、Discord「大きな動き（参考）」に出た。印は全101銘柄で DELL・IOT・SMTC の3つだけ。ほかの変化は相場の timing（AAPL・ABBV・LLY・META・MSCI・VRT・GTLB）で理論株価は動かず
+
+## 2026-12-17 終業の「今の状態」の行（12-18 終業で置き換えた分）
+
+- **12-17 に公開したもの**: ①開示の本文の保存 `common/filing_text/`（STONKS-DEFICIT-REALITY-EPIC-1 ③。27銘柄・240本・gzip 12.9MB。MD&A・リスク要因・内部統制の節〈10-Q Item 4／10-K Item 9A〉・DEF 14A）②リスクの印 `common/risk_marks.py`（④のデータの側。疑義・内部統制の欠陥・ATM。金額なし。参考表示で判定に入れない）と System Health [T]・[U] ③TAIL の ctrl は保存を読むだけ（`assess_controls` の1か所）・節の切れ28節の直し（TAIL-ITEM-CROSSREF-CUT-1）。理論株価・判定の変化0。この EPIC は④の画面（`docs/architecture/RISK_MARKS_UI_MEMO.md` を UI共通化のチャットへ）と ATM の金額（Grok の許可後）が残り。ほかに手順69 ①・70 が合格
