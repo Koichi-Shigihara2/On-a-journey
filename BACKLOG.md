@@ -2407,33 +2407,36 @@ Layer3の保持期間（[[LAYER3-RETENTION-PERIOD-1]]）・日足の履歴（[[M
 **優先度:** 高
 **分類:** SEC層 / `common/sec_data/parser.py`（年次`annual_YYYY.json`・四半期`quarterly_*.json`）とその読み手（TANUKI・STONKS・EPS ANALYZER・TAIL・screening・rcc）
 **登録日:** 2026-11-11
-**注（2026-11-23）:** 本件の調べに出るKULR（逆算Q4の粗利）・SPIR・BBAI・ONDS・XOM・FCX・VZ等は[[UNIVERSE-REBALANCE-2026Q4-1]]で登録を抹消した（データ・設定も削除。過去の試算・記録はそのまま）
-**着手条件:** なし（登録のみ。次の作業の順は`PROJECT_STATUS.md`）
-**段1の確認（2026-11-23）:** 公開（2026-11-16、`-1-1`）後の確認に合格（11-17朝・11-23の日曜の連鎖で96銘柄とも印0件・`quarterly_*.json`のbsは新しい四半期の分だけ増え・CAKE 41.25／KOは26.17で不変〈CONTINUITYの後の値〉）。段2以降が残るので本件は閉じない
-**段2のSTEP 0（2026-11-27、`docs/architecture/PARSER_LAYER3_STAGE2_STEP0.md`・`PARSER_LAYER3_STAGE2_cells.csv`・`PARSER_LAYER3_STAGE2_readers.csv`）:** 四半期のCF・PL・株数・RPOをLayer3の`val`で置き換えるセルは979（277ファイル・54銘柄。改訂640・分割の調整後など201・丸め63・定義の違い70・印つき5）。理論株価・判定・funda・HypeCore stageの変化0（TANUKI 82銘柄・保有9とも±0.0%）、読み手はparserの四半期のpl・cf・株数を読むものがほぼ無い（`get_quarterly`は呼び出し元0、rcc CHECK-59だけ）。`val_guard`・SEC-RETAGは段2でそのまま使える（当たり0・再タグ由来0）。試算は本番の`quarterly_bs.py`の`REPLACED_FIELDS`を広げて当てたもの（試算＝本番）。段を2a（CF＋PL〈EPS除く〉＋RPO 681セル）・2b（EPS・株数 298セル）に分ける案、method_changeは不要。決めてほしいこと(a)〜(f)あり。**実装は許可されていない**
-**INV-6b の SEC の16件（2026-11-28 の決定）:** 段2a の公開（12-01）の後に、出力の一覧の `WARN-INV-6b` に出ている SEC の16件を仕分ける（C の11件＝`interest_expense`・`interest_income`・`nonop_items`・`nonop_net`・`other_nonop_income`・`pretax_raw`・`gp_estimate`・`sga_total`・TTM の `finance_lease_payments`・`financing_cash_flow`・`investing_cash_flow`、D の5件＝`eps_basic`・`goodwill`・`insurance_reserves`・`restricted_cash`・`n_periods`）。`interest_*`・`nonop_*`・`pretax_raw` は、Layer3 と STONKS ②（営業外の損益）の読み手の候補として確かめる。それまでは WARN のまま残す（注記しない。段2a のブランチとぶつかるため触らない）。一覧は `docs/architecture/INV6B_UNREAD_KEYS_2026-11-28.md`。
-**段2（2a＋2b）の実装（2026-11-27、ブランチ`parser-layer3-stage2a`、origin に控え、kaihatsuへ未公開）:** 2aと2bを1つのブランチにまとめた（kaihatsuの`9f362db984`にrebase済み）。`REPLACED_FIELDS`をplのすべて＋sharesに（2行）、EPS・株数の分割の印（`split_basis_partial` 40・`recast_no_registered_split` 15）、Layer3が0でparserが非ゼロのEPS（ASTS 2セル）は欠け＋印。置き換え979セル（681＋298、277ファイル・54銘柄）。試算: TANUKI 82銘柄の理論株価・判定・funda・HypeCore stage・保有9銘柄の変化0（差は日時の欄だけ）、rcc NG 0（WARN-59 SOUNが解消）、pytest全件。method_changeは登録しない。**公開は12-01（火）の依頼文で、②の2回目の確認〈11-29日曜の連鎖〉の後**（手順は`PARSER_LAYER3_STAGE2_STEP0.md` §2c。11-29のSEC_Data_Updateが`quarterly_*.json`を作り直すので、データのcommitは衝突しうる→コードだけ残して`quarterly_bs.py`で当て直す）。EPS ANALYZERの`diluted_shares_used`のずれ（38期）は触らない（FINDINGS、束ねの候補）
-**段2bのSTEP 0（2026-11-27、`docs/architecture/PARSER_LAYER3_STAGE2_STEP0.md` §2b・`PARSER_LAYER3_STAGE2B_cells.csv`）:** 四半期のEPS・株数をLayer3の`val`で置き換えるセルは298（104ファイル・35銘柄。分割の調整201〈登録の全分割と一致146・一部の分割だけ調整済み40・登録の分割なし15〉・丸め63・改訂32・定義の違い2〈ASTS〉）。試算は本番の`REPLACED_FIELDS`をplの全部＋sharesに広げる2行で作り、STEP 0の表の298行とキーまで一致。TANUKI 82銘柄の理論株価・判定・funda・乖離率、HypeCore stage、保有9銘柄の変化0（差は日時の欄だけ）、rccはWARN-59が1件解消（SOUN）。2bのあとparserの四半期のEPS・株数は期末日が決まる全1,471期でLayer3の`val`と一致する（`shares_by_end`＝`val`＋split_historyの換算との差122期は設計どおり）。同じ株数を別の基準で持つ箇所はparserの中では残らず、外ではEPS ANALYZERの`diluted_shares_used`が`shares_by_end`と38期（1.8%）でずれる（FINDINGS）。method_changeは不要。決めてほしいこと(a)〜(h)あり（推奨: 298セルすべてLayer3の`val`・基準の意味を文書に・55セルに印・ASTSは欠け＋印・2aと2bを1回の公開）。**実装は許可されていない**
-**段2aの実装（2026-11-27、ブランチ`parser-layer3-stage2a`、origin に控え・kaihatsuへ未公開）:** `quarterly_bs.py`の`REPLACED_FIELDS`をCF・PL（EPS除く）・RPOに広げた（681セル・47銘柄）。HONのSBC 2セルは欠け＋`replace_marks`、印つき5セルは再表示（10-Q/A等）を確認して置き換え＋印。試算は理論株価・判定・funda・stage・保有とも変化0（STEP 0と同じ）。method_changeは登録しない。公開は②の後の日（次回の依頼文で）。2b（EPS・株数）は後
-**残りの STEP 0（2026-12-18、`docs/architecture/PARSER_LAYER3_REMAINING_STEP0.md`・`PARSER_LAYER3_REMAINING_annual_cells.csv`）:** 四半期は parser の独自の選び方が残らない。年次は全部 parser のまま（例外はキャペックスの `cf_lines` と FCF の式）。年次の Layer3 との違い1,372セル・96銘柄（定義の違い454・改訂718・丸め200）。全部を `val` で置き換えると理論株価18銘柄・判定2〈WDC・SNPS〉・保有11銘柄0、定義の違いだけなら10銘柄・判定0・保有0。改訂の置き換えは基準の混在（WDC +147%）が出るので、基準の決めが先。束ねた3件は CAKE のみ直っている。LAYER3-QUARTERLY-KNOWN-ERRORS-1 は置き換えの前に直す必要なし。段3〜7の案と決めてほしいこと(a)〜(d)あり。**実装は許可されていない**
-**発見:** FINDINGS 2026-11-04の3行（束ね: `docs/architecture/BUNDLING_2026-11-11.md`）。**登録だけで、実装は許可されていない**
+**注（2026-11-23）:** 本件の調べに出るKULR・SPIR・BBAI・ONDS・XOM・FCX・VZ等は[[UNIVERSE-REBALANCE-2026Q4-1]]で登録を抹消した（過去の試算・記録はそのまま）
+**着手条件:** 段3は決定済み（2026-12-18）。次の作業の順は`PROJECT_STATUS.md`
+**発見:** FINDINGS 2026-11-04の3行（束ね: `docs/architecture/BUNDLING_2026-11-11.md`）。束ねた3件: (1) 年次がSPACの合併の年に器の会社の値を採る（SOUN 2021年・VRT 2018・2019年） (2) ZSのD&A（2024・2025年） (3) 四半期が前年度末の列を当期にする（CAKE）
+**残りの段の決定・案:** `docs/architecture/PARSER_LAYER3_REMAINING_STEP0.md`（§6 段の案、§8 決定 2026-12-18）。各段の経緯・試算は`PARSER_LAYER3_STEP0.md`・`_STAGE0`〜`_STAGE2_STEP0.md`
 
-#### 内容
-- 束ねた行: (1) 年次がSPACの合併の年に器の会社の値を採る（SOUN 2021年 OCF −0.86M、正しくは−66.2M。VRT 2018・2019年） (2) ZSのD&A（2024・2025年）でparserとLayer3が別のタグを採る（14.6M対66.3M等） (3) 四半期が10-Qの貸借対照表の前年度末の列の値を当期にする（CAKEの短期借入金68.815M、理論株価 約−1.38ドル〈約3%〉）
-- 方針: parserの年次・四半期をcompanyfactsから独自に選ぶのをやめ、Layer3（cf_lines・bs_linesを正）から作る。**読み手（TANUKI・Stonks・EPS・TAIL・screening・rcc）は変えない**（出力の形はそのまま）
-- 計算方法の変更の手順（`CLAUDE_CODE_PROCEDURES.md`）で行う: scope・派生ファイル・読み合い・印。関連: [[FCF-DEFINITION-SINGLE-SOURCE-1]]（cf_linesの導入）・[[EXTERNAL-SOURCE-CHANGE-WATCH-1]]（bs_linesの試算でCAKEを発見）
-- **STEP 0（2026-11-11、`docs/architecture/PARSER_LAYER3_STEP0.md`）**: parserの値のうちLayer3と違うのは2,884セル（比べた約6.8万セルの4%）。parserの値をLayer3に置き換えた試算（S1）で理論株価が変わる24銘柄・判定3（ABBV・DDOG・HQY）・保有0。束ねた3件は直る（SOUNのSPACは`first_val`でなく最新の`val`でないと直らない）。Layer3側の定義にも誤りがある（total_liabilities・D&A・capex）ので、Layer3の定義を先に直す段0を置き、四半期BS→四半期CF・PL→年次PL→年次CF→年次BS→parser廃止の段に分ける案。先に決めること: 置き換えの値は`val`か`first_val`か・Layer3の保持期間（年次8年）を10年に延ばすか・parserに無い項目を足すか
-- **決定（2026-11-11、チャット側）**: (a) 置き換えはLayer3の`val`（最新の申告）。`first_val`は[[POINT-IN-TIME-HISTORY-INTEGRITY-1]]の側。各段の公開の前に、理論株価が5%を超えて動く銘柄・判定が変わる銘柄・保有銘柄は、理由を原本の申告で確かめて一覧にする（SOFI +33%・TSLA +25%・CAKE +29%・ABBV・DDOG・HQYは必須）。(b) Layer3の保持は読み手が要る一番長い期間（`get_roe_avg`の10年）から決め、年数を手で書かない。(c) 0で埋めない（申告に無い値は無いまま）。S2でSOUNがWATCH→SELLになった原因は0埋め（S2から0の追加だけを除いた試算で保有は全て±0.0%）
-- **段0（2026-11-11、ID `PARSER-LAYER3-SINGLE-SOURCE-1-0`、`docs/architecture/PARSER_LAYER3_STAGE0.md`）**: `total_liabilities`の候補から`LiabilitiesAndStockholdersEquity`を削除し恒等式（資産−純資産−非支配持分−一時的持分）で埋める（KO 104.8B→70.5B）、D&Aの部分概念（Depreciation・AmortizationOfIntangibleAssets）は両方ある期は足す、保持期間を`common/sec_data/retention.py`で導く（四半期7年・年次11年）。全銘柄の試算: 理論株価0・判定0・保有0・HypeCore stage 0、`fcf_estimation.da`が9銘柄、TTMのD&Aが19銘柄。段1以降の候補（`LongTermDebt`の二重計上・rpoの前受金・COHRの1,000倍）は`PARSER_LAYER3_STAGE0_tags.csv` **公開済み（2026-11-11 手動: TANUKI `42960814475`→HypeCore `42962427012`→TANUKI `42962625921`）**: 1回目の印はscopeの9銘柄だけ・3回目は0件、理論株価・判定は試算のとおり変化0。確認は`CLAUDE_CODE_START.md`手順31
-- **段1（2026-11-11、ID `PARSER-LAYER3-SINGLE-SOURCE-1-1`、`docs/architecture/PARSER_LAYER3_STAGE1.md`、実装・手元の試算まで・未公開。実装のcommitは2026-11-11にrevert済み〈6a9786cebd・a02135a4f6〉、公開は四半期BSの置き換え込みのブランチ`parser-layer3-stage1`〈`6ae6ca8534`、2026-11-13〉を入れる＝STAGE1.md §4）**: `common/sec_data/val_guard.py`＝valの守り(i)単位の誤り(|k|≥3)は`first_val`・(iii)は印だけ`val_suspect`、cf_linesの(ii)は消えた行の額が他の行に無いときだけ内訳の揃った申告（13期・APP/IONQ/ONDS。DELL・ONDS 2021は付け替えで除外）、`bs_lines.prefer_face_debt`＝借入金は完全な貸借対照表の行を正（short_term_debtは行が大きいときだけ）、`DebtCurrent`を候補の先頭、非支配持分込みの純資産は`minority_interest`を引く（無い期は値を残して印）。印はTANUKIの`latest.json`の`val_guard_marks`・report.txt・stock.htmlに届く（MOで確認）。試算: 理論株価10銘柄（5%超はCAKE +29.1%の1銘柄、原本でLayer3が正）・判定0・保有APP −0.1%のほか0・HypeCore stage 0・STONKS 0・調整後EPS 0。**公開は手順31の後。pushで2026-11-15のSEC_Data_Updateが段1の定義でttm/を作り直す（APP・IONQ・ONDS・HWMの4ファイル）**。bs_linesの記録の15%が借入金の行を欠く点・タグの合計規則の限界はFINDINGS
-- **段1の前の守り＋段1のSTEP 0（2026-11-11、実装・公開なし、`docs/architecture/PARSER_LAYER3_STAGE1_STEP0.md`）**: valの守りは(i)単位の誤り（10の累乗。3件すべて真）と(ii)cf_linesの内訳の行が減った申告を避ける（16期・4銘柄。APP 2021・2022は確認済み、ほか14期は原本確認）を採る案、(iii)隣の期から外れる規則は15件中真の誤り1件（MO）で値の置き換えはHypeCoreの過去の月を動かすため印だけ。段1（四半期BSをLayer3のvalで置き換え）は527セル・50銘柄、理論株価は5%超がCAKE +29.1%（parserが前年度末の非流動561.3Mを残し転換社債の流動分563.7Mと二重に数えていた、Layer3が正）1銘柄、KO −3.2%・HWM −1.1%・ADSK −0.6%、判定・保有9銘柄・HypeCore stage・STONKS・調整後EPSは変化0。公開の前に`short_term_debt`の定義（ADSK・HWMは両側とも1行落とす）を直す。候補タグの案: `LongTermDebt`は申告の行を正に（ADBE 2022は二重でない）、非支配持分込みの純資産は`minority_interest`を引く、rpoの前受金はrpoの段で試算
-- **段2 済（2026-12-07、手順56 合格）**: 段2a＋2b（公開 2026-12-01）の後の日曜取り込み〈12-06 SEC_Data_Update `47692037703`→HypeCore `47692637285`→TANUKI〉で、①`quarterly_bs.py` の置き換えたセルが0（既存の期の戻り0）②新しい四半期ファイル10本〈CRM・GTLB・HQY・MRVL・RBRK・S・WMT・ZS ほか〉に `replace_marks` 0・不一致0 ③TANUKI 82銘柄の理論株価の変化は `earnings_pending` が none に戻った7銘柄〈CRM・GTLB・HQY・MRVL・RBRK・S・WMT〉だけ・timing の変化は価格、HypeCore stage は2026-11の月の行が価格で動いた4銘柄〈AAPL・ELF・KO・NET〉で `rev_yoy` は不変、置き換えが原因の変化0 ④rcc NG 0（WARN 175）・出力の一覧 NG 0。段3（年次）以降が残るので閉じない
+#### 済んだ段
+- **STEP 0・決定（2026-11-11）**: 置き換えはLayer3の`val`（最新の申告）。保持期間は読み手が要る期間から導く。0で埋めない。各段の公開の前に、理論株価が5%を超えて動く銘柄・判定が変わる銘柄・保有銘柄は理由を原本で確かめて一覧にする（`PARSER_LAYER3_STEP0.md`）
+- **段0（2026-11-11 公開、ID `PARSER-LAYER3-SINGLE-SOURCE-1-0`、`PARSER_LAYER3_STAGE0.md`）**: Layer3の定義の修正（負債合計の候補・D&Aの部分概念・保持期間を`retention.py`で導く）。出力の変化0
+- **段1（2026-11-16 公開、ID `-1-1`、`PARSER_LAYER3_STAGE1.md`・`_STAGE1_STEP0.md`）**: 四半期の貸借対照表をLayer3の`val`に（`quarterly_bs.py`・`val_guard.py`・`bs_lines.prefer_face_debt`）。CAKEが直る。確認合格（2026-11-23）
+- **段2（2a＋2b、2026-12-01 公開、`PARSER_LAYER3_STAGE2_STEP0.md`）**: 四半期の CF・PL・株数・RPOの979セル。理論株価・判定の変化0。確認合格（手順56、2026-12-07）
+
+#### 残りの段
+- **STEP 0（2026-12-18、`PARSER_LAYER3_REMAINING_STEP0.md`・`_annual_cells.csv`）**: 四半期はparserの独自の選び方が残らない。年次は全部parserのまま（例外は年次キャペックスの`cf_lines`とFCFの式）。Layer3との違い1,372セル・96銘柄（定義の違い454・改訂718・丸め200）。全部を`val`にすると理論株価18銘柄・判定2〈WDC・SNPS〉・保有0、定義の違いだけなら10銘柄・判定0・保有0。改訂の置き換えは基準の混在（WDC +147%）が出る
+- **段3（ブランチ`parser-layer3-stage3`）**: 年次の定義の違い454セルをLayer3の`val`に。先に原本でD&A・キャペックスの正しい側を確かめる。ZSのD&Aが直る
+- **段4・5**: 改訂の基準を決めて年次のPL・株数・CFを置き換え（`basis_mix.py`を年次に広げる。新しい規則は作らない）。SOUN・VRTのSPACの年が直る
+- **段6**: 年次のBSと古い年: Layer3の保持期間（`retention.py`）を読み手が要る年数まで伸ばし、それより古い年は捨てる（parserは残さない）。数字は段6のSTEP 0で確かめる。年次のRPOの行き先もここ
+- **段7**: parserの廃止（`fixed_registry.json`・`fact_overrides.json`・`dimension_aggregate_registry.json`・期の割り当ての衝突の検知・`insurance_reserves`・`restricted_cash`・`free_cash_flow`・`*_provenance`の移し先）。読み手は変えない
+- 別件: `WARN-INV-6b`のSECの16件の仕分け（`docs/architecture/INV6B_UNREAD_KEYS_2026-11-28.md`）。LAYER3-QUARTERLY-KNOWN-ERRORS-1は置き換えの前に直す必要なし（REMAINING_STEP0 §5）
+
+#### 決まり
+- 置き換えはLayer3の`val`。0で埋めない。parserにない項目は足さない。読み手は変えない
+- 保持期間は読み手が要る一番長い期間から導く（手で年数を書かない）。古い年はparserに残さず捨てる
+- 基準の混在を作らない（改訂は同じ申告の系列で揃える）。新しい規則は作らず既存の仕組みを広げる
+- 計算方法の変更の手順（`CLAUDE_CODE_PROCEDURES.md`）で行う: scope・派生ファイル・読み合い・印。各段で前後比較（tools/sim）をとり、scopeの外の変化0を確かめる
 
 #### 投資判断への影響
-あり（小さい）。CAKEの理論株価が約3%小さい。SOUN（保有）はFCFの履歴の表示だけで理論株価は不変。ZSは未試算
+あり（小さい）。段3は10銘柄の理論株価が動く（MSCI +12.2%・GEV −4.2%ほか）。判定0・保有0（試算）
 
 #### 規模の見込み
-大（parserの年次・四半期の作り方を変える。全銘柄の試算が要る）
+大（段3〜7）
 
 ---
 
