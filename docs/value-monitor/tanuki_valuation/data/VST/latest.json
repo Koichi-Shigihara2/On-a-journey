@@ -62,7 +62,7 @@
     }
   },
   "upside_percent": -68.2,
-  "calculation_date": "2026-12-18T23:14:05+09:00",
+  "calculation_date": "2026-12-19T01:08:51+09:00",
   "formula": "Koichi式 v8.2.0（動的WACC + two_stage DCF + FCFベース自動判定 + 成長オプション）",
   "dcf_type": "two_stage",
   "growth": {
@@ -215,7 +215,7 @@
     "capex": 3155000000.0,
     "sbc": 127000000.0,
     "ocf": 5762000000.0,
-    "da": 2103000000,
+    "da": 3063000000.0,
     "note": "OCF$5.76B - CapEx$3.15B（TTM 2026-09-30。5yr/2yr平均・外れ値除外後の採用値は$2.13B）"
   },
   "software_system_provisional": {
@@ -430,6 +430,7 @@
     "qx": false,
     "qy": false
   },
+  "method_change": "LAYER3-DA-PARTIAL-CONCEPT-MRVL-1",
   "method_change_applied": [
     "FCF-DEFINITION-SINGLE-SOURCE-1",
     "FCF-DEFINITION-SINGLE-SOURCE-1-2",
@@ -464,7 +465,8 @@
     "INSTANCE-GAP-ANY-AGE-1",
     "GROWTH-PREMIUM-REVERSE-DCF-UNIFY-1",
     "PHASE2-CAP-NOT-APPLIED-1",
-    "PARSER-LAYER3-SINGLE-SOURCE-1-3"
+    "PARSER-LAYER3-SINGLE-SOURCE-1-3",
+    "LAYER3-DA-PARTIAL-CONCEPT-MRVL-1"
   ],
   "iv_move": null,
   "fcf_history": [
@@ -583,7 +585,7 @@
   "segment_ttm_applied": false,
   "phase1_growth_original": 0.0785,
   "phase1_growth_auto_adjusted": false,
-  "recommended_g": 0.10403187758441058,
+  "recommended_g": 0.11576758472666082,
   "fcf_margin_bear_mult_applied": true,
   "fcf_margin_note": "FCFマージン悪化(15.8%→7.4%) BEAR補正係数=0.468",
   "guidance_gap": {
@@ -631,7 +633,7 @@
   "handset_growth_age": {
     "status": "fresh",
     "updated": "2026-07-02",
-    "age_days": 169,
+    "age_days": 170,
     "label": null
   },
   "growth_sanity": {
@@ -643,11 +645,11 @@
     "damodaran_year": 2025,
     "rev_cagr_3yr": 0.08917866741227787,
     "rev_cagr_5yr": 0.09162368630867457,
-    "g_fundamental": 0.03308140790326063,
-    "recommended_g_median": 0.10403187758441058,
-    "recommended_g": 0.10403187758441058,
+    "g_fundamental": -0.00855106888361045,
+    "recommended_g_median": 0.11576758472666082,
+    "recommended_g": 0.11576758472666082,
     "growth_blend_s": 0.0,
-    "rec_evidence_weight": 4.661628158065213,
+    "rec_evidence_weight": 4.0,
     "rev_cagr_2yr": null,
     "ttm_rev_yoy": 0.1976033971264033,
     "growth_model": "median",
@@ -655,8 +657,7 @@
     "hype_phase_used": 4,
     "signals": [
       "業界平均Power(9.1%)の0.9倍以内 ✅",
-      "過去実績(3yr:8.9% / 5yr:9.2%)と整合 ✅",
-      "RR×ROIC(3.3%)：再投資より還元重視型、または期待値先行 ℹ️"
+      "過去実績(3yr:8.9% / 5yr:9.2%)と整合 ✅"
     ],
     "warnings": [],
     "fcf_margin_bear_multiplier": 0.4684,

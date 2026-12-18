@@ -62,7 +62,7 @@
     }
   },
   "upside_percent": 73.9,
-  "calculation_date": "2026-12-18T23:12:39+09:00",
+  "calculation_date": "2026-12-19T01:07:14+09:00",
   "formula": "Koichi式 v8.2.0（動的WACC + tapering DCF + FCFベース自動判定 + 成長オプション）",
   "dcf_type": "tapering",
   "growth": {
@@ -224,7 +224,7 @@
       "total_transient_amount": 316000,
       "ai_assessment": {
         "assessment": "transient",
-        "reasoning": "マクロ変動による一時的影響と明記されており、事業運営上の構造的問題ではなく一過性の財務費用と判断される。"
+        "reasoning": "マクロ変動による一時的影響と明記されており、事業運営上の構造的問題や収益力悪化を示す内容ではない。"
       }
     },
     "action": "flagged",
@@ -240,7 +240,7 @@
     "capex": 11382000.0,
     "sbc": 80684000.0,
     "ocf": -117872000.0,
-    "da": 21002000,
+    "da": 44435000.0,
     "note": "OCF$-0.12B - CapEx$0.01B（TTM 2026-09-30。5yr/2yr平均・外れ値除外後の採用値は$0.01B）"
   },
   "software_system_provisional": {
@@ -458,6 +458,7 @@
     "qx": true,
     "qy": false
   },
+  "method_change": "LAYER3-DA-PARTIAL-CONCEPT-MRVL-1",
   "method_change_applied": [
     "FCF-DEFINITION-SINGLE-SOURCE-1",
     "FCF-DEFINITION-SINGLE-SOURCE-1-2",
@@ -492,7 +493,8 @@
     "INSTANCE-GAP-ANY-AGE-1",
     "GROWTH-PREMIUM-REVERSE-DCF-UNIFY-1",
     "PHASE2-CAP-NOT-APPLIED-1",
-    "PARSER-LAYER3-SINGLE-SOURCE-1-3"
+    "PARSER-LAYER3-SINGLE-SOURCE-1-3",
+    "LAYER3-DA-PARTIAL-CONCEPT-MRVL-1"
   ],
   "iv_move": null,
   "fcf_history": [
