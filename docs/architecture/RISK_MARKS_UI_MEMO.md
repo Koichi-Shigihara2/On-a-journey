@@ -52,3 +52,20 @@
 8. `marks[].evidence` の並び（rule_version 3 で変更）— 弱点・疑義・枠そのものを述べた文を、語が出てくるだけの文より先にした（`evidence[0]` が一覧・カードの1行にそのまま使える）。ほかの形は変えていない
 
 画面の約束（案B の AI の弱気の筋書きが入った後も同じ）: ①原文を出す ②「参考（規則で拾った）」と明示 ③判定・理論株価の隣に置くだけで混ぜない。置き場は TAIL の銘柄の詳細（保有）と STONKS（27）。
+
+## 弱気の筋書き（案B。AI〔Grok〕の参考表示。2026-12-18、保有11銘柄）
+置き場: `docs/common/ai_reference/bear_story/{T}.json`（保有銘柄だけ。無い銘柄は表示しない）。**AI が書いた文なので、判定・理論株価・funda・stage・RICE には混ぜない**（判定のコードは読まない。テストで固定）。置き場は TAIL の銘柄の詳細（保有）。
+
+読むキーと順番:
+1. `label` — 画面に必ず添える文言（「AI の要約・参考（判定・理論株価には入っていません）」）。`generated_at`・`docs`（どの書類を読んだか。`risk_factors`＝見出しの書類、`liquidity`＝流動性の文の書類）・`basis.period`（「2026Q3 の 10-Q 時点」の表示に使う）
+2. `points[]` — 弱気の点（最大4。重い順）。1件は:
+   - `title`・`why`（日本語。**2文まで**。`why` の中に `R5`・`E1` のような ID が出ることがある＝下の `evidence[].id` の札と対応する。札を表示するなら残し、出さないなら `\b[RNKPEL]\d+\b` を外す）・`weight`（`大`／`中`／`小`）
+   - `speculative` — true は推測の語（「示唆」「可能性」「おそれ」など）を含む点。**薄く出す**（例: 文字色を弱く、「推測を含む」の小さな札）。27%強の点が true（11銘柄 32点中 11点）
+   - `evidence[]` — 根拠の**原文**。`id`・`kind`（`risk_factor_heading`／`new_risk_factor_heading`／`risk_mark`／`proxy_mark`／`event`／`liquidity`）・`text`（原文。英語のまま）・`source`（書類と期、または 8-K の日付）。**AI の `why` より原文を主役にして、折りたたみで出す**
+   - `mitigating[]` — 和らげる材料（`point` と、その `evidence[]`）。**空のことが多い**（32点中4点だけ）。空のときは `no_mitigation_reason`（探した範囲の1文）を小さく出してよい
+3. `dropped[]` — 検査で捨てた点（`title`・`reason`）。画面には出さない（デバッグ・System Health 用）。`insufficient`＝true なら材料が足りず点が無い（`reason`）
+4. 「事実」と「推測」を混ぜない: `evidence` の `text` は事実（会社の書類の文）、`why` は AI の整理。見た目で分ける
+5. 出さないもの: `usage`・`material_sha`・`dropped_mitigating`・`prompt_version`・`model`
+
+画面の約束: ①「AI の要約・参考」と明示 ②各点に原文の根拠を折りたたみで ③判定・理論株価の隣に置くだけで混ぜない ④`risk_marks` の印・見出しの変化・流動性の文（規則で拾った事実）と並べるときは、事実の区画を先に、AI の区画を後に。
+更新の時機: 保存の最新の 10-K・10-Q が変わったとき（TAIL RSS Monitor、平日 17:00 JST）だけ。`generated_at` が古くても書類が変わっていなければ正しい。
