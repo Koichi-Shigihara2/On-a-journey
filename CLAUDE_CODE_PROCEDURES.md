@@ -1137,10 +1137,14 @@ git pull --rebase origin kaihatsu
 git push origin kaihatsu
 ```
 
+**TANUKI TAIL に足したら必ず T2・T4 まで（2026-12-18）**: 2026-12-11 に ONDS・AVGO を、thesis とレビューのキューだけで足し、提案（T2）・layer2（T4）を作らなかった
+（KPI が1つも取れないまま四半期レビューが作られる。rcc の WARN-38「KPIの準備なし」が出る）。足すときは T1〜T4 を1つの作業にし、T2 の Grok の呼び出し（1銘柄1回、
+入力約6千トークン・出力3千トークン以下で約 $0.015）は先に回数と費用を報告して承認を取る。`thesis.type` が satellite でも T2 は動く（2026-08-19 に core 限定を外した）。
+
 **Step T6以降**: 次回RSS検知時（EDGAR 10-Q/10-K 提出）から四半期レビューが自動生成される。
 
 **注意事項:**
-- Step T2 は thesis.type="core" の銘柄のみ対象（satellite銘柄はスキップ）
+- Step T2 は core・satellite のどちらも対象（2026-08-19 に core 限定を撤廃。以前の「satellite はスキップ」は古い）
 - Step T5 が失敗した場合（EX-99.1未発見等）でも Step T6 に進んでよい
   → レビュー生成時に layer3 未取得KPIは「— 未取得」と表示される
 - CIK が cik_lookup.csv にない場合、Step T2/T4/T5 前に追加すること:

@@ -2110,6 +2110,7 @@ def _check_kpi_fetch_failures() -> tuple[list[str], list[str]]:
         (ng_list, warn_list)
     """
     from src.tail.edgar_rss_monitor import get_monitored_tickers
+    from src.tail.kpi_proposer import KPI_PROPOSALS_DIR
     from src.tail.quarterly_review_generator import KPI_DIR
 
     ng: list[str] = []
@@ -2124,6 +2125,11 @@ def _check_kpi_fetch_failures() -> tuple[list[str], list[str]]:
     for ticker in get_monitored_tickers():
         layer2_path = os.path.join(KPI_DIR, f"{ticker}_layer2.json")
         if not os.path.exists(layer2_path):
+            # KPIの準備（Grokの提案 `{T}_proposal.json`・layer2）が無い監視銘柄は黙って飛ばさない（2026-12-18、AVGO・ONDS が
+            # 2026-12-11 に thesis とレビューのキューだけで足され、提案・layer2 が一度も作られなかった）。作るのは TAIL 銘柄追加手順の T2・T4
+            miss = [name for name, path in (("提案", os.path.join(KPI_PROPOSALS_DIR, f"{ticker}_proposal.json")), ("layer2", layer2_path))
+                    if not os.path.exists(path)]
+            warn.append(f"  [WARN-38 KPIの準備なし] {ticker}: {'・'.join(miss)} が無い（TAIL 銘柄追加手順 T2〈Grok の提案〉・T4〈layer2〉）")
             continue
         try:
             with open(layer2_path, encoding="utf-8") as f:
