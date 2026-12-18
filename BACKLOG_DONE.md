@@ -4,6 +4,28 @@
 
 ## 2026-12-18（完了）
 
+### [TANUKI-PIPELINE-HANG-1] TANUKI VALUATION の Pipeline の段が47分止まり、終わらないまま failure になった（12-10 03:34 UTC） （2026-12-18 完了）
+**型・処置:** 型B（原因不明の止まり）・不具合（登録だけ。実装は許可されていない）
+**優先度:** 低
+**分類:** TANUKI VALUATION / `.github/workflows/TANUKI_VALUATION_Update.yml`
+**登録日:** 2026-12-11
+**発見:** 2026-12-10 DUPLICATE-RULES-ZERO-EPIC-1-5 の手順61（HypeCore の後の連鎖の起動）
+
+#### 内容
+- run 48465437293（03:34:46 UTC 起動）の「Run TANUKI VALUATION Pipeline」の段が 03:36:34 に始まり、終了の記録（conclusion・completedAt）が無いまま 04:23:50 にジョブが failure（約47分）。後ろの段（Consistency Check Gate 等）は未実行
+- 次の起動 run 48466378815（03:42 起動。concurrency `tanuki-valuation` で待ち、前の run の終了直後の 04:25:50 に Pipeline の段を始め）は同じ段が約11分で success。同じ変更・同じデータで再現しなかった
+- ワークフローに `timeout-minutes` が無く、止まっても既定の上限（360分）まで待つ。今回は47分でジョブが落ちたため、ランナー側の事情（GitHub の障害・ランナーの消失）の可能性があり、原因は未調査
+- 調べること: 失敗 run の生ログ（取得できれば）、同時刻の GitHub Status、Pipeline の段の通常の所要時間（過去の run の startedAt〜completedAt）、外部 API（yfinance 等）の待ちの有無
+- 直し方の案（着手時に決める）: Pipeline の段に `timeout-minutes`（通常の所要の3倍程度）を付け、止まったら早く落として再実行する／外部呼び出しの待ち時間の上限を確かめる
+- 再発しなければ放置でよい。2回目が出たら優先度を上げる
+
+#### 結果（2026-12-18）
+- 過去30回の起動（実行された29回）の Pipeline の段: 成功28回、所要 9.8〜15.9分（中央値12.7・90%点14.1）。1回は手動の起動が取り消されて段が走らず。止まった記録は12-10の1回きり
+- Pipeline の段に `timeout-minutes: 40`（通常の約3倍）。止まれば40分で落ち、concurrency `tanuki-valuation`（変えない）の待ちの次の起動が新しい checkout から全部取り直す。段は途中の結果を持ち越さない
+- 外部の呼び出しの待ち時間: Pipeline が使う SEC・Grok は `common/external_api.py` 経由で、1回ごとの上限 120秒（3回まで再試行）。株価・属性は市場データ層の保存ファイルを読むだけで、yfinance は呼ばない（validator.py の requests は import だけで呼び出しなし）。足す上限はなし。止まった原因は追わない（再現しないため）
+
+---
+
 ### [EXPECTATIONS-INVESTING-EPIC-1] 市場が織り込んだ期待の逆算・コンセンサスとの差・弱気シナリオがない （2026-12-18 完了）
 **状態（2026-12-18）: 完了**。①（2026-12-15 公開）・②（2026-12-16）・③（弱気シナリオ）は案A（`risk_marks` の見出しの変化・流動性の文・evidence の並び、ブランチ bear-a-1）と案B（保有11銘柄の弱気の筋書き `docs/common/ai_reference/bear_story/`・System Health [V]・TAIL RSS Monitor の step、ブランチ bear-b-1）まで 2026-12-18 に実装・公開。Grok の使用量はワークフローごとに `common/ai_usage/` へ記録。**画面は UI共通化のチャットに渡す**（`RISK_MARKS_UI_MEMO.md`「リスク要因の見出しの変化と流動性の文」「弱気の筋書き」）。経緯・試算・費用は `EXPECTATIONS_INVESTING_STEP0.md` §9。
 **STEP 0・決定（2026-12-12）:** `docs/architecture/EXPECTATIONS_INVESTING_STEP0.md`（案A。①は WACC・10年・三段・3つの問い、`required_growth_rf`・「金利感応度チェック」は①で置き換え。実装は 12-14 の公開と TANUKI-FCF-BASE-SWING-1 の印の後）
