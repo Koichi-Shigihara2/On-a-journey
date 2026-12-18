@@ -2420,7 +2420,7 @@ Layer3の保持期間（[[LAYER3-RETENTION-PERIOD-1]]）・日足の履歴（[[M
 
 #### 残りの段
 - **STEP 0（2026-12-18、`PARSER_LAYER3_REMAINING_STEP0.md`・`_annual_cells.csv`）**: 四半期はparserの独自の選び方が残らない。年次は全部parserのまま（例外は年次キャペックスの`cf_lines`とFCFの式）。Layer3との違い1,372セル・96銘柄（定義の違い454・改訂718・丸め200）。全部を`val`にすると理論株価18銘柄・判定2〈WDC・SNPS〉・保有0、定義の違いだけなら10銘柄・判定0・保有0。改訂の置き換えは基準の混在（WDC +147%）が出る
-- **段3（ブランチ`parser-layer3-stage3`）**: 年次の定義の違い454セルをLayer3の`val`に。先に原本でD&A・キャペックスの正しい側を確かめる。ZSのD&Aが直る
+- **段3（実装済み 2026-12-18、ブランチ`parser-layer3-stage3`、ID `PARSER-LAYER3-SINGLE-SOURCE-1-3`、`docs/architecture/PARSER_LAYER3_STAGE3.md`、公開は報告を見てから）**: 年次の定義の違い454セルのうち346をLayer3の`val`に（`common/sec_data/annual_layer3.py`。凍結87・Layer3が0 11・粗利の整合で取消6・EPS株数4は置き換えず）。原本でD&A・キャペックスはLayer3が正（MRVLのD&AはLayer3も原本より約10%小さい→FINDINGS）。ZSのD&Aが直る。理論株価9銘柄（5%超はMSCI +12.2%のみ）・判定0・保有0・scope28銘柄
 - **段4・5**: 改訂の基準を決めて年次のPL・株数・CFを置き換え（`basis_mix.py`を年次に広げる。新しい規則は作らない）。SOUN・VRTのSPACの年が直る
 - **段6**: 年次のBSと古い年: Layer3の保持期間（`retention.py`）を読み手が要る年数まで伸ばし、それより古い年は捨てる（parserは残さない）。数字は段6のSTEP 0で確かめる。年次のRPOの行き先もここ
 - **段7**: parserの廃止（`fixed_registry.json`・`fact_overrides.json`・`dimension_aggregate_registry.json`・期の割り当ての衝突の検知・`insurance_reserves`・`restricted_cash`・`free_cash_flow`・`*_provenance`の移し先）。読み手は変えない
