@@ -58,6 +58,10 @@ jobs:
           pip install -r requirements.txt
 
       - name: Run TANUKI VALUATION Pipeline
+        # 通常 10〜16分（過去30回の実行、中央値12.7分・最大15.9分）の約3倍。12-10 に原因不明で47分止まった
+        # （[[TANUKI-PIPELINE-HANG-1]]）ので、止まったら40分で落として同時実行の待ち（concurrency）を空ける。
+        # 落ちた後は次の起動（連鎖・手動）が新しい checkout から全部取り直す（この段は途中の結果を持ち越さない）
+        timeout-minutes: 40
         working-directory: src/value/tanuki_valuation
         env:
           XAI_API_KEY: ${{ secrets.XAI_API_KEY }}

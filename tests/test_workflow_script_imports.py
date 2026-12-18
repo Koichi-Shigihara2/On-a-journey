@@ -186,3 +186,13 @@ def test_probe_detects_missing_root_path(tmp_path):
     assert r["root_on_path"] is False and r["missing"] == ["common.external_api"]
     r = _probe(str(after), str(tmp_path), ["common.external_api"])
     assert r["root_on_path"] is True and r["missing"] == []
+
+
+def test_tanuki_valuation_pipeline_step_has_a_timeout():
+    """TANUKI VALUATION の Pipeline の段は止まっても上限まで待たない（12-10 に原因不明で47分止まった。通常 10〜16分の約3倍）。
+    [[TANUKI-PIPELINE-HANG-1]]"""
+    import re
+    text = open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), ".github", "workflows", "TANUKI_VALUATION_Update.yml"), encoding="utf-8").read()
+    step = text.split("name: Run TANUKI VALUATION Pipeline", 1)[1].split("- name:", 1)[0]
+    m = re.search(r"^\s+timeout-minutes:\s*(\d+)", step, re.M)
+    assert m and 30 <= int(m.group(1)) <= 60
