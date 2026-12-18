@@ -2414,7 +2414,7 @@ Layer3の保持期間（[[LAYER3-RETENTION-PERIOD-1]]）・日足の履歴（[[M
 - 関係: [[DA-TAG-SELECTION-RULES-1]]（完了。規則1＝合計のタグが部分の1つに5%以内で一致し部分の和の90%未満なら和に替える、規則2・3）。MRVL は合計のタグ（348.6M）が部分の和より小さく、無形資産の償却を含まない別の行なので、規則1〜3のどれにも当たらない。「合計のタグ」と「無形資産の償却の行」を足すべき型で、規則を足すか銘柄別の指定かは着手のときに決める
 - 同じ形の銘柄がほかにないかは、着手のときに全銘柄で見る（原本の2行の和と Layer3 の年次 D&A を比べる）
 - **STEP 0（2026-12-18、`docs/architecture/LAYER3_DA_PARTIAL_STEP0.md`）**: 欠けの原因は MRVL の CF の1行目が `OtherDepreciationAndAmortization`（候補に無い）であること。規則1〜3の誤りではなく、規則4（Other＋償却）・規則5（合計のタグの食い違いは大きい方）が要る。全銘柄で年次56期・13銘柄（原本の確認: FICO・JOBY・HWM・ELF・SOUN・VST・MRVL は一致、ESTC は誤検出）。案A（規則を足す・推奨）・案B（CF の営業CFの区分の行を取る）。決めてほしい: 案A で進めるか・CEG の定義
-- **実装（2026-12-19、ブランチ `layer3-da-rule45`、公開は報告の後）**: 案A＋条件（規則5は入れ子のときだけ・合計どうしの逆向きは印・範囲はキャペックスにそろえる）。決定と前後比較は `LAYER3_DA_PARTIAL_STEP0.md` §6。理論株価は FICO +2.3%・CEG +0.7%、判定の変化0、scope 7銘柄（ID `LAYER3-DA-PARTIAL-CONCEPT-MRVL-1`）
+- **実装（2026-12-19、ブランチ `layer3-da-rule45`、公開は報告の後）**: 案A＋条件（規則5は入れ子のときだけ・合計どうしの逆向きは印・範囲はキャペックスにそろえる機械的な判定〈登録の一覧は持たない〉）。決定と前後比較は `LAYER3_DA_PARTIAL_STEP0.md` §6。理論株価は FICO +2.3%・CEG +0.7%、判定の変化0、scope 10銘柄（ID `LAYER3-DA-PARTIAL-CONCEPT-MRVL-1`）
 - **PARSER-LAYER3 の段4の前に片付ける**（[[PARSER-LAYER3-SINGLE-SOURCE-1]]）
 
 #### 投資判断への影響

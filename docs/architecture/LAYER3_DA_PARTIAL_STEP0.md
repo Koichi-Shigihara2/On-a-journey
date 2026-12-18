@@ -80,10 +80,10 @@ companyfacts のタグ（MRVL）:
 
 1. **規則5は、入れ子の関係があるときだけ**: 大きい方が合計の概念で、小さい方がその一部の概念のときだけ大きい方を採る（`DepreciationAndAmortization` ⊂ `DepreciationDepletionAndAmortization` ⊂ `DepreciationAmortizationAndAccretionNet`）。入れ子の向きが逆の食い違い（上位が小さい）は採らず、エントリに `total_tag_conflict` の印を付ける。5%以内の差は丸めとして入れ子の食い違いにしない（ALAB: 5.0 対 5.1）。
    理由: **「大きい方が正」とは限らない**。2026-10-10 の `share_unit_fix.py`（LAYER2-SHARES-UNIT-THOUSANDS-1）で、同じ期の食い違う2値のうち MSCI は小さい方が正しかった。大きさでなく、概念の入れ子で決める。
-2. **D&A の範囲はキャペックスの範囲にそろえる**: 増加分・核燃料の償却を含む行（`DepreciationAmortizationAndAccretionNet`）は、キャペックスがその資産を含む銘柄だけ採る（`DA_RANGE_WITH_ACCRETION` に理由つきで登録: CEG・VST・SOUN）。CEG は 10-K FY2025 で『Capital expenditures』に核燃料の取得が入る（支出の約29%）ことと、CF の行が『Depreciation, amortization, and accretion, including nuclear fuel and energy contract amortization』（2,601M）であることを確かめた。登録の無い銘柄は採らず `total_tag_conflict` を付ける。
+2. **D&A の範囲はキャペックスの範囲にそろえる**: 増加分・核燃料の償却を含む行（`DepreciationAmortizationAndAccretionNet`）は、キャペックスがその対象を含む期だけ採る。**登録の一覧は持たない**（2026-12-19 の改め。下の「範囲の機械的な判定」）。CEG は 10-K FY2025 で『Capital expenditures』に核燃料の取得が入る（支出の約29%）ことと、CF の行が『Depreciation, amortization, and accretion, including nuclear fuel and energy contract amortization』（2,601M）であることを確かめた。
 3. **規則4**: `OtherDepreciationAndAmortization`＋無形資産の償却（償却が Other より大きい期だけ。ESTC は対象外）。Other と同じ値の合計のタグ（MRVL FY22・FY23）は部分なので和に替える。和どうしは大きい方。
 
-実装: `common/sec_data/layer3_builder.py` の `_apply_da_scope_rules`（DA-TAG-SELECTION-RULES-1 の規則と同じ1か所。`_add_partial_sum_series` の後・優先順位のマージの前）。候補に `OtherDepreciationAndAmortization`・`DepreciationAmortizationAndAccretionNet` を足したが、単独では採らない（材料だけ。再タグの突き合わせの相手からも外した）。テスト: `tests/test_da_scope_rules.py`（MRVL 4期・FICO・JOBY・HWM・ELF・SOUN・VST が原本の CF の行と一致、ESTC・MSCI は変わらない）。
+実装: `common/sec_data/layer3_builder.py` の `_apply_da_scope_rules`（範囲の判定は `da_range_includes_accretion` の1か所）（DA-TAG-SELECTION-RULES-1 の規則と同じ1か所。`_add_partial_sum_series` の後・優先順位のマージの前）。候補に `OtherDepreciationAndAmortization`・`DepreciationAmortizationAndAccretionNet` を足したが、単独では採らない（材料だけ。再タグの突き合わせの相手からも外した）。テスト: `tests/test_da_scope_rules.py`（MRVL 4期・FICO・JOBY・HWM・ELF・SOUN・VST が原本の CF の行と一致、ESTC・MSCI は変わらない）。
 
 ### 全銘柄の前後比較（Layer3 の D&A、101銘柄）
 - 変わる期: **年次 47・四半期 110、11銘柄**（VST・MRVL・CEG・SOUN・AMD・JOBY・ELF・HWM・FICO・AAPL・APLD）。この11銘柄以外は1期も変わらない（ESTC・MSCI・ONDS・FLYW・ALAB を含む）。
@@ -95,3 +95,16 @@ companyfacts のタグ（MRVL）:
 - 理論株価が変わる銘柄: **FICO 886.16→906.92（+2.3%）、CEG −40.01→−40.30（+0.7%）**。ほかは変化 0。
 - **判定の変化 0。保有銘柄（ADBE・APP・AVGO・CELH・CRWV・NVDA・ONDS・PLTR・SOFI・SOUN・TSLA）は +0.0%**。
 - scope（`config/method_change.json`、ID `LAYER3-DA-PARTIAL-CONCEPT-MRVL-1`）: 7銘柄（`fcf_estimation.da` が変わる AMD ほか。判定・funda・乖離率・理論株価・stage が変わるのは CEG・FICO の2つ）。
+
+### 範囲の機械的な判定（2026-12-19。登録の CEG・VST・SOUN をやめた）
+- 判定（`layer3_builder.da_range_includes_accretion(ticker, end)`、銘柄・期ごと）: Layer3 のキャペックス（`cf_lines` の ppe＋software）が増加分の対象を含むか。対象（核燃料の取得）の行が投資CFの区分に**キャペックスと別にあり、その期に払い出しの値がある**ときだけ「含まない」（その分は D&A の増加分の行に入っていても、キャペックスに無い）。別の行が無ければ、取得はキャペックスの行に入っているので「含む」。`cf_lines` の記録が無い期（2021年より前）は、同じ銘柄のほかの期に別の行があれば「含まない」、無ければ「含む」。含む期は増加分を含む行を採り、含まない期は採らず `total_tag_conflict` を付ける。
+- **SOUN が登録に入っていた理由**: SOUN はこのタグ（`DepreciationAmortizationAndAccretionNet`）が CF の D&A の行そのもの（原本 2025: 34.130）で、増加分は無く、`DepreciationDepletionAndAmortization` は注記の一部（1.0）だったため。範囲でなく、タグの付け方の問題だった。機械的な判定では、対象の行が無いので「含む」になり、同じ結果になる。
+- 前の登録との並べ（全期）: **CEG・VST・SOUN は同じ**（対象の別の行が1本も無く、全期「含む」）。違いは、登録に無かった4銘柄に出た: CPRT（年次 FY2023〜26 が 159.5→159.7、189.8→190.3、215.8→217.8〈原本 10-K FY2025: 217,784 ＝『Depreciation and amortization, including debt cost』〉ほか）・WMT（D&A が無かった → FY2025 12,973・FY2026 14,203。10-K の ROI の表の D&A と一致）・LMT（四半期の欠けを補う。年次 1,687 は10-K と同じで不変）・FLYW（2020 の四半期3期）。いずれも増加分を含む行が CF の D&A の行そのもので、原本と合う（前の版は登録に無く採らなかった）。
+- **限界**: 「含む」は別の行が無いことからの判定で、キャペックスの行に対象が入っている積極的な証拠（表示名）ではない（CEG のキャペックスの行の表示名は『Capital expenditures』だけ）。現時点では 103銘柄のどれにも核燃料の別の行が無く、「含まない」の経路は試験（合成データ）でしか動いていない。核燃料を別に払う会社が出たとき、この判定で採らなくなる。
+- 機械的な判定は成り立った（別の行が無いこと、で足りた）ので、成り立たない場合の5回の試みの記録は要らない。
+
+### 機械的な判定での全銘柄の前後比較（101銘柄）
+- 変わる期（Layer3 の D&A）: **年次 65・四半期 172、15銘柄**（登録の版の11銘柄 ＋ CPRT・WMT・LMT・FLYW）。
+- 年次ファイルの置き換え: 49セル（前の37 ＋ CPRT 10・AAPL 2）。TTM は 11銘柄（前の7 ＋ CPRT・WMT・LMT・FLYW）。
+- 理論株価: **FICO +2.3%・CEG +0.7% の2銘柄だけ**（WMT・CPRT ほかは変化 0）。判定の変化 0、保有銘柄 +0.0%。
+- scope（ID `LAYER3-DA-PARTIAL-CONCEPT-MRVL-1`）: 10銘柄（判定・funda・乖離率・理論株価・stage が変わるのは CEG・FICO）。
