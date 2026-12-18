@@ -6,7 +6,7 @@
     "total_assets": 133343944,
     "stockholders_equity": -163837,
     "total_liabilities": 497198,
-    "cash_and_equivalents": 235295,
+    "cash_and_equivalents": 21626000,
     "current_assets": 333361,
     "current_liabilities": 249684,
     "restricted_cash": 460000
@@ -24,10 +24,10 @@
   },
   "cf": {
     "operating_cash_flow": -864358,
-    "capital_expenditure": 0,
+    "capital_expenditure": 636000,
     "depreciation_and_amortization": 5500000,
     "stock_based_compensation": 6322000,
-    "free_cash_flow": -864358
+    "free_cash_flow": -1500358
   },
   "shares": {
     "shares_diluted": 67255538,
@@ -54,10 +54,10 @@
       "fy_tag": 2021
     },
     "cash_and_equivalents": {
-      "accn": "0001213900-22-011342",
-      "filed": "2022-03-09",
+      "accn": "0001840856-24-000013",
+      "filed": "2024-03-01",
       "is_own_data": true,
-      "fy_tag": 2021
+      "source": "layer3_val"
     },
     "current_assets": {
       "accn": "0001213900-22-011342",
@@ -143,11 +143,10 @@
       "fy_tag": 2021
     },
     "capital_expenditure": {
-      "accn": "0001213900-22-011342",
-      "filed": "2022-03-09",
+      "accn": "0001840856-24-000013",
+      "filed": "2024-03-01",
       "is_own_data": true,
-      "source": "cf_lines",
-      "mark": "CF計算書にCapExの行なし"
+      "source": "layer3_val"
     },
     "depreciation_and_amortization": {
       "accn": "0001840856-23-000019",
@@ -175,5 +174,9 @@
       "is_own_data": false,
       "fy_tag": 2022
     }
+  },
+  "replace_marks": {
+    "cash_and_equivalents": "annual_layer3_definition",
+    "capital_expenditure": "annual_layer3_definition"
   }
 }

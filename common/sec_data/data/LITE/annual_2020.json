@@ -8,7 +8,7 @@
     "total_liabilities": 1543400000,
     "cash_and_equivalents": 298000000,
     "short_term_investments": 1255800000,
-    "long_term_debt": 1538600000,
+    "long_term_debt": 1120300000,
     "current_assets": 2050000000,
     "current_liabilities": 283000000,
     "goodwill": 368900000,
@@ -28,7 +28,7 @@
   "cf": {
     "operating_cash_flow": 524300000,
     "capital_expenditure": 86000000,
-    "depreciation_and_amortization": 113300000,
+    "depreciation_and_amortization": 191900000,
     "stock_based_compensation": 73200000,
     "buyback": 200000000,
     "free_cash_flow": 438300000
@@ -79,7 +79,7 @@
       "accn": "0001633978-20-000011",
       "filed": "2020-08-25",
       "is_own_data": true,
-      "fy_tag": 2020
+      "source": "layer3_val"
     },
     "current_assets": {
       "accn": "0001633978-20-000011",
@@ -176,10 +176,10 @@
       "fy_tag": 2020
     },
     "depreciation_and_amortization": {
-      "accn": "0001633978-20-000011",
-      "filed": "2020-08-25",
+      "accn": "0001628280-22-023617",
+      "filed": "2022-08-24",
       "is_own_data": true,
-      "fy_tag": 2020
+      "source": "layer3_val"
     },
     "stock_based_compensation": {
       "accn": "0001633978-20-000011",
@@ -223,5 +223,9 @@
     "gap_amount": 235200000,
     "gap_ratio": 1.0,
     "note": "S&M未取得かつSGA総額$235M（売上比14%）。企業がSGA内訳を非開示の可能性。投資強度が過小になる場合があります"
+  },
+  "replace_marks": {
+    "long_term_debt": "annual_layer3_definition",
+    "depreciation_and_amortization": "annual_layer3_definition"
   }
 }

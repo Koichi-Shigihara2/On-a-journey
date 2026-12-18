@@ -8,7 +8,7 @@
     "total_liabilities": 2500000,
     "cash_and_equivalents": 11750000,
     "long_term_debt": 0,
-    "short_term_debt": 0,
+    "short_term_debt": 2135000,
     "current_assets": 11755000,
     "current_liabilities": 2500000,
     "minority_interest": 0
@@ -71,8 +71,8 @@
     "short_term_debt": {
       "accn": "0001628280-22-023816",
       "filed": "2022-08-29",
-      "is_own_data": false,
-      "fy_tag": 2022
+      "is_own_data": true,
+      "source": "layer3_val"
     },
     "current_assets": {
       "accn": "0001628280-22-023816",
@@ -178,5 +178,8 @@
       "is_own_data": false,
       "fy_tag": 2022
     }
+  },
+  "replace_marks": {
+    "short_term_debt": "annual_layer3_definition"
   }
 }

@@ -5,8 +5,8 @@
   "bs": {
     "total_assets": 302370589,
     "stockholders_equity": 5000010,
-    "total_liabilities": 46837449,
-    "cash_and_equivalents": 1569739,
+    "total_liabilities": 6775000,
+    "cash_and_equivalents": 36120000,
     "short_term_investments": 0,
     "current_assets": 2340024,
     "current_liabilities": 1452449,
@@ -24,10 +24,10 @@
   },
   "cf": {
     "operating_cash_flow": -12007000,
-    "capital_expenditure": 10032000,
+    "capital_expenditure": 11163000,
     "depreciation_and_amortization": 1400000,
     "stock_based_compensation": 1224000,
-    "free_cash_flow": -22039000
+    "free_cash_flow": -23170000
   },
   "shares": {},
   "other": {},
@@ -49,16 +49,16 @@
       "fy_tag": 2020
     },
     "total_liabilities": {
-      "accn": "0001193125-21-182887",
-      "filed": "2021-06-04",
+      "accn": "0001193125-22-086738",
+      "filed": "2022-03-28",
       "is_own_data": true,
-      "fy_tag": 2020
+      "source": "layer3_val"
     },
     "cash_and_equivalents": {
-      "accn": "0001193125-21-182887",
-      "filed": "2021-06-04",
+      "accn": "0001193125-22-086738",
+      "filed": "2022-03-28",
       "is_own_data": true,
-      "fy_tag": 2020
+      "source": "layer3_val"
     },
     "short_term_investments": {
       "accn": "0001193125-22-086738",
@@ -146,8 +146,8 @@
     "capital_expenditure": {
       "accn": "0001193125-22-086738",
       "filed": "2022-03-28",
-      "is_own_data": false,
-      "fy_tag": 2021
+      "is_own_data": true,
+      "source": "layer3_val"
     },
     "depreciation_and_amortization": {
       "accn": "0001193125-22-086738",
@@ -161,5 +161,10 @@
       "is_own_data": false,
       "fy_tag": 2021
     }
+  },
+  "replace_marks": {
+    "cash_and_equivalents": "annual_layer3_definition",
+    "total_liabilities": "annual_layer3_definition",
+    "capital_expenditure": "annual_layer3_definition"
   }
 }

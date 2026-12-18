@@ -5,11 +5,11 @@
   "bs": {
     "total_assets": 38432000000,
     "stockholders_equity": 19036000000,
-    "total_liabilities": 19396000000,
+    "total_liabilities": 19363000000,
     "cash_and_equivalents": 488000000,
     "short_term_investments": 2121000000,
-    "long_term_debt": 9261000000,
-    "short_term_debt": 8000000,
+    "long_term_debt": 8244000000,
+    "short_term_debt": 1025000000,
     "current_assets": 11675000000,
     "current_liabilities": 7747000000,
     "goodwill": 14977000000,
@@ -60,12 +60,10 @@
       "fy_tag": 2023
     },
     "total_liabilities": {
-      "accn": null,
-      "filed": "",
-      "is_own_data": false,
-      "fy_tag": 2023,
-      "derived": true,
-      "source_is_own_data": true
+      "accn": "0001551182-26-000007",
+      "filed": "2026-02-26",
+      "is_own_data": true,
+      "source": "layer3_val"
     },
     "cash_and_equivalents": {
       "accn": "0001551182-24-000006",
@@ -80,16 +78,16 @@
       "fy_tag": 2023
     },
     "long_term_debt": {
-      "accn": "0001551182-24-000006",
-      "filed": "2024-02-29",
+      "accn": "0001551182-25-000006",
+      "filed": "2025-02-27",
       "is_own_data": true,
-      "fy_tag": 2023
+      "source": "layer3_val"
     },
     "short_term_debt": {
-      "accn": "0001551182-24-000006",
-      "filed": "2024-02-29",
+      "accn": "0001551182-25-000006",
+      "filed": "2025-02-27",
       "is_own_data": true,
-      "fy_tag": 2023
+      "source": "layer3_val"
     },
     "current_assets": {
       "accn": "0001551182-24-000006",
@@ -243,5 +241,10 @@
     "gap_amount": 3795000000,
     "gap_ratio": 1.0,
     "note": "S&M未取得かつSGA総額$3795M（売上比16%）。企業がSGA内訳を非開示の可能性。投資強度が過小になる場合があります"
+  },
+  "replace_marks": {
+    "long_term_debt": "annual_layer3_definition",
+    "short_term_debt": "annual_layer3_definition",
+    "total_liabilities": "annual_layer3_definition"
   }
 }

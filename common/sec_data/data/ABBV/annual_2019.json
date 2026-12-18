@@ -8,7 +8,7 @@
     "total_liabilities": 97287000000,
     "cash_and_equivalents": 39924000000,
     "short_term_investments": 0,
-    "long_term_debt": 62975000000,
+    "long_term_debt": 67233000000,
     "short_term_debt": 0,
     "current_assets": 49519000000,
     "current_liabilities": 15585000000,
@@ -31,7 +31,7 @@
   "cf": {
     "operating_cash_flow": 13324000000,
     "capital_expenditure": 552000000,
-    "depreciation_and_amortization": 464000000,
+    "depreciation_and_amortization": 2017000000,
     "stock_based_compensation": 430000000,
     "buyback": 629000000,
     "free_cash_flow": 12772000000
@@ -83,7 +83,7 @@
       "accn": "0001551152-20-000007",
       "filed": "2020-02-21",
       "is_own_data": true,
-      "fy_tag": 2019
+      "source": "layer3_val"
     },
     "short_term_debt": {
       "accn": "0001551152-20-000007",
@@ -199,10 +199,10 @@
       "fy_tag": 2019
     },
     "depreciation_and_amortization": {
-      "accn": "0001551152-20-000007",
-      "filed": "2020-02-21",
+      "accn": "0001551152-22-000007",
+      "filed": "2022-02-18",
       "is_own_data": true,
-      "fy_tag": 2019
+      "source": "layer3_val"
     },
     "stock_based_compensation": {
       "accn": "0001551152-20-000007",
@@ -230,5 +230,9 @@
       "is_own_data": true,
       "fy_tag": 2019
     }
+  },
+  "replace_marks": {
+    "long_term_debt": "annual_layer3_definition",
+    "depreciation_and_amortization": "annual_layer3_definition"
   }
 }

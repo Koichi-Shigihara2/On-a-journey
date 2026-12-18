@@ -5,10 +5,10 @@
   "bs": {
     "total_assets": 284668000000,
     "stockholders_equity": 99617000000,
-    "total_liabilities": 185051000000,
+    "total_liabilities": 178781000000,
     "cash_and_equivalents": 10727000000,
     "long_term_debt": 34624000000,
-    "short_term_debt": 6596000000,
+    "short_term_debt": 10138000000,
     "current_assets": 84874000000,
     "current_liabilities": 107469000000,
     "goodwill": 28735000000,
@@ -57,12 +57,10 @@
       "fy_tag": 2026
     },
     "total_liabilities": {
-      "accn": null,
-      "filed": "",
-      "is_own_data": false,
-      "fy_tag": 2026,
-      "derived": true,
-      "source_is_own_data": true
+      "accn": "0000104169-26-000174",
+      "filed": "2026-11-30",
+      "is_own_data": true,
+      "source": "layer3_val"
     },
     "cash_and_equivalents": {
       "accn": "0000104169-26-000055",
@@ -77,10 +75,10 @@
       "fy_tag": 2026
     },
     "short_term_debt": {
-      "accn": "0000104169-26-000055",
-      "filed": "2026-03-13",
+      "accn": "0000104169-26-000174",
+      "filed": "2026-11-30",
       "is_own_data": true,
-      "fy_tag": 2026
+      "source": "layer3_val"
     },
     "current_assets": {
       "accn": "0000104169-26-000055",
@@ -209,5 +207,9 @@
       "is_own_data": true,
       "fy_tag": 2026
     }
+  },
+  "replace_marks": {
+    "short_term_debt": "annual_layer3_definition",
+    "total_liabilities": "annual_layer3_definition"
   }
 }

@@ -8,7 +8,7 @@
     "total_liabilities": 183669000,
     "cash_and_equivalents": 31640000,
     "long_term_debt": 24367000,
-    "short_term_debt": 3788000,
+    "short_term_debt": 18788000,
     "current_assets": 63072000,
     "current_liabilities": 59868000,
     "goodwill": 18075000,
@@ -74,8 +74,8 @@
     "short_term_debt": {
       "accn": "0001866581-22-000020",
       "filed": "2022-03-11",
-      "is_own_data": false,
-      "fy_tag": 2021
+      "is_own_data": true,
+      "source": "layer3_val"
     },
     "current_assets": {
       "accn": "0001866581-22-000020",
@@ -184,5 +184,8 @@
       "is_own_data": false,
       "fy_tag": 2021
     }
+  },
+  "replace_marks": {
+    "short_term_debt": "annual_layer3_definition"
   }
 }

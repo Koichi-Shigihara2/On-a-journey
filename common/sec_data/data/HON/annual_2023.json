@@ -5,7 +5,7 @@
   "bs": {
     "total_assets": 61525000000,
     "stockholders_equity": 15856000000,
-    "total_liabilities": 45669000000,
+    "total_liabilities": 45091000000,
     "cash_and_equivalents": 7925000000,
     "short_term_investments": 170000000,
     "long_term_debt": 18358000000,
@@ -31,7 +31,7 @@
   "cf": {
     "operating_cash_flow": 5340000000,
     "capital_expenditure": 1039000000,
-    "depreciation_and_amortization": 659000000,
+    "depreciation_and_amortization": 1004000000,
     "stock_based_compensation": 202000000,
     "buyback": 3715000000,
     "free_cash_flow": 4301000000
@@ -62,12 +62,10 @@
       "fy_tag": 2023
     },
     "total_liabilities": {
-      "accn": null,
-      "filed": "",
-      "is_own_data": false,
-      "fy_tag": 2023,
-      "derived": true,
-      "source_is_own_data": true
+      "accn": "0000773840-25-000010",
+      "filed": "2025-02-14",
+      "is_own_data": true,
+      "source": "layer3_val"
     },
     "cash_and_equivalents": {
       "accn": "0000773840-24-000014",
@@ -201,10 +199,10 @@
       "fy_tag": 2023
     },
     "depreciation_and_amortization": {
-      "accn": "0000773840-24-000014",
-      "filed": "2024-02-16",
+      "accn": "0000773840-26-000013",
+      "filed": "2026-02-17",
       "is_own_data": true,
-      "fy_tag": 2023
+      "source": "layer3_val"
     },
     "stock_based_compensation": {
       "accn": "0000773840-24-000014",
@@ -248,5 +246,9 @@
     "gap_amount": 5127000000,
     "gap_ratio": 1.0,
     "note": "S&M未取得かつSGA総額$5127M（売上比14%）。企業がSGA内訳を非開示の可能性。投資強度が過小になる場合があります"
+  },
+  "replace_marks": {
+    "total_liabilities": "annual_layer3_definition",
+    "depreciation_and_amortization": "annual_layer3_definition"
   }
 }

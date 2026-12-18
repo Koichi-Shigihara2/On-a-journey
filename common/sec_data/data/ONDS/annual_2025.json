@@ -8,7 +8,7 @@
     "total_liabilities": 661226000,
     "cash_and_equivalents": 550744000,
     "long_term_debt": 3834000,
-    "short_term_debt": 2950000,
+    "short_term_debt": 4450000,
     "current_assets": 685901000,
     "current_liabilities": 141821000,
     "restricted_cash": 37600000,
@@ -30,7 +30,7 @@
   "cf": {
     "operating_cash_flow": -38746000,
     "capital_expenditure": 2072000,
-    "depreciation_and_amortization": 946000,
+    "depreciation_and_amortization": 6754000,
     "stock_based_compensation": 16016000,
     "free_cash_flow": -40818000
   },
@@ -81,7 +81,7 @@
       "accn": "0001213900-26-035981",
       "filed": "2026-03-30",
       "is_own_data": true,
-      "fy_tag": 2025
+      "source": "layer3_val"
     },
     "current_assets": {
       "accn": "0001213900-26-035981",
@@ -193,7 +193,7 @@
       "accn": "0001213900-26-035981",
       "filed": "2026-03-30",
       "is_own_data": true,
-      "fy_tag": 2025
+      "source": "layer3_val"
     },
     "stock_based_compensation": {
       "accn": "0001213900-26-035981",
@@ -223,5 +223,9 @@
       "is_own_data": true,
       "fy_tag": 2025
     }
+  },
+  "replace_marks": {
+    "short_term_debt": "annual_layer3_definition",
+    "depreciation_and_amortization": "annual_layer3_definition"
   }
 }
