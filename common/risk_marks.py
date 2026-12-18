@@ -2,7 +2,7 @@
 """開示の本文から「リスクの印」を作る1か所（[[STONKS-DEFICIT-REALITY-EPIC-1]] ④ のデータの側、2026-12-17）。
 
 参考表示だけ。判定・理論株価・funda・stage・RICE には入れない（tests/test_risk_marks.py で固定）。
-材料は common/filing_text/ に保存した 10-K・10-Q の MD&A とリスク要因だけ（取得を増やさない。DEF 14A は読まない）。
+材料は common/filing_text/ に保存した 10-K・10-Q の MD&A・リスク要因と、DEF 14A（委任状。直近1本）だけ（取得を増やさない）。
 置き場は docs/common/risk_marks/{T}.json。書き手は週1の SEC_Data_Update（common/sec_data/fetcher.py が本文の保存の直後に呼ぶ）。
 本番の読み手は System Health の [U] RiskMarks（common/system_health.py）。画面の読み手は UI 共通化の側（docs/architecture/RISK_MARKS_UI_MEMO.md）。
 
@@ -11,6 +11,12 @@
   material_weakness 内部統制の重要な欠陥。state = identified（認めている）／remediated（是正済みと書いてある）
   atm              市場で随時売る増資枠（ATM）。state = program（枠か売却の文がある）。金額は
                    出さない（残りの枠・四半期の売却額の抜き出しは AI が要るので今回は作らない。金額は evidence の原文を読む）
+DEF 14A の印（ガバナンス。proxy に入れる。[[EVENT-RISK-UNMODELED-1]] の本文の印。置き場は出来事の印〈提出の一覧から作る〉でなくここ: 本文の文を原文のまま残す・
+本文の保存の直後に書く・System Health [U] と UI のメモが同じ置き場、が揃っているため）:
+  related_party    関連当事者の取引。state = disclosed（「関連当事者の取引」の節に、取引の語と金額のある文がある。相手と額は原文）／none_stated（無いと書いてある）。報酬・業績の文は除く
+  family           役員・取締役の親族の雇用や取引。state = disclosed（「〜の兄弟／息子／娘で、従業員」など。取締役会の定型の「親族関係は無い」は印にしない）
+  voting_control   議決権の集中。state = controlled（controlled company と書いてある、または1人・1組が議決権の50%以上）／concentrated（30%以上。種類株の票の割合）／
+                   dual_class（1株10票など票の違う種類がある）。top_voting_pct は文にある最大の割合
 人員削減・再編は作らない（8-K の Item 2.05 は出来事の印（docs/common/ の出来事の印のほう）が持つ。同じ出来事を二重に印にしない）。
 「could」「may」「if we」など仮定の文（リスク要因の定型）は印にしない。誤り・取りこぼしがある（参考表示）。
 """
@@ -23,7 +29,7 @@ from common.json_io import atomic_write_json
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT_DIR = os.path.join(REPO_ROOT, "docs", "common", "risk_marks")
-RULE_VERSION = 1
+RULE_VERSION = 2          # 2: DEF 14A の印（関連当事者・親族・議決権）を足した
 SECTIONS = ("mda", "risk_factors")
 KINDS = ("going_concern", "material_weakness", "atm")
 EVIDENCE_MAX = 2          # 1つの印に残す原文の文の数
@@ -185,6 +191,133 @@ def _atm(sents: List[str]) -> Optional[Dict[str, Any]]:
     return {"state": "program", "marked": True, "evidence": hits}
 
 
+# --- DEF 14A（委任状）の印。関連当事者の取引・親族・議決権の集中（[[EVENT-RISK-UNMODELED-1]] の本文の印、2026-12-18） ---
+# 材料は保存した DEF 14A の本文だけ（取得を増やさない）。関連当事者は「関連当事者の取引」の節の窓（見出しから約1.5万字）の中だけを読む
+# （報酬の表の金額を拾わないため）。誤り・取りこぼしがある（参考表示）。判定には入れない。
+PROXY_KINDS = ("related_party", "family", "voting_control")
+PROXY_WINDOW_CHARS = 15000
+_RP_HEAD_RE = re.compile(r"(?im)^[^\n]{0,50}(?:related[- ](?:person|party)|certain relationships)[^\n]{0,60}$")
+_RP_END_RE = re.compile(r"(?im)^(?:executive compensation|compensation discussion|summary compensation|director compensation|security ownership|delinquent section 16|"
+                        r"(?:stockholder|shareholder) proposals|other matters|householding|annual report|questions and answers|proposal\s+(?:no\.\s*)?\d+|"
+                        r"audit committee report|equity compensation plan)[^\n]{0,60}$")        # 関連当事者の節の終わり（次の大きな見出し）
+_RP_TRANSACTION_RE = re.compile(r"\b(?:paid|payments?|revenues?|purchas\w+|leases?|leased|rent|loans?|invest\w*|fees?|expenses?|incurred|sold|sale|services?|agreement|aircraft|private placement|"
+                                r"reimburs\w+|subscri\w+|warrants?|notes?)\b", re.I)
+_RP_NOT_TRANSACTION_RE = re.compile(r"\b(?:salary|bonus(?:es)?|incentive|RSUs?|PSUs?|equity award|stock award|annual base|severance|retention|TSR|total shareholder|growth|free cash flow|"
+                                    r"market capitalization|net income|target|performance|grant date|record revenue)\b", re.I)
+_RP_TOC_RE = re.compile(r"\s*\d{1,3}\s*\n")               # 目次の行（見出しの次の行がページ番号）
+_AMOUNT_RE = re.compile(r"\$\s?\d[\d,.]*(?:\s?(?:million|billion|thousand)\b|\s?[MBK]\b)?", re.I)
+_RP_THRESHOLD_RE = re.compile(r"\$\s?120,000|exceed(?:s|ed)?\s+\$|in excess of \$|more than \$|greater than \$|threshold", re.I)
+_RP_NONE_RE = re.compile(r"\b(?:there were no|there have been no|there are no|no such|were not a party|has not been a party|have not been a party|did not (?:have|enter))\b[^.]{0,120}transactions?", re.I)
+_KIN_RE = re.compile(r"\b(?:brother|sister|sibling|son|daughter|spouse|wife|husband|father|mother|son-in-law|daughter-in-law|brother-in-law|sister-in-law|cousin|nephew|niece|family member|immediate family)\b", re.I)
+_KIN_WORK_RE = re.compile(r"\b(?:employ\w*|salary|compensation|consult\w*|serves? as|works? (?:as|for)|paid|received|advis\w+|commissions?|member of|engaged|retained)\b", re.I)
+_KIN_DEFINITION_RE = re.compile(r"\b(?:means|includes?|including any|any child, stepchild|as defined|policy|procedures?)\b", re.I)
+_KIN_NEGATIVE_RE = re.compile(r"\bno family relationships?\b|\bnot related\b|\bnone of (?:our|the)[^.]{0,80}(?:related|family)", re.I)
+_KIN_RELATION_RE = re.compile(r"\b(?:is|was)\s+(?:the\s+)?(?:\w+\s+){0,3}(?:brother|sister|son|daughter|spouse|wife|husband|father|mother|cousin|nephew|niece|son-in-law|brother-in-law|sister-in-law|daughter-in-law)\b"
+                              r"|\b(?:brother|sister|son|daughter|spouse|wife|husband|father|mother|cousin|nephew|niece)\s+of\b|family relationship", re.I)
+_KIN_OF_INSIDER_RE = re.compile(r"\b(?:brother|sister|son|daughter|spouse|wife|husband|father|mother|cousin|nephew|niece|(?:brother|sister|son|daughter|father|mother)-in-law)\s+of\s+"
+                                r"[^.;]{0,60}?(?:director|officer|CEO|CFO|President|Chair\w*|founder|executive|Board|member of our)", re.I)
+_CONTROLLED_RE = re.compile(r"(?:\b(?:are|is|qualif\w+ as|considered|deemed)\s+(?:a\s+)?[\"“”']?controlled company|\bas a controlled company)", re.I)
+_CONTROLLED_NOT_RE = re.compile(r"\bnot\s+(?:currently\s+)?(?:a\s+|considered\s+a\s+|deemed\s+a\s+)?[\"“”']?controlled company|\bno longer\b[^.]{0,40}controlled company"
+                                r"|\bwould\s+(?:cease|become|qualify)|\bmay\s+(?:become|be)\b[^.]{0,30}controlled company|\bif\b[^.]{0,60}controlled company|\bcould\b|\bnot rely|\bno reliance", re.I)
+_VOTES_RE = re.compile(r"\b(ten|10|twenty|20|fifteen|15|five|5|three|3|two|2|\d+)\s+votes?\s+per\s+share", re.I)
+_VOTES_WORD = {"two": 2, "three": 3, "five": 5, "ten": 10, "fifteen": 15, "twenty": 20}
+_VOTING_PCT_RE = re.compile(r"(\d{1,3}(?:\.\d+)?)\s?%\s+of\s+(?:the\s+|our\s+)?(?:total\s+|combined\s+|aggregate\s+|outstanding\s+)?(?:voting power|votes|voting rights)(?!\s+of\s+(?!Class|Series|Common|Capital|Our)[A-Z])", re.I)
+_VOTING_OWN_RE = re.compile(r"\b(?:beneficially own|holds?|held|represent\w*|control\w*|entitled to|account\w* for|hold(?:ing)?)\b", re.I)
+_VOTING_QUORUM_RE = re.compile(r"\b(?:quorum|required|approval|approve|vote required|majority of the votes cast|proposal|broker|abstention)\b", re.I)
+
+
+def _vote_multiple(s: str) -> int:
+    best = 1
+    for m in _VOTES_RE.finditer(s):
+        w = m.group(1).lower()
+        n = _VOTES_WORD.get(w) or (int(w) if w.isdigit() else 1)
+        best = max(best, n)
+    return best
+
+
+def _rp_windows(text: str) -> List[str]:
+    out = []
+    for m in _RP_HEAD_RE.finditer(text):
+        if _RP_TOC_RE.match(text[m.end():m.end() + 300]):
+            continue
+        end = _RP_END_RE.search(text, m.end() + 200, m.start() + PROXY_WINDOW_CHARS)
+        out.append(text[m.start():end.start() if end else m.start() + PROXY_WINDOW_CHARS])
+    return out
+
+
+def _related_party(text: str) -> Optional[Dict[str, Any]]:
+    seen, hits, none_stmt = set(), [], False
+    for win in _rp_windows(text):
+        for s in sentences(win):
+            if _RP_NONE_RE.search(s):
+                none_stmt = True
+            if (len(s) < 700 and _AMOUNT_RE.search(s) and _RP_TRANSACTION_RE.search(s) and not _RP_NOT_TRANSACTION_RE.search(s)
+                    and not _RP_THRESHOLD_RE.search(s) and s[:60] not in seen):
+                seen.add(s[:60])
+                hits.append(s)
+    if hits:
+        return {"state": "disclosed", "marked": True, "count": len(hits), "evidence": hits}
+    if none_stmt:
+        return {"state": "none_stated", "marked": False, "count": 0, "evidence": []}
+    return None
+
+
+def _family(text: str) -> Optional[Dict[str, Any]]:
+    seen, hits = set(), []
+    pool = [s for win in _rp_windows(text) for s in sentences(win)]
+    pool += [s for s in sentences(text) if _KIN_OF_INSIDER_RE.search(s)]
+    for s in pool:
+        if len(s) > 700 or s[:60] in seen or _KIN_NEGATIVE_RE.search(s) or _KIN_DEFINITION_RE.search(s):
+            continue
+        if _KIN_RE.search(s) and _KIN_WORK_RE.search(s) and _KIN_RELATION_RE.search(s):
+            seen.add(s[:60])
+            hits.append(s)
+    return {"state": "disclosed", "marked": True, "count": len(hits), "evidence": hits} if hits else None
+
+
+def _voting_control(text: str) -> Optional[Dict[str, Any]]:
+    sents = sentences(text)
+    controlled = [s for s in sents if _CONTROLLED_RE.search(s) and not _CONTROLLED_NOT_RE.search(s) and len(s) < 700]
+    multi = [s for s in sents if _vote_multiple(s) > 1 and re.search(r"\bclass\b|\bshares?\b", s, re.I) and len(s) < 700]
+    pcts = []
+    for s in sents:
+        if len(s) > 700 or _VOTING_QUORUM_RE.search(s) or not _VOTING_OWN_RE.search(s):
+            continue
+        vals = [float(m.group(1)) for m in _VOTING_PCT_RE.finditer(s)]
+        if vals and max(vals) <= 100:
+            pcts.append((max(vals), s))
+    top = max((p for p, _ in pcts), default=0.0)
+    if controlled or top >= 50:
+        state, ev = "controlled", controlled + [s for p, s in pcts if p >= 50]
+    elif top >= 30:
+        state, ev = "concentrated", [s for p, s in pcts if p >= 30]
+    elif multi:
+        state, ev = "dual_class", multi
+    else:
+        return None
+    return {"state": state, "marked": True, "top_voting_pct": top or None, "evidence": ev}
+
+
+def marks_for_proxy(record: Dict[str, Any]) -> List[Dict[str, Any]]:
+    """保存した DEF 14A 1本の印（関連当事者の取引・親族・議決権の集中）。本文が取れていなければ何も作らない。"""
+    sec = (record.get("sections") or {}).get("proxy") or {}
+    if sec.get("status") not in ("ok", "truncated") or not sec.get("text"):
+        return []
+    text = sec["text"]
+    found = {"related_party": _related_party(text), "family": _family(text), "voting_control": _voting_control(text)}
+    clip = {"related_party": _AMOUNT_RE, "family": _KIN_RE, "voting_control": _VOTING_PCT_RE}
+    out = []
+    for kind in PROXY_KINDS:
+        m = found[kind]
+        if not m:
+            continue
+        m = dict(m)
+        m["evidence"] = [_clip(s, clip[kind]) for s in m["evidence"][:EVIDENCE_MAX]]
+        out.append({"kind": kind, "period": record["period"], "form": record["form"], "accession": record["accession"],
+                    "filing_date": record["filing_date"], **m})
+    return out
+
+
 def marks_for_record(record: Dict[str, Any]) -> List[Dict[str, Any]]:
     """保存した1本（10-K・10-Q）の印。節が取れていない書類は何も作らない。"""
     sents: List[str] = []
@@ -212,6 +345,12 @@ def build(ticker: str, data_dir: Optional[str] = None) -> Dict[str, Any]:
     marks: List[Dict[str, Any]] = []
     for r in periodic:
         marks.extend(marks_for_record(r))
+    proxies = sorted((r for r in records if r and r["form"] == store.PROXY_FORM), key=lambda r: r["filing_date"], reverse=True)
+    proxy = None
+    if proxies:
+        pm = marks_for_proxy(proxies[0])
+        proxy = {"period": proxies[0]["period"], "accession": proxies[0]["accession"], "filing_date": proxies[0]["filing_date"],
+                 "latest": {k: next((m["state"] for m in pm if m["kind"] == k), "none") for k in PROXY_KINDS}, "marks": pm}
     latest = periodic[0] if periodic else None
     latest_state = {k: "none" for k in KINDS}
     if latest:
@@ -226,6 +365,7 @@ def build(ticker: str, data_dir: Optional[str] = None) -> Dict[str, Any]:
         "periods_read": [r["period"] for r in periodic],
         "latest": latest_state,
         "marks": marks,
+        "proxy": proxy,
     }
 
 

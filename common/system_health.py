@@ -1345,6 +1345,13 @@ def _check_u(out_dir: Optional[str] = None, data_dir: Optional[str] = None, tick
         if saved.get("rule_version") != rm.RULE_VERSION:
             problems.append(f"{t} の印の規則の版が古い")
         now = [k for k, v in (saved.get("latest") or {}).items() if v in ("doubt", "identified", "program")]
+        # DEF 14A（委任状）の印: 保存の最新の DEF 14A まで作ってあるか。今ある印（関連当事者・親族・議決権の集中）も並べる
+        proxies = [r for r in (store.read_record(t, p, a, data_dir) for a, p in store.stored(t, data_dir).items()) if r and r["form"] == store.PROXY_FORM]
+        newest_proxy = max(proxies, key=lambda r: r["filing_date"], default=None)
+        proxy = saved.get("proxy") or {}
+        if newest_proxy and proxy.get("accession") != newest_proxy["accession"]:
+            problems.append(f"{t} の印は DEF 14A {proxy.get('period') or '未作成'} まで（保存の本文は {newest_proxy['period']}）")
+        now += [f"{k}={v}" for k, v in (proxy.get("latest") or {}).items() if v not in ("none", "none_stated")]
         if now:
             marked.append(f"{t}:{'・'.join(now)}")
     if problems:

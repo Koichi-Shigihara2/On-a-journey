@@ -133,3 +133,58 @@ def test_ctrl_and_risk_marks_share_one_control_judgement():
     with open(f"{REPO}/src/tail/sec_ctrl_fetcher.py", encoding="utf-8") as f:
         src = f.read()
     assert not re.search(r"re\.compile\([^)]*(?:weakness|effective)", src) and "assess_controls" in src
+
+
+# ── DEF 14A（委任状）の印: 関連当事者の取引・親族・議決権の集中（2026-12-18） ──
+
+def _proxy(text, accn="0001-26-000009", filed="2026-04-01"):
+    return {"ticker": "TEST", "form": "DEF 14A", "period": "2026DEF14A", "accession": accn, "filing_date": filed, "report_date": "",
+            "sections": {"proxy": {"status": "ok", "chars": len(text), "text": text}}}
+
+
+def _pm(text, kind):
+    return next((m for m in rm.marks_for_proxy(_proxy(text)) if m["kind"] == kind), None)
+
+
+def test_related_party_reads_only_the_related_person_section_and_skips_pay_and_thresholds():
+    body = ("Summary\nRecord revenue of $63.9 billion and free cash flow of $26.9 billion. The CEO received a salary of $1,000,000.\n"
+            "Certain Relationships and Related Person Transactions\n"
+            "Our policy covers any transaction in which the amount involved exceeds $120,000. "
+            "We paid $1.3 million to Acme Aviation LLC, owned by our CEO, for use of an aircraft in 2025. "
+            "Our CEO received an annual base salary of $500,000.\nOther Matters\nWe paid $9 million to Elsewhere Inc. for services.")
+    m = _pm(body, "related_party")
+    assert m["state"] == "disclosed" and m["count"] == 1 and "Acme Aviation" in m["evidence"][0]
+    assert "63.9 billion" not in str(m) and "Elsewhere" not in str(m)             # 節の外・報酬・業績の文は拾わない
+    none = _pm("Certain Relationships and Related Person Transactions\nSince January 1, 2025 there were no transactions in which we were a participant.", "related_party")
+    assert none["state"] == "none_stated" and none["marked"] is False and none["evidence"] == []
+
+
+def test_family_marks_a_relative_working_for_the_company_but_not_the_no_family_statement_or_definitions():
+    yes = _pm("Employment. Michael Doe, the brother of Jane Doe, our Chief Development Officer, has been employed by us since 2023.", "family")
+    assert yes["state"] == "disclosed" and "brother" in yes["evidence"][0]
+    assert _pm("There are no family relationships between any of our directors or executive officers.", "family") is None
+    assert _pm("Immediate family member means any child, stepchild, parent, brother or sister of a director, employed or not.", "family") is None
+
+
+def test_voting_control_controlled_concentrated_and_dual_class_and_ignores_quorum_and_other_holders():
+    assert _pm("We are a controlled company within the meaning of Nasdaq rules.", "voting_control")["state"] == "controlled"
+    assert _pm("We could become a controlled company in the future. We are not a controlled company.", "voting_control") is None
+    assert _pm("Class B common stock is entitled to ten votes per share and Class A to one vote per share.", "voting_control")["state"] == "dual_class"
+    conc = _pm("The Founders beneficially own shares representing 49.9% of the total voting power of our capital stock.", "voting_control")
+    assert conc["state"] == "concentrated" and conc["top_voting_pct"] == 49.9
+    assert _pm("A quorum requires holders of 51% of the voting power. Holders of 60% of the votes are required to approve.", "voting_control") is None
+    assert _pm("Mr. Smith owns shares representing 49% of the voting power of FMR LLC.", "voting_control") is None      # 別の会社の議決権
+
+
+def test_proxy_marks_are_in_the_file_and_health_check_u_follows_the_newest_proxy(tmp_path):
+    data, out = tmp_path / "data", tmp_path / "out"
+    store._save({**_rec("2026Q3", accn="0001-26-000003"), "extractor_version": store.EXTRACTOR_VERSION}, str(data))
+    store._save({**_proxy("We are a controlled company within the meaning of Nasdaq rules."), "extractor_version": store.EXTRACTOR_VERSION}, str(data))
+    new = rm.update_ticker("TEST", str(data), str(out))
+    assert new["rule_version"] == 2 and new["proxy"]["latest"] == {"related_party": "none", "family": "none", "voting_control": "controlled"}
+    assert [m["kind"] for m in new["proxy"]["marks"]] == ["voting_control"]
+    ok = _check_u(str(out), str(data), ["TEST"])
+    assert ok["ok"] and "voting_control=controlled" in ok["detail"]
+    store._save({**_proxy("Nothing.", accn="0001-27-000001", filed="2027-04-01"), "period": "2027DEF14A", "extractor_version": store.EXTRACTOR_VERSION}, str(data))
+    stale = _check_u(str(out), str(data), ["TEST"])
+    assert not stale["ok"] and "DEF 14A 2026DEF14A まで" in stale["detail"]
