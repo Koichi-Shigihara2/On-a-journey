@@ -20,6 +20,7 @@ DEF 14A の印（ガバナンス。proxy に入れる。[[EVENT-RISK-UNMODELED-1
 人員削減・再編は作らない（8-K の Item 2.05 は出来事の印（docs/common/ の出来事の印のほう）が持つ。同じ出来事を二重に印にしない）。
 「could」「may」「if we」など仮定の文（リスク要因の定型）は印にしない。誤り・取りこぼしがある（参考表示）。
 """
+import difflib
 import os
 import re
 from typing import Any, Dict, List, Optional
@@ -29,7 +30,7 @@ from common.json_io import atomic_write_json
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT_DIR = os.path.join(REPO_ROOT, "docs", "common", "risk_marks")
-RULE_VERSION = 2          # 2: DEF 14A の印（関連当事者・親族・議決権）を足した
+RULE_VERSION = 3          # 2: DEF 14A の印（関連当事者・親族・議決権）を足した。3: evidence の選び方・risk_factor_changes・liquidity を足した
 SECTIONS = ("mda", "risk_factors")
 KINDS = ("going_concern", "material_weakness", "atm")
 EVIDENCE_MAX = 2          # 1つの印に残す原文の文の数
@@ -318,6 +319,82 @@ def marks_for_proxy(record: Dict[str, Any]) -> List[Dict[str, Any]]:
     return out
 
 
+# --- リスク要因の見出しの変化・MD&A の流動性の文（[[EXPECTATIONS-INVESTING-EPIC-1]] ③ 案A、2026-12-18。AI なし・規則だけ） ---
+# 見出し = リスク要因の節の中の、1行で終わる題名の文（70〜320字、「may・could・adversely」などを含む）。前の同じ種類の書類（10-K は前の 10-K、
+# 10-Q は前の 10-Q）と比べて、新しく出た・消えた見出しを原文で残す。10-Q のリスク要因は変更点だけの会社が多い。誤り・取りこぼしがある（参考表示）
+CHANGE_TITLE_MIN, CHANGE_TITLE_MAX = 70, 320
+CHANGES_KEEP = 15            # 新しい・消えた見出しを何件まで原文で残すか（件数は全部数える）
+LIQUIDITY_KEEP = 10
+LIQUIDITY_MIN_SECTION_CHARS = 10000      # これ未満のリスク要因の節は「節が取れていない」とみなして比べない
+_TITLE_RE = re.compile(r"(?i)\b(?:may|could|would|adversely|harm|fail\w*|unable|depend\w*|subject to|loss|difficult\w*|substantial|significant)\b")
+_TITLE_NOISE_RE = re.compile(r"(?i)item 1a|table of contents")
+_LIQUIDITY_RE = re.compile(r"(?i)liquidity|going concern|substantial doubt|credit facility|term loan|convertible|sufficient to (?:fund|meet)|net loss|capital expenditures|at-the-market|cash and cash equivalents")
+_REFER_RE = re.compile(r"(?i)\s*(?:refer to|see)\b")     # 「Refer to Part II, Item 7 ...」は参照であって流動性の文でない
+_LIQUIDITY_HEAD_RE = re.compile(r"(?i)liquidity\s+and\s+capital\s+resources")
+
+
+def _title_key(s: str) -> str:
+    return re.sub(r"[^a-z0-9]", "", s.lower())[:80]
+
+
+def risk_titles(text: str) -> List[str]:
+    """リスク要因の節の本文から、見出し（題名の1行）を順に取る。重複は除く。"""
+    seen, out = set(), []
+    for line in (x.strip() for x in (text or "").split("\n")):
+        if CHANGE_TITLE_MIN <= len(line) <= CHANGE_TITLE_MAX and line[-1] in ".”\"" and line[0].isupper() and _TITLE_RE.search(line) and not _TITLE_NOISE_RE.search(line):
+            k = _title_key(line)
+            if k not in seen:
+                seen.add(k)
+                out.append(line)
+    return out
+
+
+def _same_title(key: str, prior_keys: List[str]) -> bool:
+    return any(key == k or difflib.SequenceMatcher(None, key, k, autojunk=False).ratio() >= 0.9 for k in prior_keys)
+
+
+def risk_factor_changes(cur: Dict[str, Any], prior: Optional[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
+    """cur の書類のリスク要因の見出しを、prior（前の同じ種類の書類）と比べる。比べられなければ None。"""
+    if not prior:
+        return None
+    sections = [(r.get("sections") or {}).get("risk_factors") or {} for r in (cur, prior)]
+    if any(s.get("status") not in ("ok", "truncated") or (s.get("chars") or 0) < LIQUIDITY_MIN_SECTION_CHARS for s in sections):
+        return None
+    cur_t, prior_t = risk_titles(sections[0]["text"]), risk_titles(sections[1]["text"])
+    ck, pk = [_title_key(x) for x in cur_t], [_title_key(x) for x in prior_t]
+    new = [t for t, k in zip(cur_t, ck) if not _same_title(k, pk)]
+    removed = [t for t, k in zip(prior_t, pk) if not _same_title(k, ck)]
+    return {"period": cur["period"], "form": cur["form"], "accession": cur["accession"], "filing_date": cur["filing_date"],
+            "vs_period": prior["period"], "vs_accession": prior["accession"],
+            "titles": len(cur_t), "vs_titles": len(prior_t), "new_count": len(new), "removed_count": len(removed),
+            "new": [_clip(t, _TITLE_RE) for t in new[:CHANGES_KEEP]], "removed": [_clip(t, _TITLE_RE) for t in removed[:CHANGES_KEEP]]}
+
+
+def liquidity_sentences(record: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+    """MD&A の流動性の文（現金・債務・転換社債・ATM・疑義の語と数字のある文）。「Liquidity and Capital Resources」の見出しがあればその後から。"""
+    sec = (record.get("sections") or {}).get("mda") or {}
+    if sec.get("status") not in ("ok", "truncated") or not sec.get("text"):
+        return None
+    text = sec["text"]
+    heads = [m.start() for m in _LIQUIDITY_HEAD_RE.finditer(text)]
+    # 目次・参照でなく本文の見出し（後ろに十分な文がある最後の見出し）から読む
+    start = next((h for h in reversed(heads) if len(text) - h > 1500), 0)
+    hits = [s for s in sentences(text[start:start + 60000]) if _LIQUIDITY_RE.search(s) and re.search(r"\d", s) and len(s) < 400 and not _REFER_RE.match(s)]
+    return {"period": record["period"], "form": record["form"], "accession": record["accession"], "filing_date": record["filing_date"],
+            "count": len(hits), "sentences": [_clip(s, _LIQUIDITY_RE) for s in hits[:LIQUIDITY_KEEP]]}
+
+
+def _evidence_rank(kind: str, s: str) -> int:
+    """印の原文として読みやすい順（大きいほど先）。弱点・疑義・枠そのものを述べた文を、語が出てくるだけの文より先にする。"""
+    if kind == "material_weakness":
+        return 3 if re.search(r"(?i)\b(?:identified|concluded|determined|reported|disclosed)\b[^.]{0,100}material weakness", s) else (2 if _MW_ACTUAL_RE.search(s) else 1)
+    if kind == "going_concern":
+        return 3 if re.search(r"(?i)going concern|ability to continue", s) else 1
+    if kind == "atm":
+        return 3 if re.search(r"\$\s?\d", s) and re.search(r"(?i)aggregate offering price|remaining|sold|available", s) else (2 if re.search(r"\$\s?\d", s) else 1)
+    return 1
+
+
 def marks_for_record(record: Dict[str, Any]) -> List[Dict[str, Any]]:
     """保存した1本（10-K・10-Q）の印。節が取れていない書類は何も作らない。"""
     sents: List[str] = []
@@ -332,7 +409,8 @@ def marks_for_record(record: Dict[str, Any]) -> List[Dict[str, Any]]:
         if not m:
             continue
         m = dict(m)
-        m["evidence"] = [_clip(s, _CLIP_BY_KIND[kind]) for s in m["evidence"][:EVIDENCE_MAX]]
+        ranked = sorted(m["evidence"], key=lambda s: (-_evidence_rank(kind, s), len(s)))      # 同点は短い文を先に（長い文は無関係な前置きを含む）
+        m["evidence"] = [_clip(s, _CLIP_BY_KIND[kind]) for s in ranked[:EVIDENCE_MAX]]
         out.append({"kind": kind, "period": record["period"], "form": record["form"], "accession": record["accession"],
                     "filing_date": record["filing_date"], **m})
     return out
@@ -351,6 +429,12 @@ def build(ticker: str, data_dir: Optional[str] = None) -> Dict[str, Any]:
         pm = marks_for_proxy(proxies[0])
         proxy = {"period": proxies[0]["period"], "accession": proxies[0]["accession"], "filing_date": proxies[0]["filing_date"],
                  "latest": {k: next((m["state"] for m in pm if m["kind"] == k), "none") for k in PROXY_KINDS}, "marks": pm}
+    changes: Dict[str, Any] = {}
+    for form in store.PERIODIC_FORMS:           # 前の同じ種類の書類と比べる（10-K は前の 10-K、10-Q は前の 10-Q）
+        same = [r for r in periodic if r["form"] == form]
+        if same:
+            changes[form] = risk_factor_changes(same[0], same[1] if len(same) > 1 else None)
+    liquidity = liquidity_sentences(periodic[0]) if periodic else None
     latest = periodic[0] if periodic else None
     latest_state = {k: "none" for k in KINDS}
     if latest:
@@ -366,6 +450,8 @@ def build(ticker: str, data_dir: Optional[str] = None) -> Dict[str, Any]:
         "latest": latest_state,
         "marks": marks,
         "proxy": proxy,
+        "risk_factor_changes": changes,
+        "liquidity": liquidity,
     }
 
 

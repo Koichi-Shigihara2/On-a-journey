@@ -181,10 +181,65 @@ def test_proxy_marks_are_in_the_file_and_health_check_u_follows_the_newest_proxy
     store._save({**_rec("2026Q3", accn="0001-26-000003"), "extractor_version": store.EXTRACTOR_VERSION}, str(data))
     store._save({**_proxy("We are a controlled company within the meaning of Nasdaq rules."), "extractor_version": store.EXTRACTOR_VERSION}, str(data))
     new = rm.update_ticker("TEST", str(data), str(out))
-    assert new["rule_version"] == 2 and new["proxy"]["latest"] == {"related_party": "none", "family": "none", "voting_control": "controlled"}
+    assert new["rule_version"] == rm.RULE_VERSION and new["proxy"]["latest"] == {"related_party": "none", "family": "none", "voting_control": "controlled"}
     assert [m["kind"] for m in new["proxy"]["marks"]] == ["voting_control"]
     ok = _check_u(str(out), str(data), ["TEST"])
     assert ok["ok"] and "voting_control=controlled" in ok["detail"]
     store._save({**_proxy("Nothing.", accn="0001-27-000001", filed="2027-04-01"), "period": "2027DEF14A", "extractor_version": store.EXTRACTOR_VERSION}, str(data))
     stale = _check_u(str(out), str(data), ["TEST"])
     assert not stale["ok"] and "DEF 14A 2026DEF14A まで" in stale["detail"]
+
+
+_T = "{} could adversely affect our business, financial condition and results of operations if it were to occur."
+
+
+def _risk(*names):
+    return "\n".join(_T.format(n) for n in names) + "\n"
+
+
+def _rf(period, form, names, accn):
+    year = 2000 + int(accn.split("-")[1])
+    r = _rec(period, risk=_risk(*names) + "padding text " * 1000, form=form, accn=accn, report=f"{year}-12-31", filed=f"{year + 1}-02-20")
+    r["sections"]["risk_factors"]["chars"] = len(r["sections"]["risk_factors"]["text"])
+    return r
+
+
+def test_risk_titles_and_changes_new_and_removed_against_the_previous_same_form():
+    a = ["Our reliance on a limited number of customers", "Our exposure to supply chain disruption in Asia", "Our dependence on key personnel"]
+    prior = _rf("2025Q4", "10-K", a, "0001-25-000001")
+    cur = _rf("2026Q4", "10-K", a[:2] + ["Our pending acquisition of a large competitor"], "0001-26-000001")
+    ch = rm.risk_factor_changes(cur, prior)
+    assert ch["new_count"] == 1 and "pending acquisition" in ch["new"][0] and ch["removed_count"] == 1 and "key personnel" in ch["removed"][0]
+    assert ch["titles"] == 3 and ch["vs_period"] == "2025Q4"
+    assert rm.risk_factor_changes(cur, None) is None                                      # 前の書類が無ければ比べない
+    short = _rec("2026Q4", risk=_risk(*a), form="10-K")                                   # 節が短い（取れていない）ときは比べない
+    short["sections"]["risk_factors"]["chars"] = len(short["sections"]["risk_factors"]["text"])
+    assert rm.risk_factor_changes(short, prior) is None
+    reworded = _rf("2026Q4", "10-K", [a[0].replace("a limited number", "a small number") , a[1], a[2]], "0001-26-000002")
+    assert rm.risk_factor_changes(reworded, prior)["new_count"] == 0                      # 言い回しの小さな違いは新しい見出しにしない
+
+
+def test_liquidity_sentences_need_a_word_and_a_number():
+    mda = ("Overview text without anything. Liquidity and Capital Resources " + "filler. " * 400 +
+           "Our cash and cash equivalents were $207.6 million as of September 30, 2026. We have a credit facility. "
+           "The convertible notes of $300.0 million mature in 2029. Refer to Item 7 for the credit facility of $50 million.")
+    out = rm.liquidity_sentences(_rec(mda=mda))
+    assert out["count"] == 2 and "$207.6 million" in out["sentences"][0] and all(any(c.isdigit() for c in s) for s in out["sentences"])
+    assert rm.liquidity_sentences({**_rec(), "sections": {"mda": {"status": "missing", "text": ""}}}) is None
+
+
+def test_evidence_prefers_the_sentence_that_states_the_weakness():
+    long_unrelated = "We expect our general and administrative expenses to increase as we remediate the material weakness and grow " + "word " * 40 + "."
+    stated = "Management identified a material weakness in internal control over financial reporting."
+    m = _state(_rec(mda=long_unrelated + " " + stated), "material_weakness")
+    assert m["evidence"][0].startswith("Management identified a material weakness")
+
+
+def test_build_has_changes_and_liquidity_and_judgement_code_does_not_read_them(tmp_path):
+    data, out = tmp_path / "data", tmp_path / "out"
+    a = ["Our reliance on a limited number of customers", "Our dependence on key personnel"]
+    for r in (_rf("2025Q4", "10-K", a, "0001-25-000001"), _rf("2026Q4", "10-K", a + ["Our pending acquisition of a large competitor"], "0001-26-000001")):
+        store._save({**r, "extractor_version": store.EXTRACTOR_VERSION}, str(data))
+    res = rm.update_ticker("TEST", str(data), str(out))
+    assert res["risk_factor_changes"]["10-K"]["new_count"] == 1 and "10-Q" not in res["risk_factor_changes"]
+    assert res["rule_version"] == rm.RULE_VERSION

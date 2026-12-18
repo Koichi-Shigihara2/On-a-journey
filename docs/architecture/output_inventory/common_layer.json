@@ -350,7 +350,7 @@
     },
     {
      "file": "common/risk_marks.py",
-     "line": 343,
+     "line": 421,
      "func": "build",
      "how": "保存済みファイル",
      "via": "common/filing_text/store.py::read_record",
@@ -358,7 +358,7 @@
     },
     {
      "file": "common/risk_marks.py",
-     "line": 387,
+     "line": 473,
      "func": "update_ticker",
      "how": "保存済みファイル",
      "via": "common/filing_text/store.py::read_record",
@@ -366,7 +366,7 @@
     },
     {
      "file": "common/risk_marks.py",
-     "line": 397,
+     "line": 483,
      "func": "update_all",
      "how": "保存済みファイル",
      "via": "common/filing_text/store.py::read_record",
@@ -431,6 +431,22 @@
     {
      "file": "common/system_health.py",
      "line": 1672,
+     "func": "<module>",
+     "how": "保存済みファイル",
+     "via": "common/filing_text/store.py::read_record",
+     "type": "Python"
+    },
+    {
+     "file": "scripts/filing_text_rebuild.py",
+     "line": 23,
+     "func": "main",
+     "how": "保存済みファイル",
+     "via": "common/filing_text/store.py::read_record",
+     "type": "Python"
+    },
+    {
+     "file": "scripts/filing_text_rebuild.py",
+     "line": 49,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "common/filing_text/store.py::read_record",
@@ -661,6 +677,14 @@
      "type": "テスト"
     },
     {
+     "file": "tests/test_risk_marks.py",
+     "line": 243,
+     "func": "test_build_has_changes_and_liquidity_and_judgement_code_does_not_read_them",
+     "how": "保存済みファイル",
+     "via": "common/filing_text/store.py::read_record",
+     "type": "テスト"
+    },
+    {
      "file": "tests/test_sec_freshness.py",
      "line": 505,
      "func": "test_main_exits_one_when_m_is_critical",
@@ -760,7 +784,7 @@
    "decision_effect": [
     "保有銘柄の監視（TANUKI TAIL）"
    ],
-   "reader_count": 6,
+   "reader_count": 7,
    "reader_count_test": 4,
    "reader_count_compute": 0,
    "group": "2件以上",
@@ -3730,7 +3754,7 @@
     {
      "file": "common/risk_marks.py",
      "func": "update_ticker",
-     "line": 392
+     "line": 478
     }
    ],
    "writers_outside_layer": [],
@@ -3753,6 +3777,10 @@
      "reader_files": 3
     },
     {
+     "key": "liquidity",
+     "reader_files": 1
+    },
+    {
      "key": "marks",
      "reader_files": 2
     },
@@ -3763,6 +3791,10 @@
     {
      "key": "proxy",
      "reader_files": 3
+    },
+    {
+     "key": "risk_factor_changes",
+     "reader_files": 2
     },
     {
      "key": "rule_version",
@@ -3776,7 +3808,7 @@
    "readers": [
     {
      "file": "common/risk_marks.py",
-     "line": 373,
+     "line": 459,
      "func": "path_for",
      "how": "保存済みファイル",
      "via": "grep",
@@ -3784,7 +3816,7 @@
     },
     {
      "file": "common/risk_marks.py",
-     "line": 379,
+     "line": 465,
      "func": "load",
      "how": "保存済みファイル",
      "via": "AST",
@@ -4208,53 +4240,58 @@
    "sites": [
     {
      "file": "common/risk_marks.py",
-     "line": 40,
+     "line": 41,
      "text": "r\"\\b(?:could|may|might|would|can|if we|if our|if the company|in the future|future financial statements|any material weak"
     },
     {
      "file": "common/risk_marks.py",
-     "line": 52,
+     "line": 53,
      "text": "r\"(were\\s+not\\s+effective|was\\s+not\\s+effective|\""
     },
     {
      "file": "common/risk_marks.py",
-     "line": 53,
+     "line": 54,
      "text": "r\"not\\s+effective\\s+as\\s+of|concluded\\s+.{0,60}not\\s+effective)\","
     },
     {
      "file": "common/risk_marks.py",
-     "line": 71,
+     "line": 72,
      "text": "r\"material\\s+weakness(?:es)?\","
     },
     {
      "file": "common/risk_marks.py",
-     "line": 75,
+     "line": 76,
      "text": "r\"material weakness(?:es)?[^.]{0,80}(?:has|have|had|was|were) (?:been )?(?:fully |successfully )?remediated\""
     },
     {
      "file": "common/risk_marks.py",
-     "line": 76,
+     "line": 77,
      "text": "r\"|remediation of (?:the|these|our)[^.]{0,40}material weakness(?:es)?[^.]{0,40}(?:was|were|has been|have been) (?:comple"
     },
     {
      "file": "common/risk_marks.py",
-     "line": 78,
+     "line": 79,
      "text": "r\"\\b(?:we|company|management)\\b[^.]{0,60}\\b(?:identified|concluded|determined|reported|disclosed)\\b[^.]{0,100}material w"
     },
     {
      "file": "common/risk_marks.py",
-     "line": 79,
+     "line": 80,
      "text": "r\"|(?:existing|identified|previously identified|following) material weakness\""
     },
     {
      "file": "common/risk_marks.py",
-     "line": 80,
+     "line": 81,
      "text": "r\"|remediat\\w+ (?:of )?(?:the |these |our )?(?:existing |identified |previously identified )?material weakness\""
     },
     {
      "file": "common/risk_marks.py",
-     "line": 81,
+     "line": 82,
      "text": "r\"|as a result of (?:these|the|this|the above|such) material weakness\", re.I)"
+    },
+    {
+     "file": "common/risk_marks.py",
+     "line": 390,
+     "text": "return 3 if re.search(r\"(?i)\\b(?:identified|concluded|determined|reported|disclosed)\\b[^.]{0,100}material weakness\", s) "
     }
    ],
    "files": [
@@ -4313,7 +4350,7 @@
    "sites": [
     {
      "file": "common/risk_marks.py",
-     "line": 85,
+     "line": 86,
      "text": "r\"at[- ]the[- ]market|\\bATM (?:offering|program|facility|agreement|equity)\""
     }
    ],
@@ -4502,7 +4539,7 @@
    "dir": "common/filing_text",
    "file": "common/filing_text/extract.py",
    "decision": "残す（2026-11-27）",
-   "lines": 313,
+   "lines": 315,
    "workflows": [],
    "code": [
     "src/tail/sec_items_fetcher.py"
@@ -4526,6 +4563,7 @@
     "common/risk_marks.py",
     "common/sec_data/fetcher.py",
     "common/system_health.py",
+    "scripts/filing_text_rebuild.py",
     "src/tail/sec_ctrl_fetcher.py",
     "src/tail/sec_items_fetcher.py",
     "src/tail/text_kpi_extractor.py"
@@ -4804,7 +4842,7 @@
    "dir": "common",
    "file": "common/risk_marks.py",
    "decision": "残す（2026-11-27）",
-   "lines": 403,
+   "lines": 489,
    "workflows": [],
    "code": [
     "src/tail/sec_ctrl_fetcher.py"
@@ -6151,6 +6189,13 @@
     "note": "残す（記録）: System Health の日ごとの結果の記録（health_history.py）。過去の日の結果は作り直せない"
    },
    {
+    "key": "liquidity",
+    "sources": [
+     "docs/common/risk_marks/{T}.json"
+    ],
+    "note": "これから作る: [[EXPECTATIONS-INVESTING-EPIC-1]] ③（弱気シナリオの案A。新しく出た・消えたリスク要因の見出しと MD&A の流動性の文の画面の表示。UI 共通化の側。読み方は docs/architecture/RISK_MARKS_UI_MEMO.md「リスク要因の見出しの変化と流動性の文」）。判定・理論株価には入れない"
+   },
+   {
     "key": "margins",
     "sources": [
      "docs/common/profitability.json"
@@ -6184,6 +6229,13 @@
      "docs/common/multiples/{T}.json"
     ],
     "note": "残す（監査用）: 倍率の分母・株数の時点の根拠。倍率の履歴の点が疑わしいとき、人（Claude Code）が common/multiples の月末の行で確かめる"
+   },
+   {
+    "key": "new_count",
+    "sources": [
+     "docs/common/risk_marks/{T}.json"
+    ],
+    "note": "これから作る: [[EXPECTATIONS-INVESTING-EPIC-1]] ③（弱気シナリオの案A。新しく出た・消えたリスク要因の見出しと MD&A の流動性の文の画面の表示。UI 共通化の側。読み方は docs/architecture/RISK_MARKS_UI_MEMO.md「リスク要因の見出しの変化と流動性の文」）。判定・理論株価には入れない"
    },
    {
     "key": "observed_factor",
@@ -6242,6 +6294,27 @@
     "note": "これから作る: [[EVENT-RISK-UNMODELED-1]]（DEF 14A の印〈関連当事者の取引・親族・議決権の集中〉の画面の表示。UI 共通化の側。読み方は docs/architecture/RISK_MARKS_UI_MEMO.md）。今は System Health の [U] が proxy.latest の状態を全銘柄で並べる"
    },
    {
+    "key": "removed_count",
+    "sources": [
+     "docs/common/risk_marks/{T}.json"
+    ],
+    "note": "これから作る: [[EXPECTATIONS-INVESTING-EPIC-1]] ③（弱気シナリオの案A。新しく出た・消えたリスク要因の見出しと MD&A の流動性の文の画面の表示。UI 共通化の側。読み方は docs/architecture/RISK_MARKS_UI_MEMO.md「リスク要因の見出しの変化と流動性の文」）。判定・理論株価には入れない"
+   },
+   {
+    "key": "risk_factor_changes",
+    "sources": [
+     "docs/common/risk_marks/{T}.json"
+    ],
+    "note": "これから作る: [[EXPECTATIONS-INVESTING-EPIC-1]] ③（弱気シナリオの案A。新しく出た・消えたリスク要因の見出しと MD&A の流動性の文の画面の表示。UI 共通化の側。読み方は docs/architecture/RISK_MARKS_UI_MEMO.md「リスク要因の見出しの変化と流動性の文」）。判定・理論株価には入れない"
+   },
+   {
+    "key": "sentences",
+    "sources": [
+     "docs/common/risk_marks/{T}.json"
+    ],
+    "note": "これから作る: [[EXPECTATIONS-INVESTING-EPIC-1]] ③（弱気シナリオの案A。新しく出た・消えたリスク要因の見出しと MD&A の流動性の文の画面の表示。UI 共通化の側。読み方は docs/architecture/RISK_MARKS_UI_MEMO.md「リスク要因の見出しの変化と流動性の文」）。判定・理論株価には入れない"
+   },
+   {
     "key": "shares_end",
     "sources": [
      "docs/common/multiples/{T}.json"
@@ -6277,6 +6350,13 @@
     "note": "残す（監査用）: 黒字化の予測の根拠（回帰の傾き・点・R²・基準の四半期）。予測年が動いた理由を、人（Claude Code）が profitability.json の根拠で確かめる（SOUN の 2026→2030 など）。画面は段階と年数だけ読む"
    },
    {
+    "key": "titles",
+    "sources": [
+     "docs/common/risk_marks/{T}.json"
+    ],
+    "note": "これから作る: [[EXPECTATIONS-INVESTING-EPIC-1]] ③（弱気シナリオの案A。新しく出た・消えたリスク要因の見出しと MD&A の流動性の文の画面の表示。UI 共通化の側。読み方は docs/architecture/RISK_MARKS_UI_MEMO.md「リスク要因の見出しの変化と流動性の文」）。判定・理論株価には入れない"
+   },
+   {
     "key": "top_voting_pct",
     "sources": [
      "docs/common/risk_marks/{T}.json"
@@ -6289,9 +6369,30 @@
      "docs/common/risk_marks/{T}.json"
     ],
     "note": "これから作る: [[EVENT-RISK-UNMODELED-1]]（DEF 14A の印〈関連当事者の取引・親族・議決権の集中〉の画面の表示。UI 共通化の側。読み方は docs/architecture/RISK_MARKS_UI_MEMO.md）。今は System Health の [U] が proxy.latest の状態を全銘柄で並べる"
+   },
+   {
+    "key": "vs_accession",
+    "sources": [
+     "docs/common/risk_marks/{T}.json"
+    ],
+    "note": "これから作る: [[EXPECTATIONS-INVESTING-EPIC-1]] ③（弱気シナリオの案A。新しく出た・消えたリスク要因の見出しと MD&A の流動性の文の画面の表示。UI 共通化の側。読み方は docs/architecture/RISK_MARKS_UI_MEMO.md「リスク要因の見出しの変化と流動性の文」）。判定・理論株価には入れない"
+   },
+   {
+    "key": "vs_period",
+    "sources": [
+     "docs/common/risk_marks/{T}.json"
+    ],
+    "note": "これから作る: [[EXPECTATIONS-INVESTING-EPIC-1]] ③（弱気シナリオの案A。新しく出た・消えたリスク要因の見出しと MD&A の流動性の文の画面の表示。UI 共通化の側。読み方は docs/architecture/RISK_MARKS_UI_MEMO.md「リスク要因の見出しの変化と流動性の文」）。判定・理論株価には入れない"
+   },
+   {
+    "key": "vs_titles",
+    "sources": [
+     "docs/common/risk_marks/{T}.json"
+    ],
+    "note": "これから作る: [[EXPECTATIONS-INVESTING-EPIC-1]] ③（弱気シナリオの案A。新しく出た・消えたリスク要因の見出しと MD&A の流動性の文の画面の表示。UI 共通化の側。読み方は docs/architecture/RISK_MARKS_UI_MEMO.md「リスク要因の見出しの変化と流動性の文」）。判定・理論株価には入れない"
    }
   ],
-  "written_key_count": 230,
+  "written_key_count": 243,
   "stale_keys": []
  }
 }

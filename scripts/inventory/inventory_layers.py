@@ -1042,6 +1042,8 @@ _COMMON.update(
            for k in ("atm", "going_concern", "material_weakness")},
         **{k: "これから作る: [[EVENT-RISK-UNMODELED-1]]（DEF 14A の印〈関連当事者の取引・親族・議決権の集中〉の画面の表示。UI 共通化の側。読み方は docs/architecture/RISK_MARKS_UI_MEMO.md）。今は System Health の [U] が proxy.latest の状態を全銘柄で並べる"
            for k in ("family", "related_party", "top_voting_pct", "voting_control")},
+        **{k: "これから作る: [[EXPECTATIONS-INVESTING-EPIC-1]] ③（弱気シナリオの案A。新しく出た・消えたリスク要因の見出しと MD&A の流動性の文の画面の表示。UI 共通化の側。読み方は docs/architecture/RISK_MARKS_UI_MEMO.md「リスク要因の見出しの変化と流動性の文」）。判定・理論株価には入れない"
+           for k in ("risk_factor_changes", "liquidity", "new_count", "removed_count", "vs_period", "vs_accession", "vs_titles", "titles", "new", "removed", "sentences")},
         "rules": "残す（監査用）: この JSON を作った規則の記録（回帰の方法・点の数・R²の下限・時点の基準・足し戻しの規則）。黒字化の予測の規則を変えた前後の比較のとき、人（Claude Code）が profitability.json で確かめる",
         "etf": "残す（写し）: 業種→ETF の写し。tests/test_sector_master.py が定数との一致を検査する（Market Pulse の sector_rotation.py は自分の SECTOR_MAP を持つ）",
     },
