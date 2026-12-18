@@ -62,7 +62,7 @@
     }
   },
   "upside_percent": -87.3,
-  "calculation_date": "2026-12-18T06:36:48+09:00",
+  "calculation_date": "2026-12-18T17:11:00+09:00",
   "formula": "Koichi式 v8.2.0（動的WACC + tapering DCF + FCFベース自動判定 + 成長オプション）",
   "dcf_type": "tapering",
   "growth": {
@@ -310,7 +310,7 @@
       -203055000.0
     ],
     "diluted_shares": 300131014,
-    "roe_10yr_avg": -0.3293556398919198,
+    "roe_10yr_avg": -0.4922737839451372,
     "roe_years_used": 6,
     "roe_outlier_adj": true,
     "current_price": 25.959999084472656,
@@ -335,7 +335,7 @@
     "moat_phase1_years_uncapped": 4,
     "pv_high": -37029554.92728917,
     "pv_terminal": -59373632.8868978,
-    "roe_used": -0.3293556398919198,
+    "roe_used": -0.4922737839451372,
     "fcf_floor_applied": 689808840.0,
     "fcf_floor_used_in_base": true,
     "fcf_growth_floor": 0.15,
@@ -399,7 +399,7 @@
       },
       "formula_verification": {
         "pass": true,
-        "detail": "α計算: ROE -32.9% × 60% / Rm 10.00% × 0.7 = 0.0000 (実際0.0000)"
+        "detail": "α計算: ROE -49.2% × 60% / Rm 10.00% × 0.7 = 0.0000 (実際0.0000)"
       },
       "anomaly_detection": {
         "pass": true,
@@ -436,6 +436,7 @@
     "qx": false,
     "qy": false
   },
+  "method_change": "PARSER-LAYER3-SINGLE-SOURCE-1-3",
   "method_change_applied": [
     "FCF-DEFINITION-SINGLE-SOURCE-1",
     "FCF-DEFINITION-SINGLE-SOURCE-1-2",
@@ -469,7 +470,8 @@
     "DA-TAG-SELECTION-RULES-1",
     "INSTANCE-GAP-ANY-AGE-1",
     "GROWTH-PREMIUM-REVERSE-DCF-UNIFY-1",
-    "PHASE2-CAP-NOT-APPLIED-1"
+    "PHASE2-CAP-NOT-APPLIED-1",
+    "PARSER-LAYER3-SINGLE-SOURCE-1-3"
   ],
   "iv_move": null,
   "fcf_history": [

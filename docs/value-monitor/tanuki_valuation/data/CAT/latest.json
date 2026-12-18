@@ -62,7 +62,7 @@
     }
   },
   "upside_percent": -40.7,
-  "calculation_date": "2026-12-18T06:45:06+09:00",
+  "calculation_date": "2026-12-18T17:18:19+09:00",
   "formula": "Koichi式 v8.2.0（動的WACC + two_stage DCF + FCFベース自動判定 + 成長オプション）",
   "dcf_type": "two_stage",
   "growth": {
@@ -239,7 +239,7 @@
       "total_transient_amount": 603000000,
       "ai_assessment": {
         "assessment": "transient",
-        "reasoning": "すべての項目が『一過性の事業再編費用』と明記されたリストラ費用であり、事業運営上の一時的な支出と判断される。"
+        "reasoning": "すべての項目が『一過性の事業再編費用』と明記されており、事業運営上の一時的なリストラ費用と判断される。"
       }
     },
     "action": "flagged",
@@ -366,7 +366,7 @@
       5151000000.0
     ],
     "diluted_shares": 460900000,
-    "roe_10yr_avg": 0.3412824297368841,
+    "roe_10yr_avg": 0.3415940217792442,
     "roe_years_used": 10,
     "roe_outlier_adj": false,
     "current_price": 569.6400146484375,
@@ -391,7 +391,7 @@
     "moat_phase1_years_uncapped": 6,
     "pv_high": 49851613260.35749,
     "pv_terminal": 70030268775.92316,
-    "roe_used": 0.3412824297368841,
+    "roe_used": 0.3415940217792442,
     "fcf_floor_applied": 0.0,
     "fcf_floor_used_in_base": false,
     "fcf_growth_floor": 0.15,
@@ -400,7 +400,7 @@
     "bull_multiplier": 1.2,
     "rpo_pv": 0.0,
     "growth_option_pv": 0,
-    "alpha_uncapped": 1.433386204894913,
+    "alpha_uncapped": 1.4346948914728253,
     "per_gaap_ttm_sec": 22.191453195120012,
     "per_forward_yf": 16.487349,
     "market_cap_sec": 262547082751.46484,
@@ -454,7 +454,7 @@
       },
       "formula_verification": {
         "pass": true,
-        "detail": "α計算: ROE 34.1% × 60% / Rm 10.00% × 0.7 = 1.4334 → cap適用 → 0.7000"
+        "detail": "α計算: ROE 34.2% × 60% / Rm 10.00% × 0.7 = 1.4347 → cap適用 → 0.7000"
       },
       "anomaly_detection": {
         "pass": true,
@@ -491,6 +491,7 @@
     "qx": false,
     "qy": false
   },
+  "method_change": "PARSER-LAYER3-SINGLE-SOURCE-1-3",
   "method_change_applied": [
     "FCF-DEFINITION-SINGLE-SOURCE-1",
     "FCF-DEFINITION-SINGLE-SOURCE-1-2",
@@ -524,7 +525,8 @@
     "DA-TAG-SELECTION-RULES-1",
     "INSTANCE-GAP-ANY-AGE-1",
     "GROWTH-PREMIUM-REVERSE-DCF-UNIFY-1",
-    "PHASE2-CAP-NOT-APPLIED-1"
+    "PHASE2-CAP-NOT-APPLIED-1",
+    "PARSER-LAYER3-SINGLE-SOURCE-1-3"
   ],
   "iv_move": null,
   "fcf_history": [
