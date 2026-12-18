@@ -5,7 +5,7 @@
 
 ## 今の状態（2026-12-17 終業）
 
-- BACKLOG.md のアクティブは **23件**（`^### [` の機械カウント）。ゲート: pytest 3539件通過・失敗0・skip 4、audit 0、rcc NG 0・WARN 230、browser_checks 7本通過。二重の規則（CHECK-INV-3）は NG 0・WARN 0。コマンド: `env -u DISCORD_WEB_HOOK python -m pytest tests/ src/subport/day_trade/test_logic.py -q -p no:cacheprovider`（`PYTHONUTF8=1`。約6〜8分。長いので分けるときは`-k`で絞る）＋`common/sec_data/audit.py`＋`report_consistency_check.py --fail-on-ng`
+- BACKLOG.md のアクティブは **24件**（`^### [` の機械カウント）。ゲート: pytest 3539件通過・失敗0・skip 4、audit 0、rcc NG 0・WARN 230、browser_checks 7本通過。二重の規則（CHECK-INV-3）は NG 0・WARN 0。コマンド: `env -u DISCORD_WEB_HOOK python -m pytest tests/ src/subport/day_trade/test_logic.py -q -p no:cacheprovider`（`PYTHONUTF8=1`。約6〜8分。長いので分けるときは`-k`で絞る）＋`common/sec_data/audit.py`＋`report_consistency_check.py --fail-on-ng`
 - **12-17 に公開したもの**: ①開示の本文の保存 `common/filing_text/`（STONKS-DEFICIT-REALITY-EPIC-1 ③。27銘柄・240本・gzip 12.9MB。MD&A・リスク要因・内部統制の節〈10-Q Item 4／10-K Item 9A〉・DEF 14A）②リスクの印 `common/risk_marks.py`（④のデータの側。疑義・内部統制の欠陥・ATM。金額なし。参考表示で判定に入れない）と System Health [T]・[U] ③TAIL の ctrl は保存を読むだけ（`assess_controls` の1か所）・節の切れ28節の直し（TAIL-ITEM-CROSSREF-CUT-1）。理論株価・判定の変化0。この EPIC は④の画面（`docs/architecture/RISK_MARKS_UI_MEMO.md` を UI共通化のチャットへ）と ATM の金額（Grok の許可後）が残り。ほかに手順69 ①・70 が合格
 - **発火待ち**: 手順72（Grok の使用量の記録、7本のワークフローの次の本番の実行）・手順68（`iv_move`）・手順69 ②（±2σの夜）。**手順71**（12-20 の SEC Data Update・12-21 の TAIL の回の後に System Health [T]・[U] を見る）が新しい
 - **持ち場の分担**: **画面の作業はすべて UI共通化のチャット。このチャットは土台とデータ**（コード・保存・検査・出力の一覧。画面に出す部分は読み方のメモ〈例: `docs/architecture/RISK_MARKS_UI_MEMO.md`〉を渡す）。MACRO PULSE と金利の画面は**別のチャットが持つ**（このチャットでは直さない。worktree の `macro-outlook-1`・`rate-turn-screen-1`・`rates-*` と、ブランチ `feature/macro-pulse-*` も触らない）
