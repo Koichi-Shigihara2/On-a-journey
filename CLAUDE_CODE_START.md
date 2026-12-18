@@ -7,7 +7,7 @@
 
 - BACKLOG.md のアクティブは **24件**（`^### [` の機械カウント）。ゲート: pytest 3539件通過・失敗0・skip 4、audit 0、rcc NG 0・WARN 230、browser_checks 7本通過。二重の規則（CHECK-INV-3）は NG 0・WARN 0。コマンド: `env -u DISCORD_WEB_HOOK python -m pytest tests/ src/subport/day_trade/test_logic.py -q -p no:cacheprovider`（`PYTHONUTF8=1`。約6〜8分。長いので分けるときは`-k`で絞る）＋`common/sec_data/audit.py`＋`report_consistency_check.py --fail-on-ng`
 - **12-17 に公開したもの**: ①開示の本文の保存 `common/filing_text/`（STONKS-DEFICIT-REALITY-EPIC-1 ③。27銘柄・240本・gzip 12.9MB。MD&A・リスク要因・内部統制の節〈10-Q Item 4／10-K Item 9A〉・DEF 14A）②リスクの印 `common/risk_marks.py`（④のデータの側。疑義・内部統制の欠陥・ATM。金額なし。参考表示で判定に入れない）と System Health [T]・[U] ③TAIL の ctrl は保存を読むだけ（`assess_controls` の1か所）・節の切れ28節の直し（TAIL-ITEM-CROSSREF-CUT-1）。理論株価・判定の変化0。この EPIC は④の画面（`docs/architecture/RISK_MARKS_UI_MEMO.md` を UI共通化のチャットへ）と ATM の金額（Grok の許可後）が残り。ほかに手順69 ①・70 が合格
-- **発火待ち**: 手順68（`iv_move`）・手順69 ②（±2σの夜）。**手順71**（12-20 の SEC Data Update・12-21 の TAIL の回の後に System Health [T]・[U] を見る）が新しい
+- **発火待ち**: 手順72（Grok の使用量の記録、7本のワークフローの次の本番の実行）・手順68（`iv_move`）・手順69 ②（±2σの夜）。**手順71**（12-20 の SEC Data Update・12-21 の TAIL の回の後に System Health [T]・[U] を見る）が新しい
 - **持ち場の分担**: **画面の作業はすべて UI共通化のチャット。このチャットは土台とデータ**（コード・保存・検査・出力の一覧。画面に出す部分は読み方のメモ〈例: `docs/architecture/RISK_MARKS_UI_MEMO.md`〉を渡す）。MACRO PULSE と金利の画面は**別のチャットが持つ**（このチャットでは直さない。worktree の `macro-outlook-1`・`rate-turn-screen-1`・`rates-*` と、ブランチ `feature/macro-pulse-*` も触らない）
 
 - **運用の決まり（2026-12-11）: Market Data Daily を手で動かすのは米国の引け（21:00Z ごろ。冬時間。引けの20分後の21:20Z 以降）の後だけ。** 取引時間中に動かすと、その日の足が暫定（`_provisional`・途中の値）で保存される（12-10 は手順62 で 15:30Z に動かし、全577行が途中の値になった）。起動ガードは、暫定の行を「終値がそろっている」に数えていたため、引けの後の起動 3回（20:25Z 以降）がすべて cancelled になった。ガードは暫定を数えないよう直した（`common/market_data/daily_guard.py`）。暫定の行は `python scripts/analysis/daily_intraday_rows_scan.py --out X` → `python common/market_data/fetcher.py --repair-provisional X` で確定値にできる
@@ -28,6 +28,13 @@
 ## 次回の確認手順（未済のものだけ。日時〈JST〉の順。番号は前のまま〈BACKLOGが番号を参照するため〉）
 
 済んだ手順・日付つきの確認の記録は `docs/history/CLAUDE_CODE_START_HISTORY.md`。各項目は「日時｜期限｜確認の手順」。
+
+72. **Grok の使用量の記録（`common/ai_usage/`）の、Grok を呼ぶ7本のワークフローでの最初の本番の実行の確認**（`[[EXPECTATIONS-INVESTING-EPIC-1]]` 案B の記録の仕組み、2026-12-18 公開。EPIC は移設済み）
+   - 日時: それぞれ次の本番の実行の後（毎日: `TANUKI VALUATION Daily Update`・`Market_Pulse_Update`・`MACRO_PULSE_Update`、平日 17:00 JST: `TANUKI TAIL RSS Monitor`、月曜: `TANUKI TAIL SEC Items Update`・`TANUKI TAIL SEC Ctrl Update`、`Adjusted_EPS_Data_Update` は次の回）
+   - 期限: 12-22（月）。月曜の2本が間に合わなければ 12-23 まで
+   - 確認: 各ワークフローについて `gh run list --workflow <名前> --limit 3` で次の本番の実行を選び、`gh run view <id> --log` で ①push の再試行（`push_with_retry.sh`）がぶつかって失敗していない ②その回で Grok を呼んだなら、`git log -3 --stat origin/kaihatsu` に `common/ai_usage/{YYYY-MM}/{ワークフロー名}.jsonl`（名前は `GITHUB_WORKFLOW` の英数字以外を `_` にしたもの。例 `TANUKI_TAIL_RSS_Monitor.jsonl`・`TANUKI_VALUATION_Daily_Update.jsonl`）の追記が入っている。Grok を呼ばない回はファイルが無くてよい（失敗ではない）
+   - 合格: 7本それぞれで、Grok を呼んだ回に自分のファイルだけが commit され、push が成功している。ほかのワークフローのファイルを触っていない。`python scripts/ai_usage_summary.py` で本番の回の費用が集計できる
+   - 不合格: push が衝突して失敗した・ファイルが commit されない・別のファイルに混ざった → 直さずに報告（その workflow の `git add` と `GITHUB_WORKFLOW` の名前を確かめる）
 
 71. **開示の本文の保存とリスクの印の、最初の週次の回の確認**（`[[STONKS-DEFICIT-REALITY-EPIC-1]]` ③・④のデータの側、2026-12-17 公開）
    - 日時: ①12-20（日）の `SEC_Data_Update` の後 ②12-21（月）の `TANUKI_TAIL_SEC_Items`（10:20 JST）・`TANUKI_TAIL_SEC_Ctrl`（10:00 JST）の後
