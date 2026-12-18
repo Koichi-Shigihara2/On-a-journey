@@ -59,7 +59,7 @@ def test_postprocess_drops_unsupported_points_and_marks_speculation(tmp_path):
     assert [p["title"] for p in res["points"]] == ["買収の統合", "確かな点"]
     assert [d["reason"].split(":")[0] for d in res["dropped"]] == ["根拠の ID が無い", "材料に無い ID", "材料に無い数値"] and "48" in res["dropped"][2]["reason"]
     first, second = res["points"]
-    assert first["id_in_why"] and not second["id_in_why"]                              # why に「N1」が残っている点に印
+    assert first["id_in_why"] and not second["id_in_why"] and "N1" not in first["why"]       # why の「N1」は消して、消したことを印に残す
     assert first["speculative"] and not second["speculative"]                          # 「可能性がある」は推測の印
     assert first["evidence"][0]["text"] == m["N"][0]["t"] and first["evidence"][0]["kind"] == "new_risk_factor_heading"   # 画面は原文
     assert first["mitigating"][0]["evidence"][0]["id"] == "L1" and first["no_mitigation_reason"] == ""
@@ -67,9 +67,13 @@ def test_postprocess_drops_unsupported_points_and_marks_speculation(tmp_path):
     assert bs.postprocess({"foo": 1}, m)["points"] == [] and bs.postprocess("x", m)["dropped"]
 
 
-def test_ids_in_why_are_not_counted_as_numbers_and_id_only_sentences_go():
-    assert bs.clean_why("売上は減る。R29、R28、R27にその記述がある。") == "売上は減る。"
-    assert bs.clean_why("買収が難しい（N1）可能性がある。") == "買収が難しい可能性がある。"
+def test_ids_and_marked_are_stripped_from_the_sentence_and_the_sentence_stays():
+    assert bs.strip_ids("R3でAIの問題が悪化を招くと明記されている。R1の技術変化への対応失敗と連動する。") == ("AIの問題が悪化を招くと明記されている。技術変化への対応失敗と連動する。", True)
+    assert bs.strip_ids("N1とN2が前年書類にない新規リスクとして追加されており、予算の削減が収益に影響する。")[0] == "前年書類にない新規リスクとして追加されており、予算の削減が収益に影響する。"
+    assert bs.strip_ids("E1で2026年1月20日に監査法人の交代がmarked trueで開示されている。")[0] == "2026年1月20日に監査法人の交代が開示されている。"
+    assert bs.strip_ids("売上は減る。R29、R28、R27にその記述がある。") == ("売上は減る。", True)          # ID を述べるだけだった文は捨てる
+    assert bs.strip_ids("買収が難しい（N1）可能性がある。") == ("買収が難しい可能性がある。", True)
+    assert bs.strip_ids("ID の無い文。") == ("ID の無い文。", False)
     assert bs.clean_why("K1とR3がこれを直接示す。") == ""
 
 
@@ -117,5 +121,5 @@ def test_ai_reference_is_not_read_by_judgement_code():
 def test_prompt_version_2_tells_the_model_not_to_write_ids_or_field_names():
     assert bs.PROMPT_VERSION == 2 and "ID（R1・K2・E3 など）" in bs.SYSTEM and "marked" in bs.SYSTEM
     m = {"ticker": "T", "docs": {"risk_factors": "10-K 2026FY"}, "R": [{"id": "R1", "t": "a"}], "N": [], "K": [], "P": [], "E": [], "L": []}
-    leak = bs.postprocess({"bear_points": [{"title": "x", "why": "marked が true で開示された。", "evidence_ids": ["R1"]}]}, m)["points"][0]
-    assert leak["id_in_why"]
+    leak = bs.postprocess({"bear_points": [{"title": "x", "why": "R1に書かれた state が重い。", "evidence_ids": ["R1"]}]}, m)["points"][0]
+    assert leak["id_in_why"] and "R1" not in leak["why"] and leak["field_name_left"]

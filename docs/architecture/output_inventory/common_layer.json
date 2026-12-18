@@ -302,7 +302,7 @@
     },
     {
      "file": "common/ai_reference/bear_story_build.py",
-     "line": 251,
+     "line": 270,
      "func": "build_one",
      "how": "保存済みファイル",
      "via": "common/filing_text/store.py::read_record",
@@ -310,7 +310,7 @@
     },
     {
      "file": "common/ai_reference/bear_story_build.py",
-     "line": 257,
+     "line": 276,
      "func": "build_one",
      "how": "保存済みファイル",
      "via": "common/filing_text/store.py::read_record",
@@ -318,7 +318,7 @@
     },
     {
      "file": "common/ai_reference/bear_story_build.py",
-     "line": 264,
+     "line": 283,
      "func": "stale",
      "how": "保存済みファイル",
      "via": "common/filing_text/store.py::read_record",
@@ -326,7 +326,7 @@
     },
     {
      "file": "common/ai_reference/bear_story_build.py",
-     "line": 301,
+     "line": 320,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "common/filing_text/store.py::read_record",
@@ -2555,7 +2555,7 @@
     {
      "file": "common/ai_reference/bear_story_build.py",
      "func": "update_all",
-     "line": 290
+     "line": 309
     }
    ],
    "writers_outside_layer": [],
@@ -2625,7 +2625,7 @@
    "readers": [
     {
      "file": "common/ai_reference/bear_story_build.py",
-     "line": 228,
+     "line": 247,
      "func": "path_for",
      "how": "保存済みファイル",
      "via": "grep",
@@ -2633,7 +2633,7 @@
     },
     {
      "file": "common/ai_reference/bear_story_build.py",
-     "line": 233,
+     "line": 252,
      "func": "load",
      "how": "保存済みファイル",
      "via": "AST",
@@ -2641,7 +2641,7 @@
     },
     {
      "file": "common/ai_reference/bear_story_build.py",
-     "line": 264,
+     "line": 283,
      "func": "stale",
      "how": "保存済みファイル",
      "via": "common/ai_reference/bear_story_build.py::load",
@@ -2649,7 +2649,7 @@
     },
     {
      "file": "common/ai_reference/bear_story_build.py",
-     "line": 302,
+     "line": 321,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "common/ai_reference/bear_story_build.py::load",
@@ -2681,14 +2681,6 @@
     },
     {
      "file": "tests/test_bear_story.py",
-     "line": 87,
-     "func": "test_rebuild_only_when_the_latest_periodic_filing_changes",
-     "how": "保存済みファイル",
-     "via": "common/ai_reference/bear_story_build.py::load",
-     "type": "テスト"
-    },
-    {
-     "file": "tests/test_bear_story.py",
      "line": 91,
      "func": "test_rebuild_only_when_the_latest_periodic_filing_changes",
      "how": "保存済みファイル",
@@ -2705,7 +2697,15 @@
     },
     {
      "file": "tests/test_bear_story.py",
-     "line": 100,
+     "line": 99,
+     "func": "test_rebuild_only_when_the_latest_periodic_filing_changes",
+     "how": "保存済みファイル",
+     "via": "common/ai_reference/bear_story_build.py::load",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_bear_story.py",
+     "line": 104,
      "func": "test_health_check_v_follows_the_latest_filing",
      "how": "保存済みファイル",
      "via": "common/ai_reference/bear_story_build.py::load",
@@ -2713,7 +2713,7 @@
     },
     {
      "file": "tests/test_bear_story.py",
-     "line": 102,
+     "line": 106,
      "func": "test_health_check_v_follows_the_latest_filing",
      "how": "保存済みファイル",
      "via": "common/ai_reference/bear_story_build.py::load",
@@ -2721,7 +2721,7 @@
     },
     {
      "file": "tests/test_bear_story.py",
-     "line": 105,
+     "line": 109,
      "func": "test_health_check_v_follows_the_latest_filing",
      "how": "保存済みファイル",
      "via": "common/ai_reference/bear_story_build.py::load",
@@ -2830,7 +2830,7 @@
     },
     {
      "file": "common/ai_reference/bear_story_build.py",
-     "line": 251,
+     "line": 270,
      "func": "build_one",
      "how": "保存済みファイル",
      "via": "common/ai_reference/bear_story_build.py::_events",
@@ -2838,7 +2838,7 @@
     },
     {
      "file": "common/ai_reference/bear_story_build.py",
-     "line": 283,
+     "line": 302,
      "func": "update_all",
      "how": "保存済みファイル",
      "via": "common/ai_reference/bear_story_build.py::_events",
@@ -2846,7 +2846,7 @@
     },
     {
      "file": "common/ai_reference/bear_story_build.py",
-     "line": 301,
+     "line": 320,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "common/ai_reference/bear_story_build.py::_events",
@@ -4783,7 +4783,7 @@
    "dir": "common/ai_reference",
    "file": "common/ai_reference/bear_story_build.py",
    "decision": "残す（2026-11-27）",
-   "lines": 306,
+   "lines": 325,
    "workflows": [
     ".github/workflows/TANUKI_TAIL_RSS_Monitor.yml"
    ],
@@ -6554,6 +6554,13 @@
     "note": "残す（監査用）: 黒字化の予測の根拠（回帰の傾き・点・R²・基準の四半期）。予測年が動いた理由を、人（Claude Code）が profitability.json の根拠で確かめる（SOUN の 2026→2030 など）。画面は段階と年数だけ読む"
    },
    {
+    "key": "field_name_left",
+    "sources": [
+     "docs/common/ai_reference/bear_story/{T}.json"
+    ],
+    "note": "残す（確認用）: 弱気シナリオの案A・案B（[[EXPECTATIONS-INVESTING-EPIC-1]]、2026-12-18 完了）の出力。画面（UI 共通化のチャットが作る。読み方は docs/architecture/RISK_MARKS_UI_MEMO.md「リスク要因の見出しの変化と流動性の文」「弱気の筋書き」）が読む。今は System Health の [V] と人（Claude Code）が読んで確かめる。判定・理論株価には入れない"
+   },
+   {
     "key": "fiscal_year_end",
     "sources": [
      "docs/common/profitability.json"
@@ -6600,7 +6607,7 @@
     "sources": [
      "docs/common/ai_reference/bear_story/{T}.json"
     ],
-    "note": ""
+    "note": "残す（確認用）: 弱気シナリオの案A・案B（[[EXPECTATIONS-INVESTING-EPIC-1]]、2026-12-18 完了）の出力。画面（UI 共通化のチャットが作る。読み方は docs/architecture/RISK_MARKS_UI_MEMO.md「リスク要因の見出しの変化と流動性の文」「弱気の筋書き」）が読む。今は System Health の [V] と人（Claude Code）が読んで確かめる。判定・理論株価には入れない"
    },
    {
     "key": "impairment",
@@ -6834,7 +6841,7 @@
     "note": "残す（確認用）: 弱気シナリオの案A・案B（[[EXPECTATIONS-INVESTING-EPIC-1]]、2026-12-18 完了）の出力。画面（UI 共通化のチャットが作る。読み方は docs/architecture/RISK_MARKS_UI_MEMO.md「リスク要因の見出しの変化と流動性の文」「弱気の筋書き」）が読む。今は System Health の [V] と人（Claude Code）が読んで確かめる。判定・理論株価には入れない"
    }
   ],
-  "written_key_count": 274,
+  "written_key_count": 275,
   "stale_keys": []
  }
 }

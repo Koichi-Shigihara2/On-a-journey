@@ -161,16 +161,34 @@ def _evidence(i: str, x: Dict[str, Any], m: Dict[str, Any]) -> Dict[str, Any]:
     return {"id": i, "kind": kind, "text": text, "source": source}
 
 
-def clean_why(why: str) -> str:
-    """why の中の ID だけを述べる短い文（「R29、R28にその記述がある」）は捨てる。括弧の中の ID は外す。"""
-    keep = []
-    for s in re.split(r"(?<=。)", why):
-        if _ID_RE.search(s):
-            if len(_ID_RE.sub("", s).strip("、。 ()（）と・")) <= 10:          # ID を外すと短い残りしかない文（「…にその記述がある」「…が該当する」）
+_ID_ONE = r"(?<![A-Za-z0-9])[RNKPEL]\d{1,3}(?!\d)"
+_ID_RUN_RE = re.compile(_ID_ONE + r"(?:\s*(?:[/・、,]|および|や|と)\s*" + _ID_ONE + r")*(?:にも|でも|には|では|とも|より、?|から|を|に|で|の|は|が|も|と)?")
+_ID_PAREN_RE = re.compile(r"[（(]\s*" + _ID_ONE + r"(?:\s*[/・、,]\s*" + _ID_ONE + r")*\s*[）)]")
+_MARKED_RE = re.compile(r"marked\s*(?:が|は|=|:)?\s*(?:true|false)(?:で|と)?")
+
+
+def strip_ids(text: str) -> Tuple[str, bool]:
+    """文の中の材料の ID（「R3で」「E1とE2が」「（N1）」）と「marked true」を機械的に消し、文として残す。
+    消した後に短い断片（ID を述べるだけだった文: 「…にその記述がある」）しか残らない文は捨てる。返り値は (消した後の文, 消したか)。"""
+    removed, keep = False, []
+    for s in re.split(r"(?<=。)", text or ""):
+        has = bool(_ID_RE.search(s) or _MARKED_RE.search(s))
+        if has:
+            removed = True
+            s = _ID_PAREN_RE.sub("", s)
+            s = _ID_RUN_RE.sub("", s)
+            s = _MARKED_RE.sub("", s)
+            s = re.sub(r"、\s*、+", "、", s)
+            s = re.sub(r"^[、,\s]+", "", s)
+            s = re.sub(r"\s{2,}", " ", s)
+            if len(s.strip("、。 ()（）と・")) <= 10:
                 continue
-            s = re.sub(r"[（(]\s*(?:[RNKPEL]\d{1,3}[、,・\s]*)+[）)]", "", s)      # 括弧の中の ID だけ外す（文の途中の ID は、画面の根拠の ID の札と対応するので残す）
         keep.append(s)
-    return "".join(keep).strip()
+    return "".join(keep).strip(), removed
+
+
+def clean_why(why: str) -> str:
+    return strip_ids(why)[0]
 
 
 def _corpus(m: Dict[str, Any]) -> str:
@@ -194,7 +212,7 @@ def postprocess(out: Any, m: Dict[str, Any]) -> Dict[str, Any]:
         if not isinstance(p, dict):
             res["dropped"].append({"title": "", "reason": "点の形が違う"})
             continue
-        title, why = str(p.get("title") or ""), clean_why(str(p.get("why") or ""))
+        (title, t_removed), (why, w_removed) = strip_ids(str(p.get("title") or "")), strip_ids(str(p.get("why") or ""))
         ids = [i for i in (p.get("evidence_ids") or []) if isinstance(i, str)]
         if not ids:
             res["dropped"].append({"title": title, "reason": "根拠の ID が無い"})
@@ -217,7 +235,8 @@ def postprocess(out: Any, m: Dict[str, Any]) -> Dict[str, Any]:
             continue
         weight = p.get("weight") if p.get("weight") in ("大", "中", "小") else "中"
         res["points"].append({"title": title, "why": why, "weight": weight, "speculative": bool(_SPECULATIVE_RE.search(title + why)),
-                              "id_in_why": bool(_ID_RE.search(title + " " + why) or _FIELD_NAME_RE.search(title + " " + why)),
+                              "id_in_why": bool(t_removed or w_removed),          # true＝title・why から材料の ID・項目名を消した（記録）
+                              "field_name_left": bool(_FIELD_NAME_RE.search(title + " " + why)),
                               "evidence": [_evidence(i, idx[i], m) for i in ids], "mitigating": mits,
                               "no_mitigation_reason": "" if mits else str(p.get("no_mitigation_reason") or "")})
     res["points"] = res["points"][:MAX_POINTS]
