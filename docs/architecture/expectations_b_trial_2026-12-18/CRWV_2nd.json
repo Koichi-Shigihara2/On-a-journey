@@ -1,0 +1,107 @@
+{
+ "ticker": "CRWV",
+ "usage": {
+  "prompt_tokens": 2821,
+  "completion_tokens": 288,
+  "cost_in_usd_ticks": 34794500
+ },
+ "raw": {
+  "insufficient": false,
+  "reason": "",
+  "bear_points": [
+   {
+    "title": "内部統制の重大な弱点",
+    "why": "2026Q3および2026Q2に内部統制の重大な弱点を識別した。財務報告の信頼性に直接影響する。",
+    "evidence_ids": [
+     "K1",
+     "K3"
+    ],
+    "mitigating": [],
+    "no_mitigation_reason": "K の文を見たが、この点の緩和は無い",
+    "weight": "大"
+   },
+   {
+    "title": "顧客集中による収益依存",
+    "why": "収益の大部分が少数の顧客による。1社または数社の喪失で事業・財務に悪影響が出る。",
+    "evidence_ids": [
+     "R5"
+    ],
+    "mitigating": [],
+    "no_mitigation_reason": "R の文を見たが、この点の緩和は無い",
+    "weight": "大"
+   },
+   {
+    "title": "転換社債の流動負債化リスク",
+    "why": "Notesが流動負債に分類されるとネット運転資本が大幅に減少する。新規リスクとして前四半期に無かった。",
+    "evidence_ids": [
+     "N2"
+    ],
+    "mitigating": [],
+    "no_mitigation_reason": "N と L の文を見たが、この点の緩和は無い",
+    "weight": "中"
+   }
+  ]
+ },
+ "processed": {
+  "insufficient": false,
+  "reason": "",
+  "points": [
+   {
+    "title": "内部統制の重大な弱点",
+    "why": "2026Q3および2026Q2に内部統制の重大な弱点を識別した。財務報告の信頼性に直接影響する。",
+    "weight": "大",
+    "speculative": false,
+    "evidence": [
+     {
+      "id": "K1",
+      "kind": "risk_mark",
+      "text": "Risks Related to Financial and Accounting Matters We have identified material weaknesses in our internal control over financial reporting.",
+      "source": "material_weakness・identified・2026Q3"
+     },
+     {
+      "id": "K3",
+      "kind": "risk_mark",
+      "text": "We have also concluded that these material weaknesses continued to exist as of June 30, 2026.",
+      "source": "material_weakness・identified・2026Q2"
+     }
+    ],
+    "mitigating": [],
+    "no_mitigation_reason": "K の文を見たが、この点の緩和は無い"
+   },
+   {
+    "title": "顧客集中による収益依存",
+    "why": "収益の大部分が少数の顧客による。1社または数社の喪失で事業・財務に悪影響が出る。",
+    "weight": "大",
+    "speculative": false,
+    "evidence": [
+     {
+      "id": "R5",
+      "kind": "risk_factor_heading",
+      "text": "A substantial portion of our revenue is driven by a limited number of our customers, and the loss of, or a significant reduction in, spending from one or a few of our top customers would adversely affect our business, operating results, financial condition, and prospects.",
+      "source": "リスク要因 10-Q 2026Q3"
+     }
+    ],
+    "mitigating": [],
+    "no_mitigation_reason": "R の文を見たが、この点の緩和は無い"
+   },
+   {
+    "title": "転換社債の流動負債化リスク",
+    "why": "Notesが流動負債に分類されるとネット運転資本が大幅に減少する。新規リスクとして前四半期に無かった。",
+    "weight": "中",
+    "speculative": false,
+    "evidence": [
+     {
+      "id": "N2",
+      "kind": "new_risk_factor_heading",
+      "text": "Notes as a current liability (rather than long term liability), which would result in a material reduction of our net working capital.",
+      "source": "リスク要因 10-Q 2026Q3"
+     }
+    ],
+    "mitigating": [],
+    "no_mitigation_reason": "N と L の文を見たが、この点の緩和は無い"
+   }
+  ],
+  "dropped": [],
+  "dropped_mitigating": 0
+ }
+}

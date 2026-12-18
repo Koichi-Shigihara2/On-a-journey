@@ -1,0 +1,102 @@
+{
+  "ticker": "SOUN",
+  "label": "AI の要約・参考（判定・理論株価には入っていません）",
+  "model": "grok-4.3",
+  "prompt_version": 1,
+  "basis": {
+    "accession": "0001840856-26-000028",
+    "period": "2026Q3",
+    "form": "10-Q",
+    "prompt_version": 1
+  },
+  "docs": {
+    "risk_factors": "10-Q 2026Q3",
+    "prior": "10-Q 2026Q2",
+    "liquidity": "10-Q 2026Q3"
+  },
+  "material_sha": "dd386569d44f91cd",
+  "generated_at": "2026-12-18T03:17:25Z",
+  "insufficient": false,
+  "reason": "",
+  "points": [
+    {
+      "title": "LivePerson買収の統合・収益化リスク",
+      "why": "買収の想定利益が実現せず、統合が想定より困難・高コスト・時間を要する可能性がある。LivePersonの収益は買収前から減少しており、トレンドを反転できない可能性がある。",
+      "weight": "大",
+      "speculative": true,
+      "evidence": [
+        {
+          "id": "R1",
+          "kind": "risk_factor_heading",
+          "text": "We may not realize the anticipated benefits of the LivePerson Acquisition, and integrating LivePerson s business may be more difficult, costly or time-consuming than we expect.",
+          "source": "リスク要因 10-Q 2026Q3"
+        },
+        {
+          "id": "R2",
+          "kind": "risk_factor_heading",
+          "text": "LivePerson s revenue declined in periods preceding the acquisition, and we may be unable to reverse that trend.",
+          "source": "リスク要因 10-Q 2026Q3"
+        }
+      ],
+      "mitigating": [
+        {
+          "point": "LivePersonの2026年転換社債はほぼ全額返済済み",
+          "evidence": [
+            {
+              "id": "L2",
+              "kind": "liquidity",
+              "text": "We also assumed LivePerson s convertible notes due 2026, substantially all of which have since been repaid, and LivePerson s contractual obligations, including operating lease and purchase commitments.",
+              "source": "MD&A 10-Q 2026Q3"
+            }
+          ]
+        }
+      ],
+      "no_mitigation_reason": ""
+    },
+    {
+      "title": "のれん・無形資産の減損リスク",
+      "why": "総資産の相当部分がのれん・無形資産で構成されており、減損の対象となる。",
+      "weight": "中",
+      "speculative": false,
+      "evidence": [
+        {
+          "id": "R3",
+          "kind": "risk_factor_heading",
+          "text": "A substantial portion of our total assets consists of goodwill and intangible assets, which are subject to impairment.",
+          "source": "リスク要因 10-Q 2026Q3"
+        }
+      ],
+      "mitigating": [],
+      "no_mitigation_reason": "Lの現金・債務文とR・Kを見たが、この点の緩和は無い"
+    },
+    {
+      "title": "内部統制の重大な弱点",
+      "why": "2026Q3およびQ2でmaterial weaknessが識別されており、統制環境への投資が必要とされている。",
+      "weight": "中",
+      "speculative": false,
+      "evidence": [
+        {
+          "id": "K1",
+          "kind": "risk_mark",
+          "text": "We expect our general and administrative expenses to increase in the short term as we invest in our control environment to remediate the existing material weaknesses and the costs incurred for the potential acquisitions.",
+          "source": "material_weakness・identified・2026Q3"
+        },
+        {
+          "id": "K3",
+          "kind": "risk_mark",
+          "text": "We expect our general and administrative expenses to increase in the short term as we invest in our control environment to remediate the existing material weaknesses and the costs incurred for the potential acquisitions.",
+          "source": "material_weakness・identified・2026Q2"
+        }
+      ],
+      "mitigating": [],
+      "no_mitigation_reason": "KとLを見たが、この点の緩和は無い"
+    }
+  ],
+  "dropped": [],
+  "dropped_mitigating": 0,
+  "usage": {
+    "prompt_tokens": 1976,
+    "completion_tokens": 368,
+    "cost_in_usd_ticks": 47181000
+  }
+}

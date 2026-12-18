@@ -1,0 +1,142 @@
+{
+ "ticker": "NVDA",
+ "usage": {
+  "prompt_tokens": 2387,
+  "completion_tokens": 310,
+  "cost_in_usd_ticks": 46623500
+ },
+ "raw": {
+  "insufficient": false,
+  "reason": "",
+  "bear_points": [
+   {
+    "title": "内部統制の重大な弱点",
+    "why": "2026Q4でmaterial weaknessが特定された。財務報告の正確性と適時性に悪影響を及ぼす可能性がある。",
+    "evidence_ids": [
+     "K1",
+     "N3"
+    ],
+    "mitigating": [],
+    "no_mitigation_reason": "KとNの文を見たが是正済みや緩和の記述はない",
+    "weight": "大"
+   },
+   {
+    "title": "経営陣の交代と提出遅延",
+    "why": "2026年11-12月に複数回の5.02とNT 10-Qが発生。リーダーシップの不安定さと報告遅れを示す。",
+    "evidence_ids": [
+     "E1",
+     "E2",
+     "E3",
+     "E4"
+    ],
+    "mitigating": [],
+    "no_mitigation_reason": "Eの文を見たが緩和の記述はない",
+    "weight": "大"
+   },
+   {
+    "title": "Hugging Face買収に伴うリスク",
+    "why": "2026年9月に買収合意したが規制承認やプラットフォーム変更のリスクが明記されている。期待利益の実現が制限される可能性。",
+    "evidence_ids": [
+     "N12",
+     "N13",
+     "N14"
+    ],
+    "mitigating": [],
+    "no_mitigation_reason": "Nの文を見たが緩和の記述はない",
+    "weight": "中"
+   }
+  ]
+ },
+ "processed": {
+  "insufficient": false,
+  "reason": "",
+  "points": [
+   {
+    "title": "内部統制の重大な弱点",
+    "why": "2026Q4でmaterial weaknessが特定された。財務報告の正確性と適時性に悪影響を及ぼす可能性がある。",
+    "weight": "大",
+    "speculative": true,
+    "evidence": [
+     {
+      "id": "K1",
+      "kind": "risk_mark",
+      "text": "As described in Part I, Item 4, Controls and Procedures of this Quarterly Report on Form 10-Q, we identified material weaknesses in our internal control over financial reporting.",
+      "source": "material_weakness・identified・2026Q4"
+     },
+     {
+      "id": "N3",
+      "kind": "new_risk_factor_heading",
+      "text": "We have identified material weaknesses in our internal control over financial reporting, and if we fail to remediate the material weaknesses or otherwise maintain proper and effective internal controls, our ability to accurately and timely report our financial results could be adversely affected.",
+      "source": "リスク要因 10-Q 2026Q4"
+     }
+    ],
+    "mitigating": [],
+    "no_mitigation_reason": "KとNの文を見たが是正済みや緩和の記述はない"
+   },
+   {
+    "title": "経営陣の交代と提出遅延",
+    "why": "2026年11-12月に複数回の5.02とNT 10-Qが発生。リーダーシップの不安定さと報告遅れを示す。",
+    "weight": "大",
+    "speculative": false,
+    "evidence": [
+     {
+      "id": "E1",
+      "kind": "event",
+      "text": "CEO・CFO の交代らしい（5.02）（8-K 5.02）",
+      "source": "8-K 2026-12-09"
+     },
+     {
+      "id": "E2",
+      "kind": "event",
+      "text": "四半期報告の提出の遅れ（NT 10-Q）（8-K NT 10-Q）",
+      "source": "8-K 2026-12-04"
+     },
+     {
+      "id": "E3",
+      "kind": "event",
+      "text": "CEO・CFO の交代らしい（5.02）（8-K 5.02）",
+      "source": "8-K 2026-11-23"
+     },
+     {
+      "id": "E4",
+      "kind": "event",
+      "text": "CEO・CFO の交代らしい（5.02）（8-K 5.02）",
+      "source": "8-K 2026-11-12"
+     }
+    ],
+    "mitigating": [],
+    "no_mitigation_reason": "Eの文を見たが緩和の記述はない"
+   },
+   {
+    "title": "Hugging Face買収に伴うリスク",
+    "why": "2026年9月に買収合意したが規制承認やプラットフォーム変更のリスクが明記されている。期待利益の実現が制限される可能性。",
+    "weight": "中",
+    "speculative": true,
+    "evidence": [
+     {
+      "id": "N12",
+      "kind": "new_risk_factor_heading",
+      "text": "In September 2026, we entered into a definitive agreement to acquire Hugging Face. Completion of the acquisition is subject to customary closing conditions, including receipt of required regulatory approvals.",
+      "source": "リスク要因 10-Q 2026Q4"
+     },
+     {
+      "id": "N13",
+      "kind": "new_risk_factor_heading",
+      "text": "Such requirements could restrict the models or datasets available through Hugging Face, require changes to Hugging Face s platform or practices, delay or restrict offerings, increase compliance costs or result in investigations or enforcement actions.",
+      "source": "リスク要因 10-Q 2026Q4"
+     },
+     {
+      "id": "N14",
+      "kind": "new_risk_factor_heading",
+      "text": "Any of these risks could limit our ability to realize the expected benefits of our proposed acquisition of Hugging Face, if completed, or have a material impact on our business, operating results and financial condition.",
+      "source": "リスク要因 10-Q 2026Q4"
+     }
+    ],
+    "mitigating": [],
+    "no_mitigation_reason": "Nの文を見たが緩和の記述はない"
+   }
+  ],
+  "dropped": [],
+  "dropped_mitigating": 0
+ }
+}

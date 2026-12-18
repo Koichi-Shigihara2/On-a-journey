@@ -1,0 +1,114 @@
+{
+  "ticker": "CELH",
+  "label": "AI の要約・参考（判定・理論株価には入っていません）",
+  "model": "grok-4.3",
+  "prompt_version": 1,
+  "basis": {
+    "accession": "0001341766-26-000062",
+    "period": "2026Q3",
+    "form": "10-Q",
+    "prompt_version": 1
+  },
+  "docs": {
+    "risk_factors": "10-K 2025FY",
+    "prior": "10-K 2024FY",
+    "liquidity": "10-Q 2026Q3"
+  },
+  "material_sha": "97956c39357225ef",
+  "generated_at": "2026-12-18T03:15:52Z",
+  "insufficient": false,
+  "reason": "",
+  "points": [
+    {
+      "title": "買収に伴う多額の債務負担とレバレッジ上昇",
+      "why": "買収によりsignificant indebtednessが発生し、liquidity・債務 covenants・refinancingリスクに晒されると明記。Alani Nu取得のためTerm Loan $900.0 million調達とあり、財務的脆弱性が増す。",
+      "weight": "大",
+      "speculative": false,
+      "evidence": [
+        {
+          "id": "N8",
+          "kind": "new_risk_factor_heading",
+          "text": "We have incurred significant indebtedness in connection with our recent acquisitions, which increases our financial leverage and exposes us to risks related to liquidity, compliance with debt covenants and future refinancing.",
+          "source": "リスク要因 10-K 2025FY"
+        },
+        {
+          "id": "L5",
+          "kind": "liquidity",
+          "text": "The decrease was primarily attributable to $900.0 million of proceeds from the Term Loan Facility received during the nine months ended September 30, 2025, in connection with the Alani Nu Acquisition, with no comparable proceeds in the current year period.",
+          "source": "MD&A 10-Q 2026Q3"
+        }
+      ],
+      "mitigating": [
+        {
+          "point": "L1でcash $700.6 million保有、L3で金利0.25%低減のrefinancing実施、L2でRevolving Credit Facility $100.0 million利用可能。",
+          "evidence": [
+            {
+              "id": "L1",
+              "kind": "liquidity",
+              "text": "Liquidity and Capital Resources General As of September 30, 2026, we had unrestricted cash and cash equivalents of approximately $700.6 million and net working capital of $928.6 million.",
+              "source": "MD&A 10-Q 2026Q3"
+            },
+            {
+              "id": "L3",
+              "kind": "liquidity",
+              "text": "On July 15, 2026, we entered into the Second Refinancing Amendment, which amended the Credit Agreement to reduce the applicable interest rate under the Term Loan Facility by 0.25%, with a potential additional reduction of 0.25% should the Company achieve certain public corporate or corporate family ratings on an ongoing basis.",
+              "source": "MD&A 10-Q 2026Q3"
+            },
+            {
+              "id": "L2",
+              "kind": "liquidity",
+              "text": "Our primary sources of liquidity are cash flows from operations, our existing cash balances and, if needed, our $100.0 million Revolving Credit Facility.",
+              "source": "MD&A 10-Q 2026Q3"
+            }
+          ]
+        }
+      ],
+      "no_mitigation_reason": ""
+    },
+    {
+      "title": "内部統制のmaterial weakness継続",
+      "why": "2021〜2023年にICFRのmaterial weaknessesがidentifiedとあり、投資家信頼や財務報告の信頼性に悪影響。",
+      "weight": "大",
+      "speculative": false,
+      "evidence": [
+        {
+          "id": "K1",
+          "kind": "risk_mark",
+          "text": "Controls and Procedures , management identified material weaknesses in the Company s internal control over financial reporting (\"ICFR\") in 2021, 2022 and 2023.",
+          "source": "material_weakness・identified・2024FY"
+        }
+      ],
+      "mitigating": [],
+      "no_mitigation_reason": "KとR28を見たが、この点の緩和は無い"
+    },
+    {
+      "title": "Pepsi依存と影響力拡大",
+      "why": "Pepsiとの商業関係がfinancial positionにmaterial adverse impactを与える可能性、Pepsiのownership stake増加とBoard representationによりstrategic decisionsへの影響力が増す。",
+      "weight": "中",
+      "speculative": true,
+      "evidence": [
+        {
+          "id": "R2",
+          "kind": "risk_factor_heading",
+          "text": "We have extensive commercial arrangements with Pepsi and, as a result, significant disagreements with Pepsi or a termination of these arrangements could materially adversely impact our financial position and results of operations.",
+          "source": "リスク要因 10-K 2025FY"
+        },
+        {
+          "id": "N1",
+          "kind": "new_risk_factor_heading",
+          "text": "Pepsi s increased ownership stake and additional Board representation may allow it to exert greater influence over our strategic and governance decisions.",
+          "source": "リスク要因 10-K 2025FY"
+        }
+      ],
+      "mitigating": [],
+      "no_mitigation_reason": "RとNを見たが、この点の緩和は無い"
+    }
+  ],
+  "dropped": [],
+  "dropped_mitigating": 0,
+  "usage": {
+    "prompt_tokens": 2843,
+    "completion_tokens": 384,
+    "cost_in_usd_ticks": 56718500
+  }
+}

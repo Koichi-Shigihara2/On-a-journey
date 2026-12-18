@@ -1,0 +1,90 @@
+{
+  "ticker": "APP",
+  "label": "AI の要約・参考（判定・理論株価には入っていません）",
+  "model": "grok-4.3",
+  "prompt_version": 1,
+  "basis": {
+    "accession": "0001751008-26-000069",
+    "period": "2026Q3",
+    "form": "10-Q",
+    "prompt_version": 1
+  },
+  "docs": {
+    "risk_factors": "10-Q 2026Q3",
+    "prior": "10-Q 2026Q2",
+    "liquidity": null
+  },
+  "material_sha": "c4e1ad701713a04c",
+  "generated_at": "2026-12-18T03:15:24Z",
+  "insufficient": false,
+  "reason": "",
+  "points": [
+    {
+      "title": "主要経営陣への高い依存",
+      "why": "共同創業者兼CEOおよび上級管理職への依存が強く、lean組織で人材の確保・維持に失敗すると事業成長が阻害される。",
+      "weight": "大",
+      "speculative": false,
+      "evidence": [
+        {
+          "id": "R5",
+          "kind": "risk_factor_heading",
+          "text": "We are highly dependent on our co-founder and chief executive officer, as well as our senior management team. We operate a lean organizational structure and our business and growth may be adversely affected if we fail to attract, retain, and motivate key personnel.",
+          "source": "リスク要因 10-Q 2026Q3"
+        }
+      ],
+      "mitigating": [],
+      "no_mitigation_reason": "LがmissingでKも空のため、この点の緩和は材料にない"
+    },
+    {
+      "title": "クライアント喪失・支出減のリスク",
+      "why": "長期コミットメントがなく、クライアントの喪失や支出削減が収益に直結する。",
+      "weight": "中",
+      "speculative": false,
+      "evidence": [
+        {
+          "id": "R7",
+          "kind": "risk_factor_heading",
+          "text": "The failure to attract new clients, the loss of clients, or a reduction in spending by these clients could adversely affect our business, financial condition, and results of operations.",
+          "source": "リスク要因 10-Q 2026Q3"
+        },
+        {
+          "id": "R8",
+          "kind": "risk_factor_heading",
+          "text": "As is common in the advertising ecosystem, our clients do not have long-term commitments with us. Our success depends in part on our ability to satisfy our advertising partners.",
+          "source": "リスク要因 10-Q 2026Q3"
+        }
+      ],
+      "mitigating": [],
+      "no_mitigation_reason": "LがmissingでKも空のため、この点の緩和は材料にない"
+    },
+    {
+      "title": "統制会社構造と関連当事者取引",
+      "why": "controlled companyとしてガバナンスが弱く、兄弟雇用という関連当事者取引が存在する。",
+      "weight": "中",
+      "speculative": false,
+      "evidence": [
+        {
+          "id": "P1",
+          "kind": "proxy_mark",
+          "text": "Other Transactions Rafael Vivas, the brother of Eduardo Vivas, is an AppLovin employee.",
+          "source": "DEF 14A family・disclosed"
+        },
+        {
+          "id": "P2",
+          "kind": "proxy_mark",
+          "text": "AppLovin is considered a controlled company under the Nasdaq corporate governance rules because Messrs.",
+          "source": "DEF 14A voting_control・controlled"
+        }
+      ],
+      "mitigating": [],
+      "no_mitigation_reason": "LがmissingでKも空のため、この点の緩和は材料にない"
+    }
+  ],
+  "dropped": [],
+  "dropped_mitigating": 0,
+  "usage": {
+    "prompt_tokens": 2268,
+    "completion_tokens": 304,
+    "cost_in_usd_ticks": 54231000
+  }
+}

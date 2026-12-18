@@ -1,0 +1,108 @@
+{
+  "ticker": "TSLA",
+  "label": "AI の要約・参考（判定・理論株価には入っていません）",
+  "model": "grok-4.3",
+  "prompt_version": 1,
+  "basis": {
+    "accession": "0001628280-26-066775",
+    "period": "2026Q3",
+    "form": "10-Q",
+    "prompt_version": 1
+  },
+  "docs": {
+    "risk_factors": "10-K 2025FY",
+    "prior": "10-K 2024FY",
+    "liquidity": "10-Q 2026Q3"
+  },
+  "material_sha": "f234c0ad8e5b3d9d",
+  "generated_at": "2026-12-18T03:17:36Z",
+  "insufficient": false,
+  "reason": "",
+  "points": [
+    {
+      "title": "Elon Muskへの依存と株式売却リスク",
+      "why": "Elon Muskへの依存が明記され、Muskが個人ローン担保の株式を売却せざるを得ない場合に株価下落の可能性が新たに追加された。",
+      "weight": "大",
+      "speculative": true,
+      "evidence": [
+        {
+          "id": "R9",
+          "kind": "risk_factor_heading",
+          "text": "We are highly dependent on the services of Elon Musk, Technoking of Tesla and our Chief Executive Officer.",
+          "source": "リスク要因 10-K 2025FY"
+        },
+        {
+          "id": "N4",
+          "kind": "new_risk_factor_heading",
+          "text": "If Elon Musk were forced to sell shares of our common stock, either that he has the ability to pledge to secure certain personal loan obligations, or in satisfaction of other obligations, such sales could cause our stock price to decline.",
+          "source": "リスク要因 10-K 2025FY"
+        }
+      ],
+      "mitigating": [],
+      "no_mitigation_reason": "R・N・L・Pを確認したが、この点の緩和材料は無い"
+    },
+    {
+      "title": "Optimusなど新分野の商業化依存",
+      "why": "Bots/Optimusの開発・商業化が成長の前提とされ、未成熟な産業であることが新リスクとして追加された。製品開発・量産コスト管理の遅延リスクを新たに指摘している。",
+      "weight": "中",
+      "speculative": false,
+      "evidence": [
+        {
+          "id": "N3",
+          "kind": "new_risk_factor_heading",
+          "text": "Growth of our business is also dependent upon our ability to develop and commercialize Bots, including Optimus, which is in a nascent industry that has yet to develop commercially.",
+          "source": "リスク要因 10-K 2025FY"
+        },
+        {
+          "id": "N1",
+          "kind": "new_risk_factor_heading",
+          "text": "We may experience issues or delays in developing, launching and ramping the production of our products, services and features, or we may be unable to control our manufacturing costs.",
+          "source": "リスク要因 10-K 2025FY"
+        }
+      ],
+      "mitigating": [],
+      "no_mitigation_reason": "R・N・L・Pを確認したが、この点の緩和材料は無い"
+    },
+    {
+      "title": "追加資金調達の必要性",
+      "why": "必要な時期に追加資金が得られない可能性が記載されている。",
+      "weight": "中",
+      "speculative": true,
+      "evidence": [
+        {
+          "id": "R16",
+          "kind": "risk_factor_heading",
+          "text": "Additional funds may not be available to us when we need or want them.",
+          "source": "リスク要因 10-K 2025FY"
+        }
+      ],
+      "mitigating": [
+        {
+          "point": "L1で12ヶ月および長期の流動性は十分と判断し、L2で現金等17.85Bと短期投資27.59Bを保有と記載",
+          "evidence": [
+            {
+              "id": "L1",
+              "kind": "liquidity",
+              "text": "Accordingly, we believe that our current and potential sources of funding will provide us with adequate liquidity during the 12-month period following September 30, 2026, as well as in the long-term.",
+              "source": "MD&A 10-Q 2026Q3"
+            },
+            {
+              "id": "L2",
+              "kind": "liquidity",
+              "text": "As of September 30, 2026, we had $17.85 billion and $27.59 billion of cash and cash equivalents and short-term investments, respectively.",
+              "source": "MD&A 10-Q 2026Q3"
+            }
+          ]
+        }
+      ],
+      "no_mitigation_reason": ""
+    }
+  ],
+  "dropped": [],
+  "dropped_mitigating": 0,
+  "usage": {
+    "prompt_tokens": 2085,
+    "completion_tokens": 365,
+    "cost_in_usd_ticks": 47343500
+  }
+}

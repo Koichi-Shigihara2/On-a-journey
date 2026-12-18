@@ -1,0 +1,147 @@
+{
+ "ticker": "SOUN",
+ "usage": {
+  "prompt_tokens": 1976,
+  "completion_tokens": 358,
+  "cost_in_usd_ticks": 31365000
+ },
+ "raw": {
+  "insufficient": false,
+  "reason": "",
+  "bear_points": [
+   {
+    "title": "LivePerson買収の統合失敗・収益低下リスク",
+    "why": "R1で買収の想定利益が実現しない可能性と統合が困難・高コストになるリスクが明記されている。R2で買収前のLivePerson収益低下が継続する可能性も指摘されている。",
+    "evidence_ids": [
+     "R1",
+     "R2",
+     "R3"
+    ],
+    "mitigating": [
+     {
+      "point": "L2でLivePersonの転換社債の大部分を返済済みとある。",
+      "ids": [
+       "L2"
+      ]
+     }
+    ],
+    "no_mitigation_reason": "",
+    "weight": "大"
+   },
+   {
+    "title": "内部統制の重大な弱点が継続",
+    "why": "K1とK3で2026Q3およびQ2にmaterial weaknessがidentifiedされており、統制環境への投資が必要と記載されている。",
+    "evidence_ids": [
+     "K1",
+     "K3"
+    ],
+    "mitigating": [],
+    "no_mitigation_reason": "Kのmaterial weakness文とLの現金・債務文を見たが、この点の緩和は無い",
+    "weight": "中"
+   },
+   {
+    "title": "CEO・CFO交代による経営不安定化",
+    "why": "E2とE3で2026年9月と3月にCEO・CFO交代を示す5.02の8-Kが開示されている。",
+    "evidence_ids": [
+     "E2",
+     "E3"
+    ],
+    "mitigating": [],
+    "no_mitigation_reason": "Eの8-K文とK・Lを見たが、この点の緩和は無い",
+    "weight": "中"
+   }
+  ]
+ },
+ "processed": {
+  "insufficient": false,
+  "reason": "",
+  "points": [
+   {
+    "title": "LivePerson買収の統合失敗・収益低下リスク",
+    "why": "R1で買収の想定利益が実現しない可能性と統合が困難・高コストになるリスクが明記されている。R2で買収前のLivePerson収益低下が継続する可能性も指摘されている。",
+    "weight": "大",
+    "speculative": true,
+    "evidence": [
+     {
+      "id": "R1",
+      "kind": "risk_factor_heading",
+      "text": "We may not realize the anticipated benefits of the LivePerson Acquisition, and integrating LivePerson s business may be more difficult, costly or time-consuming than we expect.",
+      "source": "リスク要因 10-Q 2026Q3"
+     },
+     {
+      "id": "R2",
+      "kind": "risk_factor_heading",
+      "text": "LivePerson s revenue declined in periods preceding the acquisition, and we may be unable to reverse that trend.",
+      "source": "リスク要因 10-Q 2026Q3"
+     },
+     {
+      "id": "R3",
+      "kind": "risk_factor_heading",
+      "text": "A substantial portion of our total assets consists of goodwill and intangible assets, which are subject to impairment.",
+      "source": "リスク要因 10-Q 2026Q3"
+     }
+    ],
+    "mitigating": [
+     {
+      "point": "L2でLivePersonの転換社債の大部分を返済済みとある。",
+      "evidence": [
+       {
+        "id": "L2",
+        "kind": "liquidity",
+        "text": "We also assumed LivePerson s convertible notes due 2026, substantially all of which have since been repaid, and LivePerson s contractual obligations, including operating lease and purchase commitments.",
+        "source": "MD&A 10-Q 2026Q3"
+       }
+      ]
+     }
+    ],
+    "no_mitigation_reason": ""
+   },
+   {
+    "title": "内部統制の重大な弱点が継続",
+    "why": "K1とK3で2026Q3およびQ2にmaterial weaknessがidentifiedされており、統制環境への投資が必要と記載されている。",
+    "weight": "中",
+    "speculative": false,
+    "evidence": [
+     {
+      "id": "K1",
+      "kind": "risk_mark",
+      "text": "We expect our general and administrative expenses to increase in the short term as we invest in our control environment to remediate the existing material weaknesses and the costs incurred for the potential acquisitions.",
+      "source": "material_weakness・identified・2026Q3"
+     },
+     {
+      "id": "K3",
+      "kind": "risk_mark",
+      "text": "We expect our general and administrative expenses to increase in the short term as we invest in our control environment to remediate the existing material weaknesses and the costs incurred for the potential acquisitions.",
+      "source": "material_weakness・identified・2026Q2"
+     }
+    ],
+    "mitigating": [],
+    "no_mitigation_reason": "Kのmaterial weakness文とLの現金・債務文を見たが、この点の緩和は無い"
+   },
+   {
+    "title": "CEO・CFO交代による経営不安定化",
+    "why": "E2とE3で2026年9月と3月にCEO・CFO交代を示す5.02の8-Kが開示されている。",
+    "weight": "中",
+    "speculative": false,
+    "evidence": [
+     {
+      "id": "E2",
+      "kind": "event",
+      "text": "CEO・CFO の交代らしい（5.02）（8-K 5.02）",
+      "source": "8-K 2026-09-04"
+     },
+     {
+      "id": "E3",
+      "kind": "event",
+      "text": "CEO・CFO の交代らしい（5.02）（8-K 5.02）",
+      "source": "8-K 2026-03-18"
+     }
+    ],
+    "mitigating": [],
+    "no_mitigation_reason": "Eの8-K文とK・Lを見たが、この点の緩和は無い"
+   }
+  ],
+  "dropped": [],
+  "dropped_mitigating": 0
+ }
+}

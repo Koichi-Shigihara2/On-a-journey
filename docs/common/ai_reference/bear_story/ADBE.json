@@ -1,0 +1,96 @@
+{
+  "ticker": "ADBE",
+  "label": "AI の要約・参考（判定・理論株価には入っていません）",
+  "model": "grok-4.3",
+  "prompt_version": 1,
+  "basis": {
+    "accession": "0000796343-26-000156",
+    "period": "2026Q3",
+    "form": "10-Q",
+    "prompt_version": 1
+  },
+  "docs": {
+    "risk_factors": "10-Q 2026Q3",
+    "prior": "10-Q 2026Q2",
+    "liquidity": "10-Q 2026Q3"
+  },
+  "material_sha": "76040633c0870562",
+  "generated_at": "2026-12-18T03:14:46Z",
+  "insufficient": false,
+  "reason": "",
+  "points": [
+    {
+      "title": "経営陣の頻繁な交代による不安定性",
+      "why": "2026年6月、9月、12月にCEO・CFO交代を示す5.02が複数発生している。",
+      "weight": "大",
+      "speculative": false,
+      "evidence": [
+        {
+          "id": "E1",
+          "kind": "event",
+          "text": "CEO・CFO の交代らしい（5.02）（8-K 5.02）",
+          "source": "8-K 2026-12-01"
+        },
+        {
+          "id": "E2",
+          "kind": "event",
+          "text": "CEO・CFO の交代らしい（5.02）（8-K 5.02）",
+          "source": "8-K 2026-09-08"
+        },
+        {
+          "id": "E3",
+          "kind": "event",
+          "text": "CEO・CFO の交代らしい（5.02）（8-K 5.02）",
+          "source": "8-K 2026-06-11"
+        }
+      ],
+      "mitigating": [],
+      "no_mitigation_reason": "E と L の文を見たが、この点の緩和は無い"
+    },
+    {
+      "title": "AI関連リスクによる評判・財務への悪影響",
+      "why": "AIの開発・利用に関する問題が評判毀損、責任、事業・財務結果の悪化を招く可能性がある。",
+      "weight": "中",
+      "speculative": true,
+      "evidence": [
+        {
+          "id": "R3",
+          "kind": "risk_factor_heading",
+          "text": "Issues relating to the development and use of AI in our solutions may result in reputational harm, liability and adverse business and financial results.",
+          "source": "リスク要因 10-Q 2026Q3"
+        }
+      ],
+      "mitigating": [],
+      "no_mitigation_reason": "R と L を見たが、この点の緩和は無い"
+    },
+    {
+      "title": "技術革新・競争力の喪失リスク",
+      "why": "急速な技術・業界変化への対応に失敗し、事業・財務結果が悪化する可能性がある。競争市場で効果的に競争できなければ同様の影響が出る。",
+      "weight": "中",
+      "speculative": true,
+      "evidence": [
+        {
+          "id": "R1",
+          "kind": "risk_factor_heading",
+          "text": "We may be unsuccessful at innovating in response to rapid technological or industry changes to meet customer needs, which could cause our business and financial results to suffer materially.",
+          "source": "リスク要因 10-Q 2026Q3"
+        },
+        {
+          "id": "R2",
+          "kind": "risk_factor_heading",
+          "text": "We participate in rapidly evolving and intensely competitive markets, and, if we do not compete effectively, our business and financial results could materially suffer.",
+          "source": "リスク要因 10-Q 2026Q3"
+        }
+      ],
+      "mitigating": [],
+      "no_mitigation_reason": "R と L を見たが、この点の緩和は無い"
+    }
+  ],
+  "dropped": [],
+  "dropped_mitigating": 0,
+  "usage": {
+    "prompt_tokens": 2009,
+    "completion_tokens": 310,
+    "cost_in_usd_ticks": 49068500
+  }
+}

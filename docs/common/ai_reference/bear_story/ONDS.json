@@ -1,0 +1,80 @@
+{
+  "ticker": "ONDS",
+  "label": "AI の要約・参考（判定・理論株価には入っていません）",
+  "model": "grok-4.3",
+  "prompt_version": 1,
+  "basis": {
+    "accession": "0001193125-26-458517",
+    "period": "2026Q3",
+    "form": "10-Q",
+    "prompt_version": 1
+  },
+  "docs": {
+    "risk_factors": "10-K 2025FY",
+    "prior": "10-K 2024FY",
+    "liquidity": "10-Q 2026Q3"
+  },
+  "material_sha": "ba825684b17fd381",
+  "generated_at": "2026-12-18T03:16:29Z",
+  "insufficient": false,
+  "reason": "",
+  "points": [
+    {
+      "title": "コスト削減目標の未達リスク",
+      "why": "記載された新しいリスク見出しにより、コスト削減が達成できない場合に事業・財務結果に悪影響を及ぼす可能性がある。",
+      "weight": "中",
+      "speculative": true,
+      "evidence": [
+        {
+          "id": "N1",
+          "kind": "new_risk_factor_heading",
+          "text": "Failure to achieve these cost reductions could adversely impact our business and financial results.",
+          "source": "リスク要因 10-K 2025FY"
+        }
+      ],
+      "mitigating": [
+        {
+          "point": "L1の現金294.3百万ドルおよび短期投資526.1百万ドルの水準、L3の資金調達実績",
+          "evidence": [
+            {
+              "id": "L1",
+              "kind": "liquidity",
+              "text": "Liquidity and Capital Resources As of September 30, 2026, the Company had a strong liquidity position, including $294.3 million of cash, cash equivalents, and restricted cash, and $526.1 million of short-term investments.",
+              "source": "MD&A 10-Q 2026Q3"
+            },
+            {
+              "id": "L3",
+              "kind": "liquidity",
+              "text": "In 2025, the Company raised net proceeds of approximately $829.5 million from the sale of common stock and warrants, $30.8 million from the exercise of stock options and warrants, $1.2 million from the exercise of warrants in OAS, and $0.9 million from the issuance of convertible notes in Ondas Networks.",
+              "source": "MD&A 10-Q 2026Q3"
+            }
+          ]
+        }
+      ],
+      "no_mitigation_reason": ""
+    },
+    {
+      "title": "監査法人の交代",
+      "why": "監査法人の交代（4.01）がmarked trueで開示されており、内部統制や財務報告への懸念を示唆する。",
+      "weight": "中",
+      "speculative": true,
+      "evidence": [
+        {
+          "id": "E1",
+          "kind": "event",
+          "text": "監査法人の交代（8-K 4.01）",
+          "source": "8-K 2026-01-20"
+        }
+      ],
+      "mitigating": [],
+      "no_mitigation_reason": "Eの全項目とKを見たが、この点の緩和は無い"
+    }
+  ],
+  "dropped": [],
+  "dropped_mitigating": 0,
+  "usage": {
+    "prompt_tokens": 1544,
+    "completion_tokens": 231,
+    "cost_in_usd_ticks": 39781000
+  }
+}

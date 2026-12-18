@@ -1,0 +1,96 @@
+{
+  "ticker": "NVDA",
+  "label": "AI の要約・参考（判定・理論株価には入っていません）",
+  "model": "grok-4.3",
+  "prompt_version": 1,
+  "basis": {
+    "accession": "0001045810-26-000101",
+    "period": "2026Q4",
+    "form": "10-Q",
+    "prompt_version": 1
+  },
+  "docs": {
+    "risk_factors": "10-Q 2026Q4",
+    "prior": "10-Q 2026Q3",
+    "liquidity": null
+  },
+  "material_sha": "f6c2b0f6d77b4fd1",
+  "generated_at": "2026-12-18T03:16:17Z",
+  "insufficient": false,
+  "reason": "",
+  "points": [
+    {
+      "title": "内部統制の重大な弱点",
+      "why": "2026Q4でmaterial weaknessが特定された。",
+      "weight": "大",
+      "speculative": false,
+      "evidence": [
+        {
+          "id": "K1",
+          "kind": "risk_mark",
+          "text": "As described in Part I, Item 4, Controls and Procedures of this Quarterly Report on Form 10-Q, we identified material weaknesses in our internal control over financial reporting.",
+          "source": "material_weakness・identified・2026Q4"
+        },
+        {
+          "id": "N3",
+          "kind": "new_risk_factor_heading",
+          "text": "We have identified material weaknesses in our internal control over financial reporting, and if we fail to remediate the material weaknesses or otherwise maintain proper and effective internal controls, our ability to accurately and timely report our financial results could be adversely affected.",
+          "source": "リスク要因 10-Q 2026Q4"
+        }
+      ],
+      "mitigating": [],
+      "no_mitigation_reason": "KとNを見たが、この点の緩和は無い"
+    },
+    {
+      "title": "四半期報告の提出遅れ",
+      "why": "NT 10-Qが提出され報告遅延が発生した。",
+      "weight": "大",
+      "speculative": false,
+      "evidence": [
+        {
+          "id": "E2",
+          "kind": "event",
+          "text": "四半期報告の提出の遅れ（NT 10-Q）（8-K NT 10-Q）",
+          "source": "8-K 2026-12-04"
+        }
+      ],
+      "mitigating": [],
+      "no_mitigation_reason": "Eを見たが、この点の緩和は無い"
+    },
+    {
+      "title": "経営陣の複数交代",
+      "why": "CEO・CFO交代を示す5.02が複数発生した。",
+      "weight": "中",
+      "speculative": false,
+      "evidence": [
+        {
+          "id": "E1",
+          "kind": "event",
+          "text": "CEO・CFO の交代らしい（5.02）（8-K 5.02）",
+          "source": "8-K 2026-12-09"
+        },
+        {
+          "id": "E3",
+          "kind": "event",
+          "text": "CEO・CFO の交代らしい（5.02）（8-K 5.02）",
+          "source": "8-K 2026-11-23"
+        },
+        {
+          "id": "E4",
+          "kind": "event",
+          "text": "CEO・CFO の交代らしい（5.02）（8-K 5.02）",
+          "source": "8-K 2026-11-12"
+        }
+      ],
+      "mitigating": [],
+      "no_mitigation_reason": "Eを見たが、この点の緩和は無い"
+    }
+  ],
+  "dropped": [],
+  "dropped_mitigating": 0,
+  "usage": {
+    "prompt_tokens": 2387,
+    "completion_tokens": 253,
+    "cost_in_usd_ticks": 50293500
+  }
+}

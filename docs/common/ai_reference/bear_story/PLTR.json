@@ -1,0 +1,89 @@
+{
+  "ticker": "PLTR",
+  "label": "AI の要約・参考（判定・理論株価には入っていません）",
+  "model": "grok-4.3",
+  "prompt_version": 1,
+  "basis": {
+    "accession": "0001321655-26-000048",
+    "period": "2026Q3",
+    "form": "10-Q",
+    "prompt_version": 1
+  },
+  "docs": {
+    "risk_factors": "10-Q 2026Q3",
+    "prior": "10-Q 2026Q2",
+    "liquidity": "10-Q 2026Q3"
+  },
+  "material_sha": "6deba2b851e8fd8e",
+  "generated_at": "2026-12-18T03:18:10Z",
+  "insufficient": false,
+  "reason": "",
+  "points": [
+    {
+      "title": "政府予算依存と歳出変動リスク",
+      "why": "政府顧客向け売上は予算削減・遅延・優先順位変更の影響を直接受け、将来収益と成長が制約される。",
+      "weight": "大",
+      "speculative": false,
+      "evidence": [
+        {
+          "id": "R29",
+          "kind": "risk_factor_heading",
+          "text": "A decline in the U.S. and other government budgets, changes in spending or budgetary priorities, or delays in contract awards have affected, and may continue to significantly and adversely affect, our future revenue and limit our growth prospects.",
+          "source": "リスク要因 10-Q 2026Q3"
+        },
+        {
+          "id": "R28",
+          "kind": "risk_factor_heading",
+          "text": "Increased competition and bid protests in a budget-constrained environment may make it more difficult to maintain our financial performance and customer relationships.",
+          "source": "リスク要因 10-Q 2026Q3"
+        },
+        {
+          "id": "R27",
+          "kind": "risk_factor_heading",
+          "text": "Failure to comply with laws, regulations, or contractual provisions applicable to our business could cause us to lose government customers or our ability to contract with the U.S. and other governments.",
+          "source": "リスク要因 10-Q 2026Q3"
+        },
+        {
+          "id": "R26",
+          "kind": "risk_factor_heading",
+          "text": "We have contracts with governments that involve classified programs, which may limit investor insight into portions of our business.",
+          "source": "リスク要因 10-Q 2026Q3"
+        }
+      ],
+      "mitigating": [],
+      "no_mitigation_reason": "R、N、P、Lの全項目を確認したが、この点の緩和要因は存在しない。"
+    },
+    {
+      "title": "創業者による議決権集中",
+      "why": "創業者およびその関連者の議決権が約50%に集中しており、ガバナンス上の懸念が生じる。",
+      "weight": "小",
+      "speculative": false,
+      "evidence": [
+        {
+          "id": "P2",
+          "kind": "proxy_mark",
+          "text": "… Founders and their affiliates that are subject to the Founder Voting Agreement or are Designated Founders Excluded Shares, to equal 49.999999% of the voting power with respect to a matter.",
+          "source": "DEF 14A voting_control・concentrated"
+        }
+      ],
+      "mitigating": [],
+      "no_mitigation_reason": "R、N、P、Lの全項目を確認したが、この点の緩和要因は存在しない。"
+    }
+  ],
+  "dropped": [
+    {
+      "title": "既存顧客拡大と成長実行の不確実性",
+      "reason": "材料に無い数値: 13"
+    },
+    {
+      "title": "法的・規制リスクの拡大",
+      "reason": "材料に無い数値: 22"
+    }
+  ],
+  "dropped_mitigating": 0,
+  "usage": {
+    "prompt_tokens": 2395,
+    "completion_tokens": 498,
+    "cost_in_usd_ticks": 50648500
+  }
+}

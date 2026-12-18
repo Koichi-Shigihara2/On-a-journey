@@ -1,0 +1,78 @@
+{
+  "ticker": "SOFI",
+  "label": "AI の要約・参考（判定・理論株価には入っていません）",
+  "model": "grok-4.3",
+  "prompt_version": 1,
+  "basis": {
+    "accession": "0001818874-26-000070",
+    "period": "2026Q3",
+    "form": "10-Q",
+    "prompt_version": 1
+  },
+  "docs": {
+    "risk_factors": "10-Q 2026Q3",
+    "prior": "10-Q 2026Q2",
+    "liquidity": "10-Q 2026Q3"
+  },
+  "material_sha": "c6ff3ce2cf687d2a",
+  "generated_at": "2026-12-18T03:17:00Z",
+  "insufficient": false,
+  "reason": "",
+  "points": [
+    {
+      "title": "SoFiUSDの規制・価値維持リスク",
+      "why": "発行・運用が複雑で規制遵守と価値維持にリスクがあり、事業・財務に悪影響を及ぼす可能性がある。",
+      "weight": "大",
+      "speculative": true,
+      "evidence": [
+        {
+          "id": "R2",
+          "kind": "risk_factor_heading",
+          "text": "The issuance and operation of SoFiUSD is complex and exposes us to risks related to compliance with regulations and maintaining its value, which could adversely affect our business and financial condition.",
+          "source": "リスク要因 10-Q 2026Q3"
+        }
+      ],
+      "mitigating": [],
+      "no_mitigation_reason": "R, P, L, Eを見たが、この点の緩和は無い"
+    },
+    {
+      "title": "従業員医療保険の自己保険不足リスク",
+      "why": "自己保険引当金や保険カバレッジの不足が事業・財務結果・財務状態に悪影響を及ぼす可能性がある。",
+      "weight": "中",
+      "speculative": true,
+      "evidence": [
+        {
+          "id": "R1",
+          "kind": "risk_factor_heading",
+          "text": "Inadequate self-insurance accruals or insurance coverage for employee healthcare benefits could have an adverse effect on our business, financial results or financial condition.",
+          "source": "リスク要因 10-Q 2026Q3"
+        }
+      ],
+      "mitigating": [],
+      "no_mitigation_reason": "R, P, L, Eを見たが、この点の緩和は無い"
+    },
+    {
+      "title": "家族関連当事者の役員・従業員配置",
+      "why": "取締役の息子や親族が会社役員・従業員として開示されており、関連当事者取引の懸念が生じる。",
+      "weight": "小",
+      "speculative": false,
+      "evidence": [
+        {
+          "id": "P1",
+          "kind": "proxy_mark",
+          "text": "Noto, currently serves as Senior Director, Corporate Development of the Company and Michael Freiberg, the son of our director, Steven Freiberg, currently serves as Business Lead, Prime Plus Member Segment, Credit Card of the Company.",
+          "source": "DEF 14A family・disclosed"
+        }
+      ],
+      "mitigating": [],
+      "no_mitigation_reason": "R, P, L, Eを見たが、この点の緩和は無い"
+    }
+  ],
+  "dropped": [],
+  "dropped_mitigating": 0,
+  "usage": {
+    "prompt_tokens": 1191,
+    "completion_tokens": 296,
+    "cost_in_usd_ticks": 38893500
+  }
+}

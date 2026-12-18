@@ -1,0 +1,90 @@
+{
+  "ticker": "AVGO",
+  "label": "AI の要約・参考（判定・理論株価には入っていません）",
+  "model": "grok-4.3",
+  "prompt_version": 1,
+  "basis": {
+    "accession": "0001730168-26-000094",
+    "period": "2026FY",
+    "form": "10-K",
+    "prompt_version": 1
+  },
+  "docs": {
+    "risk_factors": "10-K 2026FY",
+    "prior": "10-K 2025FY",
+    "liquidity": "10-K 2026FY"
+  },
+  "material_sha": "a0cec57e53c64fcf",
+  "generated_at": "2026-12-18T03:15:39Z",
+  "insufficient": false,
+  "reason": "",
+  "points": [
+    {
+      "title": "経営陣の交代による事業への悪影響",
+      "why": "CEO・CFOの交代が確認され、既存シニアマネジメントの離脱が事業に悪影響を及ぼすと明記されている。",
+      "weight": "大",
+      "speculative": false,
+      "evidence": [
+        {
+          "id": "E1",
+          "kind": "event",
+          "text": "CEO・CFO の交代らしい（5.02）（8-K 5.02）",
+          "source": "8-K 2026-04-02"
+        },
+        {
+          "id": "R4",
+          "kind": "risk_factor_heading",
+          "text": "Our business would be adversely affected by the departure of existing members of our senior management team.",
+          "source": "リスク要因 10-K 2026FY"
+        }
+      ],
+      "mitigating": [],
+      "no_mitigation_reason": "Lの現金・債務の文とE・Rを見たが、この点の緩和は無い"
+    },
+    {
+      "title": "研究開発投資の回収遅延または不十分による悪影響",
+      "why": "研究開発投資の回収遅延や事業戦略変更が事業・財務・キャッシュフロー・マージンに悪影響を及ぼすと新たに記載されている。",
+      "weight": "中",
+      "speculative": false,
+      "evidence": [
+        {
+          "id": "N3",
+          "kind": "new_risk_factor_heading",
+          "text": "Delayed or inadequate return on our investments in research and development or changes in our business strategy or models could materially adversely affect our business, financial condition, cash flows or margins.",
+          "source": "リスク要因 10-K 2026FY"
+        }
+      ],
+      "mitigating": [],
+      "no_mitigation_reason": "Lの現金・債務の文とN・Rを見たが、この点の緩和は無い"
+    },
+    {
+      "title": "サプライヤー集中による供給リスクの顕在化",
+      "why": "製品材料の大部分を限られたサプライヤーから購入すると新たに記載され、契約製造・重要部品サプライヤーへの依存が事業に悪影響を及ぼすとされている。",
+      "weight": "中",
+      "speculative": false,
+      "evidence": [
+        {
+          "id": "N4",
+          "kind": "new_risk_factor_heading",
+          "text": "We purchase a significant amount of the materials used in our products from a limited number of suppliers.",
+          "source": "リスク要因 10-K 2026FY"
+        },
+        {
+          "id": "R3",
+          "kind": "risk_factor_heading",
+          "text": "Dependence on contract manufacturing and suppliers of critical components within our supply chain may adversely affect our ability to bring products to market, harm our reputation or adversely affect our results of operations.",
+          "source": "リスク要因 10-K 2026FY"
+        }
+      ],
+      "mitigating": [],
+      "no_mitigation_reason": "Lの現金・債務の文とN・Rを見たが、この点の緩和は無い"
+    }
+  ],
+  "dropped": [],
+  "dropped_mitigating": 0,
+  "usage": {
+    "prompt_tokens": 2453,
+    "completion_tokens": 373,
+    "cost_in_usd_ticks": 53718500
+  }
+}
