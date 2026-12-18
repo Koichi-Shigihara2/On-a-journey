@@ -105,6 +105,7 @@ def test_risk_marks_are_not_read_by_judgement_code():
         "common/risk_marks.py",                # 書き手
         "common/sec_data/fetcher.py",          # 週1の書き手の呼び出し
         "common/system_health.py",             # 本番の読み手 [U]
+        "common/ai_reference/bear_story_build.py",   # 弱気の筋書きの材料（AI の参考表示。判定には入れない。tests/test_bear_story.py）
         "src/tail/sec_ctrl_fetcher.py",        # TAIL の ctrl が内部統制の判定 assess_controls を呼ぶ（TAIL の表示用。判定・理論株価には入れない）
     }
     assert set(out) - {p for p in out if p.startswith("scripts/inventory/")} <= allowed, out
@@ -243,3 +244,17 @@ def test_build_has_changes_and_liquidity_and_judgement_code_does_not_read_them(t
     res = rm.update_ticker("TEST", str(data), str(out))
     assert res["risk_factor_changes"]["10-K"]["new_count"] == 1 and "10-Q" not in res["risk_factor_changes"]
     assert res["rule_version"] == rm.RULE_VERSION
+
+
+def test_a_heading_found_in_the_other_filing_text_is_not_new():
+    a = ["Our reliance on a limited number of customers", "Our dependence on key personnel"]
+    prior = _rf("2025Q4", "10-K", a, "0001-25-000001")
+    # 前の書類では、同じ文が見出しとして取れない形（短く切れた行）で本文に入っている
+    broken = _T.format(a[1]).replace(" and results", "\nand results")
+    prior["sections"]["risk_factors"]["text"] = _risk(a[0]) + broken.replace("\n", " ") + "\n" + "padding text " * 1000 + _T.format(a[1])
+    cur = _rf("2026Q4", "10-K", a + ["Our pending acquisition of a large competitor"], "0001-26-000001")
+    ch = rm.risk_factor_changes(cur, prior)
+    assert ch["new_count"] == 1 and "pending acquisition" in ch["new"][0]
+    gone = _rf("2026Q4", "10-K", ["Our reliance on a limited number of customers"], "0001-26-000002")
+    prior["sections"]["risk_factors"]["text"] = prior["sections"]["risk_factors"]["text"] + "\n" + _T.format("Our brand new risk about tariffs")
+    assert rm.risk_factor_changes(gone, prior)["removed_count"] >= 1

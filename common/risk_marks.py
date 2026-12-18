@@ -30,7 +30,7 @@ from common.json_io import atomic_write_json
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT_DIR = os.path.join(REPO_ROOT, "docs", "common", "risk_marks")
-RULE_VERSION = 3          # 2: DEF 14A の印（関連当事者・親族・議決権）を足した。3: evidence の選び方・risk_factor_changes・liquidity を足した
+RULE_VERSION = 4          # 2: DEF 14A の印（関連当事者・親族・議決権）を足した。3: evidence の選び方・risk_factor_changes・liquidity を足した。4: 見出しの比べで、相手の書類の本文に同じ文があれば新しい・消えたにしない
 SECTIONS = ("mda", "risk_factors")
 KINDS = ("going_concern", "material_weakness", "atm")
 EVIDENCE_MAX = 2          # 1つの印に残す原文の文の数
@@ -349,6 +349,10 @@ def risk_titles(text: str) -> List[str]:
     return out
 
 
+def _flat(s: str) -> str:
+    return re.sub(r"[^a-z0-9]", "", (s or "").lower())
+
+
 def _same_title(key: str, prior_keys: List[str]) -> bool:
     return any(key == k or difflib.SequenceMatcher(None, key, k, autojunk=False).ratio() >= 0.9 for k in prior_keys)
 
@@ -362,8 +366,10 @@ def risk_factor_changes(cur: Dict[str, Any], prior: Optional[Dict[str, Any]]) ->
         return None
     cur_t, prior_t = risk_titles(sections[0]["text"]), risk_titles(sections[1]["text"])
     ck, pk = [_title_key(x) for x in cur_t], [_title_key(x) for x in prior_t]
-    new = [t for t, k in zip(cur_t, ck) if not _same_title(k, pk)]
-    removed = [t for t, k in zip(prior_t, pk) if not _same_title(k, ck)]
+    cur_flat, prior_flat = _flat(sections[0]["text"]), _flat(sections[1]["text"])
+    # 相手の書類の本文に同じ文があれば、見出しとして拾えなかっただけ（改行の分かれ方・書式の違い）なので「新しい」「消えた」にしない
+    new = [t for t, k in zip(cur_t, ck) if not _same_title(k, pk) and _flat(t)[:70] not in prior_flat]
+    removed = [t for t, k in zip(prior_t, pk) if not _same_title(k, ck) and _flat(t)[:70] not in cur_flat]
     return {"period": cur["period"], "form": cur["form"], "accession": cur["accession"], "filing_date": cur["filing_date"],
             "vs_period": prior["period"], "vs_accession": prior["accession"],
             "titles": len(cur_t), "vs_titles": len(prior_t), "new_count": len(new), "removed_count": len(removed),

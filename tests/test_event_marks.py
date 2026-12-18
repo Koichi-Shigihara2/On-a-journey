@@ -169,6 +169,7 @@ def test_event_marks_are_not_read_by_judgement_code():
                          cwd=REPO, capture_output=True, text=True, encoding="utf-8").stdout.split()
     allowed = {
         "common/event_marks.py",                       # 書き手
+        "common/ai_reference/bear_story_build.py",     # 弱気の筋書きの材料（AI の参考表示。判定には入れない。tests/test_bear_story.py）
         "common/sec_data/fetcher.py",                  # 週1の書き手の呼び出し
         "src/tail/edgar_rss_monitor.py",               # 毎日の書き手の呼び出しと通知
         "docs/portfolio/tail/index.html",
