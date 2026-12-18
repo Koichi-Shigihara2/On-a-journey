@@ -5,7 +5,7 @@
 
 ## 今の状態（2026-12-18 終業）
 
-- BACKLOG.md のアクティブは **24件**（`^### [` の機械カウント）。ゲート: pytest 3571件通過・失敗0・skip 4、audit 0、rcc NG 0・WARN 233、browser_checks 7本通過。二重の規則（CHECK-INV-3）は NG 0・WARN 0。コマンド: `env -u DISCORD_WEB_HOOK python -m pytest tests/ src/subport/day_trade/test_logic.py -q -p no:cacheprovider`（`PYTHONUTF8=1`。約6〜8分。長いので分けるときは`-k`で絞る）＋`common/sec_data/audit.py`＋`report_consistency_check.py --fail-on-ng`
+- BACKLOG.md のアクティブは **23件**（`^### [` の機械カウント）。ゲート: pytest 3571件通過・失敗0・skip 4、audit 0、rcc NG 0・WARN 233、browser_checks 7本通過。二重の規則（CHECK-INV-3）は NG 0・WARN 0。コマンド: `env -u DISCORD_WEB_HOOK python -m pytest tests/ src/subport/day_trade/test_logic.py -q -p no:cacheprovider`（`PYTHONUTF8=1`。約6〜8分。長いので分けるときは`-k`で絞る）＋`common/sec_data/audit.py`＋`report_consistency_check.py --fail-on-ng`
 - **12-18 に公開したもの**: ①`text_kpi_extractor` の取得を `filing_text` の読みに寄せ替え（MD&A の切り出しは `extract.py` の1か所）②AVGO・ONDS の TAIL の KPI（仮のテーゼ）③DEF 14A の印 `proxy-marks-1`（`[[EVENT-RISK-UNMODELED-1]]` の本文の印）④EXPECTATIONS-INVESTING-EPIC-1 ③（弱気シナリオ 案A・案B。Grok は11回以内）⑤Grok の使用量の記録 `common/ai_usage/`（案B。ワークフローごとのファイル）⑥TANUKI VALUATION のパイプラインに `timeout-minutes: 40`（`[[TANUKI-PIPELINE-HANG-1]]`）⑦`[[PARSER-LAYER3-SINGLE-SOURCE-1]]` の段3（年次の「定義の違い」346セルを Layer3 の値に。ID `PARSER-LAYER3-SINGLE-SOURCE-1-3`、scope 28銘柄）。段3の本番: 理論株価は試算どおり（9銘柄: MSCI +12.2%・GEV −4.2%・CEG +3.6%・MRVL +2.9%・ABBV +1.7% ほか）、判定の変化0、印は28銘柄だけ。**Discord に 🛠 は出なかった**（変化が通知の条件〈乖離率 ±10pt・funda ±10・判定の変化〉に当たらなかったため。決まりを下に1行）。登録した次の件: `[[LAYER3-DA-PARTIAL-CONCEPT-MRVL-1]]`（MRVL の D&A が部分概念の足し算で原本より約10%小さい。段4の前に片付ける）
 - **発火待ち**: 手順68（`iv_move`）・手順69 ②（±2σの夜）・**手順71**（12-20 の SEC Data Update・12-21 の TAIL の回の後に System Health [T]・[U] を見る）・**手順72**（Grok の使用量の記録、7本のワークフローの次の本番の実行。期限 12-22）
 - **持ち場の分担**: **画面の作業はすべて UI共通化のチャット。このチャットは土台とデータ**（コード・保存・検査・出力の一覧。画面に出す部分は読み方のメモ〈例: `docs/architecture/RISK_MARKS_UI_MEMO.md`〉を渡す）。MACRO PULSE と金利の画面は**別のチャットが持つ**（このチャットでは直さない。worktree の `macro-outlook-1`・`rate-turn-screen-1`・`rates-*` と、ブランチ `feature/macro-pulse-*` も触らない）
@@ -13,7 +13,7 @@
 - **運用の決まり（2026-12-11）: Market Data Daily を手で動かすのは米国の引け（21:00Z ごろ。冬時間。引けの20分後の21:20Z 以降）の後だけ。** 取引時間中に動かすと、その日の足が暫定（`_provisional`・途中の値）で保存される（12-10 は手順62 で 15:30Z に動かし、全577行が途中の値になった）。起動ガードは、暫定の行を「終値がそろっている」に数えていたため、引けの後の起動 3回（20:25Z 以降）がすべて cancelled になった。ガードは暫定を数えないよう直した（`common/market_data/daily_guard.py`）。暫定の行は `python scripts/analysis/daily_intraday_rows_scan.py --out X` → `python common/market_data/fetcher.py --repair-provisional X` で確定値にできる
 - **未公開のコードの置き場所**: 今、このチャットの未公開のコードは無い（12-18 の分はすべて kaihatsu に入れ、ブランチ `parser-layer3-stage3` は消した）。AVGO・ONDS の TAIL の提案（Grok）は仮のテーゼ（`provisional_note`）なので、テーゼを本決めしたら `kpi_proposer.py` で作り直す。kaihatsu に入っていないコミットが残るブランチ（`parser-layer3-*`・`pit-4`・`sec-*`・`tanuki-*`・`deficit-quality-adopt-1`・`dilution-unify-1`・`stonks-runway-ttm` の一部）は、中身を確かめていないので残した
 - **計算方法の変更は、通知の条件に当たらなければ Discord に 🛠 を出さない**（記録は `config/method_change.json` と各出力の印〈`method_change`〉。確認は印の件数・scope との一致・理論株価と判定の前後で行う。Discord で確認しない）
-- 次の作業の順と注記は `PROJECT_STATUS.md` の「次の作業」が正（①`[[LAYER3-DA-PARTIAL-CONCEPT-MRVL-1]]` → ②PARSER-LAYER3 段4 → ③段5〜7）
+- 次の作業の順と注記は `PROJECT_STATUS.md` の「次の作業」が正（①PARSER-LAYER3 段4〈案B。`basis_mix.py` を年次に広げる STEP 0 から〉→ ②段5〜7。LAYER3-DA-PARTIAL-CONCEPT-MRVL-1 は 12-19 に完了）
 - **終業の数の行数は `python tools/count_close.py` の出力だけを使う**（範囲: git の追跡の `.py` から `venv/`・`tests/`・`test_*` を除く。`tools/` は含める。定義は `PROJECT_STATUS.md`「終業の数の数え方の固定」）
 - 依頼文の見出しの【Opus】【Sonnet】に合わせて `/model` で切り替える（`CHAT_RULES.md`「モデルの使い分け」。付いていない依頼はOpus）
 - 報告は20行以内（結論・変わった数・判定の変化・決めてほしいこと）。詳しい表はファイルに置き、場所だけ書く（`CHAT_RULES.md`「報告の形」）

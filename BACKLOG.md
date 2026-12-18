@@ -2402,29 +2402,6 @@ Layer3の保持期間（[[LAYER3-RETENTION-PERIOD-1]]）・日足の履歴（[[M
 ---
 
 
-### [LAYER3-DA-PARTIAL-CONCEPT-MRVL-1] MRVL の年次の D&A が、Layer3 でも原本より約10%小さい（全体のタグがあるのに部分概念を足している）
-**型・処置（2026-12-18）:** 型B（定義・タグの選び方）・登録のみ（実装しない）
-**優先度:** 中（段4の前に片付ける）
-**分類:** SEC 層 / `common/sec_data/layer3_builder.py`（D&A）
-**登録日:** 2026-12-18
-**発見:** 2026-12-18 PARSER-LAYER3 段3の原本の確認（`docs/architecture/PARSER_LAYER3_STAGE3.md` §1）。FINDINGS 2026-12-18 の行
-
-#### 内容
-- MRVL の10-Kのキャッシュフロー計算書は「Depreciation and amortization」348.6M（2026年度）・304.3M・299.8M と「Amortization of acquired intangible assets」942.0M・1,052.6M・1,097.9M の2行で、合計 1,290.6M・1,356.9M・1,397.7M。Layer3 は `Depreciation+AmortizationOfIntangibleAssets`（部分概念の足し算）で 1,163.7M・1,229.6M・1,246.1M と、原本より約10%小さい（全体のタグ `DepreciationAndAmortization` があるのに使っていない）。parser は減価償却だけの 221.7M・177.0M・148.2M で、段3で Layer3 の値に置き換えた（理論株価 +2.9%）
-- 関係: [[DA-TAG-SELECTION-RULES-1]]（完了。規則1＝合計のタグが部分の1つに5%以内で一致し部分の和の90%未満なら和に替える、規則2・3）。MRVL は合計のタグ（348.6M）が部分の和より小さく、無形資産の償却を含まない別の行なので、規則1〜3のどれにも当たらない。「合計のタグ」と「無形資産の償却の行」を足すべき型で、規則を足すか銘柄別の指定かは着手のときに決める
-- 同じ形の銘柄がほかにないかは、着手のときに全銘柄で見る（原本の2行の和と Layer3 の年次 D&A を比べる）
-- **STEP 0（2026-12-18、`docs/architecture/LAYER3_DA_PARTIAL_STEP0.md`）**: 欠けの原因は MRVL の CF の1行目が `OtherDepreciationAndAmortization`（候補に無い）であること。規則1〜3の誤りではなく、規則4（Other＋償却）・規則5（合計のタグの食い違いは大きい方）が要る。全銘柄で年次56期・13銘柄（原本の確認: FICO・JOBY・HWM・ELF・SOUN・VST・MRVL は一致、ESTC は誤検出）。案A（規則を足す・推奨）・案B（CF の営業CFの区分の行を取る）。決めてほしい: 案A で進めるか・CEG の定義
-- **実装（2026-12-19、ブランチ `layer3-da-rule45`、公開は報告の後）**: 案A＋条件（規則5は入れ子のときだけ・合計どうしの逆向きは印・範囲はキャペックスにそろえる機械的な判定〈登録の一覧は持たない〉）。決定と前後比較は `LAYER3_DA_PARTIAL_STEP0.md` §6。理論株価は FICO +2.3%・CEG +0.7%、判定の変化0、scope 10銘柄（ID `LAYER3-DA-PARTIAL-CONCEPT-MRVL-1`）
-- **PARSER-LAYER3 の段4の前に片付ける**（[[PARSER-LAYER3-SINGLE-SOURCE-1]]）
-
-#### 投資判断への影響
-小さい。最新の年次の D&A は `g_fundamental`（RR×ROIC）に入り、試算では FICO +2.3%・CEG +0.7%、判定の変化0・保有の変化0（STEP 0 §4）。TTM の D&A は表示だけ
-
-#### 規模の見込み
-小
-
----
-
 ### [PARSER-LAYER3-SINGLE-SOURCE-1] parserの年次・四半期がcompanyfactsから独自に値を選び、Layer3（cf_lines・bs_lines）と選び方が二重にある（SOUNのSPACの年・ZSのD&Aのタグ・CAKEの前年度末の列）
 **型・処置（2026-11-11 束ね）:** 型B・型C・根治策
 **優先度:** 高
@@ -2444,7 +2421,7 @@ Layer3の保持期間（[[LAYER3-RETENTION-PERIOD-1]]）・日足の履歴（[[M
 
 #### 残りの段
 - **STEP 0（2026-12-18、`PARSER_LAYER3_REMAINING_STEP0.md`・`_annual_cells.csv`）**: 四半期はparserの独自の選び方が残らない。年次は全部parserのまま（例外は年次キャペックスの`cf_lines`とFCFの式）。Layer3との違い1,372セル・96銘柄（定義の違い454・改訂718・丸め200）。全部を`val`にすると理論株価18銘柄・判定2〈WDC・SNPS〉・保有0、定義の違いだけなら10銘柄・判定0・保有0。改訂の置き換えは基準の混在（WDC +147%）が出る
-- **先に**: [[LAYER3-DA-PARTIAL-CONCEPT-MRVL-1]]（MRVLのD&A。段4の前に片付ける）
+- 先に片付ける件（`LAYER3-DA-PARTIAL-CONCEPT-MRVL-1`）は 2026-12-19 に完了（BACKLOG_DONE）。次は段4
 - **段4・5**: 改訂の基準を決めて年次のPL・株数・CFを置き換え（`basis_mix.py`を年次に広げる。新しい規則は作らない）。SOUN・VRTのSPACの年が直る
 - **段6**: 年次のBSと古い年: Layer3の保持期間（`retention.py`）を読み手が要る年数まで伸ばし、それより古い年は捨てる（parserは残さない）。数字は段6のSTEP 0で確かめる。年次のRPOの行き先もここ
 - **段7**: parserの廃止（`fixed_registry.json`・`fact_overrides.json`・`dimension_aggregate_registry.json`・期の割り当ての衝突の検知・`insurance_reserves`・`restricted_cash`・`free_cash_flow`・`*_provenance`の移し先）。読み手は変えない
