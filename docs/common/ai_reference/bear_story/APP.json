@@ -2,12 +2,12 @@
   "ticker": "APP",
   "label": "AI の要約・参考（判定・理論株価には入っていません）",
   "model": "grok-4.3",
-  "prompt_version": 1,
+  "prompt_version": 2,
   "basis": {
     "accession": "0001751008-26-000069",
     "period": "2026Q3",
     "form": "10-Q",
-    "prompt_version": 1
+    "prompt_version": 2
   },
   "docs": {
     "risk_factors": "10-Q 2026Q3",
@@ -15,54 +15,23 @@
     "liquidity": null
   },
   "material_sha": "c4e1ad701713a04c",
-  "generated_at": "2026-12-18T03:15:24Z",
+  "generated_at": "2026-12-18T03:46:41Z",
   "insufficient": false,
   "reason": "",
   "points": [
     {
-      "title": "主要経営陣への高い依存",
-      "why": "共同創業者兼CEOおよび上級管理職への依存が強く、lean組織で人材の確保・維持に失敗すると事業成長が阻害される。",
+      "title": "主要経営陣への高い依存と人材流出リスク",
+      "why": "共同創業者兼CEOおよび上級管理職への依存が事業運営に不可欠であり、リーンな組織構造のため主要人材の確保・維持に失敗すると成長が阻害される。兄弟が従業員である関連当事者取引と議決権集中による支配会社状態が、ガバナンス上の懸念を高める。",
       "weight": "大",
       "speculative": false,
+      "id_in_why": false,
       "evidence": [
         {
           "id": "R5",
           "kind": "risk_factor_heading",
           "text": "We are highly dependent on our co-founder and chief executive officer, as well as our senior management team. We operate a lean organizational structure and our business and growth may be adversely affected if we fail to attract, retain, and motivate key personnel.",
           "source": "リスク要因 10-Q 2026Q3"
-        }
-      ],
-      "mitigating": [],
-      "no_mitigation_reason": "LがmissingでKも空のため、この点の緩和は材料にない"
-    },
-    {
-      "title": "クライアント喪失・支出減のリスク",
-      "why": "長期コミットメントがなく、クライアントの喪失や支出削減が収益に直結する。",
-      "weight": "中",
-      "speculative": false,
-      "evidence": [
-        {
-          "id": "R7",
-          "kind": "risk_factor_heading",
-          "text": "The failure to attract new clients, the loss of clients, or a reduction in spending by these clients could adversely affect our business, financial condition, and results of operations.",
-          "source": "リスク要因 10-Q 2026Q3"
         },
-        {
-          "id": "R8",
-          "kind": "risk_factor_heading",
-          "text": "As is common in the advertising ecosystem, our clients do not have long-term commitments with us. Our success depends in part on our ability to satisfy our advertising partners.",
-          "source": "リスク要因 10-Q 2026Q3"
-        }
-      ],
-      "mitigating": [],
-      "no_mitigation_reason": "LがmissingでKも空のため、この点の緩和は材料にない"
-    },
-    {
-      "title": "統制会社構造と関連当事者取引",
-      "why": "controlled companyとしてガバナンスが弱く、兄弟雇用という関連当事者取引が存在する。",
-      "weight": "中",
-      "speculative": false,
-      "evidence": [
         {
           "id": "P1",
           "kind": "proxy_mark",
@@ -77,14 +46,78 @@
         }
       ],
       "mitigating": [],
-      "no_mitigation_reason": "LがmissingでKも空のため、この点の緩和は材料にない"
+      "no_mitigation_reason": "Lが欠損しておりP・R・K・Eに緩和要因がない"
+    },
+    {
+      "title": "長期契約不在によるクライアント喪失と収益変動",
+      "why": "クライアントに長期コミットメントがなく、広告パートナーの満足度維持に依存するため、クライアントの喪失や支出削減が収益に直結する。収益がモバイルアプリ生態系に集中しているため、拡大失敗時の影響が大きい。",
+      "weight": "大",
+      "speculative": false,
+      "id_in_why": false,
+      "evidence": [
+        {
+          "id": "R7",
+          "kind": "risk_factor_heading",
+          "text": "The failure to attract new clients, the loss of clients, or a reduction in spending by these clients could adversely affect our business, financial condition, and results of operations.",
+          "source": "リスク要因 10-Q 2026Q3"
+        },
+        {
+          "id": "R8",
+          "kind": "risk_factor_heading",
+          "text": "As is common in the advertising ecosystem, our clients do not have long-term commitments with us. Our success depends in part on our ability to satisfy our advertising partners.",
+          "source": "リスク要因 10-Q 2026Q3"
+        },
+        {
+          "id": "R12",
+          "kind": "risk_factor_heading",
+          "text": "Our revenue has been concentrated in the mobile app ecosystem and any failure to successfully expand and diversify our revenue sources beyond the mobile ecosystem could adversely affect our business, financial condition, and results of operations.",
+          "source": "リスク要因 10-Q 2026Q3"
+        }
+      ],
+      "mitigating": [],
+      "no_mitigation_reason": "Lが欠損しておりP・R・K・Eに緩和要因がない"
+    },
+    {
+      "title": "買収・提携の統合失敗と成長管理の難しさ",
+      "why": "戦略的買収・提携が事業目標を達成できず、事業混乱や予期せぬ負債・費用を生む可能性がある。急成長が将来の成長を示すものではなく、効果的な管理ができなければ事業に悪影響を及ぼす。",
+      "weight": "中",
+      "speculative": true,
+      "id_in_why": false,
+      "evidence": [
+        {
+          "id": "R17",
+          "kind": "risk_factor_heading",
+          "text": "We plan to continue to consider opportunities to expand and diversify our operations through strategic acquisitions and partnerships. We face a number of risks related to strategic transactions we may pursue.",
+          "source": "リスク要因 10-Q 2026Q3"
+        },
+        {
+          "id": "R18",
+          "kind": "risk_factor_heading",
+          "text": "We face risks related to our strategic transactions, which may not achieve our strategic objectives, may disrupt our operations or result in unexpected liabilities or expenses.",
+          "source": "リスク要因 10-Q 2026Q3"
+        },
+        {
+          "id": "R19",
+          "kind": "risk_factor_heading",
+          "text": "If we are unable to successfully integrate and manage our strategic transactions, we may not realize the expected benefits of such transactions or become exposed to additional liabilities, and our business, financial condition, and results of operations could be adversely affected.",
+          "source": "リスク要因 10-Q 2026Q3"
+        },
+        {
+          "id": "R20",
+          "kind": "risk_factor_heading",
+          "text": "We have experienced recent rapid growth, which may not be indicative of our future growth. We may be unable to effectively manage the growth of our business, which could adversely affect our business, financial condition, and results of operations.",
+          "source": "リスク要因 10-Q 2026Q3"
+        }
+      ],
+      "mitigating": [],
+      "no_mitigation_reason": "Lが欠損しておりP・R・K・Eに緩和要因がない"
     }
   ],
   "dropped": [],
   "dropped_mitigating": 0,
   "usage": {
-    "prompt_tokens": 2268,
-    "completion_tokens": 304,
-    "cost_in_usd_ticks": 54231000
+    "prompt_tokens": 2392,
+    "completion_tokens": 431,
+    "cost_in_usd_ticks": 60181000
   }
 }

@@ -28,7 +28,7 @@ from common.json_io import atomic_write_json  # noqa: E402
 OUT_DIR = os.path.join(REPO_ROOT, "docs", "common", "ai_reference", "bear_story")
 EVENT_DIR = os.path.join(REPO_ROOT, "docs", "common", "event_marks")
 MODEL = "grok-4.3"
-PROMPT_VERSION = 1          # プロンプト・材料の作り方を変えたら上げる（作り直す）
+PROMPT_VERSION = 2          # プロンプト・材料の作り方を変えたら上げる（作り直す）。2: why に ID・項目名を書かない（2026-12-18）
 HEADINGS_KEEP = 30          # リスク要因の見出しを何件まで渡すか（等間隔）
 MARKS_KEEP = 6
 EVENTS_KEEP = 12
@@ -50,6 +50,8 @@ P=委任状の印（関連当事者・親族・議決権）の原文、E=最近1
 7. 材料から言える事実と、そこからの推測を分ける。推測を書くときは why に「推測」と明記する。
 8. 材料が足りず弱気の点を作れないときは、無理に作らず insufficient を true にし、reason に足りない材料を書く。
 9. 日本語で書く。why は1点あたり2文まで。確からしさでなく「重さ」を「大」「中」「小」で付ける。
+10. title と why は読む人が材料を見ずに分かる文で書く。材料の ID（R1・K2・E3 など）や、項目名・値の名前（marked・state・kind・true・false・evidence など）を title・why・mitigating の point に書かない。
+    根拠の ID は evidence_ids と mitigating の ids にだけ置く。出来事は「いつ・何があったか」を文で書く（例: 「2026年11月に人員削減の費用を8-Kで開示」）。
 
 出力は次の形のJSONだけ:
 {"insufficient": false, "reason": "", "bear_points": [{"title": "", "why": "", "evidence_ids": ["R1"], "mitigating": [{"point": "", "ids": ["L1"]}], "no_mitigation_reason": "", "weight": "中"}]}
@@ -57,6 +59,7 @@ P=委任状の印（関連当事者・親族・議決権）の原文、E=最近1
 
 _SPECULATIVE_RE = re.compile(r"示唆|可能性|おそれ|恐れ|懸念される|見られる|思われる|かもしれ|らしい|推測|と考えられ|ようだ|とみられ")
 _NUM_RE = re.compile(r"\d+(?:\.\d+)?")
+_FIELD_NAME_RE = re.compile(r"\b(?:marked|state|kind|evidence(?:_ids)?|true|false|none_stated|disclosed)\b")       # 材料の項目名・値の名前の漏れ
 _ID_RE = re.compile(r"(?<![A-Za-z0-9])[RNKPEL]\d{1,3}(?!\d)")       # 文中の「R28」「E1」は材料の ID であって数値でない
 
 
@@ -214,6 +217,7 @@ def postprocess(out: Any, m: Dict[str, Any]) -> Dict[str, Any]:
             continue
         weight = p.get("weight") if p.get("weight") in ("大", "中", "小") else "中"
         res["points"].append({"title": title, "why": why, "weight": weight, "speculative": bool(_SPECULATIVE_RE.search(title + why)),
+                              "id_in_why": bool(_ID_RE.search(title + " " + why) or _FIELD_NAME_RE.search(title + " " + why)),
                               "evidence": [_evidence(i, idx[i], m) for i in ids], "mitigating": mits,
                               "no_mitigation_reason": "" if mits else str(p.get("no_mitigation_reason") or "")})
     res["points"] = res["points"][:MAX_POINTS]

@@ -2,12 +2,12 @@
   "ticker": "SOUN",
   "label": "AI の要約・参考（判定・理論株価には入っていません）",
   "model": "grok-4.3",
-  "prompt_version": 1,
+  "prompt_version": 2,
   "basis": {
     "accession": "0001840856-26-000028",
     "period": "2026Q3",
     "form": "10-Q",
-    "prompt_version": 1
+    "prompt_version": 2
   },
   "docs": {
     "risk_factors": "10-Q 2026Q3",
@@ -15,15 +15,16 @@
     "liquidity": "10-Q 2026Q3"
   },
   "material_sha": "dd386569d44f91cd",
-  "generated_at": "2026-12-18T03:17:25Z",
+  "generated_at": "2026-12-18T03:48:53Z",
   "insufficient": false,
   "reason": "",
   "points": [
     {
-      "title": "LivePerson買収の統合・収益化リスク",
-      "why": "買収の想定利益が実現せず、統合が想定より困難・高コスト・時間を要する可能性がある。LivePersonの収益は買収前から減少しており、トレンドを反転できない可能性がある。",
+      "title": "LivePerson買収の統合難航や収益低下により、のれん・無形資産の減損や会計変更のリスクがある",
+      "why": "買収したLivePersonの収益が取得前から低下しており、統合が想定より困難・高コストになる可能性がある。のれん・無形資産が総資産の大部分を占め、減損対象となり、会計処理も暫定的で大幅変更の可能性がある。",
       "weight": "大",
       "speculative": true,
+      "id_in_why": false,
       "evidence": [
         {
           "id": "R1",
@@ -36,11 +37,23 @@
           "kind": "risk_factor_heading",
           "text": "LivePerson s revenue declined in periods preceding the acquisition, and we may be unable to reverse that trend.",
           "source": "リスク要因 10-Q 2026Q3"
+        },
+        {
+          "id": "R3",
+          "kind": "risk_factor_heading",
+          "text": "A substantial portion of our total assets consists of goodwill and intangible assets, which are subject to impairment.",
+          "source": "リスク要因 10-Q 2026Q3"
+        },
+        {
+          "id": "R4",
+          "kind": "risk_factor_heading",
+          "text": "Our accounting for the LivePerson Acquisition is preliminary and may change materially.",
+          "source": "リスク要因 10-Q 2026Q3"
         }
       ],
       "mitigating": [
         {
-          "point": "LivePersonの2026年転換社債はほぼ全額返済済み",
+          "point": "LivePersonの転換社債をほぼ全額返済済み",
           "evidence": [
             {
               "id": "L2",
@@ -54,26 +67,11 @@
       "no_mitigation_reason": ""
     },
     {
-      "title": "のれん・無形資産の減損リスク",
-      "why": "総資産の相当部分がのれん・無形資産で構成されており、減損の対象となる。",
+      "title": "内部統制の重大な弱点が存在し、修復のための費用増加が見込まれる",
+      "why": "2026Q3およびQ2でmaterial weaknessが識別されており、一般管理費が短期的に増加する。",
       "weight": "中",
       "speculative": false,
-      "evidence": [
-        {
-          "id": "R3",
-          "kind": "risk_factor_heading",
-          "text": "A substantial portion of our total assets consists of goodwill and intangible assets, which are subject to impairment.",
-          "source": "リスク要因 10-Q 2026Q3"
-        }
-      ],
-      "mitigating": [],
-      "no_mitigation_reason": "Lの現金・債務文とR・Kを見たが、この点の緩和は無い"
-    },
-    {
-      "title": "内部統制の重大な弱点",
-      "why": "2026Q3およびQ2でmaterial weaknessが識別されており、統制環境への投資が必要とされている。",
-      "weight": "中",
-      "speculative": false,
+      "id_in_why": false,
       "evidence": [
         {
           "id": "K1",
@@ -88,15 +86,62 @@
           "source": "material_weakness・identified・2026Q2"
         }
       ],
+      "mitigating": [
+        {
+          "point": "既存の現金207.6百万ドルとATMプログラムで資金調達可能",
+          "evidence": [
+            {
+              "id": "L1",
+              "kind": "liquidity",
+              "text": "Liquidity and Capital Resources Total unrestricted cash and cash equivalents on hand as of September 30, 2026 was $207.6 million.",
+              "source": "MD&A 10-Q 2026Q3"
+            },
+            {
+              "id": "K2",
+              "kind": "risk_mark",
+              "text": "We expect to fund these requirements through existing cash and cash equivalents, cash flows from operating activities and, if required, proceeds from our ATM program.",
+              "source": "atm・program・2026Q3"
+            }
+          ]
+        }
+      ],
+      "no_mitigation_reason": ""
+    },
+    {
+      "title": "CEO・CFOの交代が2026年3月と9月に連続して発生し、経営の継続性に懸念がある",
+      "why": "2026年3月18日と9月4日に5.02でCEO・CFO交代が開示されており、11月にも役員異動がある。",
+      "weight": "中",
+      "speculative": false,
+      "id_in_why": false,
+      "evidence": [
+        {
+          "id": "E2",
+          "kind": "event",
+          "text": "CEO・CFO の交代らしい（5.02）（8-K 5.02）",
+          "source": "8-K 2026-09-04"
+        },
+        {
+          "id": "E3",
+          "kind": "event",
+          "text": "CEO・CFO の交代らしい（5.02）（8-K 5.02）",
+          "source": "8-K 2026-03-18"
+        },
+        {
+          "id": "E4",
+          "kind": "event",
+          "text": "役員・取締役の異動と報酬（8-K 5.02）",
+          "source": "8-K 2026-11-13"
+        }
+      ],
       "mitigating": [],
-      "no_mitigation_reason": "KとLを見たが、この点の緩和は無い"
+      "no_mitigation_reason": "Lの現金・債務文とK・Eを見たが、この点の緩和は無い"
     }
   ],
   "dropped": [],
   "dropped_mitigating": 0,
   "usage": {
-    "prompt_tokens": 1976,
-    "completion_tokens": 368,
-    "cost_in_usd_ticks": 47181000
+    "prompt_tokens": 2100,
+    "completion_tokens": 431,
+    "cost_in_usd_ticks": 53656000
   }
 }

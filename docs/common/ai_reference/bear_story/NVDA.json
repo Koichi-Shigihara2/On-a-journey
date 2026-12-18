@@ -2,28 +2,29 @@
   "ticker": "NVDA",
   "label": "AI の要約・参考（判定・理論株価には入っていません）",
   "model": "grok-4.3",
-  "prompt_version": 1,
+  "prompt_version": 2,
   "basis": {
     "accession": "0001045810-26-000101",
     "period": "2026Q4",
     "form": "10-Q",
-    "prompt_version": 1
+    "prompt_version": 2
   },
   "docs": {
     "risk_factors": "10-Q 2026Q4",
     "prior": "10-Q 2026Q3",
     "liquidity": null
   },
-  "material_sha": "f6c2b0f6d77b4fd1",
-  "generated_at": "2026-12-18T03:16:17Z",
+  "material_sha": "c0c937cd53c69faf",
+  "generated_at": "2026-12-18T03:47:43Z",
   "insufficient": false,
   "reason": "",
   "points": [
     {
-      "title": "内部統制の重大な弱点",
-      "why": "2026Q4でmaterial weaknessが特定された。",
+      "title": "内部統制の重大な弱点が2026年Q4に特定され、財務報告の正確性と適時性が損なわれる可能性がある",
+      "why": "2026Q4の10-Qで内部統制の重大な弱点が識別された。弱点が是正されない場合、財務結果の報告に悪影響を及ぼす。",
       "weight": "大",
-      "speculative": false,
+      "speculative": true,
+      "id_in_why": false,
       "evidence": [
         {
           "id": "K1",
@@ -39,29 +40,14 @@
         }
       ],
       "mitigating": [],
-      "no_mitigation_reason": "KとNを見たが、この点の緩和は無い"
+      "no_mitigation_reason": "Lの流動性文とK・Nを確認したが、この点の緩和は無い"
     },
     {
-      "title": "四半期報告の提出遅れ",
-      "why": "NT 10-Qが提出され報告遅延が発生した。",
+      "title": "2026年11月から12月にかけてCEO・CFO交代を示唆する複数回の8-K提出と四半期報告の提出遅れが発生した",
+      "why": "5.02の8-Kが複数回marked trueで提出され、NT 10-Qによる提出遅れも確認された。経営陣の不安定さが事業運営に悪影響を及ぼす可能性がある。",
       "weight": "大",
-      "speculative": false,
-      "evidence": [
-        {
-          "id": "E2",
-          "kind": "event",
-          "text": "四半期報告の提出の遅れ（NT 10-Q）（8-K NT 10-Q）",
-          "source": "8-K 2026-12-04"
-        }
-      ],
-      "mitigating": [],
-      "no_mitigation_reason": "Eを見たが、この点の緩和は無い"
-    },
-    {
-      "title": "経営陣の複数交代",
-      "why": "CEO・CFO交代を示す5.02が複数発生した。",
-      "weight": "中",
-      "speculative": false,
+      "speculative": true,
+      "id_in_why": false,
       "evidence": [
         {
           "id": "E1",
@@ -70,27 +56,56 @@
           "source": "8-K 2026-12-09"
         },
         {
+          "id": "E2",
+          "kind": "event",
+          "text": "四半期報告の提出の遅れ（NT 10-Q）（8-K NT 10-Q）",
+          "source": "8-K 2026-12-04"
+        },
+        {
           "id": "E3",
           "kind": "event",
           "text": "CEO・CFO の交代らしい（5.02）（8-K 5.02）",
           "source": "8-K 2026-11-23"
-        },
-        {
-          "id": "E4",
-          "kind": "event",
-          "text": "CEO・CFO の交代らしい（5.02）（8-K 5.02）",
-          "source": "8-K 2026-11-12"
         }
       ],
       "mitigating": [],
-      "no_mitigation_reason": "Eを見たが、この点の緩和は無い"
+      "no_mitigation_reason": "Lの流動性文とEを確認したが、この点の緩和は無い"
+    },
+    {
+      "title": "米国政府の輸出規制により中国向けH20製品の販売が制限され、在庫を売却できなかった",
+      "why": "2025年8月以降のライセンス付与にもかかわらず中国政府の制限で販売できず、追加の世界的な輸出規制も課されている。事業・財務に悪影響を及ぼす。",
+      "weight": "中",
+      "speculative": false,
+      "id_in_why": false,
+      "evidence": [
+        {
+          "id": "R4",
+          "kind": "risk_factor_heading",
+          "text": "We are subject to complex laws, rules, regulations, and political and other actions, including restrictions on the export of our products, which may adversely impact our business.",
+          "source": "リスク要因 10-Q 2026Q4"
+        },
+        {
+          "id": "R6",
+          "kind": "risk_factor_heading",
+          "text": "Beginning in August 2025, the USG granted licenses that would have allowed us to ship certain H20 products to certain China-based customers, but such sales were limited based on restrictions by the PRC government, and we were unable to sell our H20 inventory.",
+          "source": "リスク要因 10-Q 2026Q4"
+        },
+        {
+          "id": "R7",
+          "kind": "risk_factor_heading",
+          "text": "In addition to controls targeting D:1, D:4 and D:5 countries, the USG has also imposed worldwide export controls impacting our products, and may impose additional controls in the future.",
+          "source": "リスク要因 10-Q 2026Q4"
+        }
+      ],
+      "mitigating": [],
+      "no_mitigation_reason": "Lの流動性文とRを確認したが、この点の緩和は無い"
     }
   ],
   "dropped": [],
   "dropped_mitigating": 0,
   "usage": {
-    "prompt_tokens": 2387,
-    "completion_tokens": 253,
-    "cost_in_usd_ticks": 50293500
+    "prompt_tokens": 2511,
+    "completion_tokens": 457,
+    "cost_in_usd_ticks": 51867500
   }
 }

@@ -2,12 +2,12 @@
   "ticker": "TSLA",
   "label": "AI の要約・参考（判定・理論株価には入っていません）",
   "model": "grok-4.3",
-  "prompt_version": 1,
+  "prompt_version": 2,
   "basis": {
     "accession": "0001628280-26-066775",
     "period": "2026Q3",
     "form": "10-Q",
-    "prompt_version": 1
+    "prompt_version": 2
   },
   "docs": {
     "risk_factors": "10-K 2025FY",
@@ -15,15 +15,16 @@
     "liquidity": "10-Q 2026Q3"
   },
   "material_sha": "f234c0ad8e5b3d9d",
-  "generated_at": "2026-12-18T03:17:36Z",
+  "generated_at": "2026-12-18T03:49:08Z",
   "insufficient": false,
   "reason": "",
   "points": [
     {
-      "title": "Elon Muskへの依存と株式売却リスク",
-      "why": "Elon Muskへの依存が明記され、Muskが個人ローン担保の株式を売却せざるを得ない場合に株価下落の可能性が新たに追加された。",
+      "title": "イーロン・マスク氏への依存と同氏による株式売却の可能性",
+      "why": "R9で同氏のサービスへの高い依存が明記され、N4で同氏が個人ローン担保やその他の債務履行のために株式を強制売却する可能性が新たに追加された。",
       "weight": "大",
       "speculative": true,
+      "id_in_why": true,
       "evidence": [
         {
           "id": "R9",
@@ -39,13 +40,14 @@
         }
       ],
       "mitigating": [],
-      "no_mitigation_reason": "R・N・L・Pを確認したが、この点の緩和材料は無い"
+      "no_mitigation_reason": "R・N・L・P・E・Kを見たが、この点の緩和は無い"
     },
     {
-      "title": "Optimusなど新分野の商業化依存",
-      "why": "Bots/Optimusの開発・商業化が成長の前提とされ、未成熟な産業であることが新リスクとして追加された。製品開発・量産コスト管理の遅延リスクを新たに指摘している。",
-      "weight": "中",
+      "title": "Botsを含む新製品の開発・商業化の不確実性",
+      "why": "N3でOptimusを含むBotsの開発・商業化が事業成長の依存要因とされ、未成熟な業界であることが新たに指摘された。N1でも製品・サービスの開発・立ち上げ・生産ランプの遅延リスクが追加された。",
+      "weight": "大",
       "speculative": false,
+      "id_in_why": true,
       "evidence": [
         {
           "id": "N3",
@@ -61,48 +63,37 @@
         }
       ],
       "mitigating": [],
-      "no_mitigation_reason": "R・N・L・Pを確認したが、この点の緩和材料は無い"
+      "no_mitigation_reason": "R・N・L・P・E・Kを見たが、この点の緩和は無い"
     },
     {
-      "title": "追加資金調達の必要性",
-      "why": "必要な時期に追加資金が得られない可能性が記載されている。",
+      "title": "サプライチェーンと新工場での生産計画の未達リスク",
+      "why": "R1でサプライヤーの納入遅延・価格・品質・数量の問題が、R2で新工場の建設・生産ランプの遅延や需要創出の困難が記載された。",
       "weight": "中",
-      "speculative": true,
+      "speculative": false,
+      "id_in_why": true,
       "evidence": [
         {
-          "id": "R16",
+          "id": "R1",
           "kind": "risk_factor_heading",
-          "text": "Additional funds may not be available to us when we need or want them.",
+          "text": "Our suppliers may fail to deliver components according to schedules, prices, quality and volumes that are acceptable to us, or we may be unable to manage these components effectively.",
+          "source": "リスク要因 10-K 2025FY"
+        },
+        {
+          "id": "R2",
+          "kind": "risk_factor_heading",
+          "text": "We may be unable to meet our projected construction timelines, costs and production ramps at new factories, or we may experience difficulties in generating and maintaining demand for products manufactured there and related services.",
           "source": "リスク要因 10-K 2025FY"
         }
       ],
-      "mitigating": [
-        {
-          "point": "L1で12ヶ月および長期の流動性は十分と判断し、L2で現金等17.85Bと短期投資27.59Bを保有と記載",
-          "evidence": [
-            {
-              "id": "L1",
-              "kind": "liquidity",
-              "text": "Accordingly, we believe that our current and potential sources of funding will provide us with adequate liquidity during the 12-month period following September 30, 2026, as well as in the long-term.",
-              "source": "MD&A 10-Q 2026Q3"
-            },
-            {
-              "id": "L2",
-              "kind": "liquidity",
-              "text": "As of September 30, 2026, we had $17.85 billion and $27.59 billion of cash and cash equivalents and short-term investments, respectively.",
-              "source": "MD&A 10-Q 2026Q3"
-            }
-          ]
-        }
-      ],
-      "no_mitigation_reason": ""
+      "mitigating": [],
+      "no_mitigation_reason": "R・N・L・P・E・Kを見たが、この点の緩和は無い"
     }
   ],
   "dropped": [],
   "dropped_mitigating": 0,
   "usage": {
-    "prompt_tokens": 2085,
-    "completion_tokens": 365,
-    "cost_in_usd_ticks": 47343500
+    "prompt_tokens": 2209,
+    "completion_tokens": 396,
+    "cost_in_usd_ticks": 49892500
   }
 }

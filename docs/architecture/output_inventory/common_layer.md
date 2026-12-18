@@ -9,7 +9,7 @@
 
 **件数**: 出力 14（ファイル 13・人が見るもの 1）／読み手0件 0／テストだけ 0／1件 1／2件以上 12／規則の二重 0（検出式 4種のうち。common直下のファイルを含むもの 0）
 
-**誰も読まないキー**: **54**（この段階のJSONのキーで今の書き手のコードにある 273 のうち。下の「誰も読まないキー」。今の書き手のコードに無いキー 0 は数えない）
+**誰も読まないキー**: **55**（この段階のJSONのキーで今の書き手のコードにある 274 のうち。下の「誰も読まないキー」。今の書き手のコードに無いキー 0 は数えない）
 
 **止める条件**（1割）: 書き手が外にもある・書き手のパスを決めきれない 0＋1件（6.7%）、読み方を決めきれない読み込み 5件＋ファイル名で当たった行 1件／解決できた読み込み 185件＋ファイル名で当たった行 29件（2.7%）→ 当たらない
 
@@ -61,18 +61,18 @@
 
 ### `common/filing_text/data/{T}/{Q}_{accession}.json.gz`（2件以上）
 - 起動元: .github/workflows/Beta_Config_Update.yml・.github/workflows/SEC_Data_Update.yml・.github/workflows/TANUKI_TAIL_RSS_Monitor.yml・.github/workflows/TANUKI_TAIL_SEC_Ctrl.yml・.github/workflows/TANUKI_TAIL_SEC_Items.yml・.github/workflows/TANUKI_VALUATION_Update.yml
-- Python・保存済みファイル: `common/ai_reference/bear_story_build.py` 行 68・74・96・102・247・253・260・297（経由 `common/filing_text/store.py::read_record`）
+- Python・保存済みファイル: `common/ai_reference/bear_story_build.py` 行 71・77・99・105・251・257・264・301（経由 `common/filing_text/store.py::read_record`）
 - Python・保存済みファイル: `common/filing_text/store.py` 行 92・106・115・190・232・237・248・250・254・273（経由 `common/filing_text/store.py::read_record`、`common/filing_text/store.py::record_path`）
-- Python・保存済みファイル: `common/risk_marks.py` 行 421・473・483（経由 `common/filing_text/store.py::read_record`）
+- Python・保存済みファイル: `common/risk_marks.py` 行 427・479・489（経由 `common/filing_text/store.py::read_record`）
 - Python・保存済みファイル: `common/sec_data/fetcher.py` 行 448・453（経由 `common/filing_text/store.py::read_record`）
 - Python・保存済みファイル: `common/system_health.py` 行 1290・1340・1349・1381・1603・1605・1712（経由 `common/filing_text/store.py::read_record`）
-- Python・保存済みファイル: `scripts/filing_text_rebuild.py` 行 23・49（経由 `common/filing_text/store.py::read_record`）
+- Python・保存済みファイル: `scripts/filing_text_rebuild.py` 行 23・50（経由 `common/filing_text/store.py::read_record`）
 - Python・保存済みファイル: `src/tail/sec_ctrl_fetcher.py` 行 160（経由 `common/filing_text/store.py::read_record`）
 - Python・保存済みファイル: `src/tail/sec_items_fetcher.py` 行 190（経由 `common/filing_text/store.py::read_record`）
 - テスト・その場で計算: `tests/test_filing_text.py` 行 67・70・79・147・151（経由 `common/filing_text/store.py::load`）
 - テスト・保存済みファイル: `tests/test_bear_story.py` 行 34・43（経由 `common/filing_text/store.py::read_record`）
 - テスト・保存済みファイル: `tests/test_filing_text.py` 行 64・65・67・70・76・78・79・87・88・95・100・105 ほか4（経由 `common/filing_text/store.py::read_record`）
-- テスト・保存済みファイル: `tests/test_risk_marks.py` 行 74・80・82・89・90・91・95・183・186・189・243（経由 `common/filing_text/store.py::read_record`）
+- テスト・保存済みファイル: `tests/test_risk_marks.py` 行 74・80・82・89・90・91・95・184・187・190・244（経由 `common/filing_text/store.py::read_record`）
 - テスト・保存済みファイル: `tests/test_sec_freshness.py` 行 505（経由 `common/filing_text/store.py::read_record`）
 - テスト・保存済みファイル: `tests/test_system_health_workflow_monitor.py` 行 308・316・448・461（経由 `common/filing_text/store.py::read_record`）
 - 画面（経由（src/tail/sec_items_fetcher.py → docs/portfolio/tail/data/{item_key}/{T}/latest.json））: `docs/portfolio/tail/detail.html`
@@ -148,16 +148,16 @@
 ### `docs/common/ai_reference/bear_story/{T}.json`（2件以上）
 - 起動元: .github/workflows/TANUKI_TAIL_RSS_Monitor.yml
 - 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `basis`(3)・`docs`(3)・`dropped`(3)・`dropped_mitigating`(2)・`generated_at`(3)・`insufficient`(2)・`label`(5)・`material_sha`(1)・`model`(1)・`points`(3)・`prompt_version`(2)・`reason`(3)・`ticker`(4)・`usage`(1)
-- Python・保存済みファイル: `common/ai_reference/bear_story_build.py` 行 224・229・260・298（経由 `common/ai_reference/bear_story_build.py::load`）
+- Python・保存済みファイル: `common/ai_reference/bear_story_build.py` 行 228・233・264・302（経由 `common/ai_reference/bear_story_build.py::load`）
 - Python・保存済みファイル: `common/system_health.py` 行 1381・1607・1712（経由 `common/ai_reference/bear_story_build.py::load`）
-- テスト・保存済みファイル: `tests/test_bear_story.py` 行 86・90・94・99・101・104（経由 `common/ai_reference/bear_story_build.py::load`）
+- テスト・保存済みファイル: `tests/test_bear_story.py` 行 87・91・95・100・102・105（経由 `common/ai_reference/bear_story_build.py::load`）
 - テスト・保存済みファイル: `tests/test_sec_freshness.py` 行 505（経由 `common/ai_reference/bear_story_build.py::load`）
 - テスト・保存済みファイル: `tests/test_system_health_workflow_monitor.py` 行 308・316・448・461（経由 `common/ai_reference/bear_story_build.py::load`）
 
 ### `docs/common/event_marks/{T}.json`（2件以上）
 - 起動元: .github/workflows/SEC_Data_Update.yml・.github/workflows/TANUKI_TAIL_RSS_Monitor.yml
 - 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `events`(8)・`ticker`(8)・`updated_at`(2)
-- Python・保存済みファイル: `common/ai_reference/bear_story_build.py` 行 82・126・247・279・297（経由 `common/ai_reference/bear_story_build.py::_events`）
+- Python・保存済みファイル: `common/ai_reference/bear_story_build.py` 行 85・129・251・283・301（経由 `common/ai_reference/bear_story_build.py::_events`）
 - Python・保存済みファイル: `common/event_marks.py` 行 91・97・111（経由 `common/event_marks.py::load`）
 - Python・保存済みファイル: `common/sec_data/fetcher.py` 行 354・433（経由 `common/event_marks.py::load`）
 - Python・保存済みファイル: `src/tail/edgar_rss_monitor.py` 行 598・681（経由 `common/event_marks.py::load`）
@@ -220,9 +220,9 @@
 ### `docs/common/risk_marks/{T}.json`（2件以上）
 - 起動元: .github/workflows/SEC_Data_Update.yml
 - 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `latest`(3)・`latest_filing_date`(1)・`latest_period`(3)・`liquidity`(1)・`marks`(2)・`periods_read`(2)・`proxy`(3)・`risk_factor_changes`(2)・`rule_version`(3)・`ticker`(4)
-- Python・保存済みファイル: `common/risk_marks.py` 行 459・465
+- Python・保存済みファイル: `common/risk_marks.py` 行 465・471
 - Python・保存済みファイル: `common/system_health.py` 行 1336・1605・1712（経由 `common/risk_marks.py::load`）
-- テスト・保存済みファイル: `tests/test_risk_marks.py` 行 78・82・89・91・95・186・189（経由 `common/risk_marks.py::load`、`common/risk_marks.py::path_for`）
+- テスト・保存済みファイル: `tests/test_risk_marks.py` 行 78・82・89・91・95・187・190（経由 `common/risk_marks.py::load`、`common/risk_marks.py::path_for`）
 - テスト・保存済みファイル: `tests/test_sec_freshness.py` 行 505（経由 `common/risk_marks.py::load`）
 - テスト・保存済みファイル: `tests/test_system_health_workflow_monitor.py` 行 308・316・448・461（経由 `common/risk_marks.py::load`）
 
@@ -408,39 +408,40 @@
 - `g_f`（`docs/common/stage_v2/{T}.json`）: これから作る: [[STAGE-V2-ROLLOUT-1]]（定義v2の並行計算の根拠。切り替えで読み手を作る）
 - `g_m`（`docs/common/stage_v2/{T}.json`）: これから作る: [[STAGE-V2-ROLLOUT-1]]（定義v2の並行計算の根拠。切り替えで読み手を作る）
 - `going_concern`（`docs/common/risk_marks/{T}.json`）: これから作る: [[STONKS-DEFICIT-REALITY-EPIC-1]]（STONKS・TAIL の画面のリスクの印の表示。UI 共通化の側。読み方は docs/architecture/RISK_MARKS_UI_MEMO.md）。今は System Health の [U] が latest の状態を全体で読む）
+- `id_in_why`（`docs/common/ai_reference/bear_story/{T}.json`）
 - `impairment`（`docs/common/profitability.json`）: 残す（監査用）: 黒字化の予測から除いた分の種類別の内訳（by_kind のキー名）。画面・report.txt は exclusions（文）を読む。除外の額が合わないとき、人（Claude Code）が種類別の額をこのファイルで確かめる
 - `l_industry`（`docs/common/stage_v2/{T}.json`）: これから作る: [[STAGE-V2-ROLLOUT-1]]（定義v2の並行計算の根拠。切り替えで読み手を作る）
 - `l_own`（`docs/common/stage_v2/{T}.json`）: これから作る: [[STAGE-V2-ROLLOUT-1]]（定義v2の並行計算の根拠。切り替えで読み手を作る）
 - `last_run`（`common/_health_history.json`）: 残す（記録）: System Health の日ごとの結果の記録（health_history.py）。過去の日の結果は作り直せない
 - `margins`（`docs/common/profitability.json`）: 残す（監査用）: 黒字化の予測の根拠（回帰の傾き・点・R²・基準の四半期）。予測年が動いた理由を、人（Claude Code）が profitability.json の根拠で確かめる（SOUN の 2026→2030 など）。画面は段階と年数だけ読む
-- `material_sha`（`docs/common/ai_reference/bear_story/{T}.json`）: これから作る: [[EXPECTATIONS-INVESTING-EPIC-1]] ③（弱気シナリオの案A・案B。新しく出た・消えたリスク要因の見出しと MD&A の流動性の文の画面の表示。UI 共通化の側。読み方は docs/architecture/RISK_MARKS_UI_MEMO.md「リスク要因の見出しの変化と流動性の文」）。判定・理論株価には入れない
+- `material_sha`（`docs/common/ai_reference/bear_story/{T}.json`）: 残す（確認用）: 弱気シナリオの案A・案B（[[EXPECTATIONS-INVESTING-EPIC-1]]、2026-12-18 完了）の出力。画面（UI 共通化のチャットが作る。読み方は docs/architecture/RISK_MARKS_UI_MEMO.md「リスク要因の見出しの変化と流動性の文」「弱気の筋書き」）が読む。今は System Health の [V] と人（Claude Code）が読んで確かめる。判定・理論株価には入れない
 - `material_weakness`（`docs/common/risk_marks/{T}.json`）: これから作る: [[STONKS-DEFICIT-REALITY-EPIC-1]]（STONKS・TAIL の画面のリスクの印の表示。UI 共通化の側。読み方は docs/architecture/RISK_MARKS_UI_MEMO.md）。今は System Health の [U] が latest の状態を全体で読む）
 - `multiple_type`（`docs/common/stage_v2/{T}.json`）: これから作る: [[STAGE-V2-ROLLOUT-1]]（定義v2の並行計算の根拠。切り替えで読み手を作る）
 - `near_horizon_quarters`（`docs/common/profitability.json`）: 残す（監査用）: 黒字化の予測の根拠（回帰の傾き・点・R²・基準の四半期）。予測年が動いた理由を、人（Claude Code）が profitability.json の根拠で確かめる（SOUN の 2026→2030 など）。画面は段階と年数だけ読む
 - `net_income_5y_years`（`docs/common/multiples/{T}.json`）: 残す（監査用）: 倍率の分母・株数の時点の根拠。倍率の履歴の点が疑わしいとき、人（Claude Code）が common/multiples の月末の行で確かめる
-- `new_count`（`docs/common/risk_marks/{T}.json`）: これから作る: [[EXPECTATIONS-INVESTING-EPIC-1]] ③（弱気シナリオの案A・案B。新しく出た・消えたリスク要因の見出しと MD&A の流動性の文の画面の表示。UI 共通化の側。読み方は docs/architecture/RISK_MARKS_UI_MEMO.md「リスク要因の見出しの変化と流動性の文」）。判定・理論株価には入れない
+- `new_count`（`docs/common/risk_marks/{T}.json`）: 残す（確認用）: 弱気シナリオの案A・案B（[[EXPECTATIONS-INVESTING-EPIC-1]]、2026-12-18 完了）の出力。画面（UI 共通化のチャットが作る。読み方は docs/architecture/RISK_MARKS_UI_MEMO.md「リスク要因の見出しの変化と流動性の文」「弱気の筋書き」）が読む。今は System Health の [V] と人（Claude Code）が読んで確かめる。判定・理論株価には入れない
 - `observed_factor`（`config/split_price_ledger.json`）: 残す（監査用）: 分割の調整の台帳の根拠。分割の調整を確かめるとき、人（Claude Code）が台帳（config/split_price_ledger.json）と突き合わせて読む（price_factor は multiples.py が台帳から読む〈動的〉）
 - `previous_cover_date`（`docs/common/multiples/{T}.json`）: 残す（監査用）: 倍率の分母・株数の時点の根拠。倍率の履歴の点が疑わしいとき、人（Claude Code）が common/multiples の月末の行で確かめる
 - `previous_cover_shares`（`docs/common/multiples/{T}.json`）: 残す（監査用）: 倍率の分母・株数の時点の根拠。倍率の履歴の点が疑わしいとき、人（Claude Code）が common/multiples の月末の行で確かめる
 - `price_factor`（`config/split_price_ledger.json`）: 残す（監査用）: 分割の調整の台帳の根拠。分割の調整を確かめるとき、人（Claude Code）が台帳（config/split_price_ledger.json）と突き合わせて読む（price_factor は multiples.py が台帳から読む〈動的〉）
 - `price_factor_reason`（`config/split_price_ledger.json`）: 残す（監査用）: 分割の調整の台帳の根拠。分割の調整を確かめるとき、人（Claude Code）が台帳（config/split_price_ledger.json）と突き合わせて読む（price_factor は multiples.py が台帳から読む〈動的〉）
-- `prior`（`docs/common/ai_reference/bear_story/{T}.json`）: これから作る: [[EXPECTATIONS-INVESTING-EPIC-1]] ③（弱気シナリオの案A・案B。新しく出た・消えたリスク要因の見出しと MD&A の流動性の文の画面の表示。UI 共通化の側。読み方は docs/architecture/RISK_MARKS_UI_MEMO.md「リスク要因の見出しの変化と流動性の文」）。判定・理論株価には入れない
+- `prior`（`docs/common/ai_reference/bear_story/{T}.json`）: 残す（確認用）: 弱気シナリオの案A・案B（[[EXPECTATIONS-INVESTING-EPIC-1]]、2026-12-18 完了）の出力。画面（UI 共通化のチャットが作る。読み方は docs/architecture/RISK_MARKS_UI_MEMO.md「リスク要因の見出しの変化と流動性の文」「弱気の筋書き」）が読む。今は System Health の [V] と人（Claude Code）が読んで確かめる。判定・理論株価には入れない
 - `problems`（`common/_health_history.json`）: 残す（記録）: System Health の日ごとの結果の記録（health_history.py）。過去の日の結果は作り直せない
 - `recorded_price`（`config/split_price_ledger.json`）: 残す（監査用）: 分割の調整の台帳の根拠。分割の調整を確かめるとき、人（Claude Code）が台帳（config/split_price_ledger.json）と突き合わせて読む（price_factor は multiples.py が台帳から読む〈動的〉）
 - `related_party`（`docs/common/risk_marks/{T}.json`）: これから作る: [[EVENT-RISK-UNMODELED-1]]（DEF 14A の印〈関連当事者の取引・親族・議決権の集中〉の画面の表示。UI 共通化の側。読み方は docs/architecture/RISK_MARKS_UI_MEMO.md）。今は System Health の [U] が proxy.latest の状態を全銘柄で並べる
-- `removed_count`（`docs/common/risk_marks/{T}.json`）: これから作る: [[EXPECTATIONS-INVESTING-EPIC-1]] ③（弱気シナリオの案A・案B。新しく出た・消えたリスク要因の見出しと MD&A の流動性の文の画面の表示。UI 共通化の側。読み方は docs/architecture/RISK_MARKS_UI_MEMO.md「リスク要因の見出しの変化と流動性の文」）。判定・理論株価には入れない
+- `removed_count`（`docs/common/risk_marks/{T}.json`）: 残す（確認用）: 弱気シナリオの案A・案B（[[EXPECTATIONS-INVESTING-EPIC-1]]、2026-12-18 完了）の出力。画面（UI 共通化のチャットが作る。読み方は docs/architecture/RISK_MARKS_UI_MEMO.md「リスク要因の見出しの変化と流動性の文」「弱気の筋書き」）が読む。今は System Health の [V] と人（Claude Code）が読んで確かめる。判定・理論株価には入れない
 - `shares_end`（`docs/common/multiples/{T}.json`）: 残す（監査用）: 倍率の分母・株数の時点の根拠。倍率の履歴の点が疑わしいとき、人（Claude Code）が common/multiples の月末の行で確かめる
 - `slope_per_quarter`（`docs/common/profitability.json`）: 残す（監査用）: 黒字化の予測の根拠（回帰の傾き・点・R²・基準の四半期）。予測年が動いた理由を、人（Claude Code）が profitability.json の根拠で確かめる（SOUN の 2026→2030 など）。画面は段階と年数だけ読む
-- `speculative`（`docs/common/ai_reference/bear_story/{T}.json`）: これから作る: [[EXPECTATIONS-INVESTING-EPIC-1]] ③（弱気シナリオの案A・案B。新しく出た・消えたリスク要因の見出しと MD&A の流動性の文の画面の表示。UI 共通化の側。読み方は docs/architecture/RISK_MARKS_UI_MEMO.md「リスク要因の見出しの変化と流動性の文」）。判定・理論株価には入れない
+- `speculative`（`docs/common/ai_reference/bear_story/{T}.json`）: 残す（確認用）: 弱気シナリオの案A・案B（[[EXPECTATIONS-INVESTING-EPIC-1]]、2026-12-18 完了）の出力。画面（UI 共通化のチャットが作る。読み方は docs/architecture/RISK_MARKS_UI_MEMO.md「リスク要因の見出しの変化と流動性の文」「弱気の筋書き」）が読む。今は System Health の [V] と人（Claude Code）が読んで確かめる。判定・理論株価には入れない
 - `stage_reason`（`docs/common/profitability.json`）: 残す（監査用）: 黒字化の予測の根拠（回帰の傾き・点・R²・基準の四半期）。予測年が動いた理由を、人（Claude Code）が profitability.json の根拠で確かめる（SOUN の 2026→2030 など）。画面は段階と年数だけ読む
 - `tce_end`（`docs/common/multiples/{T}.json`）: 残す（監査用）: 倍率の分母・株数の時点の根拠。倍率の履歴の点が疑わしいとき、人（Claude Code）が common/multiples の月末の行で確かめる
 - `time_basis`（`docs/common/profitability.json`）: 残す（監査用）: 黒字化の予測の根拠（回帰の傾き・点・R²・基準の四半期）。予測年が動いた理由を、人（Claude Code）が profitability.json の根拠で確かめる（SOUN の 2026→2030 など）。画面は段階と年数だけ読む
-- `titles`（`docs/common/risk_marks/{T}.json`）: これから作る: [[EXPECTATIONS-INVESTING-EPIC-1]] ③（弱気シナリオの案A・案B。新しく出た・消えたリスク要因の見出しと MD&A の流動性の文の画面の表示。UI 共通化の側。読み方は docs/architecture/RISK_MARKS_UI_MEMO.md「リスク要因の見出しの変化と流動性の文」）。判定・理論株価には入れない
+- `titles`（`docs/common/risk_marks/{T}.json`）: 残す（確認用）: 弱気シナリオの案A・案B（[[EXPECTATIONS-INVESTING-EPIC-1]]、2026-12-18 完了）の出力。画面（UI 共通化のチャットが作る。読み方は docs/architecture/RISK_MARKS_UI_MEMO.md「リスク要因の見出しの変化と流動性の文」「弱気の筋書き」）が読む。今は System Health の [V] と人（Claude Code）が読んで確かめる。判定・理論株価には入れない
 - `top_voting_pct`（`docs/common/risk_marks/{T}.json`）: これから作る: [[EVENT-RISK-UNMODELED-1]]（DEF 14A の印〈関連当事者の取引・親族・議決権の集中〉の画面の表示。UI 共通化の側。読み方は docs/architecture/RISK_MARKS_UI_MEMO.md）。今は System Health の [U] が proxy.latest の状態を全銘柄で並べる
 - `voting_control`（`docs/common/risk_marks/{T}.json`）: これから作る: [[EVENT-RISK-UNMODELED-1]]（DEF 14A の印〈関連当事者の取引・親族・議決権の集中〉の画面の表示。UI 共通化の側。読み方は docs/architecture/RISK_MARKS_UI_MEMO.md）。今は System Health の [U] が proxy.latest の状態を全銘柄で並べる
-- `vs_accession`（`docs/common/risk_marks/{T}.json`）: これから作る: [[EXPECTATIONS-INVESTING-EPIC-1]] ③（弱気シナリオの案A・案B。新しく出た・消えたリスク要因の見出しと MD&A の流動性の文の画面の表示。UI 共通化の側。読み方は docs/architecture/RISK_MARKS_UI_MEMO.md「リスク要因の見出しの変化と流動性の文」）。判定・理論株価には入れない
-- `vs_period`（`docs/common/risk_marks/{T}.json`）: これから作る: [[EXPECTATIONS-INVESTING-EPIC-1]] ③（弱気シナリオの案A・案B。新しく出た・消えたリスク要因の見出しと MD&A の流動性の文の画面の表示。UI 共通化の側。読み方は docs/architecture/RISK_MARKS_UI_MEMO.md「リスク要因の見出しの変化と流動性の文」）。判定・理論株価には入れない
-- `vs_titles`（`docs/common/risk_marks/{T}.json`）: これから作る: [[EXPECTATIONS-INVESTING-EPIC-1]] ③（弱気シナリオの案A・案B。新しく出た・消えたリスク要因の見出しと MD&A の流動性の文の画面の表示。UI 共通化の側。読み方は docs/architecture/RISK_MARKS_UI_MEMO.md「リスク要因の見出しの変化と流動性の文」）。判定・理論株価には入れない
+- `vs_accession`（`docs/common/risk_marks/{T}.json`）: 残す（確認用）: 弱気シナリオの案A・案B（[[EXPECTATIONS-INVESTING-EPIC-1]]、2026-12-18 完了）の出力。画面（UI 共通化のチャットが作る。読み方は docs/architecture/RISK_MARKS_UI_MEMO.md「リスク要因の見出しの変化と流動性の文」「弱気の筋書き」）が読む。今は System Health の [V] と人（Claude Code）が読んで確かめる。判定・理論株価には入れない
+- `vs_period`（`docs/common/risk_marks/{T}.json`）: 残す（確認用）: 弱気シナリオの案A・案B（[[EXPECTATIONS-INVESTING-EPIC-1]]、2026-12-18 完了）の出力。画面（UI 共通化のチャットが作る。読み方は docs/architecture/RISK_MARKS_UI_MEMO.md「リスク要因の見出しの変化と流動性の文」「弱気の筋書き」）が読む。今は System Health の [V] と人（Claude Code）が読んで確かめる。判定・理論株価には入れない
+- `vs_titles`（`docs/common/risk_marks/{T}.json`）: 残す（確認用）: 弱気シナリオの案A・案B（[[EXPECTATIONS-INVESTING-EPIC-1]]、2026-12-18 完了）の出力。画面（UI 共通化のチャットが作る。読み方は docs/architecture/RISK_MARKS_UI_MEMO.md「リスク要因の見出しの変化と流動性の文」「弱気の筋書き」）が読む。今は System Health の [V] と人（Claude Code）が読んで確かめる。判定・理論株価には入れない
 
 ### 今の書き手のコードに無いキー（古いファイル・古いエントリに残るだけ。誰も読まないキーに数えない）
 
@@ -454,7 +455,7 @@
 
 - `.github/workflows/Market_Data_Weekly_Update.yml`（行 123・124・127・128）: 
 - `.github/workflows/SEC_Data_Update.yml`（行 135・136・137・138・144）: 
-- `.github/workflows/TANUKI_VALUATION_Update.yml`（行 104・105・106・107・112）: `intrinsic_value_per_share`（**無い**）・`overall`（ある）・`validation`（**無い**）
+- `.github/workflows/TANUKI_VALUATION_Update.yml`（行 106・107・108・109・114）: `intrinsic_value_per_share`（**無い**）・`overall`（ある）・`validation`（**無い**）
 
 ## FINDINGS 2026-10-15 の読み手0件の6種（F3）
 
@@ -492,7 +493,7 @@
 
 - `outputs_with_writer_outside_layer`: 0件
 - `unresolved_write_sites`: 1件
-  - `common/external_api.py:150` _log_grok_usage → `common/ai_usage/<?>.jsonl`
+  - `common/external_api.py:156` _log_grok_usage → `common/ai_usage/<?>/local.jsonl`
 - `python_read_sites_unresolved_in_files_mentioning_sec_data`: 5件
   - `common/method_change.py:203` previous_output → `docs/common/sec_data/rotce/<?>`
   - `common/method_change.py:203` previous_output → `docs/value-monitor/tanuki_valuation/data/<?>`

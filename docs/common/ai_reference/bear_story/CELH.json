@@ -2,12 +2,12 @@
   "ticker": "CELH",
   "label": "AI の要約・参考（判定・理論株価には入っていません）",
   "model": "grok-4.3",
-  "prompt_version": 1,
+  "prompt_version": 2,
   "basis": {
     "accession": "0001341766-26-000062",
     "period": "2026Q3",
     "form": "10-Q",
-    "prompt_version": 1
+    "prompt_version": 2
   },
   "docs": {
     "risk_factors": "10-K 2025FY",
@@ -15,77 +15,16 @@
     "liquidity": "10-Q 2026Q3"
   },
   "material_sha": "97956c39357225ef",
-  "generated_at": "2026-12-18T03:15:52Z",
+  "generated_at": "2026-12-18T03:47:12Z",
   "insufficient": false,
   "reason": "",
   "points": [
     {
-      "title": "買収に伴う多額の債務負担とレバレッジ上昇",
-      "why": "買収によりsignificant indebtednessが発生し、liquidity・債務 covenants・refinancingリスクに晒されると明記。Alani Nu取得のためTerm Loan $900.0 million調達とあり、財務的脆弱性が増す。",
+      "title": "Pepsiとの商業関係の悪化やPepsiによる影響力の増大により、財務状況や事業運営に重大な悪影響が生じる可能性",
+      "why": "Pepsiとの広範な商業関係が事業の重要な部分を占めており、関係の悪化や終了で財務に打撃を与える。Pepsiの所有権増加と取締役会代表の追加により、戦略やガバナンスへの影響力が強まる。",
       "weight": "大",
-      "speculative": false,
-      "evidence": [
-        {
-          "id": "N8",
-          "kind": "new_risk_factor_heading",
-          "text": "We have incurred significant indebtedness in connection with our recent acquisitions, which increases our financial leverage and exposes us to risks related to liquidity, compliance with debt covenants and future refinancing.",
-          "source": "リスク要因 10-K 2025FY"
-        },
-        {
-          "id": "L5",
-          "kind": "liquidity",
-          "text": "The decrease was primarily attributable to $900.0 million of proceeds from the Term Loan Facility received during the nine months ended September 30, 2025, in connection with the Alani Nu Acquisition, with no comparable proceeds in the current year period.",
-          "source": "MD&A 10-Q 2026Q3"
-        }
-      ],
-      "mitigating": [
-        {
-          "point": "L1でcash $700.6 million保有、L3で金利0.25%低減のrefinancing実施、L2でRevolving Credit Facility $100.0 million利用可能。",
-          "evidence": [
-            {
-              "id": "L1",
-              "kind": "liquidity",
-              "text": "Liquidity and Capital Resources General As of September 30, 2026, we had unrestricted cash and cash equivalents of approximately $700.6 million and net working capital of $928.6 million.",
-              "source": "MD&A 10-Q 2026Q3"
-            },
-            {
-              "id": "L3",
-              "kind": "liquidity",
-              "text": "On July 15, 2026, we entered into the Second Refinancing Amendment, which amended the Credit Agreement to reduce the applicable interest rate under the Term Loan Facility by 0.25%, with a potential additional reduction of 0.25% should the Company achieve certain public corporate or corporate family ratings on an ongoing basis.",
-              "source": "MD&A 10-Q 2026Q3"
-            },
-            {
-              "id": "L2",
-              "kind": "liquidity",
-              "text": "Our primary sources of liquidity are cash flows from operations, our existing cash balances and, if needed, our $100.0 million Revolving Credit Facility.",
-              "source": "MD&A 10-Q 2026Q3"
-            }
-          ]
-        }
-      ],
-      "no_mitigation_reason": ""
-    },
-    {
-      "title": "内部統制のmaterial weakness継続",
-      "why": "2021〜2023年にICFRのmaterial weaknessesがidentifiedとあり、投資家信頼や財務報告の信頼性に悪影響。",
-      "weight": "大",
-      "speculative": false,
-      "evidence": [
-        {
-          "id": "K1",
-          "kind": "risk_mark",
-          "text": "Controls and Procedures , management identified material weaknesses in the Company s internal control over financial reporting (\"ICFR\") in 2021, 2022 and 2023.",
-          "source": "material_weakness・identified・2024FY"
-        }
-      ],
-      "mitigating": [],
-      "no_mitigation_reason": "KとR28を見たが、この点の緩和は無い"
-    },
-    {
-      "title": "Pepsi依存と影響力拡大",
-      "why": "Pepsiとの商業関係がfinancial positionにmaterial adverse impactを与える可能性、Pepsiのownership stake増加とBoard representationによりstrategic decisionsへの影響力が増す。",
-      "weight": "中",
       "speculative": true,
+      "id_in_why": false,
       "evidence": [
         {
           "id": "R2",
@@ -101,14 +40,84 @@
         }
       ],
       "mitigating": [],
-      "no_mitigation_reason": "RとNを見たが、この点の緩和は無い"
+      "no_mitigation_reason": "Lの現金・債務文、Pの関連当事者文、Kの内部統制文、Eの出来事文、Rのリスク文全体を確認したが、この点の緩和材料は無い"
+    },
+    {
+      "title": "買収した事業の統合失敗や未知の負債により、期待した利益が得られず財務レバレッジが増大する可能性",
+      "why": "Alani NuやRockstarなどの買収事業の統合に失敗したり、未知の負債が発生したりするリスクがある。買収に伴う多額の債務により、流動性や債務 covenants遵守、将来の借り換えリスクにさらされる。",
+      "weight": "大",
+      "speculative": true,
+      "id_in_why": false,
+      "evidence": [
+        {
+          "id": "R6",
+          "kind": "risk_factor_heading",
+          "text": "We may not be able to successfully integrate Alani Nu, Rockstar or other businesses that we may acquire in the future or achieve the expected benefits of such acquisitions, and any such acquisitions may expose us to potential brand overlap, market cannibalization or cultural integration challenges.",
+          "source": "リスク要因 10-K 2025FY"
+        },
+        {
+          "id": "R7",
+          "kind": "risk_factor_heading",
+          "text": "Growth through acquisitions involves a number of risks and an inability or failure to address the challenges associated with strategic transactions and related integration risks could adversely affect our business and results of operations.",
+          "source": "リスク要因 10-K 2025FY"
+        },
+        {
+          "id": "N2",
+          "kind": "new_risk_factor_heading",
+          "text": "Alani Nu, Rockstar or other acquired businesses may have liabilities that are not known to us.",
+          "source": "リスク要因 10-K 2025FY"
+        },
+        {
+          "id": "N8",
+          "kind": "new_risk_factor_heading",
+          "text": "We have incurred significant indebtedness in connection with our recent acquisitions, which increases our financial leverage and exposes us to risks related to liquidity, compliance with debt covenants and future refinancing.",
+          "source": "リスク要因 10-K 2025FY"
+        }
+      ],
+      "mitigating": [
+        {
+          "point": "2026年9月30日時点で現金約700.6百万ドルと運転資本928.6百万ドルを保有し、信用枠や金利引き下げの借り換えを実施",
+          "evidence": [
+            {
+              "id": "L1",
+              "kind": "liquidity",
+              "text": "Liquidity and Capital Resources General As of September 30, 2026, we had unrestricted cash and cash equivalents of approximately $700.6 million and net working capital of $928.6 million.",
+              "source": "MD&A 10-Q 2026Q3"
+            },
+            {
+              "id": "L3",
+              "kind": "liquidity",
+              "text": "On July 15, 2026, we entered into the Second Refinancing Amendment, which amended the Credit Agreement to reduce the applicable interest rate under the Term Loan Facility by 0.25%, with a potential additional reduction of 0.25% should the Company achieve certain public corporate or corporate family ratings on an ongoing basis.",
+              "source": "MD&A 10-Q 2026Q3"
+            }
+          ]
+        }
+      ],
+      "no_mitigation_reason": ""
+    },
+    {
+      "title": "内部統制の重大な弱点が財務報告の信頼性を損ない、投資家信頼や株価に悪影響を及ぼす可能性",
+      "why": "2021年から2023年まで内部統制の重大な弱点が特定されており、継続的な問題が財務報告に影響する。",
+      "weight": "中",
+      "speculative": true,
+      "id_in_why": false,
+      "evidence": [
+        {
+          "id": "K1",
+          "kind": "risk_mark",
+          "text": "Controls and Procedures , management identified material weaknesses in the Company s internal control over financial reporting (\"ICFR\") in 2021, 2022 and 2023.",
+          "source": "material_weakness・identified・2024FY"
+        }
+      ],
+      "mitigating": [],
+      "no_mitigation_reason": "Lの現金・債務文、Pの関連当事者文、Kの内部統制文、Eの出来事文、Rのリスク文全体を確認したが、この点の緩和材料は無い"
     }
   ],
   "dropped": [],
   "dropped_mitigating": 0,
   "usage": {
-    "prompt_tokens": 2843,
-    "completion_tokens": 384,
-    "cost_in_usd_ticks": 56718500
+    "prompt_tokens": 2967,
+    "completion_tokens": 524,
+    "cost_in_usd_ticks": 62818500
   }
 }

@@ -45,7 +45,7 @@ def test_material_has_ids_new_headings_liquidity_and_events(tmp_path):
 
 def test_postprocess_drops_unsupported_points_and_marks_speculation(tmp_path):
     m = _material(tmp_path)
-    ok = {"title": "買収の統合", "why": "買収の目的が達成できない可能性がある。N1 にある。", "evidence_ids": ["N1"], "weight": "大",
+    ok = {"title": "買収の統合", "why": "買収の目的が達成できない可能性があり、N1 の見出しが新しく加わったことが分かる。", "evidence_ids": ["N1"], "weight": "大",
           "mitigating": [{"point": "現金は207.6百万ドル", "ids": ["L1"]}]}
     out = {"insufficient": False, "reason": "", "bear_points": [
         ok,
@@ -59,6 +59,7 @@ def test_postprocess_drops_unsupported_points_and_marks_speculation(tmp_path):
     assert [p["title"] for p in res["points"]] == ["買収の統合", "確かな点"]
     assert [d["reason"].split(":")[0] for d in res["dropped"]] == ["根拠の ID が無い", "材料に無い ID", "材料に無い数値"] and "48" in res["dropped"][2]["reason"]
     first, second = res["points"]
+    assert first["id_in_why"] and not second["id_in_why"]                              # why に「N1」が残っている点に印
     assert first["speculative"] and not second["speculative"]                          # 「可能性がある」は推測の印
     assert first["evidence"][0]["text"] == m["N"][0]["t"] and first["evidence"][0]["kind"] == "new_risk_factor_heading"   # 画面は原文
     assert first["mitigating"][0]["evidence"][0]["id"] == "L1" and first["no_mitigation_reason"] == ""
@@ -111,3 +112,10 @@ def test_ai_reference_is_not_read_by_judgement_code():
                          cwd=REPO, capture_output=True, text=True, encoding="utf-8").stdout.split()
     allowed = {"common/system_health.py", ".github/workflows/TANUKI_TAIL_RSS_Monitor.yml"}
     assert {p for p in out if not p.startswith(("common/ai_reference/", "scripts/inventory/", "common/ai_usage/"))} <= allowed, out
+
+
+def test_prompt_version_2_tells_the_model_not_to_write_ids_or_field_names():
+    assert bs.PROMPT_VERSION == 2 and "ID（R1・K2・E3 など）" in bs.SYSTEM and "marked" in bs.SYSTEM
+    m = {"ticker": "T", "docs": {"risk_factors": "10-K 2026FY"}, "R": [{"id": "R1", "t": "a"}], "N": [], "K": [], "P": [], "E": [], "L": []}
+    leak = bs.postprocess({"bear_points": [{"title": "x", "why": "marked が true で開示された。", "evidence_ids": ["R1"]}]}, m)["points"][0]
+    assert leak["id_in_why"]

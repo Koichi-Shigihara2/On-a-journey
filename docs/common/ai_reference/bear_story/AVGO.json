@@ -2,28 +2,29 @@
   "ticker": "AVGO",
   "label": "AI の要約・参考（判定・理論株価には入っていません）",
   "model": "grok-4.3",
-  "prompt_version": 1,
+  "prompt_version": 2,
   "basis": {
     "accession": "0001730168-26-000094",
     "period": "2026FY",
     "form": "10-K",
-    "prompt_version": 1
+    "prompt_version": 2
   },
   "docs": {
     "risk_factors": "10-K 2026FY",
     "prior": "10-K 2025FY",
     "liquidity": "10-K 2026FY"
   },
-  "material_sha": "a0cec57e53c64fcf",
-  "generated_at": "2026-12-18T03:15:39Z",
+  "material_sha": "73489dc2a50f0b84",
+  "generated_at": "2026-12-18T03:46:58Z",
   "insufficient": false,
   "reason": "",
   "points": [
     {
-      "title": "経営陣の交代による事業への悪影響",
-      "why": "CEO・CFOの交代が確認され、既存シニアマネジメントの離脱が事業に悪影響を及ぼすと明記されている。",
+      "title": "CEOおよびCFOの交代により経営陣の継続性が損なわれ、事業戦略の実行に支障をきたす可能性",
+      "why": "2026年4月にCEO・CFOの交代に関する8-Kが開示された。経営陣の離脱や人材確保の失敗が事業戦略の実行を妨げるリスクが複数記載されている。",
       "weight": "大",
-      "speculative": false,
+      "speculative": true,
+      "id_in_why": false,
       "evidence": [
         {
           "id": "E1",
@@ -32,59 +33,109 @@
           "source": "8-K 2026-04-02"
         },
         {
-          "id": "R4",
+          "id": "R5",
           "kind": "risk_factor_heading",
           "text": "Our business would be adversely affected by the departure of existing members of our senior management team.",
           "source": "リスク要因 10-K 2026FY"
+        },
+        {
+          "id": "R6",
+          "kind": "risk_factor_heading",
+          "text": "If we are unable to attract and retain qualified personnel, especially our engineering and technical personnel, we may not be able to execute our business strategy effectively.",
+          "source": "リスク要因 10-K 2026FY"
+        },
+        {
+          "id": "N7",
+          "kind": "new_risk_factor_heading",
+          "text": "Table of Co  n  t  e  n  t  s management team could adversely affect our business, the implementation of our business strategy and our response to rapid changes in the technology industry.",
+          "source": "リスク要因 10-K 2026FY"
         }
       ],
       "mitigating": [],
-      "no_mitigation_reason": "Lの現金・債務の文とE・Rを見たが、この点の緩和は無い"
+      "no_mitigation_reason": "Lの現金・債務の文とK・Pを見たが、この点の緩和は無い"
     },
     {
-      "title": "研究開発投資の回収遅延または不十分による悪影響",
-      "why": "研究開発投資の回収遅延や事業戦略変更が事業・財務・キャッシュフロー・マージンに悪影響を及ぼすと新たに記載されている。",
-      "weight": "中",
+      "title": "主要顧客からの需要減少や喪失が収益に大きな打撃を与える",
+      "why": "重要な顧客からの需要減少や喪失が事業に悪影響を及ぼすリスクが記載されている。新規の見出しとして上位顧客への売上減少が事業・キャッシュフロー・株価に悪影響を及ぼす点が追加された。",
+      "weight": "大",
       "speculative": false,
+      "id_in_why": false,
       "evidence": [
+        {
+          "id": "R2",
+          "kind": "risk_factor_heading",
+          "text": "A significant reduction in demand from or loss of one or more of our significant customers may adversely affect our business.",
+          "source": "リスク要因 10-K 2026FY"
+        },
         {
           "id": "N3",
           "kind": "new_risk_factor_heading",
-          "text": "Delayed or inadequate return on our investments in research and development or changes in our business strategy or models could materially adversely affect our business, financial condition, cash flows or margins.",
+          "text": "Table of Co  n  t  e  n  t  s internal development of competing products or customer-owned tooling. The loss of, or any substantial reduction in our sales to, any of our top customers could materially adversely affect our business, financial condition, results of operations, cash flows or stock price.",
           "source": "リスク要因 10-K 2026FY"
         }
       ],
       "mitigating": [],
-      "no_mitigation_reason": "Lの現金・債務の文とN・Rを見たが、この点の緩和は無い"
+      "no_mitigation_reason": "Lの現金・債務の文とK・Pを見たが、この点の緩和は無い"
     },
     {
-      "title": "サプライヤー集中による供給リスクの顕在化",
-      "why": "製品材料の大部分を限られたサプライヤーから購入すると新たに記載され、契約製造・重要部品サプライヤーへの依存が事業に悪影響を及ぼすとされている。",
+      "title": "サプライチェーンと製造能力の制約が製品供給や収益を圧迫する",
+      "why": "契約製造業者や重要部品サプライヤーへの依存、製造能力の調整失敗が事業に悪影響を及ぼすリスクが複数記載されている。限定的なサプライヤーからの材料調達が新たにリスクとして追加された。",
       "weight": "中",
       "speculative": false,
+      "id_in_why": false,
       "evidence": [
-        {
-          "id": "N4",
-          "kind": "new_risk_factor_heading",
-          "text": "We purchase a significant amount of the materials used in our products from a limited number of suppliers.",
-          "source": "リスク要因 10-K 2026FY"
-        },
         {
           "id": "R3",
           "kind": "risk_factor_heading",
           "text": "Dependence on contract manufacturing and suppliers of critical components within our supply chain may adversely affect our ability to bring products to market, harm our reputation or adversely affect our results of operations.",
           "source": "リスク要因 10-K 2026FY"
+        },
+        {
+          "id": "R4",
+          "kind": "risk_factor_heading",
+          "text": "Failure to adjust our manufacturing and supply chain to meet customer demand could adversely affect our results of operations.",
+          "source": "リスク要因 10-K 2026FY"
+        },
+        {
+          "id": "R8",
+          "kind": "risk_factor_heading",
+          "text": "Our inability to maintain appropriate manufacturing capacity or product yields at our own manufacturing facilities could adversely affect our relationships with our customers or our results of operations.",
+          "source": "リスク要因 10-K 2026FY"
+        },
+        {
+          "id": "N5",
+          "kind": "new_risk_factor_heading",
+          "text": "We purchase a significant amount of the materials used in our products from a limited number of suppliers.",
+          "source": "リスク要因 10-K 2026FY"
         }
       ],
-      "mitigating": [],
-      "no_mitigation_reason": "Lの現金・債務の文とN・Rを見たが、この点の緩和は無い"
+      "mitigating": [
+        {
+          "point": "手元資金28,624百万ドルと回転信用枠により12ヶ月以上の流動性を確保している",
+          "evidence": [
+            {
+              "id": "L2",
+              "kind": "liquidity",
+              "text": "Our primary sources of liquidity as of November 1, 2026 consisted of: (i) $28,624 million in cash and cash equivalents, (ii) cash we expect to generate from operations and (iii) available capacity under our $7.5 billion unsecured revolving credit facility.",
+              "source": "MD&A 10-K 2026FY"
+            },
+            {
+              "id": "L4",
+              "kind": "liquidity",
+              "text": "We believe that our cash and cash equivalents on hand, cash flows from operations and our revolving credit facility will provide sufficient liquidity to operate our business and fund our current obligations for at least the next 12 months.",
+              "source": "MD&A 10-K 2026FY"
+            }
+          ]
+        }
+      ],
+      "no_mitigation_reason": ""
     }
   ],
   "dropped": [],
   "dropped_mitigating": 0,
   "usage": {
-    "prompt_tokens": 2453,
-    "completion_tokens": 373,
-    "cost_in_usd_ticks": 53718500
+    "prompt_tokens": 2845,
+    "completion_tokens": 448,
+    "cost_in_usd_ticks": 60293500
   }
 }

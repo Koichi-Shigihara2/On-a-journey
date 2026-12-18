@@ -2,62 +2,29 @@
   "ticker": "PLTR",
   "label": "AI の要約・参考（判定・理論株価には入っていません）",
   "model": "grok-4.3",
-  "prompt_version": 1,
+  "prompt_version": 2,
   "basis": {
     "accession": "0001321655-26-000048",
     "period": "2026Q3",
     "form": "10-Q",
-    "prompt_version": 1
+    "prompt_version": 2
   },
   "docs": {
     "risk_factors": "10-Q 2026Q3",
     "prior": "10-Q 2026Q2",
     "liquidity": "10-Q 2026Q3"
   },
-  "material_sha": "6deba2b851e8fd8e",
-  "generated_at": "2026-12-18T03:18:10Z",
+  "material_sha": "3f3dd91c05f68cf5",
+  "generated_at": "2026-12-18T03:48:12Z",
   "insufficient": false,
   "reason": "",
   "points": [
     {
-      "title": "政府予算依存と歳出変動リスク",
-      "why": "政府顧客向け売上は予算削減・遅延・優先順位変更の影響を直接受け、将来収益と成長が制約される。",
+      "title": "創業者による議決権の集中",
+      "why": "創業者およびその関連者が議決権の49.999999%を保有する合意により、株主の影響力が制限される可能性がある。",
       "weight": "大",
-      "speculative": false,
-      "evidence": [
-        {
-          "id": "R29",
-          "kind": "risk_factor_heading",
-          "text": "A decline in the U.S. and other government budgets, changes in spending or budgetary priorities, or delays in contract awards have affected, and may continue to significantly and adversely affect, our future revenue and limit our growth prospects.",
-          "source": "リスク要因 10-Q 2026Q3"
-        },
-        {
-          "id": "R28",
-          "kind": "risk_factor_heading",
-          "text": "Increased competition and bid protests in a budget-constrained environment may make it more difficult to maintain our financial performance and customer relationships.",
-          "source": "リスク要因 10-Q 2026Q3"
-        },
-        {
-          "id": "R27",
-          "kind": "risk_factor_heading",
-          "text": "Failure to comply with laws, regulations, or contractual provisions applicable to our business could cause us to lose government customers or our ability to contract with the U.S. and other governments.",
-          "source": "リスク要因 10-Q 2026Q3"
-        },
-        {
-          "id": "R26",
-          "kind": "risk_factor_heading",
-          "text": "We have contracts with governments that involve classified programs, which may limit investor insight into portions of our business.",
-          "source": "リスク要因 10-Q 2026Q3"
-        }
-      ],
-      "mitigating": [],
-      "no_mitigation_reason": "R、N、P、Lの全項目を確認したが、この点の緩和要因は存在しない。"
-    },
-    {
-      "title": "創業者による議決権集中",
-      "why": "創業者およびその関連者の議決権が約50%に集中しており、ガバナンス上の懸念が生じる。",
-      "weight": "小",
-      "speculative": false,
+      "speculative": true,
+      "id_in_why": false,
       "evidence": [
         {
           "id": "P2",
@@ -67,23 +34,54 @@
         }
       ],
       "mitigating": [],
-      "no_mitigation_reason": "R、N、P、Lの全項目を確認したが、この点の緩和要因は存在しない。"
-    }
-  ],
-  "dropped": [
-    {
-      "title": "既存顧客拡大と成長実行の不確実性",
-      "reason": "材料に無い数値: 13"
+      "no_mitigation_reason": "Lの現金・債務の文とP・Rを見たが、この点の緩和は無い"
     },
     {
-      "title": "法的・規制リスクの拡大",
-      "reason": "材料に無い数値: 22"
+      "title": "既存顧客への依存と成長戦略の実行リスク",
+      "why": "収益の大部分を既存顧客の拡大に依存しており、成長戦略の実行が不十分な場合に事業が損なわれる可能性がある。",
+      "weight": "大",
+      "speculative": true,
+      "id_in_why": false,
+      "evidence": [
+        {
+          "id": "R1",
+          "kind": "risk_factor_heading",
+          "text": "We derive a significant portion of our revenue from existing customers that expand their relationships with us. Increasing the size and number of the deployments of our existing customers is a major part of our growth strategy. We may not be effective in executing this or any other aspect of our growth strategy.",
+          "source": "リスク要因 10-Q 2026Q3"
+        },
+        {
+          "id": "R2",
+          "kind": "risk_factor_heading",
+          "text": "If we fail to manage future growth effectively, our business could be harmed.",
+          "source": "リスク要因 10-Q 2026Q3"
+        }
+      ],
+      "mitigating": [],
+      "no_mitigation_reason": "Lの現金・債務の文とP・Rを見たが、この点の緩和は無い"
+    },
+    {
+      "title": "関連当事者との取引による潜在的リスク",
+      "why": "AndurilおよびChapterからの支払いを受け入れており、利益相反や事業への悪影響が生じる可能性がある。",
+      "weight": "中",
+      "speculative": true,
+      "id_in_why": false,
+      "evidence": [
+        {
+          "id": "P1",
+          "kind": "proxy_mark",
+          "text": "During the year ended December 31, 2025, (i) we received payments of $17.66 million for our products and services from Anduril, and (ii) we received payments of $167,782 for our products and services from Chapter.",
+          "source": "DEF 14A related_party・disclosed"
+        }
+      ],
+      "mitigating": [],
+      "no_mitigation_reason": "Lの現金・債務の文とP・Rを見たが、この点の緩和は無い"
     }
   ],
+  "dropped": [],
   "dropped_mitigating": 0,
   "usage": {
-    "prompt_tokens": 2395,
-    "completion_tokens": 498,
-    "cost_in_usd_ticks": 50648500
+    "prompt_tokens": 2420,
+    "completion_tokens": 317,
+    "cost_in_usd_ticks": 54456000
   }
 }

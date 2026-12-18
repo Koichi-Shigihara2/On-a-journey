@@ -2,12 +2,12 @@
   "ticker": "ADBE",
   "label": "AI の要約・参考（判定・理論株価には入っていません）",
   "model": "grok-4.3",
-  "prompt_version": 1,
+  "prompt_version": 2,
   "basis": {
     "accession": "0000796343-26-000156",
     "period": "2026Q3",
     "form": "10-Q",
-    "prompt_version": 1
+    "prompt_version": 2
   },
   "docs": {
     "risk_factors": "10-Q 2026Q3",
@@ -15,15 +15,16 @@
     "liquidity": "10-Q 2026Q3"
   },
   "material_sha": "76040633c0870562",
-  "generated_at": "2026-12-18T03:14:46Z",
+  "generated_at": "2026-12-18T03:46:25Z",
   "insufficient": false,
   "reason": "",
   "points": [
     {
-      "title": "経営陣の頻繁な交代による不安定性",
-      "why": "2026年6月、9月、12月にCEO・CFO交代を示す5.02が複数発生している。",
+      "title": "CEOおよびCFOの交代が2026年中に複数回発生し、経営の安定性が損なわれる可能性",
+      "why": "2026年6月、9月、12月にCEO・CFO交代に関する5.02の8-Kが開示されており、短期間での連続した役員変更が事業運営に悪影響を及ぼす。R6の主要人材の採用・維持に関するリスクと結びつき、事業への悪影響が強まる。",
       "weight": "大",
-      "speculative": false,
+      "speculative": true,
+      "id_in_why": true,
       "evidence": [
         {
           "id": "E1",
@@ -42,55 +43,69 @@
           "kind": "event",
           "text": "CEO・CFO の交代らしい（5.02）（8-K 5.02）",
           "source": "8-K 2026-06-11"
+        },
+        {
+          "id": "R6",
+          "kind": "risk_factor_heading",
+          "text": "If we are unable to recruit and retain key personnel, our business may be harmed, and our hybrid work model may present challenges, which could adversely impact our business.",
+          "source": "リスク要因 10-Q 2026Q3"
         }
       ],
       "mitigating": [],
-      "no_mitigation_reason": "E と L の文を見たが、この点の緩和は無い"
+      "no_mitigation_reason": "Lの現金・債務の文とE・Rを見たが、この点の緩和は無い"
     },
     {
-      "title": "AI関連リスクによる評判・財務への悪影響",
-      "why": "AIの開発・利用に関する問題が評判毀損、責任、事業・財務結果の悪化を招く可能性がある。",
+      "title": "AI関連のソリューション開発・利用で評判や責任問題が発生し、業績に悪影響を及ぼす",
+      "why": "R3でAIの開発・利用に関する問題が風評被害や法的責任、事業・財務結果の悪化を招くと明記されている。急速な技術変化への対応失敗リスクと重なり、悪影響の規模が大きい。",
       "weight": "中",
-      "speculative": true,
+      "speculative": false,
+      "id_in_why": true,
       "evidence": [
         {
           "id": "R3",
           "kind": "risk_factor_heading",
           "text": "Issues relating to the development and use of AI in our solutions may result in reputational harm, liability and adverse business and financial results.",
           "source": "リスク要因 10-Q 2026Q3"
-        }
-      ],
-      "mitigating": [],
-      "no_mitigation_reason": "R と L を見たが、この点の緩和は無い"
-    },
-    {
-      "title": "技術革新・競争力の喪失リスク",
-      "why": "急速な技術・業界変化への対応に失敗し、事業・財務結果が悪化する可能性がある。競争市場で効果的に競争できなければ同様の影響が出る。",
-      "weight": "中",
-      "speculative": true,
-      "evidence": [
+        },
         {
           "id": "R1",
           "kind": "risk_factor_heading",
           "text": "We may be unsuccessful at innovating in response to rapid technological or industry changes to meet customer needs, which could cause our business and financial results to suffer materially.",
           "source": "リスク要因 10-Q 2026Q3"
-        },
+        }
+      ],
+      "mitigating": [],
+      "no_mitigation_reason": "Lの現金・債務の文とR・Eを見たが、この点の緩和は無い"
+    },
+    {
+      "title": "競争激化とイノベーション不足で市場での地位が低下し、財務結果が悪化する",
+      "why": "R2で急速に進化する競争市場での効果的な競争失敗が事業・財務結果の悪化を招くとされ、R1の技術変化への対応失敗と連動する。",
+      "weight": "中",
+      "speculative": false,
+      "id_in_why": true,
+      "evidence": [
         {
           "id": "R2",
           "kind": "risk_factor_heading",
           "text": "We participate in rapidly evolving and intensely competitive markets, and, if we do not compete effectively, our business and financial results could materially suffer.",
           "source": "リスク要因 10-Q 2026Q3"
+        },
+        {
+          "id": "R1",
+          "kind": "risk_factor_heading",
+          "text": "We may be unsuccessful at innovating in response to rapid technological or industry changes to meet customer needs, which could cause our business and financial results to suffer materially.",
+          "source": "リスク要因 10-Q 2026Q3"
         }
       ],
       "mitigating": [],
-      "no_mitigation_reason": "R と L を見たが、この点の緩和は無い"
+      "no_mitigation_reason": "Lの現金・債務の文とR・Eを見たが、この点の緩和は無い"
     }
   ],
   "dropped": [],
   "dropped_mitigating": 0,
   "usage": {
-    "prompt_tokens": 2009,
-    "completion_tokens": 310,
-    "cost_in_usd_ticks": 49068500
+    "prompt_tokens": 2133,
+    "completion_tokens": 457,
+    "cost_in_usd_ticks": 53768500
   }
 }

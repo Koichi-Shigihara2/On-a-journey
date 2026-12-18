@@ -2,28 +2,29 @@
   "ticker": "CRWV",
   "label": "AI の要約・参考（判定・理論株価には入っていません）",
   "model": "grok-4.3",
-  "prompt_version": 1,
+  "prompt_version": 2,
   "basis": {
     "accession": "0001769628-26-000465",
     "period": "2026Q3",
     "form": "10-Q",
-    "prompt_version": 1
+    "prompt_version": 2
   },
   "docs": {
     "risk_factors": "10-Q 2026Q3",
     "prior": "10-Q 2026Q2",
     "liquidity": "10-Q 2026Q3"
   },
-  "material_sha": "efadbb08e638465e",
-  "generated_at": "2026-12-18T03:16:06Z",
+  "material_sha": "f750d09ebc36623d",
+  "generated_at": "2026-12-18T03:47:28Z",
   "insufficient": false,
   "reason": "",
   "points": [
     {
-      "title": "内部統制の重大な弱点が継続",
-      "why": "2026Q3および2026Q2でmaterial weaknessが識別されており、財務報告の信頼性に直接影響する。",
+      "title": "内部統制の重大な弱点が特定され財務報告の信頼性に影響する",
+      "why": "2026Q3および2026Q2でmaterial weaknessがidentifiedされており継続している。財務・会計関連のリスクが事業に悪影響を及ぼす可能性がある。",
       "weight": "大",
-      "speculative": false,
+      "speculative": true,
+      "id_in_why": false,
       "evidence": [
         {
           "id": "K1",
@@ -39,62 +40,42 @@
         }
       ],
       "mitigating": [],
-      "no_mitigation_reason": "Kのmaterial weakness記述とR全体を見たが是正済みや改善の言及はない"
+      "no_mitigation_reason": "Kのmaterial weaknessの文とRを見たが是正済みや緩和の言及はない"
     },
     {
-      "title": "顧客集中による収益変動リスク",
-      "why": "収益の大部分が少数の顧客に依存しており、1社または数社の喪失・削減で業績が悪化する。",
+      "title": "限られた顧客からの収益依存で喪失や減少が事業を圧迫する",
+      "why": "収益の相当部分が少数の顧客に依存しておりその喪失や大幅減少が事業・業績・財務状況に悪影響を与える。顧客基盤拡大に伴う信用リスクも指摘されている。",
       "weight": "大",
       "speculative": false,
+      "id_in_why": false,
       "evidence": [
         {
           "id": "R5",
           "kind": "risk_factor_heading",
           "text": "A substantial portion of our revenue is driven by a limited number of our customers, and the loss of, or a significant reduction in, spending from one or a few of our top customers would adversely affect our business, operating results, financial condition, and prospects.",
           "source": "リスク要因 10-Q 2026Q3"
-        }
-      ],
-      "mitigating": [],
-      "no_mitigation_reason": "R5とLの債務・流動性文を見たが、顧客分散や長期契約による緩和の言及はない"
-    },
-    {
-      "title": "電力調達の制約とコスト増",
-      "why": "十分な電力アクセスができなければ事業が害され、停電や容量制約も収益に悪影響を与える。",
-      "weight": "中",
-      "speculative": false,
-      "evidence": [
+        },
         {
-          "id": "R2",
+          "id": "R20",
           "kind": "risk_factor_heading",
-          "text": "Our business would be harmed if we were not able to access sufficient power or by increased costs to procure power, prolonged power outages, shortages, or capacity constraints.",
+          "text": "As we expand our customer base, we may become further subject to counterparty credit risk, which would adversely impact our business, operating results, financial condition, and prospects.",
           "source": "リスク要因 10-Q 2026Q3"
         }
       ],
       "mitigating": [],
-      "no_mitigation_reason": "R2とLの債務記述を見たが、電力確保に関する契約や代替策の言及はない"
-    },
-    {
-      "title": "転換社債の流動負債化による運転資本悪化",
-      "why": "Notesがcurrent liabilityに分類されるとnet working capitalが大幅に減少する可能性が新たに指摘された。",
-      "weight": "中",
-      "speculative": true,
-      "evidence": [
-        {
-          "id": "N2",
-          "kind": "new_risk_factor_heading",
-          "text": "Notes as a current liability (rather than long term liability), which would result in a material reduction of our net working capital.",
-          "source": "リスク要因 10-Q 2026Q3"
-        }
-      ],
-      "mitigating": [],
-      "no_mitigation_reason": "N2とL1・L2を見たが、分類変更を回避する契約や現金水準による緩和の言及はない"
+      "no_mitigation_reason": "RとLの顧客・収益関連の文を見たが緩和の言及はない"
     }
   ],
-  "dropped": [],
+  "dropped": [
+    {
+      "title": "大規模な債務残高と制限条項が事業機会の活用を妨げる",
+      "reason": "材料に無い数値: 176, 5400, 9"
+    }
+  ],
   "dropped_mitigating": 0,
   "usage": {
-    "prompt_tokens": 2821,
-    "completion_tokens": 425,
-    "cost_in_usd_ticks": 58768500
+    "prompt_tokens": 3121,
+    "completion_tokens": 390,
+    "cost_in_usd_ticks": 62617500
   }
 }
