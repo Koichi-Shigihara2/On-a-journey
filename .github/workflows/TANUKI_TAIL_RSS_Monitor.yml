@@ -136,6 +136,7 @@ jobs:
           if [ -d docs/common/event_marks ]; then git add docs/common/event_marks/; fi
           if [ -d common/filing_text/data ]; then git add common/filing_text/data/; fi
           if [ -d docs/common/ai_reference ]; then git add docs/common/ai_reference/; fi
+          # Grok の使用量の記録（このワークフローのファイルだけ。common/ai_usage/{YYYY-MM}/{ワークフロー名}.jsonl）
           if [ -d common/ai_usage ]; then git add common/ai_usage/; fi
           if [ -f docs/portfolio/tail/data/rss_fetch_status.json ]; then git add docs/portfolio/tail/data/rss_fetch_status.json; fi
           git add docs/portfolio/tail/data/rss_state.json \

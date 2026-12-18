@@ -53,6 +53,8 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git config merge.ours.driver true
           git add docs/portfolio/tail/data/ctrl/
+          # Grok の使用量の記録（このワークフローのファイルだけ。common/ai_usage/{YYYY-MM}/{ワークフロー名}.jsonl）
+          if [ -d common/ai_usage ]; then git add common/ai_usage/; fi
           # 本文は common/filing_text の保存から読む。保存に無い書類はその1か所が取って保存する（[[STONKS-DEFICIT-REALITY-EPIC-1]] ③）
           if [ -d common/filing_text/data ]; then git add common/filing_text/data/; fi
           if git diff --staged --quiet; then

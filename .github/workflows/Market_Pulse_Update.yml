@@ -60,6 +60,8 @@ jobs:
           # ほかのファイル（market_data.json 等）は今までどおり merge=ours。
           # git add は scripts/gen_update_schedule.py が出力のパスを読むためにも書く（headlines_push.py も同じパスを add する）
           git add docs/market-monitor/market-pulse/data/
+          # Grok の使用量の記録（このワークフローのファイルだけ。common/ai_usage/{YYYY-MM}/{ワークフロー名}.jsonl）
           python src/market/market_pulse/headlines_push.py \
             --add docs/market-monitor/market-pulse/data/ \
+            --add common/ai_usage/ \
             --message "chore: auto-update market pulse data $(date -u '+%Y-%m-%d %H:%M') UTC"

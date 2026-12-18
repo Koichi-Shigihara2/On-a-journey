@@ -24,10 +24,10 @@
 
 | ワークフロー | 起動（cron） UTC | 起動（cron） JST | 起動元（workflow_run、完了で起動） | 手動の入力 | 同時実行 | ガード・動く条件 | 出力先（commitするパス） | 下流 |
 |---|---|---|---|---|---|---|---|---|
-| `Adjusted_Eps_Analyzer_update.yml`<br>Adjusted_EPS_Data_Update | 月 04:10 | 月 13:10 | SEC_Data_Update.yml | ticker | — | 起動元が成功したときだけ動く（手動・cronは常に動く） | `docs/value-monitor/adjusted_eps_analyzer/data/` | TANUKI_VALUATION_Update.yml |
+| `Adjusted_Eps_Analyzer_update.yml`<br>Adjusted_EPS_Data_Update | 月 04:10 | 月 13:10 | SEC_Data_Update.yml | ticker | — | 起動元が成功したときだけ動く（手動・cronは常に動く） | `common/ai_usage/`<br>`docs/value-monitor/adjusted_eps_analyzer/data/` | TANUKI_VALUATION_Update.yml |
 | `Beta_Config_Update.yml`<br>Beta Config Update | 毎日（1〜7日） 23:00 | 毎日（2〜8日） 08:00 | — | tickers・dry_run | — | 段「Check first-Sunday schedule」 | `config/beta_config.json` | — |
 | `HypeCore_Update.yml`<br>HypeCore Update | 月 04:00 | 月 13:00 | SEC_Data_Update.yml | tickers | — | 起動元が成功したときだけ動く（手動・cronは常に動く） | `docs/value-monitor/hypecore/data/` | TANUKI_VALUATION_Update.yml |
-| `MACRO_PULSE_Update.yml`<br>MACRO_PULSE_Update | 毎日 22:15<br>毎日 13:03<br>土 22:07<br>土 22:11 | 毎日（翌日） 07:15<br>毎日 22:03<br>日 07:07<br>日 07:11 | — | mode | — | — | `docs/market-monitor/macro-pulse/data/` | — |
+| `MACRO_PULSE_Update.yml`<br>MACRO_PULSE_Update | 毎日 22:15<br>毎日 13:03<br>土 22:07<br>土 22:11 | 毎日（翌日） 07:15<br>毎日 22:03<br>日 07:07<br>日 07:11 | — | mode | — | — | `common/ai_usage/`<br>`docs/market-monitor/macro-pulse/data/` | — |
 | `Macro_Data_Update.yml`<br>Macro Data Update | 毎日 10:00 | 毎日 19:00 | — | series_ids | — | — | `common/macro_data/macro_data_violations_log.json`<br>`common/macro_data/series/`<br>`docs/market-monitor/rates/data/` | — |
 | `Market_Data_Daily_Update.yml`<br>Market Data Daily Update | 月〜金 20:47<br>月〜金 21:17・21:47・22:17・22:47<br>月〜金 23:17<br>火〜土 01:47<br>火〜土 02:17 | 火〜土 05:47<br>火〜土 06:17・06:47・07:17・07:47<br>火〜土 08:17<br>火〜土 10:47<br>火〜土 11:17 | — | tickers・guard | market-data-daily | 段「Guard (NYSE close + 20 min / closes already saved)」<br>段「Cancel this run when no new data was saved (downstream stays idle)」 | `common/market_data/_daily_rejected_overwrites.json`<br>`common/market_data/_sp500_constituents_cache.json`<br>`common/market_data/daily/`<br>`docs/common/sec_data/rotce/` | Market_Pulse_Update.yml<br>Stonks_Silo_Update.yml |
 | `Market_Data_Weekly_Update.yml`<br>Market Data Weekly Update | 日 13:20 | 日 22:20 | — | tickers | — | — | `common/market_data/_sp500_constituents_cache.json`<br>`common/market_data/_split_reconcile_skips.json`<br>`common/market_data/analyst_history/`<br>`common/market_data/attributes/`<br>`common/market_data/daily/`<br>`common/market_data/estimates_history/`<br>`common/market_data/valuation_history/`<br>`config/sector_master.json`<br>`config/universe_shallow.json`<br>`docs/common/profitability.json`<br>`docs/common/stage_v2/`<br>`は存在しないパスが1つでもあると全部を追加せず終わるので、必ず単独の行にする` | — |
@@ -42,9 +42,9 @@
 | `TANUKI_TAIL_KPI_Update.yml`<br>TANUKI TAIL KPI Update | 日 23:00 | 月 08:00 | — | ticker・quarters | — | — | `docs/portfolio/tail/data/kpi/` | — |
 | `TANUKI_TAIL_Position_Write.yml`<br>TANUKI TAIL Position Write | — | — | — | action・payload | — | — | `docs/portfolio/tail/data/positions/` | — |
 | `TANUKI_TAIL_RSS_Monitor.yml`<br>TANUKI TAIL RSS Monitor | 月〜金 08:00 | 月〜金 17:00 | — | ticker | — | — | `common/ai_usage/`<br>`common/filing_text/data/`<br>`docs/common/ai_reference/`<br>`docs/common/event_marks/`<br>`docs/portfolio/tail/data/rss_fetch_status.json`<br>`docs/portfolio/tail/data/rss_state.json` | — |
-| `TANUKI_TAIL_SEC_Ctrl.yml`<br>TANUKI TAIL SEC Ctrl Update | 月 01:00 | 月 10:00 | — | ticker | — | — | `common/filing_text/data/`<br>`docs/portfolio/tail/data/ctrl/` | — |
-| `TANUKI_TAIL_SEC_Items.yml`<br>TANUKI TAIL SEC Items Update | 月 01:20 | 月 10:20 | — | ticker | — | — | `common/filing_text/data/`<br>`docs/portfolio/tail/data/legal_proceedings/`<br>`docs/portfolio/tail/data/mda/`<br>`docs/portfolio/tail/data/risk_factors/` | — |
-| `TANUKI_VALUATION_Update.yml`<br>TANUKI VALUATION Daily Update | — | — | HypeCore_Update.yml<br>Adjusted_Eps_Analyzer_update.yml<br>Stonks_Silo_Update.yml | tickers | tanuki-valuation | 起動元が成功したときだけ動く。Stonks Silo Updateは失敗でも動く（手動・cronは常に動く） | `docs/value-monitor/tanuki_valuation/data/` | TANUKI_Score_Update.yml |
+| `TANUKI_TAIL_SEC_Ctrl.yml`<br>TANUKI TAIL SEC Ctrl Update | 月 01:00 | 月 10:00 | — | ticker | — | — | `common/ai_usage/`<br>`common/filing_text/data/`<br>`docs/portfolio/tail/data/ctrl/` | — |
+| `TANUKI_TAIL_SEC_Items.yml`<br>TANUKI TAIL SEC Items Update | 月 01:20 | 月 10:20 | — | ticker | — | — | `common/ai_usage/`<br>`common/filing_text/data/`<br>`docs/portfolio/tail/data/legal_proceedings/`<br>`docs/portfolio/tail/data/mda/`<br>`docs/portfolio/tail/data/risk_factors/` | — |
+| `TANUKI_VALUATION_Update.yml`<br>TANUKI VALUATION Daily Update | — | — | HypeCore_Update.yml<br>Adjusted_Eps_Analyzer_update.yml<br>Stonks_Silo_Update.yml | tickers | tanuki-valuation | 起動元が成功したときだけ動く。Stonks Silo Updateは失敗でも動く（手動・cronは常に動く） | `common/ai_usage/`<br>`docs/value-monitor/tanuki_valuation/data/` | TANUKI_Score_Update.yml |
 
 <!-- END GENERATED: workflows -->
 

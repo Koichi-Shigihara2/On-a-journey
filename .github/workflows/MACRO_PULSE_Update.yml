@@ -102,5 +102,7 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git config merge.ours.driver true
           git add docs/market-monitor/macro-pulse/data/ common/macro_data/fomc_calendar_cache.json
+          # Grok の使用量の記録（このワークフローのファイルだけ。common/ai_usage/{YYYY-MM}/{ワークフロー名}.jsonl）
+          if [ -d common/ai_usage ]; then git add common/ai_usage/; fi
           git diff --staged --quiet || git commit -m "chore: auto-update macro-pulse data $(date -u '+%Y-%m-%d %H:%M') UTC"
           bash .github/scripts/push_with_retry.sh kaihatsu

@@ -6,8 +6,10 @@ common/external_api.py
 失敗の戻り値の形・ログ。プロンプト・モデル・温度・応答の読み方は呼び出し側に残す。
 
   - Grok（xAI）: grok_request(payload) が応答のJSONを返す。失敗は ExternalApiError。トークンの使用量をログに出し、
-    呼び出しごとに1行を月ごとの JSONL（common/ai_usage/ の月ごとのファイル。ts・label・model・入力・キャッシュ入力・出力・推論のトークン・
-    概算の費用 USD）へ追記する（Grok の費用の記録の1か所。書けなくても呼び出しは止めない。集計は scripts/ai_usage_summary.py）。
+    呼び出しごとに1行を、ワークフローごとの別のファイル
+    common/ai_usage/{YYYY-MM}/{ワークフロー名}.jsonl（ts・label・model・入力・キャッシュ入力・出力・推論のトークン・概算の費用 USD）へ追記する
+    （Grok の費用の記録の1か所。ワークフローは環境変数 GITHUB_WORKFLOW、手元は local。ワークフローは自分のファイルだけを commit するので
+    ほかのワークフローと衝突しない。書けなくても呼び出しは止めない。集計は scripts/ai_usage_summary.py）。
     Grokが使えないときに画面・データに出す代わりの文は GROK_UNAVAILABLE_TEXT の1つ
   - SEC（EDGAR）: sec_get(url) が応答を返す（404等はそのまま。429・5xxは再試行し、それでもだめなら最後の応答）。
     User-Agent は環境変数 SEC_USER_AGENT_EMAIL から作り、無ければ止める（架空のアドレスで続けない）。毎秒10件の制限を守る
@@ -28,6 +30,7 @@ JSONを期待する呼び出し（expect_json=True。Grok・FREDは常に、SEC�
 
 import json
 import os
+import re
 import time
 from datetime import datetime, timezone
 from typing import Any, Dict, Optional
@@ -141,13 +144,16 @@ def _log_grok_usage(label: str, model: Optional[str], usage: Dict[str, Any]) -> 
         now = datetime.now(timezone.utc)
         d = os.environ.get(AI_USAGE_DIR_ENV) or AI_USAGE_DEFAULT_DIR
         os.makedirs(d, exist_ok=True)
+        slug = re.sub(r"[^A-Za-z0-9_-]+", "_", os.environ.get("GITHUB_WORKFLOW") or "local").strip("_") or "local"
+        d = os.path.join(d, now.strftime("%Y-%m"))
+        os.makedirs(d, exist_ok=True)
         row = {"ts": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "label": label, "model": model,
                "prompt_tokens": usage.get("prompt_tokens"),
                "cached_tokens": (usage.get("prompt_tokens_details") or {}).get("cached_tokens"),
                "completion_tokens": usage.get("completion_tokens"),
                "reasoning_tokens": (usage.get("completion_tokens_details") or {}).get("reasoning_tokens"),
                "cost_usd": grok_cost_usd(usage)}
-        with open(os.path.join(d, now.strftime("%Y-%m") + ".jsonl"), "a", encoding="utf-8", newline="\n") as f:
+        with open(os.path.join(d, slug + ".jsonl"), "a", encoding="utf-8", newline="\n") as f:
             f.write(json.dumps(row, ensure_ascii=False) + "\n")
     except OSError as e:
         print(f"  [grok] 使用量の記録に失敗（呼び出しは成功）: {e}")

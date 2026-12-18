@@ -59,6 +59,8 @@ jobs:
           git add docs/portfolio/tail/data/risk_factors/
           git add docs/portfolio/tail/data/legal_proceedings/
           git add docs/portfolio/tail/data/mda/
+          # Grok の使用量の記録（このワークフローのファイルだけ。common/ai_usage/{YYYY-MM}/{ワークフロー名}.jsonl）
+          if [ -d common/ai_usage ]; then git add common/ai_usage/; fi
           if [ -d common/filing_text/data ]; then git add common/filing_text/data/; fi
           if git diff --staged --quiet; then
             echo "変更なし"

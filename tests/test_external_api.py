@@ -199,7 +199,10 @@ def test_grok_usage_is_logged_one_line_per_call_and_a_failed_log_does_not_stop_t
     monkeypatch.setenv(ea.AI_USAGE_DIR_ENV, str(tmp_path))
     ea.grok_request({"model": "grok-4.3"}, "テスト label", api_key="k")
     ea.grok_request({"model": "grok-4.3"}, "テスト label", api_key="k")
-    lines = [json.loads(x) for f in tmp_path.glob("*.jsonl") for x in f.read_text(encoding="utf-8").splitlines()]
+    monkeypatch.setenv("GITHUB_WORKFLOW", "TANUKI TAIL RSS Monitor")
+    ea.grok_request({"model": "grok-4.3"}, "別のワークフロー", api_key="k")
+    assert sorted(f.name for f in tmp_path.glob("*/*.jsonl")) == ["TANUKI_TAIL_RSS_Monitor.jsonl", "local.jsonl"]       # ワークフローごとの別のファイル
+    lines = [json.loads(x) for f in tmp_path.glob("*/local.jsonl") for x in f.read_text(encoding="utf-8").splitlines()]
     assert len(lines) == 2 and lines[0]["label"] == "テスト label" and lines[0]["prompt_tokens"] == 1000 and lines[0]["cached_tokens"] == 100
     assert lines[0]["cost_usd"] == round((900 * 1.25 + 100 * 0.20 + 250 * 2.50) / 1e6, 6)       # 推論のトークンは出力に足す
     assert ea.grok_cost_usd({"cost_in_usd_ticks": 52756000}) == 0.005276
@@ -207,3 +210,13 @@ def test_grok_usage_is_logged_one_line_per_call_and_a_failed_log_does_not_stop_t
     bad.write_text("x")
     monkeypatch.setenv(ea.AI_USAGE_DIR_ENV, str(bad / "sub"))       # 書けない場所でも呼び出しは返る
     assert ea.grok_request({"model": "grok-4.3"}, "t", api_key="k") == body
+
+
+def test_every_workflow_that_calls_grok_commits_its_own_usage_file():
+    """Grok を呼ぶワークフロー（XAI_API_KEY を渡すもの）は、自分の使用量のファイル（common/ai_usage/）を commit する。"""
+    import glob
+    import os
+    root = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), ".github", "workflows")
+    grok = [f for f in glob.glob(os.path.join(root, "*.yml")) if "XAI_API_KEY" in open(f, encoding="utf-8").read()]
+    assert len(grok) >= 7
+    assert [os.path.basename(f) for f in grok if "common/ai_usage/" not in open(f, encoding="utf-8").read()] == []
