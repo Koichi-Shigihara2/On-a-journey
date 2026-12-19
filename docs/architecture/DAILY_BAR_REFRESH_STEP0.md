@@ -53,7 +53,7 @@
 | Market Pulse `collect_and_send.py`（173・855・885・1013行） | **volume**（前日比出来高比。指数・ETF） | 夜の volume は0.4〜1.4%低い（日ごとの中央値）。**`^NYA` の volume は保存が 0 のまま**（Yahoo は今 40〜54億を返す）なので、出来高比は「N/A」か 0 になる。取り直しで埋まる |
 | HypeCore `hypecore.py`（`fetch_price_data`、日足の volume） | **volume**（月ごとの平均 `volume_monthly`・20日平均との比 `volume_ratio_20d`） | 履歴の volume が全体で約0.7%低い（p90 は 8%）。比は最新の日が夜の値で小さめに出る（中央値の偏りは1%以下）。stage への影響は**測っていない**（STEP 1 で、前後の全銘柄の stage 比較） |
 | `split_reconcile.py`・`futures_roll.py`・`is_flat_futures_bar` | open・high・low・volume（分割の比・限月の平らな足の判定） | 保存の値と Yahoo の今の値を比べる判定。取り直しで保存が確定値に近づけば、食い違いの誤検知が減る |
-| `scripts/analysis/daily_intraday_rows_scan.py` | 調査用 | 影響なし |
+| `scripts/analysis/daily_intraday_rows_scan.py`（削除済み。復元の手がかりは `docs/architecture/CLEANUP_CANDIDATES_2026-12-19.md` の表） | 調査用 | 影響なし |
 
 ## 5. 毎回の連鎖に入れたときの費用
 

@@ -837,7 +837,7 @@ H.4.1の週（水曜〜翌火曜）ごとに「その週に1日でも発火し�
 ### 追加した列
 - `05_events.csv`: `known_at`・`known_at_source`（STEP 1）、`revised_actual`・`revised_at`（STEP 2）、`sp500_t0_asof`（STEP 5）。
   読み手（05_main.py・05_import_history.py・05_audit.py・05_backfill_nfp_mom.py・index.html・quarterly_review_generator.py・
-  browser_checks・scripts/analysis）はどれも列名で読むため、列を足しても壊れない（STEP 0）
+  browser_checks・scripts/analysis〈2026-12-19 に中身が全て無くなった〉）はどれも列名で読むため、列を足しても壊れない（STEP 0）
 - スコアの先読み除外: その値が公表された時刻（known_at）が、計算日の米国東部時間23:59:59以前の行だけを使う。改定値は revised_at を
   過ぎた日から使う。Python（`_compute_current_score()`）と画面（`idxLatestKnownAsOf()`）で同じ締め（STEP 6）
 

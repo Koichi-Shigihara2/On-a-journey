@@ -399,7 +399,7 @@
   段階を分けるだけの書き換えでは`--layer sec`の結果は今のsec_layer.json・.mdと差0。その後のパスの解決の改善（深さの上限・入れ子・クラスの呼び出し・GITHUB_WORKSPACE）でSEC層の一覧も変わったため作り直した（読み手2行〈rccのcompany_facts〉と経由の画面が増えただけで、CHECK-INVのNGは0）。
   rccのCHECK-INV（SEC層）の一覧を作る時間は約36秒→約22秒（行番号の索引）。FINDINGS.mdにtanuki_score/のJSON 2つ（書き手・読み手0件）を1行〈計23行〉
   **終業の数（10-16と同じ数え方）**: 読み手の決まっていない出力 4、二重実装の規則 5、サブシステム 10、Python 69,311行（144ファイル。68,977行から334行増。すべて一覧のスクリプトでR-Aの一部）、テスト34,355行、ワークフロー23本、アクティブBACKLOG 13件
-- **2026-10-20 夜（R-AのSEC層の保留4件の決着）**: submissions_legacy・market_pulse_redesign.pyは残す。futures_roll_suspects.py・backfill_futures_roll.py・macro_cfnai_ma3_rows_repair.py（修復は`70793c2185`で実行済み）を削除、check_macro_pulse.pyのN-07の文から名前を消した（実行の結果は前後とも一致72・不一致0・判定不能1、N-07は一致）。
+- **2026-10-20 夜（R-AのSEC層の保留4件の決着）**: submissions_legacy・market_pulse_redesign.py（削除済み。復元の手がかりは `docs/architecture/CLEANUP_CANDIDATES_2026-12-19.md` の表）は残す。futures_roll_suspects.py・backfill_futures_roll.py・macro_cfnai_ma3_rows_repair.py（修復は`70793c2185`で実行済み）を削除、check_macro_pulse.pyのN-07の文から名前を消した（実行の結果は前後とも一致72・不一致0・判定不能1、N-07は一致）。
   **Python 68,977行（144ファイル。前の69,235行〈147ファイル〉から258行減）**。ほかの終業の数は下の段階2・3の記録と同じ（読み手の決まっていない出力 4、二重実装の規則 5、サブシステム 10、テスト34,355行、ワークフロー23本、アクティブBACKLOG 13件）
 - **2026-10-20 夜（R-AのSEC層の段階2・3）**: 第1部`b6294a559b`（削除。読み手0件の出力3つ〈share_unit_fix_log 15ファイル・spac_shell_detection_log 98ファイル・store_v2の保存の関数とCLI〉と`scripts/analysis`の14ファイル、計127ファイルを削除。
   98銘柄のannual・quarterly・normalized・Layer3・TTMは前後で一致〈generated_atを除く〉。`submissions_legacy`と`scripts/analysis`の3ファイルは想定外の読み手・言及のため保留）。
@@ -655,10 +655,10 @@
   日付2026-10-05、`fallback_fixed`0件、^TNXの終値と一致）。`[[TANUKI-BETA-BASIS-FIELDS-UNLABELED-1]]`の実害を実測し、ウォーターフォール図が全99銘柄で
   棒の高さ（β版のPV）とV₀のラベル（v0_rm）が食い違っていたこと、感応度表の見出し・スライダーの基準の混在、逓減型7銘柄の中央セルの不一致を確認。
   `97add7f1c4`で図をRm版のPVに、感応度の見出しをメインIVに、スライダーを削除、`create_sensitivity_calc_func()`を逓減型に対応
-  （全99銘柄の変更前後の比較で、時刻以外の差は逓減型7銘柄の`sensitivity.matrix`だけ、(A)判定系は不変）。`browser_checks/check_valuation_chart_basis.py`を新設。
+  （全99銘柄の変更前後の比較で、時刻以外の差は逓減型7銘柄の`sensitivity.matrix`だけ、(A)判定系は不変）。`browser_checks/check_valuation_chart_basis.py`（削除済み。復元の手がかりは `docs/architecture/CLEANUP_CANDIDATES_2026-12-19.md` の表）を新設。
   `[[SENS-TAPERING-CENTER-MISMATCH-1]]`・`[[SENS-WACC-SLIDER-BASIS-MIX-1]]`を完了として記録、`[[TEST-SYSMODULES-MOCK-LEAK-1]]`（中）を新規登録、
   IDEAS_AND_WATCH.mdに`[[MARKETDATA-SELF-CANCEL-HTTP502-1]]`、CHAT_RULES.md事例25を追加。アクティブBACKLOG 17件。
-  pytest・audit.py・report_consistency_check.pyとも通過。**次回確認**: 今夜の実行後に`check_valuation_chart_basis.py`で全99銘柄の一致、
+  pytest・audit.py・report_consistency_check.pyとも通過。**次回確認**: 今夜の実行後に`check_valuation_chart_basis.py`（削除済み）で全99銘柄の一致、
   TEST-SYSMODULES-MOCK-LEAK-1の読み取り調査、MARKETDATA-SELF-CANCEL-HTTP502-1の再発監視
 - **2026-10-03〜10-05（MACRO PULSE 指示書M-1〜M-5）**: M-1 棚卸しと実ブラウザ確認の新設、M-2 Claimsの公表元・先読み除外・流動性の週単位化等（統合`7cd9bd2d12`）、
   M-3 公開時点（known_at）・改定値・S&P500の観測日・判定不能（統合`76c58b3522`・修復`547e7fca31`）、M-3b 予定の枠の行を観測日へ、M-4 判定ロジックの調査、

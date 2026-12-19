@@ -6,7 +6,7 @@
 手法の見直し・AIの扱い・新規要素・取り入れないもの）はチャット側で確定済みのため、本書はその実装に必要なルールと
 根拠を書く。
 
-**本書の数値はすべて実データで計算し、`scripts/analysis/market_pulse_redesign.py`で再現できる。** スクリプトは入力を固定する（`market_data.json`とdaily/は初版のcommit `dc0b548058`の内容をgitから読み、日次は2026-09-25まで、`market_data.json`は2026-09-26までのエントリ）。yfinanceで取る銘柄はスクリプトが同じ期間を取得する。計算に使ったデータ:
+**本書の数値はすべて実データで計算し、`scripts/analysis/market_pulse_redesign.py`（削除済み。復元の手がかりは `docs/architecture/CLEANUP_CANDIDATES_2026-12-19.md` の表）で再現できる。** スクリプトは入力を固定する（`market_data.json`とdaily/は初版のcommit `dc0b548058`の内容をgitから読み、日次は2026-09-25まで、`market_data.json`は2026-09-26までのエントリ）。yfinanceで取る銘柄はスクリプトが同じ期間を取得する。計算に使ったデータ:
 - `market_data.json`: 156エントリ（2026-04-04〜2026-09-26）。資産フロー・F&G・Tech Pulse・クレジットは2026-06-08以降の105エントリ、
   ブレッスは2026-05-21以降の122エントリにしかない
 - `common/market_data/daily/`: 2021-01-04〜2026-09-25の1,439営業日（終値のある行のみ）
@@ -186,7 +186,7 @@ CNN F&G（MP-11）・VIX短期vs中期（MP-07）は段階3の補足として並
 | 段階1×VIX水準 | 翌営業日 | 0.9% | 2.2% | 81.9% | 14.9% | 3.1% | 38.5% | 68（20〜242） |
 
 （5年分〈最初の260営業日を除く1,179日〉。先読みなしで、各日の時点で結果が確定している過去の日〈結果の日がその日以前〉だけで集計した。
-実装〈stage_conclusions.stage8〉と同じ集計範囲。`scripts/analysis/market_pulse_redesign.py`で再現できる。）
+実装〈stage_conclusions.stage8〉と同じ集計範囲。`scripts/analysis/market_pulse_redesign.py`（削除済み）で再現できる。）
 
 **見出しに使うシグナル**: 有意になる割合が高い「段階1の区分のみ」の5営業日後（15.9%。段階1×VIX水準は2.4%）。
 段階1×VIX水準は組み合わせが20通りと細かく、件数が少ない（中央値67件）ため、|z|≥2に届く日がほとんど無い。
@@ -397,7 +397,7 @@ HYG対LQD比は共通日でそろえる形にした）。
 
 **テストの方針**: 段階ごとの判定関数の単体テスト（閾値の境界値・入力欠損時にNone）、天気の判定表のテスト、Hindenburgの一般的な定義の
 テスト（合成データで各条件を1つずつ外す）、AIの入力JSONに数値以外の生成物が混ざらないことのテスト。browser_checksで右パネルの結論と
-左の各段階の表示を突き合わせる。1章の分布は`scripts/analysis/market_pulse_redesign.py`で再計算できる。閾値を変えるときに再実行する
+左の各段階の表示を突き合わせる。1章の分布は`scripts/analysis/market_pulse_redesign.py`（削除済み）で再計算できる。閾値を変えるときに再実行する
 
 **実施記録（2026-09-30、指示書㉓ STEP 2）**
 - 追加: `src/market/market_pulse/stage_conclusions.py`（段階0〜5・8の結論1行、天気v3、data_quality、過去の実績）、

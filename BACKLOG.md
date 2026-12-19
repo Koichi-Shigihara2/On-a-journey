@@ -2010,7 +2010,7 @@ Phase 2の説明も「取得時検証6項目の実装」から「複数ソース
 ---
 
 ### [FEAR-REGIME-CANDIDATE-SCREEN-1] F&Gが10未満でも候補が少ない。絶対的な割安さだけで判定するため、質の高い成長株はいつも割高と出る
-**状態（2026-12-14）: 手順64 合格**（最初の週末は土曜の回〔12-13 05:18Z、run 49070930834〕で判定。`as_of` 2026-12-13・W50 の行・`state` は 12-11 の F&G 24.1 で局面なし・`check_fear_regime.py` 24/24。日曜 13:30Z の定時の回は確認の時点で起動していない）。残りは局面が出た日の確認と前向きの評価（`judgments` がたまってから）
+**状態（2026-12-14）: 手順64 合格**（最初の週末は土曜の回〔12-13 05:18Z、run 49070930834〕で判定。`as_of` 2026-12-13・W50 の行・`state` は 12-11 の F&G 24.1 で局面なし・`check_fear_regime.py`（削除済み。復元の手がかりは `docs/architecture/CLEANUP_CANDIDATES_2026-12-19.md` の表） 24/24。日曜 13:30Z の定時の回は確認の時点で起動していない）。残りは局面が出た日の確認と前向きの評価（`judgments` がたまってから）
 **型・処置:** 新機能
 **優先度:** 中
 **分類:** TANUKI SCORE / Market Pulseとの連携
@@ -2777,7 +2777,7 @@ EPS 予想の改定（上方・下方）を、見通しの悪化の印として�
 **関連:** [[TANUKI-GUIDANCE-REVISION-BLIND-1]]（案1で成長率−予想の差と、改定の件数〈30日〉を表示済み。今は次の会計年度〈+1y〉の30日の件数だけを読む）
 **今ある材料（2026-11-28 に確かめた）:** `attributes/{T}.json` の `estimates.eps_revisions` に、期間 `0y`・`+1y` の `up_30d`・`down_30d`・`up_7d`・`down_7d`（件数）を保存している。読まれているのは `+1y` の30日の2つだけで、7日の2つ（`up_7d`・`down_7d`）は読み手が無い（出力の一覧の INV-6b に「これから作る：この項目」と注記）。yfinance は `eps_revisions` で `0q`・`+1q` の改定の件数も返すが、今は保存していない（INTU の `0q` は30日で上方2・下方19）。**改定の幅**は `eps_trend`（現在・7日前・30日前・60日前・90日前の EPS 予想。INTU の `0q` は 4.17→3.20）で取れるが、これも保存していない。**STEP 0（2026-11-28）:** `docs/architecture/EPS_REVISION_OUTLOOK_STEP0.md`。取れる項目（`eps_revisions`・`eps_trend`、4期間、82銘柄中81銘柄で全項目・欠けは CIX のみ）・INTU・CRM・NOW・NVDA の並べ・GUIDANCE／TANUKI-GUIDANCE-REVISION-BLIND-1／BUY チェックリストとの関係・容量（今の保存を広げて約50KB・履歴を足して約0.8MB/年）。**分かったこと**: 4銘柄では、**印は下落の後に追って出る**（INTU・NOW）か、出ない（CRM・NVDA は予想 EPS が上がっている）。目的は「確認（遅れて追う）」と書くのが正直で、先行性を測るには**週1の履歴の保存を先に始める**必要がある。BUY チェックリストは Market Pulse の市場全体の判定で個別銘柄の項が無い。**決めてほしいこと**は §5（目的・規則 B/D・出し先・0q の決算での切り替わり）。
 **決定（2026-11-28、Koichi）:** ①**規則B**: 当四半期の予想 EPS が30日前比 −5% 以下、**または**、正味の改定（上−下）が −3件以下かつ予想 EPS が −2% 以下。②**目的**は「見通しの悪化の確認（遅れて追う印）」。**予測とは書かない**。③**出し先**: `stock.html` の GUIDANCE のブロックの下に「EPS 予想の改定」の行、TANUKI SCORE に1列。**BUY チェックリストには出さない**。④**表示の実装は、履歴の保存が回り始めた後**。**履歴の保存（2026-11-28 実装）**: Market Data Weekly の属性の取得に乗せ、`attributes/{T}.json` の `estimates` に `eps_revisions`（4期間・7日30日の上げ・下げ）・`eps_trend`（4期間・現在・7・30・60・90日前）・`period_ends`（4期間の期末日。導出）・`fiscal`（元の決算期の日付）を保存し、`common/market_data/estimates_history/{T}.json` に週1行を積む（追記だけ・同じ日付は足さない。`market_data.json` には入れない）。初回は 11-28 の値で 84銘柄中 83銘柄（CIX は Yahoo に無い）。RKLB の 0q だけ Yahoo に値が無い。**0q の切り替わり**: 当四半期 0q・次の四半期 +1q は決算を発表すると1四半期進む。**変化（30日前比・正味の改定）は、同じ期末日 `end` の間でだけ計算する。期末日が替わった回は「切り替わり」として比べない**（期末日は `mostRecentQuarter`+3か月から導出するので、週ベースの会計期〈KO など〉は ±数日の近似。同じ期末日の間だけ比べる決まりなので影響しない）。**STEP 1 で確かめること**: ①`eps_revisions` と `eps_trend` の時点のずれ（NOW: 下げの件数は30日と7日で同じなのに、予想 EPS は7日前の時点で既に下がっていた）と、件数の数え方（いつの改定を何日まで数えるか）。②履歴が貯まってから、期末日が替わる回の扱い・欠け（RKLB の 0q など）。**評価の時期**: 先に効くか（印が下落の前に出るか）の評価は、**次の決算シーズン（2027年2月ごろ）を過ぎてから、貯まった履歴で行う**（今の履歴は 11-28 の1行だけ。`eps_trend` の過去の4点で、保存の前の90日ぶんは参考に見られる）。
-**進捗（2026-12-11、Koichi の依頼で実装・公開）:** 判定は `common/eps_revision_mark.py` の1か所（規則B。恐怖の局面 `src/universe/fear_regime.py` も同じ関数）。TANUKI VALUATION の pipeline が `latest.json` に `eps_revision_mark` を書く（表示だけ。理論株価・判定・funda・stage は変えない。他のキーの変化0 を84銘柄で確認）。出し先: `stock.html` の GUIDANCE の下の行・TANUKI SCORE の「EPS改定」列・BUY の分類カードの印（**11-28 の決定③「BUY には出さない」を、12-11 の Koichi の指示で変更**）。印あり12・なし71・確認できない1（CIX）。Playwright は `browser_checks/check_eps_revision_mark.py`。**残り**: 先に効くかの評価は2027-02 の決算シーズンの後（履歴が貯まってから）。浅い段への印は、属性の取得の対象が監視銘柄だけのため未対応
+**進捗（2026-12-11、Koichi の依頼で実装・公開）:** 判定は `common/eps_revision_mark.py` の1か所（規則B。恐怖の局面 `src/universe/fear_regime.py` も同じ関数）。TANUKI VALUATION の pipeline が `latest.json` に `eps_revision_mark` を書く（表示だけ。理論株価・判定・funda・stage は変えない。他のキーの変化0 を84銘柄で確認）。出し先: `stock.html` の GUIDANCE の下の行・TANUKI SCORE の「EPS改定」列・BUY の分類カードの印（**11-28 の決定③「BUY には出さない」を、12-11 の Koichi の指示で変更**）。印あり12・なし71・確認できない1（CIX）。Playwright は `browser_checks/check_eps_revision_mark.py`（削除済み。復元の手がかりは `docs/architecture/CLEANUP_CANDIDATES_2026-12-19.md` の表）。**残り**: 先に効くかの評価は2027-02 の決算シーズンの後（履歴が貯まってから）。浅い段への印は、属性の取得の対象が監視銘柄だけのため未対応
 
 （[[DAILY-BAR-REFRESH-1]]は2026-12-10、実装・公開済みで完了、BACKLOG_DONE.md「2026-12-10（完了）」参照）
 
@@ -5381,3 +5381,18 @@ common/sec_data統合フェーズ1）の着手条件「[[CAPEX-SIGN-UNNORMALIZED
 「対応方針」「着手条件」欄に反映済み）。ただし上記[[NETCASH-DUAL-CALC-1]]・
 [[NETINCOME-DUAL-PIPELINE-1]]（優先度：高）を差し置く優先度ではないため、
 次セッションの筆頭候補自体は変更しない。
+
+---
+
+### [SEC-CHECK-LOGS-READER-1] rcc だけが読む SEC 層の検査ログ4種（412ファイル）を、検査が要るかを決めてから扱いを決める
+**型・処置:** 型A（読み手が検査だけの出力）・登録だけ（実装は許可されていない）
+**優先度:** 低
+**分類:** SEC層 / `common/sec_data/parser.py`（書き手）・`common/sec_data/report_consistency_check.py`（読み手）
+**登録日:** 2026-12-19
+**発見:** `docs/architecture/CLEANUP_CANDIDATES_2026-12-19.md` §1（CHECK-INV の洗い出し）。2026-12-19 の削除の依頼で「e は消さない」と決めた
+
+#### 内容
+- 対象: `common/sec_data/data/{T}/` の `bs_identity_violations_log.json`・`fy_collision_log.json`・`fy_tag_mismatch_log.json`・`fye_boundary_collision_log.json`（各103ファイル、計412ファイル・約 181 KB）。読み手は rcc（`report_consistency_check.py`）の読み関数4つと CHECK-41 系・`tests/test_check41_registration_ng.py`・`tests/test_registration_consistency_gate.py` だけで、計算・画面は読まない
+- 先に決めること: これらの検査（登録の整合）が今も要るか。要らなければ検査・テストごと外し、要るなら残す。そのあとで、ログの扱い（書き続ける・置き場を変える・消す）を決める
+- 消すとコードで約 120〜180 行（parser の書き込み・rcc の読み関数と分岐・テスト）とデータ412ファイルが減る見込み（数え直しは STEP 0 で）
+- 関連: `docs/architecture/CLEANUP_CANDIDATES_2026-12-19.md` §1・§6（上位5件の5つ目）

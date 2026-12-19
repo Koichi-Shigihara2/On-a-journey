@@ -67,7 +67,7 @@ SEC EDGARへ直接アクセスしている（User-Agent文字列も3ファイル
 
 `import yfinance`/`from yfinance`を直接grepしたところ、`src/`配下で
 ヒットする14ファイルのうち4ファイル（`src/subport/fg_level2/trader.py`（`767b759c97`〈2026-09-16〉で削除）・
-`src/subport/day_trade/backtest.py`・`src/subport/fg_level2_extended.py`・
+`src/subport/day_trade/backtest.py`・`src/subport/fg_level2_extended.py`（削除済み。復元の手がかりは `docs/architecture/CLEANUP_CANDIDATES_2026-12-19.md` の表）・
 `src/subport/fg_level2_backtest.py`）は**F&G Level2 TQQQトレーダー
 （別プロジェクト、`FIELD_DEFINITIONS.md`499項目のいずれのサブシステムにも
 属さない）**であり、499項目には無関係。加えてSTONKS SILOのyfinance利用

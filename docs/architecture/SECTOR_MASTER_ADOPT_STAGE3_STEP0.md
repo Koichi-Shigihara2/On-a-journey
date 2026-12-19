@@ -16,7 +16,7 @@
 | 8 | `report_consistency_check.py:2800`（`"financial" in sector`、PSの乖離から除く） | 同上 | rccの検査の対象外にするだけ | rcc |
 | 9 | `docs/value-monitor/tanuki_valuation/stock.html:897 FCF_LOW_RELIABILITY_SECTORS=['Financial Services','Utilities']` | sectorの文字列（`d.components.sector`） | 画面の「FCFの信頼性が低い」の表示 | 画面（TANUKI） |
 | 10 | `sectors.yaml`・`cik_lookup.csv eps_sector`・`sector_master.eps_category`の`フィンテック / 銀行` | EPS ANALYZERの区分 | EPSの業種別の除外・成熟度 | EPS（段4で別に） |
-| 11 | `sector_rotation.py`・`market_pulse_redesign.py`の`SECTOR_MAP`・`growth_sanity`・`maturity_config`のDamodaran名 | ETFの写像・業種のベンチマークの名前 | 金融かどうかの判定ではない | Market Pulse・TANUKI（対象外） |
+| 11 | `sector_rotation.py`・`market_pulse_redesign.py`（削除済み。復元の手がかりは `docs/architecture/CLEANUP_CANDIDATES_2026-12-19.md` の表）の`SECTOR_MAP`・`growth_sanity`・`maturity_config`のDamodaran名 | ETFの写像・業種のベンチマークの名前 | 金融かどうかの判定ではない | Market Pulse・TANUKI（対象外） |
 
 登録銘柄（マスター98）でyfinanceが`Financial Services`なのは **MSCI・SOFI・V の3つだけ**（銀行・保険は登録に無い）。マスターの`financial`は SOFI=true（SIC 6199）、V・MSCI=false（SIC 7389、MSCIはさらに`Financial Data & Stock Exchanges`除外）。つまり寄せて値が変わりうるのは V・MSCI。マスターが`financial`でsectorが`Financial Services`でない銘柄は0、SICが6000〜6799でsectorが金融でない銘柄も0。
 

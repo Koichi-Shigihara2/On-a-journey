@@ -67,7 +67,7 @@ Python 全体の差は追加 85・削除 3・変更 95 ファイル（うち本�
 非テストのコードからの参照が名前の出現数で0〜1のもの。**文字列・`getattr`・表で呼ぶものは拾えず、偽陽性がある**（特に `system_health.py` の `check_*`。`check_j_workflow_runs` はテストが4回呼ぶ）。消す前に1つずつ grep で確かめる。
 
 - 関数・クラス 22件・210行: `src/tail/prediction_tracker.py::format_for_prompt` 51行、`extract_key_facts.py::get_diluted_shares_from_facts` 42行、`common/yfinance_utils.py::safe_yf_history` 18行（テスト4）、`src/value/stonks_silo/fetcher.py::available_tickers`、`common/sec_data/tickers.py::get_tickers_by_flag` 13行、`common/sec_data/fetcher.py::needs_quarterly_update`・`update_quarterly_run_state`、`quarterly_review_generator.py::_lookup_layer2_value`・`_calc_yoy_text_stage2`、`core_calculator.py::create_calculator`、`src/subport/day_trade/backtest.py::fetch_spy_qqq`、`browser_checks/market_pulse_elements.py::fmt_md・signed`、`collect_and_send.py::calc_hindenburg_active`（テスト5）、`value_freshness.py::stale_names`・`step_rules.py::check_table`（新規。テストだけ）、`system_health.py::check_m/n/o/p…`（偽陽性の疑いが強い）。
-- ファイル 9件: `common/sec_data/newfield_q4_cutoff_check.py`（217行、一度きりの検査）、`scripts/migrate_market_data_latest.py`、`tools/sim` 4ファイル（273行）、`browser_checks` 2ファイル（手で動かす検査。`NON_PRODUCTION_DIRS` なので対象外にしてよい）、`src/subport/fg_level2_extended.py`（390行、AutoTrade の別系統。**本件の対象外**として触らない）。〔削除済み 2026-11-29（この文書を書いた 11-28 の時点では存在した）〕
+- ファイル 9件: `common/sec_data/newfield_q4_cutoff_check.py`（217行、一度きりの検査）、`scripts/migrate_market_data_latest.py`、`tools/sim` 4ファイル（273行）、`browser_checks` 2ファイル（手で動かす検査。`NON_PRODUCTION_DIRS` なので対象外にしてよい）、`src/subport/fg_level2_extended.py`（削除済み。復元の手がかりは `docs/architecture/CLEANUP_CANDIDATES_2026-12-19.md` の表）（390行、AutoTrade の別系統。**本件の対象外**として触らない）。〔削除済み 2026-11-29（この文書を書いた 11-28 の時点では存在した）〕
 - 合計の見込み: **本番側で消せる見込みは確認後に最大 約700行（デッドコード関数 約200＋ `newfield_q4_cutoff_check` 217＋ tools/sim・migrate 約400 を重複を除いて）**。ただし +7,616 のうち大きいのは使われている新経路なので、デッドコードの削除だけでは戻らない。
 
 ## 3. 二重を0にし、古い経路を消す順番の案
@@ -90,7 +90,7 @@ Python 全体の差は追加 85・削除 3・変更 95 ファイル（うち本�
 
 - 規則2 の `share_unit_fix`・`split_adjust` は別の規則の可能性（検出式が広い）。
 - 規則3 の rcc・system_health・parser の「独自」は、`freshness.py` を呼んでいるのか独自なのかを個別に確かめていない。
-- デッドコードの走査は名前の出現数で、動的な呼び出しは拾えない。`fg_level2_extended.py` は別系統で対象外。
+- デッドコードの走査は名前の出現数で、動的な呼び出しは拾えない。`fg_level2_extended.py`（削除済み） は別系統で対象外。
 - 行数の見込みは「増減の向き」を示すもので、段4 以降は試算の後に決まる。
 
 ## 5. 2026-11-28 追記（`[[DUPLICATE-RULES-ZERO-EPIC-1]]` の開始。読み取りの確認と、段2・3 の一部）
@@ -149,8 +149,8 @@ Python 全体の差は追加 85・削除 3・変更 95 ファイル（うち本�
 - `scripts/migrate_market_data_latest.py`・`scripts/migrate_market_data_comments_history.py`（移行の道具。`tests/test_market_pulse_latest.py`・`tests/test_market_data_comments_history.py` が読む。`collect_and_send.py` のコメントも触れる）→ **移行が済んだかを確かめてから、テストと一緒に**〔削除済み 2026-11-29（この文書を書いた 11-28 の時点では存在した）〕
 - `tools/sim/parser_l3/parser_overlay.py`（段2 で削除。最後の版は 08df0cf425^ にある）・`parser_redirect.py`・`parser_vs_l3.py`（`quarterly_bs.py` の説明文が `parser_vs_l3.py` に触れるだけ）→ 段2a の確認の後
 - `tools/sim/regen_derived.py`・`revert_noise.py`・`sim.py`（手で動かす試算の道具。計算方法の変更の手順で使う）→ **残す**
-- `src/subport/fg_level2_extended.py`（390行）→ 別系統（AutoTrade）。**この EPIC の対象外**
-- `browser_checks/check_tanuki_score_undetermined.py`・`check_valuation_chart_basis.py` → 手で動かす検査（`NON_PRODUCTION_DIRS`）。対象外
+- `src/subport/fg_level2_extended.py`（削除済み）（390行）→ 別系統（AutoTrade）。**この EPIC の対象外**
+- `browser_checks/check_tanuki_score_undetermined.py`（削除済み。復元の手がかりは `docs/architecture/CLEANUP_CANDIDATES_2026-12-19.md` の表）・`check_valuation_chart_basis.py`（削除済み。復元の手がかりは `docs/architecture/CLEANUP_CANDIDATES_2026-12-19.md` の表） → 手で動かす検査（`NON_PRODUCTION_DIRS`）。対象外
 
 A は22件のうち関数16件・約150行（`signed`・`fmt_md` を含む）。B は6件。
 

@@ -9,7 +9,7 @@
 
 | ファイル:行 | 銘柄 | 内容（先頭110字） |
 |---|---|---|
-| `browser_checks/check_valuation_chart_basis.py:23` | RXRX | `python browser_checks\\check_valuation_chart_basis.py RXRX NVDA ALAB  # 指定銘柄` |
+| `browser_checks/check_valuation_chart_basis.py（削除済み。復元の手がかりは `docs/architecture/CLEANUP_CANDIDATES_2026-12-19.md` の表）:23` | RXRX | `python browser_checks\\check_valuation_chart_basis.py（削除済み） RXRX NVDA ALAB  # 指定銘柄` |
 | `common/screening/dcf_validity_checker.py:8` | MO | `2026-07-10のサテライト投資候補10銘柄の手作業チェック（MO/FICOで発見した` |
 | `common/screening/dcf_validity_checker.py:45` | MO | `python common/screening/dcf_validity_checker.py AAPL FICO MO --output out.json` |
 | `common/sec_data/cf_lines.py:32` | VZ | `- VZ・LOARの quarterly.py の capex_concept は残す（やめると2021年より前の年次・四半期のCapExが消える。cf_linesは` |

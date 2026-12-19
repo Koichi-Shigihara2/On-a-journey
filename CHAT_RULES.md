@@ -1105,7 +1105,7 @@ Plotlyの`measure:'total'`の棒の高さは前の棒の合計になるため、
 
 **教訓**: **説明用の図や表（内訳の図・感応度表・補助の見出し等）は、主計算と同じ基準の値を描いているかを、ラベルの数字では
 なく描画される値（棒の高さ・セルの値）で、全銘柄について主計算の出力と突き合わせる。** 確認はbrowser_checksに機械的な検査として
-置く（本件は`browser_checks/check_valuation_chart_basis.py`: 棒の高さ＝ラベル＝v0_rm、中央セル＝見出し＝メインIV）。
+置く（本件は`browser_checks/check_valuation_chart_basis.py`（削除済み。復元の手がかりは `docs/architecture/CLEANUP_CANDIDATES_2026-12-19.md` の表）: 棒の高さ＝ラベル＝v0_rm、中央セル＝見出し＝メインIV）。
 代表銘柄の見た目の確認は、計算の分岐（2段階・3段階・逓減型等）ごとの値の一致を確かめたことにならない。
 
 **事例26: 「何もしなかった」実行を、正常と異常に分けて数える（2026-10-07、`[[SYSHEALTH-CRONRUNS-GUARD-CANCELLED-1]]`・`[[TAIL-CTRL-WEEKLY-NOOP-POSITIONS-INDEX-1]]`）**
@@ -1283,7 +1283,7 @@ Plotlyの`measure:'total'`の棒の高さは前の棒の合計になるため、
 **事例45: Market Data Daily を米国の取引時間中に手で動かし、その日の足が途中の値で保存された（2026-12-10〜11、手順62、`[[DAILY-BAR-REFRESH-1]]`の確認）**
 - 手順62 の確認で Market Data Daily を 12-10 15:30Z（米国の取引時間中）に手で動かした。取得した「その日の足」は引け前の値で、全577行が暫定（`_provisional`・途中の値）として保存された。
 - 暫定の行は平らな足と同じく「終値がそろっている」ように見える。確認のための手動の実行が、本番のデータを壊した（引けの後の定時が正しく上書きできる状態ではなかった）。
-- 直し: 暫定の行は `scripts/analysis/daily_intraday_rows_scan.py` → `fetcher.py --repair-provisional` で確定値に直した（12-11）。運用の決まりを `CLAUDE_CODE_START.md` に書いた。
+- 直し: 暫定の行は `scripts/analysis/daily_intraday_rows_scan.py`（削除済み。復元の手がかりは `docs/architecture/CLEANUP_CANDIDATES_2026-12-19.md` の表） → `fetcher.py --repair-provisional` で確定値に直した（12-11）。運用の決まりを `CLAUDE_CODE_START.md` に書いた。
 
 **ルール**: Market Data Daily を手で動かすのは**米国の引けの後だけ**（冬時間は 21:20Z 以降、夏時間は 20:20Z 以降）。確認の手順に「いつ動かしてよいか」を書き、依頼文にも引けの時刻を入れる。
 引けの前に確かめたいときは、動かさずに `gh run list` と保存済みの値を読む。「確かめるために動かす」は本番のデータを書く操作だと意識する（事例29と同じ型）。

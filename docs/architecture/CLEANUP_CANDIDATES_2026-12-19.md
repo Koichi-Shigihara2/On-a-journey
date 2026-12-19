@@ -1,4 +1,4 @@
-# 消せるものの洗い出し（2026-12-19、読み取りだけ・何も消していない）
+# 消せるものの洗い出し（2026-12-19）と、消したものの復元の手がかり
 
 方法: ①`docs/architecture/output_inventory/*_layer.json` の13層の `outputs[]`（読み手 `readers`・`readers_compute`・画面 `screens`）を機械で絞った。②`vulture`（venv に入れた。common・src・scripts・tools・browser_checks・tests、信頼度60%以上）で候補を出し、`git grep -w` で他の参照（コード・ワークフロー・文書）を数えた。③git 管理の全 `.py`（テスト除く）を、ファイル名が他のコード・yml・sh・html・js に1度も出てこないかで調べた。④関数の本体が同じ形（AST が同じ）のものと、同名で3か所以上にあるものを調べた。行数は `wc -l`・関数の始めと終わりの行から。
 
@@ -46,14 +46,14 @@ vulture の変数の候補55（`stonks_silo/analyzer.py` の結果の辞書の�
 | ファイル | 行数 | 参照の状態 | 見立て |
 |---|---|---|---|
 | `src/subport/fg_level2_extended.py` | 390 | 文書の言及（旧経路の一覧）だけ。テストも無い | 旧経路の検証用。TANUKI との関係は無い。`fg_level2`（F&G Level2 のトレーダー、テスト中）の関連なので **Koichiさんの確認が要る**。`run_backtest` が `backtest.py`・`fg_level2_backtest.py` と3か所に同形（410行） |
-| `browser_checks/check_valuation_chart_basis.py` | 203 | 手で動かす確認（`browser_checks/README.md`・CHAT_RULES の手順が名指し）。テストが1本参照 | 手順の道具。消さない（README の手順ごと消すなら別） |
-| `browser_checks/check_signal_consistency_section.py` | 185 | 文書の言及だけ（FINDINGS・BACKLOG_DONE） | 役目を終えた可能性。`check_ticker` が `report_consistency_check.py` と同名（別の検査）。**消す前に README の手順を確認** |
+| `browser_checks/check_valuation_chart_basis.py` | 203 | 手で動かす確認（`browser_checks/README.md`・CHAT_RULES の手順が名指し）。テストが1本参照 | 手順の道具。消さない（README の手順ごと消すなら別）（2026-12-19 に削除） |
+| `browser_checks/check_signal_consistency_section.py` | 185 | 文書の言及だけ（FINDINGS・BACKLOG_DONE） | 役目を終えた可能性。`check_ticker` が `report_consistency_check.py` と同名（別の検査）。**消す前に README の手順を確認**（2026-12-19 に削除） |
 | `tools/judgment_log.py` | 145 | `tests/test_judgment_log.py` が読む。文書あり | 人の判断の記録の道具（HUMAN_JUDGMENT_LOG_STEP0）。使い道の確認が要る |
-| `browser_checks/check_fear_regime.py` | 117 | BACKLOG・履歴の言及だけ | 役目を終えた可能性 |
-| `tools/sim/daily_bar_refresh_compare.py` | 114 | `tools/sim/README.md` が STEP 0 の道具として言及。テスト無し | **STEP 0 のためだけ**（下の3） |
+| `browser_checks/check_fear_regime.py` | 117 | BACKLOG・履歴の言及だけ | 役目を終えた可能性（2026-12-19 に削除） |
+| `tools/sim/daily_bar_refresh_compare.py` | 114 | `tools/sim/README.md` が STEP 0 の道具として言及。テスト無し | **STEP 0 のためだけ**（下の3）（2026-12-19 に削除） |
 | `src/portfolio/backfill_history_prices.py` | 104 | 文書とテスト1本。ワークフローは無い | 手で動かす穴埋め。履歴の回復用に残す価値あり |
-| `browser_checks/check_eps_revision_mark.py` | 96 | BACKLOG・インベントリの言及 | 画面の確認（手で）。役目を終えた可能性 |
-| `browser_checks/check_tanuki_score_undetermined.py` | 86 | `browser_checks/README.md` に載る | 手順の道具 |
+| `browser_checks/check_eps_revision_mark.py` | 96 | BACKLOG・インベントリの言及 | 画面の確認（手で）。役目を終えた可能性（2026-12-19 に削除） |
+| `browser_checks/check_tanuki_score_undetermined.py` | 86 | `browser_checks/README.md` に載る | 手順の道具（2026-12-19 に削除） |
 | `tools/count_close.py` | 81 | 終業の数を数える道具（PROJECT_STATUS の手順）。テスト1本 | **消さない** |
 | `scripts/filing_text_rebuild.py` | 50 | 文書（インベントリ）だけ | 12-17 の filing_text の作り直しの手順の道具。必要な間は残す |
 | `tools/sim/revert_noise.py` | 43 | 手順書（CLAUDE_CODE_PROCEDURES）が名指し | **消さない** |
@@ -62,9 +62,9 @@ vulture の変数の候補55（`stonks_silo/analyzer.py` の結果の辞書の�
 
 | ファイル | 行数 | 役目 | 見立て |
 |---|---|---|---|
-| `tools/sim/daily_bar_refresh_compare.py` | 114 | DAILY-BAR-REFRESH の STEP 0（日足の取り直しの前後比較） | 済んだ件の比較。消してよい見込み。README の1行も消す |
-| `scripts/analysis/daily_intraday_rows_scan.py` | 123 | DAILY-BAR-REFRESH の STEP 0（日足の暫定の行の走査） | 同上。CHAT_RULES・CLAUDE_CODE_START が言及するので文書の直しが要る |
-| `scripts/analysis/market_pulse_redesign.py` | 478 | MARKET_PULSE_REDESIGN の分析（文書6本が言及） | 設計の根拠の再現用。設計が済んでいれば消せる。**文書の言及が多く確認が要る** |
+| `tools/sim/daily_bar_refresh_compare.py` | 114 | DAILY-BAR-REFRESH の STEP 0（日足の取り直しの前後比較） | 済んだ件の比較。消してよい見込み。README の1行も消す（2026-12-19 に削除） |
+| `scripts/analysis/daily_intraday_rows_scan.py` | 123 | DAILY-BAR-REFRESH の STEP 0（日足の暫定の行の走査） | 同上。CHAT_RULES・CLAUDE_CODE_START が言及するので文書の直しが要る（2026-12-19 に削除） |
+| `scripts/analysis/market_pulse_redesign.py` | 478 | MARKET_PULSE_REDESIGN の分析（文書6本が言及） | 設計の根拠の再現用。設計が済んでいれば消せる。**文書の言及が多く確認が要る**（2026-12-19 に削除） |
 | `scripts/method_change_scope.py` | 262 | 計算方法の変更の scope（手順書で使う）→**消さない** | — |
 | `tools/sim/sim.py`・`annual_layer3_apply.py`・`regen_derived.py`・`revert_noise.py` | 447 | 計算方法の変更の標準の手順 | **消さない** |
 
@@ -82,7 +82,7 @@ STEP 0 専用で消せる見込み: 114＋123＋478＝**715 行**（テスト無
 | 機能 | 行数（コード） | データの出力 | 画面の読み手 | UI共通化のチャットへのメモ |
 |---|---|---|---|---|
 | `event_marks`（出来事の印） | `common/event_marks.py` 159 | `docs/common/event_marks/` | **付いている**（`stock.html`・`tail/detail.html`・`tail/index.html`） | 画面が付いているので不要（引き渡しの記録は未確認） |
-| `postmortem` | `src/market/market_pulse/postmortem_*.py`（3本）＋夜の実行 | `docs/market-monitor/market-pulse/postmortem` | **付いている**（`postmortem.html`・`index.html`） | 画面が付いているので不要 |
+| `postmortem` | `src/market/market_pulse/postmortem_*.py`（3本）＋夜の実行 | `docs/market-monitor/market-pulse/postmortem.html` | **付いている**（`postmortem.html`・`index.html`） | 画面が付いているので不要 |
 | `risk_marks`（リスクの印） | `common/risk_marks.py` 495 | `docs/common/risk_marks/{T}.json`（27銘柄） | **付いていない**（`stock.html` に `risk_marks` の文字は無い） | `docs/architecture/RISK_MARKS_UI_MEMO.md`（読むキーと順番）を渡した状態。案Aで `risk_factor_changes`・`liquidity` が増えた分も同じメモに追記済み（`bear-a-1`）。画面は UI共通化のチャットの作業 |
 | `bear_story`（弱気の筋書き） | `common/ai_reference/bear_story_build.py` 325 | `docs/common/ai_reference/bear_story/{T}.json`（保有11銘柄） | **付いていない** | `RISK_MARKS_UI_MEMO.md` の「bear_story」の節（置き場・保有銘柄だけ・AI の文である旨）と EXPECTATIONS_INVESTING_STEP0 §9-5・9-8 に書いた。UI共通化のチャットが読んだかは記録に無い |
 | `filing_text`（開示の本文の保存） | `common/filing_text/` 600（extract 319・store 280） | `common/filing_text/` 配下（27銘柄・240本。画面は読まない前提の土台） | 画面は読まない（`risk_marks`・`text_kpi_extractor`・`bear_story` の材料） | 画面は不要。読み手は上記3つのコード |
@@ -100,12 +100,12 @@ STEP 0 専用で消せる見込み: 114＋123＋478＝**715 行**（テスト無
 | STEP 0 専用の道具 | 715 | 3の3本 |
 | 同形の写し（本体が同じ）の重複分 | 約 27〜57 | `extract_json_from_response` 重複2つ・`_load_json` 1つ、`call_grok` の薄い包みの寄せ（任意） |
 | rcc だけが読む検査用ログ4種（書き手＋読み手） | 約 120〜180 ＋ データ412ファイル | 検査の扱いの判断が先 |
-| **合計（確実＋STEP 0 専用＋重複）** | **約 950〜980 行** | 判断が要るもの（`fg_level2_extended` 390・`check_*` 手順の道具 約 690・rcc のログ）を足すと約 2,100〜2,300 行 |
+| **合計（確実＋STEP 0 専用＋重複）** | **約 950〜980 行** | 判断が要るもの（`fg_level2_extended` 390・`check_*` 手順の道具 約 690・rcc のログ）を足すと約 2,100〜2,300 行（2026-12-19 に削除） |
 
 上位5件（行数順、消してよい見込み・判断が要るものを分けて）:
-1. `scripts/analysis/market_pulse_redesign.py` 478（設計の根拠の再現。文書6本の言及を直す）
-2. `src/subport/fg_level2_extended.py` 390（Koichiさんの確認が要る）
-3. `scripts/analysis/daily_intraday_rows_scan.py`＋`tools/sim/daily_bar_refresh_compare.py` 237（STEP 0 専用）
+1. `scripts/analysis/market_pulse_redesign.py` 478（設計の根拠の再現。文書6本の言及を直す）（2026-12-19 に削除）
+2. `src/subport/fg_level2_extended.py` 390（Koichiさんの確認が要る）（2026-12-19 に削除）
+3. `scripts/analysis/daily_intraday_rows_scan.py`＋`tools/sim/daily_bar_refresh_compare.py` 237（STEP 0 専用）（2026-12-19 に削除）
 4. `common/sec_data/reader.py` の未使用3メソッド＋`fetcher.py::fetch_all`・`_get_latest_accn` 計 104
 5. rcc だけが読む4つの検査ログ（約 120〜180 行＋データ412ファイル。検査の判断が先）
 
@@ -115,3 +115,49 @@ STEP 0 専用で消せる見込み: 114＋123＋478＝**715 行**（テスト無
 - ファイル名の参照は文字列検索なので、`importlib` で組み立てた名前は拾えない（ワークフローの yml・sh・html・js は検索した）。
 - 同じ形の写しは Python の関数だけを調べた。言語をまたぐ写し（Python と画面の JS）と、設定ファイルどうしの写しは調べていない。
 - 行数は概算の欄を除き `wc -l`・関数の範囲から。消す前に STEP 0 で影響を数え直す。
+
+## 8. 消したもの（2026-12-19）と復元の手がかり
+
+洗い出し（§1〜7）のあと、同日に a〜d と STEP 0 の道具を消した（e の SEC 層の検査ログ4種は消さず、`SEC-CHECK-LOGS-READER-1` を BACKLOG に登録）。**復元のしかた: `git show <最後にあった commit>:<パス> > <パス>`**。「最後にあった commit」は、そのファイルを最後に変更した commit（その commit の時点で中身がそのまま残っている）。消す直前の HEAD は `97361d3999`（このとき9ファイルとも存在を確認）。
+
+### 8-1. 消したファイル（9本・1,792行）
+
+| ファイル | 行数 | 最後にあった commit | 何のためだったか |
+|---|---|---|---|
+| `scripts/analysis/market_pulse_redesign.py` | 478 | `14b03af90f` | Market Pulse の設計書（MARKET_PULSE_REDESIGN.md）の分布の再計算。2026-10-20 は「残す」と決めたが、読み手は文書の言及だけだった（`stage_conclusions.py` は閾値を自分の定数で持つ）（2026-12-19 に削除） |
+| `src/subport/fg_level2_extended.py` | 390 | `0a7e948726` | F&G第2水準戦略の拡張分析（Step A TQQQ のバックテスト・B 年別の分解・C 個別株〈NVDA・PLTR〉・D サマリー）。`fg_level2_backtest.py` は残る（2026-12-19 に削除） |
+| `scripts/analysis/daily_intraday_rows_scan.py` | 123 | `a50e7b20dc` | DAILY-BAR-REFRESH の STEP 0（日足の暫定の行の走査）。`fetcher.py --repair-provisional` の入力を作る道具だった（2026-12-19 に削除） |
+| `tools/sim/daily_bar_refresh_compare.py` | 114 | `8c0ec9f1c7` | DAILY-BAR-REFRESH の STEP 0（日足の取り直しの前後比較）（2026-12-19 に削除） |
+| `browser_checks/check_valuation_chart_basis.py` | 203 | `862a831b12` | 銘柄ページ（stock.html）の理論株価（Rm基準）の図・感度表の値が latest.json と一致するかの確認（手で）（2026-12-19 に削除） |
+| `browser_checks/check_signal_consistency_section.py` | 185 | `862a831b12` | stock.html の価格/IV 比の時系列・ERP・方向性突合の節が崩れず描画されるかの確認（STOCKHTML-SIGNAL-CONSISTENCY-SECTION-1①、手で）（2026-12-19 に削除） |
+| `browser_checks/check_fear_regime.py` | 117 | `862a831b12` | 浅い段の一覧ページの「恐怖の局面」と Market Pulse の1行の確認（`fear_regime.json` そのまま／局面ありの差し替えの2通り、手で）（2026-12-19 に削除） |
+| `browser_checks/check_eps_revision_mark.py` | 96 | `862a831b12` | TANUKI SCORE・VALUATION の `eps_revision_mark` の表示と latest.json との突き合わせ（手で）（2026-12-19 に削除） |
+| `browser_checks/check_tanuki_score_undetermined.py` | 86 | `862a831b12` | 株価欠損で判定不能になった銘柄の TANUKI SCORE 画面の表示の確認（ADBE の latest.json をブラウザ側で差し替え、手で）（2026-12-19 に削除） |
+
+`browser_checks/` の5本は、CLAUDE_CODE_START・CLAUDE_CODE_PROCEDURES・ワークフローのどれからも呼ばれていないために消した。残したのは `check_dependency_map.py`・`check_macro_pulse.py`（テストが読み込む）・`local_site.py`・`market_pulse_elements.py`。`check_valuation_chart_basis.py` は CHAT_RULES の事例が名前を挙げていたが、手順書からは呼ばれず、12-16 の時点で kaihatsu でも失敗していた（FINDINGS）。
+
+### 8-2. 消した関数（13か所の関数・メソッド＝204行）
+
+最後にあった commit はすべて `97361d3999`。
+
+| 場所 | 消したもの |
+|---|---|
+| `common/sec_data/reader.py` | `SECReader.get_annual`・`get_quarterly_range`・`get_eps_diluted`（`__init__.py` の使い方の例も外した） |
+| `common/sec_data/fetcher.py` | `SECFetcher.fetch_all`・`_get_latest_accn` |
+| `common/sec_data/instance_reader.py` | `add_missing_filings` |
+| `common/sec_data/quarterly.py` | `_select_best_filing` |
+| `common/sec_data/registration_validator.py` | `count_warn` |
+| `src/portfolio/snapshot.py` | `_nested_get` |
+| `src/value/adjusted_eps_analyzer/sector_classifier_v2.py` | `get_maturity_watch_items` |
+| `src/value/tanuki_valuation/pipeline.py` | `_load_hype_phase`・`run_single` |
+| `src/tail/edgar_rss_monitor.py` | `get_core_tickers` |
+| `src/market/market_pulse/collect_and_send.py` | `get_market_news`（RSS の一覧 `02_market_rss.txt` の読み手はこれだけだった。扱いは §8-4） |
+| `browser_checks/check_macro_pulse.py` | `latest_known` |
+| `scripts/inventory/inventory_analysis.py` | `importers` |
+
+消さなかったもの（vulture の誤検出）: `resolve_prompts_path`・`resolve_growth_options_config_path`・`resolve_maturity_config_path`・`resolve_segment_config_path`（`report_consistency_check.py` の `_CONFIG_LOADER_REGISTRY` が名前で呼ぶ）。
+
+### 8-3. 1か所に寄せた同じ形の写し
+
+- `extract_json_from_response`（`src/tail` の kpi_proposer・quarterly_review_generator・text_kpi_extractor に同じ実装が3つ）→ `common/json_io.py` の1つ。3ファイルは import に替えた（呼び出し側は変わらない）。
+- `_load_json`（`common/market_data/fetcher.py` と `common/macro_data/fetcher.py` に同じ実装が2つ）→ `common/json_io.py::load_json_or_default`。両ファイルは `_load_json` の名前のまま import（テストの呼び方は変わらない）。

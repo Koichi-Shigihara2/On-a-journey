@@ -119,7 +119,7 @@
 | `src/market/market_pulse/collect_and_send.py`（書き手） | 全体を読み、追記して書く（書き手は1か所） | 前のエントリ: `indicators`・`asset_flow`（取得失敗の引き継ぎ）、`tech_pulse`・`sentiment`・乖離の履歴（直近90日）。**`comments_history` は読まない** |
 | `common/system_health.py` | [D] はファイルの最終コミット日、[Q]（順1）は最新のエントリ | `data_quality.as_of`・`expected_close_date`・`data_freshness.checked_at` |
 | `browser_checks/market_pulse_elements.py`・`check_dependency_map.py` | 最新のエントリ | 画面の全要素の突き合わせ（`sentiment.sub_scores`・`sector_rotation.trail` を含む）、`fear_greed.score`・`sentiment.breadth` |
-| `scripts/analysis/market_pulse_redesign.py` | 設計書作成時の commit のファイル（git show） | 変更の影響なし |
+| `scripts/analysis/market_pulse_redesign.py`（削除済み。復元の手がかりは `docs/architecture/CLEANUP_CANDIDATES_2026-12-19.md` の表） | 設計書作成時の commit のファイル（git show） | 変更の影響なし |
 | rcc（`report_consistency_check.py`） | 読まない | — |
 | テスト | `tests/test_collect_and_send_market_data_switch.py`・`test_market_data_comments_history.py`・`test_value_freshness.py` ほか | 書き手の出力・移行・鮮度 |
 
