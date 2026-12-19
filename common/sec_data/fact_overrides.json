@@ -1,4 +1,18 @@
 {
+  "MPWR": {
+    "2023": {
+      "reason": "年次の自社株買い（PaymentsForRepurchaseOfCommonStock）。FY2025 10-K（accn 0001437749-26-006113、filed 2026-02-27）のキャッシュフロー計算書（R9）の Repurchases of common stock は 2023 年 (3,741) 千ドル。同じ申告の companyfacts は 2023 年を 3,700,000 としており（注記の丸めた事実が選ばれている。前の申告 0001437749-25-005903 は 3,741,000）、本文と違う。PARSER-LAYER3-SINGLE-SOURCE-1 段6。",
+      "fields": {
+        "buyback": {"value": 3741000, "source_accn": "0001437749-26-006113", "source_filed": "2026-02-27"}
+      }
+    },
+    "2025": {
+      "reason": "年次の自社株買い。FY2025 10-K（accn 0001437749-26-006113、filed 2026-02-27）のキャッシュフロー計算書（R9）の Repurchases of common stock は 2025 年 (7,686) 千ドル。同じ申告の companyfacts は 6,600,000（注記の丸めた事実）で本文と違う。PARSER-LAYER3-SINGLE-SOURCE-1 段6。",
+      "fields": {
+        "buyback": {"value": 7686000, "source_accn": "0001437749-26-006113", "source_filed": "2026-02-27"}
+      }
+    }
+  },
   "GOOGL": {
     "2012": {
       "reason": "2015年Alphabet Inc.持株会社体制移行に先立つFY2014 10-K(accn 0001288776-15-000008, filed 2015-02-09)での遡及修正。Motorola Mobile事業の非継続事業区分変更に伴い、継続事業ベースの数値に置き換える。本人データ優先ロジックでは当初申告値(未修正)が採用されるため、CIK-DISCONTINUITY-OLDEST-YEAR-GAP-1で個別上書きする。net_incomeは修正前後で金額が完全に一致するため対象外。eps_diluted/eps_basicは別要因(2014年4月の2-for-1株式分割に伴う遡及調整)による変動であり、本上書きの対象外(別途確認要)。",

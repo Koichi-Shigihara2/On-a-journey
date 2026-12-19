@@ -43,10 +43,68 @@ _SIX = [_point(90 + 365 * i, 100.0 - 10 * i) for i in range(6)]  # 100, 90, 80, 
 
 
 class TestRetentionPeriod:
-    def test_quarterly_7_years_annual_11_years(self):
-        # 年数は retention.py で読み手（TTM6点・ROE平均10年）から導く（[[PARSER-LAYER3-SINGLE-SOURCE-1]] 段0、2026-11-11）。年次は8→11年
+    def test_quarterly_7_years_annual_14_years(self):
+        # 年数は retention.py で読み手（TTM6点・ROE平均10年・確認済みの0の遡り13年）から導く（[[PARSER-LAYER3-SINGLE-SOURCE-1]] 段0・段6）。年次は8→11→14年
         assert qmod._QUARTERLY_YEARS == 7
-        assert qmod._ANNUAL_YEARS == 11
+        assert qmod._ANNUAL_YEARS == 14
+
+    def test_annual_years_cover_the_longest_bounded_reader_and_the_zero_lookup(self):
+        from common.sec_data import retention
+        assert retention.ANNUAL_YEARS >= retention.ROE_AVG_YEARS + 1
+        assert retention.ANNUAL_YEARS >= retention.ZERO_LOOKUP_YEARS + 1
+
+    def test_zero_lookup_years_cover_every_confirmed_zero_in_the_saved_annual_files(self):
+        """確認済みの0を遡る読み手（reader._lookup_last_confirmed_zero_year、年数に上限が無い）が探す最も古い年が、保持期間に収まる"""
+        import glob, json, os
+        from common.sec_data import retention
+        data = os.path.join(os.path.dirname(qmod.__file__), "data")
+        worst = 0
+        for d in glob.glob(os.path.join(data, "*")):
+            recs = [json.load(open(p, encoding="utf-8")) for p in sorted(glob.glob(os.path.join(d, "annual_*.json")), reverse=True)]
+            if not recs:
+                continue
+            latest = int(recs[0]["period"])
+            for f in ("short_term_investments", "long_term_debt", "short_term_debt"):
+                if (recs[0].get("bs") or {}).get(f) is not None:
+                    continue
+                for r in recs[1:]:
+                    v = (r.get("bs") or {}).get(f)
+                    if v is not None:
+                        if v == 0:
+                            worst = max(worst, latest - int(r["period"]))
+                        break
+        assert worst <= retention.ZERO_LOOKUP_YEARS, worst
+
+    def test_no_saved_annual_file_is_older_than_the_retention(self):
+        import glob, os
+        from common.sec_data import retention
+        data = os.path.join(os.path.dirname(qmod.__file__), "data")
+        for d in glob.glob(os.path.join(data, "*")):
+            ys = [int(os.path.basename(p)[7:11]) for p in glob.glob(os.path.join(d, "annual_*.json"))]
+            if ys:
+                assert min(ys) >= max(ys) - retention.ANNUAL_YEARS + 1, d
+
+    def test_save_parsed_data_skips_years_older_than_the_retention(self, tmp_path):
+        from common.sec_data.parser import SECParser
+        from common.sec_data import retention
+        p = SECParser.__new__(SECParser)
+        p.data_dir = str(tmp_path)
+        yrs = {2025: {"pl": {}}, 2025 - retention.ANNUAL_YEARS + 1: {"pl": {}}, 2025 - retention.ANNUAL_YEARS: {"pl": {}}}
+        p.save_parsed_data("ZZZ", {"annual": yrs, "quarterly": {}})
+        names = sorted(f.name for f in (tmp_path / "ZZZ").iterdir())
+        assert names == [f"annual_{2025 - retention.ANNUAL_YEARS + 1}.json", "annual_2025.json"]
+
+    def test_year_end_balance_sheet_values_keep_the_annual_retention_only_for_the_layer3_annual_store(self):
+        old = _rel(365 * 10)
+        def e(form):
+            return {"end": old, "start": "", "val": 1, "form": form, "fp": "FY", "fy": int(old[:4]), "filed": old, "accn": "x-" + form}
+        assert {x["end"] for x in qmod._process_entries([e("10-K")])} == set()          # 保存する Layer3（normalized・ttm）は四半期の保持期間
+        qmod.STOCK_ANNUAL_RETENTION = True
+        try:
+            assert {x["end"] for x in qmod._process_entries([e("10-K")])} == {old}      # 年次の置き換え用は決算期末の値を年次の保持期間まで
+            assert {x["end"] for x in qmod._process_entries([e("10-Q")])} == set()      # 10-Q の値は四半期のまま
+        finally:
+            qmod.STOCK_ANNUAL_RETENTION = False
 
     def test_process_entries_keeps_6_5_year_old_quarter(self):
         def q(end):

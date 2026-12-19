@@ -3,31 +3,31 @@
   "period": "2021",
   "form": "10-K",
   "bs": {
-    "total_assets": 133343944,
-    "stockholders_equity": -163837,
-    "total_liabilities": 497198,
+    "total_assets": 49203000,
+    "stockholders_equity": -343237000,
+    "total_liabilities": 112937000,
     "cash_and_equivalents": 21626000,
-    "current_assets": 333361,
-    "current_liabilities": 249684,
+    "current_assets": 27471000,
+    "current_liabilities": 87739000,
     "restricted_cash": 460000
   },
   "pl": {
     "revenue": 21197000,
     "gross_profit": 14612000,
     "cost_of_revenue": 6585000,
-    "net_income": -981884,
+    "net_income": -79540000,
     "eps_diluted": -1.18,
     "eps_basic": -1.18,
     "research_and_development": 59178000,
     "selling_and_marketing": 4240000,
-    "operating_income": -1015260
+    "operating_income": -65327000
   },
   "cf": {
-    "operating_cash_flow": -864358,
+    "operating_cash_flow": -66177000,
     "capital_expenditure": 636000,
     "depreciation_and_amortization": 5500000,
     "stock_based_compensation": 6322000,
-    "free_cash_flow": -1500358
+    "free_cash_flow": -66813000
   },
   "shares": {
     "shares_diluted": 67255538,
@@ -36,22 +36,22 @@
   "other": {},
   "bs_provenance": {
     "total_assets": {
-      "accn": "0001213900-22-011342",
-      "filed": "2022-03-09",
+      "accn": "0001840856-23-000019",
+      "filed": "2023-03-28",
       "is_own_data": true,
-      "fy_tag": 2021
+      "source": "layer3_val"
     },
     "stockholders_equity": {
-      "accn": "0001213900-22-011342",
-      "filed": "2022-03-09",
+      "accn": "0001628280-25-011821",
+      "filed": "2025-03-11",
       "is_own_data": true,
-      "fy_tag": 2021
+      "source": "layer3_val"
     },
     "total_liabilities": {
-      "accn": "0001213900-22-011342",
-      "filed": "2022-03-09",
+      "accn": "0001840856-23-000019",
+      "filed": "2023-03-28",
       "is_own_data": true,
-      "fy_tag": 2021
+      "source": "layer3_val"
     },
     "cash_and_equivalents": {
       "accn": "0001840856-24-000013",
@@ -60,16 +60,16 @@
       "source": "layer3_val"
     },
     "current_assets": {
-      "accn": "0001213900-22-011342",
-      "filed": "2022-03-09",
+      "accn": "0001840856-23-000019",
+      "filed": "2023-03-28",
       "is_own_data": true,
-      "fy_tag": 2021
+      "source": "layer3_val"
     },
     "current_liabilities": {
-      "accn": "0001213900-22-011342",
-      "filed": "2022-03-09",
+      "accn": "0001840856-23-000019",
+      "filed": "2023-03-28",
       "is_own_data": true,
-      "fy_tag": 2021
+      "source": "layer3_val"
     },
     "restricted_cash": {
       "accn": "0001840856-23-000019",
@@ -99,10 +99,10 @@
       "fy_tag": 2022
     },
     "net_income": {
-      "accn": "0001213900-22-011342",
-      "filed": "2022-03-09",
+      "accn": "0001840856-24-000013",
+      "filed": "2024-03-01",
       "is_own_data": true,
-      "fy_tag": 2021
+      "source": "layer3_val"
     },
     "eps_diluted": {
       "accn": "0001840856-23-000019",
@@ -129,18 +129,18 @@
       "fy_tag": 2022
     },
     "operating_income": {
-      "accn": "0001213900-22-011342",
-      "filed": "2022-03-09",
+      "accn": "0001840856-24-000013",
+      "filed": "2024-03-01",
       "is_own_data": true,
-      "fy_tag": 2021
+      "source": "layer3_val"
     }
   },
   "cf_provenance": {
     "operating_cash_flow": {
-      "accn": "0001213900-22-011342",
-      "filed": "2022-03-09",
+      "accn": "0001840856-24-000013",
+      "filed": "2024-03-01",
       "is_own_data": true,
-      "fy_tag": 2021
+      "source": "layer3_val"
     },
     "capital_expenditure": {
       "accn": "0001840856-24-000013",
@@ -177,11 +177,14 @@
   },
   "replace_marks": {
     "cash_and_equivalents": "annual_layer3_definition",
-    "capital_expenditure": "annual_layer3_definition"
-  },
-  "known_error_marks": {
-    "operating_cash_flow": "known_error:PARSER-LAYER3-SPAC-YEAR-1",
-    "net_income": "known_error:PARSER-LAYER3-SPAC-YEAR-1",
-    "operating_income": "known_error:PARSER-LAYER3-SPAC-YEAR-1"
+    "capital_expenditure": "annual_layer3_definition",
+    "current_assets": "annual_layer3_revision",
+    "current_liabilities": "annual_layer3_revision",
+    "stockholders_equity": "annual_layer3_revision",
+    "total_assets": "annual_layer3_revision",
+    "total_liabilities": "annual_layer3_revision",
+    "operating_cash_flow": "annual_layer3_revision",
+    "net_income": "annual_layer3_revision",
+    "operating_income": "annual_layer3_revision"
   }
 }

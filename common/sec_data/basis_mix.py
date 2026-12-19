@@ -178,6 +178,27 @@ def latest_annual_accn(store: Optional[dict]) -> Optional[str]:
     return best[1] if best else None
 
 
+SHELL_YEAR_RATIO = 0.1
+
+
+def shell_year_ends(store: Optional[dict]) -> set:
+    """器の会社（SPAC・殻）の申告から合併後の会社の申告に替わった年次の期末日（[[PARSER-LAYER3-SINGLE-SOURCE-1]] 段6）。
+    年次の純利益で、最初の申告の値 first_val の絶対値が最新の申告の値 val の絶対値の 1/10 未満の期末。
+    2026-12-19 の測定で101銘柄の当たりは ASTS 2020・SOUN 2021・VRT 2018・VRT 2019 の4年だけ（次に近いのは 4.5倍）。
+    この年は最新の 10-K でなく、合併後の会社の値を持つ申告（Layer3 の val）を採る"""
+    if not store:
+        return set()
+    from .annual_layer3 import annual_entries
+    out = set()
+    for e in annual_entries(store, "net_income"):
+        fv, v = e.get("first_val"), e.get("val")
+        if fv is None or v is None or v == fv or not v:
+            continue
+        if abs(fv) < SHELL_YEAR_RATIO * abs(v):
+            out.add(e["end"])
+    return out
+
+
 def from_store(store: Optional[dict]) -> Optional[dict]:
     """Layer3（layer3_builder.build_ticker_store() の戻り値）から判定する。判定の正。"""
     if not store:

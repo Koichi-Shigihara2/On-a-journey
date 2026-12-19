@@ -3,12 +3,12 @@
   "period": "2019",
   "form": "10-K",
   "bs": {
-    "total_assets": 709053424,
-    "stockholders_equity": 5000007,
-    "total_liabilities": 30752104,
+    "total_assets": 4657400000,
+    "stockholders_equity": -704800000,
+    "total_liabilities": 5362200000,
     "cash_and_equivalents": 223500000,
-    "current_assets": 709053424,
-    "current_liabilities": 30752104,
+    "current_assets": 2017400000,
+    "current_liabilities": 1519700000,
     "restricted_cash": 10200000,
     "goodwill": 605800000,
     "intangible_assets_excl_goodwill": 1441600000,
@@ -18,7 +18,7 @@
     "revenue": 0,
     "gross_profit": -2978200000,
     "cost_of_revenue": 2978200000,
-    "net_income": 4389796,
+    "net_income": -140800000,
     "eps_diluted": -1.19,
     "eps_basic": -1.19,
     "research_and_development": 229400000,
@@ -27,11 +27,11 @@
     "operating_income": 206100000
   },
   "cf": {
-    "operating_cash_flow": 9723262,
+    "operating_cash_flow": 57500000,
     "capital_expenditure": 70300000,
     "depreciation_and_amortization": 202900000,
     "stock_based_compensation": 0,
-    "free_cash_flow": -60576738
+    "free_cash_flow": -12800000
   },
   "shares": {
     "shares_diluted": 118261955,
@@ -47,22 +47,22 @@
   },
   "bs_provenance": {
     "total_assets": {
-      "accn": "0001104659-20-032055",
-      "filed": "2020-03-12",
+      "accn": "0001628280-21-008318",
+      "filed": "2021-04-30",
       "is_own_data": true,
-      "fy_tag": 2019
+      "source": "layer3_val"
     },
     "stockholders_equity": {
-      "accn": "0001104659-20-032055",
-      "filed": "2020-03-12",
+      "accn": "0001628280-23-005248",
+      "filed": "2023-02-27",
       "is_own_data": true,
-      "fy_tag": 2019
+      "source": "layer3_val"
     },
     "total_liabilities": {
-      "accn": "0001104659-20-032055",
-      "filed": "2020-03-12",
+      "accn": "0001628280-21-008318",
+      "filed": "2021-04-30",
       "is_own_data": true,
-      "fy_tag": 2019
+      "source": "layer3_val"
     },
     "cash_and_equivalents": {
       "accn": "0001628280-22-004533",
@@ -71,16 +71,16 @@
       "source": "layer3_val"
     },
     "current_assets": {
-      "accn": "0001104659-20-032055",
-      "filed": "2020-03-12",
+      "accn": "0001628280-21-008318",
+      "filed": "2021-04-30",
       "is_own_data": true,
-      "fy_tag": 2019
+      "source": "layer3_val"
     },
     "current_liabilities": {
-      "accn": "0001104659-20-032055",
-      "filed": "2020-03-12",
+      "accn": "0001628280-21-008318",
+      "filed": "2021-04-30",
       "is_own_data": true,
-      "fy_tag": 2019
+      "source": "layer3_val"
     },
     "restricted_cash": {
       "accn": "0001628280-22-004533",
@@ -128,10 +128,10 @@
       "fy_tag": 2021
     },
     "net_income": {
-      "accn": "0001104659-20-032055",
-      "filed": "2020-03-12",
+      "accn": "0001628280-22-004533",
+      "filed": "2022-03-01",
       "is_own_data": true,
-      "fy_tag": 2019
+      "source": "layer3_val"
     },
     "eps_diluted": {
       "accn": "0001628280-22-004533",
@@ -172,10 +172,10 @@
   },
   "cf_provenance": {
     "operating_cash_flow": {
-      "accn": "0001104659-20-032055",
-      "filed": "2020-03-12",
+      "accn": "0001628280-22-004533",
+      "filed": "2022-03-01",
       "is_own_data": true,
-      "fy_tag": 2019
+      "source": "layer3_val"
     },
     "capital_expenditure": {
       "accn": "0001628280-22-004533",
@@ -220,10 +220,13 @@
   },
   "replace_marks": {
     "cash_and_equivalents": "annual_layer3_definition",
-    "capital_expenditure": "annual_layer3_definition"
-  },
-  "known_error_marks": {
-    "operating_cash_flow": "known_error:PARSER-LAYER3-SPAC-YEAR-1",
-    "net_income": "known_error:PARSER-LAYER3-SPAC-YEAR-1"
+    "capital_expenditure": "annual_layer3_definition",
+    "current_assets": "annual_layer3_revision",
+    "current_liabilities": "annual_layer3_revision",
+    "stockholders_equity": "annual_layer3_revision",
+    "total_assets": "annual_layer3_revision",
+    "total_liabilities": "annual_layer3_revision",
+    "operating_cash_flow": "annual_layer3_revision",
+    "net_income": "annual_layer3_revision"
   }
 }

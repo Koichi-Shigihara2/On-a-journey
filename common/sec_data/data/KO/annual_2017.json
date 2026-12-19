@@ -5,7 +5,7 @@
   "bs": {
     "total_assets": 87896000000,
     "stockholders_equity": 17072000000,
-    "total_liabilities": 70824000000,
+    "total_liabilities": 68919000000,
     "cash_and_equivalents": 6006000000,
     "short_term_investments": 9352000000,
     "long_term_debt": 31182000000,
@@ -59,12 +59,10 @@
       "fy_tag": 2017
     },
     "total_liabilities": {
-      "accn": null,
-      "filed": "",
-      "is_own_data": false,
-      "fy_tag": 2017,
-      "derived": true,
-      "source_is_own_data": true
+      "accn": "0000021344-19-000014",
+      "filed": "2019-02-21",
+      "is_own_data": true,
+      "source": "layer3_val"
     },
     "cash_and_equivalents": {
       "accn": "0000021344-18-000008",
@@ -134,14 +132,6 @@
       "is_own_data": true,
       "fy_tag": 2017
     },
-    "cost_of_revenue": {
-      "accn": "0000021344-18-000008",
-      "filed": "2018-02-23",
-      "is_own_data": true,
-      "fy_tag": 2018,
-      "accn_aligned": true,
-      "accn_aligned_anchor": "gross_profit"
-    },
     "net_income": {
       "accn": "0000021344-18-000008",
       "filed": "2018-02-23",
@@ -177,6 +167,14 @@
       "filed": "2018-02-23",
       "is_own_data": true,
       "fy_tag": 2017
+    },
+    "cost_of_revenue": {
+      "accn": "0000021344-18-000008",
+      "filed": "2018-02-23",
+      "is_own_data": true,
+      "fy_tag": 2018,
+      "accn_aligned": true,
+      "accn_aligned_anchor": "gross_profit"
     }
   },
   "cf_provenance": {
@@ -224,5 +222,8 @@
       "is_own_data": true,
       "fy_tag": 2017
     }
+  },
+  "replace_marks": {
+    "total_liabilities": "annual_layer3_definition"
   }
 }

@@ -394,6 +394,25 @@ def upside_is_rich(upside):
     band = upside_band(upside)
     return bool(band and band["key"] == "rich")
 
+
+def moat_gross_margin(gp_entries: list, rev_entries: list):
+    """Moat Score の粗利率: 売上の重みの1つの読み方（粗利の合計÷売上の合計）。段6（2026-12-19）で単純平均を消した。
+    直近3年度（年次の売上の最新3期）の粗利の合計÷売上の合計。年次の粗利が直近年と期末で合わない銘柄（GrossProfitタグが途中で止まった・年次が無い）は、
+    直近12四半期の粗利の合計÷売上の合計で代える（同じ売上の重み。年次の3年と四半期の12期は同じ約3年）。売上が小さい年の粗利率の歪み（JOBY 2023）を避ける。
+    出せなければ None"""
+    gp_by_end = {x["end"]: x["val"] for x in gp_entries if x.get("is_annual") and x.get("val") is not None}
+    rev_annual = [x for x in rev_entries if x.get("is_annual")]
+    # end日付でマッチング（位置zipは年ズレを起こす。XBRL-TAG-KLAC-1で発見）
+    pairs = [(gp_by_end[r["end"]], r["val"]) for r in rev_annual[-3:] if r.get("val") and r["val"] > 0 and r["end"] in gp_by_end]
+    if pairs:
+        return sum(g for g, _ in pairs) / sum(v for _, v in pairs)
+    gp_q = sorted((x for x in gp_entries if not x.get("is_annual") and x.get("val") is not None), key=lambda x: x["end"])[-12:]
+    rev_q = {x["end"]: x["val"] for x in rev_entries if not x.get("is_annual") and x.get("val") is not None}
+    rev_sum = sum(rev_q[x["end"]] for x in gp_q if x["end"] in rev_q)
+    if gp_q and rev_sum > 0:
+        return sum(x["val"] for x in gp_q if x["end"] in rev_q) / rev_sum
+    return None
+
 class TanukiValuationPipeline:
     """TANUKI VALUATION パイプライン"""
 
@@ -3719,39 +3738,10 @@ class TanukiValuationPipeline:
         _layer3_store_moat = self._get_layer3_store(ticker)
         if _layer3_store_moat is not None:
             try:
-                gp_annual  = [x for x in get_field_entries(_layer3_store_moat, "gross_profit") if x.get("is_annual")]
-                rev_annual = [x for x in get_field_entries(_layer3_store_moat, "revenue")      if x.get("is_annual")]
-                # end日付でマッチング（位置zipは年ズレを起こす。XBRL-TAG-KLAC-1で発見）
-                gp_by_end = {x["end"]: x["val"] for x in gp_annual}
-                pairs = [
-                    gp_by_end[rev["end"]] / rev["val"]
-                    for rev in rev_annual[-3:]
-                    if rev.get("val") and rev["val"] > 0 and rev["end"] in gp_by_end
-                ]
-                if pairs:
-                    result["moat_gross_margin_3yr"] = sum(pairs) / len(pairs)
-                else:
-                    # 年次GrossProfitタグが存在しない、または直近年とマッチしない
-                    # （staleで古い年度のみ残っている）銘柄向けフォールバック
-                    # （XBRL-TAG-KLAC-1: KLACはFY2022 10-K以降GrossProfitタグ自体を
-                    #  廃止しており、四半期はRevenue-COGS逆算で補完済みだが年次は
-                    #  未補完のまま。ASTS向け追加修正: gp_annualが存在していても
-                    #  直近年とend日が一致せずpairsが0件になるケース（GrossProfit
-                    #  タグの報告が途中で停止した銘柄）も同様にフォールバックする。
-                    #  直近12四半期（≒3年）を合算した粗利率で代替する）
-                    gp_q  = sorted(
-                        (x for x in get_field_entries(_layer3_store_moat, "gross_profit") if not x.get("is_annual")),
-                        key=lambda x: x["end"],
-                    )[-12:]
-                    rev_by_end_q = {
-                        x["end"]: x["val"]
-                        for x in get_field_entries(_layer3_store_moat, "revenue")
-                        if not x.get("is_annual")
-                    }
-                    gp_sum = sum(x["val"] for x in gp_q if x["end"] in rev_by_end_q)
-                    rev_sum = sum(rev_by_end_q[x["end"]] for x in gp_q if x["end"] in rev_by_end_q)
-                    if gp_q and rev_sum > 0:
-                        result["moat_gross_margin_3yr"] = gp_sum / rev_sum
+                _gm = moat_gross_margin(get_field_entries(_layer3_store_moat, "gross_profit"),
+                                        get_field_entries(_layer3_store_moat, "revenue"))
+                if _gm is not None:
+                    result["moat_gross_margin_3yr"] = _gm
             except Exception:
                 pass
 

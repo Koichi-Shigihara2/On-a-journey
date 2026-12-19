@@ -13,7 +13,7 @@ SOFI・RKLB の2020年の純資産〈合併前の SPAC の値〉）。
   - Layer3 の val が 0 で parser が 0 でないセル（0 で埋めない。bs_lines の「行なし」の0）
   - 非負の項目が正→負になる置き換え
   - 定義の違いの置き換えでの EPS・株数（改訂のセルだけ置き換え、quarterly_bs._split_mark の印を付ける。段2b と同じ規則）・RPO（Layer3 は四半期だけ）
-  - 改訂の置き換えは PL・株数（段4）・CF（段5。営業CF・SBC・買戻し）だけ（REVISION_SECTIONS）。キャペックス・D&A は触らない（REVISION_EXCLUDED）。BS は段6
+  - 改訂の置き換えは PL・株数（段4）・CF（段5。営業CF・SBC・買戻し）だけ（REVISION_SECTIONS）。キャペックス・D&A は触らない（REVISION_EXCLUDED）。BS は段6（SPAC の年は最新の 10-K でなく合併後の申告の値）
 置き換えたセルは record["replace_marks"][項目] = ANNUAL_MARK と {区分}_provenance[項目] の source に残す。
 キャペックス・営業CFを置き換えたら FCF は fcf.py の式で作り直す。
 
@@ -43,7 +43,7 @@ from common.sec_data.val_guard import get_suspect  # noqa: E402
 DATA_DIR = os.path.join(REPO, "common", "sec_data", "data")
 ANNUAL_MARK = "annual_layer3_definition"
 REVISION_MARK = "annual_layer3_revision"      # 段4: 最新の 10-K の申告の年の改訂のセル
-REVISION_SECTIONS = {"pl", "shares", "cf"}    # 段4: PL・株数、段5: CF
+REVISION_SECTIONS = {"pl", "shares", "cf", "bs"}    # 段4: PL・株数、段5: CF、段6: BS
 # 改訂の置き換えをしない項目: キャペックス・D&A は段3の定義の違いと DA の規則（cf_lines・LAYER3-DA-PARTIAL-CONCEPT-MRVL-1）で済んでいる
 REVISION_EXCLUDED = {("cf", "capital_expenditure"), ("cf", "depreciation_and_amortization")}
 ROUND_REL = 1e-3          # 相対差がこれ未満は丸め（置き換えない）
@@ -103,9 +103,12 @@ def replace_record(record: Dict[str, Any], store: Dict[str, Any], frozen: Option
     end = resolve_annual_end(record, store)
     if not end:
         return []
-    frozen = frozen or set()
+    frozen = set(frozen or set())
     changed: List[Tuple[str, Any, Any]] = []
     ticker = ticker or record.get("ticker")
+    from common.sec_data.basis_mix import shell_year_ends
+    shell = end in shell_year_ends(store)                               # 器の会社の年（段6）。最新の 10-K でなく合併後の申告の値を採る
+    frozen |= _apply_fact_overrides(record, ticker, end, changed)
     splits = None
     saved_prov: Dict[str, Any] = {}          # 置き換える前の出所（粗利の整合で取り消すとき、parser の出所を戻す）
     for (sec, f), lf in PARSER_TO_LAYER3.items():
@@ -133,7 +136,7 @@ def replace_record(record: Dict[str, Any], store: Dict[str, Any], frozen: Option
         revision = fv is not None and _near(fv, pv)                     # 改訂（parser は最初の申告の値＝原本と同じ）
         mark = ANNUAL_MARK
         if revision:
-            if basis_accn is None or sec not in REVISION_SECTIONS or (sec, f) in REVISION_EXCLUDED or e.get("accn") != basis_accn:
+            if basis_accn is None or sec not in REVISION_SECTIONS or (sec, f) in REVISION_EXCLUDED or (e.get("accn") != basis_accn and not shell):
                 continue                                                # 最新の 10-K の申告の年だけ（案B）。それ以外は原本のまま
             mark = REVISION_MARK
         elif is_split or (sec, f) not in REPLACED_FIELDS:
@@ -165,8 +168,32 @@ def replace_record(record: Dict[str, Any], store: Dict[str, Any], frozen: Option
     return changed
 
 
+def _apply_fact_overrides(record: Dict[str, Any], ticker: Optional[str], end: str, changed: List[Tuple[str, Any, Any]]) -> Set[str]:
+    """引用つきの事実の上書き（fact_overrides.json、parser が読む台帳）を年次ファイルのセルに当てる。当てた項目名（parser の項目名）を返す。
+    Layer3 の val が原本の本文と違う年（companyfacts の注記の丸めた事実など。MPWR の買戻し）を、原本の値に戻す。置き換えの規則はそのセルに当てない"""
+    if not ticker:
+        return set()
+    from common.sec_data.parser import _load_fact_overrides
+    ov_year = (_load_fact_overrides().get(ticker) or {}).get(str(record.get("period") or end[:4])) or {}
+    done: Set[str] = set()
+    for (sec, f) in PARSER_TO_LAYER3:
+        ov = (ov_year.get("fields") or {}).get(f)
+        if not ov or (record.get(sec) or {}).get(f) is None:
+            continue
+        done.add(f)
+        if record[sec][f] == ov["value"]:
+            continue
+        changed.append((f"{sec}.{f}", record[sec][f], ov["value"]))
+        record[sec][f] = ov["value"]
+        record.setdefault("replace_marks", {})[f] = "fact_override"
+        record.setdefault(f"{sec}_provenance", {})[f] = {"accn": ov.get("source_accn"), "filed": ov.get("source_filed"),
+                                                         "is_own_data": False, "override_applied": True}
+    return done
+
+
 def _mark_known_errors(record: Dict[str, Any], end: str, ticker: Optional[str]) -> None:
     """年次の台帳（val_guard.KNOWN_ERRORS_ANNUAL）に当たるセルに印 known_error を付ける（値は変えない。置き換えたセルには付けない）"""
+    record.pop("known_error_marks", None)          # 台帳から消えた行（段6で置き換えた SPAC の年）の印を残さない
     if not ticker:
         return
     from common.sec_data.val_guard import KNOWN_ERROR, annual_known_error
@@ -185,26 +212,38 @@ def _gp_ok(rev: Any, cogs: Any, gp: Any) -> bool:
 
 def _keep_gross_profit_identity(record: Dict[str, Any], store: Dict[str, Any], end: str,
                                 changed: List[Tuple[str, Any, Any]], frozen: Set[str]) -> List[Tuple[str, Any, Any]]:
-    """売上・売上原価だけを置き換えて 売上−売上原価＝粗利 が崩れる（rcc WARN-46）ときは、Layer3 の3つがそろって整合していれば
-    粗利も Layer3 の val にし、そうでなければ売上・売上原価の置き換えを取り消す（parser の整合した組のまま）"""
-    moved = {c[0]: c for c in changed if c[0] in ("pl.revenue", "pl.cost_of_revenue")}
+    """売上・売上原価・粗利の3つは、同じ申告からまとめて置き換えるか、まとめて置き換えないか（rcc WARN-46。段6で規則を直した）。
+    3つのどれかが置き換わったとき、Layer3 の3つが同じ申告（accn）で そろっていて 売上−売上原価＝粗利 が整合し、凍結が無ければ、3つとも Layer3 の val にする。
+    そうでなければ置き換えた分を取り消す（parser の整合した組のまま）。以前は売上・売上原価が動いたときだけ見て、売上原価が改訂（最新の10-Kの申告でない）で
+    置き換わらないと「売上・粗利が Layer3、売上原価が parser」の食い違うセルになった（DELL 2017・2018、SMCI 2015・2016）"""
+    names = ("pl.revenue", "pl.cost_of_revenue", "pl.gross_profit")
+    moved = {c[0]: c for c in changed if c[0] in names}
     if not moved:
         return changed
     pl = record.get("pl") or {}
     if _gp_ok(pl.get("revenue"), pl.get("cost_of_revenue"), pl.get("gross_profit")):
-        return changed
+        return changed                                                  # 置き換えたあとも整合している（売上だけの改訂など）
 
     def l3(f: str) -> Any:
         c = [e for e in annual_entries(store, f) if e["end"] == end]
-        return c[-1]["val"] if c else None
-    if _gp_ok(l3("revenue"), l3("cost_of_revenue"), l3("gross_profit")) and l3("gross_profit") is not None \
-            and "gross_profit" not in (record.get("replace_marks") or {}) and "gross_profit" not in frozen:
-        old = pl.get("gross_profit")
-        pl["gross_profit"] = l3("gross_profit")
-        record["replace_marks"]["gross_profit"] = ANNUAL_MARK
-        record.setdefault("pl_provenance", {})["gross_profit"] = {"source": "layer3_val", "is_own_data": True}
-        return changed + [("pl.gross_profit", old, pl["gross_profit"])]
-    moved = {c[0]: c for c in changed if c[0] in ("pl.revenue", "pl.cost_of_revenue", "pl.gross_profit")}
+        return c[-1] if c else None
+    e3 = {f: l3(f) for f in ("revenue", "cost_of_revenue", "gross_profit")}
+    ok = all(e is not None for e in e3.values()) and not ({"revenue", "cost_of_revenue", "gross_profit"} & frozen) \
+        and len({e.get("accn") for e in e3.values()}) == 1 \
+        and _gp_ok(e3["revenue"]["val"], e3["cost_of_revenue"]["val"], e3["gross_profit"]["val"])
+    if ok:
+        out = list(changed)
+        for f, e in e3.items():
+            if pl.get(f) == e["val"]:
+                continue
+            old = pl.get(f)
+            if old is None:
+                continue
+            pl[f] = e["val"]
+            record.setdefault("replace_marks", {}).setdefault(f, ANNUAL_MARK)
+            record.setdefault("pl_provenance", {})[f] = {"accn": e.get("accn"), "filed": e.get("filed"), "is_own_data": True, "source": "layer3_val"}
+            out.append((f"pl.{f}", old, e["val"]))
+        return out
     for name, (_, before, _a) in moved.items():
         f = name.split(".")[1]
         pl[f] = before

@@ -5,7 +5,7 @@
   "bs": {
     "total_assets": 90344000000,
     "stockholders_equity": 46878000000,
-    "total_liabilities": 43466000000,
+    "total_liabilities": 42819000000,
     "cash_and_equivalents": 17769000000,
     "short_term_investments": 21050000000,
     "long_term_debt": 22667000000,
@@ -28,7 +28,7 @@
   },
   "cf": {
     "capital_expenditure": 580000000,
-    "depreciation_and_amortization": 608000000,
+    "depreciation_and_amortization": 2908000000,
     "stock_based_compensation": 805000000,
     "buyback": 9813000000
   },
@@ -59,12 +59,10 @@
       "fy_tag": 2014
     },
     "total_liabilities": {
-      "accn": null,
-      "filed": "",
-      "is_own_data": false,
-      "fy_tag": 2014,
-      "derived": true,
-      "source_is_own_data": true
+      "accn": "0001193125-15-235239",
+      "filed": "2015-06-25",
+      "is_own_data": true,
+      "source": "layer3_val"
     },
     "cash_and_equivalents": {
       "accn": "0001193125-14-251351",
@@ -179,10 +177,10 @@
       "fy_tag": 2014
     },
     "depreciation_and_amortization": {
-      "accn": "0001193125-14-251351",
-      "filed": "2014-06-26",
+      "accn": "0001193125-16-628942",
+      "filed": "2016-06-22",
       "is_own_data": true,
-      "fy_tag": 2014
+      "source": "layer3_val"
     },
     "stock_based_compensation": {
       "accn": "0001193125-14-251351",
@@ -218,5 +216,9 @@
       "is_own_data": true,
       "fy_tag": 2014
     }
+  },
+  "replace_marks": {
+    "total_liabilities": "annual_layer3_definition",
+    "depreciation_and_amortization": "annual_layer3_definition"
   }
 }

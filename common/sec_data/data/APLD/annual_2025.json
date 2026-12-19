@@ -6,18 +6,18 @@
     "total_assets": 1870090000,
     "stockholders_equity": 497688000,
     "total_liabilities": 1236365000,
-    "cash_and_equivalents": 41552000,
+    "cash_and_equivalents": 43950000,
     "short_term_debt": 10331000,
-    "current_assets": 430593000,
-    "current_liabilities": 558144000,
+    "current_assets": 132800000,
+    "current_liabilities": 499725000,
     "restricted_cash": 38300000,
     "goodwill": 0,
     "minority_interest": 0
   },
   "pl": {
-    "revenue": 144193000,
-    "gross_profit": 42742000,
-    "cost_of_revenue": 101451000,
+    "revenue": 228569000,
+    "gross_profit": 11810000,
+    "cost_of_revenue": 216759000,
     "net_income": -233680000,
     "eps_diluted": -1.16,
     "eps_basic": -1.16,
@@ -63,10 +63,10 @@
       "fy_tag": 2025
     },
     "cash_and_equivalents": {
-      "accn": "0001144879-25-000021",
-      "filed": "2025-07-30",
+      "accn": "0001144879-26-000048",
+      "filed": "2026-07-29",
       "is_own_data": true,
-      "fy_tag": 2025
+      "source": "layer3_val"
     },
     "short_term_debt": {
       "accn": "0001144879-25-000021",
@@ -75,16 +75,16 @@
       "fy_tag": 2025
     },
     "current_assets": {
-      "accn": "0001144879-25-000021",
-      "filed": "2025-07-30",
+      "accn": "0001144879-26-000048",
+      "filed": "2026-07-29",
       "is_own_data": true,
-      "fy_tag": 2025
+      "source": "layer3_val"
     },
     "current_liabilities": {
-      "accn": "0001144879-25-000021",
-      "filed": "2025-07-30",
+      "accn": "0001144879-26-000048",
+      "filed": "2026-07-29",
       "is_own_data": true,
-      "fy_tag": 2025
+      "source": "layer3_val"
     },
     "restricted_cash": {
       "accn": "0001144879-25-000021",
@@ -107,11 +107,10 @@
   },
   "pl_provenance": {
     "gross_profit": {
-      "accn": null,
-      "filed": "",
-      "is_own_data": false,
-      "fy_tag": 2025,
-      "derived": true
+      "accn": "0001144879-26-000048",
+      "filed": "2026-07-29",
+      "is_own_data": true,
+      "source": "layer3_val"
     },
     "net_income": {
       "accn": "0001144879-25-000021",
@@ -138,6 +137,18 @@
       "source": "layer3_val"
     },
     "operating_income": {
+      "accn": "0001144879-26-000048",
+      "filed": "2026-07-29",
+      "is_own_data": true,
+      "source": "layer3_val"
+    },
+    "cost_of_revenue": {
+      "accn": "0001144879-26-000048",
+      "filed": "2026-07-29",
+      "is_own_data": true,
+      "source": "layer3_val"
+    },
+    "revenue": {
       "accn": "0001144879-26-000048",
       "filed": "2026-07-29",
       "is_own_data": true,
@@ -208,6 +219,12 @@
   },
   "replace_marks": {
     "operating_income": "annual_layer3_revision",
-    "selling_general_and_administrative": "annual_layer3_revision"
+    "selling_general_and_administrative": "annual_layer3_revision",
+    "cash_and_equivalents": "annual_layer3_revision",
+    "current_assets": "annual_layer3_revision+val_suspect:neighbor_outlier",
+    "current_liabilities": "annual_layer3_revision",
+    "cost_of_revenue": "annual_layer3_revision",
+    "gross_profit": "annual_layer3_definition",
+    "revenue": "annual_layer3_definition"
   }
 }

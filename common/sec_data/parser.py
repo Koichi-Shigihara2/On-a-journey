@@ -4099,8 +4099,14 @@ class SECParser:
         ticker_dir = os.path.join(self.data_dir, ticker)
         os.makedirs(ticker_dir, exist_ok=True)
 
-        # 年次データ
+        # 年次データ。Layer3 の年次の保持期間（retention.ANNUAL_YEARS）より古い年は書かない
+        # （[[PARSER-LAYER3-SINGLE-SOURCE-1]] 段6。読み手が要る年数を超え、Layer3 に値が無い年を parser だけが持たない）
+        from common.sec_data.retention import ANNUAL_YEARS
+        _years = [int(y) for y in parsed.get("annual", {})]
+        _oldest = (max(_years) - ANNUAL_YEARS + 1) if _years else None
         for year, data in parsed.get("annual", {}).items():
+            if _oldest is not None and int(year) < _oldest:
+                continue
             path = os.path.join(ticker_dir, f"annual_{year}.json")
             with open(path, "w", encoding="utf-8") as f:
                 json.dump({

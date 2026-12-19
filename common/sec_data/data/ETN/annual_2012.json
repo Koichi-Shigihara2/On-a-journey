@@ -5,10 +5,10 @@
   "bs": {
     "total_assets": 35848000000,
     "stockholders_equity": 15086000000,
-    "total_liabilities": 20762000000,
+    "total_liabilities": 20632000000,
     "cash_and_equivalents": 577000000,
     "short_term_investments": 527000000,
-    "long_term_debt": 10076000000,
+    "long_term_debt": 9765000000,
     "short_term_debt": 757000000,
     "current_assets": 7844000000,
     "current_liabilities": 5431000000,
@@ -59,12 +59,10 @@
       "fy_tag": 2012
     },
     "total_liabilities": {
-      "accn": null,
-      "filed": "",
-      "is_own_data": false,
-      "fy_tag": 2012,
-      "derived": true,
-      "source_is_own_data": true
+      "accn": "0001551182-15-000007",
+      "filed": "2015-02-26",
+      "is_own_data": true,
+      "source": "layer3_val"
     },
     "cash_and_equivalents": {
       "accn": "0001551182-13-000005",
@@ -79,10 +77,10 @@
       "fy_tag": 2012
     },
     "long_term_debt": {
-      "accn": "0001551182-13-000005",
-      "filed": "2013-02-28",
+      "accn": "0001551182-14-000011",
+      "filed": "2014-02-26",
       "is_own_data": true,
-      "fy_tag": 2012
+      "source": "layer3_val"
     },
     "short_term_debt": {
       "accn": "0001551182-13-000005",
@@ -231,5 +229,9 @@
     "gap_amount": 2894000000,
     "gap_ratio": 1.0,
     "note": "S&M未取得かつSGA総額$2894M（売上比18%）。企業がSGA内訳を非開示の可能性。投資強度が過小になる場合があります"
+  },
+  "replace_marks": {
+    "long_term_debt": "annual_layer3_definition",
+    "total_liabilities": "annual_layer3_definition"
   }
 }

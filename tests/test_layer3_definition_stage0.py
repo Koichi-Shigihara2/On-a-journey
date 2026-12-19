@@ -86,7 +86,7 @@ def test_partial_sum_used_when_no_total_tag():
 def test_retention_is_derived_from_reader_needs():
     from common.sec_data import quarterly as q
     assert q._QUARTERLY_YEARS == retention.QUARTERLY_YEARS == 7              # TTM 6点: (6-1)+1+0.75 → 7
-    assert q._ANNUAL_YEARS == retention.ANNUAL_YEARS == retention.ROE_AVG_YEARS + 1 == 11
+    assert q._ANNUAL_YEARS == retention.ANNUAL_YEARS == retention.ZERO_LOOKUP_YEARS + 1 == 14 and retention.ANNUAL_YEARS > retention.ROE_AVG_YEARS
     from common.sec_data.reader import SECReader
     import inspect
     assert inspect.signature(SECReader.get_roe_avg_detail).parameters["years"].default == retention.ROE_AVG_YEARS

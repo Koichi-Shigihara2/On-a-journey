@@ -17,7 +17,7 @@
   "cf": {
     "operating_cash_flow": 54900000,
     "capital_expenditure": 31900000,
-    "depreciation_and_amortization": 33600000,
+    "depreciation_and_amortization": 46000000,
     "stock_based_compensation": 16300000,
     "free_cash_flow": 23000000
   },
@@ -94,8 +94,8 @@
     "depreciation_and_amortization": {
       "accn": "0001628280-15-007381",
       "filed": "2015-09-29",
-      "is_own_data": false,
-      "fy_tag": 2015
+      "is_own_data": true,
+      "source": "layer3_val"
     },
     "stock_based_compensation": {
       "accn": "0001628280-15-007381",
@@ -111,5 +111,8 @@
     "gap_amount": 102600000,
     "gap_ratio": 1.0,
     "note": "S&M未取得かつSGA総額$103M（売上比13%）。企業がSGA内訳を非開示の可能性。投資強度が過小になる場合があります"
+  },
+  "replace_marks": {
+    "depreciation_and_amortization": "annual_layer3_definition"
   }
 }

@@ -3,22 +3,22 @@
   "period": "2014",
   "form": "10-K",
   "bs": {
-    "total_assets": 929431000,
-    "stockholders_equity": 551358000,
-    "total_liabilities": 378073000,
-    "cash_and_equivalents": 230328000,
+    "total_assets": 948940000,
+    "stockholders_equity": 535843000,
+    "total_liabilities": 413097000,
+    "cash_and_equivalents": 243194000,
     "short_term_investments": 23271000,
-    "long_term_debt": 234746000,
+    "long_term_debt": 273293000,
     "short_term_debt": 18547000,
-    "current_assets": 396688000,
-    "current_liabilities": 108041000,
-    "goodwill": 280319000,
-    "intangible_assets_excl_goodwill": 101600000
+    "current_assets": 393596000,
+    "current_liabilities": 110890000,
+    "goodwill": 276898000,
+    "intangible_assets_excl_goodwill": 140944000
   },
   "pl": {
     "revenue": 594977000,
     "gross_profit": 335211000,
-    "net_income": 27947000,
+    "net_income": -164466000,
     "eps_diluted": -2.44,
     "eps_basic": -2.44,
     "research_and_development": 137437000,
@@ -29,7 +29,7 @@
   "cf": {
     "operating_cash_flow": 117981000,
     "capital_expenditure": 37161000,
-    "depreciation_and_amortization": 21800000,
+    "depreciation_and_amortization": 50802000,
     "stock_based_compensation": 24589000,
     "buyback": 30000000,
     "free_cash_flow": 80820000
@@ -50,27 +50,25 @@
       "accn": "0001628280-15-002037",
       "filed": "2015-03-30",
       "is_own_data": true,
-      "fy_tag": 2014
+      "source": "layer3_val"
     },
     "stockholders_equity": {
-      "accn": "0001628280-15-002037",
-      "filed": "2015-03-30",
+      "accn": "0001628280-17-002859",
+      "filed": "2017-03-23",
       "is_own_data": true,
-      "fy_tag": 2014
+      "source": "layer3_val"
     },
     "total_liabilities": {
-      "accn": null,
-      "filed": "",
-      "is_own_data": false,
-      "fy_tag": 2014,
-      "derived": true,
-      "source_is_own_data": true
-    },
-    "cash_and_equivalents": {
       "accn": "0001628280-15-002037",
       "filed": "2015-03-30",
       "is_own_data": true,
-      "fy_tag": 2014
+      "source": "layer3_val"
+    },
+    "cash_and_equivalents": {
+      "accn": "0001628280-17-002859",
+      "filed": "2017-03-23",
+      "is_own_data": true,
+      "source": "layer3_val"
     },
     "short_term_investments": {
       "accn": "0001628280-15-002037",
@@ -82,7 +80,7 @@
       "accn": "0001628280-15-002037",
       "filed": "2015-03-30",
       "is_own_data": true,
-      "fy_tag": 2014
+      "source": "layer3_val"
     },
     "short_term_debt": {
       "accn": "0001628280-15-002037",
@@ -94,25 +92,25 @@
       "accn": "0001628280-15-002037",
       "filed": "2015-03-30",
       "is_own_data": true,
-      "fy_tag": 2014
+      "source": "layer3_val"
     },
     "current_liabilities": {
       "accn": "0001628280-15-002037",
       "filed": "2015-03-30",
       "is_own_data": true,
-      "fy_tag": 2014
+      "source": "layer3_val"
     },
     "goodwill": {
       "accn": "0001628280-15-002037",
       "filed": "2015-03-30",
       "is_own_data": true,
-      "fy_tag": 2014
+      "source": "layer3_val"
     },
     "intangible_assets_excl_goodwill": {
       "accn": "0001628280-15-002037",
       "filed": "2015-03-30",
       "is_own_data": true,
-      "fy_tag": 2014
+      "source": "layer3_val"
     }
   },
   "pl_provenance": {
@@ -129,10 +127,10 @@
       "fy_tag": 2014
     },
     "net_income": {
-      "accn": "0001628280-15-002037",
-      "filed": "2015-03-30",
+      "accn": "0001628280-16-013952",
+      "filed": "2016-03-31",
       "is_own_data": true,
-      "fy_tag": 2014
+      "source": "layer3_val"
     },
     "eps_diluted": {
       "accn": "0001628280-15-002037",
@@ -185,10 +183,10 @@
       "fy_tag": 2014
     },
     "depreciation_and_amortization": {
-      "accn": "0001628280-15-002037",
-      "filed": "2015-03-30",
-      "is_own_data": false,
-      "fy_tag": 2014
+      "accn": "0001628280-16-013952",
+      "filed": "2016-03-31",
+      "is_own_data": true,
+      "source": "layer3_val"
     },
     "stock_based_compensation": {
       "accn": "0001628280-15-002037",
@@ -224,5 +222,18 @@
       "is_own_data": true,
       "fy_tag": 2014
     }
+  },
+  "replace_marks": {
+    "cash_and_equivalents": "annual_layer3_definition",
+    "current_assets": "annual_layer3_definition",
+    "current_liabilities": "annual_layer3_definition",
+    "goodwill": "annual_layer3_definition",
+    "intangible_assets_excl_goodwill": "annual_layer3_definition",
+    "long_term_debt": "annual_layer3_definition",
+    "stockholders_equity": "annual_layer3_definition",
+    "total_assets": "annual_layer3_definition",
+    "total_liabilities": "annual_layer3_definition",
+    "depreciation_and_amortization": "annual_layer3_definition",
+    "net_income": "annual_layer3_definition"
   }
 }

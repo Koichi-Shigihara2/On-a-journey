@@ -130,14 +130,13 @@ def test_revision_cell_is_replaced_only_when_val_comes_from_the_latest_10k():
     assert al.replace_record(r2, _store(**s), basis_accn=LATEST) == [] and r2["pl"]["revenue"] == 1000.0
 
 
-def test_revision_applies_only_to_pl_shares_cf_and_keeps_guards():
+def test_revision_keeps_guards_zero_negative_and_frozen():
     s = _base()
-    s["total_assets"] = [_rev_entry("2024-12-31", 4000.0, 5000.0, LATEST, is_annual=False)]  # BS は段6
     s["net_income"] = [_rev_entry("2024-12-31", 0.0, 100.0, LATEST)]                # val が 0 は置き換えない
     s["revenue"] = [_rev_entry("2024-12-31", -5.0, 1000.0, LATEST)]                 # 非負の項目が負になる置き換えはしない
     r = _record()
     assert al.replace_record(r, _store(**s), basis_accn=LATEST) == []
-    assert r["bs"]["total_assets"] == 5000.0 and r["pl"]["net_income"] == 100.0
+    assert r["pl"]["net_income"] == 100.0
     r["pl"]["operating_income"] = 150.0
     s["operating_income"] = [_rev_entry("2024-12-31", 120.0, 150.0, LATEST)]
     assert al.replace_record(r, _store(**s), basis_accn=LATEST, frozen={"operating_income"}) == []   # 凍結
@@ -177,22 +176,70 @@ def test_revision_of_eps_and_shares_uses_the_stage_2b_split_marks(monkeypatch):
     assert al.replace_record(r2, _store(**s), basis_accn=LATEST, ticker="ZZZ") == [] and r2["pl"]["eps_diluted"] == 3.0
 
 
-def test_spac_year_cells_get_the_known_error_mark_and_values_are_unchanged():
+def test_only_the_vrt_2018_operating_income_stays_in_the_annual_known_error_ledger():
     from common.sec_data import val_guard as vg
-    assert set(vg.KNOWN_ERRORS_ANNUAL.values()) == {"PARSER-LAYER3-SPAC-YEAR-1"}
-    s = _base()
-    s["net_income"] = [_rev_entry("2024-12-31", -79_540_000.0, 100.0, OLDER)]       # 合併後の val（古い申告）。first_val は SPAC の値
+    assert vg.KNOWN_ERRORS_ANNUAL == {("VRT", "2018-12-31", "operating_income"): "PARSER-LAYER3-SPAC-YEAR-1"}
+    assert vg.annual_known_error("vrt", "2018-12-31", "operating_income") == vg.SPAC_YEAR_ID and vg.annual_known_error("AAPL", "2021-12-31", "net_income") is None
     r = _record()
-    monkey = {("ZZZ", "2024-12-31", "net_income"): vg.SPAC_YEAR_ID}
-    orig = dict(vg.KNOWN_ERRORS_ANNUAL)
-    vg.KNOWN_ERRORS_ANNUAL.update(monkey)
+    r["period"] = "2018"
+    r["pl"]["operating_income"] = 6_370_187.0
+    al.replace_record(r, _store(**_base()), basis_accn=LATEST, ticker="VRT")           # 2024-12-31 の store なので当たらない（期末が違う）
+    assert "known_error_marks" not in r
+
+
+def test_shell_year_rule_takes_the_post_merger_value_even_from_an_older_filing():
+    from common.sec_data.basis_mix import shell_year_ends
+    s = _base()
+    s["net_income"] = [_rev_entry("2024-12-31", -79_540_000.0, 100.0, OLDER)]            # first_val 100 < 0.1×|val|: 器の会社から合併後に替わった年
+    s["operating_cash_flow"] = [_rev_entry("2024-12-31", -66_000_000.0, 200.0, OLDER)]
+    st = _store(**s)
+    assert shell_year_ends(st) == {"2024-12-31"}
+    r = _record()
+    al.replace_record(r, st, basis_accn=LATEST, ticker="ZZZ")
+    assert r["pl"]["net_income"] == -79_540_000.0 and r["cf"]["operating_cash_flow"] == -66_000_000.0
+    assert r["replace_marks"]["net_income"] == al.REVISION_MARK
+    # 同じ形でも比が 1/10 以上（普通の組み替え）は、最新の 10-K の申告でなければ置き換えない（案B）
+    s["net_income"] = [_rev_entry("2024-12-31", 300.0, 100.0, OLDER)]
+    r2 = _record()
+    assert shell_year_ends(_store(**s)) == set()
+    al.replace_record(r2, _store(**s), basis_accn=LATEST, ticker="ZZZ")
+    assert r2["pl"]["net_income"] == 100.0
+
+
+def test_balance_sheet_revision_follows_the_basis_accn_rule():
+    s = _base()
+    s["total_assets"] = [_rev_entry("2024-12-31", 4000.0, 5000.0, LATEST, is_annual=False)]
+    s["stockholders_equity"] = [_rev_entry("2024-12-31", 700.0, 800.0, OLDER, is_annual=False)]
+    r = _record()
+    ch = al.replace_record(r, _store(**s), basis_accn=LATEST, ticker="ZZZ")
+    assert r["bs"]["total_assets"] == 4000.0 and r["bs"]["stockholders_equity"] == 800.0
+    assert {c[0] for c in ch} == {"bs.total_assets"}
+
+
+def test_fact_override_restores_the_original_value_and_is_not_replaced_again():
+    from common.sec_data import parser as pmod
+    s = _base()
+    s["buyback"] = [_rev_entry("2024-12-31", 3_700_000.0, 3_700_000.0, LATEST)]
+    r = _record()
+    r["cf"]["buyback"] = 3_741_000.0
+    orig = pmod._load_fact_overrides
+    pmod._load_fact_overrides = lambda: {"ZZZ": {"2024": {"reason": "r", "fields": {"buyback": {"value": 3_741_000.0, "source_accn": "a", "source_filed": "2026-02-27"}}}}}
     try:
         al.replace_record(r, _store(**s), basis_accn=LATEST, ticker="ZZZ")
+        assert r["cf"]["buyback"] == 3_741_000.0 and "buyback" not in (r.get("replace_marks") or {})
+        r["cf"]["buyback"] = 3_700_000.0                                                  # 先に Layer3 の値が入っていたら、原本の値に戻す
+        ch = al.replace_record(r, _store(**s), basis_accn=LATEST, ticker="ZZZ")
     finally:
-        vg.KNOWN_ERRORS_ANNUAL.clear()
-        vg.KNOWN_ERRORS_ANNUAL.update(orig)
-    assert r["pl"]["net_income"] == 100.0 and r["known_error_marks"] == {"net_income": "known_error:PARSER-LAYER3-SPAC-YEAR-1"}
-    assert vg.annual_known_error("soun", "2021-12-31", "net_income") == vg.SPAC_YEAR_ID and vg.annual_known_error("AAPL", "2021-12-31", "net_income") is None
+        pmod._load_fact_overrides = orig
+    assert r["cf"]["buyback"] == 3_741_000.0 and r["replace_marks"]["buyback"] == "fact_override" and ("cf.buyback", 3_700_000.0, 3_741_000.0) in ch
+    assert r["cf_provenance"]["buyback"]["accn"] == "a"
+
+
+def test_mpwr_buyback_overrides_are_in_the_ledger_with_citations():
+    from common.sec_data.parser import _load_fact_overrides
+    mp = _load_fact_overrides()["MPWR"]
+    assert mp["2023"]["fields"]["buyback"]["value"] == 3_741_000 and mp["2025"]["fields"]["buyback"]["value"] == 7_686_000
+    assert all(v["fields"]["buyback"]["source_accn"] == "0001437749-26-006113" for v in mp.values())
 
 
 def test_stage5_cf_revision_replaces_ocf_sbc_buyback_but_not_capex_or_da():
@@ -222,3 +269,21 @@ def test_rolled_back_gross_profit_cells_keep_the_parser_provenance():
     assert al.replace_record(r, _store(**s)) == []
     assert r["pl"]["cost_of_revenue"] == 600.0 and r["pl_provenance"]["cost_of_revenue"] == {"accn": "A", "fy_tag": 2018, "accn_aligned": True}
     assert "replace_marks" not in r
+
+
+def test_revenue_cogs_and_gross_profit_move_together_or_not_at_all():
+    """SMCI 2015・DELL 2017 の型: 売上は定義の違いで置き換わり、売上原価は改訂（最新の10-Kの申告でない）で置き換わらない。粗利だけ Layer3 になって WARN-46 が出ていた"""
+    s = _base()
+    s["revenue"] = [_entry("2024-12-31", 950.0, accn=OLDER)]                       # 定義の違い（first_val も parser と違う）
+    s["cost_of_revenue"] = [_rev_entry("2024-12-31", 640.0, 600.0, OLDER)]         # 改訂・最新の申告でない → 単独では置き換えない
+    s["gross_profit"] = [_entry("2024-12-31", 310.0, accn=OLDER)]                  # Layer3 の3つは同じ申告で整合（950−640＝310）
+    r = _record()
+    r["pl"]["cost_of_revenue"] = 600.0
+    al.replace_record(r, _store(**s), basis_accn=LATEST)
+    assert (r["pl"]["revenue"], r["pl"]["cost_of_revenue"], r["pl"]["gross_profit"]) == (950.0, 640.0, 310.0)
+    assert r["pl"]["revenue"] - r["pl"]["cost_of_revenue"] == r["pl"]["gross_profit"]
+    s["gross_profit"] = [_entry("2024-12-31", 310.0, accn=LATEST)]                 # 申告が違う3つ → まとめて置き換えない
+    r2 = _record()
+    r2["pl"]["cost_of_revenue"] = 600.0
+    al.replace_record(r2, _store(**s), basis_accn=LATEST)
+    assert (r2["pl"]["revenue"], r2["pl"]["cost_of_revenue"], r2["pl"]["gross_profit"]) == (1000.0, 600.0, 400.0)

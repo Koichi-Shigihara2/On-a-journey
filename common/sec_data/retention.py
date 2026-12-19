@@ -13,4 +13,8 @@ TTM_POINTS = 6
 FILING_LAG_YEARS = 0.75
 
 QUARTERLY_YEARS = math.ceil((TTM_POINTS - 1) + 1 + FILING_LAG_YEARS)
-ANNUAL_YEARS = max(ROE_AVG_YEARS, QUARTERLY_YEARS) + 1
+# 確認済みの 0 を過去に遡って探す読み手（reader._lookup_last_confirmed_zero_year、年数に上限が無い）が要る年数。
+# 2026-12-19 の測定で101銘柄の最大は13年前（ANET の短期債務・長期債務）。上限を超えたらテスト（tests/test_retention.py）が落ちる
+ZERO_LOOKUP_YEARS = 13
+
+ANNUAL_YEARS = max(ROE_AVG_YEARS, ZERO_LOOKUP_YEARS, QUARTERLY_YEARS) + 1

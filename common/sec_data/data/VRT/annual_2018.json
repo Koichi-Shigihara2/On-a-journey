@@ -4,9 +4,9 @@
   "form": "10-K",
   "bs": {
     "total_assets": 697339051,
-    "stockholders_equity": 5000001,
+    "stockholders_equity": -540300000,
     "total_liabilities": 25427528,
-    "cash_and_equivalents": 835544,
+    "cash_and_equivalents": 215100000,
     "current_assets": 1176968,
     "current_liabilities": 1277528,
     "restricted_cash": 10200000,
@@ -16,7 +16,7 @@
     "revenue": 0,
     "gross_profit": -2865200000,
     "cost_of_revenue": 2865200000,
-    "net_income": 5030748,
+    "net_income": -314000000,
     "eps_diluted": -2.65,
     "eps_basic": -2.65,
     "research_and_development": 198300000,
@@ -25,11 +25,11 @@
     "operating_income": 6370187.0
   },
   "cf": {
-    "operating_cash_flow": -710388,
+    "operating_cash_flow": -221900000,
     "capital_expenditure": 105800000,
     "depreciation_and_amortization": 217000000,
     "stock_based_compensation": 0,
-    "free_cash_flow": -106510388
+    "free_cash_flow": -327700000
   },
   "shares": {
     "shares_diluted": 118261955,
@@ -47,10 +47,10 @@
       "fy_tag": 2018
     },
     "stockholders_equity": {
-      "accn": "0001193125-19-072362",
-      "filed": "2019-03-13",
+      "accn": "0001628280-22-004533",
+      "filed": "2022-03-01",
       "is_own_data": true,
-      "fy_tag": 2018
+      "source": "layer3_val"
     },
     "total_liabilities": {
       "accn": "0001193125-19-072362",
@@ -59,10 +59,10 @@
       "fy_tag": 2018
     },
     "cash_and_equivalents": {
-      "accn": "0001193125-19-072362",
-      "filed": "2019-03-13",
+      "accn": "0001628280-21-008318",
+      "filed": "2021-04-30",
       "is_own_data": true,
-      "fy_tag": 2018
+      "source": "layer3_val"
     },
     "current_assets": {
       "accn": "0001193125-19-072362",
@@ -110,10 +110,10 @@
       "fy_tag": 2020
     },
     "net_income": {
-      "accn": "0001193125-19-072362",
-      "filed": "2019-03-13",
+      "accn": "0001628280-21-008318",
+      "filed": "2021-04-30",
       "is_own_data": true,
-      "fy_tag": 2018
+      "source": "layer3_val"
     },
     "eps_diluted": {
       "accn": "0001628280-21-008318",
@@ -160,10 +160,10 @@
   },
   "cf_provenance": {
     "operating_cash_flow": {
-      "accn": "0001193125-19-072362",
-      "filed": "2019-03-13",
+      "accn": "0001628280-21-008318",
+      "filed": "2021-04-30",
       "is_own_data": true,
-      "fy_tag": 2018
+      "source": "layer3_val"
     },
     "capital_expenditure": {
       "accn": "0001628280-21-008318",
@@ -199,11 +199,13 @@
     }
   },
   "replace_marks": {
-    "capital_expenditure": "annual_layer3_definition"
+    "capital_expenditure": "annual_layer3_definition",
+    "cash_and_equivalents": "annual_layer3_definition",
+    "stockholders_equity": "annual_layer3_revision",
+    "operating_cash_flow": "annual_layer3_revision",
+    "net_income": "annual_layer3_revision"
   },
   "known_error_marks": {
-    "operating_cash_flow": "known_error:PARSER-LAYER3-SPAC-YEAR-1",
-    "net_income": "known_error:PARSER-LAYER3-SPAC-YEAR-1",
     "operating_income": "known_error:PARSER-LAYER3-SPAC-YEAR-1"
   }
 }

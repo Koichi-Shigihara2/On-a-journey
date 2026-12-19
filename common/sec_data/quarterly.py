@@ -809,6 +809,11 @@ def _classify_period(start: str, end: str, fp: str, form: str = "") -> dict:
     }
 
 
+# 年次の置き換え用の Layer3（quarterly_bs._build_store）だけ True。normalized・ttm など保存するものは四半期の保持期間のまま
+# （古い決算期末の借入金などが normalized に残り、get_lt_debt_from_normalized が最新の値として読むのを防ぐ。TER の試算で確認）
+STOCK_ANNUAL_RETENTION = False
+
+
 def _classified_entries(raw_entries: list):
     """生エントリから対象の書類（10-Q・10-K と訂正）の値を取り出し、期間を分類して返す（_process_entries の前段）。"""
     for entry in raw_entries:
@@ -910,7 +915,9 @@ def _process_entries(raw_entries: list, quarterly_years: float | None = None,
             if end >= cutoff_a:
                 annual_by_end[end].append(enriched)
         else:
-            if end >= cutoff_q:
+            # 10-K の期間の無い値（貸借対照表の期末時点の値＝決算期末）は年次の保持期間で切る（[[PARSER-LAYER3-SINGLE-SOURCE-1]] 段6）。
+            # 年次の純資産などは決算期末の値で、四半期の保持期間で切ると約7年前までしか Layer3 に無い。10-Q の値は四半期のまま
+            if end >= (cutoff_a if (STOCK_ANNUAL_RETENTION and not enriched["start"] and str(enriched["form"]).startswith("10-K")) else cutoff_q):
                 quarterly_by_period[(enriched["start"], end)].append(enriched)
 
     result: list = []

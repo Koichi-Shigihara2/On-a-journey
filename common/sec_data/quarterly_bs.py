@@ -193,13 +193,16 @@ def replace_record(record: Dict[str, Any], store: Dict[str, Any],
 def _build_store(ticker: str) -> Optional[Dict[str, Any]]:
     import logging
     from common.sec_data.layer3_builder import build_ticker_store
+    from common.sec_data import quarterly
     logging.disable(logging.CRITICAL)
+    quarterly.STOCK_ANNUAL_RETENTION = True        # 年次の BS（10-K の決算期末の値）も年次の保持期間まで持つ（段6）
     try:
         with contextlib.redirect_stdout(io.StringIO()):
             return build_ticker_store(ticker)
     except Exception:  # noqa: BLE001  Layer3 が作れない銘柄は置き換えない（parser の値のまま）
         return None
     finally:
+        quarterly.STOCK_ANNUAL_RETENTION = False
         logging.disable(logging.NOTSET)
 
 

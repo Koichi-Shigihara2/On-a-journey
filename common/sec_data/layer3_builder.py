@@ -1518,6 +1518,29 @@ def _backfill_gross_profit(fields_out: dict) -> None:
             **derive([(1, rev_entry), (-1, abs_term(cogs_entry))]),  # [[LAYER3-FIRST-FILED-DATE-1]]
         })
 
+    # 年次（[[PARSER-LAYER3-SINGLE-SOURCE-1]] 段6）: 年次の粗利が無い期末日を、同じ申告（accn）の売上−売上原価で埋める。
+    # 売上が0以下・原価が負・粗利が売上を超える年は作らない（ETN・TDY の売上が0や一部だけの年を拾わない）
+    gp_ends_a = {e["end"] for e in gp_entries if e.get("is_annual")}
+    rev_a = {e["end"]: e for e in rev_entries if e.get("is_annual") and e.get("val") is not None}
+    cogs_a = {e["end"]: e for e in cogs_entries if e.get("is_annual") and e.get("val") is not None}
+    for end_date, rev_entry in rev_a.items():
+        cogs_entry = cogs_a.get(end_date)
+        if end_date in gp_ends_a or cogs_entry is None:
+            continue
+        if rev_entry.get("accn") != cogs_entry.get("accn") or rev_entry["val"] <= 0 or cogs_entry["val"] < 0:
+            continue
+        if abs(cogs_entry["val"]) > rev_entry["val"]:
+            continue
+        backfilled.append({
+            **{k: rev_entry[k] for k in ("end", "start", "fp", "fy", "form", "filed",
+                                          "period_days", "is_ytd", "is_annual")
+               if k in rev_entry},
+            "val": rev_entry["val"] - abs(cogs_entry["val"]),
+            "accn": rev_entry.get("accn", ""),
+            "backfilled": True,
+            **derive([(1, rev_entry), (-1, abs_term(cogs_entry))]),
+        })
+
     if backfilled:
         gp_field["entries"] = sorted(gp_entries + backfilled, key=lambda x: x["end"])
 
