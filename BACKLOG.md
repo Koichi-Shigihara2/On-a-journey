@@ -2418,11 +2418,11 @@ Layer3の保持期間（[[LAYER3-RETENTION-PERIOD-1]]）・日足の履歴（[[M
 - **段1（2026-11-16 公開、ID `-1-1`、`PARSER_LAYER3_STAGE1.md`・`_STAGE1_STEP0.md`）**: 四半期の貸借対照表をLayer3の`val`に（`quarterly_bs.py`・`val_guard.py`・`bs_lines.prefer_face_debt`）。CAKEが直る。確認合格（2026-11-23）
 - **段2（2a＋2b、2026-12-01 公開、`PARSER_LAYER3_STAGE2_STEP0.md`）**: 四半期の CF・PL・株数・RPOの979セル。理論株価・判定の変化0。確認合格（手順56、2026-12-07）
 - **段3（2026-12-18 公開、ID `-1-3`、`PARSER_LAYER3_STAGE3.md`・`annual_layer3.py`）**: 年次の定義の違い454セルのうち346セルをLayer3の`val`に（凍結87・Layer3が0 11・粗利の整合で取消6・EPS株数4は置き換えず）。原本でD&A・キャペックスはLayer3が正。ZSのD&Aが直る。理論株価9銘柄（MSCI +12.2%・GEV −4.2%ほか）・判定0・保有0・scope28銘柄
+- **段4（2026-12-19 公開、ID `-1-4`、`PARSER_LAYER3_STAGE4.md`・`basis_mix.latest_annual_accn`・`annual_layer3.replace_record`の`basis_accn`）**: 年次の PL・EPS・株数の改訂91セル（21銘柄）を、最新の10-Kの申告が`val`を持つ年だけ Layer3 の`val`に（案B）。理論株価5銘柄（WDC +12.0%・SNPS +1.6%・DOCN +0.6%・RCAT −0.5%・CRDO −0.1%）・判定 SNPS TRIM→HOLD だけ・保有0・scope7銘柄・scopeの外0。SOUN・VRTのSPACの年は印だけ（[[PARSER-LAYER3-SPAC-YEAR-1]]）。確認合格（公開の読み合い、2026-12-19）
 
 #### 残りの段
 - **STEP 0（2026-12-18、`PARSER_LAYER3_REMAINING_STEP0.md`・`_annual_cells.csv`）**: 四半期はparserの独自の選び方が残らない。年次は全部parserのまま（例外は年次キャペックスの`cf_lines`とFCFの式）。Layer3との違い1,372セル・96銘柄（定義の違い454・改訂718・丸め200）。全部を`val`にすると理論株価18銘柄・判定2〈WDC・SNPS〉・保有0、定義の違いだけなら10銘柄・判定0・保有0。改訂の置き換えは基準の混在（WDC +147%）が出る
 - 先に片付ける件（`LAYER3-DA-PARTIAL-CONCEPT-MRVL-1`）は 2026-12-19 に完了（BACKLOG_DONE）。次は段4
-- **段4（2026-12-19 実装、ブランチ `parser-layer3-stage4`、`PARSER_LAYER3_STAGE4_STEP0.md` §5 決定）**: 年次のPL・EPS・株数の改訂のセルを、最新の10-Kの申告が`val`を持つ年だけ置き換え（案B。`basis_mix.latest_annual_accn`・`annual_layer3.replace_record`の`basis_accn`）。SOUN・VRTのSPACの年は直らず、印だけ付けて[[PARSER-LAYER3-SPAC-YEAR-1]]に（段6で直す）
 - **段5**: 年次のCFの改訂（同じ`basis_accn`の引数でCF・BSを足す）。段6でBSと古い年・SPACの年
 - **段6**: 年次のBSと古い年: Layer3の保持期間（`retention.py`）を読み手が要る年数まで伸ばし、それより古い年は捨てる（parserは残さない）。数字は段6のSTEP 0で確かめる。年次のRPOの行き先もここ
 - **段7**: parserの廃止（`fixed_registry.json`・`fact_overrides.json`・`dimension_aggregate_registry.json`・期の割り当ての衝突の検知・`insurance_reserves`・`restricted_cash`・`free_cash_flow`・`*_provenance`の移し先）。読み手は変えない
