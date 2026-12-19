@@ -2425,7 +2425,7 @@ Layer3の保持期間（[[LAYER3-RETENTION-PERIOD-1]]）・日足の履歴（[[M
 #### 残りの段
 - **STEP 0（2026-12-18、`PARSER_LAYER3_REMAINING_STEP0.md`・`_annual_cells.csv`）**: 四半期はparserの独自の選び方が残らない。年次は全部parserのまま（例外は年次キャペックスの`cf_lines`とFCFの式）。Layer3との違い1,372セル・96銘柄（定義の違い454・改訂718・丸め200）。全部を`val`にすると理論株価18銘柄・判定2〈WDC・SNPS〉・保有0、定義の違いだけなら10銘柄・判定0・保有0。改訂の置き換えは基準の混在（WDC +147%）が出る
 - 先に片付ける件（`LAYER3-DA-PARTIAL-CONCEPT-MRVL-1`）は 2026-12-19 に完了（BACKLOG_DONE）。次は段4
-- **段7**: parserの廃止（`fixed_registry.json`・`fact_overrides.json`・`dimension_aggregate_registry.json`・期の割り当ての衝突の検知・`insurance_reserves`・`restricted_cash`・`free_cash_flow`・`*_provenance`の移し先）。読み手は変えない
+- **段7（STEP 0 済 2026-12-19、`PARSER_LAYER3_STAGE7_STEP0.md`。案: 7a 年度ラベルを Layer3 へ〈出力0〉→7b Layer3 の欠けを直す〈理論株価が動く唯一の段〉→7c 書き手を替え凍結を廃止→7d データを消す→7e parser.py を消す）**: parserの廃止（`fixed_registry.json`・`fact_overrides.json`・`dimension_aggregate_registry.json`・期の割り当ての衝突の検知・`insurance_reserves`・`restricted_cash`・`free_cash_flow`・`*_provenance`の移し先）。読み手は変えない
 - 別件: `WARN-INV-6b`のSECの16件の仕分け（`docs/architecture/INV6B_UNREAD_KEYS_2026-11-28.md`）。LAYER3-QUARTERLY-KNOWN-ERRORS-1は置き換えの前に直す必要なし（REMAINING_STEP0 §5）
 
 #### 決まり
