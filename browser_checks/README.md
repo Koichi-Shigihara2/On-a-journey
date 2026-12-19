@@ -99,22 +99,6 @@ python browser_checks\check_dependency_map.py
 - 期間フィルタ（既定30日）はスクリプト実行時刻で計算する。日付をまたぐ直前に
   実行すると、ブラウザ側と1件ずれることがある
 
-## check_tanuki_score_undetermined.py（2026-09-26追加）
+## 削除した確認スクリプト（2026-12-19）
 
-TANUKI SCORE画面で、株価欠損により判定不能（`tanuki_score=UNDETERMINED`・`timing_score=null`）
-になった銘柄の表示を確認する。本番データにはその状態の銘柄が無いため、ADBEのlatest.jsonだけを
-ブラウザ側（`page.route`）で差し替える（ファイルは変更しない）。タイミング欄が「—」（0で埋めない）、
-分類カードに「判定不能」が出ること、consoleエラーが無いことを確認する。
-
-## check_valuation_chart_basis.py（2026-10-06追加）
-
-TANUKI VALUATIONの銘柄ページ（stock.html）で、メイン理論株価（Rm基準）を説明する表示の基準がそろっているかを確認する。
-既定は全銘柄（`common/sec_data/tickers.py::get_tanuki_tickers()`のうちlatest.jsonがあるもの）、引数で銘柄を指定できる。
-期待値はlatest.jsonから独立に作る。
-
-- ウォーターフォール図（VALUATION COMPONENTS）: V₀の棒の高さ（Plotlyが前の棒を積んだ値）＝V₀のラベル＝`dcf_components.v0_rm`、
-  P_tの棒の高さ・ラベル＝v0_rm＋RPO PV＋成長OPT PV、図の注記がRm基準
-- SENSITIVITY ANALYSIS: 表の中央セル＝見出し（`#sensBaseIvps`）＝`intrinsic_value_per_share`、WACC調整スライダーが無い
-- ページエラー・HTTPの失敗が0件
-
-`--docs-dir <別worktreeのdocs>`で、再生成したデータを別のworktreeで確かめられる（ポート8795）。
+`check_eps_revision_mark.py`・`check_fear_regime.py`・`check_signal_consistency_section.py`・`check_tanuki_score_undetermined.py`・`check_valuation_chart_basis.py` は削除した（CLAUDE_CODE_START・CLAUDE_CODE_PROCEDURES・ワークフローのどれからも呼ばれず、12-16 の時点で kaihatsu でも失敗していた）。復元は `docs/architecture/CLEANUP_CANDIDATES_2026-12-19.md` の「復元の手がかり」の表（最後にあった commit）から `git show <commit>:<パス>`。
