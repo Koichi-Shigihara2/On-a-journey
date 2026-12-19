@@ -161,3 +161,17 @@ STEP 0 専用で消せる見込み: 114＋123＋478＝**715 行**（テスト無
 
 - `extract_json_from_response`（`src/tail` の kpi_proposer・quarterly_review_generator・text_kpi_extractor に同じ実装が3つ）→ `common/json_io.py` の1つ。3ファイルは import に替えた（呼び出し側は変わらない）。
 - `_load_json`（`common/market_data/fetcher.py` と `common/macro_data/fetcher.py` に同じ実装が2つ）→ `common/json_io.py::load_json_or_default`。両ファイルは `_load_json` の名前のまま import（テストの呼び方は変わらない）。
+
+### 8-4. 残したもの・残った後始末
+
+- **残した（e）**: SEC 層の検査ログ4種（412ファイル）。BACKLOG `SEC-CHECK-LOGS-READER-1`（登録だけ）。
+- **残した（誤検出）**: 設定を名前で呼ぶ4関数。`check_macro_pulse.py`・`check_dependency_map.py`（テストが読み込む）・`local_site.py`・`market_pulse_elements.py`。
+- **後始末が残った**: `02_market_rss.txt`（Market Pulse の RSS の一覧）の読み手は削除した `get_market_news` だけだった。定数 `RSS_LIST_FILE`・`import feedparser`・ワークフローの feedparser の入れ込みが残る（FINDINGS 2026-12-19、型A）。
+
+### 8-5. 前後比較（2026-12-19）
+
+- 消す直前（`a7a940d07b`）と、公開後の TANUKI VALUATION（run 50434204372、success）の出力を、全101銘柄の `latest.json` で比べた。**理論株価・TANUKI SCORE・判定・funda・timing に変化0**。違いは `calculation_date`（実行時刻、101件）・`fcf_outlier` の AI の理由文（Grok の言い回し、37件）・インサイダー取引の件数と最新日（`insider_*`、9銘柄〈例 ANET〉・CIEN 1銘柄。SEC の新しい届出）だけ。method_change の印も付かなかった。
+- 変わったファイルは TANUKI の出力（506ファイル、実行時刻と履歴の追記）だけで、ほかの層の出力は変わっていない。
+- HypeCore・SEC・市場データは、削除したコードを実行しない（呼び手が無いことを確認済み）ため、今回は走らせていない。
+- 数: Python 84,683行・206ファイル → 82,645行・197ファイル（`tools/count_close.py`、−2,038行・−9ファイル）。テスト 48,395行・254ファイルは変わらない。ゲート: pytest 3599 通過・skip 4、audit 0、rcc NG 0・WARN 233。
+- rcc の WARN 232→234 の1件（今回の削除の前）: CHECK-68（文書のパスが無い）が、EXPECTATIONS_INVESTING_STEP0.md の179行の `common/ai_reference/bear_story/{T}.json`（実際の置き場は `docs/common/ai_reference/bear_story/`）を拾った。`cc888fced4` の時点では出ておらず、同じ文書を直した `f5eb4f0f6d`・`19355b422b` が入った後に出るようになった（どの行の直しが原因かまでは調べていない）。D&A の公開とは関係がない。もう1件は洗い出しの文書（CLEANUP_CANDIDATES）のパス1つ（直した）。
