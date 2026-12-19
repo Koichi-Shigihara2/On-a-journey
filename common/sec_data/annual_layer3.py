@@ -5,7 +5,7 @@
 MSCI の2018・2019年のキャペックス〈parser は有形固定資産だけ、Layer3 は cf_lines の規則でソフトウェアの資産計上も足す〉、
 SOFI・RKLB の2020年の純資産〈合併前の SPAC の値〉）。
 改訂（parser が first_val と同じ。段4、2026-12-19、案B）は、**最新の 10-K の申告（basis_mix.latest_annual_accn）が val を持つ年だけ**置き換える
-（PL・EPS・株数。引数 basis_accn。それより古い申告から来る年は原本のまま。系列を1つの申告にそろえて、基準の混在を広げない）。印は annual_layer3_revision。
+（PL・EPS・株数〈段4〉・営業CF・SBC・買戻し〈段5〉。引数 basis_accn。それより古い申告から来る年は原本のまま。系列を1つの申告にそろえて、基準の混在を広げない）。印は annual_layer3_revision。
 丸め（相対差 0.1% 未満）・符号だけの違いも置き換えない。
 
 置き換えない（parser のまま）もの:
@@ -13,7 +13,7 @@ SOFI・RKLB の2020年の純資産〈合併前の SPAC の値〉）。
   - Layer3 の val が 0 で parser が 0 でないセル（0 で埋めない。bs_lines の「行なし」の0）
   - 非負の項目が正→負になる置き換え
   - 定義の違いの置き換えでの EPS・株数（改訂のセルだけ置き換え、quarterly_bs._split_mark の印を付ける。段2b と同じ規則）・RPO（Layer3 は四半期だけ）
-  - 改訂の置き換えは PL・株数だけ（REVISION_SECTIONS）。CF・BS は段5・6
+  - 改訂の置き換えは PL・株数（段4）・CF（段5。営業CF・SBC・買戻し）だけ（REVISION_SECTIONS）。キャペックス・D&A は触らない（REVISION_EXCLUDED）。BS は段6
 置き換えたセルは record["replace_marks"][項目] = ANNUAL_MARK と {区分}_provenance[項目] の source に残す。
 キャペックス・営業CFを置き換えたら FCF は fcf.py の式で作り直す。
 
@@ -26,6 +26,7 @@ SOFI・RKLB の2020年の純資産〈合併前の SPAC の値〉）。
 from __future__ import annotations
 
 import collections
+import copy
 import os
 import sys
 from typing import Any, Dict, List, Optional, Set, Tuple
@@ -42,7 +43,9 @@ from common.sec_data.val_guard import get_suspect  # noqa: E402
 DATA_DIR = os.path.join(REPO, "common", "sec_data", "data")
 ANNUAL_MARK = "annual_layer3_definition"
 REVISION_MARK = "annual_layer3_revision"      # 段4: 最新の 10-K の申告の年の改訂のセル
-REVISION_SECTIONS = {"pl", "shares"}
+REVISION_SECTIONS = {"pl", "shares", "cf"}    # 段4: PL・株数、段5: CF
+# 改訂の置き換えをしない項目: キャペックス・D&A は段3の定義の違いと DA の規則（cf_lines・LAYER3-DA-PARTIAL-CONCEPT-MRVL-1）で済んでいる
+REVISION_EXCLUDED = {("cf", "capital_expenditure"), ("cf", "depreciation_and_amortization")}
 ROUND_REL = 1e-3          # 相対差がこれ未満は丸め（置き換えない）
 # 置き換える項目: 年次の全項目から EPS・株数（段4）と RPO（Layer3 は四半期だけ）を除く
 REPLACED_FIELDS = {k for k in PARSER_TO_LAYER3 if k not in SPLIT_FIELDS and k != ("other", "rpo")}
@@ -104,6 +107,7 @@ def replace_record(record: Dict[str, Any], store: Dict[str, Any], frozen: Option
     changed: List[Tuple[str, Any, Any]] = []
     ticker = ticker or record.get("ticker")
     splits = None
+    saved_prov: Dict[str, Any] = {}          # 置き換える前の出所（粗利の整合で取り消すとき、parser の出所を戻す）
     for (sec, f), lf in PARSER_TO_LAYER3.items():
         if f in frozen or (sec, f) == ("other", "rpo"):
             continue
@@ -129,7 +133,7 @@ def replace_record(record: Dict[str, Any], store: Dict[str, Any], frozen: Option
         revision = fv is not None and _near(fv, pv)                     # 改訂（parser は最初の申告の値＝原本と同じ）
         mark = ANNUAL_MARK
         if revision:
-            if basis_accn is None or sec not in REVISION_SECTIONS or e.get("accn") != basis_accn:
+            if basis_accn is None or sec not in REVISION_SECTIONS or (sec, f) in REVISION_EXCLUDED or e.get("accn") != basis_accn:
                 continue                                                # 最新の 10-K の申告の年だけ（案B）。それ以外は原本のまま
             mark = REVISION_MARK
         elif is_split or (sec, f) not in REPLACED_FIELDS:
@@ -145,9 +149,15 @@ def replace_record(record: Dict[str, Any], store: Dict[str, Any], frozen: Option
         target[f] = v3
         record.setdefault("replace_marks", {})[f] = mark if not get_suspect(e) else f"{mark}+val_suspect:{get_suspect(e)}"
         prov = record.setdefault(f"{sec}_provenance", {})
+        saved_prov[f"{sec}.{f}"] = copy.deepcopy(prov.get(f))
         prov[f] = {"accn": e.get("accn"), "filed": e.get("filed"), "is_own_data": True, "source": "layer3_val"}
         changed.append((f"{sec}.{f}", pv, v3))
-    changed = _keep_gross_profit_identity(record, store, end, changed, frozen)
+    kept = _keep_gross_profit_identity(record, store, end, changed, frozen)
+    for name, _b, _a in changed:
+        if all(name != k[0] for k in kept) and saved_prov.get(name) is not None:     # 取り消したセルは parser の出所のまま（消さない）
+            sec, f = name.split(".")
+            record.setdefault(f"{sec}_provenance", {})[f] = saved_prov[name]
+    changed = kept
     _mark_known_errors(record, end, ticker)
     if any((s, f) in FCF_INPUTS for s, f in (tuple(c[0].split(".")) for c in changed)):
         from common.sec_data.parser import SECParser

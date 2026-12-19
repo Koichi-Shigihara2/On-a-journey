@@ -130,15 +130,14 @@ def test_revision_cell_is_replaced_only_when_val_comes_from_the_latest_10k():
     assert al.replace_record(r2, _store(**s), basis_accn=LATEST) == [] and r2["pl"]["revenue"] == 1000.0
 
 
-def test_revision_applies_only_to_pl_and_shares_and_keeps_guards():
+def test_revision_applies_only_to_pl_shares_cf_and_keeps_guards():
     s = _base()
-    s["operating_cash_flow"] = [_rev_entry("2024-12-31", 150.0, 200.0, LATEST)]     # CF は段5
     s["total_assets"] = [_rev_entry("2024-12-31", 4000.0, 5000.0, LATEST, is_annual=False)]  # BS は段6
     s["net_income"] = [_rev_entry("2024-12-31", 0.0, 100.0, LATEST)]                # val が 0 は置き換えない
     s["revenue"] = [_rev_entry("2024-12-31", -5.0, 1000.0, LATEST)]                 # 非負の項目が負になる置き換えはしない
     r = _record()
     assert al.replace_record(r, _store(**s), basis_accn=LATEST) == []
-    assert r["cf"]["operating_cash_flow"] == 200.0 and r["bs"]["total_assets"] == 5000.0 and r["pl"]["net_income"] == 100.0
+    assert r["bs"]["total_assets"] == 5000.0 and r["pl"]["net_income"] == 100.0
     r["pl"]["operating_income"] = 150.0
     s["operating_income"] = [_rev_entry("2024-12-31", 120.0, 150.0, LATEST)]
     assert al.replace_record(r, _store(**s), basis_accn=LATEST, frozen={"operating_income"}) == []   # 凍結
@@ -194,3 +193,32 @@ def test_spac_year_cells_get_the_known_error_mark_and_values_are_unchanged():
         vg.KNOWN_ERRORS_ANNUAL.update(orig)
     assert r["pl"]["net_income"] == 100.0 and r["known_error_marks"] == {"net_income": "known_error:PARSER-LAYER3-SPAC-YEAR-1"}
     assert vg.annual_known_error("soun", "2021-12-31", "net_income") == vg.SPAC_YEAR_ID and vg.annual_known_error("AAPL", "2021-12-31", "net_income") is None
+
+
+def test_stage5_cf_revision_replaces_ocf_sbc_buyback_but_not_capex_or_da():
+    s = _base()
+    s["operating_cash_flow"] = [_rev_entry("2024-12-31", 150.0, 200.0, LATEST)]
+    s["stock_based_compensation"] = [_rev_entry("2024-12-31", 40.0, 50.0, LATEST)]
+    s["buyback"] = [_rev_entry("2024-12-31", 7.0, 9.0, LATEST)]
+    s["capital_expenditure"] = [_rev_entry("2024-12-31", 20.0, 30.0, LATEST)]            # 改訂でも触らない（段3と cf_lines の規則）
+    s["depreciation_and_amortization"] = [_rev_entry("2024-12-31", 12.0, 17.0, LATEST)]
+    r = _record()
+    r["cf"].update({"stock_based_compensation": 50.0, "buyback": 9.0})
+    ch = al.replace_record(r, _store(**s), basis_accn=LATEST)
+    assert {c[0] for c in ch} == {"cf.operating_cash_flow", "cf.stock_based_compensation", "cf.buyback"}
+    assert r["cf"]["capital_expenditure"] == 30.0 and r["cf"]["depreciation_and_amortization"] == 17.0
+    assert r["replace_marks"]["operating_cash_flow"] == al.REVISION_MARK
+    assert r["cf"]["free_cash_flow"] == 150.0 - 30.0                                       # FCF は fcf.py の式で作り直す
+
+
+def test_rolled_back_gross_profit_cells_keep_the_parser_provenance():
+    s = _base()
+    s["revenue"] = [_entry("2024-12-31", 1100.0)]
+    s["cost_of_revenue"] = [_entry("2024-12-31", 650.0)]
+    s["gross_profit"] = [_entry("2024-12-31", 999.0)]                                 # Layer3 が不整合→取り消し
+    r = _record()
+    r["pl"]["cost_of_revenue"] = 600.0
+    r["pl_provenance"] = {"cost_of_revenue": {"accn": "A", "fy_tag": 2018, "accn_aligned": True}}
+    assert al.replace_record(r, _store(**s)) == []
+    assert r["pl"]["cost_of_revenue"] == 600.0 and r["pl_provenance"]["cost_of_revenue"] == {"accn": "A", "fy_tag": 2018, "accn_aligned": True}
+    assert "replace_marks" not in r
