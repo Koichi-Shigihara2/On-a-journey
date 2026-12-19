@@ -19,9 +19,13 @@ from .tag_definitions import (
 from .share_unit_fix import with_share_unit_fix
 from .conditional_tags import CONDITIONAL_CANDIDATES, conditional_candidate
 from .utils import (
-    determine_fiscal_year, detect_fiscal_end_month, detect_fiscal_anchor_date,
-    detect_fiscal_anchor_clusters, _day_of_year, FIXED_REGISTRY_CATEGORIES,
-    FREEZE_FORBIDDEN_FIELDS, FREEZE_DERIVED_RECOMPUTE,
+    FIXED_REGISTRY_CATEGORIES, FREEZE_FORBIDDEN_FIELDS, FREEZE_DERIVED_RECOMPUTE,
+)
+# 年度ラベルの規則は fiscal_label.py の1か所（段7a）
+from .fiscal_label import (
+    REVENUE_TAGS, FISCAL_DETECTION_KEYS, determine_fiscal_year, detect_fiscal_end_month,
+    detect_fiscal_anchor_date, detect_fiscal_anchor_clusters, own_override_is_safe, is_boundary_collision,
+    detect_context, FiscalLabels, quarterly_period_ends, annual_fy_tag_ends,
 )
 from .fetcher import load_submissions, load_former_names
 from .dimension_aggregate_fetcher import (
@@ -355,15 +359,7 @@ class SECParser:
         ],
         
         # PL（損益計算書）
-        "revenue": [
-            "Revenues",  # 最優先（最も汎用的）
-            "RevenueFromContractWithCustomerExcludingAssessedTax",
-            "RevenueFromContractWithCustomerIncludingAssessedTax",  # SOUN等
-            "RevenueFromContractWithCustomer",
-            "SalesRevenueNet",
-            "TotalRevenue",
-            "RevenuesNetOfInterestExpense",  # 銀行向け（SOFI等）
-        ],
+        "revenue": list(REVENUE_TAGS),
         # gross_profitはtag_definitions.pyのTAG_CANDIDATESから取得する
         # （LLY-CAPEX-STALE-1 Phase 2a・quarterly.py/parser.pyのタグリスト統合）。
         # net_incomeは3系統共通のNET_INCOME_CANDIDATES（連結系タグをNCI控除後の
@@ -448,10 +444,11 @@ class SECParser:
             self.data_dir = data_dir
         else:
             self.data_dir = os.path.join(os.path.dirname(__file__), "data")
+        self._fiscal_labels: Dict[str, FiscalLabels] = {}
 
     def _fiscal_detection_keys(self) -> List[str]:
         """会計年度末月・決算アンカー日検出に使うXBRLタグ候補（net_income+revenue）"""
-        return self.XBRL_MAPPING.get("net_income", []) + self.XBRL_MAPPING.get("revenue", [])
+        return list(FISCAL_DETECTION_KEYS)
 
     def _detect_fiscal_end_month(self, us_gaap: dict) -> int:
         """10-K FYエントリから会計年度末月を検出（最頻月を返す、デフォルト12）
@@ -576,17 +573,19 @@ class SECParser:
 
         # 会計年度末月を検出（非12月決算企業対応・determine_fiscal_year に渡す。
         # 本人データが存在しない年度のフォールバック判定にのみ使用する）
-        fiscal_end_month = self._detect_fiscal_end_month(us_gaap)
+        _ctx = detect_context(us_gaap)
+        fiscal_end_month = _ctx.fiscal_end_month
         # 決算アンカー日（月+日）を検出（ARCH-DATA-1ステージ2: アンカー日
         # ウィンドウ方式）。検出不可の場合はNone,Noneとなり、determine_fiscal_year()
         # 側で従来の月のみ比較にフォールバックする
-        _anchor = self._detect_fiscal_anchor_date(us_gaap)
-        anchor_month, anchor_day = _anchor if _anchor else (None, None)
+        anchor_month, anchor_day = _ctx.anchor_month, _ctx.anchor_day
         # [[ELF-FISCAL-END-MONTH-MISDETECTION-1]]案②: 複数クラスタ検出時、主anchor
         # 以外の有意なクラスタ（support>=2）をera別決算期変更の追加候補として
         # determine_fiscal_year()に渡す。単一クラスタ銘柄（105銘柄中100銘柄）では
         # 空リストとなり、既存の計算結果と数学的に完全同一になる
-        extra_anchors = detect_fiscal_anchor_clusters(us_gaap, self._fiscal_detection_keys())
+        extra_anchors = _ctx.extra_anchors
+        # Layer3 側（置き換えの期末の候補の絞り込み）が同じ規則で年度ラベルを確かめられるよう、銘柄ごとに持つ
+        self._fiscal_labels[ticker] = FiscalLabels(_ctx, quarterly_period_ends(us_gaap), annual_fy_tag_ends(us_gaap))
 
         # FY52WEEK-BUCKET-MISPLACE-1 根本修正: reportDate==end_dateが成立する
         # 「本人の当期データ」のfyタグを年度キーとしてそのまま採用する。
@@ -2589,159 +2588,6 @@ class SECParser:
         return self._collect_own_data_annual(us_gaap, xbrl_keys, accn_reportdate, fiscal_end_month, field_name,
                                               collisions_out, anchor_month, anchor_day, extra_anchors)
 
-    # FYE-CHANGE-BOUNDARY-COLLISION-BLIND-1: 真の境界衝突（決算期変更）とみなす
-    # 最小の(月,日)循環距離。common/sec_data/fye_change_candidate_scan.py の
-    # MIN_CLUSTER_DISTANCE_DAYSと同じ値を使い、判定基準を一致させる。
-    _BOUNDARY_COLLISION_MIN_ANCHOR_DISTANCE_DAYS = 30
-
-    @staticmethod
-    def _fiscal_anchors_far_apart(end_date_a: str, end_date_b: str) -> bool:
-        """
-        2つのend_dateの(月,日)のみを比較し、暦年をまたぐ循環距離が
-        _BOUNDARY_COLLISION_MIN_ANCHOR_DISTANCE_DAYSを超えるか判定する。
-
-        「生fyタグが異なる・end_dateも異なる」だけでは不十分で、ADSK/AVAV/CRM/
-        CAKE等の固定決算日企業では「同一の(月,日)・隣接する暦年」の組み合わせが
-        頻出する（filer側のfyタグが実際の期間より1年ずれるWARN-23既知パターン。
-        例: end=2011-01-31/fy=2010とend=2012-01-31/fy=2011が同一年度バケツで
-        競合するが、これは決算期変更ではなく単なるfyタグの年ズレ）。
-        本関数は(月,日)のみを見て「そもそも決算日そのものが動いたか」を判定し、
-        同一の(月,日)（52/53週の前後変動込み）は除外する。
-        """
-        try:
-            dt_a = datetime.strptime(end_date_a, "%Y-%m-%d")
-            dt_b = datetime.strptime(end_date_b, "%Y-%m-%d")
-        except ValueError:
-            return False
-        doy_a = _day_of_year(dt_a.month, dt_a.day)
-        doy_b = _day_of_year(dt_b.month, dt_b.day)
-        diff = abs(doy_a - doy_b)
-        circular_dist = min(diff, 366 - diff)
-        return circular_dist > SECParser._BOUNDARY_COLLISION_MIN_ANCHOR_DISTANCE_DAYS
-
-    @classmethod
-    def _is_boundary_collision(cls, existing_end: Optional[str], existing_fy_tag: Optional[int],
-                                own_end: str, own_fy_tag: Optional[int]) -> bool:
-        """
-        FYE-CHANGE-BOUNDARY-COLLISION-BLIND-1: 既存（フォールバック採用済み）側と
-        本人データ候補側が「真の境界衝突」（決算期変更、RCAT型）とみなせるかを
-        判定する純関数。呼び出し前後で退避した既存側の情報と組み合わせて使う
-        （_extract_values_merged/_extract_values_best_candidate内の2箇所から
-        呼び出される）。同じexisting_fy_tag/own_fy_tagは
-        [[PARSER-STOCKHOLDERS-EQUITY-CROSS-YEAR-MISSELECT-1]]対応で
-        `_own_override_is_safe()`（_extract_values_best_candidate側の
-        呼び出しのみ、既存のexisting_fy_tag/own_fy_tagがNoneのデフォルトでは
-        従来通り無効化）にも渡すようになった。
-
-        判定条件（すべて満たす場合のみTrue）:
-        1. 既存側end_dateが存在する（フォールバックが実際に何かを採用済み）
-        2. 既存側fyタグが存在し、本人データ側fyタグと異なる
-        3. 既存側end_dateと本人データ側end_dateが異なる
-        4. 2つのend_dateの(月,日)が_fiscal_anchors_far_apart()で「十分離れている」
-           （ADSK/AVAV/CRM/CAKE等の「同一(月,日)・隣接暦年」パターン＝fyタグの
-           年ズレ〈WARN-23既知〉を除外するため）
-        """
-        if existing_end is None or existing_fy_tag is None:
-            return False
-        if existing_fy_tag == own_fy_tag:
-            return False
-        if existing_end == own_end:
-            return False
-        return cls._fiscal_anchors_far_apart(existing_end, own_end)
-
-    def _own_override_is_safe(self, year: int, own_end_date: str, fiscal_end_month: int,
-                               annual_end_dates: Dict[int, str], annual_durations: Dict[int, Any],
-                               annual_accn: Dict[int, str], accn_reportdate: Dict[str, str],
-                               anchor_month: Optional[int] = None, anchor_day: Optional[int] = None,
-                               is_instant: bool = False,
-                               extra_anchors: Optional[List[tuple]] = None,
-                               existing_fy_tag: Optional[int] = None,
-                               own_fy_tag: Optional[int] = None) -> bool:
-        """
-        本人データによる上書きが安全か判定する。
-
-        フォールバック（determine_fiscal_year()ベースのtie-break）が既にこの年度キーに
-        「別の真の年次期間として自己無矛盾な、正規の年次データ（340-380日）」を
-        採用済みの場合は上書きしない。
-
-        WMTの実例で発覚: WMTの真のFY2010データ（$408,214M、end=2010-01-31）が、
-        WMT自身のfiling原本内でfy=2009と誤りタグ付けされている（比較年度再掲ではなく
-        原本自体の誤り）。この1件だけを見るとDELLのFY2019パターン（本人データの
-        fyタグがdetermine_fiscal_year()の計算結果と食い違う正当なケース）と区別が
-        つかないが、上書き先のfy=2009キーには既に自己無矛盾な真のFY2009年次データ
-        （$404,374M、end=2009-01-31、reportDateとの一致はないがdetermine_fiscal_year()
-        computed_year==2009と自己整合）が存在しており、無条件上書きするとこの正しい
-        データを破壊してしまう。DELLの場合、上書き前のfallback値は90日間スタブ
-        （determine_fiscal_year()の計算結果がキーと一致しない）であり本チェックには
-        引っかからず、正しく上書きされる。
-
-        ARCH-DATA-1ステージ2（設計変更）: 旧実装は「月またぎ補正
-        (end_date.month > fiscal_end_month による+1)なしで自己整合する場合のみ
-        安全とみなす」事前フィルタ（no_crossing_needed = existing_end_dt.month
-        <= fiscal_end_month）を持っていたが、これはdetermine_fiscal_year()本体
-        と同じ「月のみ比較」欠陥を共有しており、12月決算企業では
-        month<=12が恒常的にTrueとなり事前フィルタが機能しない欠陥があった
-        （CDNS FY2015のtotal_assets/revenueがFY2014値のまま誤って保持され続ける
-        実害を確認済み）。determine_fiscal_year()自体がアンカー日ウィンドウ方式
-        に置き換わり、月境界をまたぐか否かに関わらず「end_dateに最も近いアンカー日
-        候補年度」を正しく計算できるようになったため、事前フィルタ自体を廃止し、
-        統一版determine_fiscal_year()の計算結果とyearの一致判定のみで安全性を
-        判定する（IOT型の52/53週誤配置とWMT型の自己整合データの区別は
-        アンカー日ウィンドウ方式が両方とも正しく解決するため、月またぎの有無で
-        場合分けする必要がなくなった）。
-
-        ARCH-DATA-1残課題④（instant fact対応、VZ型の発覚）: 「existing_end ==
-        own_end_date → 同一期間なので上書き安全」という最初のショートカットは
-        duration factでは「同一期間を指す2つの候補タグは同じ概念の別名表記
-        （WMT Revenues/SalesRevenueNet等）である可能性が高い」という前提の下で
-        成立するが、instant fact（BS項目）ではこの前提が成立しない。BS項目は
-        同一会計年度内であれば異なるタグ（例: ShortTermBorrowings＝短期借入金と
-        LongTermDebtCurrent＝長期債務の流動化部分）でもend_dateが機械的に一致
-        するため、このショートカットが「別概念の値」を安全と誤判定してしまう
-        （VZの実例: xbrl_keys優先順位1位のShortTermBorrowings本人データ$441M
-        が、freshness選定で勝っていたLongTermDebtCurrent本人データ$18,618M
-        〈同一end_date〉を誤って上書きし、Net Debtが約$18.6B過小評価される
-        回帰を検出）。instant fact向け呼び出し（is_instant=True）ではこの
-        ショートカットをスキップし、後続のaccnベースの判定（既に別の本人データ
-        が採用済みか）のみで安全性を判定する。
-        """
-        existing_end = annual_end_dates.get(year)
-        if existing_end is None:
-            return True  # フォールバックに何もない → 上書きして問題ない
-        if not is_instant and existing_end == own_end_date:
-            return True  # 同一期間 → 実質的に同じ値のはず（duration factのみ。上記docstring参照）
-
-        existing_accn = annual_accn.get(year)
-        if existing_accn is not None and accn_reportdate.get(existing_accn) == existing_end:
-            # [[PARSER-STOCKHOLDERS-EQUITY-CROSS-YEAR-MISSELECT-1]] CRM型対応:
-            # 既存エントリが自accnの本人データ（reportDateとend_dateが一致）で
-            # あっても、その生fyタグ〈existing_fy_tag〉がこのyearバケツ自体と
-            # 食い違っている場合（WARN-23と同種の「fyタグ裏取り不一致」）は、
-            # 本バケツにとっての正当な本人データとは限らない。CRM(2011)実例:
-            # end=2011-01-31（fy=2010タグ）がdetermine_fiscal_year()で偶然
-            # year=2011バケツに計算され、本来year=2011の本人データである別accn
-            # ・別タグの候補（own_fy_tag==2011で一致）を誤ってブロックしていた。
-            # own_fy_tag側がyearと一致する〈真にこのバケツ向けの本人データ〉場合
-            # に限り、この短絡判定をスキップして通常の安全確認へフォールスルー
-            # する（existing_fy_tag/own_fy_tag省略時は従来通りFalseを返す。
-            # WMT型〈existing_fy_tag==yearで自己整合〉はこの分岐に入らず、
-            # 従来通りFalseで保護され続ける）。
-            if not (existing_fy_tag is not None and existing_fy_tag != year
-                    and own_fy_tag is not None and own_fy_tag == year):
-                return False  # 既に別の本人データが採用済み → 上書きしない（タグ優先順位を尊重）
-
-        existing_days = annual_durations.get(year)
-        if existing_days is not None and 340 <= existing_days <= 380:
-            try:
-                existing_end_dt = datetime.strptime(existing_end, '%Y-%m-%d')
-            except ValueError:
-                return True
-            if determine_fiscal_year(existing_end_dt, fiscal_end_month, anchor_month, anchor_day,
-                                      extra_anchors) == year:
-                return False  # 既存エントリは別の真の年次データとして自己無矛盾に存在する
-
-        return True
-
     def _extract_values_merged(self, us_gaap: dict, xbrl_keys: List[str], use_max: bool, fiscal_end_month: int,
                                 accn_reportdate: Optional[Dict[str, str]] = None, field_name: str = "",
                                 collisions_out: Optional[List[Dict[str, Any]]] = None,
@@ -2960,13 +2806,13 @@ class SECParser:
                 _existing_end = annual_end_dates.get(year)
                 _existing_fy_tag = annual_fy_tag.get(year)
                 _existing_accn = annual_accn.get(year)
-                _override_ok = self._own_override_is_safe(year, own_end, fiscal_end_month, annual_end_dates,
+                _override_ok = own_override_is_safe(year, own_end, fiscal_end_month, annual_end_dates,
                                                             annual_durations, annual_accn, accn_reportdate,
                                                             anchor_month, anchor_day,
                                                             is_instant=field_name in self.INSTANT_FACT_FIELDS,
                                                             extra_anchors=extra_anchors)
                 if (boundary_collisions_out is not None
-                        and self._is_boundary_collision(_existing_end, _existing_fy_tag, own_end, own_fy_tag)):
+                        and is_boundary_collision(_existing_end, _existing_fy_tag, own_end, own_fy_tag)):
                     boundary_collisions_out.append({
                         "field": field_name, "year": year,
                         "own_data_side": {"fy_tag": own_fy_tag, "accn": own_accn, "end_date": own_end},
@@ -3107,7 +2953,7 @@ class SECParser:
                 _existing_end = winning_end_dates.get(year)
                 _existing_fy_tag = winning_fy_tags.get(year)
                 _existing_accn = winning_accns.get(year)
-                _override_ok = self._own_override_is_safe(year, own_end, fiscal_end_month, winning_end_dates,
+                _override_ok = own_override_is_safe(year, own_end, fiscal_end_month, winning_end_dates,
                                                             winning_durations, winning_accns, accn_reportdate,
                                                             anchor_month, anchor_day,
                                                             is_instant=field_name in self.INSTANT_FACT_FIELDS,
@@ -3115,7 +2961,7 @@ class SECParser:
                                                             existing_fy_tag=_existing_fy_tag,
                                                             own_fy_tag=own_fy_tag)
                 if (boundary_collisions_out is not None
-                        and self._is_boundary_collision(_existing_end, _existing_fy_tag, own_end, own_fy_tag)):
+                        and is_boundary_collision(_existing_end, _existing_fy_tag, own_end, own_fy_tag)):
                     boundary_collisions_out.append({
                         "field": field_name, "year": year,
                         "own_data_side": {"fy_tag": own_fy_tag, "accn": own_accn, "end_date": own_end},
@@ -4136,9 +3982,10 @@ class SECParser:
             # [[PARSER-LAYER3-SINGLE-SOURCE-1]] 段1: 四半期のBSは Layer3 の val から作る（書き手は quarterly_bs.py の1か所）
             from common.sec_data import annual_layer3, quarterly_bs
             store = quarterly_bs._build_store(ticker)
-            quarterly_bs.replace_from_layer3(ticker, parsed, store)
+            labels = self._fiscal_labels.get(ticker)
+            quarterly_bs.replace_from_layer3(ticker, parsed, store, labels)
             # 段3（2026-12-18）: 年次は「定義の違い」のセルだけ Layer3 の val に（改訂は段4・5。書き手は annual_layer3.py の1か所）
-            annual_layer3.replace_from_layer3(ticker, parsed, store)
+            annual_layer3.replace_from_layer3(ticker, parsed, store, labels)
             self.save_parsed_data(ticker, parsed)
         return parsed
 

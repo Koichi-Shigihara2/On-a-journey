@@ -71,7 +71,8 @@ def annual_entries(store: Dict[str, Any], field: str) -> List[Dict[str, Any]]:
     return out
 
 
-def resolve_annual_end(record: Dict[str, Any], store: Dict[str, Any]) -> Optional[str]:
+def resolve_annual_end(record: Dict[str, Any], store: Dict[str, Any], labels: Any = None) -> Optional[str]:
+    """labels（fiscal_label.FiscalLabels）を渡すと、期末の候補を「その期末の年度ラベルがファイルの年と同じもの」に絞る（年度ラベルの規則は fiscal_label の1か所）"""
     votes: collections.Counter = collections.Counter()
     n_vals = 0
     for (sec, f), lf in PARSER_TO_LAYER3.items():
@@ -88,19 +89,21 @@ def resolve_annual_end(record: Dict[str, Any], store: Dict[str, Any]) -> Optiona
     except (TypeError, ValueError):
         ly = None
     votes = collections.Counter({en: n for en, n in votes.items() if ly is None or abs(int(en[:4]) - ly) <= 1})
+    if labels is not None and ly is not None:
+        votes = collections.Counter({en: n for en, n in votes.items() if labels.annual_matches(ly, en)})
     if not votes or votes.most_common(1)[0][1] < max(MIN_VOTES, int(MIN_VOTE_SHARE * n_vals)):
         return None
     return votes.most_common(1)[0][0]
 
 
 def replace_record(record: Dict[str, Any], store: Dict[str, Any], frozen: Optional[Set[str]] = None,
-                   basis_accn: Optional[str] = None, ticker: Optional[str] = None) -> List[Tuple[str, Any, Any]]:
+                   basis_accn: Optional[str] = None, ticker: Optional[str] = None, labels: Any = None) -> List[Tuple[str, Any, Any]]:
     """record（年次）の定義の違いのセルを Layer3 の val で置き換える（その場で）。戻り値: [(項目, 前, 後)]。frozen は凍結した項目名。
     basis_accn（最新の 10-K の申告番号。basis_mix.latest_annual_accn）を渡すと、改訂のセル（PL・EPS・株数）のうち val がその申告のものも置き換える。
     None（既定）は改訂を置き換えない（段3のまま）。ticker は EPS・株数の分割の印と年次の台帳（known_error）に使う（無ければ record["ticker"]）"""
     if not record.get("bs") and not record.get("pl") and not record.get("cf"):
         return []
-    end = resolve_annual_end(record, store)
+    end = resolve_annual_end(record, store, labels)
     if not end:
         return []
     frozen = set(frozen or set())
@@ -259,7 +262,7 @@ def frozen_fields(ticker: str, year: Any) -> Set[str]:
     return set((_load_fixed_registry().get(ticker, {}).get(str(year)) or {}).get("fields_snapshot", []))
 
 
-def replace_from_layer3(ticker: str, parsed: Dict[str, Any], store: Optional[Dict[str, Any]] = None) -> int:
+def replace_from_layer3(ticker: str, parsed: Dict[str, Any], store: Optional[Dict[str, Any]] = None, labels: Any = None) -> int:
     """parse_company_facts の戻り（parsed['annual']）に同じ置き換えを当てる。置き換えたセルの数"""
     annual = (parsed or {}).get("annual") or {}
     if not annual:
@@ -272,5 +275,5 @@ def replace_from_layer3(ticker: str, parsed: Dict[str, Any], store: Optional[Dic
     n = 0
     for year, rec in annual.items():
         rec.setdefault("period", year)
-        n += len(replace_record(rec, store, frozen_fields(ticker, year), basis, ticker))
+        n += len(replace_record(rec, store, frozen_fields(ticker, year), basis, ticker, labels))
     return n

@@ -30,6 +30,7 @@ fail-before/pass-after確認に特化する）。
 import os
 
 from common.sec_data.parser import SECParser
+from common.sec_data.fiscal_label import own_override_is_safe
 
 _DATA_DIR = os.path.normpath(os.path.join(os.path.dirname(__file__), "..", "common", "sec_data", "data"))
 
@@ -131,7 +132,7 @@ class TestCrmTypeFyTagMismatchOverride:
         """_own_override_is_safe()を直接呼び、existing_fy_tag!=year かつ
         own_fy_tag==year のときにTrue（上書き許可）を返すことを確認"""
         parser = SECParser()
-        ok = parser._own_override_is_safe(
+        ok = own_override_is_safe(
             year=2011, own_end_date="2012-01-31", fiscal_end_month=1,
             annual_end_dates={2011: "2011-01-31"},
             annual_durations={2011: None},
@@ -146,7 +147,7 @@ class TestCrmTypeFyTagMismatchOverride:
         """existing_fy_tag/own_fy_tag省略時（デフォルトNone）は従来通り
         Falseのまま（後方互換の確認）"""
         parser = SECParser()
-        ok = parser._own_override_is_safe(
+        ok = own_override_is_safe(
             year=2011, own_end_date="2012-01-31", fiscal_end_month=1,
             annual_end_dates={2011: "2011-01-31"},
             annual_durations={2011: None},
@@ -166,7 +167,7 @@ class TestWmtTypeProtectionStillHolds:
     def test_own_override_is_safe_blocks_when_existing_fy_tag_matches_year(self):
         parser = SECParser()
         accn_reportdate = {"WMT-FY2009-ACCN": "2009-01-31"}
-        ok = parser._own_override_is_safe(
+        ok = own_override_is_safe(
             year=2009, own_end_date="2010-01-31", fiscal_end_month=1,
             annual_end_dates={2009: "2009-01-31"},
             annual_durations={2009: 365},
