@@ -918,8 +918,6 @@ _MARKET_PULSE.update(
         "${RUNNER_TEMP}/headlines_pending.json":
             "その回の見出しの積み足しの入力（items・訳と判定・取得の時刻・回・配信元の結果）。GitHub Actions の一時のフォルダに置き、同じ job の"
             "headlines_push.py が push の衝突のときに見出しのファイルをリモートの版に戻してから積み足し直すのに読む（commit しない。手元では書かない）",
-        "src/market/market_pulse/02_market_rss.txt":
-            "市況のニュースを取るRSSの一覧（Google Newsの検索7本）。**コードの書き手は無い（人の手で書く静的なファイル）**。collect_and_send.py の get_market_news が読む",
         "メール（GMAIL_PASSWORD・GMAIL_USER）": "その日の市況の判定・AIの見解のGmailへの送信（自分あて）",
     },
     DECISION_DEFAULT="残す（2026-10-23）",
@@ -962,7 +960,7 @@ _MARKET_PULSE.update(
     PAGE_CHECKS=[],
 
     SECTION_DECISIONS={},
-    # 02_market_rss.txt（人の手で書くRSSの一覧、.py でない入力）も出力に加え、読み手を出す
+    # .py でない入力（2026-12-19 に 02_market_rss.txt を削除した後は無いが、設定は残す）
 EXTRA_OUTPUT_DIRS=("src/market/market_pulse",),
 )
 _COMMON = dict(_SEC)

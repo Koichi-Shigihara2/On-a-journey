@@ -2,7 +2,6 @@ import os
 import sys
 import math
 import urllib.request
-import feedparser
 import smtplib
 from email.mime.text import MIMEText
 from datetime import datetime, timezone, timedelta
@@ -14,8 +13,6 @@ import re
 XAI_API_KEY  = os.getenv("XAI_API_KEY")
 GMAIL_USER = os.getenv("GMAIL_USER")
 GMAIL_PASSWORD = os.getenv("GMAIL_PASSWORD")
-# RSSファイルはスクリプトと同じ scr/ ディレクトリに配置
-RSS_LIST_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "02_market_rss.txt")
 
 JST = timezone(timedelta(hours=9))
 

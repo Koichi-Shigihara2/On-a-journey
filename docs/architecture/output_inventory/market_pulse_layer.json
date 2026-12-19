@@ -10,12 +10,12 @@
     {
      "file": "src/market/market_pulse/collect_and_send.py",
      "func": "save_data_to_json_and_csv",
-     "line": 1819
+     "line": 1816
     },
     {
      "file": "src/market/market_pulse/collect_and_send.py",
      "func": "save_data_to_json_and_csv",
-     "line": 1826
+     "line": 1823
     }
    ],
    "writers_outside_layer": [],
@@ -28,7 +28,7 @@
    "readers": [
     {
      "file": "src/market/market_pulse/collect_and_send.py",
-     "line": 26,
+     "line": 23,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "grep",
@@ -82,73 +82,6 @@
    "reader_count_compute": 0,
    "group": "1件",
    "note": "market_data.json の指標を平らにした1日1行（指標_value 等）。**AIの出力（Grok）**: summary 列（judgment 列は summary から取り出す）",
-   "decision": "残す（2026-10-23）"
-  },
-  {
-   "path": "src/market/market_pulse/02_market_rss.txt",
-   "kind": "ファイル",
-   "writers": [],
-   "writers_outside_layer": [],
-   "extra": true,
-   "launched_by": [],
-   "files_tracked": 1,
-   "top_keys_sampled_files": 1,
-   "top_keys": [],
-   "readers": [
-    {
-     "file": "src/market/market_pulse/collect_and_send.py",
-     "line": 18,
-     "func": "<module>",
-     "how": "保存済みファイル",
-     "via": "grep",
-     "type": "Python"
-    }
-   ],
-   "readers_compute": [],
-   "producers": [],
-   "screens": [
-    {
-     "page": "docs/market-monitor/market-pulse/index.html",
-     "how": "経由（src/market/market_pulse/collect_and_send.py → docs/market-monitor/market-pulse/data/market_data.json）"
-    },
-    {
-     "page": "docs/value-monitor/adjusted_eps_analyzer/index.html",
-     "how": "経由（src/market/market_pulse/collect_and_send.py → docs/market-monitor/market-pulse/data/latest.json）"
-    },
-    {
-     "page": "docs/value-monitor/hypecore/detail.html",
-     "how": "経由（src/market/market_pulse/collect_and_send.py → docs/market-monitor/market-pulse/data/latest.json）"
-    },
-    {
-     "page": "docs/value-monitor/hypecore/index.html",
-     "how": "経由（src/market/market_pulse/collect_and_send.py → docs/market-monitor/market-pulse/data/latest.json）"
-    },
-    {
-     "page": "docs/value-monitor/stonks-silo/index.html",
-     "how": "経由（src/market/market_pulse/collect_and_send.py → docs/market-monitor/market-pulse/data/latest.json）"
-    },
-    {
-     "page": "docs/value-monitor/tanuki_score/index.html",
-     "how": "経由（src/market/market_pulse/collect_and_send.py → docs/market-monitor/market-pulse/data/latest.json）"
-    },
-    {
-     "page": "docs/value-monitor/tanuki_valuation/index.html",
-     "how": "経由（src/market/market_pulse/collect_and_send.py → docs/market-monitor/market-pulse/data/latest.json）"
-    },
-    {
-     "page": "docs/value-monitor/tanuki_valuation/stock.html",
-     "how": "経由（src/market/market_pulse/collect_and_send.py → docs/market-monitor/market-pulse/data/latest.json）"
-    }
-   ],
-   "definitions": [],
-   "decision_effect": [
-    "Market Pulse（市況の判定・8段階の結論・天気）"
-   ],
-   "reader_count": 1,
-   "reader_count_test": 0,
-   "reader_count_compute": 0,
-   "group": "1件",
-   "note": "市況のニュースを取るRSSの一覧（Google Newsの検索7本）。**コードの書き手は無い（人の手で書く静的なファイル）**。collect_and_send.py の get_market_news が読む",
    "decision": "残す（2026-10-23）"
   },
   {
@@ -300,7 +233,7 @@
     },
     {
      "file": "src/market/market_pulse/collect_and_send.py",
-     "line": 27,
+     "line": 24,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "grep",
@@ -308,7 +241,7 @@
     },
     {
      "file": "src/market/market_pulse/collect_and_send.py",
-     "line": 232,
+     "line": 229,
      "func": "compute_sentiment",
      "how": "保存済みファイル",
      "via": "src/market/market_pulse/collect_and_send.py::_load_latest_breadth",
@@ -316,7 +249,7 @@
     },
     {
      "file": "src/market/market_pulse/collect_and_send.py",
-     "line": 379,
+     "line": 376,
      "func": "_load_latest_breadth",
      "how": "保存済みファイル",
      "via": "AST",
@@ -324,7 +257,7 @@
     },
     {
      "file": "src/market/market_pulse/collect_and_send.py",
-     "line": 1907,
+     "line": 1904,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "src/market/market_pulse/collect_and_send.py::_load_latest_breadth",
@@ -332,7 +265,7 @@
     },
     {
      "file": "src/market/market_pulse/collect_and_send.py",
-     "line": 1967,
+     "line": 1964,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "src/market/market_pulse/collect_and_send.py::_load_latest_breadth",
@@ -644,7 +577,7 @@
     },
     {
      "file": "src/market/market_pulse/collect_and_send.py",
-     "line": 2028,
+     "line": 2025,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "src/market/market_pulse/postmortem_hypotheses.py::_load",
@@ -652,7 +585,7 @@
     },
     {
      "file": "src/market/market_pulse/collect_and_send.py",
-     "line": 2034,
+     "line": 2031,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "src/market/market_pulse/postmortem_hypotheses.py::path_for",
@@ -844,8 +777,8 @@
    "launched_by": [
     ".github/workflows/Market_Pulse_Update.yml"
    ],
-   "files_tracked": 90,
-   "top_keys_sampled_files": 90,
+   "files_tracked": 91,
+   "top_keys_sampled_files": 91,
    "top_keys": [
     {
      "key": "date_et",
@@ -1035,7 +968,7 @@
     {
      "file": "src/market/market_pulse/collect_and_send.py",
      "func": "save_data_to_json_and_csv",
-     "line": 1793
+     "line": 1790
     }
    ],
    "writers_outside_layer": [],
@@ -1733,7 +1666,7 @@
     {
      "file": "src/market/market_pulse/collect_and_send.py",
      "func": "save_data_to_json_and_csv",
-     "line": 1791
+     "line": 1788
     }
    ],
    "writers_outside_layer": [],
@@ -1938,7 +1871,7 @@
     },
     {
      "file": "src/market/market_pulse/collect_and_send.py",
-     "line": 25,
+     "line": 22,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "grep",
@@ -1946,7 +1879,7 @@
     },
     {
      "file": "src/market/market_pulse/collect_and_send.py",
-     "line": 563,
+     "line": 560,
      "func": "_load_tech_pulse_history",
      "how": "保存済みファイル",
      "via": "AST",
@@ -1954,7 +1887,7 @@
     },
     {
      "file": "src/market/market_pulse/collect_and_send.py",
-     "line": 592,
+     "line": 589,
      "func": "_load_prev_tech_pulse_score",
      "how": "保存済みファイル",
      "via": "AST",
@@ -1962,7 +1895,7 @@
     },
     {
      "file": "src/market/market_pulse/collect_and_send.py",
-     "line": 611,
+     "line": 608,
      "func": "_load_recent_entries",
      "how": "保存済みファイル",
      "via": "AST",
@@ -1970,7 +1903,7 @@
     },
     {
      "file": "src/market/market_pulse/collect_and_send.py",
-     "line": 679,
+     "line": 676,
      "func": "_load_div_history",
      "how": "保存済みファイル",
      "via": "AST",
@@ -1978,7 +1911,7 @@
     },
     {
      "file": "src/market/market_pulse/collect_and_send.py",
-     "line": 1913,
+     "line": 1910,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "src/market/market_pulse/collect_and_send.py::_load_recent_entries",
@@ -1986,7 +1919,7 @@
     },
     {
      "file": "src/market/market_pulse/collect_and_send.py",
-     "line": 1923,
+     "line": 1920,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "src/market/market_pulse/collect_and_send.py::_load_tech_pulse_history",
@@ -1994,7 +1927,7 @@
     },
     {
      "file": "src/market/market_pulse/collect_and_send.py",
-     "line": 1926,
+     "line": 1923,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "src/market/market_pulse/collect_and_send.py::_load_prev_tech_pulse_score",
@@ -2002,7 +1935,7 @@
     },
     {
      "file": "src/market/market_pulse/collect_and_send.py",
-     "line": 1935,
+     "line": 1932,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "src/market/market_pulse/collect_and_send.py::_load_div_history",
@@ -2010,7 +1943,7 @@
     },
     {
      "file": "src/market/market_pulse/collect_and_send.py",
-     "line": 1999,
+     "line": 1996,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "src/market/market_pulse/collect_and_send.py::_load_recent_entries",
@@ -2663,7 +2596,7 @@
     },
     {
      "file": "src/market/market_pulse/collect_and_send.py",
-     "line": 2022,
+     "line": 2019,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "src/market/market_pulse/postmortem_materials.py::path_for",
@@ -2671,7 +2604,7 @@
     },
     {
      "file": "src/market/market_pulse/collect_and_send.py",
-     "line": 2028,
+     "line": 2025,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "src/market/market_pulse/postmortem_materials.py::path_for",
@@ -2832,7 +2765,7 @@
     },
     {
      "file": "src/market/market_pulse/collect_and_send.py",
-     "line": 2034,
+     "line": 2031,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "src/market/market_pulse/postmortem_page.py::run_nightly",
@@ -3066,7 +2999,7 @@
     },
     {
      "file": "src/market/market_pulse/collect_and_send.py",
-     "line": 2034,
+     "line": 2031,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "src/market/market_pulse/postmortem_page.py::run_nightly",
@@ -3246,7 +3179,7 @@
     {
      "file": "src/market/market_pulse/collect_and_send.py",
      "func": "send_email",
-     "line": 1845
+     "line": 1842
     }
    ],
    "writers_outside_layer": [],
@@ -3839,7 +3772,7 @@
    "dir": "src/market/market_pulse",
    "file": "src/market/market_pulse/collect_and_send.py",
    "decision": "残す（2026-10-23）",
-   "lines": 2057,
+   "lines": 2054,
    "workflows": [
     ".github/workflows/Market_Pulse_Update.yml"
    ],
@@ -4123,7 +4056,7 @@
   }
  ],
  "stop_condition": {
-  "outputs": 13,
+  "outputs": 12,
   "outputs_with_writer_outside_layer": [],
   "unresolved_write_sites": [],
   "python_read_sites_into_layer_resolved": 29,
@@ -4141,7 +4074,7 @@
     "path": "<?>"
    }
   ],
-  "name_hit_sites_resolved": 42,
+  "name_hit_sites_resolved": 41,
   "name_hit_sites_undetermined": [
    {
     "file": "common/method_change.py",
@@ -4169,7 +4102,7 @@
    }
   ],
   "ratio_writer": 0.0,
-  "ratio_reader": 0.078,
+  "ratio_reader": 0.079,
   "threshold": 0.1,
   "hit": false
  },
@@ -10421,7 +10354,6 @@
    {
     "key": "prev_close",
     "sources": [
-     "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.json",
      "docs/market-monitor/market-pulse/data/materials/{date_et}.json"
     ],
@@ -10458,7 +10390,6 @@
    {
     "key": "raw_change_percent",
     "sources": [
-     "docs/market-monitor/market-pulse/data/latest.json",
      "docs/market-monitor/market-pulse/data/market_data.json"
     ],
     "parents": [
