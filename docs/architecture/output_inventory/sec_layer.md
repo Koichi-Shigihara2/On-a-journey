@@ -9,7 +9,7 @@
 
 **件数**: 出力 24（ファイル 23・人が見るもの 1）／読み手0件 0／テストだけ 0／1件 7／2件以上 16／規則の二重 0（検出式 6種のうち。SEC層のファイルを含むもの 0）
 
-**誰も読まないキー**: **61**（この段階のJSONのキーで今の書き手のコードにある 495 のうち。下の「誰も読まないキー」。今の書き手のコードに無いキー 84 は数えない）
+**誰も読まないキー**: **62**（この段階のJSONのキーで今の書き手のコードにある 501 のうち。下の「誰も読まないキー」。今の書き手のコードに無いキー 84 は数えない）
 
 **止める条件**（1割）: 書き手が外にもある・書き手のパスを決めきれない 0＋2件（7.7%）、読み方を決めきれない読み込み 1件＋ファイル名で当たった行 5件／解決できた読み込み 70件＋ファイル名で当たった行 91件（3.6%）→ 当たらない
 
@@ -20,7 +20,7 @@
 - `common/method_change.py` 行 47（`docs/common/sec_data/rotce/_summary.json`）: `"rotce_summary": ("docs/common/sec_data/rotce", "_summary.json"),`
 - `common/sec_data/quarterly_bs.py` 行 230（`common/sec_data/data/{T}/quarterly_{Q}.json`）: `tickers = tickers or sorted(os.path.basename(d) for d in glob.glob(os.path.join(data_dir, "*")) if glob.glob(os.path.joi`
 - `common/sec_data/update.py` 行 97（`common/sec_data/data/{T}/company_facts.json`）: `with open(os.path.join(ticker_dir, "company_facts.json"), "w", encoding="utf-8") as f:`
-- `tools/sim/annual_layer3_apply.py` 行 20（`common/sec_data/data/{T}/annual_{YYYY}.json`）: `tickers = tickers or sorted(os.path.basename(d) for d in glob.glob(os.path.join(DATA_DIR, "*")) if glob.glob(os.path.joi`
+- `tools/sim/annual_layer3_apply.py` 行 21（`common/sec_data/data/{T}/annual_{YYYY}.json`）: `tickers = tickers or sorted(os.path.basename(d) for d in glob.glob(os.path.join(DATA_DIR, "*")) if glob.glob(os.path.joi`
 
 ## 消したもの（段階2、2026-10-20）
 
@@ -120,7 +120,7 @@
 
 ### `common/sec_data/data/_freshness.json`（2件以上）
 - 起動元: .github/workflows/SEC_Data_Update.yml
-- 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `counts`(4)・`generated_at`(5)・`tickers`(6)
+- 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `counts`(4)・`generated_at`(5)・`last_partial_run_at`(2)・`tickers`(6)
 - Python・保存済みファイル: `common/sec_data/freshness.py` 行 19・147
 - Python・保存済みファイル: `common/sec_data/report_consistency_check.py` 行 1795・3680・3758（経由 `common/sec_data/freshness.py::load`）
 - Python・保存済みファイル: `common/system_health.py` 行 904・1589・1712（経由 `common/sec_data/freshness.py::load`）
@@ -143,7 +143,7 @@
 
 ### `common/sec_data/data/{T}/annual_{YYYY}.json`（2件以上）
 - 起動元: .github/workflows/SEC_Data_Update.yml
-- 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `bs`(13)・`bs_provenance`(7)・`bs_tag_sources`(1)・`cf`(9)・`cf_provenance`(5)・`data_quality`(2)・`form`(6)・`other`(3)・`other_provenance`(0)・`period`(11)・`pl`(18)・`pl_provenance`(5)・`replace_marks`(0)・`shares`(2)・`shares_provenance`(0)・`ticker`(17)
+- 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `bs`(13)・`bs_provenance`(7)・`bs_tag_sources`(1)・`cf`(9)・`cf_provenance`(5)・`data_quality`(2)・`form`(6)・`known_error_marks`(0)・`other`(3)・`other_provenance`(0)・`period`(11)・`pl`(18)・`pl_provenance`(5)・`replace_marks`(0)・`shares`(2)・`shares_provenance`(0)・`ticker`(17)
 - Python・保存済みファイル: `common/screening/dcf_validity_checker.py` 行 66・79・80・166・203・226・254・364・367・368・369・370 ほか2（経由 `common/screening/dcf_validity_checker.py::_load_annual`、`common/screening/dcf_validity_checker.py::_load_json`）
 - Python・保存済みファイル: `common/sec_data/parser.py` 行 510・819・4045・4051・4128（経由 `common/sec_data/parser.py::SECParser._apply_fixed_registry_freeze`）
 - Python・保存済みファイル: `common/sec_data/report_consistency_check.py` 行 412・429・606・608・680・761・763・1021・1111・1279・1333・1374 ほか20（経由 `common/screening/dcf_validity_checker.py::_load_annual`、`common/sec_data/report_consistency_check.py::_check_annual_da_partial_concept`、`common/sec_data/report_consistency_check.py::_check_fixed_registry_integrity` ほか）
@@ -156,7 +156,7 @@
 - Python・保存済みファイル: `src/value/tanuki_valuation/calculator/adjustments.py` 行 1384
 - Python・保存済みファイル: `src/value/tanuki_valuation/core_calculator.py` 行 337・1068（経由 `src/value/tanuki_valuation/calculator/adjustments.py::capitalize_rd`）
 - Python・保存済みファイル: `src/value/tanuki_valuation/pipeline.py` 行 484・490・493・529・1003・1016・1017・1066・1088・1137・1149・1161 ほか7（経由 `common/sec_data/roic.py::calc_roic_wacc_ratio`、`src/value/tanuki_valuation/calculator/adjustments.py::capitalize_rd`、`src/value/tanuki_valuation/pipeline.py::TanukiValuationPipeline._calc_g_fundamental` ほか）
-- Python・保存済みファイル: `tools/sim/annual_layer3_apply.py` 行 22・41（経由 `tools/sim/annual_layer3_apply.py::regenerate`）
+- Python・保存済みファイル: `tools/sim/annual_layer3_apply.py` 行 23・44（経由 `tools/sim/annual_layer3_apply.py::regenerate`）
 - テスト・保存済みファイル: `tests/test_bs_field_cross_year_misselect.py` 行 304・314（経由 `common/sec_data/parser.py::SECParser._apply_fixed_registry_freeze`）
 - テスト・保存済みファイル: `tests/test_check31_fields_snapshot_hash.py` 行 63・67・75・82・96・105（経由 `common/sec_data/report_consistency_check.py::_check_fixed_registry_integrity`）
 - テスト・保存済みファイル: `tests/test_check41_registration_ng.py` 行 40・89（経由 `common/sec_data/report_consistency_check.py::_check_operating_income_reconstruction_scope`、`common/sec_data/report_consistency_check.py::_check_revenue_net_income_reconciliation`）
@@ -194,10 +194,10 @@
 
 ### `common/sec_data/data/{T}/bs_lines/{accn}.json`（2件以上）
 - 起動元: .github/workflows/Market_Data_Weekly_Update.yml・.github/workflows/SEC_Data_Update.yml
-- 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `accn`(14)・`concepts`(4)・`filed`(18)・`form`(18)・`lines`(7)・`reason`(16)・`role`(4)・`source_files`(2)・`status`(16)
+- 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `accn`(15)・`concepts`(4)・`filed`(18)・`form`(18)・`lines`(7)・`reason`(16)・`role`(4)・`source_files`(2)・`status`(16)
 - Python・保存済みファイル: `common/multiples.py` 行 398（経由 `common/sec_data/bs_lines.py::load_records`）
 - Python・保存済みファイル: `common/profitability.py` 行 585（経由 `common/sec_data/bs_lines.py::load_records`）
-- Python・保存済みファイル: `common/sec_data/basis_mix.py` 行 186（経由 `common/sec_data/bs_lines.py::load_records`）
+- Python・保存済みファイル: `common/sec_data/basis_mix.py` 行 202（経由 `common/sec_data/bs_lines.py::load_records`）
 - Python・保存済みファイル: `common/sec_data/bs_lines.py` 行 214・241・344・410・439・470（経由 `common/sec_data/bs_lines.py::load_records`）
 - Python・保存済みファイル: `common/sec_data/cf_lines.py` 行 380（経由 `common/sec_data/bs_lines.py::load_records`）
 - Python・保存済みファイル: `common/sec_data/layer3_builder.py` 行 1826・1828（経由 `common/sec_data/bs_lines.py::load_records`）
@@ -206,7 +206,7 @@
 - Python・保存済みファイル: `common/sec_data/report_consistency_check.py` 行 1118（経由 `common/sec_data/bs_lines.py::load_records`）
 - Python・保存済みファイル: `common/sec_data/rotce.py` 行 425（経由 `common/sec_data/bs_lines.py::load_records`）
 - Python・保存済みファイル: `common/sec_data/update.py` 行 216・282・381（経由 `common/sec_data/bs_lines.py::load_records`）
-- Python・保存済みファイル: `common/sec_data/val_guard.py` 行 154（経由 `common/sec_data/bs_lines.py::load_records`）
+- Python・保存済みファイル: `common/sec_data/val_guard.py` 行 178（経由 `common/sec_data/bs_lines.py::load_records`）
 - Python・保存済みファイル: `common/stage_v2.py` 行 327（経由 `common/sec_data/bs_lines.py::load_records`）
 - Python・保存済みファイル: `src/tail/kpi_proposer.py` 行 545（経由 `common/sec_data/bs_lines.py::load_records`）
 - Python・保存済みファイル: `src/tail/quarterly_review_generator.py` 行 270・1599（経由 `common/sec_data/bs_lines.py::load_records`）
@@ -250,10 +250,10 @@
 
 ### `common/sec_data/data/{T}/cf_lines/{accn}.json`（2件以上）
 - 起動元: .github/workflows/Market_Data_Weekly_Update.yml・.github/workflows/SEC_Data_Update.yml
-- 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `accn`(11)・`filed`(15)・`form`(14)・`lines`(4)・`reason`(12)・`role`(2)・`source_files`(1)・`status`(12)
+- 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `accn`(12)・`filed`(15)・`form`(14)・`lines`(4)・`reason`(12)・`role`(2)・`source_files`(1)・`status`(12)
 - Python・保存済みファイル: `common/multiples.py` 行 398（経由 `common/sec_data/cf_lines.py::load_records`）
 - Python・保存済みファイル: `common/profitability.py` 行 585（経由 `common/sec_data/cf_lines.py::load_records`）
-- Python・保存済みファイル: `common/sec_data/basis_mix.py` 行 186（経由 `common/sec_data/cf_lines.py::load_records`）
+- Python・保存済みファイル: `common/sec_data/basis_mix.py` 行 202（経由 `common/sec_data/cf_lines.py::load_records`）
 - Python・保存済みファイル: `common/sec_data/cf_lines.py` 行 269・380・525・567（経由 `common/sec_data/cf_lines.py::load_records`）
 - Python・保存済みファイル: `common/sec_data/layer3_builder.py` 行 740・757・844・1821（経由 `common/sec_data/cf_lines.py::load_records`）
 - Python・保存済みファイル: `common/sec_data/parser.py` 行 811・3973（経由 `common/sec_data/cf_lines.py::load_records`）
@@ -261,7 +261,7 @@
 - Python・保存済みファイル: `common/sec_data/reader.py` 行 56・143（経由 `common/sec_data/cf_lines.py::load_records`）
 - Python・保存済みファイル: `common/sec_data/rotce.py` 行 425（経由 `common/sec_data/cf_lines.py::load_records`）
 - Python・保存済みファイル: `common/sec_data/update.py` 行 216・282・381（経由 `common/sec_data/cf_lines.py::load_records`）
-- Python・保存済みファイル: `common/sec_data/val_guard.py` 行 154（経由 `common/sec_data/cf_lines.py::load_records`）
+- Python・保存済みファイル: `common/sec_data/val_guard.py` 行 178（経由 `common/sec_data/cf_lines.py::load_records`）
 - Python・保存済みファイル: `common/stage_v2.py` 行 327（経由 `common/sec_data/cf_lines.py::load_records`）
 - Python・保存済みファイル: `src/tail/kpi_proposer.py` 行 545（経由 `common/sec_data/cf_lines.py::load_records`）
 - Python・保存済みファイル: `src/tail/quarterly_review_generator.py` 行 270・1599（経由 `common/sec_data/cf_lines.py::load_records`）
@@ -302,9 +302,9 @@
 - 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `cik`(8)・`entityName`(4)・`facts`(22)
 - Python・保存済みファイル: `common/multiples.py` 行 375・388・398・432・458（経由 `common/sec_data/layer3_builder.py::load_company_facts`）
 - Python・保存済みファイル: `common/profitability.py` 行 585・593（経由 `common/sec_data/layer3_builder.py::load_company_facts`）
-- Python・保存済みファイル: `common/sec_data/annual_layer3.py` 行 181（経由 `common/sec_data/layer3_builder.py::load_company_facts`）
+- Python・保存済みファイル: `common/sec_data/annual_layer3.py` 行 218（経由 `common/sec_data/layer3_builder.py::load_company_facts`）
 - Python・保存済みファイル: `common/sec_data/audit.py` 行 157・160・227・382・491（経由 `common/sec_data/audit.py::audit_ticker`）
-- Python・保存済みファイル: `common/sec_data/basis_mix.py` 行 186（経由 `common/sec_data/layer3_builder.py::load_company_facts`）
+- Python・保存済みファイル: `common/sec_data/basis_mix.py` 行 202（経由 `common/sec_data/layer3_builder.py::load_company_facts`）
 - Python・保存済みファイル: `common/sec_data/bs_lines.py` 行 208・211・470（経由 `common/sec_data/bs_lines.py::backfill_ticker`）
 - Python・保存済みファイル: `common/sec_data/fetcher.py` 行 527・531
 - Python・保存済みファイル: `common/sec_data/fye_change_candidate_scan.py` 行 100・151・168（経由 `common/sec_data/fetcher.py::load_company_facts`）
@@ -317,7 +317,7 @@
 - Python・保存済みファイル: `common/sec_data/revenue_tag_conflict_check.py` 行 91・176・188（経由 `common/sec_data/fetcher.py::load_company_facts`）
 - Python・保存済みファイル: `common/sec_data/rotce.py` 行 425・431・705・745（経由 `common/sec_data/layer3_builder.py::load_company_facts`）
 - Python・保存済みファイル: `common/sec_data/update.py` 行 59・147・202・224・232・271・282・381・511・514（経由 `common/sec_data/fetcher.py::load_company_facts`、`common/sec_data/layer3_builder.py::load_company_facts`、`common/sec_data/parser.py::SECParser.parse_company_facts`）
-- Python・保存済みファイル: `common/sec_data/val_guard.py` 行 154（経由 `common/sec_data/layer3_builder.py::load_company_facts`）
+- Python・保存済みファイル: `common/sec_data/val_guard.py` 行 178（経由 `common/sec_data/layer3_builder.py::load_company_facts`）
 - Python・保存済みファイル: `common/stage_v2.py` 行 327（経由 `common/sec_data/layer3_builder.py::load_company_facts`）
 - Python・保存済みファイル: `common/system_health.py` 行 89・799・1576・1587・1712（経由 `common/sec_data/audit.py::audit_ticker`、`common/sec_data/registration_validator.py::check_p4_orphan_configs`）
 - Python・保存済みファイル: `src/tail/kpi_proposer.py` 行 182・545・715・773・814（経由 `common/sec_data/fetcher.py::load_company_facts`、`common/sec_data/layer3_builder.py::load_company_facts`）
@@ -334,7 +334,7 @@
 - Python・保存済みファイル: `src/value/tanuki_valuation/calculator/segment_growth_xbrl.py` 行 214・258・309・368（経由 `common/sec_data/layer3_builder.py::load_company_facts`）
 - Python・保存済みファイル: `src/value/tanuki_valuation/data_fetcher.py` 行 707・718・947（経由 `common/sec_data/layer3_builder.py::load_company_facts`、`common/sec_data/reader.py::SECReader._finance_lease`）
 - Python・保存済みファイル: `src/value/tanuki_valuation/pipeline.py` 行 441・466・1229・3137・3160・3314・3543・3683・3719（経由 `common/sec_data/layer3_builder.py::load_company_facts`、`common/sec_data/reader.py::SECReader._finance_lease`）
-- Python・保存済みファイル: `tools/sim/annual_layer3_apply.py` 行 23（経由 `common/sec_data/layer3_builder.py::load_company_facts`）
+- Python・保存済みファイル: `tools/sim/annual_layer3_apply.py` 行 24（経由 `common/sec_data/layer3_builder.py::load_company_facts`）
 - Python・保存済みファイル: `tools/sim/regen_derived.py` 行 27・33・48・49（経由 `common/sec_data/fetcher.py::load_company_facts`、`common/sec_data/layer3_builder.py::load_company_facts`）
 - Python・保存済みファイル: `tools/sim/sim.py` 行 183（経由 `common/sec_data/layer3_builder.py::load_company_facts`）
 - テスト・保存済みファイル: `tests/test_audit_market_data_switch.py` 行 66・71・78（経由 `common/sec_data/audit.py::audit_ticker`）
@@ -541,7 +541,7 @@
 - Python・その場で計算: `src/universe/shallow_screen.py` 行 150（経由 `common/sec_data/ttm_calculator.py::calc_ttm_series`）
 - Python・その場で計算: `src/value/stonks_silo/financial_as_of.py` 行 40（経由 `common/sec_data/ttm_calculator.py::calc_ttm_series`）
 - Python・保存済みファイル: `common/sec_data/audit.py` 行 81・86・227・382・491（経由 `common/sec_data/audit.py::audit_ticker`）
-- Python・保存済みファイル: `common/sec_data/basis_mix.py` 行 177・179
+- Python・保存済みファイル: `common/sec_data/basis_mix.py` 行 193・195
 - Python・保存済みファイル: `common/sec_data/registration_validator.py` 行 79・100・101・108・191・219・236・284・332・449・465・473 ほか5（経由 `common/sec_data/registration_validator.py::_load_json`、`common/sec_data/registration_validator.py::_ttm_end`）
 - Python・保存済みファイル: `common/sec_data/report_consistency_check.py` 行 876・883・1742・2647・3472・3640・3758（経由 `common/sec_data/basis_mix.py::load`、`common/sec_data/report_consistency_check.py::_check_ttm_parser_layer3_reconciliation`）
 - Python・保存済みファイル: `common/sec_data/rollback_failed.py` 行 46・57・95・112（経由 `common/sec_data/rollback_failed.py::ticker_paths`）
@@ -700,6 +700,7 @@
 - `interest_income`（`common/sec_data/data/{T}/annual_{YYYY}.json`）
 - `investing_cash_flow`（`common/sec_data/ttm/{T}_ttm_series.json`）
 - `lab`（`common/sec_data/data/{T}/cf_lines/{accn}.json`）: 残す（監査用）: 貸借・CF の行の出所（どの申告のどの行〈lab・role〉から作ったか）。TCE・CapEx の値が疑わしいとき、人（Claude Code）が bs_lines・cf_lines を開いて元の行を辿る
+- `last_partial_run_at`（`common/sec_data/data/_freshness.json`）
 - `last_quarter`（`docs/common/sec_data/rotce/{T}.json`）: 残す（監査用）: ROTCE・P/TBV のパーセンタイルの基準（何四半期の、どの系列で、どの範囲で出したか）。SOFI の『安い・高い』の判定（percentile.signal）を疑うとき、ROTCE の基準を変えた前後の比較のときに、人（Claude Code）が rotce/{T}.json・_summary.json を読む
 - `legacy_ciks_merged`（`common/sec_data/data/{T}/submissions.json`）: 残す（監査用）: 旧CIKを合併して取り込んだ銘柄の記録。取り込みの欠け・二重を調べるとき、人（Claude Code）が submissions.json を開いて読む
 - `min_quarters`（`docs/common/sec_data/rotce/_summary.json`）: 残す（監査用）: ROTCE・P/TBV のパーセンタイルの基準（何四半期の、どの系列で、どの範囲で出したか）。SOFI の『安い・高い』の判定（percentile.signal）を疑うとき、ROTCE の基準を変えた前後の比較のときに、人（Claude Code）が rotce/{T}.json・_summary.json を読む

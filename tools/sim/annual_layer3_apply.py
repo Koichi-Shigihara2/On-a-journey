@@ -10,6 +10,7 @@ sys.path.insert(0, REPO)
 os.chdir(REPO)
 
 from common.sec_data import annual_layer3 as al  # noqa: E402
+from common.sec_data.basis_mix import latest_annual_accn  # noqa: E402
 from common.sec_data.quarterly_bs import _build_store  # noqa: E402
 
 DATA_DIR = al.DATA_DIR
@@ -24,11 +25,13 @@ def regenerate(tickers=None):
         if not store or not paths:
             continue
         n = 0
+        basis = latest_annual_accn(store)         # 段4: 最新の 10-K の申告の年の改訂も置き換える
         for p in paths:
             with open(p, encoding="utf-8") as fh:
                 rec = json.load(fh)
-            ch = al.replace_record(rec, store, al.frozen_fields(t, rec.get("period")))
-            if ch:
+            before = json.dumps(rec, sort_keys=True)
+            ch = al.replace_record(rec, store, al.frozen_fields(t, rec.get("period")), basis, t)
+            if ch or json.dumps(rec, sort_keys=True) != before:       # 値を変えない印（known_error_marks）だけの更新も書く
                 with open(p, "w", encoding="utf-8") as fh:
                     json.dump(rec, fh, ensure_ascii=False, indent=2)
                 n += len(ch)

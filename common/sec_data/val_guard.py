@@ -44,6 +44,30 @@ KNOWN_ERRORS = {
     ("RCAT", "2023-04-30", "net_income"): KNOWN_ERRORS_ID,   # Q4: 年次に最初の 10-K の値、Q1〜Q3 に最新の値で世代が混ざる。−11.4 でなく −12.4
 }
 
+# (iv-年次) 既知の誤りの台帳（年次）: parser の年次のセルが上場前の SPAC の値（Layer3 の first_val）のまま。Layer3 の val は合併後の正しい値。
+# 四半期の台帳と形は同じ（銘柄, 期末日, 項目）だが、印を付けるのは parser の年次のセル（record["known_error_marks"][項目]）で、Layer3 の値ではない。
+# 値は変えない。PARSER-LAYER3-SPAC-YEAR-1（段6で古い年と一緒に直したら行を消す）。出典は SEC の 10-K 原本
+SPAC_YEAR_ID = "PARSER-LAYER3-SPAC-YEAR-1"
+KNOWN_ERRORS_ANNUAL = {
+    # SOUN 2021: 上場前の Archimedes Tech SPAC の 10-K（2022-03-09、0001213900-22-011342）の値。合併後の 10-K（2023-03-28、0001840856-23-000019）は
+    # 純損失 −79,540,000・営業損失 −65,327,000・営業CF −66,177,000
+    ("SOUN", "2021-12-31", "net_income"): SPAC_YEAR_ID,
+    ("SOUN", "2021-12-31", "operating_income"): SPAC_YEAR_ID,
+    ("SOUN", "2021-12-31", "operating_cash_flow"): SPAC_YEAR_ID,
+    # VRT 2018・2019: 上場前の GS Acquisition Holdings の 10-K（2019-03-13 0001193125-19-072362、2020-03-12 0001104659-20-032055）の値。
+    # 合併後の 10-K（2021-03-01、0001628280-21-003604）は 2018: 純損失 −314,000,000・営業CF −221,900,000、2019: 純損失 −140,800,000・営業CF 57,500,000
+    ("VRT", "2018-12-31", "net_income"): SPAC_YEAR_ID,
+    ("VRT", "2018-12-31", "operating_income"): SPAC_YEAR_ID,        # 6,370,187 は SPAC の税引前利益（信託の利息）。合併後の営業利益は Layer3 に無い
+    ("VRT", "2018-12-31", "operating_cash_flow"): SPAC_YEAR_ID,
+    ("VRT", "2019-12-31", "net_income"): SPAC_YEAR_ID,
+    ("VRT", "2019-12-31", "operating_cash_flow"): SPAC_YEAR_ID,
+}
+
+
+def annual_known_error(ticker: str, end: Optional[str], field: str) -> Optional[str]:
+    """年次の台帳（KNOWN_ERRORS_ANNUAL）に当たれば項目ID、無ければ None"""
+    return KNOWN_ERRORS_ANNUAL.get(((ticker or "").upper(), end or "", field))
+
 
 def _neighbors(series: List[dict], i: int) -> Optional[float]:
     nb = [abs(x["val"]) for x in series[max(0, i - 2):i] + series[i + 1:i + 3] if x.get("val")]

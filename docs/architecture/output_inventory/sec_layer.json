@@ -786,6 +786,10 @@
      "reader_files": 5
     },
     {
+     "key": "last_partial_run_at",
+     "reader_files": 2
+    },
+    {
      "key": "tickers",
      "reader_files": 6
     }
@@ -1302,6 +1306,10 @@
     {
      "key": "form",
      "reader_files": 6
+    },
+    {
+     "key": "known_error_marks",
+     "reader_files": 0
     },
     {
      "key": "other",
@@ -3047,7 +3055,7 @@
     },
     {
      "file": "tools/sim/annual_layer3_apply.py",
-     "line": 22,
+     "line": 23,
      "func": "regenerate",
      "how": "保存済みファイル",
      "via": "grep",
@@ -3055,7 +3063,7 @@
     },
     {
      "file": "tools/sim/annual_layer3_apply.py",
-     "line": 41,
+     "line": 44,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "tools/sim/annual_layer3_apply.py::regenerate",
@@ -3147,7 +3155,7 @@
    "top_keys": [
     {
      "key": "accn",
-     "reader_files": 14
+     "reader_files": 15
     },
     {
      "key": "concepts",
@@ -3201,7 +3209,7 @@
     },
     {
      "file": "common/sec_data/basis_mix.py",
-     "line": 186,
+     "line": 202,
      "func": "load",
      "how": "保存済みファイル",
      "via": "common/sec_data/bs_lines.py::load_records",
@@ -3353,7 +3361,7 @@
     },
     {
      "file": "common/sec_data/val_guard.py",
-     "line": 154,
+     "line": 178,
      "func": "load_marks",
      "how": "保存済みファイル",
      "via": "common/sec_data/bs_lines.py::load_records",
@@ -3853,7 +3861,7 @@
    "top_keys": [
     {
      "key": "accn",
-     "reader_files": 11
+     "reader_files": 12
     },
     {
      "key": "filed",
@@ -3903,7 +3911,7 @@
     },
     {
      "file": "common/sec_data/basis_mix.py",
-     "line": 186,
+     "line": 202,
      "func": "load",
      "how": "保存済みファイル",
      "via": "common/sec_data/cf_lines.py::load_records",
@@ -4047,7 +4055,7 @@
     },
     {
      "file": "common/sec_data/val_guard.py",
-     "line": 154,
+     "line": 178,
      "func": "load_marks",
      "how": "保存済みファイル",
      "via": "common/sec_data/cf_lines.py::load_records",
@@ -4571,7 +4579,7 @@
     },
     {
      "file": "common/sec_data/annual_layer3.py",
-     "line": 181,
+     "line": 218,
      "func": "replace_from_layer3",
      "how": "保存済みファイル",
      "via": "common/sec_data/layer3_builder.py::load_company_facts",
@@ -4619,7 +4627,7 @@
     },
     {
      "file": "common/sec_data/basis_mix.py",
-     "line": 186,
+     "line": 202,
      "func": "load",
      "how": "保存済みファイル",
      "via": "common/sec_data/layer3_builder.py::load_company_facts",
@@ -5115,7 +5123,7 @@
     },
     {
      "file": "common/sec_data/val_guard.py",
-     "line": 154,
+     "line": 178,
      "func": "load_marks",
      "how": "保存済みファイル",
      "via": "common/sec_data/layer3_builder.py::load_company_facts",
@@ -6971,7 +6979,7 @@
     },
     {
      "file": "tools/sim/annual_layer3_apply.py",
-     "line": 23,
+     "line": 24,
      "func": "regenerate",
      "how": "保存済みファイル",
      "via": "common/sec_data/layer3_builder.py::load_company_facts",
@@ -11124,7 +11132,7 @@
     },
     {
      "file": "common/sec_data/basis_mix.py",
-     "line": 177,
+     "line": 193,
      "func": "load",
      "how": "保存済みファイル",
      "via": "grep",
@@ -11132,7 +11140,7 @@
     },
     {
      "file": "common/sec_data/basis_mix.py",
-     "line": 179,
+     "line": 195,
      "func": "load",
      "how": "保存済みファイル",
      "via": "AST",
@@ -14629,12 +14637,13 @@
    "dir": "common/sec_data",
    "file": "common/sec_data/annual_layer3.py",
    "decision": "残す（2026-10-20）",
-   "lines": 188,
+   "lines": 227,
    "workflows": [],
    "code": [
     "tools/sim/annual_layer3_apply.py"
    ],
    "same_dir": [
+    "common/sec_data/basis_mix.py",
     "common/sec_data/parser.py"
    ],
    "tests": [
@@ -14669,19 +14678,22 @@
    "dir": "common/sec_data",
    "file": "common/sec_data/basis_mix.py",
    "decision": "残す（2026-10-20）",
-   "lines": 190,
+   "lines": 206,
    "workflows": [],
    "code": [
     "src/value/hypecore/hypecore.py",
     "src/value/tanuki_valuation/data_fetcher.py",
     "src/value/tanuki_valuation/pipeline.py",
+    "tools/sim/annual_layer3_apply.py",
     "tools/sim/regen_derived.py"
    ],
    "same_dir": [
+    "common/sec_data/annual_layer3.py",
     "common/sec_data/report_consistency_check.py",
     "common/sec_data/update.py"
    ],
    "tests": [
+    "tests/test_annual_layer3.py",
     "tests/test_basis_mix.py"
    ]
   },
@@ -15576,7 +15588,7 @@
    "dir": "common/sec_data",
    "file": "common/sec_data/val_guard.py",
    "decision": "残す（2026-10-20）",
-   "lines": 168,
+   "lines": 192,
    "workflows": [],
    "code": [
     "src/value/adjusted_eps_analyzer/extract_key_facts.py",
@@ -15589,6 +15601,7 @@
     "common/sec_data/quarterly_bs.py"
    ],
    "tests": [
+    "tests/test_annual_layer3.py",
     "tests/test_layer3_val_guard_stage1.py",
     "tests/test_val_guard.py"
    ]
@@ -15730,7 +15743,7 @@
    },
    {
     "file": "tools/sim/annual_layer3_apply.py",
-    "line": 20,
+    "line": 21,
     "output": "common/sec_data/data/{T}/annual_{YYYY}.json",
     "text": "tickers = tickers or sorted(os.path.basename(d) for d in glob.glob(os.path.join(DATA_DIR, \"*\")) if glob.glob(os.path.joi"
    }
@@ -16032,6 +16045,13 @@
     "note": "残す（監査用）: 貸借・CF の行の出所（どの申告のどの行〈lab・role〉から作ったか）。TCE・CapEx の値が疑わしいとき、人（Claude Code）が bs_lines・cf_lines を開いて元の行を辿る"
    },
    {
+    "key": "last_partial_run_at",
+    "sources": [
+     "common/sec_data/data/_freshness.json"
+    ],
+    "note": ""
+   },
+   {
     "key": "last_quarter",
     "sources": [
      "docs/common/sec_data/rotce/{T}.json"
@@ -16263,7 +16283,7 @@
     "note": "残す（監査用）: dimension_aggregate_registry の登録の検証コマンド。新しい銘柄を登録する手順（register_ticker）や登録の見直しのとき、人（Claude Code）がこのコマンドをそのまま実行して確かめる"
    }
   ],
-  "written_key_count": 495,
+  "written_key_count": 501,
   "stale_keys": [
    {
     "key": "acquisition",

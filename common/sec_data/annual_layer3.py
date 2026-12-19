@@ -3,14 +3,17 @@
 対象は、parser の値が Layer3 の `val`（最新の申告）とも `first_val`（その期を最初に申告した値）とも違うセルだけ
 （タグの選び方・合算の規則が違う。例: ZS・GEV・MSCI・MRVL の D&A〈parser は減価償却だけ、Layer3 は無形資産の償却も足す〉、
 MSCI の2018・2019年のキャペックス〈parser は有形固定資産だけ、Layer3 は cf_lines の規則でソフトウェアの資産計上も足す〉、
-SOFI・RKLB の2020年の純資産〈合併前の SPAC の値〉）。改訂（parser が first_val と同じ）は置き換えない（段4・5。基準の混在を作らないため）。
+SOFI・RKLB の2020年の純資産〈合併前の SPAC の値〉）。
+改訂（parser が first_val と同じ。段4、2026-12-19、案B）は、**最新の 10-K の申告（basis_mix.latest_annual_accn）が val を持つ年だけ**置き換える
+（PL・EPS・株数。引数 basis_accn。それより古い申告から来る年は原本のまま。系列を1つの申告にそろえて、基準の混在を広げない）。印は annual_layer3_revision。
 丸め（相対差 0.1% 未満）・符号だけの違いも置き換えない。
 
 置き換えない（parser のまま）もの:
   - 凍結した年・項目（fixed_registry.json の fields_snapshot。確認済みの入力）
   - Layer3 の val が 0 で parser が 0 でないセル（0 で埋めない。bs_lines の「行なし」の0）
   - 非負の項目が正→負になる置き換え
-  - EPS・株数（分割の調整の基準は段4で決める）・RPO（Layer3 は四半期だけ）
+  - 定義の違いの置き換えでの EPS・株数（改訂のセルだけ置き換え、quarterly_bs._split_mark の印を付ける。段2b と同じ規則）・RPO（Layer3 は四半期だけ）
+  - 改訂の置き換えは PL・株数だけ（REVISION_SECTIONS）。CF・BS は段5・6
 置き換えたセルは record["replace_marks"][項目] = ANNUAL_MARK と {区分}_provenance[項目] の source に残す。
 キャペックス・営業CFを置き換えたら FCF は fcf.py の式で作り直す。
 
@@ -32,12 +35,14 @@ if REPO not in sys.path:
     sys.path.insert(0, REPO)
 
 from common.sec_data.quarterly_bs import (  # noqa: E402  段1・段2の規則と同じ部品を使う（新しい規則は作らない）
-    MIN_VOTE_SHARE, MIN_VOTES, NONNEG_FIELDS, PARSER_TO_LAYER3, SPLIT_FIELDS, _build_store, _near,
+    MIN_VOTE_SHARE, MIN_VOTES, NONNEG_FIELDS, PARSER_TO_LAYER3, SPLIT_FIELDS, _build_store, _near, _split_mark, _splits,
 )
 from common.sec_data.val_guard import get_suspect  # noqa: E402
 
 DATA_DIR = os.path.join(REPO, "common", "sec_data", "data")
 ANNUAL_MARK = "annual_layer3_definition"
+REVISION_MARK = "annual_layer3_revision"      # 段4: 最新の 10-K の申告の年の改訂のセル
+REVISION_SECTIONS = {"pl", "shares"}
 ROUND_REL = 1e-3          # 相対差がこれ未満は丸め（置き換えない）
 # 置き換える項目: 年次の全項目から EPS・株数（段4）と RPO（Layer3 は四半期だけ）を除く
 REPLACED_FIELDS = {k for k in PARSER_TO_LAYER3 if k not in SPLIT_FIELDS and k != ("other", "rpo")}
@@ -85,8 +90,11 @@ def resolve_annual_end(record: Dict[str, Any], store: Dict[str, Any]) -> Optiona
     return votes.most_common(1)[0][0]
 
 
-def replace_record(record: Dict[str, Any], store: Dict[str, Any], frozen: Optional[Set[str]] = None) -> List[Tuple[str, Any, Any]]:
-    """record（年次）の定義の違いのセルを Layer3 の val で置き換える（その場で）。戻り値: [(項目, 前, 後)]。frozen は凍結した項目名"""
+def replace_record(record: Dict[str, Any], store: Dict[str, Any], frozen: Optional[Set[str]] = None,
+                   basis_accn: Optional[str] = None, ticker: Optional[str] = None) -> List[Tuple[str, Any, Any]]:
+    """record（年次）の定義の違いのセルを Layer3 の val で置き換える（その場で）。戻り値: [(項目, 前, 後)]。frozen は凍結した項目名。
+    basis_accn（最新の 10-K の申告番号。basis_mix.latest_annual_accn）を渡すと、改訂のセル（PL・EPS・株数）のうち val がその申告のものも置き換える。
+    None（既定）は改訂を置き換えない（段3のまま）。ticker は EPS・株数の分割の印と年次の台帳（known_error）に使う（無ければ record["ticker"]）"""
     if not record.get("bs") and not record.get("pl") and not record.get("cf"):
         return []
     end = resolve_annual_end(record, store)
@@ -94,8 +102,13 @@ def replace_record(record: Dict[str, Any], store: Dict[str, Any], frozen: Option
         return []
     frozen = frozen or set()
     changed: List[Tuple[str, Any, Any]] = []
+    ticker = ticker or record.get("ticker")
+    splits = None
     for (sec, f), lf in PARSER_TO_LAYER3.items():
-        if (sec, f) not in REPLACED_FIELDS or f in frozen:
+        if f in frozen or (sec, f) == ("other", "rpo"):
+            continue
+        is_split = (sec, f) in SPLIT_FIELDS
+        if not is_split and (sec, f) not in REPLACED_FIELDS and sec not in REVISION_SECTIONS:
             continue
         target = record.get(sec) or {}
         pv = target.get(f)
@@ -113,20 +126,44 @@ def replace_record(record: Dict[str, Any], store: Dict[str, Any], frozen: Option
         if abs(v3 - pv) / max(abs(pv), 1e-9) < ROUND_REL and abs(pv) > 1e3:
             continue                                                    # 丸め
         fv = e.get("first_val")
-        if fv is not None and _near(fv, pv):
-            continue                                                    # 改訂（parser は原本と同じ）は段4・5
+        revision = fv is not None and _near(fv, pv)                     # 改訂（parser は最初の申告の値＝原本と同じ）
+        mark = ANNUAL_MARK
+        if revision:
+            if basis_accn is None or sec not in REVISION_SECTIONS or e.get("accn") != basis_accn:
+                continue                                                # 最新の 10-K の申告の年だけ（案B）。それ以外は原本のまま
+            mark = REVISION_MARK
+        elif is_split or (sec, f) not in REPLACED_FIELDS:
+            continue                                                    # 定義の違いの置き換えは EPS・株数・RPO を除く
         if (sec, f) in NONNEG_FIELDS and pv > 0 and v3 < 0:
             continue
+        if is_split:
+            if splits is None:
+                splits = _splits(ticker) if ticker else []
+            sm = _split_mark(sec, f, pv, v3, end, splits)               # 段2b と同じ印（分割の調整）
+            if sm:
+                mark = f"{mark}+{sm}"
         target[f] = v3
-        record.setdefault("replace_marks", {})[f] = ANNUAL_MARK if not get_suspect(e) else f"{ANNUAL_MARK}+val_suspect:{get_suspect(e)}"
+        record.setdefault("replace_marks", {})[f] = mark if not get_suspect(e) else f"{mark}+val_suspect:{get_suspect(e)}"
         prov = record.setdefault(f"{sec}_provenance", {})
         prov[f] = {"accn": e.get("accn"), "filed": e.get("filed"), "is_own_data": True, "source": "layer3_val"}
         changed.append((f"{sec}.{f}", pv, v3))
     changed = _keep_gross_profit_identity(record, store, end, changed, frozen)
+    _mark_known_errors(record, end, ticker)
     if any((s, f) in FCF_INPUTS for s, f in (tuple(c[0].split(".")) for c in changed)):
         from common.sec_data.parser import SECParser
         SECParser._set_free_cash_flow(record)
     return changed
+
+
+def _mark_known_errors(record: Dict[str, Any], end: str, ticker: Optional[str]) -> None:
+    """年次の台帳（val_guard.KNOWN_ERRORS_ANNUAL）に当たるセルに印 known_error を付ける（値は変えない。置き換えたセルには付けない）"""
+    if not ticker:
+        return
+    from common.sec_data.val_guard import KNOWN_ERROR, annual_known_error
+    for (sec, f), lf in PARSER_TO_LAYER3.items():
+        sid = annual_known_error(ticker, end, lf)
+        if sid and (record.get(sec) or {}).get(f) is not None and f not in (record.get("replace_marks") or {}):
+            record.setdefault("known_error_marks", {})[f] = f"{KNOWN_ERROR}:{sid}"
 
 
 GP_TOL = 1e-3
@@ -181,8 +218,10 @@ def replace_from_layer3(ticker: str, parsed: Dict[str, Any], store: Optional[Dic
     store = store if store is not None else _build_store(ticker)
     if not store:
         return 0
+    from common.sec_data.basis_mix import latest_annual_accn
+    basis = latest_annual_accn(store)
     n = 0
     for year, rec in annual.items():
         rec.setdefault("period", year)
-        n += len(replace_record(rec, store, frozen_fields(ticker, year)))
+        n += len(replace_record(rec, store, frozen_fields(ticker, year), basis, ticker))
     return n

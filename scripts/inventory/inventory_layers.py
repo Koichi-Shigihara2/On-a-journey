@@ -165,6 +165,7 @@ UNREAD_KEY_NOTES: Dict[str, str] = {
     "verification_command": "残す（監査用）: dimension_aggregate_registry の登録の検証コマンド。新しい銘柄を登録する手順（register_ticker）や登録の見直しのとき、人（Claude Code）がこのコマンドをそのまま実行して確かめる",
     **{k: "残す（監査用）: 貸借・CF の行の出所（どの申告のどの行〈lab・role〉から作ったか）。TCE・CapEx の値が疑わしいとき、人（Claude Code）が bs_lines・cf_lines を開いて元の行を辿る"
        for k in ("lab", "role", "source_files")},
+    "known_error_marks": "残す（監査用）: 年次の SPAC の年（SOUN 2021・VRT 2018・2019）の parser のセルが上場前の SPAC の値＝既知の誤りの印（値は変えない）。人（Claude Code）が年次を疑うとき開いて読む。段6で直したら消える（PARSER-LAYER3-SPAC-YEAR-1）",
     "legacy_ciks_merged": "残す（監査用）: 旧CIKを合併して取り込んだ銘柄の記録。取り込みの欠け・二重を調べるとき、人（Claude Code）が submissions.json を開いて読む",
     **{k: "残す（監査用）: ROTCE・P/TBV のパーセンタイルの基準（何四半期の、どの系列で、どの範囲で出したか）。SOFI の『安い・高い』の判定（percentile.signal）を疑うとき、ROTCE の基準を変えた前後の比較のときに、人（Claude Code）が rotce/{T}.json・_summary.json を読む"
        for k in ("annual_fill_max_days", "min_quarters", "ptbv_pctl_max", "ptbv_pctl_min", "rotce_pctl_max", "rotce_pctl_min", "rich", "first_quarter", "last_quarter", "rotce_series")},

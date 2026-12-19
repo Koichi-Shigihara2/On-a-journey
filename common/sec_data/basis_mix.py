@@ -162,6 +162,22 @@ def mixed_ttm_ends(qs_by: dict[str, list], recast_filed: str) -> list:
     return sorted(ends)
 
 
+def latest_annual_accn(store: Optional[dict]) -> Optional[str]:
+    """最新の 10-K の申告番号（accn）。年次の「同じ申告の系列」＝この申告が val を持つ年（[[PARSER-LAYER3-SINGLE-SOURCE-1]] 段4、案B）。
+    年次のエントリ（annual_layer3.annual_entries）のうち form が 10-K 系のものの (filed, accn) の最大。10-K が無ければ None"""
+    if not store:
+        return None
+    from .annual_layer3 import annual_entries
+    best = None
+    for f in (store.get("fields") or {}):
+        for e in annual_entries(store, f):
+            if str(e.get("form") or "").startswith("10-K") and e.get("filed") and e.get("accn"):
+                key = (e["filed"], e["accn"])
+                if best is None or key > best:
+                    best = key
+    return best[1] if best else None
+
+
 def from_store(store: Optional[dict]) -> Optional[dict]:
     """Layer3（layer3_builder.build_ticker_store() の戻り値）から判定する。判定の正。"""
     if not store:
