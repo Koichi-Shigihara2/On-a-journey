@@ -9,14 +9,13 @@
 
 **件数**: 出力 2（ファイル 2・人が見るもの 0）／読み手0件 0／テストだけ 0／1件 0／2件以上 2／規則の二重 0（検出式 12種のうち。Portfolioのファイルを含むもの 0）
 
-**画面の項目**: 画面が読むキー 38（この段階の書き手あり 18・ほかの書き手あり 20・画面の中で作る値 0・**書き手なし 0**）／書き手があるのに誰も読まないキー **6**（今の書き手のコードに無いキー 0 は数えない）
+**画面の項目**: 画面が読むキー 39（この段階の書き手あり 18・ほかの書き手あり 21・画面の中で作る値 0・**書き手なし 0**）／書き手があるのに誰も読まないキー **5**（今の書き手のコードに無いキー 0 は数えない）
 
-**止める条件**（1割）: 書き手が外にもある・書き手のパスを決めきれない 0＋0件（0.0%）、読み方を決めきれない読み込み 0件＋ファイル名で当たった行 3件／解決できた読み込み 8件＋ファイル名で当たった行 10件（14.3%）→ **当たる**
+**止める条件**（1割）: 書き手が外にもある・書き手のパスを決めきれない 0＋0件（0.0%）、読み方を決めきれない読み込み 0件＋ファイル名で当たった行 2件／解決できた読み込み 8件＋ファイル名で当たった行 10件（10.0%）→ 当たらない
 
 読み手の照合（2026-10-21から）: ファイル名で当たった行は、その行のパスを組み立て（os.path.join・f文字列・Path の /・モジュールの定数・JS の + と定数・ワークフローの代入）までたどって解決し、出力のパスの型と全体で照合する。同じ名前の別のフォルダのファイルを読む行・ファイル名を比べるだけの行は読み手にしない。ワークフローの cp・rsync で写したファイルを読む行は、元の出力の読み手とする
 
 フォルダを決めきれない行（ファイル名で当たった行）:
-- `scripts/analysis/market_pulse_redesign.py` 行 393（`docs/portfolio/data/portfolio.json`）: `pf = json.loads(subprocess.run(["git", "-C", REPO, "show", f"{DATA_REV}:docs/portfolio/data/portfolio.json"],`
 - `src/universe/fear_regime.py` 行 120（`docs/portfolio/data/history.json`）: `if not (p / "history.json").exists() or not (p / "score_history.json").exists():`
 - `src/universe/fear_regime.py` 行 122（`docs/portfolio/data/history.json`）: `rows = sorted((r["date"][:10], r["upside_percent"], r["intrinsic_value_per_share"]) for r in _jl(p / "history.json")`
 
@@ -30,7 +29,7 @@
 | 区分 | 出力（パスの型） | 何か | 書き手 | 読み手の数（その場で計算） | 画面 | 投資判断 | 定義 | 残す／消す |
 |---|---|---|---|---|---|---|---|---|
 | 2件以上 | `docs/portfolio/data/history.json`<br>（1ファイル） | 日ごとの資産のスナップショット（snapshot.py が portfolio.json と common/market_data/daily の確定した終値〔株価・JPY=X〕から作って追記。株価の日付 price_date・古さ stale_days を持ち、取れない日の合計は null）。Portfolioの画面の推移が読む | `backfill_history_prices.py:main`<br>`snapshot.py:main` | 2・テスト1 | portfolio/index.html（直接） | 効く: Portfolioの画面 | — | 残す（2026-10-23） |
-| 2件以上 | `docs/portfolio/data/portfolio.json`<br>（1ファイル） | 証券会社ごとの保有（銘柄・株数・取得単価・現金）。**コードの書き手は無い（人の入力）**: 管理のページ（2026-10-21に削除）の代わりに、CLAUDE_CODE_START.md「管理の操作の手順」の「ポートフォリオを変えて」でClaude Codeが直接編集する。最後の更新は2026-06-03。Portfolioの画面・snapshot.py・TAIL（取得単価・画面）・System Health（保有の無い監視銘柄）・Market Pulse（監視銘柄）が読む |  | 10・テスト9 | market-monitor/market-pulse/index.html（経由）<br>market-monitor/market-pulse/postmortem.html（経由）<br>portfolio/index.html（直接）<br>portfolio/tail/detail.html（経由）<br>portfolio/tail/index.html（直接）<br>value-monitor/tanuki_score/index.html（経由） | 効く: 保有銘柄の監視（TANUKI TAIL）・Portfolioの画面・TANUKI TAILの画面（保有銘柄の監視） | AS-IS-264・AS-IS-391・AS-IS-393・AS-IS-469 | 残す（2026-10-23） |
+| 2件以上 | `docs/portfolio/data/portfolio.json`<br>（1ファイル） | 証券会社ごとの保有（銘柄・株数・取得単価・現金）。**コードの書き手は無い（人の入力）**: 管理のページ（2026-10-21に削除）の代わりに、CLAUDE_CODE_START.md「管理の操作の手順」の「ポートフォリオを変えて」でClaude Codeが直接編集する。最後の更新は2026-06-03。Portfolioの画面・snapshot.py・TAIL（取得単価・画面）・System Health（保有の無い監視銘柄）・Market Pulse（監視銘柄）が読む |  | 15・テスト12 | market-monitor/market-pulse/index.html（経由）<br>market-monitor/market-pulse/postmortem.html（経由）<br>portfolio/index.html（直接）<br>portfolio/tail/detail.html（経由）<br>portfolio/tail/index.html（直接）<br>value-monitor/adjusted_eps_analyzer/index.html（経由）<br>value-monitor/hypecore/detail.html（経由）<br>value-monitor/hypecore/index.html（経由）<br>value-monitor/stonks-silo/index.html（経由）<br>value-monitor/tanuki_score/index.html（経由）<br>value-monitor/tanuki_valuation/index.html（経由）<br>value-monitor/tanuki_valuation/stock.html（経由） | 効く: 保有銘柄の監視（TANUKI TAIL）・Portfolioの画面・TANUKI TAILの画面（保有銘柄の監視） | AS-IS-264・AS-IS-391・AS-IS-393・AS-IS-469 | 残す（2026-10-23） |
 
 ### 人が見るもの（Step Summary・Discord）
 
@@ -49,29 +48,43 @@
 ### `docs/portfolio/data/portfolio.json`（2件以上）
 - 起動元: ワークフローから書き手を呼ぶ参照が見つからない
 - 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `brokers`(11)・`last_updated`(2)
-- Python・保存済みファイル: `common/sec_data/report_consistency_check.py` 行 1938・1940・3528・3752（経由 `common/sec_data/report_consistency_check.py::_check_holdings_vs_theses`）
-- Python・保存済みファイル: `common/system_health.py` 行 54・740・787・1459・1570（経由 `common/system_health.py::_portfolio_tickers`）
-- Python・保存済みファイル: `src/market/market_pulse/collect_and_send.py` 行 1615・1649・2031・2033・2057（経由 `src/market/market_pulse/sector_rotation.py::watch_tickers`）
-- Python・保存済みファイル: `src/market/market_pulse/postmortem_page.py` 行 106・142・153・158・164（経由 `src/market/market_pulse/sector_rotation.py::watch_tickers`）
+- Python・保存済みファイル: `common/ai_reference/bear_story_build.py` 行 290・319・324（経由 `src/market/market_pulse/sector_rotation.py::watch_tickers`）
+- Python・保存済みファイル: `common/filing_text/store.py` 行 59・65（経由 `src/market/market_pulse/sector_rotation.py::watch_tickers`）
+- Python・保存済みファイル: `common/risk_marks.py` 行 489・493（経由 `src/market/market_pulse/sector_rotation.py::watch_tickers`）
+- Python・保存済みファイル: `common/sec_data/fetcher.py` 行 355・446・448（経由 `src/market/market_pulse/sector_rotation.py::watch_tickers`）
+- Python・保存済みファイル: `common/sec_data/report_consistency_check.py` 行 1938・1940・3534・3758（経由 `common/sec_data/report_consistency_check.py::_check_holdings_vs_theses`）
+- Python・保存済みファイル: `common/system_health.py` 行 54・740・787・1284・1330・1375・1587・1603・1605・1607・1712（経由 `common/system_health.py::_portfolio_tickers`、`src/market/market_pulse/sector_rotation.py::watch_tickers`）
+- Python・保存済みファイル: `scripts/filing_text_rebuild.py` 行 19・50（経由 `src/market/market_pulse/sector_rotation.py::watch_tickers`）
+- Python・保存済みファイル: `src/market/market_pulse/collect_and_send.py` 行 1592・1626・2008・2010・2034（経由 `src/market/market_pulse/sector_rotation.py::watch_tickers`）
+- Python・保存済みファイル: `src/market/market_pulse/postmortem_page.py` 行 106・148・159・164・170（経由 `src/market/market_pulse/sector_rotation.py::watch_tickers`）
 - Python・保存済みファイル: `src/market/market_pulse/sector_rotation.py` 行 229・272（経由 `src/market/market_pulse/sector_rotation.py::watch_tickers`）
-- Python・保存済みファイル: `src/portfolio/snapshot.py` 行 29・34・162（経由 `src/portfolio/snapshot.py::main`）
-- Python・保存済みファイル: `src/tail/quarterly_review_generator.py` 行 61・375・1631・1828・1864（経由 `src/tail/quarterly_review_generator.py::get_avg_cost`）
+- Python・保存済みファイル: `src/portfolio/snapshot.py` 行 18・23・151（経由 `src/portfolio/snapshot.py::main`）
+- Python・保存済みファイル: `src/tail/quarterly_review_generator.py` 行 61・365・1620・1817・1853（経由 `src/tail/quarterly_review_generator.py::get_avg_cost`）
 - Python・保存済みファイル: `tools/sim/sim.py` 行 32・66・213・245・303（経由 `tools/sim/sim.py::holdings`）
 - JS・HTML・保存済みファイル: `docs/portfolio/index.html` 行 212
 - JS・HTML・保存済みファイル: `docs/portfolio/tail/index.html` 行 989
+- テスト・保存済みファイル: `tests/test_bear_story.py` 行 89・93・96・99・104・105・106・109（経由 `src/market/market_pulse/sector_rotation.py::watch_tickers`）
 - テスト・保存済みファイル: `tests/test_check41_registration_ng.py` 行 89（経由 `common/sec_data/report_consistency_check.py::_check_holdings_vs_theses`）
+- テスト・保存済みファイル: `tests/test_filing_text.py` 行 100・105（経由 `src/market/market_pulse/sector_rotation.py::watch_tickers`）
 - テスト・保存済みファイル: `tests/test_market_pulse_sector_rotation.py` 行 109
 - テスト・保存済みファイル: `tests/test_registration_consistency_gate.py` 行 65・72・78・83（経由 `common/sec_data/report_consistency_check.py::_check_holdings_vs_theses`）
 - テスト・保存済みファイル: `tests/test_report_consistency_check.py` 行 1624
+- テスト・保存済みファイル: `tests/test_risk_marks.py` 行 89・91・95・187・190（経由 `src/market/market_pulse/sector_rotation.py::watch_tickers`）
 - テスト・保存済みファイル: `tests/test_sec_freshness.py` 行 505（経由 `common/system_health.py::_portfolio_tickers`）
 - テスト・保存済みファイル: `tests/test_sim_tools.py` 行 47・49（経由 `tools/sim/sim.py::holdings`）
 - テスト・保存済みファイル: `tests/test_system_health_ticker_audit.py` 行 71・80・88・96・106・114・120・133・141・154・165・174 ほか6（経由 `common/system_health.py::_portfolio_tickers`）
-- テスト・保存済みファイル: `tests/test_system_health_workflow_monitor.py` 行 302・310・442・455（経由 `common/system_health.py::_portfolio_tickers`）
+- テスト・保存済みファイル: `tests/test_system_health_workflow_monitor.py` 行 308・316・448・461（経由 `common/system_health.py::_portfolio_tickers`）
 - テスト・保存済みファイル: `tests/test_tail_review_latest.py` 行 58（経由 `src/tail/quarterly_review_generator.py::get_avg_cost`）
 - 画面（経由（src/market/market_pulse/collect_and_send.py → docs/market-monitor/market-pulse/data/market_data.json））: `docs/market-monitor/market-pulse/index.html`
 - 画面（経由（src/market/market_pulse/postmortem_page.py → docs/market-monitor/market-pulse/data/postmortem/index.json））: `docs/market-monitor/market-pulse/postmortem.html`
 - 画面（経由（src/tail/quarterly_review_generator.py → docs/portfolio/tail/data/review_queue.json））: `docs/portfolio/tail/detail.html`
+- 画面（経由（src/market/market_pulse/collect_and_send.py → docs/market-monitor/market-pulse/data/latest.json））: `docs/value-monitor/adjusted_eps_analyzer/index.html`
+- 画面（経由（src/market/market_pulse/collect_and_send.py → docs/market-monitor/market-pulse/data/latest.json））: `docs/value-monitor/hypecore/detail.html`
+- 画面（経由（src/market/market_pulse/collect_and_send.py → docs/market-monitor/market-pulse/data/latest.json））: `docs/value-monitor/hypecore/index.html`
+- 画面（経由（src/market/market_pulse/collect_and_send.py → docs/market-monitor/market-pulse/data/latest.json））: `docs/value-monitor/stonks-silo/index.html`
 - 画面（経由（src/market/market_pulse/collect_and_send.py → docs/market-monitor/market-pulse/data/latest.json））: `docs/value-monitor/tanuki_score/index.html`
+- 画面（経由（src/market/market_pulse/collect_and_send.py → docs/market-monitor/market-pulse/data/latest.json））: `docs/value-monitor/tanuki_valuation/index.html`
+- 画面（経由（src/market/market_pulse/collect_and_send.py → docs/market-monitor/market-pulse/data/latest.json））: `docs/value-monitor/tanuki_valuation/stock.html`
 
 ## 画面の項目
 
@@ -83,7 +96,6 @@
 ### 書き手があるのに誰も読まないキー（この段階のJSONのキーで、書き手のファイルとテストを除くコードに読みの形で出てこない）
 
 - `cash_usd`（`docs/portfolio/data/history.json`）: 残す（記録）: 作り直せない。日ごとの資産の合計（snapshot.py がその日の株価・為替・保有で作る）
-- `cost_usd`（`docs/portfolio/data/history.json`）: 残す（記録）: 作り直せない。日ごとの資産の合計（snapshot.py がその日の株価・為替・保有で作る）
 - `equity_usd`（`docs/portfolio/data/history.json`）: 残す（記録）: 作り直せない。日ごとの資産の合計（snapshot.py がその日の株価・為替・保有で作る）
 - `total_cash_jpy`（`docs/portfolio/data/history.json`）: 残す（記録）: 作り直せない。日ごとの資産の合計（snapshot.py がその日の株価・為替・保有で作る）
 - `total_equity_jpy`（`docs/portfolio/data/history.json`）: 残す（記録）: 作り直せない。日ごとの資産の合計（snapshot.py がその日の株価・為替・保有で作る）
@@ -95,7 +107,7 @@
 
 なし
 
-### `docs/portfolio/index.html`（38項目）
+### `docs/portfolio/index.html`（39項目）
 
 | 項目（画面の言葉、推定） | 元のキー | 書き手 | 行 | 投資判断に使っているか（残す／消す） |
 |---|---|---|---|---|
@@ -108,6 +120,7 @@
 | — | `count` | ほかの書き手あり<br>`docs/value-monitor/hypecore/data/tickers.json`<br>`docs/value-monitor/tanuki_valuation/data/AAPL/latest.json` | 742 | 残す（2026-10-23） |
 | — | `current_price` | ほかの書き手あり<br>`docs/value-monitor/tanuki_valuation/data/AAPL/latest.json`<br>`docs/value-monitor/tanuki_valuation/data/ABBV/latest.json` | 382・424 | 残す（2026-10-23） |
 | — | `date` | この段階の書き手あり<br>`docs/portfolio/data/history.json` | 797 | 残す（2026-10-23） |
+| — | `from` | ほかの書き手あり<br>`docs/market-monitor/market-pulse/data/latest.json` | 180 | 残す（2026-10-23） |
 | — | `funda_score` | ほかの書き手あり<br>`docs/value-monitor/tanuki_valuation/data/AAPL/latest.json`<br>`docs/value-monitor/tanuki_valuation/data/ABBV/latest.json` | 404・583 | 残す（2026-10-23） |
 | — | `intrinsic_value_per_share` | ほかの書き手あり<br>`docs/value-monitor/tanuki_valuation/data/AAPL/latest.json`<br>`docs/value-monitor/tanuki_valuation/data/ABBV/latest.json` | 383・384 | 残す（2026-10-23） |
 | — | `key` | ほかの書き手あり<br>`docs/market-monitor/market-pulse/data/latest.json`<br>`docs/value-monitor/tanuki_valuation/data/AAPL/latest.json` | 200 | 残す（2026-10-23） |
@@ -146,7 +159,7 @@ HTMLの`<!-- 見出し -->`の行で区切った区画ごとに、画面が読�
 
 | 区画 | 元のキー（書き手の有無） | 投資判断に使っているか |
 |---|---|---|
-| ── Auth screen ── | `key`（ほかの書き手あり）<br>`value`（この段階の書き手あり） |  |
+| ── Auth screen ── | `from`（ほかの書き手あり）<br>`key`（ほかの書き手あり）<br>`value`（この段階の書き手あり） |  |
 | ── Main content ── | `all`（ほかの書き手あり）<br>`avg_cost`（この段階の書き手あり）<br>`base`（ほかの書き手あり）<br>`brokers`（この段階の書き手あり）<br>`cash`（この段階の書き手あり）<br>`components`（ほかの書き手あり）<br>`count`（ほかの書き手あり）<br>`current_price`（ほかの書き手あり）<br>`funda_score`（ほかの書き手あり）<br>`intrinsic_value_per_share`（ほかの書き手あり）<br>`label`（ほかの書き手あり）<br>`last_updated`（この段階の書き手あり）<br>`memo`（この段階の書き手あり）<br>`monthly`（ほかの書き手あり）<br>`name`（ほかの書き手あり）<br>`positions`（この段階の書き手あり）<br>`price_date`（この段階の書き手あり）<br>`price_missing`（この段階の書き手あり）<br>`scenario_valuations`（ほかの書き手あり）<br>`shares`（この段階の書き手あり）<br>`snapshots`（この段階の書き手あり）<br>`stage_label`（ほかの書き手あり）<br>`stale_days`（この段階の書き手あり）<br>`status`（ほかの書き手あり）<br>`substage_label`（ほかの書き手あり）<br>`tanuki_score`（ほかの書き手あり）<br>`ticker`（ほかの書き手あり）<br>`tickers`（ほかの書き手あり）<br>`timing_score`（ほかの書き手あり）<br>`upside_percent`（ほかの書き手あり）<br>`usdjpy`（この段階の書き手あり）<br>`usdjpy_date`（この段階の書き手あり）<br>`value`（この段階の書き手あり） |  |
 | （JSで作る要素 #history-plotly） | `date`（この段階の書き手あり）<br>`snapshots`（この段階の書き手あり）<br>`total_assets_jpy`（この段階の書き手あり）<br>`total_assets_usd`（この段階の書き手あり）<br>`total_pnl_usd`（この段階の書き手あり） |  |
 

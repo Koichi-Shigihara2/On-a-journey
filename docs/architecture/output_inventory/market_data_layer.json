@@ -10,7 +10,7 @@
     {
      "file": "common/market_data/fetcher.py",
      "func": "<module>",
-     "line": 1714
+     "line": 1706
     }
    ],
    "writers_outside_layer": [],
@@ -81,8 +81,8 @@
    "launched_by": [
     ".github/workflows/Market_Data_Weekly_Update.yml"
    ],
-   "files_tracked": 83,
-   "top_keys_sampled_files": 83,
+   "files_tracked": 102,
+   "top_keys_sampled_files": 102,
    "top_keys": [
     {
      "key": "description",
@@ -181,8 +181,8 @@
    "launched_by": [
     ".github/workflows/Market_Data_Weekly_Update.yml"
    ],
-   "files_tracked": 90,
-   "top_keys_sampled_files": 90,
+   "files_tracked": 109,
+   "top_keys_sampled_files": 109,
    "top_keys": [
     {
      "key": "records",
@@ -196,7 +196,7 @@
    "readers": [
     {
      "file": "common/multiples.py",
-     "line": 433,
+     "line": 429,
      "func": "build",
      "how": "保存済みファイル",
      "via": "common/multiples.py::_load",
@@ -204,7 +204,7 @@
     },
     {
      "file": "common/multiples.py",
-     "line": 462,
+     "line": 458,
      "func": "main",
      "how": "保存済みファイル",
      "via": "common/multiples.py::build",
@@ -212,7 +212,7 @@
     },
     {
      "file": "common/multiples.py",
-     "line": 470,
+     "line": 466,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "common/multiples.py::build",
@@ -238,7 +238,7 @@
     {
      "file": "common/market_data/fetcher.py",
      "func": "_log_rejected",
-     "line": 418
+     "line": 410
     }
    ],
    "writers_outside_layer": [],
@@ -269,7 +269,7 @@
     },
     {
      "file": "common/market_data/fetcher.py",
-     "line": 348,
+     "line": 340,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "grep",
@@ -450,7 +450,7 @@
     {
      "file": "common/market_data/fetcher.py",
      "func": "fetch_analyst_events",
-     "line": 1601
+     "line": 1593
     }
    ],
    "writers_outside_layer": [],
@@ -458,8 +458,8 @@
     ".github/workflows/Market_Data_Daily_Update.yml",
     ".github/workflows/Market_Data_Weekly_Update.yml"
    ],
-   "files_tracked": 584,
-   "top_keys_sampled_files": 584,
+   "files_tracked": 593,
+   "top_keys_sampled_files": 593,
    "top_keys": [
     {
      "key": "earnings_history",
@@ -689,7 +689,7 @@
     },
     {
      "file": "tests/test_output_inventory_check.py",
-     "line": 424,
+     "line": 425,
      "func": "test_market_data_check_known_rules_warn_and_new_unread_key_warns",
      "how": "保存済みファイル",
      "via": "grep",
@@ -742,7 +742,7 @@
     {
      "file": "common/market_data/fetcher.py",
      "func": "fetch_weekly_attributes",
-     "line": 1456
+     "line": 1448
     }
    ],
    "writers_outside_layer": [],
@@ -750,8 +750,8 @@
     ".github/workflows/Market_Data_Daily_Update.yml",
     ".github/workflows/Market_Data_Weekly_Update.yml"
    ],
-   "files_tracked": 585,
-   "top_keys_sampled_files": 585,
+   "files_tracked": 593,
+   "top_keys_sampled_files": 593,
    "top_keys": [
     {
      "key": "_validation_warnings",
@@ -759,7 +759,7 @@
     },
     {
      "key": "analyst_count",
-     "reader_files": 5
+     "reader_files": 6
     },
     {
      "key": "analyst_recommendation_key",
@@ -771,7 +771,7 @@
     },
     {
      "key": "beta",
-     "reader_files": 9
+     "reader_files": 13
     },
     {
      "key": "calendar",
@@ -783,11 +783,11 @@
     },
     {
      "key": "current_price",
-     "reader_files": 8
+     "reader_files": 13
     },
     {
      "key": "dividend_yield",
-     "reader_files": 2
+     "reader_files": 3
     },
     {
      "key": "earnings_growth",
@@ -799,7 +799,7 @@
     },
     {
      "key": "estimates",
-     "reader_files": 6
+     "reader_files": 7
     },
     {
      "key": "ev_to_ebitda",
@@ -811,7 +811,7 @@
     },
     {
      "key": "forward_eps",
-     "reader_files": 4
+     "reader_files": 5
     },
     {
      "key": "forward_pe",
@@ -827,7 +827,7 @@
     },
     {
      "key": "industry",
-     "reader_files": 9
+     "reader_files": 13
     },
     {
      "key": "market_cap",
@@ -843,7 +843,7 @@
     },
     {
      "key": "payout_ratio",
-     "reader_files": 2
+     "reader_files": 3
     },
     {
      "key": "peg_ratio",
@@ -859,15 +859,15 @@
     },
     {
      "key": "revenue_growth",
-     "reader_files": 2
+     "reader_files": 4
     },
     {
      "key": "sector",
-     "reader_files": 12
+     "reader_files": 16
     },
     {
      "key": "shares_outstanding",
-     "reader_files": 5
+     "reader_files": 6
     },
     {
      "key": "short_pct_float",
@@ -879,7 +879,7 @@
     },
     {
      "key": "symbol",
-     "reader_files": 8
+     "reader_files": 9
     },
     {
      "key": "target_high_price",
@@ -1028,6 +1028,14 @@
      "type": "Python"
     },
     {
+     "file": "common/reverse_growth.py",
+     "line": 68,
+     "func": "consensus_growth",
+     "how": "保存済みファイル",
+     "via": "common/market_data/reader.py::get_attributes",
+     "type": "Python"
+    },
+    {
      "file": "common/sec_data/audit.py",
      "line": 73,
      "func": "audit_ticker",
@@ -1116,17 +1124,33 @@
      "type": "Python"
     },
     {
-     "file": "scripts/analysis/market_pulse_redesign.py",
-     "line": 404,
-     "func": "main",
+     "file": "src/market/market_pulse/postmortem_materials.py",
+     "line": 223,
+     "func": "material_c",
      "how": "保存済みファイル",
      "via": "common/market_data/reader.py::get_attributes",
      "type": "Python"
     },
     {
-     "file": "scripts/analysis/market_pulse_redesign.py",
-     "line": 478,
-     "func": "<module>",
+     "file": "src/market/market_pulse/postmortem_materials.py",
+     "line": 371,
+     "func": "build",
+     "how": "保存済みファイル",
+     "via": "common/market_data/reader.py::get_attributes",
+     "type": "Python"
+    },
+    {
+     "file": "src/market/market_pulse/postmortem_materials.py",
+     "line": 403,
+     "func": "run_nightly",
+     "how": "保存済みファイル",
+     "via": "common/market_data/reader.py::get_attributes",
+     "type": "Python"
+    },
+    {
+     "file": "src/market/market_pulse/postmortem_materials.py",
+     "line": 417,
+     "func": "main",
      "how": "保存済みファイル",
      "via": "common/market_data/reader.py::get_attributes",
      "type": "Python"
@@ -1229,7 +1253,7 @@
     },
     {
      "file": "src/value/adjusted_eps_analyzer/sector_classifier_v2.py",
-     "line": 47,
+     "line": 37,
      "func": "SectorClassifierV2.classify",
      "how": "保存済みファイル",
      "via": "common/sector_master.py::build_entry",
@@ -1340,6 +1364,22 @@
      "type": "Python"
     },
     {
+     "file": "src/value/tanuki_valuation/core_calculator.py",
+     "line": 698,
+     "func": "KoichiValuationCalculator.calculate_pt",
+     "how": "保存済みファイル",
+     "via": "common/market_data/reader.py::get_attributes",
+     "type": "Python"
+    },
+    {
+     "file": "src/value/tanuki_valuation/core_calculator.py",
+     "line": 1068,
+     "func": "<module>",
+     "how": "保存済みファイル",
+     "via": "common/market_data/reader.py::get_attributes",
+     "type": "Python"
+    },
+    {
      "file": "src/value/tanuki_valuation/data_fetcher.py",
      "line": 789,
      "func": "TanukiDataFetcher.get_financials",
@@ -1349,7 +1389,7 @@
     },
     {
      "file": "src/value/tanuki_valuation/pipeline.py",
-     "line": 465,
+     "line": 466,
      "func": "TanukiValuationPipeline.run",
      "how": "保存済みファイル",
      "via": "common/market_data/reader.py::get_attributes",
@@ -1357,7 +1397,7 @@
     },
     {
      "file": "src/value/tanuki_valuation/pipeline.py",
-     "line": 528,
+     "line": 493,
      "func": "TanukiValuationPipeline.run",
      "how": "保存済みファイル",
      "via": "common/market_data/reader.py::get_attributes",
@@ -1365,7 +1405,15 @@
     },
     {
      "file": "src/value/tanuki_valuation/pipeline.py",
-     "line": 1057,
+     "line": 529,
+     "func": "TanukiValuationPipeline.run",
+     "how": "保存済みファイル",
+     "via": "common/market_data/reader.py::get_attributes",
+     "type": "Python"
+    },
+    {
+     "file": "src/value/tanuki_valuation/pipeline.py",
+     "line": 1003,
      "func": "TanukiValuationPipeline._save_result",
      "how": "保存済みファイル",
      "via": "common/market_data/reader.py::get_attributes",
@@ -1373,7 +1421,7 @@
     },
     {
      "file": "src/value/tanuki_valuation/pipeline.py",
-     "line": 1142,
+     "line": 1066,
      "func": "TanukiValuationPipeline._save_result",
      "how": "保存済みファイル",
      "via": "common/market_data/reader.py::get_attributes",
@@ -1381,7 +1429,7 @@
     },
     {
      "file": "src/value/tanuki_valuation/pipeline.py",
-     "line": 1203,
+     "line": 1088,
      "func": "TanukiValuationPipeline._save_result",
      "how": "保存済みファイル",
      "via": "common/market_data/reader.py::get_attributes",
@@ -1389,7 +1437,7 @@
     },
     {
      "file": "src/value/tanuki_valuation/pipeline.py",
-     "line": 1244,
+     "line": 1137,
      "func": "TanukiValuationPipeline._save_result",
      "how": "保存済みファイル",
      "via": "common/market_data/reader.py::get_attributes",
@@ -1397,7 +1445,7 @@
     },
     {
      "file": "src/value/tanuki_valuation/pipeline.py",
-     "line": 1250,
+     "line": 1149,
      "func": "TanukiValuationPipeline._save_result",
      "how": "保存済みファイル",
      "via": "common/market_data/reader.py::get_attributes",
@@ -1405,7 +1453,31 @@
     },
     {
      "file": "src/value/tanuki_valuation/pipeline.py",
-     "line": 3468,
+     "line": 1161,
+     "func": "TanukiValuationPipeline._save_result",
+     "how": "保存済みファイル",
+     "via": "common/market_data/reader.py::get_attributes",
+     "type": "Python"
+    },
+    {
+     "file": "src/value/tanuki_valuation/pipeline.py",
+     "line": 1190,
+     "func": "TanukiValuationPipeline._save_result",
+     "how": "保存済みファイル",
+     "via": "common/market_data/reader.py::get_attributes",
+     "type": "Python"
+    },
+    {
+     "file": "src/value/tanuki_valuation/pipeline.py",
+     "line": 1196,
+     "func": "TanukiValuationPipeline._save_result",
+     "how": "保存済みファイル",
+     "via": "common/market_data/reader.py::get_attributes",
+     "type": "Python"
+    },
+    {
+     "file": "src/value/tanuki_valuation/pipeline.py",
+     "line": 3373,
      "func": "TanukiValuationPipeline._load_extra_data",
      "how": "保存済みファイル",
      "via": "common/market_data/reader.py::get_attributes",
@@ -1413,16 +1485,8 @@
     },
     {
      "file": "src/value/tanuki_valuation/pipeline.py",
-     "line": 3491,
+     "line": 3396,
      "func": "TanukiValuationPipeline._load_extra_data",
-     "how": "保存済みファイル",
-     "via": "common/market_data/reader.py::get_attributes",
-     "type": "Python"
-    },
-    {
-     "file": "src/value/tanuki_valuation/pipeline.py",
-     "line": 4052,
-     "func": "TanukiValuationPipeline.run_single",
      "how": "保存済みファイル",
      "via": "common/market_data/reader.py::get_attributes",
      "type": "Python"
@@ -1519,6 +1583,46 @@
      "file": "tests/test_beta_fetcher.py",
      "line": 71,
      "func": "TestFetchMarketDataBeta.test_returns_none_when_attributes_missing",
+     "how": "保存済みファイル",
+     "via": "common/market_data/reader.py::get_attributes",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_core_calculator_rf_reference.py",
+     "line": 23,
+     "func": "_calc",
+     "how": "保存済みファイル",
+     "via": "common/market_data/reader.py::get_attributes",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_core_calculator_v0_note.py",
+     "line": 47,
+     "func": "TestV0NoteField.test_calculate_pt_returns_no_error",
+     "how": "保存済みファイル",
+     "via": "common/market_data/reader.py::get_attributes",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_core_calculator_v0_note.py",
+     "line": 54,
+     "func": "TestV0NoteField.test_v0_and_v0_note_both_present",
+     "how": "保存済みファイル",
+     "via": "common/market_data/reader.py::get_attributes",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_core_calculator_v0_note.py",
+     "line": 63,
+     "func": "TestV0NoteField.test_v0_note_points_to_v0_rm_as_main_basis",
+     "how": "保存済みファイル",
+     "via": "common/market_data/reader.py::get_attributes",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_core_calculator_v0_note.py",
+     "line": 72,
+     "func": "TestV0NoteField.test_dcf_components_v0_rm_exists_separately_from_top_level_v0",
      "how": "保存済みファイル",
      "via": "common/market_data/reader.py::get_attributes",
      "type": "テスト"
@@ -1924,6 +2028,14 @@
      "type": "テスト"
     },
     {
+     "file": "tests/test_iv_move_pipeline.py",
+     "line": 39,
+     "func": "_save_twice",
+     "how": "保存済みファイル",
+     "via": "common/market_data/reader.py::get_attributes",
+     "type": "テスト"
+    },
+    {
      "file": "tests/test_market_data_reader.py",
      "line": 286,
      "func": "TestGetAttributes.test_missing_symbol_returns_none",
@@ -2004,6 +2116,14 @@
      "type": "テスト"
     },
     {
+     "file": "tests/test_phase2_cap.py",
+     "line": 36,
+     "func": "_value",
+     "how": "保存済みファイル",
+     "via": "common/market_data/reader.py::get_attributes",
+     "type": "テスト"
+    },
+    {
      "file": "tests/test_pipeline_logic.py",
      "line": 461,
      "func": "TestBsAdjustmentCashMissingPropagation.test_cprt_type_financial_health_flag_and_no_runway",
@@ -2029,7 +2149,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 2290,
+     "line": 2227,
      "func": "TestSegmentConfiguredFalseForUnconfiguredTicker.test_absent_ticker_gets_segment_configured_false",
      "how": "保存済みファイル",
      "via": "common/market_data/reader.py::get_attributes",
@@ -2037,7 +2157,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 2307,
+     "line": 2244,
      "func": "TestSegmentConfiguredFalseForUnconfiguredTicker.test_registered_ticker_gets_segment_configured_true",
      "how": "保存済みファイル",
      "via": "common/market_data/reader.py::get_attributes",
@@ -2045,7 +2165,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 2350,
+     "line": 2287,
      "func": "TestXbrlSegmentGrowthTakesPriorityInExtraData.test_xbrl_result_used_when_available_even_if_static_config_exists",
      "how": "保存済みファイル",
      "via": "common/market_data/reader.py::get_attributes",
@@ -2053,7 +2173,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 2375,
+     "line": 2312,
      "func": "TestXbrlSegmentGrowthTakesPriorityInExtraData.test_falls_back_to_static_config_when_xbrl_unavailable",
      "how": "保存済みファイル",
      "via": "common/market_data/reader.py::get_attributes",
@@ -2061,7 +2181,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 2404,
+     "line": 2341,
      "func": "TestXbrlSegmentGrowthTakesPriorityInExtraData.test_stale_xbrl_falls_back_to_static_config_with_provenance",
      "how": "保存済みファイル",
      "via": "common/market_data/reader.py::get_attributes",
@@ -2069,7 +2189,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 2427,
+     "line": 2364,
      "func": "TestLoadExtraDataNextEarningsDate.test_future_earnings_date_is_selected",
      "how": "保存済みファイル",
      "via": "common/market_data/reader.py::get_attributes",
@@ -2077,7 +2197,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 2439,
+     "line": 2376,
      "func": "TestLoadExtraDataNextEarningsDate.test_earliest_future_date_is_selected_when_multiple_present",
      "how": "保存済みファイル",
      "via": "common/market_data/reader.py::get_attributes",
@@ -2085,7 +2205,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 2452,
+     "line": 2389,
      "func": "TestLoadExtraDataNextEarningsDate.test_all_past_dates_fall_back_to_first_entry",
      "how": "保存済みファイル",
      "via": "common/market_data/reader.py::get_attributes",
@@ -2093,7 +2213,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 2463,
+     "line": 2400,
      "func": "TestLoadExtraDataNextEarningsDate.test_empty_calendar_yields_no_next_earnings_date_key",
      "how": "保存済みファイル",
      "via": "common/market_data/reader.py::get_attributes",
@@ -2101,7 +2221,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 2473,
+     "line": 2410,
      "func": "TestLoadExtraDataNextEarningsDate.test_market_data_unavailable_yields_no_next_earnings_date_key",
      "how": "保存済みファイル",
      "via": "common/market_data/reader.py::get_attributes",
@@ -2109,7 +2229,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 2510,
+     "line": 2447,
      "func": "TestSegmentTtmRevenueFallbackKeyCaseFix.test_newer_ttm_revenue_overrides_stale_annual_revenue",
      "how": "保存済みファイル",
      "via": "common/market_data/reader.py::get_attributes",
@@ -2117,7 +2237,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 3312,
+     "line": 3249,
      "func": "TestDuPontNormalCalculation.test_normal_case_computes_three_factors_correctly",
      "how": "保存済みファイル",
      "via": "common/market_data/reader.py::get_attributes",
@@ -2125,7 +2245,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 3339,
+     "line": 3276,
      "func": "TestDuPontEquityExclusion.test_negative_equity_excludes_dupont_with_explicit_reason",
      "how": "保存済みファイル",
      "via": "common/market_data/reader.py::get_attributes",
@@ -2133,7 +2253,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 3357,
+     "line": 3294,
      "func": "TestDuPontOtherExclusionReasons.test_total_assets_missing_gives_total_assets_unavailable",
      "how": "保存済みファイル",
      "via": "common/market_data/reader.py::get_attributes",
@@ -2141,7 +2261,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 3366,
+     "line": 3303,
      "func": "TestDuPontOtherExclusionReasons.test_equity_missing_with_valid_assets_gives_equity_unavailable",
      "how": "保存済みファイル",
      "via": "common/market_data/reader.py::get_attributes",
@@ -2149,7 +2269,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 3375,
+     "line": 3312,
      "func": "TestDuPontOtherExclusionReasons.test_ni_ttm_missing_gives_ni_ttm_unavailable",
      "how": "保存済みファイル",
      "via": "common/market_data/reader.py::get_attributes",
@@ -2157,7 +2277,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 3388,
+     "line": 3325,
      "func": "TestDuPontRevenueThresholdExclusion.test_revenue_below_15m_is_excluded",
      "how": "保存済みファイル",
      "via": "common/market_data/reader.py::get_attributes",
@@ -2165,7 +2285,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 3398,
+     "line": 3335,
      "func": "TestDuPontRevenueThresholdExclusion.test_revenue_at_15m_is_not_excluded",
      "how": "保存済みファイル",
      "via": "common/market_data/reader.py::get_attributes",
@@ -2173,7 +2293,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 3424,
+     "line": 3361,
      "func": "TestDuPontReliabilityLowFlag.test_single_quarter_concentration_sets_reliability_low",
      "how": "保存済みファイル",
      "via": "common/market_data/reader.py::get_attributes",
@@ -2181,7 +2301,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 3445,
+     "line": 3382,
      "func": "TestDuPontReliabilityLowFlag.test_evenly_distributed_quarters_no_reliability_flag",
      "how": "保存済みファイル",
      "via": "common/market_data/reader.py::get_attributes",
@@ -2189,8 +2309,80 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 3462,
+     "line": 3399,
      "func": "TestDuPontExtremeRoeCalculation.test_high_margin_high_leverage_produces_roe_over_100_percent",
+     "how": "保存済みファイル",
+     "via": "common/market_data/reader.py::get_attributes",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_policy_a_floor_end_to_end.py",
+     "line": 55,
+     "func": "_run",
+     "how": "保存済みファイル",
+     "via": "common/market_data/reader.py::get_attributes",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_reverse_growth.py",
+     "line": 43,
+     "func": "test_reverse_growth_in_calculate_pt_matches_full_recompute",
+     "how": "保存済みファイル",
+     "via": "common/market_data/reader.py::get_attributes",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_reverse_growth.py",
+     "line": 50,
+     "func": "test_reverse_growth_in_calculate_pt_matches_full_recompute",
+     "how": "保存済みファイル",
+     "via": "common/market_data/reader.py::get_attributes",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_reverse_growth.py",
+     "line": 57,
+     "func": "test_consensus_growth_clamps_and_blank",
+     "how": "保存済みファイル",
+     "via": "common/market_data/reader.py::get_attributes",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_reverse_growth.py",
+     "line": 58,
+     "func": "test_consensus_growth_clamps_and_blank",
+     "how": "保存済みファイル",
+     "via": "common/market_data/reader.py::get_attributes",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_reverse_growth.py",
+     "line": 59,
+     "func": "test_consensus_growth_clamps_and_blank",
+     "how": "保存済みファイル",
+     "via": "common/market_data/reader.py::get_attributes",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_reverse_growth.py",
+     "line": 60,
+     "func": "test_consensus_growth_clamps_and_blank",
+     "how": "保存済みファイル",
+     "via": "common/market_data/reader.py::get_attributes",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_reverse_growth.py",
+     "line": 103,
+     "func": "test_calculate_pt_b_c_use_same_formula_and_do_not_move_main",
+     "how": "保存済みファイル",
+     "via": "common/market_data/reader.py::get_attributes",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_reverse_growth.py",
+     "line": 107,
+     "func": "test_calculate_pt_b_c_use_same_formula_and_do_not_move_main",
      "how": "保存済みファイル",
      "via": "common/market_data/reader.py::get_attributes",
      "type": "テスト"
@@ -2276,6 +2468,22 @@
      "type": "テスト"
     },
     {
+     "file": "tests/test_sensitivity_tapering.py",
+     "line": 61,
+     "func": "TestCalculatePtSensitivityCenter.test_tapering_center_matches_main_iv",
+     "how": "保存済みファイル",
+     "via": "common/market_data/reader.py::get_attributes",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_sensitivity_tapering.py",
+     "line": 66,
+     "func": "TestCalculatePtSensitivityCenter.test_two_stage_center_unchanged",
+     "how": "保存済みファイル",
+     "via": "common/market_data/reader.py::get_attributes",
+     "type": "テスト"
+    },
+    {
      "file": "tests/test_split_adjust.py",
      "line": 131,
      "func": "TestTanukiDilutionUsesRegisteredSplits._run",
@@ -2348,6 +2556,10 @@
      "how": "経由（src/value/hypecore/hypecore.py → docs/value-monitor/hypecore/data/tickers.json）"
     },
     {
+     "page": "docs/market-monitor/market-pulse/postmortem.html",
+     "how": "経由（src/market/market_pulse/postmortem_materials.py → docs/market-monitor/market-pulse/data/materials/{date_et}.json）"
+    },
+    {
      "page": "docs/portfolio/index.html",
      "how": "経由（src/value/hypecore/hypecore.py → docs/value-monitor/hypecore/data/{T}_poc.json）"
     },
@@ -2401,8 +2613,8 @@
     "理論株価・判定（TANUKI VALUATION）",
     "HypeCore（TANUKI のtiming・判定の入力）"
    ],
-   "reader_count": 21,
-   "reader_count_test": 20,
+   "reader_count": 23,
+   "reader_count_test": 27,
    "reader_count_compute": 0,
    "group": "2件以上",
    "note": "銘柄ごとの週次の属性（yfinanceの.infoのスナップショット: β・時価総額・PER・セクター・アナリストの目標株価・次の決算のEPSの予想等）",
@@ -2415,7 +2627,7 @@
     {
      "file": "common/market_data/fetcher.py",
      "func": "write_daily_rows",
-     "line": 491
+     "line": 483
     }
    ],
    "writers_outside_layer": [],
@@ -2423,8 +2635,8 @@
     ".github/workflows/Market_Data_Daily_Update.yml",
     ".github/workflows/Market_Data_Weekly_Update.yml"
    ],
-   "files_tracked": 585,
-   "top_keys_sampled_files": 585,
+   "files_tracked": 593,
+   "top_keys_sampled_files": 593,
    "top_keys": [
     {
      "key": "records",
@@ -2432,7 +2644,7 @@
     },
     {
      "key": "symbol",
-     "reader_files": 15
+     "reader_files": 16
     }
    ],
    "readers": [
@@ -2454,7 +2666,7 @@
     },
     {
      "file": "browser_checks/check_dependency_map.py",
-     "line": 411,
+     "line": 414,
      "func": "main",
      "how": "保存済みファイル",
      "via": "common/market_data/reader.py::_load_daily_payload",
@@ -2462,7 +2674,7 @@
     },
     {
      "file": "browser_checks/market_pulse_elements.py",
-     "line": 799,
+     "line": 814,
      "func": "_real_rows",
      "how": "保存済みファイル",
      "via": "common/market_data/reader.py::_load_daily_payload",
@@ -2470,7 +2682,7 @@
     },
     {
      "file": "browser_checks/market_pulse_elements.py",
-     "line": 820,
+     "line": 835,
      "func": "run_derivation_checks",
      "how": "保存済みファイル",
      "via": "common/market_data/reader.py::_load_daily_payload",
@@ -2478,7 +2690,7 @@
     },
     {
      "file": "browser_checks/market_pulse_elements.py",
-     "line": 837,
+     "line": 852,
      "func": "run_derivation_checks",
      "how": "保存済みファイル",
      "via": "common/market_data/reader.py::_load_daily_payload",
@@ -2486,7 +2698,7 @@
     },
     {
      "file": "browser_checks/market_pulse_elements.py",
-     "line": 864,
+     "line": 879,
      "func": "run_derivation_checks",
      "how": "保存済みファイル",
      "via": "common/market_data/reader.py::_load_daily_payload",
@@ -2494,7 +2706,7 @@
     },
     {
      "file": "browser_checks/market_pulse_elements.py",
-     "line": 941,
+     "line": 956,
      "func": "classify_base_dates",
      "how": "保存済みファイル",
      "via": "common/market_data/reader.py::_load_daily_payload",
@@ -2558,15 +2770,15 @@
     },
     {
      "file": "common/market_data/fetcher.py",
-     "line": 528,
+     "line": 520,
      "func": "refresh_recent_daily_rows",
      "how": "保存済みファイル",
-     "via": "common/market_data/fetcher.py::_load_json",
+     "via": "common/json_io.py::load_json_or_default",
      "type": "Python"
     },
     {
      "file": "common/market_data/fetcher.py",
-     "line": 582,
+     "line": 574,
      "func": "_replace_provisional_records",
      "how": "保存済みファイル",
      "via": "grep",
@@ -2574,23 +2786,23 @@
     },
     {
      "file": "common/market_data/fetcher.py",
-     "line": 583,
+     "line": 575,
      "func": "_replace_provisional_records",
      "how": "保存済みファイル",
-     "via": "common/market_data/fetcher.py::_load_json",
+     "via": "common/json_io.py::load_json_or_default",
      "type": "Python"
     },
     {
      "file": "common/market_data/fetcher.py",
-     "line": 603,
+     "line": 595,
      "func": "_replace_provisional_records",
      "how": "保存済みファイル",
-     "via": "common/market_data/fetcher.py::_load_json",
+     "via": "common/json_io.py::load_json_or_default",
      "type": "Python"
     },
     {
      "file": "common/market_data/fetcher.py",
-     "line": 625,
+     "line": 617,
      "func": "mark_and_repair_provisional_rows",
      "how": "保存済みファイル",
      "via": "grep",
@@ -2598,15 +2810,15 @@
     },
     {
      "file": "common/market_data/fetcher.py",
-     "line": 626,
+     "line": 618,
      "func": "mark_and_repair_provisional_rows",
      "how": "保存済みファイル",
-     "via": "common/market_data/fetcher.py::_load_json",
+     "via": "common/json_io.py::load_json_or_default",
      "type": "Python"
     },
     {
      "file": "common/market_data/fetcher.py",
-     "line": 635,
+     "line": 627,
      "func": "mark_and_repair_provisional_rows",
      "how": "保存済みファイル",
      "via": "common/market_data/fetcher.py::_replace_provisional_records",
@@ -2614,7 +2826,7 @@
     },
     {
      "file": "common/market_data/fetcher.py",
-     "line": 639,
+     "line": 631,
      "func": "mark_and_repair_provisional_rows",
      "how": "保存済みファイル",
      "via": "common/market_data/fetcher.py::_mark_no_bar_rows",
@@ -2622,15 +2834,15 @@
     },
     {
      "file": "common/market_data/fetcher.py",
-     "line": 640,
+     "line": 632,
      "func": "mark_and_repair_provisional_rows",
      "how": "保存済みファイル",
-     "via": "common/market_data/fetcher.py::_load_json",
+     "via": "common/json_io.py::load_json_or_default",
      "type": "Python"
     },
     {
      "file": "common/market_data/fetcher.py",
-     "line": 654,
+     "line": 646,
      "func": "_repair_close_missing_records",
      "how": "保存済みファイル",
      "via": "grep",
@@ -2638,23 +2850,23 @@
     },
     {
      "file": "common/market_data/fetcher.py",
-     "line": 655,
+     "line": 647,
      "func": "_repair_close_missing_records",
      "how": "保存済みファイル",
-     "via": "common/market_data/fetcher.py::_load_json",
+     "via": "common/json_io.py::load_json_or_default",
      "type": "Python"
     },
     {
      "file": "common/market_data/fetcher.py",
-     "line": 793,
+     "line": 785,
      "func": "_stale_provisional_dates",
      "how": "保存済みファイル",
-     "via": "common/market_data/fetcher.py::_load_json",
+     "via": "common/json_io.py::load_json_or_default",
      "type": "Python"
     },
     {
      "file": "common/market_data/fetcher.py",
-     "line": 810,
+     "line": 802,
      "func": "_refetch_stale_provisional",
      "how": "保存済みファイル",
      "via": "common/market_data/fetcher.py::_stale_provisional_dates",
@@ -2662,7 +2874,7 @@
     },
     {
      "file": "common/market_data/fetcher.py",
-     "line": 834,
+     "line": 826,
      "func": "_mark_no_bar_rows",
      "how": "保存済みファイル",
      "via": "grep",
@@ -2670,18 +2882,42 @@
     },
     {
      "file": "common/market_data/fetcher.py",
-     "line": 835,
+     "line": 827,
      "func": "_mark_no_bar_rows",
      "how": "保存済みファイル",
-     "via": "common/market_data/fetcher.py::_load_json",
+     "via": "common/json_io.py::load_json_or_default",
      "type": "Python"
     },
     {
      "file": "common/market_data/fetcher.py",
-     "line": 904,
+     "line": 896,
      "func": "fetch_daily_prices",
      "how": "保存済みファイル",
      "via": "common/market_data/fetcher.py::_stale_provisional_dates",
+     "type": "Python"
+    },
+    {
+     "file": "common/market_data/fetcher.py",
+     "line": 924,
+     "func": "fetch_daily_prices",
+     "how": "保存済みファイル",
+     "via": "common/market_data/fetcher.py::_replace_provisional_records",
+     "type": "Python"
+    },
+    {
+     "file": "common/market_data/fetcher.py",
+     "line": 926,
+     "func": "fetch_daily_prices",
+     "how": "保存済みファイル",
+     "via": "common/market_data/fetcher.py::_mark_no_bar_rows",
+     "type": "Python"
+    },
+    {
+     "file": "common/market_data/fetcher.py",
+     "line": 930,
+     "func": "fetch_daily_prices",
+     "how": "保存済みファイル",
+     "via": "common/market_data/fetcher.py::_repair_close_missing_records",
      "type": "Python"
     },
     {
@@ -2702,31 +2938,7 @@
     },
     {
      "file": "common/market_data/fetcher.py",
-     "line": 938,
-     "func": "fetch_daily_prices",
-     "how": "保存済みファイル",
-     "via": "common/market_data/fetcher.py::_repair_close_missing_records",
-     "type": "Python"
-    },
-    {
-     "file": "common/market_data/fetcher.py",
-     "line": 940,
-     "func": "fetch_daily_prices",
-     "how": "保存済みファイル",
-     "via": "common/market_data/fetcher.py::_replace_provisional_records",
-     "type": "Python"
-    },
-    {
-     "file": "common/market_data/fetcher.py",
-     "line": 942,
-     "func": "fetch_daily_prices",
-     "how": "保存済みファイル",
-     "via": "common/market_data/fetcher.py::_mark_no_bar_rows",
-     "type": "Python"
-    },
-    {
-     "file": "common/market_data/fetcher.py",
-     "line": 945,
+     "line": 937,
      "func": "fetch_daily_prices",
      "how": "保存済みファイル",
      "via": "common/market_data/fetcher.py::refresh_recent_daily_rows",
@@ -2734,7 +2946,7 @@
     },
     {
      "file": "common/market_data/fetcher.py",
-     "line": 953,
+     "line": 945,
      "func": "fetch_daily_prices",
      "how": "保存済みファイル",
      "via": "grep",
@@ -2742,23 +2954,23 @@
     },
     {
      "file": "common/market_data/fetcher.py",
-     "line": 954,
+     "line": 946,
      "func": "fetch_daily_prices",
      "how": "保存済みファイル",
-     "via": "common/market_data/fetcher.py::_load_json",
+     "via": "common/json_io.py::load_json_or_default",
      "type": "Python"
     },
     {
      "file": "common/market_data/fetcher.py",
-     "line": 1031,
+     "line": 1023,
      "func": "backfill_daily_prices",
      "how": "保存済みファイル",
-     "via": "common/market_data/fetcher.py::_load_json",
+     "via": "common/json_io.py::load_json_or_default",
      "type": "Python"
     },
     {
      "file": "common/market_data/fetcher.py",
-     "line": 1053,
+     "line": 1045,
      "func": "repair_close_missing_records",
      "how": "保存済みファイル",
      "via": "grep",
@@ -2766,15 +2978,15 @@
     },
     {
      "file": "common/market_data/fetcher.py",
-     "line": 1054,
+     "line": 1046,
      "func": "repair_close_missing_records",
      "how": "保存済みファイル",
-     "via": "common/market_data/fetcher.py::_load_json",
+     "via": "common/json_io.py::load_json_or_default",
      "type": "Python"
     },
     {
      "file": "common/market_data/fetcher.py",
-     "line": 1069,
+     "line": 1061,
      "func": "repair_close_missing_records",
      "how": "保存済みファイル",
      "via": "common/market_data/fetcher.py::_repair_close_missing_records",
@@ -2782,15 +2994,15 @@
     },
     {
      "file": "common/market_data/fetcher.py",
-     "line": 1083,
+     "line": 1075,
      "func": "find_missing_trading_days",
      "how": "保存済みファイル",
-     "via": "common/market_data/fetcher.py::_load_json",
+     "via": "common/json_io.py::load_json_or_default",
      "type": "Python"
     },
     {
      "file": "common/market_data/fetcher.py",
-     "line": 1106,
+     "line": 1098,
      "func": "repair_missing_trading_days",
      "how": "保存済みファイル",
      "via": "common/market_data/fetcher.py::find_missing_trading_days",
@@ -2798,7 +3010,7 @@
     },
     {
      "file": "common/market_data/fetcher.py",
-     "line": 1687,
+     "line": 1679,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "common/market_data/fetcher.py::mark_and_repair_provisional_rows",
@@ -2806,7 +3018,7 @@
     },
     {
      "file": "common/market_data/fetcher.py",
-     "line": 1693,
+     "line": 1685,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "common/market_data/fetcher.py::find_missing_trading_days",
@@ -2814,7 +3026,7 @@
     },
     {
      "file": "common/market_data/fetcher.py",
-     "line": 1700,
+     "line": 1692,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "common/market_data/fetcher.py::repair_close_missing_records",
@@ -2822,7 +3034,7 @@
     },
     {
      "file": "common/market_data/fetcher.py",
-     "line": 1708,
+     "line": 1700,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "common/market_data/fetcher.py::backfill_daily_prices",
@@ -2830,7 +3042,7 @@
     },
     {
      "file": "common/market_data/fetcher.py",
-     "line": 1711,
+     "line": 1703,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "common/market_data/fetcher.py::fetch_daily_prices",
@@ -2974,7 +3186,7 @@
     },
     {
      "file": "common/multiples.py",
-     "line": 75,
+     "line": 76,
      "func": "_daily_rows",
      "how": "保存済みファイル",
      "via": "common/multiples.py::_load",
@@ -2982,7 +3194,7 @@
     },
     {
      "file": "common/multiples.py",
-     "line": 164,
+     "line": 165,
      "func": "build_ledger",
      "how": "保存済みファイル",
      "via": "common/multiples.py::_daily_rows",
@@ -2990,7 +3202,7 @@
     },
     {
      "file": "common/multiples.py",
-     "line": 418,
+     "line": 414,
      "func": "build",
      "how": "保存済みファイル",
      "via": "common/multiples.py::_daily_rows",
@@ -2998,7 +3210,7 @@
     },
     {
      "file": "common/multiples.py",
-     "line": 423,
+     "line": 419,
      "func": "build",
      "how": "保存済みファイル",
      "via": "common/multiples.py::_daily_rows",
@@ -3006,7 +3218,7 @@
     },
     {
      "file": "common/multiples.py",
-     "line": 425,
+     "line": 421,
      "func": "build",
      "how": "保存済みファイル",
      "via": "common/multiples.py::_daily_rows",
@@ -3014,7 +3226,7 @@
     },
     {
      "file": "common/multiples.py",
-     "line": 428,
+     "line": 424,
      "func": "build",
      "how": "保存済みファイル",
      "via": "common/multiples.py::_daily_rows",
@@ -3022,7 +3234,7 @@
     },
     {
      "file": "common/multiples.py",
-     "line": 434,
+     "line": 430,
      "func": "build",
      "how": "保存済みファイル",
      "via": "common/multiples.py::_daily_rows",
@@ -3030,7 +3242,7 @@
     },
     {
      "file": "common/multiples.py",
-     "line": 462,
+     "line": 458,
      "func": "main",
      "how": "保存済みファイル",
      "via": "common/multiples.py::_daily_rows",
@@ -3038,7 +3250,7 @@
     },
     {
      "file": "common/multiples.py",
-     "line": 470,
+     "line": 466,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "common/multiples.py::_daily_rows",
@@ -3054,7 +3266,7 @@
     },
     {
      "file": "common/sec_data/report_consistency_check.py",
-     "line": 3580,
+     "line": 3586,
      "func": "run_checks",
      "how": "保存済みファイル",
      "via": "common/market_data/fetcher.py::find_missing_trading_days",
@@ -3062,7 +3274,7 @@
     },
     {
      "file": "common/sec_data/report_consistency_check.py",
-     "line": 3752,
+     "line": 3758,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "common/market_data/fetcher.py::find_missing_trading_days",
@@ -3134,7 +3346,7 @@
     },
     {
      "file": "common/system_health.py",
-     "line": 1108,
+     "line": 1121,
      "func": "_check_p",
      "how": "保存済みファイル",
      "via": "common/market_data/futures_roll.py::_load",
@@ -3142,7 +3354,7 @@
     },
     {
      "file": "common/system_health.py",
-     "line": 1318,
+     "line": 1511,
      "func": "_check_r",
      "how": "保存済みファイル",
      "via": "grep",
@@ -3150,7 +3362,7 @@
     },
     {
      "file": "common/system_health.py",
-     "line": 1406,
+     "line": 1599,
      "func": "main",
      "how": "保存済みファイル",
      "via": "common/system_health.py::_check_r",
@@ -3158,7 +3370,7 @@
     },
     {
      "file": "common/system_health.py",
-     "line": 1500,
+     "line": 1712,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "common/system_health.py::_check_r",
@@ -3374,7 +3586,7 @@
     },
     {
      "file": "src/market/market_pulse/collect_and_send.py",
-     "line": 1277,
+     "line": 1254,
      "func": "collect_asset_flow",
      "how": "保存済みファイル",
      "via": "common/market_data/reader.py::_load_daily_payload",
@@ -3382,7 +3594,7 @@
     },
     {
      "file": "src/market/market_pulse/collect_and_send.py",
-     "line": 1346,
+     "line": 1323,
      "func": "sp500_up_vs_50d",
      "how": "保存済みファイル",
      "via": "common/market_data/reader.py::_load_daily_payload",
@@ -3390,7 +3602,7 @@
     },
     {
      "file": "src/market/market_pulse/collect_and_send.py",
-     "line": 1517,
+     "line": 1494,
      "func": "check_data_freshness",
      "how": "保存済みファイル",
      "via": "common/market_data/reader.py::_load_daily_payload",
@@ -3398,7 +3610,7 @@
     },
     {
      "file": "src/market/market_pulse/collect_and_send.py",
-     "line": 1925,
+     "line": 1902,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "common/market_data/reader.py::_load_daily_payload",
@@ -3406,7 +3618,7 @@
     },
     {
      "file": "src/market/market_pulse/collect_and_send.py",
-     "line": 1943,
+     "line": 1920,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "common/market_data/reader.py::_load_daily_payload",
@@ -3414,7 +3626,7 @@
     },
     {
      "file": "src/market/market_pulse/collect_and_send.py",
-     "line": 1985,
+     "line": 1962,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "common/market_data/reader.py::_load_daily_payload",
@@ -3422,7 +3634,7 @@
     },
     {
      "file": "src/market/market_pulse/collect_and_send.py",
-     "line": 1991,
+     "line": 1968,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "common/market_data/reader.py::_load_daily_payload",
@@ -3430,7 +3642,7 @@
     },
     {
      "file": "src/market/market_pulse/collect_and_send.py",
-     "line": 2031,
+     "line": 2008,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "common/market_data/reader.py::_load_daily_payload",
@@ -3438,8 +3650,16 @@
     },
     {
      "file": "src/market/market_pulse/collect_and_send.py",
-     "line": 2044,
+     "line": 2039,
      "func": "<module>",
+     "how": "保存済みファイル",
+     "via": "common/market_data/reader.py::_load_daily_payload",
+     "type": "Python"
+    },
+    {
+     "file": "src/market/market_pulse/postmortem_materials.py",
+     "line": 57,
+     "func": "_closes",
      "how": "保存済みファイル",
      "via": "common/market_data/reader.py::_load_daily_payload",
      "type": "Python"
@@ -3502,7 +3722,7 @@
     },
     {
      "file": "src/portfolio/snapshot.py",
-     "line": 43,
+     "line": 32,
      "func": "main",
      "how": "保存済みファイル",
      "via": "src/portfolio/price_source.py::_load_daily_payload",
@@ -3510,7 +3730,7 @@
     },
     {
      "file": "src/portfolio/snapshot.py",
-     "line": 49,
+     "line": 38,
      "func": "main",
      "how": "保存済みファイル",
      "via": "src/portfolio/price_source.py::_load_daily_payload",
@@ -3518,7 +3738,7 @@
     },
     {
      "file": "src/portfolio/snapshot.py",
-     "line": 162,
+     "line": 151,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "src/portfolio/price_source.py::_load_daily_payload",
@@ -3670,7 +3890,7 @@
     },
     {
      "file": "src/value/tanuki_valuation/pipeline.py",
-     "line": 465,
+     "line": 466,
      "func": "TanukiValuationPipeline.run",
      "how": "保存済みファイル",
      "via": "common/market_data/reader.py::_load_daily_payload",
@@ -4062,10 +4282,90 @@
     },
     {
      "file": "tests/test_futures_roll.py",
-     "line": 60,
-     "func": "test_saved_daily_marks.by",
+     "line": 62,
+     "func": "test_saved_daily_marks.recs",
      "how": "保存済みファイル",
      "via": "grep",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_judgment_log.py",
+     "line": 20,
+     "func": "add",
+     "how": "保存済みファイル",
+     "via": "tools/judgment_log.py::_price_date",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_judgment_log.py",
+     "line": 26,
+     "func": "test_row_is_fixed_at_record_time_and_weekend_uses_previous_fg",
+     "how": "保存済みファイル",
+     "via": "tools/judgment_log.py::_price_date",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_judgment_log.py",
+     "line": 36,
+     "func": "test_direction_is_one_of_three",
+     "how": "保存済みファイル",
+     "via": "tools/judgment_log.py::_price_date",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_judgment_log.py",
+     "line": 41,
+     "func": "test_exact_duplicate_is_not_added_but_a_changed_view_is",
+     "how": "保存済みファイル",
+     "via": "tools/judgment_log.py::_price_date",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_judgment_log.py",
+     "line": 42,
+     "func": "test_exact_duplicate_is_not_added_but_a_changed_view_is",
+     "how": "保存済みファイル",
+     "via": "tools/judgment_log.py::_price_date",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_judgment_log.py",
+     "line": 43,
+     "func": "test_exact_duplicate_is_not_added_but_a_changed_view_is",
+     "how": "保存済みファイル",
+     "via": "tools/judgment_log.py::_price_date",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_judgment_log.py",
+     "line": 49,
+     "func": "test_same_ticker_within_30_days_counts_only_the_first_even_when_added_out_of_order",
+     "how": "保存済みファイル",
+     "via": "tools/judgment_log.py::_price_date",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_judgment_log.py",
+     "line": 50,
+     "func": "test_same_ticker_within_30_days_counts_only_the_first_even_when_added_out_of_order",
+     "how": "保存済みファイル",
+     "via": "tools/judgment_log.py::_price_date",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_judgment_log.py",
+     "line": 51,
+     "func": "test_same_ticker_within_30_days_counts_only_the_first_even_when_added_out_of_order",
+     "how": "保存済みファイル",
+     "via": "tools/judgment_log.py::_price_date",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_judgment_log.py",
+     "line": 52,
+     "func": "test_same_ticker_within_30_days_counts_only_the_first_even_when_added_out_of_order",
+     "how": "保存済みファイル",
+     "via": "tools/judgment_log.py::_price_date",
      "type": "テスト"
     },
     {
@@ -4846,7 +5146,7 @@
     },
     {
      "file": "tests/test_output_inventory_check.py",
-     "line": 428,
+     "line": 429,
      "func": "test_market_data_check_known_rules_warn_and_new_unread_key_warns",
      "how": "保存済みファイル",
      "via": "grep",
@@ -5302,7 +5602,7 @@
     },
     {
      "file": "tests/test_system_health_workflow_monitor.py",
-     "line": 300,
+     "line": 308,
      "func": "test_main_one_line_shows_j_and_k_in_full",
      "how": "保存済みファイル",
      "via": "common/system_health.py::_check_r",
@@ -5310,7 +5610,7 @@
     },
     {
      "file": "tests/test_system_health_workflow_monitor.py",
-     "line": 308,
+     "line": 316,
      "func": "test_main_warning_only_j_exits_zero",
      "how": "保存済みファイル",
      "via": "common/system_health.py::_check_r",
@@ -5318,7 +5618,7 @@
     },
     {
      "file": "tests/test_system_health_workflow_monitor.py",
-     "line": 440,
+     "line": 448,
      "func": "test_main_overall_severity_matches_discord_and_exit_code",
      "how": "保存済みファイル",
      "via": "common/system_health.py::_check_r",
@@ -5326,7 +5626,7 @@
     },
     {
      "file": "tests/test_system_health_workflow_monitor.py",
-     "line": 453,
+     "line": 461,
      "func": "test_main_red_label_of_other_check_is_critical",
      "how": "保存済みファイル",
      "via": "common/system_health.py::_check_r",
@@ -5461,43 +5761,43 @@
      "type": "テスト"
     },
     {
-     "file": "tools/sim/daily_bar_refresh_compare.py",
-     "line": 75,
-     "func": "_records",
-     "how": "保存済みファイル",
-     "via": "AST",
-     "type": "Python"
-    },
-    {
-     "file": "tools/sim/daily_bar_refresh_compare.py",
-     "line": 89,
-     "func": "market_pulse",
+     "file": "tools/judgment_log.py",
+     "line": 85,
+     "func": "_price_date",
      "how": "保存済みファイル",
      "via": "grep",
      "type": "Python"
     },
     {
-     "file": "tools/sim/daily_bar_refresh_compare.py",
-     "line": 91,
-     "func": "market_pulse",
+     "file": "tools/judgment_log.py",
+     "line": 88,
+     "func": "_price_date",
      "how": "保存済みファイル",
-     "via": "tools/sim/daily_bar_refresh_compare.py::_records",
+     "via": "AST",
      "type": "Python"
     },
     {
-     "file": "tools/sim/daily_bar_refresh_compare.py",
-     "line": 108,
+     "file": "tools/judgment_log.py",
+     "line": 109,
+     "func": "add",
+     "how": "保存済みファイル",
+     "via": "tools/judgment_log.py::_price_date",
+     "type": "Python"
+    },
+    {
+     "file": "tools/judgment_log.py",
+     "line": 130,
      "func": "main",
      "how": "保存済みファイル",
-     "via": "tools/sim/daily_bar_refresh_compare.py::market_pulse",
+     "via": "tools/judgment_log.py::_price_date",
      "type": "Python"
     },
     {
-     "file": "tools/sim/daily_bar_refresh_compare.py",
-     "line": 114,
+     "file": "tools/judgment_log.py",
+     "line": 145,
      "func": "<module>",
      "how": "保存済みファイル",
-     "via": "tools/sim/daily_bar_refresh_compare.py::market_pulse",
+     "via": "tools/judgment_log.py::_price_date",
      "type": "Python"
     }
    ],
@@ -5548,6 +5848,10 @@
      "how": "経由（src/market/market_pulse/collect_and_send.py → docs/market-monitor/market-pulse/data/market_data.json）"
     },
     {
+     "page": "docs/market-monitor/market-pulse/postmortem.html",
+     "how": "経由（src/market/market_pulse/postmortem_materials.py → docs/market-monitor/market-pulse/data/materials/{date_et}.json）"
+    },
+    {
      "page": "docs/portfolio/index.html",
      "how": "経由（src/portfolio/backfill_history_prices.py → docs/portfolio/data/history.json）"
     },
@@ -5561,7 +5865,7 @@
     },
     {
      "page": "docs/value-monitor/adjusted_eps_analyzer/index.html",
-     "how": "経由（src/value/tanuki_valuation/pipeline.py → docs/value-monitor/tanuki_valuation/data/{T}/latest.json）"
+     "how": "経由（src/market/market_pulse/collect_and_send.py → docs/market-monitor/market-pulse/data/latest.json）"
     },
     {
      "page": "docs/value-monitor/adjusted_eps_analyzer/stock.html",
@@ -5569,15 +5873,15 @@
     },
     {
      "page": "docs/value-monitor/hypecore/detail.html",
-     "how": "経由（src/value/hypecore/hypecore.py → docs/value-monitor/hypecore/data/{T}_poc.json）"
+     "how": "経由（src/market/market_pulse/collect_and_send.py → docs/market-monitor/market-pulse/data/latest.json）"
     },
     {
      "page": "docs/value-monitor/hypecore/index.html",
-     "how": "経由（src/value/hypecore/hypecore.py → docs/value-monitor/hypecore/data/tickers.json）"
+     "how": "経由（src/market/market_pulse/collect_and_send.py → docs/market-monitor/market-pulse/data/latest.json）"
     },
     {
      "page": "docs/value-monitor/stonks-silo/index.html",
-     "how": "経由（src/value/stonks_silo/pipeline.py → docs/value-monitor/stonks-silo/data/results.json）"
+     "how": "経由（src/market/market_pulse/collect_and_send.py → docs/market-monitor/market-pulse/data/latest.json）"
     },
     {
      "page": "docs/value-monitor/tanuki_score/index.html",
@@ -5585,11 +5889,11 @@
     },
     {
      "page": "docs/value-monitor/tanuki_valuation/index.html",
-     "how": "経由（src/value/tanuki_valuation/pipeline.py → docs/value-monitor/tanuki_valuation/data/tickers.json）"
+     "how": "経由（src/market/market_pulse/collect_and_send.py → docs/market-monitor/market-pulse/data/latest.json）"
     },
     {
      "page": "docs/value-monitor/tanuki_valuation/stock.html",
-     "how": "経由（src/value/hypecore/hypecore.py → docs/value-monitor/hypecore/data/{T}_poc.json）"
+     "how": "経由（src/market/market_pulse/collect_and_send.py → docs/market-monitor/market-pulse/data/latest.json）"
     },
     {
      "page": "docs/value-monitor/universe_screen/index.html",
@@ -5609,8 +5913,8 @@
     "理論株価・判定（TANUKI VALUATION）",
     "HypeCore（TANUKI のtiming・判定の入力）"
    ],
-   "reader_count": 28,
-   "reader_count_test": 20,
+   "reader_count": 29,
+   "reader_count_test": 21,
    "reader_count_compute": 1,
    "group": "2件以上",
    "note": "銘柄・指数・先物・ETFごとの日次の株価（始値・高値・安値・終値・出来高）。暫定の足・Yahooに足の無い日の印を含む。TANUKI・HypeCore・STONKS・Market Pulse・Score Verifier等が読む",
@@ -5653,7 +5957,7 @@
    "readers": [
     {
      "file": "browser_checks/check_dependency_map.py",
-     "line": 398,
+     "line": 401,
      "func": "run_browser_checks",
      "how": "保存済みファイル",
      "via": "browser_checks/market_pulse_elements.py::expected_holiday_rows",
@@ -5661,7 +5965,7 @@
     },
     {
      "file": "browser_checks/check_dependency_map.py",
-     "line": 408,
+     "line": 411,
      "func": "main",
      "how": "保存済みファイル",
      "via": "browser_checks/market_pulse_elements.py::expected_holiday_rows",
@@ -5685,7 +5989,7 @@
     },
     {
      "file": "browser_checks/market_pulse_elements.py",
-     "line": 532,
+     "line": 542,
      "func": "run_market_pulse_element_checks",
      "how": "保存済みファイル",
      "via": "browser_checks/market_pulse_elements.py::expected_holiday_rows",
@@ -5693,7 +5997,7 @@
     },
     {
      "file": "docs/market-monitor/market-pulse/index.html",
-     "line": 1423,
+     "line": 1473,
      "func": "",
      "how": "保存済みファイル",
      "via": "grep",
@@ -5701,7 +6005,7 @@
     },
     {
      "file": "src/market/market_pulse/collect_and_send.py",
-     "line": 2050,
+     "line": 2045,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "grep",
@@ -5716,7 +6020,31 @@
      "how": "直接"
     },
     {
+     "page": "docs/value-monitor/adjusted_eps_analyzer/index.html",
+     "how": "経由（src/market/market_pulse/collect_and_send.py → docs/market-monitor/market-pulse/data/latest.json）"
+    },
+    {
+     "page": "docs/value-monitor/hypecore/detail.html",
+     "how": "経由（src/market/market_pulse/collect_and_send.py → docs/market-monitor/market-pulse/data/latest.json）"
+    },
+    {
+     "page": "docs/value-monitor/hypecore/index.html",
+     "how": "経由（src/market/market_pulse/collect_and_send.py → docs/market-monitor/market-pulse/data/latest.json）"
+    },
+    {
+     "page": "docs/value-monitor/stonks-silo/index.html",
+     "how": "経由（src/market/market_pulse/collect_and_send.py → docs/market-monitor/market-pulse/data/latest.json）"
+    },
+    {
      "page": "docs/value-monitor/tanuki_score/index.html",
+     "how": "経由（src/market/market_pulse/collect_and_send.py → docs/market-monitor/market-pulse/data/latest.json）"
+    },
+    {
+     "page": "docs/value-monitor/tanuki_valuation/index.html",
+     "how": "経由（src/market/market_pulse/collect_and_send.py → docs/market-monitor/market-pulse/data/latest.json）"
+    },
+    {
+     "page": "docs/value-monitor/tanuki_valuation/stock.html",
      "how": "経由（src/market/market_pulse/collect_and_send.py → docs/market-monitor/market-pulse/data/latest.json）"
     }
    ],
@@ -5762,7 +6090,7 @@
    "readers": [
     {
      "file": "browser_checks/check_dependency_map.py",
-     "line": 411,
+     "line": 414,
      "func": "main",
      "how": "保存済みファイル",
      "via": "browser_checks/market_pulse_elements.py::run_derivation_checks",
@@ -5770,7 +6098,7 @@
     },
     {
      "file": "browser_checks/check_dependency_map.py",
-     "line": 447,
+     "line": 450,
      "func": "main",
      "how": "保存済みファイル",
      "via": "browser_checks/market_pulse_elements.py::classify_base_dates",
@@ -5778,7 +6106,7 @@
     },
     {
      "file": "browser_checks/check_dependency_map.py",
-     "line": 457,
+     "line": 460,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "browser_checks/market_pulse_elements.py::run_derivation_checks",
@@ -5794,7 +6122,7 @@
     },
     {
      "file": "browser_checks/market_pulse_elements.py",
-     "line": 857,
+     "line": 872,
      "func": "run_derivation_checks",
      "how": "保存済みファイル",
      "via": "AST",
@@ -5802,7 +6130,7 @@
     },
     {
      "file": "browser_checks/market_pulse_elements.py",
-     "line": 937,
+     "line": 952,
      "func": "classify_base_dates",
      "how": "保存済みファイル",
      "via": "AST",
@@ -5934,16 +6262,24 @@
    "dir": "common",
    "file": "common/json_io.py",
    "decision": "残す（2026-10-22）",
-   "lines": 27,
+   "lines": 54,
    "workflows": [],
    "code": [
-    "src/market/macro_pulse/05_main.py"
+    "src/market/macro_pulse/05_main.py",
+    "src/market/rates/macro_outlook.py",
+    "src/market/rates/rate_turn.py",
+    "src/tail/kpi_proposer.py",
+    "src/tail/quarterly_review_generator.py",
+    "src/tail/text_kpi_extractor.py"
    ],
    "same_dir": [
+    "common/ai_reference/bear_story_build.py",
+    "common/event_marks.py",
     "common/health_history.py",
     "common/macro_data/fetcher.py",
     "common/market_data/calendar_universe.py",
     "common/market_data/fetcher.py",
+    "common/risk_marks.py",
     "common/step_rules.py"
    ],
    "tests": [
@@ -5976,6 +6312,9 @@
     "src/market/market_pulse/futures_snapshot.py",
     "src/market/market_pulse/intraday_store.py",
     "src/market/market_pulse/market_calendar.py",
+    "src/market/market_pulse/postmortem_hypotheses.py",
+    "src/market/market_pulse/postmortem_materials.py",
+    "src/market/market_pulse/postmortem_page.py",
     "src/market/market_pulse/sector_rotation.py",
     "src/value/tanuki_valuation/pipeline.py"
    ],
@@ -5989,6 +6328,7 @@
     "tests/test_common_path_guard.py",
     "tests/test_market_data_fetcher.py",
     "tests/test_market_data_reader.py",
+    "tests/test_market_pulse_postmortem.py",
     "tests/test_market_pulse_provisional_kind.py"
    ]
   },
@@ -6030,7 +6370,7 @@
    "dir": "common/market_data",
    "file": "common/market_data/fetcher.py",
    "decision": "残す（2026-10-22）",
-   "lines": 1719,
+   "lines": 1711,
    "workflows": [
     ".github/workflows/Market_Data_Daily_Update.yml",
     ".github/workflows/Market_Data_Weekly_Update.yml"
@@ -6091,10 +6431,11 @@
     "common/earnings_pending.py",
     "common/eps_revision_mark.py",
     "common/guidance_gap.py",
+    "common/reverse_growth.py",
     "common/sec_data/audit.py",
-    "scripts/analysis/market_pulse_redesign.py",
     "src/market/market_pulse/breadth_calculator.py",
     "src/market/market_pulse/collect_and_send.py",
+    "src/market/market_pulse/postmortem_materials.py",
     "src/value/adjusted_eps_analyzer/extract_key_facts.py",
     "src/value/hypecore/hypecore.py",
     "src/value/stonks_silo/valuation_fetcher.py",
@@ -6224,11 +6565,11 @@
     "path": "<?>/_split_reconcile_skips.json"
    }
   ],
-  "python_read_sites_into_layer_resolved": 29,
+  "python_read_sites_into_layer_resolved": 28,
   "python_read_sites_unresolved_in_files_mentioning_sec_data": [
    {
     "file": "common/market_data/fetcher.py",
-    "line": 1685,
+    "line": 1677,
     "func": "<module>",
     "path": "<?>"
    }
@@ -6252,16 +6593,10 @@
     "line": 202,
     "output": "common/market_data/daily/{T}.json",
     "text": "with open(os.path.join(base, \"daily\", f\"{s}.json\"), encoding=\"utf-8\") as f:"
-   },
-   {
-    "file": "scripts/analysis/market_pulse_redesign.py",
-    "line": 60,
-    "output": "docs/market-monitor/market-pulse/data/sp500_tickers.json",
-    "text": "sp500 = json.loads(subprocess.run([\"git\", \"-C\", REPO, \"show\", f\"{DATA_REV}:docs/market-monitor/market-pulse/data/sp500_t"
    }
   ],
   "ratio_writer": 0.091,
-  "ratio_reader": 0.061,
+  "ratio_reader": 0.05,
   "threshold": 0.1,
   "hit": false
  },
@@ -6296,11 +6631,11 @@
   {
    "workflow": ".github/workflows/TANUKI_VALUATION_Update.yml",
    "lines": [
-    104,
-    105,
-    106,
-    107,
-    112
+    110,
+    111,
+    112,
+    113,
+    118
    ],
    "keys": [
     {
@@ -6405,21 +6740,7 @@
     "note": "これから作る: [[EPS-REVISION-OUTLOOK-MARK-1]]（EPS予想の改定の履歴〈estimates_history/〉の元。見通しの悪化の確認の印〔遅れて追う印。予測ではない〕を、履歴が回り始めた後に stock.html の GUIDANCE のブロックの下の行と TANUKI SCORE の1列に出す。BUY チェックリストには出さない。読み手は画面）"
    },
    {
-    "key": "eps_actual",
-    "sources": [
-     "common/market_data/analyst_history/{T}.json"
-    ],
-    "note": "残す（記録）: 作り直せない。アナリストの目標株価・EPS予想と実績の履歴（Yahooは直近の分しか返さず、analyst_history は追記型で溜める）"
-   },
-   {
     "key": "eps_difference",
-    "sources": [
-     "common/market_data/analyst_history/{T}.json"
-    ],
-    "note": "残す（記録）: 作り直せない。アナリストの目標株価・EPS予想と実績の履歴（Yahooは直近の分しか返さず、analyst_history は追記型で溜める）"
-   },
-   {
-    "key": "eps_estimate",
     "sources": [
      "common/market_data/analyst_history/{T}.json"
     ],

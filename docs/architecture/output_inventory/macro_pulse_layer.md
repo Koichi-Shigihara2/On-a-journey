@@ -7,11 +7,11 @@
 - 投資判断: 読み手（その場で計算を含む、テストを除く）に`src/value/tanuki_valuation/`・`src/value/tanuki_score/`・`src/value/hypecore/`・`src/tail/`・`src/market/macro_pulse/`・`docs/market-monitor/macro-pulse/index.html`があれば「効く」
 - 残す／消す: 段階2の判断（2026-10-23、Koichiさんの判断）。手で動かすスクリプト3つと修復のスクリプト1つ、05_events.csv の誰も読まない6列を消した。zq_price・zq_ticker（cuts_implied を作った時点の入力の記録）と 05_audit.py は残す（下の注記）。スクリプトの`DECISIONS`に写す。消したものは下の「消したもの」に記録だけ残す
 
-**件数**: 出力 6（ファイル 6・人が見るもの 0）／読み手0件 0／テストだけ 0／1件 0／2件以上 6／規則の二重 1（検出式 16種のうち。MACRO PULSEのファイルを含むもの 0）
+**件数**: 出力 6（ファイル 6・人が見るもの 0）／読み手0件 0／テストだけ 0／1件 0／2件以上 6／規則の二重 0（検出式 18種のうち。MACRO PULSEのファイルを含むもの 0）
 
-**画面の項目**: 画面が読むキー 75（この段階の書き手あり 75・ほかの書き手あり 0・画面の中で作る値 0・**書き手なし 0**）／書き手があるのに誰も読まないキー **3**（今の書き手のコードに無いキー 0 は数えない）
+**画面の項目**: 画面が読むキー 76（この段階の書き手あり 76・ほかの書き手あり 0・画面の中で作る値 0・**書き手なし 0**）／書き手があるのに誰も読まないキー **3**（今の書き手のコードに無いキー 0 は数えない）
 
-**止める条件**（1割）: 書き手が外にもある・書き手のパスを決めきれない 0＋0件（0.0%）、読み方を決めきれない読み込み 0件＋ファイル名で当たった行 0件／解決できた読み込み 29件＋ファイル名で当たった行 24件（0.0%）→ 当たらない
+**止める条件**（1割）: 書き手が外にもある・書き手のパスを決めきれない 0＋0件（0.0%）、読み方を決めきれない読み込み 0件＋ファイル名で当たった行 0件／解決できた読み込み 30件＋ファイル名で当たった行 24件（0.0%）→ 当たらない
 
 読み手の照合（2026-10-21から）: ファイル名で当たった行は、その行のパスを組み立て（os.path.join・f文字列・Path の /・モジュールの定数・JS の + と定数・ワークフローの代入）までたどって解決し、出力のパスの型と全体で照合する。同じ名前の別のフォルダのファイルを読む行・ファイル名を比べるだけの行は読み手にしない。ワークフローの cp・rsync で写したファイルを読む行は、元の出力の読み手とする
 
@@ -49,13 +49,13 @@
 ### `docs/market-monitor/macro-pulse/data/05_fed_context.csv`（2件以上）
 - 起動元: .github/workflows/MACRO_PULSE_Update.yml
 - Python・保存済みファイル: `browser_checks/check_macro_pulse.py` 行 246・326・328・330・331・332（経由 `browser_checks/check_macro_pulse.py::read_csv`）
-- Python・保存済みファイル: `common/system_health.py` 行 164・1386・1500（経由 `common/system_health.py::check_d_actions`）
+- Python・保存済みファイル: `common/system_health.py` 行 164・1579・1712（経由 `common/system_health.py::check_d_actions`）
 - Python・保存済みファイル: `src/market/macro_pulse/05_main.py` 行 49・723・1362・2021・2662・2684・2711・2715・2819（経由 `src/market/macro_pulse/05_main.py::get_financial_context`、`src/market/macro_pulse/05_main.py::refresh_fed_context_on_new_statement`、`src/market/macro_pulse/05_main.py::run_weekly_analysis`）
 - JS・HTML・保存済みファイル: `docs/market-monitor/macro-pulse/index.html` 行 741
 - テスト・保存済みファイル: `tests/test_macro_pulse_accuracy.py` 行 263・399（経由 `src/market/macro_pulse/05_main.py::run_weekly_analysis`）
 - テスト・保存済みファイル: `tests/test_macro_pulse_logic.py` 行 527・538・557（経由 `src/market/macro_pulse/05_main.py::refresh_fed_context_on_new_statement`）
 - テスト・保存済みファイル: `tests/test_sec_freshness.py` 行 505（経由 `common/system_health.py::check_d_actions`）
-- テスト・保存済みファイル: `tests/test_system_health_workflow_monitor.py` 行 300・308・440・453（経由 `common/system_health.py::check_d_actions`）
+- テスト・保存済みファイル: `tests/test_system_health_workflow_monitor.py` 行 308・316・448・461（経由 `common/system_health.py::check_d_actions`）
 
 ### `docs/market-monitor/macro-pulse/data/05_indicator_schedule.csv`（2件以上）
 - 起動元: .github/workflows/MACRO_PULSE_Update.yml
@@ -65,14 +65,14 @@
 
 ### `docs/market-monitor/macro-pulse/data/05_liquidity.csv`（2件以上）
 - 起動元: .github/workflows/MACRO_PULSE_Update.yml
-- Python・保存済みファイル: `browser_checks/check_dependency_map.py` 行 62・123・307・408・457（経由 `browser_checks/check_dependency_map.py::expected_hollow_rally_trigger`）
-- Python・保存済みファイル: `browser_checks/check_macro_pulse.py` 行 246・326・328・330・331・332・1146・1284・1310（経由 `browser_checks/check_macro_pulse.py::derived_checks`、`browser_checks/check_macro_pulse.py::read_csv`）
-- Python・保存済みファイル: `common/system_health.py` 行 1129・1166・1404・1500（経由 `common/system_health.py::_check_q`）
+- Python・保存済みファイル: `browser_checks/check_dependency_map.py` 行 62・123・310・411・460（経由 `browser_checks/check_dependency_map.py::expected_hollow_rally_trigger`）
+- Python・保存済みファイル: `browser_checks/check_macro_pulse.py` 行 246・326・328・330・331・332・1147・1285・1311（経由 `browser_checks/check_macro_pulse.py::derived_checks`、`browser_checks/check_macro_pulse.py::read_csv`）
+- Python・保存済みファイル: `common/system_health.py` 行 1142・1179・1597・1712（経由 `common/system_health.py::_check_q`）
 - Python・保存済みファイル: `src/market/macro_pulse/05_main.py` 行 51
-- Python・保存済みファイル: `src/tail/quarterly_review_generator.py` 行 341・360・1619・1828・1864（経由 `src/tail/quarterly_review_generator.py::load_macro_context`）
+- Python・保存済みファイル: `src/tail/quarterly_review_generator.py` 行 331・350・1608・1817・1853（経由 `src/tail/quarterly_review_generator.py::load_macro_context`）
 - JS・HTML・保存済みファイル: `docs/market-monitor/macro-pulse/index.html` 行 2458
 - テスト・保存済みファイル: `tests/test_sec_freshness.py` 行 505（経由 `common/system_health.py::_check_q`）
-- テスト・保存済みファイル: `tests/test_system_health_workflow_monitor.py` 行 300・308・440・453（経由 `common/system_health.py::_check_q`）
+- テスト・保存済みファイル: `tests/test_system_health_workflow_monitor.py` 行 308・316・448・461（経由 `common/system_health.py::_check_q`）
 - テスト・保存済みファイル: `tests/test_tail_review_latest.py` 行 58（経由 `src/tail/quarterly_review_generator.py::load_macro_context`）
 - テスト・保存済みファイル: `tests/test_value_freshness.py` 行 137・141・152・155・157（経由 `common/system_health.py::_check_q`）
 - 画面（経由（src/tail/quarterly_review_generator.py → docs/portfolio/tail/data/review_queue.json））: `docs/portfolio/tail/detail.html`
@@ -86,10 +86,10 @@
 
 ### `docs/market-monitor/macro-pulse/data/05_weekly_analysis.csv`（2件以上）
 - 起動元: .github/workflows/MACRO_PULSE_Update.yml
-- Python・保存済みファイル: `browser_checks/check_dependency_map.py` 行 65・102・245・408・457（経由 `browser_checks/check_dependency_map.py::expected_weekly_score`）
+- Python・保存済みファイル: `browser_checks/check_dependency_map.py` 行 65・102・245・411・460（経由 `browser_checks/check_dependency_map.py::expected_weekly_score`）
 - Python・保存済みファイル: `browser_checks/check_macro_pulse.py` 行 246・326・328・330・331・332（経由 `browser_checks/check_macro_pulse.py::read_csv`）
 - Python・保存済みファイル: `src/market/macro_pulse/05_main.py` 行 50・1382・1487・1978・1991・2034・2662・2666・2684・2819（経由 `src/market/macro_pulse/05_main.py::load_weekly_analysis`）
-- Python・保存済みファイル: `src/tail/quarterly_review_generator.py` 行 340・346・1619・1828・1864（経由 `src/tail/quarterly_review_generator.py::load_macro_context`）
+- Python・保存済みファイル: `src/tail/quarterly_review_generator.py` 行 330・336・1608・1817・1853（経由 `src/tail/quarterly_review_generator.py::load_macro_context`）
 - JS・HTML・保存済みファイル: `docs/market-monitor/macro-pulse/index.html` 行 743
 - テスト・保存済みファイル: `tests/test_macro_pulse_accuracy.py` 行 263・399（経由 `src/market/macro_pulse/05_main.py::load_weekly_analysis`）
 - テスト・保存済みファイル: `tests/test_score_history.py` 行 67
@@ -116,7 +116,7 @@
 
 なし
 
-### `docs/market-monitor/macro-pulse/index.html`（75項目）
+### `docs/market-monitor/macro-pulse/index.html`（76項目）
 
 | 項目（画面の言葉、推定） | 元のキー | 書き手 | 行 | 投資判断に使っているか（残す／消す） |
 |---|---|---|---|---|
@@ -152,6 +152,7 @@
 | データなし | `key` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 1309・1311・1428・1432 | 残す（2026-10-23） |
 | 時点 ( | `kind` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 2202・2243 | 残す（2026-10-23） |
 | — | `known_at` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 889・889 | 残す（2026-10-23） |
+| — | `label` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 1429・1466・1678・2674 | 残す（2026-10-23） |
 | — | `m2_yoy_pct` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 2530・2530・2530 | 残す（2026-10-23） |
 | — | `m2_yoy_pctile` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 2531・2531・2531 | 残す（2026-10-23） |
 | — | `model` | この段階の書き手あり<br>`docs/market-monitor/macro-pulse/data/05_events.csv`<br>`docs/market-monitor/macro-pulse/data/05_fed_context.csv` | 2443 | 残す（2026-10-23） |
@@ -208,18 +209,18 @@ HTMLの`<!-- 見出し -->`の行で区切った区画ごとに、画面が読�
 | Notices | `actual`（この段階の書き手あり）<br>`consensus`（この段階の書き手あり）<br>`date`（この段階の書き手あり）<br>`indicator`（この段階の書き手あり）<br>`indicators`（この段階の書き手あり）<br>`key`（この段階の書き手あり）<br>`known_at`（この段階の書き手あり）<br>`name`（この段階の書き手あり）<br>`revised_actual`（この段階の書き手あり）<br>`revised_at`（この段階の書き手あり）<br>`score`（この段階の書き手あり）<br>`signal`（この段階の書き手あり）<br>`surprise`（この段階の書き手あり）<br>`updated_at`（この段階の書き手あり）<br>`value`（この段階の書き手あり）<br>`weight`（この段階の書き手あり）<br>`weight_total`（この段階の書き手あり） |  |
 | FED Regime Bar | `ai_reason`（この段階の書き手あり）<br>`cuts_implied`（この段階の書き手あり）<br>`dominant_concern`（この段階の書き手あり）<br>`dominant_label`（この段階の書き手あり）<br>`ff_current`（この段階の書き手あり）<br>`fomc_date`（この段階の書き手あり）<br>`regime`（この段階の書き手あり）<br>`regime_source`（この段階の書き手あり）<br>`zq_rate`（この段階の書き手あり） |  |
 | Ticker | `actual`（この段階の書き手あり）<br>`consensus`（この段階の書き手あり）<br>`current`（この段階の書き手あり）<br>`date`（この段階の書き手あり）<br>`flat_below`（この段階の書き手あり）<br>`indicator`（この段階の書き手あり）<br>`indicators`（この段階の書き手あり）<br>`inverted_below`（この段階の書き手あり）<br>`key`（この段階の書き手あり）<br>`known_at`（この段階の書き手あり）<br>`name`（この段階の書き手あり）<br>`points`（この段階の書き手あり）<br>`recomputed`（この段階の書き手あり）<br>`revised_actual`（この段階の書き手あり）<br>`revised_at`（この段階の書き手あり）<br>`score`（この段階の書き手あり）<br>`signal`（この段階の書き手あり）<br>`sp500_t0_asof`（この段階の書き手あり）<br>`status`（この段階の書き手あり）<br>`steps`（この段階の書き手あり）<br>`surprise`（この段階の書き手あり）<br>`ticker_yc`（この段階の書き手あり）<br>`updated_at`（この段階の書き手あり）<br>`value`（この段階の書き手あり）<br>`weight`（この段階の書き手あり）<br>`weight_total`（この段階の書き手あり） |  |
-| 💧 流動性モニター | `actual`（この段階の書き手あり）<br>`consensus`（この段階の書き手あり）<br>`date`（この段階の書き手あり）<br>`easing_check`（この段階の書き手あり）<br>`fed_balance`（この段階の書き手あり）<br>`from`（この段階の書き手あり）<br>`generated_at`（この段階の書き手あり）<br>`h41_date`（この段階の書き手あり）<br>`hy_spread`（この段階の書き手あり）<br>`indicator`（この段階の書き手あり）<br>`known_at`（この段階の書き手あり）<br>`m2_yoy_pct`（この段階の書き手あり）<br>`m2_yoy_pctile`（この段階の書き手あり）<br>`net_liq_decline_weeks`（この段階の書き手あり）<br>`net_liq_wow_pct`（この段階の書き手あり）<br>`net_liquidity`（この段階の書き手あり）<br>`record_date`（この段階の書き手あり）<br>`regime`（この段階の書き手あり）<br>`revised_actual`（この段階の書き手あり）<br>`revised_at`（この段階の書き手あり）<br>`sp500_5d_pct`（この段階の書き手あり）<br>`status`（この段階の書き手あり）<br>`stealth_absorb_weeks`（この段階の書き手あり）<br>`stealth_alert`（この段階の書き手あり）<br>`stealth_signal`（この段階の書き手あり）<br>`surprise`（この段階の書き手あり）<br>`unit`（この段階の書き手あり）<br>`updated_at`（この段階の書き手あり）<br>`value`（この段階の書き手あり） |  |
+| 💧 流動性モニター | `actual`（この段階の書き手あり）<br>`consensus`（この段階の書き手あり）<br>`date`（この段階の書き手あり）<br>`easing_check`（この段階の書き手あり）<br>`fed_balance`（この段階の書き手あり）<br>`from`（この段階の書き手あり）<br>`generated_at`（この段階の書き手あり）<br>`h41_date`（この段階の書き手あり）<br>`hy_spread`（この段階の書き手あり）<br>`indicator`（この段階の書き手あり）<br>`known_at`（この段階の書き手あり）<br>`label`（この段階の書き手あり）<br>`m2_yoy_pct`（この段階の書き手あり）<br>`m2_yoy_pctile`（この段階の書き手あり）<br>`net_liq_decline_weeks`（この段階の書き手あり）<br>`net_liq_wow_pct`（この段階の書き手あり）<br>`net_liquidity`（この段階の書き手あり）<br>`record_date`（この段階の書き手あり）<br>`regime`（この段階の書き手あり）<br>`revised_actual`（この段階の書き手あり）<br>`revised_at`（この段階の書き手あり）<br>`sp500_5d_pct`（この段階の書き手あり）<br>`status`（この段階の書き手あり）<br>`stealth_absorb_weeks`（この段階の書き手あり）<br>`stealth_alert`（この段階の書き手あり）<br>`stealth_signal`（この段階の書き手あり）<br>`surprise`（この段階の書き手あり）<br>`unit`（この段階の書き手あり）<br>`updated_at`（この段階の書き手あり）<br>`value`（この段階の書き手あり） |  |
 | ① 景気フェーズ判定 | `actual`（この段階の書き手あり）<br>`date`（この段階の書き手あり）<br>`indicators`（この段階の書き手あり）<br>`key`（この段階の書き手あり）<br>`name`（この段階の書き手あり）<br>`phase`（この段階の書き手あり）<br>`score`（この段階の書き手あり）<br>`signal`（この段階の書き手あり）<br>`value`（この段階の書き手あり）<br>`weight`（この段階の書き手あり）<br>`weight_total`（この段階の書き手あり） |  |
 | スコア比較バー | `date`（この段階の書き手あり）<br>`kind`（この段階の書き手あり）<br>`score`（この段階の書き手あり）<br>`value`（この段階の書き手あり） |  |
 | DESIGN-13: マクロサプライズバナー（週次更新） | `actual`（この段階の書き手あり）<br>`analysis_date`（この段階の書き手あり）<br>`basis`（この段階の書き手あり）<br>`consensus`（この段階の書き手あり）<br>`date`（この段階の書き手あり）<br>`factor_analysis`（この段階の書き手あり）<br>`indicator`（この段階の書き手あり）<br>`indicator_comments`（この段階の書き手あり）<br>`indicator_deltas`（この段階の書き手あり）<br>`known_at`（この段階の書き手あり）<br>`model`（この段階の書き手あり）<br>`phase`（この段階の書き手あり）<br>`revised_actual`（この段階の書き手あり）<br>`revised_at`（この段階の書き手あり）<br>`score`（この段階の書き手あり）<br>`score_change_1m`（この段階の書き手あり）<br>`score_change_1w`（この段階の書き手あり）<br>`summary`（この段階の書き手あり）<br>`surprise`（この段階の書き手あり）<br>`surprise_alerts`（この段階の書き手あり）<br>`updated_at`（この段階の書き手あり）<br>`w`（この段階の書き手あり）<br>`watchpoints`（この段階の書き手あり） |  |
 | AI週次解説（①の直後） | `analysis_date`（この段階の書き手あり） |  |
-| ② 指標ヘルスバー | `actual`（この段階の書き手あり）<br>`cmp`（この段階の書き手あり）<br>`dir`（この段階の書き手あり）<br>`else`（この段階の書き手あり）<br>`key`（この段階の書き手あり）<br>`score`（この段階の書き手あり）<br>`signal`（この段階の書き手あり）<br>`tiers`（この段階の書き手あり）<br>`trend`（この段階の書き手あり）<br>`w`（この段階の書き手あり）<br>`x`（この段階の書き手あり） |  |
+| ② 指標ヘルスバー | `actual`（この段階の書き手あり）<br>`cmp`（この段階の書き手あり）<br>`dir`（この段階の書き手あり）<br>`else`（この段階の書き手あり）<br>`key`（この段階の書き手あり）<br>`label`（この段階の書き手あり）<br>`score`（この段階の書き手あり）<br>`signal`（この段階の書き手あり）<br>`tiers`（この段階の書き手あり）<br>`trend`（この段階の書き手あり）<br>`w`（この段階の書き手あり）<br>`x`（この段階の書き手あり） |  |
 | score-history chart | `date`（この段階の書き手あり）<br>`name`（この段階の書き手あり）<br>`score`（この段階の書き手あり）<br>`source`（この段階の書き手あり）<br>`value`（この段階の書き手あり） |  |
-| ③→④ 過去の後退局面との類似度 | `add`（この段階の書き手あり）<br>`date`（この段階の書き手あり）<br>`indicator`（この段階の書き手あり）<br>`key`（この段階の書き手あり）<br>`score`（この段階の書き手あり）<br>`value`（この段階の書き手あり） |  |
+| ③→④ 過去の後退局面との類似度 | `add`（この段階の書き手あり）<br>`date`（この段階の書き手あり）<br>`indicator`（この段階の書き手あり）<br>`key`（この段階の書き手あり）<br>`label`（この段階の書き手あり）<br>`score`（この段階の書き手あり）<br>`value`（この段階の書き手あり） |  |
 | ⑤ 直近の動き | `actual`（この段階の書き手あり）<br>`date`（この段階の書き手あり）<br>`indicator`（この段階の書き手あり） |  |
 | ⑥ 今後のスケジュール | `consensus`（この段階の書き手あり）<br>`indicator`（この段階の書き手あり）<br>`release_date`（この段階の書き手あり） |  |
 | （JSで作る要素 #stealthLayer1） | `record_date`（この段階の書き手あり）<br>`regime`（この段階の書き手あり） |  |
-| （区画を決められない） | `add`（この段階の書き手あり）<br>`cmp`（この段階の書き手あり）<br>`dir`（この段階の書き手あり）<br>`else`（この段階の書き手あり）<br>`score`（この段階の書き手あり）<br>`tiers`（この段階の書き手あり）<br>`trend`（この段階の書き手あり）<br>`value`（この段階の書き手あり）<br>`x`（この段階の書き手あり） |  |
+| （区画を決められない） | `add`（この段階の書き手あり）<br>`cmp`（この段階の書き手あり）<br>`dir`（この段階の書き手あり）<br>`else`（この段階の書き手あり）<br>`label`（この段階の書き手あり）<br>`score`（この段階の書き手あり）<br>`tiers`（この段階の書き手あり）<br>`trend`（この段階の書き手あり）<br>`value`（この段階の書き手あり）<br>`x`（この段階の書き手あり） |  |
 
 ## FINDINGS 2026-10-15 の読み手0件の6種（F3）
 
@@ -227,7 +228,7 @@ HTMLの`<!-- 見出し -->`の行で区切った区画ごとに、画面が読�
 |---|---|---|---|
 | `spac_shell_detection_log` | いいえ（後の段階） | — | — |
 | `share_unit_fix_log` | いいえ（後の段階） | — | — |
-| `low_base_effect` | いいえ（後の段階） | — | `src/value/hypecore/hypecore.py:1074`<br>`src/value/hypecore/hypecore.py:1119` |
+| `low_base_effect` | いいえ（後の段階） | — | `src/value/hypecore/hypecore.py:1090`<br>`src/value/hypecore/hypecore.py:1135` |
 | `fields_missing` | いいえ（後の段階） | — | — |
 | `maturity_monitor` | いいえ（後の段階） | — | `src/value/adjusted_eps_analyzer/pipeline.py:21` |
 | `market_data_violations_log` | いいえ（後の段階） | — | — |
@@ -238,9 +239,8 @@ HTMLの`<!-- 見出し -->`の行で区切った区画ごとに、画面が読�
 
 | 規則 | ファイル数 | 場所 | MACRO PULSEを含む |
 |---|---|---|---|
-| TTM（直近4四半期の合計）の作り方 | 3 | `common/sec_data/ttm_calculator.py:242`<br>`src/value/adjusted_eps_analyzer/pipeline.py:402`<br>`src/value/hypecore/hypecore.py:293` | いいえ |
 
-1か所だけのもの: Q4の逆算（年次−Q1〜Q3）（1）・同じ期の値が複数あるときの選び方（提出日が最新のもの）（1）・データの古さ・遅れの判定（期末からの日数が上限を超えたか）（1）・期の名前（四半期のラベル）の付け方（1）・理論株価の割安・割高の判定のしきい値（upsideの比較）（1）・成長率の上限・下限（1）・β・WACCの作り方（表・範囲・決め方・式の定義）（1）・FCFの平均の取り方（採用した系列の平均）（1）・EPSの分母の株式数（期間の利益＝期間の加重平均の株式数〈最大EPSはEPS ANALYZERのTTMの値、無ければ今の株式数〉・1株あたりの理論株価・時価総額＝今の完全希薄化後の株式数）（1）・取引日（市場の営業日）の決め方（取引所の暦を直接読む所・手で書いた営業日の計算）（1）・景気後退リスクの点数（8指標の段階の点の合計）の計算（1）・指標ごとの段階の信号の表（しきい値）の定義（1）・FREDのAPIを直接呼ぶ所（系列の値・公表日）（1）・AI（Grok）のAPIの宛先の直書き（1）・JSONの書き込み（一時ファイル→置き換え）の実装（1）
+1か所だけのもの: Q4の逆算（年次−Q1〜Q3）（1）・同じ期の値が複数あるときの選び方（提出日が最新のもの）（1）・データの古さ・遅れの判定（期末からの日数が上限を超えたか）（1）・TTM（直近4四半期の合計）の作り方（1）・前年同期の探し方（期末の差で探す。行の位置で4つ前を取らない）（1）・期の名前（四半期のラベル）の付け方（1）・理論株価の割安・割高の判定のしきい値（upsideの比較）（1）・成長率の上限・下限（1）・β・WACCの作り方（表・範囲・決め方・式の定義）（1）・FCFの平均の取り方（採用した系列の平均）（1）・今の株価が織り込む成長率の逆算（理論株価と同じ式で解く。割り引きのない1段の式を別に持たない）（1）・EPSの分母の株式数（期間の利益＝期間の加重平均の株式数〈最大EPSはEPS ANALYZERのTTMの値、無ければ今の株式数〉・1株あたりの理論株価・時価総額＝今の完全希薄化後の株式数）（1）・取引日（市場の営業日）の決め方（取引所の暦を直接読む所・手で書いた営業日の計算）（1）・景気後退リスクの点数（8指標の段階の点の合計）の計算（1）・指標ごとの段階の信号の表（しきい値）の定義（1）・FREDのAPIを直接呼ぶ所（系列の値・公表日）（1）・AI（Grok）のAPIの宛先の直書き（1）・JSONの書き込み（一時ファイル→置き換え）の実装（1）
 
 ## 本番外のコード（src/market/macro_pulse）
 

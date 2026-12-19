@@ -7,7 +7,7 @@
 - 投資判断: 読み手（その場で計算を含む、テストを除く）に`src/value/tanuki_valuation/`・`src/value/tanuki_score/`・`src/value/hypecore/`・`src/tail/`・`src/market/macro_pulse/`・`docs/market-monitor/macro-pulse/index.html`があれば「効く」
 - 残す／消す: 段階2の判断（2026-10-23、Koichiさんの判断）。移行のスクリプトと誰も読まないキー3つを消し、出力はすべて残す（macro_data_violations_log.json は System Health の [L] が読む）。スクリプトの`DECISIONS`に写す。消したものは下の「消したもの」に記録だけ残す
 
-**件数**: 出力 5（ファイル 4・人が見るもの 1）／読み手0件 0／テストだけ 0／1件 0／2件以上 4／規則の二重 1（検出式 16種のうち。マクロデータ層のファイルを含むもの 0）
+**件数**: 出力 5（ファイル 4・人が見るもの 1）／読み手0件 0／テストだけ 0／1件 0／2件以上 4／規則の二重 0（検出式 17種のうち。マクロデータ層のファイルを含むもの 0）
 
 **誰も読まないキー**: **1**（この段階のJSONのキーで今の書き手のコードにある 61 のうち。下の「誰も読まないキー」。今の書き手のコードに無いキー 0 は数えない）
 
@@ -26,7 +26,7 @@
 |---|---|---|---|---|---|---|---|---|
 | 2件以上 | `common/macro_data/fomc_calendar_cache.json`<br>（1ファイル） | FOMCの予定のページ（FRB）が取れた回の結果（声明のリンク・定例の会合の予定日）。MACRO PULSE（05_main.py）が書き、取れない日の予備に読む。古ければ System Health の [P] ExternalChange が⚠️（fomc_calendar.py、[[EXTERNAL-SOURCE-CHANGE-WATCH-1]]） | `fomc_calendar.py:save_cache` | 4・テスト2 | market-monitor/macro-pulse/index.html（経由） | 効く: MACRO PULSE（景気後退リスクの点数・局面） | — | 残す（2026-10-23） |
 | 2件以上 | `common/macro_data/macro_data_violations_log.json`<br>（1ファイル） | 系列ごとの保存前の検証の結果（警告と取得の成否 fetch_status）。System Health の [L]（check_l_macro_data）が取得の失敗を見るのに読む | `fetcher.py:_write_violations_section` | 2・テスト3 | — | — | — | 残す（2026-10-23） |
-| 2件以上 | `common/macro_data/series/{series_id}.json`<br>（43ファイル） | FREDの系列ごとの観測値（records）。Macro_Data_Update（毎日10:00 UTC、直近400日）が取り直す。MACRO PULSE（05_main.py）・Market Pulse（collect_and_send.py）・金利画面（rate_turn.py）が reader.py 経由で読む | `fetcher.py:update_series` | 10・テスト6 | market-monitor/macro-pulse/index.html（経由）<br>market-monitor/market-pulse/index.html（経由）<br>value-monitor/tanuki_score/index.html（経由） | 効く: MACRO PULSE（景気後退リスクの点数・局面） | AS-IS-019・AS-IS-046 | 残す（2026-10-23） |
+| 2件以上 | `common/macro_data/series/{series_id}.json`<br>（43ファイル） | FREDの系列ごとの観測値（records）。Macro_Data_Update（毎日10:00 UTC、直近400日）が取り直す。MACRO PULSE（05_main.py）・Market Pulse（collect_and_send.py）・金利画面（rate_turn.py）が reader.py 経由で読む | `fetcher.py:update_series` | 10・テスト6 | market-monitor/macro-pulse/index.html（経由）<br>market-monitor/market-pulse/index.html（経由）<br>value-monitor/adjusted_eps_analyzer/index.html（経由）<br>value-monitor/hypecore/detail.html（経由）<br>value-monitor/hypecore/index.html（経由）<br>value-monitor/stonks-silo/index.html（経由）<br>value-monitor/tanuki_score/index.html（経由）<br>value-monitor/tanuki_valuation/index.html（経由）<br>value-monitor/tanuki_valuation/stock.html（経由） | 効く: MACRO PULSE（景気後退リスクの点数・局面） | AS-IS-019・AS-IS-046 | 残す（2026-10-23） |
 | 2件以上 | `common/macro_data/series_meta.json`<br>（1ファイル） | 系列ごとのメタ情報（fred_release_id・obs_to_release_lag・category・note）。**コードの書き手は無い（人の手で書く静的なファイル）**。fetcher.py が取得する系列の一覧として読む |  | 2・テスト5 | — | — | — | 残す（2026-10-23） |
 
 ### 人が見るもの（Step Summary・Discord）
@@ -41,7 +41,7 @@
 - 起動元: .github/workflows/MACRO_PULSE_Update.yml
 - 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `last_success_utc`(2)・`meetings`(3)・`statements`(2)
 - Python・保存済みファイル: `common/macro_data/fomc_calendar.py` 行 19・90・99・108・128（経由 `common/macro_data/fomc_calendar.py::load_cache`）
-- Python・保存済みファイル: `common/system_health.py` 行 1106・1123・1402（経由 `common/macro_data/fomc_calendar.py::load_cache`）
+- Python・保存済みファイル: `common/system_health.py` 行 1119・1136・1595（経由 `common/macro_data/fomc_calendar.py::load_cache`）
 - Python・保存済みファイル: `src/market/macro_pulse/05_main.py` 行 1155・1302（経由 `common/macro_data/fomc_calendar.py::load_cache`）
 - Python・保存済みファイル: `src/market/rates/rate_turn.py` 行 361・368（経由 `common/macro_data/fomc_calendar.py::load_cache`）
 - テスト・保存済みファイル: `tests/test_external_watch.py` 行 59・62（経由 `common/macro_data/fomc_calendar.py::load_cache`）
@@ -51,23 +51,23 @@
 ### `common/macro_data/macro_data_violations_log.json`（2件以上）
 - 起動元: .github/workflows/Macro_Data_Update.yml
 - 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `BAA10Y`(0)・`BAMLH0A0HYM2`(2)・`CFNAI`(1)・`CFNAIMA3`(1)・`CPIAUCSL`(0)・`CPILFESL`(0)・`DFEDTAR`(0)・`DFEDTARL`(1)・`DFEDTARU`(1)・`DFF`(0)・`DGS1`(1)・`DGS2`(0)・`DGS3MO`(1)・`FEDFUNDS`(1)・`FEDTARMD`(0)・`FEDTARMDLR`(0)・`FTSD`(1)・`GACDFSA066MSFRBPHI`(1)・`GS2`(0)・`IC4WSA`(1)・`JCXFEMD`(0)・`M2SL`(1)・`MICH`(1)・`NROU`(0)・`PAYEMS`(1)・`PCECTPIMD`(0)・`PCEPILFE`(0)・`PERMIT`(1)・`RRPONTSYD`(1)・`SAHMCURRENT`(1)・`SP500`(1)・`T10Y2Y`(1)・`T10Y3M`(0)・`T5YIE`(1)・`UMCSENT`(1)・`UNRATE`(0)・`UNRATEMD`(0)・`UNRATEMDLR`(0)・`VIXCLS`(1)・`VXNCLS`(1) ほか4
-- Python・保存済みファイル: `common/macro_data/fetcher.py` 行 94
-- Python・保存済みファイル: `common/system_health.py` 行 55・850・867・1395・1500（経由 `common/system_health.py::_check_l`）
+- Python・保存済みファイル: `common/macro_data/fetcher.py` 行 86
+- Python・保存済みファイル: `common/system_health.py` 行 55・863・880・1588・1712（経由 `common/system_health.py::_check_l`）
 - テスト・保存済みファイル: `tests/test_sec_freshness.py` 行 505（経由 `common/system_health.py::_check_l`）
 - テスト・保存済みファイル: `tests/test_system_health_macro_data.py` 行 59（経由 `common/system_health.py::_check_l`）
-- テスト・保存済みファイル: `tests/test_system_health_workflow_monitor.py` 行 300・308・440・453（経由 `common/system_health.py::_check_l`）
+- テスト・保存済みファイル: `tests/test_system_health_workflow_monitor.py` 行 308・316・448・461（経由 `common/system_health.py::_check_l`）
 
 ### `common/macro_data/series/{series_id}.json`（2件以上）
 - 起動元: .github/workflows/Macro_Data_Update.yml
 - 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `records`(5)・`series_id`(3)
-- Python・保存済みファイル: `browser_checks/check_dependency_map.py` 行 447（経由 `common/macro_data/reader.py::_load_series_payload`）
-- Python・保存済みファイル: `browser_checks/check_macro_pulse.py` 行 251・271・274・277・1113・1147・1163・1190・1284・1310（経由 `browser_checks/check_macro_pulse.py::load_series`、`browser_checks/check_macro_pulse.py::load_series_at`）
-- Python・保存済みファイル: `browser_checks/market_pulse_elements.py` 行 958（経由 `common/macro_data/reader.py::_load_series_payload`）
-- Python・保存済みファイル: `common/macro_data/fetcher.py` 行 86
+- Python・保存済みファイル: `browser_checks/check_dependency_map.py` 行 450（経由 `common/macro_data/reader.py::_load_series_payload`）
+- Python・保存済みファイル: `browser_checks/check_macro_pulse.py` 行 251・271・274・277・1114・1148・1164・1191・1285・1311（経由 `browser_checks/check_macro_pulse.py::load_series`、`browser_checks/check_macro_pulse.py::load_series_at`）
+- Python・保存済みファイル: `browser_checks/market_pulse_elements.py` 行 973（経由 `common/macro_data/reader.py::_load_series_payload`）
+- Python・保存済みファイル: `common/macro_data/fetcher.py` 行 78
 - Python・保存済みファイル: `common/macro_data/reader.py` 行 41・49・50・62・80・116（経由 `common/macro_data/reader.py::_load_json`、`common/macro_data/reader.py::_load_series_payload`）
 - Python・保存済みファイル: `src/market/macro_pulse/05_main.py` 行 633・656・674・675・678・694・732・733・734・778・879・886 ほか16（経由 `common/macro_data/reader.py::_load_series_payload`）
-- Python・保存済みファイル: `src/market/market_pulse/collect_and_send.py` 行 489・516・1224・1274・1944・1988（経由 `common/macro_data/reader.py::_load_series_payload`）
-- Python・保存済みファイル: `src/market/rates/macro_outlook.py` 行 399・417（経由 `common/macro_data/reader.py::_load_series_payload`）
+- Python・保存済みファイル: `src/market/market_pulse/collect_and_send.py` 行 489・516・1201・1251・1921・1965（経由 `common/macro_data/reader.py::_load_series_payload`）
+- Python・保存済みファイル: `src/market/rates/macro_outlook.py` 行 453・471（経由 `common/macro_data/reader.py::_load_series_payload`）
 - Python・保存済みファイル: `src/market/rates/rate_turn.py` 行 355・368（経由 `common/macro_data/reader.py::_load_series_payload`）
 - ワークフロー・保存済みファイル: `.github/workflows/Macro_Data_Update.yml` 行 93
 - テスト・保存済みファイル: `tests/test_check_macro_pulse_reference.py` 行 62・69（経由 `browser_checks/check_macro_pulse.py::load_series_at`）
@@ -78,18 +78,24 @@
 - テスト・保存済みファイル: `tests/test_rate_turn.py` 行 142（経由 `common/macro_data/reader.py::_load_series_payload`）
 - 画面（経由（src/market/macro_pulse/05_main.py → docs/market-monitor/macro-pulse/data/05_events.csv））: `docs/market-monitor/macro-pulse/index.html`
 - 画面（経由（src/market/market_pulse/collect_and_send.py → docs/market-monitor/market-pulse/data/market_data.json））: `docs/market-monitor/market-pulse/index.html`
+- 画面（経由（src/market/market_pulse/collect_and_send.py → docs/market-monitor/market-pulse/data/latest.json））: `docs/value-monitor/adjusted_eps_analyzer/index.html`
+- 画面（経由（src/market/market_pulse/collect_and_send.py → docs/market-monitor/market-pulse/data/latest.json））: `docs/value-monitor/hypecore/detail.html`
+- 画面（経由（src/market/market_pulse/collect_and_send.py → docs/market-monitor/market-pulse/data/latest.json））: `docs/value-monitor/hypecore/index.html`
+- 画面（経由（src/market/market_pulse/collect_and_send.py → docs/market-monitor/market-pulse/data/latest.json））: `docs/value-monitor/stonks-silo/index.html`
 - 画面（経由（src/market/market_pulse/collect_and_send.py → docs/market-monitor/market-pulse/data/latest.json））: `docs/value-monitor/tanuki_score/index.html`
+- 画面（経由（src/market/market_pulse/collect_and_send.py → docs/market-monitor/market-pulse/data/latest.json））: `docs/value-monitor/tanuki_valuation/index.html`
+- 画面（経由（src/market/market_pulse/collect_and_send.py → docs/market-monitor/market-pulse/data/latest.json））: `docs/value-monitor/tanuki_valuation/stock.html`
 
 ### `common/macro_data/series_meta.json`（2件以上）
 - 起動元: ワークフローから書き手を呼ぶ参照が見つからない
 - 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `BAA10Y`(0)・`BAMLH0A0HYM2`(4)・`CFNAIMA3`(2)・`CPIAUCSL`(0)・`CPILFESL`(0)・`DFEDTAR`(0)・`DFEDTARL`(1)・`DFEDTARU`(1)・`DFF`(0)・`DGS1`(1)・`DGS2`(0)・`DGS3MO`(1)・`FEDFUNDS`(1)・`FEDTARMD`(0)・`FEDTARMDLR`(0)・`GACDFSA066MSFRBPHI`(1)・`GS2`(0)・`IC4WSA`(2)・`JCXFEMD`(0)・`M2SL`(2)・`MICH`(1)・`NROU`(0)・`PAYEMS`(2)・`PCECTPIMD`(0)・`PCEPILFE`(0)・`PERMIT`(2)・`RRPONTSYD`(2)・`SAHMCURRENT`(1)・`SP500`(2)・`T10Y2Y`(2)・`T10Y3M`(0)・`T5YIE`(1)・`UMCSENT`(2)・`UNRATE`(0)・`UNRATEMD`(0)・`UNRATEMDLR`(0)・`VIXCLS`(1)・`VXNCLS`(1)・`WALCL`(2)・`WDTGAL`(1) ほか2
-- Python・保存済みファイル: `common/macro_data/fetcher.py` 行 90・353・399（経由 `common/macro_data/fetcher.py::_load_json`、`common/macro_data/fetcher.py::fetch_all_series`）
-- Python・保存済みファイル: `common/system_health.py` 行 56・855・867・1395・1500（経由 `common/system_health.py::_check_l`）
+- Python・保存済みファイル: `common/macro_data/fetcher.py` 行 82・345・391（経由 `common/json_io.py::load_json_or_default`、`common/macro_data/fetcher.py::fetch_all_series`）
+- Python・保存済みファイル: `common/system_health.py` 行 56・868・880・1588・1712（経由 `common/system_health.py::_check_l`）
 - テスト・保存済みファイル: `tests/test_macro_data_fetcher.py` 行 254・286・406・421・437・440・459・472・479（経由 `common/macro_data/fetcher.py::fetch_all_series`）
 - テスト・保存済みファイル: `tests/test_macro_pulse_accuracy.py` 行 279・280
 - テスト・保存済みファイル: `tests/test_sec_freshness.py` 行 505（経由 `common/system_health.py::_check_l`）
 - テスト・保存済みファイル: `tests/test_system_health_macro_data.py` 行 59（経由 `common/system_health.py::_check_l`）
-- テスト・保存済みファイル: `tests/test_system_health_workflow_monitor.py` 行 300・308・440・453（経由 `common/system_health.py::_check_l`）
+- テスト・保存済みファイル: `tests/test_system_health_workflow_monitor.py` 行 308・316・448・461（経由 `common/system_health.py::_check_l`）
 
 ## 誰も読まないキー
 
@@ -126,9 +132,8 @@
 
 | 規則 | ファイル数 | 場所 | マクロデータ層を含む |
 |---|---|---|---|
-| 成長率の上限・下限 | 2 | `src/value/tanuki_valuation/calculator/segment_growth_xbrl.py:122`<br>`src/value/tanuki_valuation/calculator/segment_growth_xbrl.py:123`<br>`src/value/tanuki_valuation/fcf_swing.py:18` | いいえ |
 
-1か所だけのもの: Q4の逆算（年次−Q1〜Q3）（1）・同じ期の値が複数あるときの選び方（提出日が最新のもの）（1）・データの古さ・遅れの判定（期末からの日数が上限を超えたか）（1）・TTM（直近4四半期の合計）の作り方（1）・前年同期の探し方（期末の差で探す。行の位置で4つ前を取らない）（1）・期の名前（四半期のラベル）の付け方（1）・理論株価の割安・割高の判定のしきい値（upsideの比較）（1）・β・WACCの作り方（表・範囲・決め方・式の定義）（1）・FCFの平均の取り方（採用した系列の平均）（1）・EPSの分母の株式数（期間の利益＝期間の加重平均の株式数〈最大EPSはEPS ANALYZERのTTMの値、無ければ今の株式数〉・1株あたりの理論株価・時価総額＝今の完全希薄化後の株式数）（1）・景気後退リスクの点数（8指標の段階の点の合計）の計算（1）・指標ごとの段階の信号の表（しきい値）の定義（1）・FREDのAPIを直接呼ぶ所（系列の値・公表日）（1）・AI（Grok）のAPIの宛先の直書き（1）・JSONの書き込み（一時ファイル→置き換え）の実装（1）
+1か所だけのもの: Q4の逆算（年次−Q1〜Q3）（1）・同じ期の値が複数あるときの選び方（提出日が最新のもの）（1）・データの古さ・遅れの判定（期末からの日数が上限を超えたか）（1）・TTM（直近4四半期の合計）の作り方（1）・前年同期の探し方（期末の差で探す。行の位置で4つ前を取らない）（1）・期の名前（四半期のラベル）の付け方（1）・理論株価の割安・割高の判定のしきい値（upsideの比較）（1）・成長率の上限・下限（1）・β・WACCの作り方（表・範囲・決め方・式の定義）（1）・FCFの平均の取り方（採用した系列の平均）（1）・今の株価が織り込む成長率の逆算（理論株価と同じ式で解く。割り引きのない1段の式を別に持たない）（1）・EPSの分母の株式数（期間の利益＝期間の加重平均の株式数〈最大EPSはEPS ANALYZERのTTMの値、無ければ今の株式数〉・1株あたりの理論株価・時価総額＝今の完全希薄化後の株式数）（1）・景気後退リスクの点数（8指標の段階の点の合計）の計算（1）・指標ごとの段階の信号の表（しきい値）の定義（1）・FREDのAPIを直接呼ぶ所（系列の値・公表日）（1）・AI（Grok）のAPIの宛先の直書き（1）・JSONの書き込み（一時ファイル→置き換え）の実装（1）
 
 ## 本番外のコード（common/macro_data）
 
@@ -136,12 +141,12 @@
 
 候補: 段階のフォルダの.pyのうち、ワークフロー・ほかのコード・同じフォルダのどれからも呼ばれないもの（名前を挙げた候補は無い）
 
-候補は0件。見たファイル（4ファイル・709行）はどれも、ワークフロー・ほかのコード・同じフォルダのどれかから呼ばれる:
+候補は0件。見たファイル（4ファイル・728行）はどれも、ワークフロー・ほかのコード・同じフォルダのどれかから呼ばれる:
 
 | ファイル | 行数 | ワークフロー | ほかのコード | 同じフォルダ | テスト |
 |---|---|---|---|---|---|
-| `json_io.py` | 27 | — | `src/market/macro_pulse/05_main.py`<br>`src/market/rates/macro_outlook.py`<br>`src/market/rates/rate_turn.py` | `common/health_history.py`<br>`common/macro_data/fetcher.py`<br>`common/market_data/calendar_universe.py`<br>`common/market_data/fetcher.py`<br>ほか1 | 1件 |
-| `fetcher.py` | 427 | `.github/workflows/Macro_Data_Update.yml` | — | `common/macro_data/__init__.py`<br>`common/macro_data/reader.py` | 4件 |
+| `json_io.py` | 54 | — | `src/market/macro_pulse/05_main.py`<br>`src/market/rates/macro_outlook.py`<br>`src/market/rates/rate_turn.py`<br>`src/tail/kpi_proposer.py`<br>ほか2 | `common/ai_reference/bear_story_build.py`<br>`common/event_marks.py`<br>`common/health_history.py`<br>`common/macro_data/fetcher.py`<br>ほか4 | 1件 |
+| `fetcher.py` | 419 | `.github/workflows/Macro_Data_Update.yml` | — | `common/macro_data/__init__.py`<br>`common/macro_data/reader.py` | 4件 |
 | `fomc_calendar.py` | 130 | — | `common/system_health.py`<br>`src/market/macro_pulse/05_main.py`<br>`src/market/rates/rate_turn.py` | — | 2件 |
 | `reader.py` | 125 | — | `browser_checks/market_pulse_elements.py`<br>`src/market/macro_pulse/05_main.py`<br>`src/market/market_pulse/collect_and_send.py`<br>`src/market/rates/macro_outlook.py`<br>ほか1 | `common/macro_data/__init__.py` | 4件 |
 

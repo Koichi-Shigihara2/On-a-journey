@@ -110,7 +110,7 @@
     {
      "file": "src/tail/text_kpi_extractor.py",
      "func": "extract_layer3",
-     "line": 372
+     "line": 364
     }
    ],
    "writers_outside_layer": [],
@@ -148,7 +148,7 @@
    "readers": [
     {
      "file": "src/tail/quarterly_review_generator.py",
-     "line": 138,
+     "line": 128,
      "func": "load_layer3_kpi",
      "how": "保存済みファイル",
      "via": "grep",
@@ -156,7 +156,7 @@
     },
     {
      "file": "src/tail/quarterly_review_generator.py",
-     "line": 141,
+     "line": 131,
      "func": "load_layer3_kpi",
      "how": "保存済みファイル",
      "via": "AST",
@@ -164,7 +164,7 @@
     },
     {
      "file": "src/tail/quarterly_review_generator.py",
-     "line": 1618,
+     "line": 1607,
      "func": "generate_review",
      "how": "保存済みファイル",
      "via": "src/tail/quarterly_review_generator.py::load_layer3_kpi",
@@ -172,7 +172,7 @@
     },
     {
      "file": "src/tail/quarterly_review_generator.py",
-     "line": 1828,
+     "line": 1817,
      "func": "main",
      "how": "保存済みファイル",
      "via": "src/tail/quarterly_review_generator.py::load_layer3_kpi",
@@ -180,7 +180,7 @@
     },
     {
      "file": "src/tail/quarterly_review_generator.py",
-     "line": 1864,
+     "line": 1853,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "src/tail/quarterly_review_generator.py::load_layer3_kpi",
@@ -223,7 +223,7 @@
     {
      "file": "src/tail/edgar_rss_monitor.py",
      "func": "save_state",
-     "line": 347
+     "line": 325
     }
    ],
    "writers_outside_layer": [],
@@ -289,7 +289,7 @@
     },
     {
      "file": "src/tail/edgar_rss_monitor.py",
-     "line": 340,
+     "line": 318,
      "func": "load_state",
      "how": "保存済みファイル",
      "via": "AST",
@@ -297,7 +297,7 @@
     },
     {
      "file": "src/tail/edgar_rss_monitor.py",
-     "line": 652,
+     "line": 630,
      "func": "main",
      "how": "保存済みファイル",
      "via": "src/tail/edgar_rss_monitor.py::load_state",
@@ -305,7 +305,7 @@
     },
     {
      "file": "src/tail/edgar_rss_monitor.py",
-     "line": 694,
+     "line": 672,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "src/tail/edgar_rss_monitor.py::load_state",
@@ -346,7 +346,7 @@
     {
      "file": "src/tail/kpi_proposer.py",
      "func": "update_tail_kpi_map",
-     "line": 687
+     "line": 679
     }
    ],
    "writers_outside_layer": [],
@@ -363,6 +363,10 @@
      "reader_files": 0
     },
     {
+     "key": "AVGO",
+     "reader_files": 0
+    },
+    {
      "key": "CELH",
      "reader_files": 0
     },
@@ -372,6 +376,10 @@
     },
     {
      "key": "NVDA",
+     "reader_files": 0
+    },
+    {
+     "key": "ONDS",
      "reader_files": 0
     },
     {
@@ -410,7 +418,7 @@
     },
     {
      "file": "src/tail/kpi_proposer.py",
-     "line": 125,
+     "line": 117,
      "func": "load_kpi_map",
      "how": "保存済みファイル",
      "via": "AST",
@@ -418,7 +426,7 @@
     },
     {
      "file": "src/tail/kpi_proposer.py",
-     "line": 365,
+     "line": 357,
      "func": "post_process_proposals",
      "how": "保存済みファイル",
      "via": "src/tail/kpi_proposer.py::load_kpi_map",
@@ -426,7 +434,7 @@
     },
     {
      "file": "src/tail/kpi_proposer.py",
-     "line": 720,
+     "line": 712,
      "func": "propose_kpis",
      "how": "保存済みファイル",
      "via": "src/tail/kpi_proposer.py::load_kpi_map",
@@ -434,7 +442,7 @@
     },
     {
      "file": "src/tail/kpi_proposer.py",
-     "line": 749,
+     "line": 741,
      "func": "propose_kpis",
      "how": "保存済みファイル",
      "via": "src/tail/kpi_proposer.py::load_kpi_map",
@@ -442,7 +450,7 @@
     },
     {
      "file": "src/tail/kpi_proposer.py",
-     "line": 822,
+     "line": 814,
      "func": "main",
      "how": "保存済みファイル",
      "via": "src/tail/kpi_proposer.py::load_kpi_map",
@@ -450,7 +458,7 @@
     },
     {
      "file": "src/tail/kpi_proposer.py",
-     "line": 834,
+     "line": 826,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "src/tail/kpi_proposer.py::load_kpi_map",
@@ -466,7 +474,7 @@
     },
     {
      "file": "src/tail/quarterly_review_generator.py",
-     "line": 683,
+     "line": 672,
      "func": "_load_tail_kpi_map",
      "how": "保存済みファイル",
      "via": "AST",
@@ -474,7 +482,7 @@
     },
     {
      "file": "src/tail/quarterly_review_generator.py",
-     "line": 734,
+     "line": 723,
      "func": "_get_effective_thesis_kpis",
      "how": "保存済みファイル",
      "via": "src/tail/quarterly_review_generator.py::_load_tail_kpi_map",
@@ -482,7 +490,7 @@
     },
     {
      "file": "src/tail/quarterly_review_generator.py",
-     "line": 745,
+     "line": 734,
      "func": "_build_kpi_monitoring_section",
      "how": "保存済みファイル",
      "via": "src/tail/quarterly_review_generator.py::_load_tail_kpi_map",
@@ -490,7 +498,7 @@
     },
     {
      "file": "src/tail/quarterly_review_generator.py",
-     "line": 1130,
+     "line": 1119,
      "func": "build_stage1_prompt",
      "how": "保存済みファイル",
      "via": "src/tail/quarterly_review_generator.py::_load_tail_kpi_map",
@@ -498,7 +506,7 @@
     },
     {
      "file": "src/tail/quarterly_review_generator.py",
-     "line": 1697,
+     "line": 1686,
      "func": "generate_review",
      "how": "保存済みファイル",
      "via": "src/tail/quarterly_review_generator.py::_load_tail_kpi_map",
@@ -506,7 +514,7 @@
     },
     {
      "file": "src/tail/quarterly_review_generator.py",
-     "line": 1828,
+     "line": 1817,
      "func": "main",
      "how": "保存済みファイル",
      "via": "src/tail/quarterly_review_generator.py::_load_tail_kpi_map",
@@ -786,7 +794,7 @@
     },
     {
      "file": "common/system_health.py",
-     "line": 1538,
+     "line": 1581,
      "func": "main",
      "how": "保存済みファイル",
      "via": "common/system_health.py::check_f_tail",
@@ -794,7 +802,7 @@
     },
     {
      "file": "common/system_health.py",
-     "line": 1665,
+     "line": 1712,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "common/system_health.py::check_f_tail",
@@ -858,7 +866,7 @@
     },
     {
      "file": "tests/test_system_health_workflow_monitor.py",
-     "line": 306,
+     "line": 308,
      "func": "test_main_one_line_shows_j_and_k_in_full",
      "how": "保存済みファイル",
      "via": "common/system_health.py::check_f_tail",
@@ -866,7 +874,7 @@
     },
     {
      "file": "tests/test_system_health_workflow_monitor.py",
-     "line": 314,
+     "line": 316,
      "func": "test_main_warning_only_j_exits_zero",
      "how": "保存済みファイル",
      "via": "common/system_health.py::check_f_tail",
@@ -874,7 +882,7 @@
     },
     {
      "file": "tests/test_system_health_workflow_monitor.py",
-     "line": 446,
+     "line": 448,
      "func": "test_main_overall_severity_matches_discord_and_exit_code",
      "how": "保存済みファイル",
      "via": "common/system_health.py::check_f_tail",
@@ -882,7 +890,7 @@
     },
     {
      "file": "tests/test_system_health_workflow_monitor.py",
-     "line": 459,
+     "line": 461,
      "func": "test_main_red_label_of_other_check_is_critical",
      "how": "保存済みファイル",
      "via": "common/system_health.py::check_f_tail",
@@ -993,7 +1001,7 @@
     },
     {
      "file": "common/system_health.py",
-     "line": 1538,
+     "line": 1581,
      "func": "main",
      "how": "保存済みファイル",
      "via": "common/system_health.py::check_f_tail",
@@ -1001,7 +1009,7 @@
     },
     {
      "file": "common/system_health.py",
-     "line": 1665,
+     "line": 1712,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "common/system_health.py::check_f_tail",
@@ -1097,7 +1105,7 @@
     },
     {
      "file": "tests/test_system_health_workflow_monitor.py",
-     "line": 306,
+     "line": 308,
      "func": "test_main_one_line_shows_j_and_k_in_full",
      "how": "保存済みファイル",
      "via": "common/system_health.py::check_f_tail",
@@ -1105,7 +1113,7 @@
     },
     {
      "file": "tests/test_system_health_workflow_monitor.py",
-     "line": 314,
+     "line": 316,
      "func": "test_main_warning_only_j_exits_zero",
      "how": "保存済みファイル",
      "via": "common/system_health.py::check_f_tail",
@@ -1113,7 +1121,7 @@
     },
     {
      "file": "tests/test_system_health_workflow_monitor.py",
-     "line": 446,
+     "line": 448,
      "func": "test_main_overall_severity_matches_discord_and_exit_code",
      "how": "保存済みファイル",
      "via": "common/system_health.py::check_f_tail",
@@ -1121,7 +1129,7 @@
     },
     {
      "file": "tests/test_system_health_workflow_monitor.py",
-     "line": 459,
+     "line": 461,
      "func": "test_main_red_label_of_other_check_is_critical",
      "how": "保存済みファイル",
      "via": "common/system_health.py::check_f_tail",
@@ -1258,8 +1266,8 @@
     ".github/workflows/TANUKI_TAIL_KPI_Update.yml",
     ".github/workflows/TANUKI_TAIL_RSS_Monitor.yml"
    ],
-   "files_tracked": 9,
-   "top_keys_sampled_files": 9,
+   "files_tracked": 11,
+   "top_keys_sampled_files": 11,
    "top_keys": [
     {
      "key": "fetched_at",
@@ -1267,7 +1275,7 @@
     },
     {
      "key": "kpis",
-     "reader_files": 8
+     "reader_files": 9
     },
     {
      "key": "layer2_complete",
@@ -1275,7 +1283,7 @@
     },
     {
      "key": "missing_kpis",
-     "reader_files": 2
+     "reader_files": 3
     },
     {
      "key": "ticker",
@@ -1285,7 +1293,7 @@
    "readers": [
     {
      "file": "common/sec_data/report_consistency_check.py",
-     "line": 2125,
+     "line": 2126,
      "func": "_check_kpi_fetch_failures",
      "how": "保存済みファイル",
      "via": "grep",
@@ -1293,7 +1301,7 @@
     },
     {
      "file": "common/sec_data/report_consistency_check.py",
-     "line": 2129,
+     "line": 2135,
      "func": "_check_kpi_fetch_failures",
      "how": "保存済みファイル",
      "via": "AST",
@@ -1301,7 +1309,7 @@
     },
     {
      "file": "common/sec_data/report_consistency_check.py",
-     "line": 3536,
+     "line": 3542,
      "func": "run_checks",
      "how": "保存済みファイル",
      "via": "common/sec_data/report_consistency_check.py::_check_kpi_fetch_failures",
@@ -1309,7 +1317,7 @@
     },
     {
      "file": "common/sec_data/report_consistency_check.py",
-     "line": 3752,
+     "line": 3758,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "common/sec_data/report_consistency_check.py::_check_kpi_fetch_failures",
@@ -1373,7 +1381,7 @@
     },
     {
      "file": "src/tail/quarterly_review_generator.py",
-     "line": 129,
+     "line": 119,
      "func": "load_layer2_kpi",
      "how": "保存済みファイル",
      "via": "grep",
@@ -1381,7 +1389,7 @@
     },
     {
      "file": "src/tail/quarterly_review_generator.py",
-     "line": 133,
+     "line": 123,
      "func": "load_layer2_kpi",
      "how": "保存済みファイル",
      "via": "AST",
@@ -1389,7 +1397,7 @@
     },
     {
      "file": "src/tail/quarterly_review_generator.py",
-     "line": 1617,
+     "line": 1606,
      "func": "generate_review",
      "how": "保存済みファイル",
      "via": "src/tail/quarterly_review_generator.py::load_layer2_kpi",
@@ -1397,7 +1405,7 @@
     },
     {
      "file": "src/tail/quarterly_review_generator.py",
-     "line": 1828,
+     "line": 1817,
      "func": "main",
      "how": "保存済みファイル",
      "via": "src/tail/quarterly_review_generator.py::load_layer2_kpi",
@@ -1405,7 +1413,7 @@
     },
     {
      "file": "src/tail/quarterly_review_generator.py",
-     "line": 1840,
+     "line": 1829,
      "func": "main",
      "how": "保存済みファイル",
      "via": "src/tail/tail_dcf_bridge.py::_load_layer2_kpi",
@@ -1413,7 +1421,7 @@
     },
     {
      "file": "src/tail/quarterly_review_generator.py",
-     "line": 1864,
+     "line": 1853,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "src/tail/quarterly_review_generator.py::load_layer2_kpi",
@@ -1628,6 +1636,14 @@
      "type": "テスト"
     },
     {
+     "file": "tests/test_tail_kpi_preparation_check.py",
+     "line": 24,
+     "func": "test_missing_proposal_and_layer2_warn_per_ticker",
+     "how": "保存済みファイル",
+     "via": "common/sec_data/report_consistency_check.py::_check_kpi_fetch_failures",
+     "type": "テスト"
+    },
+    {
      "file": "tests/test_tail_review_latest.py",
      "line": 58,
      "func": "test_older_pending_is_skipped_without_generating",
@@ -1686,7 +1702,7 @@
     "TANUKI TAILの画面（保有銘柄の監視）"
    ],
    "reader_count": 8,
-   "reader_count_test": 4,
+   "reader_count_test": 5,
    "reader_count_compute": 0,
    "group": "2件以上",
    "note": "銘柄ごとのXBRLのセグメント・KPIの四半期の値（Layer2）。TANUKI VALUATIONのセグメント成長率（segment_growth_xbrl.py）も読む。",
@@ -1699,23 +1715,23 @@
     {
      "file": "src/tail/kpi_proposer.py",
      "func": "propose_kpis",
-     "line": 744
+     "line": 736
     },
     {
      "file": "src/tail/kpi_proposer.py",
      "func": "propose_kpis",
-     "line": 751
+     "line": 743
     },
     {
      "file": "src/tail/kpi_proposer.py",
      "func": "propose_kpis",
-     "line": 794
+     "line": 786
     }
    ],
    "writers_outside_layer": [],
    "launched_by": [],
-   "files_tracked": 9,
-   "top_keys_sampled_files": 9,
+   "files_tracked": 11,
+   "top_keys_sampled_files": 11,
    "top_keys": [
     {
      "key": "generated_at",
@@ -1724,6 +1740,10 @@
     {
      "key": "proposed_kpis",
      "reader_files": 2
+    },
+    {
+     "key": "provisional_note",
+     "reader_files": 0
     },
     {
      "key": "rejected_kpis",
@@ -1741,7 +1761,15 @@
    "readers": [
     {
      "file": "common/sec_data/report_consistency_check.py",
-     "line": 2200,
+     "line": 2130,
+     "func": "_check_kpi_fetch_failures",
+     "how": "保存済みファイル",
+     "via": "grep",
+     "type": "Python"
+    },
+    {
+     "file": "common/sec_data/report_consistency_check.py",
+     "line": 2206,
      "func": "_check_kpi_rejected_proposals",
      "how": "保存済みファイル",
      "via": "grep",
@@ -1749,7 +1777,7 @@
     },
     {
      "file": "common/sec_data/report_consistency_check.py",
-     "line": 2204,
+     "line": 2210,
      "func": "_check_kpi_rejected_proposals",
      "how": "保存済みファイル",
      "via": "AST",
@@ -1757,7 +1785,15 @@
     },
     {
      "file": "common/sec_data/report_consistency_check.py",
-     "line": 3548,
+     "line": 3542,
+     "func": "run_checks",
+     "how": "保存済みファイル",
+     "via": "common/sec_data/report_consistency_check.py::_check_kpi_fetch_failures",
+     "type": "Python"
+    },
+    {
+     "file": "common/sec_data/report_consistency_check.py",
+     "line": 3554,
      "func": "run_checks",
      "how": "保存済みファイル",
      "via": "common/sec_data/report_consistency_check.py::_check_kpi_rejected_proposals",
@@ -1765,7 +1801,7 @@
     },
     {
      "file": "common/sec_data/report_consistency_check.py",
-     "line": 3752,
+     "line": 3758,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "common/sec_data/report_consistency_check.py::_check_kpi_rejected_proposals",
@@ -1781,7 +1817,7 @@
     },
     {
      "file": "src/tail/text_kpi_extractor.py",
-     "line": 90,
+     "line": 82,
      "func": "load_proposal",
      "how": "保存済みファイル",
      "via": "grep",
@@ -1789,7 +1825,7 @@
     },
     {
      "file": "src/tail/text_kpi_extractor.py",
-     "line": 94,
+     "line": 86,
      "func": "load_proposal",
      "how": "保存済みファイル",
      "via": "AST",
@@ -1797,7 +1833,7 @@
     },
     {
      "file": "src/tail/text_kpi_extractor.py",
-     "line": 281,
+     "line": 273,
      "func": "extract_layer3",
      "how": "保存済みファイル",
      "via": "src/tail/text_kpi_extractor.py::load_proposal",
@@ -1805,7 +1841,7 @@
     },
     {
      "file": "src/tail/text_kpi_extractor.py",
-     "line": 396,
+     "line": 388,
      "func": "main",
      "how": "保存済みファイル",
      "via": "src/tail/text_kpi_extractor.py::load_proposal",
@@ -1813,7 +1849,7 @@
     },
     {
      "file": "src/tail/text_kpi_extractor.py",
-     "line": 408,
+     "line": 400,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "src/tail/text_kpi_extractor.py::load_proposal",
@@ -1858,6 +1894,14 @@
      "how": "保存済みファイル",
      "via": "common/sec_data/report_consistency_check.py::_check_kpi_rejected_proposals",
      "type": "テスト"
+    },
+    {
+     "file": "tests/test_tail_kpi_preparation_check.py",
+     "line": 24,
+     "func": "test_missing_proposal_and_layer2_warn_per_ticker",
+     "how": "保存済みファイル",
+     "via": "common/sec_data/report_consistency_check.py::_check_kpi_fetch_failures",
+     "type": "テスト"
     }
    ],
    "readers_compute": [],
@@ -1873,7 +1917,7 @@
     "TANUKI TAILの画面（保有銘柄の監視）"
    ],
    "reader_count": 3,
-   "reader_count_test": 2,
+   "reader_count_test": 3,
    "reader_count_compute": 0,
    "group": "2件以上",
    "note": "銘柄ごとのKPIの提案。**AIの出力（Grok）**: proposed_kpis・rejected_kpis（却下はXBRLとの照合の結果）。kpi_proposer.py は手で動かす（CLAUDE_CODE_START.md「TANUKI TAIL 銘柄追加手順」。ワークフローは無い）",
@@ -1977,7 +2021,7 @@
     },
     {
      "file": "src/tail/kpi_proposer.py",
-     "line": 114,
+     "line": 106,
      "func": "load_thesis",
      "how": "保存済みファイル",
      "via": "grep",
@@ -1985,7 +2029,7 @@
     },
     {
      "file": "src/tail/kpi_proposer.py",
-     "line": 118,
+     "line": 110,
      "func": "load_thesis",
      "how": "保存済みファイル",
      "via": "AST",
@@ -1993,7 +2037,7 @@
     },
     {
      "file": "src/tail/kpi_proposer.py",
-     "line": 707,
+     "line": 699,
      "func": "propose_kpis",
      "how": "保存済みファイル",
      "via": "src/tail/kpi_proposer.py::load_thesis",
@@ -2001,7 +2045,7 @@
     },
     {
      "file": "src/tail/kpi_proposer.py",
-     "line": 822,
+     "line": 814,
      "func": "main",
      "how": "保存済みファイル",
      "via": "src/tail/kpi_proposer.py::load_thesis",
@@ -2009,7 +2053,7 @@
     },
     {
      "file": "src/tail/kpi_proposer.py",
-     "line": 834,
+     "line": 826,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "src/tail/kpi_proposer.py::load_thesis",
@@ -2017,7 +2061,7 @@
     },
     {
      "file": "src/tail/quarterly_review_generator.py",
-     "line": 120,
+     "line": 110,
      "func": "load_thesis",
      "how": "保存済みファイル",
      "via": "grep",
@@ -2025,7 +2069,7 @@
     },
     {
      "file": "src/tail/quarterly_review_generator.py",
-     "line": 124,
+     "line": 114,
      "func": "load_thesis",
      "how": "保存済みファイル",
      "via": "AST",
@@ -2033,7 +2077,7 @@
     },
     {
      "file": "src/tail/quarterly_review_generator.py",
-     "line": 1616,
+     "line": 1605,
      "func": "generate_review",
      "how": "保存済みファイル",
      "via": "src/tail/quarterly_review_generator.py::load_thesis",
@@ -2041,7 +2085,7 @@
     },
     {
      "file": "src/tail/quarterly_review_generator.py",
-     "line": 1828,
+     "line": 1817,
      "func": "main",
      "how": "保存済みファイル",
      "via": "src/tail/quarterly_review_generator.py::load_thesis",
@@ -2049,7 +2093,7 @@
     },
     {
      "file": "src/tail/quarterly_review_generator.py",
-     "line": 1840,
+     "line": 1829,
      "func": "main",
      "how": "保存済みファイル",
      "via": "src/tail/tail_dcf_bridge.py::_load_thesis",
@@ -2057,7 +2101,7 @@
     },
     {
      "file": "src/tail/quarterly_review_generator.py",
-     "line": 1864,
+     "line": 1853,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "src/tail/quarterly_review_generator.py::load_thesis",
@@ -2164,10 +2208,26 @@
    "top_keys": [
     {
      "key": "positions",
-     "reader_files": 12
+     "reader_files": 11
     }
    ],
    "readers": [
+    {
+     "file": "common/ai_reference/bear_story_build.py",
+     "line": 290,
+     "func": "update_all",
+     "how": "保存済みファイル",
+     "via": "src/tail/edgar_rss_monitor.py::get_monitored_tickers",
+     "type": "Python"
+    },
+    {
+     "file": "common/ai_reference/bear_story_build.py",
+     "line": 319,
+     "func": "<module>",
+     "how": "保存済みファイル",
+     "via": "src/tail/edgar_rss_monitor.py::get_monitored_tickers",
+     "type": "Python"
+    },
     {
      "file": "common/filing_text/store.py",
      "line": 59,
@@ -2186,7 +2246,7 @@
     },
     {
      "file": "common/risk_marks.py",
-     "line": 257,
+     "line": 489,
      "func": "update_all",
      "how": "保存済みファイル",
      "via": "src/tail/edgar_rss_monitor.py::get_monitored_tickers",
@@ -2234,7 +2294,7 @@
     },
     {
      "file": "common/sec_data/report_consistency_check.py",
-     "line": 2124,
+     "line": 2125,
      "func": "_check_kpi_fetch_failures",
      "how": "保存済みファイル",
      "via": "src/tail/edgar_rss_monitor.py::get_monitored_tickers",
@@ -2242,7 +2302,7 @@
     },
     {
      "file": "common/sec_data/report_consistency_check.py",
-     "line": 2199,
+     "line": 2205,
      "func": "_check_kpi_rejected_proposals",
      "how": "保存済みファイル",
      "via": "src/tail/edgar_rss_monitor.py::get_monitored_tickers",
@@ -2250,7 +2310,7 @@
     },
     {
      "file": "common/sec_data/report_consistency_check.py",
-     "line": 3520,
+     "line": 3526,
      "func": "run_checks",
      "how": "保存済みファイル",
      "via": "src/tail/edgar_rss_monitor.py::get_monitored_tickers",
@@ -2258,7 +2318,7 @@
     },
     {
      "file": "common/sec_data/report_consistency_check.py",
-     "line": 3528,
+     "line": 3534,
      "func": "run_checks",
      "how": "保存済みファイル",
      "via": "src/tail/edgar_rss_monitor.py::get_monitored_tickers",
@@ -2266,7 +2326,7 @@
     },
     {
      "file": "common/sec_data/report_consistency_check.py",
-     "line": 3536,
+     "line": 3542,
      "func": "run_checks",
      "how": "保存済みファイル",
      "via": "src/tail/edgar_rss_monitor.py::get_monitored_tickers",
@@ -2274,7 +2334,7 @@
     },
     {
      "file": "common/sec_data/report_consistency_check.py",
-     "line": 3548,
+     "line": 3554,
      "func": "run_checks",
      "how": "保存済みファイル",
      "via": "src/tail/edgar_rss_monitor.py::get_monitored_tickers",
@@ -2282,7 +2342,7 @@
     },
     {
      "file": "common/sec_data/report_consistency_check.py",
-     "line": 3752,
+     "line": 3758,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "src/tail/edgar_rss_monitor.py::get_monitored_tickers",
@@ -2300,6 +2360,14 @@
      "file": "common/system_health.py",
      "line": 1330,
      "func": "_check_u",
+     "how": "保存済みファイル",
+     "via": "src/tail/edgar_rss_monitor.py::get_monitored_tickers",
+     "type": "Python"
+    },
+    {
+     "file": "common/system_health.py",
+     "line": 1375,
+     "func": "_check_v",
      "how": "保存済みファイル",
      "via": "src/tail/edgar_rss_monitor.py::get_monitored_tickers",
      "type": "Python"
@@ -2329,24 +2397,16 @@
      "type": "JS・HTML"
     },
     {
-     "file": "scripts/analysis/market_pulse_redesign.py",
-     "line": 399,
+     "file": "scripts/filing_text_rebuild.py",
+     "line": 19,
      "func": "main",
      "how": "保存済みファイル",
      "via": "src/tail/edgar_rss_monitor.py::get_monitored_tickers",
      "type": "Python"
     },
     {
-     "file": "scripts/analysis/market_pulse_redesign.py",
-     "line": 478,
-     "func": "<module>",
-     "how": "保存済みファイル",
-     "via": "src/tail/edgar_rss_monitor.py::get_monitored_tickers",
-     "type": "Python"
-    },
-    {
      "file": "src/market/market_pulse/collect_and_send.py",
-     "line": 1615,
+     "line": 1592,
      "func": "compute_implb",
      "how": "保存済みファイル",
      "via": "src/tail/edgar_rss_monitor.py::get_monitored_tickers",
@@ -2354,7 +2414,7 @@
     },
     {
      "file": "src/market/market_pulse/collect_and_send.py",
-     "line": 1649,
+     "line": 1626,
      "func": "compute_implc",
      "how": "保存済みファイル",
      "via": "src/tail/edgar_rss_monitor.py::get_monitored_tickers",
@@ -2362,7 +2422,7 @@
     },
     {
      "file": "src/market/market_pulse/collect_and_send.py",
-     "line": 2033,
+     "line": 2010,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "src/tail/edgar_rss_monitor.py::get_monitored_tickers",
@@ -2418,15 +2478,7 @@
     },
     {
      "file": "src/tail/edgar_rss_monitor.py",
-     "line": 240,
-     "func": "get_core_tickers",
-     "how": "保存済みファイル",
-     "via": "AST",
-     "type": "Python"
-    },
-    {
-     "file": "src/tail/edgar_rss_monitor.py",
-     "line": 274,
+     "line": 252,
      "func": "get_monitored_tickers",
      "how": "保存済みファイル",
      "via": "AST",
@@ -2434,7 +2486,7 @@
     },
     {
      "file": "src/tail/edgar_rss_monitor.py",
-     "line": 311,
+     "line": 289,
      "func": "get_excluded_positions",
      "how": "保存済みファイル",
      "via": "AST",
@@ -2442,7 +2494,7 @@
     },
     {
      "file": "src/tail/edgar_rss_monitor.py",
-     "line": 317,
+     "line": 295,
      "func": "get_excluded_positions",
      "how": "保存済みファイル",
      "via": "src/tail/edgar_rss_monitor.py::get_monitored_tickers",
@@ -2450,7 +2502,7 @@
     },
     {
      "file": "src/tail/edgar_rss_monitor.py",
-     "line": 635,
+     "line": 613,
      "func": "main",
      "how": "保存済みファイル",
      "via": "src/tail/edgar_rss_monitor.py::get_monitored_tickers",
@@ -2458,7 +2510,7 @@
     },
     {
      "file": "src/tail/edgar_rss_monitor.py",
-     "line": 636,
+     "line": 614,
      "func": "main",
      "how": "保存済みファイル",
      "via": "src/tail/edgar_rss_monitor.py::get_excluded_positions",
@@ -2466,7 +2518,7 @@
     },
     {
      "file": "src/tail/edgar_rss_monitor.py",
-     "line": 694,
+     "line": 672,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "src/tail/edgar_rss_monitor.py::get_monitored_tickers",
@@ -2548,6 +2600,14 @@
      "file": "tests/test_registration_consistency_gate.py",
      "line": 83,
      "func": "test_no_ticker_filter_keeps_active_only",
+     "how": "保存済みファイル",
+     "via": "src/tail/edgar_rss_monitor.py::get_monitored_tickers",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_tail_kpi_preparation_check.py",
+     "line": 24,
+     "func": "test_missing_proposal_and_layer2_warn_per_ticker",
      "how": "保存済みファイル",
      "via": "src/tail/edgar_rss_monitor.py::get_monitored_tickers",
      "type": "テスト"
@@ -2639,8 +2699,8 @@
    "decision_effect": [
     "TANUKI TAILの画面（保有銘柄の監視）"
    ],
-   "reader_count": 15,
-   "reader_count_test": 4,
+   "reader_count": 16,
+   "reader_count_test": 5,
    "reader_count_compute": 0,
    "group": "2件以上",
    "note": "TAILの保有・監視銘柄の一覧（positions）。画面の入力（Position Write）から書き、RSS Monitor・SEC Ctrl・Items・Market Pulse等が監視の対象に読む",
@@ -2747,7 +2807,7 @@
     },
     {
      "file": "src/tail/quarterly_review_generator.py",
-     "line": 1016,
+     "line": 1005,
      "func": "_load_past_predictions",
      "how": "保存済みファイル",
      "via": "AST",
@@ -2755,7 +2815,7 @@
     },
     {
      "file": "src/tail/quarterly_review_generator.py",
-     "line": 1649,
+     "line": 1638,
      "func": "generate_review",
      "how": "保存済みファイル",
      "via": "src/tail/quarterly_review_generator.py::_load_past_predictions",
@@ -2763,7 +2823,7 @@
     },
     {
      "file": "src/tail/quarterly_review_generator.py",
-     "line": 1828,
+     "line": 1817,
      "func": "main",
      "how": "保存済みファイル",
      "via": "src/tail/quarterly_review_generator.py::_load_past_predictions",
@@ -2771,7 +2831,7 @@
     },
     {
      "file": "src/tail/quarterly_review_generator.py",
-     "line": 1864,
+     "line": 1853,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "src/tail/quarterly_review_generator.py::_load_past_predictions",
@@ -2818,12 +2878,12 @@
     {
      "file": "src/tail/edgar_rss_monitor.py",
      "func": "save_queue",
-     "line": 360
+     "line": 338
     },
     {
      "file": "src/tail/quarterly_review_generator.py",
      "func": "save_queue",
-     "line": 1580
+     "line": 1569
     }
    ],
    "writers_outside_layer": [],
@@ -2857,7 +2917,7 @@
     },
     {
      "file": ".github/workflows/TANUKI_TAIL_RSS_Monitor.yml",
-     "line": 92,
+     "line": 99,
      "func": "",
      "how": "保存済みファイル",
      "via": "grep",
@@ -2873,7 +2933,7 @@
     },
     {
      "file": "common/sec_data/report_consistency_check.py",
-     "line": 3520,
+     "line": 3526,
      "func": "run_checks",
      "how": "保存済みファイル",
      "via": "src/tail/quarterly_review_generator.py::load_queue",
@@ -2881,7 +2941,7 @@
     },
     {
      "file": "common/sec_data/report_consistency_check.py",
-     "line": 3752,
+     "line": 3758,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "src/tail/quarterly_review_generator.py::load_queue",
@@ -2913,7 +2973,7 @@
     },
     {
      "file": "src/tail/edgar_rss_monitor.py",
-     "line": 353,
+     "line": 331,
      "func": "load_queue",
      "how": "保存済みファイル",
      "via": "AST",
@@ -2921,7 +2981,7 @@
     },
     {
      "file": "src/tail/edgar_rss_monitor.py",
-     "line": 653,
+     "line": 631,
      "func": "main",
      "how": "保存済みファイル",
      "via": "src/tail/edgar_rss_monitor.py::load_queue",
@@ -2929,7 +2989,7 @@
     },
     {
      "file": "src/tail/edgar_rss_monitor.py",
-     "line": 694,
+     "line": 672,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "src/tail/edgar_rss_monitor.py::load_queue",
@@ -2961,7 +3021,7 @@
     },
     {
      "file": "src/tail/quarterly_review_generator.py",
-     "line": 997,
+     "line": 986,
      "func": "_load_past_health_scores",
      "how": "保存済みファイル",
      "via": "src/tail/review_status.py::load_queue",
@@ -2969,7 +3029,7 @@
     },
     {
      "file": "src/tail/quarterly_review_generator.py",
-     "line": 1341,
+     "line": 1330,
      "func": "_load_past_call2",
      "how": "保存済みファイル",
      "via": "src/tail/review_status.py::load_queue",
@@ -2977,7 +3037,7 @@
     },
     {
      "file": "src/tail/quarterly_review_generator.py",
-     "line": 1574,
+     "line": 1563,
      "func": "load_queue",
      "how": "保存済みファイル",
      "via": "AST",
@@ -2985,7 +3045,7 @@
     },
     {
      "file": "src/tail/quarterly_review_generator.py",
-     "line": 1644,
+     "line": 1633,
      "func": "generate_review",
      "how": "保存済みファイル",
      "via": "src/tail/review_status.py::load_queue",
@@ -2993,7 +3053,7 @@
     },
     {
      "file": "src/tail/quarterly_review_generator.py",
-     "line": 1721,
+     "line": 1710,
      "func": "generate_review",
      "how": "保存済みファイル",
      "via": "src/tail/review_status.py::load_queue",
@@ -3001,7 +3061,7 @@
     },
     {
      "file": "src/tail/quarterly_review_generator.py",
-     "line": 1799,
+     "line": 1788,
      "func": "main",
      "how": "保存済みファイル",
      "via": "src/tail/quarterly_review_generator.py::load_queue",
@@ -3009,7 +3069,7 @@
     },
     {
      "file": "src/tail/quarterly_review_generator.py",
-     "line": 1840,
+     "line": 1829,
      "func": "main",
      "how": "保存済みファイル",
      "via": "src/tail/review_status.py::load_queue",
@@ -3017,7 +3077,7 @@
     },
     {
      "file": "src/tail/quarterly_review_generator.py",
-     "line": 1864,
+     "line": 1853,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "src/tail/quarterly_review_generator.py::load_queue",
@@ -3258,7 +3318,7 @@
     {
      "file": "src/tail/quarterly_review_generator.py",
      "func": "generate_review",
-     "line": 1776
+     "line": 1765
     }
    ],
    "writers_outside_layer": [],
@@ -3360,7 +3420,7 @@
    "readers": [
     {
      "file": "src/tail/quarterly_review_generator.py",
-     "line": 1840,
+     "line": 1829,
      "func": "main",
      "how": "保存済みファイル",
      "via": "src/tail/tail_dcf_bridge.py::_load_latest_review",
@@ -3368,7 +3428,7 @@
     },
     {
      "file": "src/tail/quarterly_review_generator.py",
-     "line": 1864,
+     "line": 1853,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "src/tail/tail_dcf_bridge.py::_load_latest_review",
@@ -3499,7 +3559,7 @@
     {
      "file": "src/tail/edgar_rss_monitor.py",
      "func": "report_fetch_failures",
-     "line": 537
+     "line": 515
     }
    ],
    "writers_outside_layer": [],
@@ -3519,13 +3579,13 @@
     },
     {
      "key": "tickers",
-     "reader_files": 6
+     "reader_files": 5
     }
    ],
    "readers": [
     {
      "file": ".github/workflows/TANUKI_TAIL_RSS_Monitor.yml",
-     "line": 131,
+     "line": 141,
      "func": "",
      "how": "保存済みファイル",
      "via": "grep",
@@ -3557,7 +3617,7 @@
     },
     {
      "file": "common/system_health.py",
-     "line": 1538,
+     "line": 1581,
      "func": "main",
      "how": "保存済みファイル",
      "via": "common/system_health.py::_rss_fetch_failed",
@@ -3565,7 +3625,7 @@
     },
     {
      "file": "common/system_health.py",
-     "line": 1665,
+     "line": 1712,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "common/system_health.py::_rss_fetch_failed",
@@ -3581,7 +3641,7 @@
     },
     {
      "file": "src/tail/edgar_rss_monitor.py",
-     "line": 548,
+     "line": 526,
      "func": "assert_fetched",
      "how": "保存済みファイル",
      "via": "AST",
@@ -3589,7 +3649,7 @@
     },
     {
      "file": "src/tail/edgar_rss_monitor.py",
-     "line": 626,
+     "line": 604,
      "func": "main",
      "how": "保存済みファイル",
      "via": "src/tail/edgar_rss_monitor.py::assert_fetched",
@@ -3597,7 +3657,7 @@
     },
     {
      "file": "src/tail/edgar_rss_monitor.py",
-     "line": 694,
+     "line": 672,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "src/tail/edgar_rss_monitor.py::assert_fetched",
@@ -3613,7 +3673,7 @@
     },
     {
      "file": "tests/test_system_health_workflow_monitor.py",
-     "line": 306,
+     "line": 308,
      "func": "test_main_one_line_shows_j_and_k_in_full",
      "how": "保存済みファイル",
      "via": "common/system_health.py::_rss_fetch_failed",
@@ -3621,7 +3681,7 @@
     },
     {
      "file": "tests/test_system_health_workflow_monitor.py",
-     "line": 314,
+     "line": 316,
      "func": "test_main_warning_only_j_exits_zero",
      "how": "保存済みファイル",
      "via": "common/system_health.py::_rss_fetch_failed",
@@ -3629,7 +3689,7 @@
     },
     {
      "file": "tests/test_system_health_workflow_monitor.py",
-     "line": 446,
+     "line": 448,
      "func": "test_main_overall_severity_matches_discord_and_exit_code",
      "how": "保存済みファイル",
      "via": "common/system_health.py::_rss_fetch_failed",
@@ -3637,7 +3697,7 @@
     },
     {
      "file": "tests/test_system_health_workflow_monitor.py",
-     "line": 459,
+     "line": 461,
      "func": "test_main_red_label_of_other_check_is_critical",
      "how": "保存済みファイル",
      "via": "common/system_health.py::_rss_fetch_failed",
@@ -3719,7 +3779,7 @@
     },
     {
      "file": "common/sec_data/report_consistency_check.py",
-     "line": 2124,
+     "line": 2125,
      "func": "_check_kpi_fetch_failures",
      "how": "その場で計算",
      "via": "src/tail/edgar_rss_monitor.py::get_monitored_tickers",
@@ -3727,16 +3787,8 @@
     },
     {
      "file": "common/sec_data/report_consistency_check.py",
-     "line": 2199,
+     "line": 2205,
      "func": "_check_kpi_rejected_proposals",
-     "how": "その場で計算",
-     "via": "src/tail/edgar_rss_monitor.py::get_monitored_tickers",
-     "type": "Python"
-    },
-    {
-     "file": "scripts/analysis/market_pulse_redesign.py",
-     "line": 399,
-     "func": "main",
      "how": "その場で計算",
      "via": "src/tail/edgar_rss_monitor.py::get_monitored_tickers",
      "type": "Python"
@@ -3767,7 +3819,7 @@
    "decision_effect": [],
    "reader_count": 3,
    "reader_count_test": 3,
-   "reader_count_compute": 3,
+   "reader_count_compute": 2,
    "group": "2件以上",
    "note": "RSS Monitor の直近の全銘柄の実行で、取得に失敗した銘柄。ワークフローの最後の段（全銘柄の失敗は失敗にする）と System Health の [F] が読む",
    "decision": "残す（2026-10-22）"
@@ -3904,7 +3956,7 @@
    "top_keys": [
     {
      "key": "accession",
-     "reader_files": 3
+     "reader_files": 4
     },
     {
      "key": "changed",
@@ -3990,7 +4042,7 @@
     },
     {
      "file": "common/system_health.py",
-     "line": 1538,
+     "line": 1581,
      "func": "main",
      "how": "保存済みファイル",
      "via": "common/system_health.py::check_f_tail",
@@ -3998,7 +4050,7 @@
     },
     {
      "file": "common/system_health.py",
-     "line": 1665,
+     "line": 1712,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "common/system_health.py::check_f_tail",
@@ -4150,7 +4202,7 @@
     },
     {
      "file": "tests/test_system_health_workflow_monitor.py",
-     "line": 306,
+     "line": 308,
      "func": "test_main_one_line_shows_j_and_k_in_full",
      "how": "保存済みファイル",
      "via": "common/system_health.py::check_f_tail",
@@ -4158,7 +4210,7 @@
     },
     {
      "file": "tests/test_system_health_workflow_monitor.py",
-     "line": 314,
+     "line": 316,
      "func": "test_main_warning_only_j_exits_zero",
      "how": "保存済みファイル",
      "via": "common/system_health.py::check_f_tail",
@@ -4166,7 +4218,7 @@
     },
     {
      "file": "tests/test_system_health_workflow_monitor.py",
-     "line": 446,
+     "line": 448,
      "func": "test_main_overall_severity_matches_discord_and_exit_code",
      "how": "保存済みファイル",
      "via": "common/system_health.py::check_f_tail",
@@ -4174,7 +4226,7 @@
     },
     {
      "file": "tests/test_system_health_workflow_monitor.py",
-     "line": 459,
+     "line": 461,
      "func": "test_main_red_label_of_other_check_is_critical",
      "how": "保存済みファイル",
      "via": "common/system_health.py::check_f_tail",
@@ -4354,7 +4406,7 @@
    "top_keys": [
     {
      "key": "accession",
-     "reader_files": 5
+     "reader_files": 6
     },
     {
      "key": "changed",
@@ -4448,7 +4500,7 @@
     },
     {
      "file": "common/system_health.py",
-     "line": 1538,
+     "line": 1581,
      "func": "main",
      "how": "保存済みファイル",
      "via": "common/system_health.py::check_f_tail",
@@ -4456,7 +4508,7 @@
     },
     {
      "file": "common/system_health.py",
-     "line": 1665,
+     "line": 1712,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "common/system_health.py::check_f_tail",
@@ -4768,7 +4820,7 @@
     },
     {
      "file": "tests/test_system_health_workflow_monitor.py",
-     "line": 306,
+     "line": 308,
      "func": "test_main_one_line_shows_j_and_k_in_full",
      "how": "保存済みファイル",
      "via": "common/system_health.py::check_f_tail",
@@ -4776,7 +4828,7 @@
     },
     {
      "file": "tests/test_system_health_workflow_monitor.py",
-     "line": 314,
+     "line": 316,
      "func": "test_main_warning_only_j_exits_zero",
      "how": "保存済みファイル",
      "via": "common/system_health.py::check_f_tail",
@@ -4784,7 +4836,7 @@
     },
     {
      "file": "tests/test_system_health_workflow_monitor.py",
-     "line": 446,
+     "line": 448,
      "func": "test_main_overall_severity_matches_discord_and_exit_code",
      "how": "保存済みファイル",
      "via": "common/system_health.py::check_f_tail",
@@ -4792,7 +4844,7 @@
     },
     {
      "file": "tests/test_system_health_workflow_monitor.py",
-     "line": 459,
+     "line": 461,
      "func": "test_main_red_label_of_other_check_is_critical",
      "how": "保存済みファイル",
      "via": "common/system_health.py::check_f_tail",
@@ -5346,7 +5398,7 @@
    "sites": [
     {
      "file": "common/external_api.py",
-     "line": 40,
+     "line": 46,
      "text": "GROK_URL = \"https://api.x.ai/v1/chat/completions\""
     }
    ],
@@ -5402,13 +5454,12 @@
    "dir": "src/tail",
    "file": "src/tail/edgar_rss_monitor.py",
    "decision": "残す（2026-10-22）",
-   "lines": 694,
+   "lines": 672,
    "workflows": [
     ".github/workflows/TANUKI_TAIL_RSS_Monitor.yml"
    ],
    "code": [
     "common/sec_data/report_consistency_check.py",
-    "scripts/analysis/market_pulse_redesign.py",
     "src/market/market_pulse/sector_rotation.py"
    ],
    "same_dir": [],
@@ -5416,6 +5467,7 @@
     "tests/test_event_marks.py",
     "tests/test_notify.py",
     "tests/test_report_consistency_check.py",
+    "tests/test_tail_kpi_preparation_check.py",
     "tests/test_tail_rss_false_new_filing.py",
     "tests/test_tail_rss_fetch_failure.py",
     "tests/test_tail_rss_overdue.py"
@@ -5425,13 +5477,15 @@
    "dir": "src/tail",
    "file": "src/tail/kpi_proposer.py",
    "decision": "残す（2026-10-22）",
-   "lines": 834,
+   "lines": 826,
    "workflows": [],
    "code": [
     "common/sec_data/report_consistency_check.py"
    ],
    "same_dir": [],
-   "tests": []
+   "tests": [
+    "tests/test_tail_kpi_preparation_check.py"
+   ]
   },
   {
    "dir": "src/tail",
@@ -5453,7 +5507,7 @@
    "dir": "src/tail",
    "file": "src/tail/quarterly_review_generator.py",
    "decision": "残す（2026-10-22）",
-   "lines": 1864,
+   "lines": 1853,
    "workflows": [
     ".github/workflows/TANUKI_TAIL_RSS_Monitor.yml"
    ],
@@ -5465,6 +5519,7 @@
     "tests/test_gate2_phase3b1_reader_integration.py",
     "tests/test_kpi_unit_hardcode.py",
     "tests/test_output_inventory_check.py",
+    "tests/test_tail_kpi_preparation_check.py",
     "tests/test_tail_review_latest.py",
     "tests/test_tail_review_period_filter.py"
    ]
@@ -5542,7 +5597,7 @@
    "dir": "src/tail",
    "file": "src/tail/text_kpi_extractor.py",
    "decision": "残す（2026-10-22）",
-   "lines": 408,
+   "lines": 400,
    "workflows": [
     ".github/workflows/TANUKI_TAIL_RSS_Monitor.yml"
    ],
@@ -5661,16 +5716,10 @@
   "outputs": 20,
   "outputs_with_writer_outside_layer": [],
   "unresolved_write_sites": [],
-  "python_read_sites_into_layer_resolved": 38,
+  "python_read_sites_into_layer_resolved": 36,
   "python_read_sites_unresolved_in_files_mentioning_sec_data": [],
-  "name_hit_sites_resolved": 65,
+  "name_hit_sites_resolved": 66,
   "name_hit_sites_undetermined": [
-   {
-    "file": "browser_checks/check_eps_revision_mark.py",
-    "line": 25,
-    "output": "docs/portfolio/tail/data/ctrl/{T}/latest.json",
-    "text": "lat = {p.name: json.loads((p / \"latest.json\").read_text(encoding=\"utf-8\")) for p in DATA.iterdir() if (p / \"latest.json\""
-   },
    {
     "file": "common/method_change.py",
     "line": 43,
@@ -5721,7 +5770,7 @@
    }
   ],
   "ratio_writer": 0.0,
-  "ratio_reader": 0.08,
+  "ratio_reader": 0.073,
   "threshold": 0.1,
   "hit": false
  },
@@ -11057,6 +11106,12 @@
     "key": "layer2_name",
     "sources": [
      "docs/portfolio/tail/data/positions/{T}_thesis.json"
+    ]
+   },
+   {
+    "key": "provisional_note",
+    "sources": [
+     "docs/portfolio/tail/data/kpi_proposals/{T}_proposal.json"
     ]
    },
    {
