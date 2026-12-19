@@ -62,7 +62,7 @@
     }
   },
   "upside_percent": -50.6,
-  "calculation_date": "2026-12-19T13:03:18+09:00",
+  "calculation_date": "2026-12-19T15:34:10+09:00",
   "formula": "Koichi式 v8.2.0（動的WACC + tapering DCF + FCFベース自動判定 + 成長オプション）",
   "dcf_type": "tapering",
   "growth": {
@@ -122,8 +122,8 @@
   },
   "scenario_valuations": {
     "bear": {
-      "growth_rate": 0.079,
-      "intrinsic_value_per_share": 42.09
+      "growth_rate": 0.074,
+      "intrinsic_value_per_share": 41.02
     },
     "base": {
       "growth_rate": 0.167,
@@ -238,7 +238,7 @@
       "total_transient_amount": 6800000,
       "ai_assessment": {
         "assessment": "transient",
-        "reasoning": "すべての項目が理由欄で「一過性の事業再編費用」と明記されており、事業運営上の一時的なリストラ費用と判断される。"
+        "reasoning": "すべての項目の理由が「一過性の事業再編費用」と明記されており、事業運営上の一時的なリストラ費用と判断されるため。"
       }
     },
     "action": "flagged",
@@ -386,7 +386,7 @@
     "high_growth_rate_used": 0.16660000000000003,
     "high_growth_years": 5,
     "terminal_growth_used": 0.025,
-    "moat_score": 0.2521,
+    "moat_score": 0.259,
     "moat_score_source": "measured",
     "moat_score_n_present": 3,
     "moat_phase1_years": 5,
@@ -492,6 +492,7 @@
     "qx": false,
     "qy": true
   },
+  "method_change": "PARSER-LAYER3-SINGLE-SOURCE-1-4",
   "method_change_applied": [
     "FCF-DEFINITION-SINGLE-SOURCE-1",
     "FCF-DEFINITION-SINGLE-SOURCE-1-2",
@@ -527,7 +528,8 @@
     "GROWTH-PREMIUM-REVERSE-DCF-UNIFY-1",
     "PHASE2-CAP-NOT-APPLIED-1",
     "PARSER-LAYER3-SINGLE-SOURCE-1-3",
-    "LAYER3-DA-PARTIAL-CONCEPT-MRVL-1"
+    "LAYER3-DA-PARTIAL-CONCEPT-MRVL-1",
+    "PARSER-LAYER3-SINGLE-SOURCE-1-4"
   ],
   "iv_move": null,
   "fcf_history": [
@@ -544,7 +546,7 @@
     {
       "year": 2023,
       "fcf": 457100000,
-      "fcf_margin": 14.0
+      "fcf_margin": 17.1
     },
     {
       "year": 2024,
@@ -639,7 +641,7 @@
   "phase1_growth_auto_adjusted": false,
   "recommended_g": 0.14314767060424022,
   "fcf_margin_bear_mult_applied": true,
-  "fcf_margin_note": "FCFマージン悪化(14.2%→9.6%) BEAR補正係数=0.678",
+  "fcf_margin_note": "FCFマージン悪化(15.2%→9.6%) BEAR補正係数=0.632",
   "guidance_gap": {
     "status": "ok",
     "growth_gap_pt": -14.6,
@@ -712,8 +714,8 @@
       "過去実績(3yr:10.2% / 5yr:14.3%)と整合 ✅"
     ],
     "warnings": [],
-    "fcf_margin_bear_multiplier": 0.6776,
-    "fcf_margin_note": "FCFマージン悪化(14.2%→9.6%) BEAR補正係数=0.678"
+    "fcf_margin_bear_multiplier": 0.6316,
+    "fcf_margin_note": "FCFマージン悪化(15.2%→9.6%) BEAR補正係数=0.632"
   },
   "erp": 0.0085,
   "dilution_severity": "positive",
