@@ -21,8 +21,8 @@
     "net_income": -233680000,
     "eps_diluted": -1.16,
     "eps_basic": -1.16,
-    "selling_general_and_administrative": 83065000,
-    "operating_income": -16845000
+    "selling_general_and_administrative": 107877000,
+    "operating_income": -72175000
   },
   "cf": {
     "operating_cash_flow": -115402000,
@@ -106,24 +106,12 @@
     }
   },
   "pl_provenance": {
-    "revenue": {
-      "accn": "0001144879-25-000021",
-      "filed": "2025-07-30",
-      "is_own_data": true,
-      "fy_tag": 2025
-    },
     "gross_profit": {
       "accn": null,
       "filed": "",
       "is_own_data": false,
       "fy_tag": 2025,
       "derived": true
-    },
-    "cost_of_revenue": {
-      "accn": "0001144879-25-000021",
-      "filed": "2025-07-30",
-      "is_own_data": true,
-      "fy_tag": 2025
     },
     "net_income": {
       "accn": "0001144879-25-000021",
@@ -144,16 +132,16 @@
       "fy_tag": 2025
     },
     "selling_general_and_administrative": {
-      "accn": "0001144879-25-000021",
-      "filed": "2025-07-30",
+      "accn": "0001144879-26-000048",
+      "filed": "2026-07-29",
       "is_own_data": true,
-      "fy_tag": 2025
+      "source": "layer3_val"
     },
     "operating_income": {
-      "accn": "0001144879-25-000021",
-      "filed": "2025-07-30",
+      "accn": "0001144879-26-000048",
+      "filed": "2026-07-29",
       "is_own_data": true,
-      "fy_tag": 2025
+      "source": "layer3_val"
     }
   },
   "cf_provenance": {
@@ -217,5 +205,9 @@
     "gap_amount": 83065000,
     "gap_ratio": 1.0,
     "note": "S&M未取得かつSGA総額$83M（売上比58%）。企業がSGA内訳を非開示の可能性。投資強度が過小になる場合があります"
+  },
+  "replace_marks": {
+    "operating_income": "annual_layer3_revision",
+    "selling_general_and_administrative": "annual_layer3_revision"
   }
 }
