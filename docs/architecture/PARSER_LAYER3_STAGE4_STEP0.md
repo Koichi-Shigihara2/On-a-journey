@@ -170,3 +170,12 @@ WDC が案Bで動く理由（`latest.json` の差）: R&D の資本化（`rd_cap
 ## 7. 試算の再現
 
 スクラッチパッド（リポジトリ外）: `s4/s4_apply.py MODE OUT.json`（MODE: B・Ball・C。`replace_marks`・`provenance` は段3と同じ形）、`s4/run.sh`（前→B→Ball→C の順に当てて `sim.py chain` と `compare`）、`s4/ident.py`（売上−売上原価＝粗利の検査）。出力は `sims4/`（`cmp_s4_before_s4_*.txt`）。実装のときは `basis_accn` の引数としてコードに入れ、`tools/sim/annual_layer3_apply.py` に `--basis-accn` を足す形にする。
+
+## 決定（2026-12-19）
+
+1. **案B（最新の 10-K の年だけ・PL・株数）で進める**。`basis_mix.latest_annual_accn` と `annual_layer3.replace_record` の `basis_accn` を足し、改訂のセルにも `_keep_gross_profit_identity` を通す。置き換えの出所の印は `annual_layer3_revision`（§1）
+2. **SOUN・VRT の SPAC の年は別の件**にする。該当の年次のセル（営業CF・純利益など）に既存の known_error の仕組みで印を付け（値は変えない。出典は原本の 10-K の該当箇所）、BACKLOG に `PARSER-LAYER3-SPAC-YEAR-1` を登録して、段6で古い年と一緒に直す
+3. **年次の混在の印**（§1 の6）は保存だけ（読み手は変えない）。段4 では実装しない
+4. **CF・BS** は同じ `basis_accn` の引数で段5・6 に足す。rcc の WARN の数え方（§0）は BACKLOG に `RCC-CONDITIONAL-WARN-SPLIT-1` として登録だけ
+
+実装と結果は `PARSER_LAYER3_STAGE4.md`（ブランチ `parser-layer3-stage4`）。

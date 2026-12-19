@@ -2422,7 +2422,8 @@ Layer3の保持期間（[[LAYER3-RETENTION-PERIOD-1]]）・日足の履歴（[[M
 #### 残りの段
 - **STEP 0（2026-12-18、`PARSER_LAYER3_REMAINING_STEP0.md`・`_annual_cells.csv`）**: 四半期はparserの独自の選び方が残らない。年次は全部parserのまま（例外は年次キャペックスの`cf_lines`とFCFの式）。Layer3との違い1,372セル・96銘柄（定義の違い454・改訂718・丸め200）。全部を`val`にすると理論株価18銘柄・判定2〈WDC・SNPS〉・保有0、定義の違いだけなら10銘柄・判定0・保有0。改訂の置き換えは基準の混在（WDC +147%）が出る
 - 先に片付ける件（`LAYER3-DA-PARTIAL-CONCEPT-MRVL-1`）は 2026-12-19 に完了（BACKLOG_DONE）。次は段4
-- **段4・5**: 改訂の基準を決めて年次のPL・株数・CFを置き換え（`basis_mix.py`を年次に広げる。新しい規則は作らない）。SOUN・VRTのSPACの年が直る
+- **段4（2026-12-19 実装、ブランチ `parser-layer3-stage4`、`PARSER_LAYER3_STAGE4_STEP0.md` §5 決定）**: 年次のPL・EPS・株数の改訂のセルを、最新の10-Kの申告が`val`を持つ年だけ置き換え（案B。`basis_mix.latest_annual_accn`・`annual_layer3.replace_record`の`basis_accn`）。SOUN・VRTのSPACの年は直らず、印だけ付けて[[PARSER-LAYER3-SPAC-YEAR-1]]に（段6で直す）
+- **段5**: 年次のCFの改訂（同じ`basis_accn`の引数でCF・BSを足す）。段6でBSと古い年・SPACの年
 - **段6**: 年次のBSと古い年: Layer3の保持期間（`retention.py`）を読み手が要る年数まで伸ばし、それより古い年は捨てる（parserは残さない）。数字は段6のSTEP 0で確かめる。年次のRPOの行き先もここ
 - **段7**: parserの廃止（`fixed_registry.json`・`fact_overrides.json`・`dimension_aggregate_registry.json`・期の割り当ての衝突の検知・`insurance_reserves`・`restricted_cash`・`free_cash_flow`・`*_provenance`の移し先）。読み手は変えない
 - 別件: `WARN-INV-6b`のSECの16件の仕分け（`docs/architecture/INV6B_UNREAD_KEYS_2026-11-28.md`）。LAYER3-QUARTERLY-KNOWN-ERRORS-1は置き換えの前に直す必要なし（REMAINING_STEP0 §5）
@@ -5396,3 +5397,40 @@ common/sec_data統合フェーズ1）の着手条件「[[CAPEX-SIGN-UNNORMALIZED
 - 先に決めること: これらの検査（登録の整合）が今も要るか。要らなければ検査・テストごと外し、要るなら残す。そのあとで、ログの扱い（書き続ける・置き場を変える・消す）を決める
 - 消すとコードで約 120〜180 行（parser の書き込み・rcc の読み関数と分岐・テスト）とデータ412ファイルが減る見込み（数え直しは STEP 0 で）
 - 関連: `docs/architecture/CLEANUP_CANDIDATES_2026-12-19.md` §1・§6（上位5件の5つ目）
+
+### [PARSER-LAYER3-SPAC-YEAR-1] 年次の SPAC の年（SOUN 2021・VRT 2018・2019）の PL・CF のセルが上場前の SPAC の値のまま（案B では直らない）
+**型・処置:** 型B（原本の誤りに近い parser の誤り）・登録だけ（印は PARSER-LAYER3 段4 で付けた。直すのは段6）
+**優先度:** 低
+**分類:** SEC層 / `common/sec_data/annual_layer3.py`・`val_guard.py`（`KNOWN_ERRORS_ANNUAL`）
+**登録日:** 2026-12-19
+**発見:** `docs/architecture/PARSER_LAYER3_STAGE4_STEP0.md` §2（案B では、その年の `val` が最新の 10-K でなく合併後の古い申告から来るため置き換わらない）
+**着手条件:** 段6（古い年を Layer3 の保持期間に合わせて直す）と一緒に
+
+#### 内容
+- 対象のセル（9）: SOUN 2021 の純利益・営業利益・営業CF、VRT 2018 の純利益・営業利益・営業CF、VRT 2019 の純利益・営業CF。parser のセルは上場前の SPAC（Archimedes Tech SPAC・GS Acquisition Holdings）の 10-K の値で、Layer3 の `val` は合併後の 10-K の値（SOUN 2021 純損失 −79.54M ほか）
+- 段4 では値を変えず、`record["known_error_marks"][項目] = "known_error:PARSER-LAYER3-SPAC-YEAR-1"` の印だけを付けた（台帳 `val_guard.KNOWN_ERRORS_ANNUAL`、出典は台帳のコメントの 10-K）
+- 段6 で古い年と一緒に置き換えたら、台帳の行を消す。理論株価は動かない（FCF の履歴の表示だけ。SOUN・VRT とも案Cの試算で変化0）
+
+#### 投資判断への影響
+なし（FCF の履歴の表示だけ）
+
+#### 規模の見込み
+小
+
+### [RCC-CONDITIONAL-WARN-SPLIT-1] rcc の WARN の合計に、条件つきで出入りするもの（IV 過大の疑い・絞った実行のときだけのキー）が混ざる
+**型・処置:** 型C（検査の数え方）・登録だけ（実装は許可されていない）
+**優先度:** 低
+**分類:** SEC層 / `common/sec_data/report_consistency_check.py`・`scripts/inventory/inventory_layers.py`
+**登録日:** 2026-12-19
+**発見:** `docs/architecture/PARSER_LAYER3_STAGE4_STEP0.md` §0（12-12〜12-19 の WARN の上下 213→233 の分け方）
+
+#### 内容
+- 条件つきの WARN（株価で出入りする WARN-50 IV 過大の疑い、絞った実行のときだけ書かれる `last_partial_run_at` のような読み手の無いキー）を、合計とは別の行に分けて出す
+- 種類別の件数を日ごとに保存して比べ、「同じ種類の増減」と「新しい種類が出た」を区別する
+- 出力の一覧が古い間だけ出る INV-2・INV-6 は、bot の commit の直後は「一覧が古い」と明示する案もある
+
+#### 投資判断への影響
+なし
+
+#### 規模の見込み
+小
