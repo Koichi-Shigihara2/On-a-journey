@@ -4,6 +4,26 @@
 
 ## 2026-12-19（完了）
 
+### [PARSER-LAYER3-SPAC-YEAR-1] 年次の SPAC の年（SOUN 2021・VRT 2018・2019）の PL・CF のセルが上場前の SPAC の値のまま（案B では直らない） （2026-12-19 完了）
+**完了（2026-12-19）:** PARSER-LAYER3 段6で規則（`basis_mix.shell_year_ends`）に置き換え。台帳 `val_guard.KNOWN_ERRORS_ANNUAL` に残るのは VRT 2018 営業利益の1セルだけ（ASTS 2020・SOUN 2021・VRT 2018・2019 の純利益・営業CFは規則で Layer3 の値）
+**型・処置:** 型B（原本の誤りに近い parser の誤り）・登録だけ（印は PARSER-LAYER3 段4 で付けた。直すのは段6）
+**優先度:** 低
+**分類:** SEC層 / `common/sec_data/annual_layer3.py`・`val_guard.py`（`KNOWN_ERRORS_ANNUAL`）
+**登録日:** 2026-12-19
+**発見:** `docs/architecture/PARSER_LAYER3_STAGE4_STEP0.md` §2（案B では、その年の `val` が最新の 10-K でなく合併後の古い申告から来るため置き換わらない）
+**着手条件:** 段6（古い年を Layer3 の保持期間に合わせて直す）と一緒に。段6で規則（`basis_mix.shell_year_ends`）に置き換え、VRT 2018 の営業利益1セルだけ台帳に残した
+
+#### 内容
+- 対象のセル（9）: SOUN 2021 の純利益・営業利益・営業CF、VRT 2018 の純利益・営業利益・営業CF、VRT 2019 の純利益・営業CF。parser のセルは上場前の SPAC（Archimedes Tech SPAC・GS Acquisition Holdings）の 10-K の値で、Layer3 の `val` は合併後の 10-K の値（SOUN 2021 純損失 −79.54M ほか）
+- 段4 では値を変えず、`record["known_error_marks"][項目] = "known_error:PARSER-LAYER3-SPAC-YEAR-1"` の印だけを付けた（台帳 `val_guard.KNOWN_ERRORS_ANNUAL`、出典は台帳のコメントの 10-K）
+- 段6 で古い年と一緒に置き換えたら、台帳の行を消す。理論株価は動かない（FCF の履歴の表示だけ。SOUN・VRT とも案Cの試算で変化0）
+
+#### 投資判断への影響
+なし（FCF の履歴の表示だけ）
+
+#### 規模の見込み
+小
+
 ### [LAYER3-DA-PARTIAL-CONCEPT-MRVL-1] MRVL の年次の D&A が、Layer3 でも原本より約10%小さい（全体のタグがあるのに部分概念を足している） （2026-12-19 完了）
 **型・処置（2026-12-18）:** 型B（定義・タグの選び方）・登録のみ（実装しない）
 **優先度:** 中（段4の前に片付ける）

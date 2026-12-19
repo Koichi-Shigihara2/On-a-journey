@@ -2420,11 +2420,11 @@ Layer3の保持期間（[[LAYER3-RETENTION-PERIOD-1]]）・日足の履歴（[[M
 - **段3（2026-12-18 公開、ID `-1-3`、`PARSER_LAYER3_STAGE3.md`・`annual_layer3.py`）**: 年次の定義の違い454セルのうち346セルをLayer3の`val`に（凍結87・Layer3が0 11・粗利の整合で取消6・EPS株数4は置き換えず）。原本でD&A・キャペックスはLayer3が正。ZSのD&Aが直る。理論株価9銘柄（MSCI +12.2%・GEV −4.2%ほか）・判定0・保有0・scope28銘柄
 - **段4（2026-12-19 公開、ID `-1-4`、`PARSER_LAYER3_STAGE4.md`・`basis_mix.latest_annual_accn`・`annual_layer3.replace_record`の`basis_accn`）**: 年次の PL・EPS・株数の改訂91セル（21銘柄）を、最新の10-Kの申告が`val`を持つ年だけ Layer3 の`val`に（案B）。理論株価5銘柄（WDC +12.0%・SNPS +1.6%・DOCN +0.6%・RCAT −0.5%・CRDO −0.1%）・判定 SNPS TRIM→HOLD だけ・保有0・scope7銘柄・scopeの外0。SOUN・VRTのSPACの年は印だけ（[[PARSER-LAYER3-SPAC-YEAR-1]]）。確認合格（公開の読み合い、2026-12-19）
 - **段5（2026-12-19 公開、ID `-1-5`、`PARSER_LAYER3_STAGE5.md`）**: 年次のCFの改訂（営業CF・SBC・買戻し）を段4と同じ`basis_accn`の規則で置き換え。5セル・4銘柄・理論株価0・判定0・scope ENTG 1銘柄。粗利の整合の取り消しで parser の出所が消える不具合も直した。読み合い合格（TANUKI 50467730662→HypeCore 50469215848→TANUKI 50469396358）: 変化は ENTG の moat_score と FCF 履歴1セルだけ、IV・判定は全銘柄同じ
+- **段6（2026-12-19 公開、ID `-1-6`、`PARSER_LAYER3_STAGE6.md`・`_STEP0.md`）**: 案A。年次の保持期間を14年・14年より古い年次ファイル301本を削除・年次のBSをLayer3に・粗利をLayer3で作る（年次）・BSの改訂20セル・SPACの年を規則（`basis_mix.shell_year_ends`）で・MPWRの買戻しを`fact_overrides.json`で。moatの粗利率は売上の重みの1つの読み方（3年度の合計÷合計）、売上・売上原価・粗利は同じ申告からまとめて置き換え。読み合い合格（TANUKI 50488603116→HypeCore 50490236622→TANUKI 50490466689）: 理論株価・判定の変化0、moat_scoreの変化は87銘柄でscopeの外0。squash 1 commit（`bc22e800be`）
 
 #### 残りの段
 - **STEP 0（2026-12-18、`PARSER_LAYER3_REMAINING_STEP0.md`・`_annual_cells.csv`）**: 四半期はparserの独自の選び方が残らない。年次は全部parserのまま（例外は年次キャペックスの`cf_lines`とFCFの式）。Layer3との違い1,372セル・96銘柄（定義の違い454・改訂718・丸め200）。全部を`val`にすると理論株価18銘柄・判定2〈WDC・SNPS〉・保有0、定義の違いだけなら10銘柄・判定0・保有0。改訂の置き換えは基準の混在（WDC +147%）が出る
 - 先に片付ける件（`LAYER3-DA-PARTIAL-CONCEPT-MRVL-1`）は 2026-12-19 に完了（BACKLOG_DONE）。次は段4
-- **段6（2026-12-19 実装、`PARSER_LAYER3_STAGE6.md`・`_STEP0.md`、ブランチ `parser-layer3-stage6`）**: 案A。年次の保持期間を14年（確認済みの0を遡る読み手が13年）・14年より古い年次ファイル301本を削除・年次のBSをLayer3に（10-Kの決算期末の値も年次の保持期間）・粗利をLayer3で作る（年次）・BSの改訂20セル・SPACの年を規則（`basis_mix.shell_year_ends`）で・MPWRの買戻しを`fact_overrides.json`で。moatの粗利率は売上の重みの1つの読み方（3年度の合計÷合計）、売上・売上原価・粗利は同じ申告からまとめて置き換え。理論株価の変化0・判定0（moat_scoreが変わる銘柄87）。公開は報告の後
 - **段7**: parserの廃止（`fixed_registry.json`・`fact_overrides.json`・`dimension_aggregate_registry.json`・期の割り当ての衝突の検知・`insurance_reserves`・`restricted_cash`・`free_cash_flow`・`*_provenance`の移し先）。読み手は変えない
 - 別件: `WARN-INV-6b`のSECの16件の仕分け（`docs/architecture/INV6B_UNREAD_KEYS_2026-11-28.md`）。LAYER3-QUARTERLY-KNOWN-ERRORS-1は置き換えの前に直す必要なし（REMAINING_STEP0 §5）
 
@@ -5397,25 +5397,6 @@ common/sec_data統合フェーズ1）の着手条件「[[CAPEX-SIGN-UNNORMALIZED
 - 先に決めること: これらの検査（登録の整合）が今も要るか。要らなければ検査・テストごと外し、要るなら残す。そのあとで、ログの扱い（書き続ける・置き場を変える・消す）を決める
 - 消すとコードで約 120〜180 行（parser の書き込み・rcc の読み関数と分岐・テスト）とデータ412ファイルが減る見込み（数え直しは STEP 0 で）
 - 関連: `docs/architecture/CLEANUP_CANDIDATES_2026-12-19.md` §1・§6（上位5件の5つ目）
-
-### [PARSER-LAYER3-SPAC-YEAR-1] 年次の SPAC の年（SOUN 2021・VRT 2018・2019）の PL・CF のセルが上場前の SPAC の値のまま（案B では直らない）
-**型・処置:** 型B（原本の誤りに近い parser の誤り）・登録だけ（印は PARSER-LAYER3 段4 で付けた。直すのは段6）
-**優先度:** 低
-**分類:** SEC層 / `common/sec_data/annual_layer3.py`・`val_guard.py`（`KNOWN_ERRORS_ANNUAL`）
-**登録日:** 2026-12-19
-**発見:** `docs/architecture/PARSER_LAYER3_STAGE4_STEP0.md` §2（案B では、その年の `val` が最新の 10-K でなく合併後の古い申告から来るため置き換わらない）
-**着手条件:** 段6（古い年を Layer3 の保持期間に合わせて直す）と一緒に。段6で規則（`basis_mix.shell_year_ends`）に置き換え、VRT 2018 の営業利益1セルだけ台帳に残した
-
-#### 内容
-- 対象のセル（9）: SOUN 2021 の純利益・営業利益・営業CF、VRT 2018 の純利益・営業利益・営業CF、VRT 2019 の純利益・営業CF。parser のセルは上場前の SPAC（Archimedes Tech SPAC・GS Acquisition Holdings）の 10-K の値で、Layer3 の `val` は合併後の 10-K の値（SOUN 2021 純損失 −79.54M ほか）
-- 段4 では値を変えず、`record["known_error_marks"][項目] = "known_error:PARSER-LAYER3-SPAC-YEAR-1"` の印だけを付けた（台帳 `val_guard.KNOWN_ERRORS_ANNUAL`、出典は台帳のコメントの 10-K）
-- 段6 で古い年と一緒に置き換えたら、台帳の行を消す。理論株価は動かない（FCF の履歴の表示だけ。SOUN・VRT とも案Cの試算で変化0）
-
-#### 投資判断への影響
-なし（FCF の履歴の表示だけ）
-
-#### 規模の見込み
-小
 
 ### [RCC-CONDITIONAL-WARN-SPLIT-1] rcc の WARN の合計に、条件つきで出入りするもの（IV 過大の疑い・絞った実行のときだけのキー）が混ざる
 **型・処置:** 型C（検査の数え方）・登録だけ（実装は許可されていない）
