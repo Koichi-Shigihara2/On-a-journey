@@ -204,13 +204,33 @@
 
 順番の理由: 7a は出力 0 で、7b・7c の前提（Layer3 がラベルを持つ）を作る。7b は理論株価が動く唯一の段なので**単独で公開して読み合い**する。7c 以降は出力 0 のはず（試算で確認）。
 
-## 7. 決めること（チャット側）
+## 7.0 決めること（STEP 0 時点の質問。下の「決定」で答えた）
 
 1. **0 の扱い**（§3 の 1）: Layer3 が 0 を持ち parser が `None` のセル（年次 650・四半期 5,437 のうち短期債務・優先株・非支配持分・長期債務・短期投資）を書くか。書くと「確認済みの 0」の読みが変わる（ORCL の例）。提案: Layer3 の `bs_lines` が「行なし」と確認した 0 だけ書く。
 2. **RPO の代用**（§4.2）: 契約負債・繰延収益で代用を許すか。提案: 許さず `rpo` は RPO の開示がある銘柄だけ（無い銘柄は `None`）。AMZN・APLD・HWM・LITE は欠けになる。
 3. **凍結の廃止**（§2.1）: 提案は廃止。CHECK-31 は再現検査に。
 4. 四半期のキー（fy タグ優先の規則 27 本）を 7a で Layer3 に移すか、古い四半期の削除（7d）で消えるものを待つか（27 本のうち 7年以内の本数は未集計）。
 5. 7b の原本確認の範囲（5% 超 9 銘柄、ORCL・LLY・SITM を先に）。
+
+## 7. 決定（2026-12-20）
+
+1. **確認済みの 0 だけを書く**。Layer3 が 0 を持ち parser が `None` のセルのうち、`bs_lines` が「行なし」ではなく 0 と確認したものだけを書き手が書く。確認できない 0 は書かない（`None` のまま）。
+2. **RPO の代用は許さない**。契約負債・繰延収益で RPO を代用する連鎖はやめ、`rpo` は RPO の開示がある銘柄だけにする。AMZN は 7b で Layer3 が原本の開示（本文の「performance obligations … $244 billion」）を拾えるようにする。APLD・HWM・LITE は開示が無いことを原本で確かめて `None` にする。ADSK・FLYW の欠けは 10-K のインスタンスから埋める。
+3. **凍結は廃止**し、CHECK-31 は「年次ファイルの値が Layer3＋案B の規則から再現できる」検査に替える（7c）。
+4. **fy タグの 27 本は 7a で Layer3 に移す**。27 本のうち 7年以内が 1 本でもあれば 7a で移す、という条件は成立（ELF の 2024Q3〜2026Q3・RCAT の 2023Q1〜2024Q3 など、最新の四半期から 7 年以内のものが多数）。四半期のキーは「10-Q の (fy, fp)」で、その (fy, fp) の中で期末が最も新しい期を代表にする規則（`fiscal_label.quarterly_period_ends`）。
+5. **7b の原本確認の順**: ORCL・LLY・SITM を先に、続けて 5% 超の 9 銘柄（NVT・GEV・WMT・ETN・COHR・HEI ほか）、さらに保有の SOFI・SOUN まで。
+
+---
+
+## 7.1 7a の実装（2026-12-20、ブランチ parser-layer3-stage7a）
+
+- `common/sec_data/fiscal_label.py` が年度ラベルの規則の1か所。`utils.py` から `determine_fiscal_year`・`detect_fiscal_*`（アンカー日の検出・クラスタ）を移し、`utils` は同じ名前を再公開（既存の import はそのまま）。parser のメソッド `_own_override_is_safe`・`_is_boundary_collision`・`_fiscal_anchors_far_apart` と定数を `fiscal_label` の関数（`own_override_is_safe`・`is_boundary_collision`・`anchors_far_apart`）にし、parser は呼ぶだけ。売上の候補タグ `REVENUE_TAGS` も1か所（parser の `XBRL_MAPPING["revenue"]` はこれ）。
+- Layer3 側: `annual_layer3.resolve_annual_end`・`quarterly_bs.resolve_period_end` が `labels`（`FiscalLabels`）を受け取り、期末の候補を「ファイルの年・四半期のキーのラベルと同じ期末」に絞る。parser が銘柄ごとに `_fiscal_labels` を持ち、`parse_and_save` が渡す。
+- 年次のラベルの規則 = `determine_fiscal_year`（アンカー日ウィンドウ）**または**本人の10-K の fy タグ（`annual_fy_tag_ends`）。後者が要るのは、小売の1月決算で fy タグが期末の年とずれる 6 ファイル（ADSK・CRM・DELL・MRVL・SMTC・WMT の 2012 年。期末 2013-01〜02）。四半期のキー = 10-Q の (fy, fp)、同じキーに複数の期末が載るときは最新（`quarterly_period_ends`）。これで STEP 0 §1.1 の「fy タグ由来の四半期 27 本」も fiscal_label の規則に入った。期末のずれは 7 日まで許す（AVAV 2021Q3 は Layer3 の期末が 01-30、10-Q は 01-31）。
+- 測定（101銘柄、期末が決まったファイル）: 年次 1,150 本（STEP 0 の 1,144 に fy タグ由来の 6 本）・四半期 1,988 本で、`fiscal_label` のラベルと全部一致、不一致 0。
+- 前後比較: parser＋Layer3 の置き換えを全 103 銘柄で回した結果（年次 1,502 ファイル・四半期 3,770 ファイルの全セル。`parsed_at` を除く）の SHA-256 が前後で同じ。差は 0。
+
+---
 
 ## 8. 再現
 
