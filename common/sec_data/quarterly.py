@@ -752,14 +752,6 @@ def _select_best_candidate(
     return best[0], source_tag
 
 
-def _select_best_filing(filings: list, end_date: str) -> dict | None:
-    """同一期間に複数filingがある場合、最新filed優先で選択"""
-    candidates = [f for f in filings if f.get("end") == end_date]
-    if not candidates:
-        return None
-    return select_latest_filed(candidates)
-
-
 def _classify_period(start: str, end: str, fp: str, form: str = "") -> dict:
     """
     期間を分類する。

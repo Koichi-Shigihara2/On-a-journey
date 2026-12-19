@@ -515,40 +515,6 @@ class SECFetcher:
         print(f"   [{ticker}] 旧CIK({legacy_cik}) submissions取得完了 ({len(accn_to_reportdate)}件)")
         return accn_to_reportdate, accn_to_filingdate
 
-    def fetch_all(self, tickers: list = None, force_refresh: bool = False) -> Dict[str, bool]:
-        """
-        複数ティッカーの一括取得
-        
-        Returns:
-            dict: {ticker: success_flag}
-        """
-        if tickers is None:
-            tickers = get_all()
-        
-        results = {}
-        total = len(tickers)
-        
-        print(f"\n{'='*60}")
-        print(f"SEC EDGAR データ一括取得開始（{total}銘柄）")
-        print(f"{'='*60}")
-        
-        for i, ticker in enumerate(tickers, 1):
-            print(f"\n[{i}/{total}] {ticker}")
-            info = get_ticker_info(ticker)
-            print(f"   {info['name']} ({info['status']})")
-            
-            data = self.fetch_company_facts(ticker, force_refresh)
-            results[ticker] = data is not None
-        
-        # サマリー
-        success = sum(1 for v in results.values() if v)
-        print(f"\n{'='*60}")
-        print(f"取得完了: {success}/{total}")
-        print(f"{'='*60}")
-        
-        return results
-
-
 def load_company_facts(ticker: str, data_dir: str = None) -> Optional[Dict[str, Any]]:
     """
     {data_dir}/{ticker}/company_facts.json を読み込んで返す。
@@ -609,23 +575,6 @@ def load_former_names(ticker: str, data_dir: str = None) -> list:
     except Exception as e:
         print(f"   [{ticker}] submissions.json 読み込みエラー: {e}")
         return []
-
-
-def _get_latest_accn(company_facts: dict) -> Optional[str]:
-    """company_facts 内で最も最近の accn（filingアクセッション番号）を返す"""
-    latest_filed = ""
-    latest_accn = None
-    try:
-        for concept_data in company_facts.get("facts", {}).get("us-gaap", {}).values():
-            for unit_data in concept_data.get("units", {}).values():
-                for entry in unit_data:
-                    filed = entry.get("filed", "")
-                    if filed > latest_filed:
-                        latest_filed = filed
-                        latest_accn = entry.get("accn")
-    except Exception:
-        pass
-    return latest_accn
 
 
 if __name__ == "__main__":

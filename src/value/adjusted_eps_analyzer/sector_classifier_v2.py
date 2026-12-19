@@ -26,16 +26,6 @@ class SectorClassifierV2:
                 return s.get('exclusions', [])
         return []
 
-    def get_maturity_watch_items(self, sector: str) -> List[str]:
-        """成熟度監視対象の項目IDを取得（SBCなど）"""
-        watch_items = []
-        for s in self.sectors:
-            if s['name'] == sector:
-                for ex in s.get('exclusions', []):
-                    if ex.get('maturity_watch', False):
-                        watch_items.append(ex['item_id'])
-        return watch_items
-
     def classify(self, ticker: str) -> Optional[str]:
         """業種のマスターの eps_category。マスターに無い銘柄（登録の直後）は、手元の属性・SICから同じ規則で作る。決まらなければ None"""
         if not ticker:

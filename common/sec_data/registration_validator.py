@@ -134,9 +134,6 @@ class Issues:
     def count_ng(self) -> int:
         return sum(1 for s, _, _ in self._items if s == "NG")
 
-    def count_warn(self) -> int:
-        return sum(1 for s, _, _ in self._items if s == "WARN")
-
     def all(self) -> list[tuple[str, str, str]]:
         return list(self._items)
 

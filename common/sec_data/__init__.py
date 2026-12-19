@@ -9,11 +9,7 @@
     roe_avg = reader.get_roe_avg("TSLA")
     shares = reader.get_diluted_shares("TSLA")
     
-    # Adjusted EPS Analyzer用
-    eps = reader.get_eps_diluted("TSLA", "2024Q3")
-    
     # 生データアクセス
-    annual = reader.get_annual("TSLA", 2024)
     quarterly = reader.get_quarterly("TSLA", "2024Q3")
 """
 

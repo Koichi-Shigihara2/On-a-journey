@@ -1080,29 +1080,6 @@ def get_realtime_data():
     return summary, data
 
 
-def get_market_news():
-    """RSSフィードからニュース取得（requests使用）"""
-    if not os.path.exists(RSS_LIST_FILE):
-        print(f"[WARN] RSSファイルが見つかりません: {RSS_LIST_FILE}")
-        return []
-    with open(RSS_LIST_FILE, "r", encoding="utf-8") as f:
-        urls = [line.strip() for line in f if line.strip() and not line.startswith("#")]
-    all_entries = []
-    for url in urls:
-        try:
-            # common/external_api.py の web_get で取得（非ASCII文字列でも自動処理）
-            from common.external_api import web_get
-            response = web_get(url, "Market Pulse RSS")
-            response.raise_for_status()
-            feed = feedparser.parse(response.content)
-            for e in feed.entries[:8]:
-                all_entries.append(f"T: {e.title}\nS: {e.get('summary', '')}")
-        except Exception as e:
-            print(f"[WARN] RSS取得失敗: {url} ({e})")
-    print(f"[INFO] RSS取得件数: {len(all_entries)} 件")
-    return all_entries
-
-
 SENTIMENT_NAMES = {"vix_level": "VIX水準", "sp500_ma_dev": "S&P500の50日MA乖離", "ad_ratio": "騰落比率（5日）", "hyg_lqd_dir": "HYG/LQDの方向",
                    "nh_nl": "新高値−新安値", "growth_value": "グロース対バリュー", "distribution": "出来高の売り抜け判定",
                    "rsp_spy_divergence": "RSP/SPY乖離（20日平均）"}

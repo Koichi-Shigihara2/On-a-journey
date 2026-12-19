@@ -209,23 +209,6 @@ def merge_entity_facts(cf: Dict[str, Any], rows: List[Dict[str, Any]], *, accn: 
     return n
 
 
-def add_missing_filings(cik: Any, cf: Dict[str, Any], submissions_recent: Dict[str, List[Any]]) -> List[Dict[str, Any]]:
-    """companyfacts に無い提出の instance を読み、その CIK の次元の無い事実を cf に足す。足した提出の一覧（accn・form・行数）を返す。"""
-    done = []
-    for m in missing_accns(submissions_recent, cf):
-        inst = parse_instance(fetch_instance(cik, m["accn"]))
-        rows = entity_facts(inst, cik)
-        if not rows:
-            continue
-        info = document_info(inst)
-        fp = info.get("DocumentFiscalPeriodFocus")
-        n = merge_entity_facts(cf, rows, accn=m["accn"], form=m["form"], filed=m["filed"],
-                               fy=int(info["DocumentFiscalYearFocus"]) if info.get("DocumentFiscalYearFocus", "").isdigit() else None,
-                               fp=fp)
-        done.append({"accn": m["accn"], "form": m["form"], "rows": n})
-    return done
-
-
 # ── 保存（銘柄のフォルダの instance_facts.json。accn ごと。companyfacts を取り直すたびに instance を読み直さないため） ──
 SIDECAR = "instance_facts.json"
 GAP_MIN_AGE_DAYS = 7        # 提出から7日たっても companyfacts に無いものだけ「入らない提出」とみなす（通常は1〜2日で入る）

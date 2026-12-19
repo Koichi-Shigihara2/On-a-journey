@@ -1,7 +1,7 @@
 """Market Pulse 8段階の「結論1行」・天気・data_quality・過去の実績（指示書㉓ 実装A）。
 
 判定ルールは docs/architecture/MARKET_PULSE_REDESIGN.md の1・2・5・6章のとおり。閾値はすべてここに置き、
-scripts/analysis/market_pulse_redesign.py（設計書の分布の再計算）と同じ値を使う。
+設計書の分布の再計算の道具（scripts/analysis/market_pulse_redesign.py、2026-12-19 に削除。復元の手がかりは docs/architecture/CLEANUP_CANDIDATES_2026-12-19.md）と同じ値を使っていた。
 
 本モジュールの関数は、market_data.jsonのエントリの値（indicators・asset_flow・breadth）と
 common/market_data/daily/の終値だけを入力にする純粋な計算で、外部取得はしない。

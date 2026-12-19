@@ -175,15 +175,7 @@ def _to_str_or_none(value: Any) -> Optional[str]:
 from common.json_io import atomic_write_json as _atomic_write_json  # noqa: E402,F401  JSONの書き込みの1か所（規則10）
 
 
-def _load_json(path: str, default: Any) -> Any:
-    if not os.path.exists(path):
-        return json.loads(json.dumps(default))
-    try:
-        with open(path, "r", encoding="utf-8") as f:
-            return json.load(f)
-    except Exception as e:
-        print(f"   [WARN] {path} 読み込み失敗（初期値で継続）: {e}")
-        return json.loads(json.dumps(default))
+from common.json_io import load_json_or_default as _load_json  # noqa: E402,F401  JSONの読み込み（無い・壊れているときは既定値）の1か所
 
 
 # ── NYSE営業日カレンダー（BACKLOG確定事項1） ──────────────
@@ -610,7 +602,7 @@ def _replace_provisional_records(symbol: str, valid_bars: List[Dict[str, Any]], 
 def mark_and_repair_provisional_rows(rows: List[Dict[str, str]], base_dir: Optional[str] = None,
                                      now: Optional[datetime] = None, replace: bool = True) -> Dict[str, Any]:
     """一過性（CLIの--repair-provisional）: 確定前に保存された既存の行（rows=[{"symbol","date"}]、
-    scripts/analysis/daily_intraday_rows_scan.pyの結果）に暫定の印を付け、確定した日足で置き換える。
+    scripts/analysis/daily_intraday_rows_scan.py〈2026-12-19 に削除。復元の手がかりは docs/architecture/CLEANUP_CANDIDATES_2026-12-19.md〉の結果）に暫定の印を付け、確定した日足で置き換える。
     置き換え・足なしの印は渡した日付の行だけ。Yahooに足が無い・先物の平らな足のまま確定時刻からNO_BAR_MARK_DAYS日を過ぎた行は、
     毎日の取得のbと同じ判定（_mark_no_bar_rows）で足なしの印にする（毎日の取得の取り直しはPROVISIONAL_REFETCH_MAX_DAYS日前までで、
     それより古い行には届かないため。2026-11-03 [[MARKETDATA-DAILY-ROW-WRITE-1]]）。
@@ -1668,7 +1660,7 @@ if __name__ == "__main__":
     )
     arg_parser.add_argument(
         "--repair-provisional", default=None, metavar="SCAN_JSON",
-        help="一過性: daily_intraday_rows_scan.pyの結果（rows）の行に暫定の印を付け、確定した日足で置き換える"
+        help="一過性: 削除済みの daily_intraday_rows_scan.py の結果（rows）の行に暫定の印を付け、確定した日足で置き換える"
              "（Yahooに足が無い・平らな足のまま確定時刻から7日を過ぎた行は足なしの印に）",
     )
     arg_parser.add_argument(

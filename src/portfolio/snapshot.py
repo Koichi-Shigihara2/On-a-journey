@@ -13,17 +13,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 JST = timezone(timedelta(hours=9))
 
-def _nested_get(d, *keys):
-    """ネストした辞書を安全に辿る。
-    キーが存在しても値がNoneの場合、dict.get(key, default)のdefaultは効かず
-    None.get(...)でAttributeErrorになるため、各段でdict判定してから辿る。"""
-    cur = d
-    for k in keys:
-        if not isinstance(cur, dict):
-            return None
-        cur = cur.get(k)
-    return cur
-
 def main():
     # portfolio.jsonを読み込む
     pf_path = Path("docs/portfolio/data/portfolio.json")

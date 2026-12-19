@@ -3783,10 +3783,6 @@ class TanukiValuationPipeline:
 
         return result
 
-    def _load_hype_phase(self, ticker: str) -> int | None:
-        """poc.json から最新の HypeCore フェーズ（1〜4）を返す（GROWTH-1）"""
-        return self._load_hype_info(ticker).get("phase")
-
     def _load_hype_info(self, ticker: str) -> dict:
         """poc.json から最新フェーズ・stage_label・substage_label を返す"""
         poc_path = os.path.join(
@@ -3952,10 +3948,6 @@ class TanukiValuationPipeline:
             json.dump(index_data, f, ensure_ascii=False, indent=2)
 
         print(f"   📋 tickers.json 更新: {valid}")
-
-    def run_single(self, ticker: str) -> dict:
-        return self.run([ticker]).get(ticker, {})
-
 
 def main():
     import argparse

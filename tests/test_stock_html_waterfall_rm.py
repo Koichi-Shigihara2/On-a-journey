@@ -11,7 +11,7 @@ Plotlyのtotalの棒の高さは前の棒の合計になるため、V₀の棒�
 ラベル（Rm版）が全99銘柄で食い違っていた（差の率の中央値は約21%）。
 
 JSの実行環境が無いため、tests/test_sens_matrix_dual_impl.pyと同じく
-ソースのパターンで確認する。実表示はbrowser_checks/check_valuation_chart_basis.pyで確認する。
+ソースのパターンで確認する。実表示の確認は browser_checks/check_valuation_chart_basis.py（2026-12-19 に削除。復元の手がかりは docs/architecture/CLEANUP_CANDIDATES_2026-12-19.md）で行っていた。
 
 実行方法:
     python -m pytest tests/test_stock_html_waterfall_rm.py -v

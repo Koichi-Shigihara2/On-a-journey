@@ -234,28 +234,6 @@ def get_cik_map(tickers: List[str]) -> Dict[str, Optional[str]]:
     return result
 
 
-def get_core_tickers() -> List[str]:
-    """positions_index.json + thesis ファイルから type=core のティッカー一覧を返す。"""
-    try:
-        with open(POSITIONS_INDEX, encoding="utf-8") as f:
-            idx = json.load(f)
-    except Exception as e:
-        print(f"positions_index.json 読み込みエラー: {e}")
-        return []
-
-    tickers: List[str] = []
-    for fname in idx.get("positions", []):
-        path = os.path.join(POSITIONS_DIR, fname)
-        try:
-            with open(path, encoding="utf-8") as f:
-                thesis = json.load(f)
-            if thesis.get("type") == "core":
-                tickers.append(fname.replace("_thesis.json", "").upper())
-        except Exception:
-            continue
-    return tickers
-
-
 def get_monitored_tickers() -> List[str]:
     """positions_index.json + thesis ファイルから、保有している全ポジション
     のティッカー一覧を返す。
@@ -265,7 +243,7 @@ def get_monitored_tickers() -> List[str]:
     core/satelliteの区別はthesis内のポジション重み付けとして残るが、
     監視対象の決定には使わない（保有している以上、決算は見る）。
 
-    `get_core_tickers()`（type=coreのみ）とは異なり、typeを一切見ずに
+    かつての `get_core_tickers()`（type=coreのみ、削除済み）とは異なり、typeを一切見ずに
     positions_index.jsonの全件をそのまま返す。判定は既存のデータソース
     （positions_index.json + thesis.json、ファイルの存在・パース可否の
     確認のみ）を使い、独自の一覧は作らない。

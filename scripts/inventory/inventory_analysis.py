@@ -1337,11 +1337,6 @@ def build() -> dict:
 
     importers_cache: Dict[str, List[str]] = {}
 
-    def importers(rel: str) -> List[str]:
-        if rel not in importers_cache:
-            importers_cache[rel] = importers_of(rel)
-        return importers_cache[rel]
-
     # docs/ に書く Python のファイル → docs/ の出力の型
     docs_writes_cache: Dict[str, List[str]] = {}
 

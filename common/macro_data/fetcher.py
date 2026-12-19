@@ -71,15 +71,7 @@ def _now_jst_iso() -> str:
 from common.json_io import atomic_write_json as _atomic_write_json  # noqa: E402,F401  JSONの書き込みの1か所（規則10）
 
 
-def _load_json(path: str, default: Any) -> Any:
-    if not os.path.exists(path):
-        return json.loads(json.dumps(default))
-    try:
-        with open(path, "r", encoding="utf-8") as f:
-            return json.load(f)
-    except Exception as e:
-        print(f"   [WARN] {path} 読み込み失敗（初期値で継続）: {e}")
-        return json.loads(json.dumps(default))
+from common.json_io import load_json_or_default as _load_json  # noqa: E402,F401  JSONの読み込み（無い・壊れているときは既定値）の1か所
 
 
 def _series_path(series_id: str, base_dir: str) -> str:

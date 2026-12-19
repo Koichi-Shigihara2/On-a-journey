@@ -126,8 +126,6 @@ DECISIONS: Dict[str, str] = {
     # 段階2で消すと決めたが、変更の前の grep で読み手・言及が見つかり、チャット側が改めて判断したもの（2026-10-20）
     "common/sec_data/data/{T}/submissions_legacy_{CIK}.json":
         "残す（2026-10-20。fetcher.py の _fetch_legacy_submissions が旧CIKの取得の24時間キャッシュと、取得に失敗したときの代わりとして読む）",
-    "scripts/analysis/market_pulse_redesign.py":
-        "残す（2026-10-20。Market Pulse の作り直しの検討中。src/market/market_pulse/stage_conclusions.py が同じ値を使う）",
 }
 
 # 段階2で消したもの（2026-10-20）。一覧からは消え、ここに記録だけ残す
@@ -142,6 +140,8 @@ DELETED: List[Tuple[str, str]] = [
      "組で削除（2026-10-20、保留の決着）。一過性の修復の道具で、互いの参照のほかに読み手0件。付けた印（roll_suspect 等）のデータは残る"),
     ("scripts/analysis/macro_cfnai_ma3_rows_repair.py",
      "削除（2026-10-20、保留の決着）。修復は 70793c2185（2026-10-03）で実行済み。browser_checks/check_macro_pulse.py の N-07 の説明の文から名前を消した"),
+    ("scripts/analysis/market_pulse_redesign.py",
+     "削除（2026-12-19、CLEANUP_CANDIDATES_2026-12-19 の表）。2026-10-20 は「残す」としたが、設計書の分布の再計算の道具で読み手は文書の言及だけ。stage_conclusions.py は閾値を自分の定数で持つ"),
 ]
 
 # 規則の二重のうち既知のもの（CHECK-INV-3 で WARN。SEC層のファイルを含むものでこれ以外が二重になったら NG）

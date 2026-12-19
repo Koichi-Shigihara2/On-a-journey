@@ -99,17 +99,7 @@ def call_grok(
         raise RuntimeError(f"Grokの呼び出しに失敗: {e}") from e
 
 
-def extract_json_from_response(text: str) -> Dict[str, Any]:
-    # ```json ... ``` ブロックを優先して抽出
-    m = re.search(r"```(?:json)?\s*(\{.*?\})\s*```", text, re.DOTALL)
-    if m:
-        return json.loads(m.group(1))
-    # フォールバック: 生テキストから { } を探す
-    start = text.find("{")
-    end   = text.rfind("}") + 1
-    if start >= 0 and end > start:
-        return json.loads(text[start:end])
-    raise ValueError(f"JSONが見つかりません: {text[:300]}")
+from common.json_io import extract_json_from_response  # noqa: E402,F401  AI の返答からJSONを取り出す1か所
 
 
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

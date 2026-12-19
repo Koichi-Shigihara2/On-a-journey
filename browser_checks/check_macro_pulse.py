@@ -371,15 +371,6 @@ class Model:
         e = self.latest_entry(ind, t)
         return self.val_at(e, t) if e else None
 
-    def latest_known(self, ind: str, t: int) -> Optional[float]:
-        day, cut = known_bounds(t)
-        best = None
-        for e in self.index.get(ind) or []:
-            if e["d"] <= day and e["u"] <= cut:
-                if best is None or e["d"] > best["d"]:
-                    best = e
-        return self.val_at(best, cut) if best else None
-
     def trend3(self, ind: str) -> int:
         arr = self.index.get(ind) or []
         if len(arr) < 2:

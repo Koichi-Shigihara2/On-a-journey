@@ -185,29 +185,6 @@ class SECReader:
     # 年次データ取得
     # =========================================
     
-    def get_annual(self, ticker: str, year: int) -> Optional[Dict[str, Any]]:
-        """
-        年次データ取得
-        
-        Args:
-            ticker: ティッカーシンボル
-            year: 年度（例: 2024）
-        
-        Returns:
-            dict: {
-                "ticker": "TSLA",
-                "period": 2024,
-                "form": "10-K",
-                "bs": {"total_assets": ..., "stockholders_equity": ..., ...},
-                "pl": {"revenue": ..., "net_income": ..., "eps_diluted": ...},
-                "cf": {"operating_cash_flow": ..., "capital_expenditure": ..., "free_cash_flow": ...},
-                "shares": {"shares_diluted": ..., "shares_basic": ...}
-            }
-        """
-        ticker = ticker.upper()
-        path = os.path.join(self.data_dir, ticker, f"annual_{year}.json")
-        return self._load_json(path)
-    
     def get_annual_range(self, ticker: str, years: int = 5) -> List[Dict[str, Any]]:
         """
         直近N年分の年次データ取得
@@ -257,36 +234,6 @@ class SECReader:
         ticker = ticker.upper()
         path = os.path.join(self.data_dir, ticker, f"quarterly_{quarter}.json")
         return self._load_json(path)
-    
-    def get_quarterly_range(self, ticker: str, quarters: int = 8) -> List[Dict[str, Any]]:
-        """
-        直近N四半期分のデータ取得
-        
-        Args:
-            ticker: ティッカーシンボル
-            quarters: 取得四半期数（デフォルト8）
-        
-        Returns:
-            list: 四半期データのリスト（新しい順）
-        """
-        ticker = ticker.upper()
-        ticker_dir = os.path.join(self.data_dir, ticker)
-        
-        if not os.path.exists(ticker_dir):
-            return []
-        
-        results = []
-        files = sorted(os.listdir(ticker_dir), reverse=True)
-        
-        for f in files:
-            if f.startswith("quarterly_") and f.endswith(".json"):
-                data = self._load_json(os.path.join(ticker_dir, f))
-                if data:
-                    results.append(data)
-                    if len(results) >= quarters:
-                        break
-        
-        return results
     
     # =========================================
     # TANUKI VALUATION用ヘルパー
@@ -865,13 +812,6 @@ class SECReader:
     # =========================================
     # Adjusted EPS Analyzer用ヘルパー
     # =========================================
-    
-    def get_eps_diluted(self, ticker: str, quarter: str) -> Optional[float]:
-        """四半期EPSを取得"""
-        data = self.get_quarterly(ticker, quarter)
-        if data:
-            return data.get("pl", {}).get("eps_diluted")
-        return None
     
     # =========================================
     # ユーティリティ
