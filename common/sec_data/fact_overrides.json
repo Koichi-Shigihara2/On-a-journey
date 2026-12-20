@@ -24,6 +24,18 @@
     }
   },
   "TER": {
+    "2023": {
+      "reason": "年次の長期債務が companyfacts に無い期。FY2023 10-K（2023-12-31期）の貸借対照表の負債は、流動（買掛金・未払・繰延収益・リース・未払法人税・Current debt —）と、退職給付・長期繰延収益・繰延税金・長期未払・長期リース・長期未払法人税・売却予定の負債だけで、長期の借入金・社債の行は無い（Total liabilities 960,927K）。長期債務は0。ROIC-PERIOD-MIX-1。",
+      "fields": {
+        "long_term_debt": {"value": 0, "source_accn": "0000950170-24-018701", "source_filed": "2024-02-22", "fill_missing": true}
+      }
+    },
+    "2024": {
+      "reason": "年次の長期債務が companyfacts に無い期。FY2024 10-K（2024-12-31期）の貸借対照表の負債は、流動（買掛金・未払・繰延収益・その他・リース・未払法人税）と、退職給付・長期繰延収益・繰延税金・長期未払・長期リース・長期未払法人税だけで、借入金・社債の行は無い（Total liabilities 889,420K）。長期債務は0。ROIC-PERIOD-MIX-1。",
+      "fields": {
+        "long_term_debt": {"value": 0, "source_accn": "0000950170-25-023784", "source_filed": "2025-02-20", "fill_missing": true}
+      }
+    },
     "2025": {
       "reason": "年次の長期債務が companyfacts に無く、bs_lines では行なしと確かめられない期（Short-term debt の行が近い名前に当たる）。FY2025 10-K（2025-12-31期）の貸借対照表の負債は、Short-term debt 200,000K（流動）のほかに長期の借入金・社債の行は無い（Long-term 側は退職給付・繰延収益・繰延税金・リース・その他だけ、Total liabilities 1,387,847K）。長期債務は0（短期債務 200M は別の項目 short_term_debt）。ROIC-PERIOD-MIX-1。",
       "fields": {
