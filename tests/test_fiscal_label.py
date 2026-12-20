@@ -1,7 +1,6 @@
 """fiscal_label.py（年度ラベルの規則の1か所）のテスト。PARSER-LAYER3 段7a。"""
 from common.sec_data import fiscal_label as fl
 from common.sec_data import utils
-from common.sec_data import annual_layer3, quarterly_bs
 from common.sec_data.parser import SECParser
 
 
@@ -42,19 +41,11 @@ def test_quarterly_period_ends_takes_latest_end_per_fy_fp():
     assert fl.quarterly_period_ends(us, ["NetIncomeLoss"]) == {"2024Q1": "2024-03-31", "2024Q2": "2024-06-30"}
 
 
-def test_labels_narrow_the_resolved_end():
+def test_labels_match_the_annual_and_quarterly_ends():
     ctx = fl.FiscalContext(12, 12, 31, [])
     labels = fl.FiscalLabels(ctx, {"2024Q1": "2024-03-31"})
     assert labels.annual_matches(2024, "2024-12-31") and not labels.annual_matches(2023, "2024-12-31")
     assert labels.quarter_matches("2024Q1", "2024-03-31") and not labels.quarter_matches("2024Q1", "2023-03-31")
-    store = {"fields": {"total_assets": {"entries": [
-        {"end": "2024-03-31", "val": 100.0, "fp": "Q1", "form": "10-Q", "is_annual": False, "is_ytd": False},
-        {"end": "2023-03-31", "val": 100.0, "fp": "Q1", "form": "10-Q", "is_annual": False, "is_ytd": False},
-    ]}}}
-    rec = {"period": "2024Q1", "bs": {"total_assets": 100.0}}
-    # 値が両方の期末に合うとき、ラベルがあれば四半期のキーの期末だけが残る
-    got = quarterly_bs.resolve_period_end(rec, store, labels)
-    assert got != "2023-03-31"
 
 
 def test_annual_fy_tag_ends_keeps_the_filers_own_fy_year():

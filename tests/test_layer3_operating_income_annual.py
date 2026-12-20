@@ -53,3 +53,14 @@ def test_gp_input_guard_falls_through_to_pretax():
     _backfill_operating_income_annual(f, us)
     (e,) = f["operating_income"]["entries"]
     assert e["backfill_source"] == "reconstructed_pretax" and e["backfill_detail"]["cross_check"] == "rejected_by_integrity_guard"
+
+
+def test_pretax_method_first_val_is_not_the_revenue_first_val():
+    # 段7c: pretax 法の first_val は売上の first_val ではなく、逆算した営業利益そのもの（売上の改訂前の値を借りない）
+    us = _fy({"IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest": {"2025-12-31": 40.0},
+              "NonoperatingIncomeExpense": {"2025-12-31": -5.0}})
+    f = _fields(operating_income=[], revenue=[_e("2025-12-31", 100.0, first_val=90.0)], net_income=[_e("2025-12-31", 20.0)])
+    _backfill_operating_income_annual(f, us)
+    (e,) = f["operating_income"]["entries"]
+    assert e["val"] == 45.0 and e["first_val"] == 45.0
+

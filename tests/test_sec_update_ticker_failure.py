@@ -1,7 +1,7 @@
 """
 update.pyの1銘柄の失敗の扱い・巻き戻し・通知（[[SEC-UPDATE-EXIT1-BLOCKS-ALL-1]]、2026-10-15）
 
-- parse_and_saveのRuntimeError・Noneの戻り値、normalizeの例外は、その銘柄だけFAILEDにして次の銘柄へ進む
+- ファイルの書き手（layer3_files.write_ticker）のRuntimeError・空の戻り値、normalizeの例外は、その銘柄だけFAILEDにして次の銘柄へ進む
 - 失敗が対象の10%以下は終了コード0、10%超は1。銘柄のループの外の例外は1
 - _freshness.json・Step Summary・失敗の一覧は例外の場合も書かれる
 - rollback_failed.pyは失敗した銘柄の出力だけをHEADに戻す（一時のgitリポジトリで確認）
@@ -46,17 +46,13 @@ def pipeline(tmp_path, monkeypatch):
     def execute(fetcher, p):
         return fr.entry(fr.OK_NO_NEW, "c", p["latest_filed"], p["latest_submission"], []), {"facts": {}}
 
-    class _FakeParser:
-        def __init__(self, data_dir=None):
-            pass
-
-        def parse_and_save(self, ticker):
-            b = behavior.get(ticker, {}).get("parse")
-            if b == "raise":
-                raise RuntimeError(f"{ticker} 2023: fixed_registry.json登録済みだが今回の抽出結果に該当年度が存在しない")
-            if b == "none":
-                return None
-            return {"annual": {2025: {}}}
+    def write_files(ticker, data_dir=None):
+        b = behavior.get(ticker, {}).get("parse")
+        if b == "raise":
+            raise RuntimeError(f"{ticker} 2023: ファイルを作れない")
+        if b == "none":
+            return {"annual": 0, "quarterly": 0}
+        return {"annual": 1, "quarterly": 4}
 
     def normalize(ticker, raw_table):
         if behavior.get(ticker, {}).get("normalize") == "raise":
@@ -69,7 +65,7 @@ def pipeline(tmp_path, monkeypatch):
         return {"status": "OK", "latest_rev_yoy": None, "issues": [], "warnings": []}
 
     monkeypatch.setattr(upd, "SECFetcher", _FakeFetcher)
-    monkeypatch.setattr(upd, "SECParser", _FakeParser)
+    monkeypatch.setattr(upd, "write_files", write_files)
     monkeypatch.setattr(upd, "plan_company_facts", plan)
     monkeypatch.setattr(upd, "execute_company_facts", execute)
     monkeypatch.setattr(upd, "load_company_facts", lambda t, data_dir=None: {"facts": {}})

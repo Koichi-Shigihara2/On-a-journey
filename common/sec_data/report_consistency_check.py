@@ -37,28 +37,8 @@ report_consistency_check.py
                               Phase 2b-2、common.screening.dcf_validity_checker::check_c_data_jump()を
                               統合。NG-11との役割分担・NGではなくWARNとした理由は下記CHECK-21
                               実装箇所のコメント参照）
-  WARN 22. fyキー競合          本人データ(reportDate==end_date)同士で同一fyタグに複数の異なる
-                              真の期間が対応する矛盾（FY52WEEK-BUCKET-MISPLACE-1根本修正で新設。
-                              CRM/FCX/CAKE/HON/COHR/AVAV/FICO/NVDAで実在確認済み。parser.pyの
-                              tie-breakで自動解決済みのため非ブロッキング）
-  WARN 23. fyタグ裏取り不一致  本人データ(is_own_data=True)自身の年度バケツキー
-                              （determine_fiscal_year()の計算結果）と採用エントリの
-                              生XBRL fyタグが食い違う（ARCH-DATA-1ステージ3で新設。
-                              CHECK-22とは独立した別軸で「fyタグは単一だが値の年度バケツ配置
-                              自体がfyタグと異なる」CDNS型を検知する。比較年度再掲エントリ
-                              〈is_own_data=False〉はfyタグがfiling側の属性でしかなく
-                              正常仕様のため対象外。自動修正なし）
-  WARN 24. 決算期変更境界バケツ競合 決算期変更の境界年で、生fyタグ・end_dateの両方が
-                              異なる2エントリ（本人データ側と非本人データ側）が同一年度
-                              バケツ（computed_year）で競合する（FYE-CHANGE-BOUNDARY-
-                              COLLISION-BLIND-1で新設。CHECK-22〈同一fyタグ前提〉・
-                              CHECK-23〈勝者自身のfyタグとバケツの不一致、敗者側は対象外〉
-                              のいずれとも異なる軸。RCAT（決算期を2回変更）で実在確認済み、
-                              ELF/MSCI/NOWはクラスタリング候補ではあるが実際の競合なしと
-                              確認済み。現状は_own_override_is_safe()の汎用accnベース判定
-                              の副次効果で正しい値が採用されているため実害はなく、将来の
-                              実装変更等で崩れうる潜在リスクの予防的可視化が目的。
-                              自動修正なし）
+  （CHECK-22 fyキー競合・CHECK-23 fyタグ裏取り不一致・CHECK-24 決算期変更境界バケツ競合は 2026-12-20 に廃止〈PARSER-LAYER3 段7c〉。
+    parser の「年度バケツ」の衝突の記録で、Layer3 は期末日で引くので同じ現象が無い。年度ラベルの規則は fiscal_label.py の1か所）
   WARN 25. BS項目None         最新annual_YYYY.jsonのtotal_assets/total_liabilities/
                               stockholders_equity/current_assets/current_liabilities/
                               cash_and_equivalentsのいずれかがNone
@@ -111,40 +91,22 @@ report_consistency_check.py
                               CarryingAmount系の許可リストのみ）を加算した拡張形
                               でも成立しない（[[CHECK29-ACCOUNTING-IDENTITY-
                               DETECTION-LAYER-1]]新設。①本体一致・②拡張形一致の
-                              OR条件フォールバックはparser.py側で判定済みで、
-                              いずれでも解消しないケースのみ発火する。実装前
+                              OR条件フォールバックは common/sec_data/bs_identity.py
+                              〈段7c で parser から移した。company_facts の本人の
+                              10-K の値で見る〉で判定し、いずれでも解消しない
+                              ケースのみ発火する。実装前
                               シミュレーションで、無条件加算はKO/WMT/VZ等の
                               既存正常ケースで二重計上を起こすと判明したため、
                               「本体不一致の場合のみ拡張形を試す」設計とした。
                               105銘柄実測で156件中133件が拡張形で解消、残る
                               23件が本WARN対象（[[CHECK29-UNRESOLVED-23-MIXED-
                               CAUSES-1]]参照）。自動修正なし、検知のみ）
-  NG   31. fixed_registry不整合 fixed_registry.json登録済みのticker×年度で、
-                              annual_{year}.jsonの現在のsnapshot_hashが
-                              registry記録時のsnapshot_hashと不一致
-                              （[[SEC-DATA-REDESIGN-OPERATIONAL-POLICY-1]]
-                              新設。フィックス機構の二次防御〈CI検知〉。
-                              一次防御〈parser.py::_apply_fixed_registry_
-                              freeze()〉が正しく機能していればこのNGは
-                              発生しないはずであり、不一致は「意図しない
-                              書き換え」または「registry更新を伴わない
-                              手動再フィックス漏れ」を意味するためNG化する
-                              （WARN化すると「許容してよいWARN」として
-                              放置されるリスクがあり、フィックスの
-                              「以後変更されない」という保証自体が
-                              骨抜きになるため）。report.txtの有無に
-                              関わらず常に実行する（common/sec_data/側の
-                              検証でありTANUKI VALUATION出力に依存しない）。
-                              自動修正なし、検知のみ）
-                              2026-09-24に比較対象をファイル全体の
-                              snapshot_hashから、fields_snapshotの各
-                              フィールドの値・provenanceのみの
-                              fields_snapshot_hashへ変更（[[CHECK31-WHOLE-
-                              FILE-HASH-VS-DIFF-FREEZE-1]]。凍結機構が差分
-                              適用方式で通す新規フィールドの追加だけで
-                              凍結年度が全てNG化し、SEC_Data_Updateを停止
-                              させていたため）。fields_snapshot/
-                              fields_snapshot_hash未記録のエントリはNG
+  NG   31. ファイル再現不一致  annual_*.json・quarterly_*.json の値が、Layer3（build_ticker_store）から
+                              layer3_files.build_ticker で作り直した値と違う（段7c、2026-12-20。
+                              凍結〈fixed_registry.json〉の整合の検査を、「ファイルは Layer3 から同じ値で
+                              作り直せる」検査に替えた。手で書き換えた・書き手を通さず Layer3 の規則だけ
+                              変えて作り直していない、を見つける。作り直しに含まれない古いファイル
+                              〈保持期間より古い四半期〉は対象外。自動修正なし、検知のみ）
 
 WARN台帳（QUALITY-GATES-EPIC-1 Phase 1・2026-07-12新設）:
   config/warn_acknowledged.json に (CHECK番号, ticker) の組み合わせを事前登録すると
@@ -162,7 +124,7 @@ import json
 import glob
 import sys
 from datetime import date, datetime, timedelta, timezone
-from typing import Optional
+from typing import Any, Optional
 
 # ─── パス設定 ────────────────────────────────────────────────
 SCRIPT_DIR   = os.path.dirname(os.path.abspath(__file__))
@@ -185,9 +147,8 @@ sys.path.insert(0, REPO_ROOT)
 from common.screening.dcf_validity_checker import check_c_data_jump  # noqa: E402
 from common.sec_data import tickers as _tickers_mod  # noqa: E402
 from common.sec_data.fetcher import load_submissions, load_company_facts  # noqa: E402
-from common.sec_data.parser import _load_fixed_registry  # noqa: E402
 from common.sec_data.reader import get_quarterly_series, SECReader  # noqa: E402
-from common.sec_data.utils import compute_fields_snapshot_hash  # noqa: E402
+from common.sec_data import bs_identity as _bs_identity  # noqa: E402
 from common.yfinance_utils import safe_yf_ticker  # noqa: E402
 
 _SEG_CFG_CACHE: dict = {}
@@ -390,57 +351,52 @@ def _check_config_loaders_resolvable() -> list[str]:
     return ng
 
 
-def _check_fixed_registry_integrity(ticker: str) -> list[str]:
-    """CHECK-31: fixed_registry.json登録済みのticker×年度について、
-    annual_{year}.jsonのfields_snapshot対象フィールド（値・provenance）の
-    ハッシュがregistry記録時のfields_snapshot_hashと一致するかを検証する
-    （[[SEC-DATA-REDESIGN-OPERATIONAL-POLICY-1]]の二次防御・CI検知）。
-    NGメッセージのリストを返す（登録なし・全一致の場合は空リスト）。
+_REPRODUCE_SECTIONS = ("bs", "pl", "cf", "shares", "other")
 
-    [[CHECK31-WHOLE-FILE-HASH-VS-DIFF-FREEZE-1]]: 一次防御（parser.py::
-    _apply_fixed_registry_freeze()）が保護するのはfields_snapshotの
-    フィールドのみで、新規追加フィールドは差分適用方式で通す設計のため、
-    二次防御も同じ範囲だけを比較する（旧方式のファイル全体ハッシュ
-    snapshot_hashは記録として残すが比較には使わない）。
-    """
-    registry = _load_fixed_registry().get(ticker, {})
-    if not registry:
-        return []
 
-    ng: list[str] = []
-    for year_str, entry in sorted(registry.items()):
-        path = os.path.join(SEC_DATA_DIR, ticker, f"annual_{year_str}.json")
-        fields = entry.get("fields_snapshot") or []
-        expected_hash = entry.get("fields_snapshot_hash")
-        if not fields or not expected_hash:
-            # 比較対象が無いエントリを黙ってPASSさせない
-            ng.append(
-                f"  [NG-31 fixed_registry不整合] {year_str}: fields_snapshot/"
-                f"fields_snapshot_hashが未記録（保護範囲を検証できない）"
-            )
-            continue
-        if not os.path.exists(path):
-            ng.append(
-                f"  [NG-31 fixed_registry不整合] {year_str}: fixed登録済みだが"
-                f"annual_{year_str}.jsonが存在しない"
-            )
-            continue
+def _same_value(a: Any, b: Any) -> bool:
+    if a == b:
+        return True
+    if isinstance(a, (int, float)) and isinstance(b, (int, float)) and not isinstance(a, bool):
+        return abs(a - b) <= 1e-9 * max(abs(a), abs(b), 1.0)
+    return False
+
+
+def _check_files_reproducible(ticker: str, built: Optional[dict] = None) -> list[str]:
+    """CHECK-31: annual_*.json・quarterly_*.json の値が、Layer3 から同じ値で作り直せるか
+    （layer3_files.build_ticker。段7c、2026-12-20。凍結〈fixed_registry〉の整合の検査を替えた）。
+    作り直しで作られない古いファイル（保持期間より古い四半期）は対象外。NGメッセージのリスト（なければ空）。
+    built は {'annual': {年: レコード}, 'quarterly': {キー: レコード}}（テストで差し替える）"""
+    from common.sec_data import layer3_files
+    if built is None:
         try:
-            with open(path, encoding="utf-8") as f:
-                current_data = json.load(f)
-        except Exception as e:
-            ng.append(
-                f"  [NG-31 fixed_registry不整合] {year_str}: annual_{year_str}.json"
-                f"読み込みエラー ({e})"
-            )
-            continue
-        current_hash = compute_fields_snapshot_hash(current_data, fields)
-        if current_hash != expected_hash:
-            ng.append(
-                f"  [NG-31 fixed_registry不整合] {year_str}: fields_snapshot_hash不一致 "
-                f"(registry={str(expected_hash)[:19]}..., current={current_hash[:19]}...) "
-                f"→ fixed年度の値が意図せず変更された可能性（自動修正なし）"
-            )
+            built = layer3_files.build_ticker(ticker, data_dir=SEC_DATA_DIR)
+        except Exception as e:  # noqa: BLE001
+            return [f"  [NG-31 ファイル再現不一致] Layer3 から作り直せない ({type(e).__name__}: {e})"]
+    ng: list[str] = []
+    for kind in ("annual", "quarterly"):
+        for key, rec in sorted(built.get(kind, {}).items()):
+            path = os.path.join(SEC_DATA_DIR, ticker, f"{kind}_{key}.json")
+            if not os.path.exists(path):
+                ng.append(f"  [NG-31 ファイル再現不一致] {kind}_{key}.json が無い（Layer3 から作れるのに書かれていない）")
+                continue
+            try:
+                with open(path, encoding="utf-8") as f:
+                    cur = json.load(f)
+            except Exception as e:  # noqa: BLE001
+                ng.append(f"  [NG-31 ファイル再現不一致] {kind}_{key}.json 読み込みエラー ({e})")
+                continue
+            diffs = []
+            for sec in _REPRODUCE_SECTIONS:
+                a, b = cur.get(sec) or {}, rec.get(sec) or {}
+                for f in sorted(set(a) | set(b)):
+                    if not _same_value(a.get(f), b.get(f)):
+                        diffs.append(f"{sec}.{f}")
+            if diffs:
+                ng.append(
+                    f"  [NG-31 ファイル再現不一致] {kind}_{key}.json: {len(diffs)}項目が Layer3 から作り直した値と違う "
+                    f"({', '.join(diffs[:5])}{'...' if len(diffs) > 5 else ''}) → layer3_files.py で作り直す（自動修正なし）"
+                )
     return ng
 
 
@@ -2360,83 +2316,6 @@ def _read_latest(ticker: str) -> dict:
         return json.load(f)
 
 
-def _read_fy_collision_log(ticker: str) -> list:
-    """
-    parser.py が本人データ(reportDate==end_date)同士のfyキー衝突を検知した
-    際に書き出す common/sec_data/data/{ticker}/fy_collision_log.json を読む。
-    CRM/FCX/CAKE/HON/COHR/AVAV/FICO/NVDA等で実在確認済み（filing代行者側の
-    タグ付け起因と推測。原因追及は対象外、tie-break結果の継続監視が目的）。
-    """
-    path = os.path.join(SEC_DATA_DIR, ticker, "fy_collision_log.json")
-    if not os.path.exists(path):
-        return []
-    try:
-        with open(path, encoding="utf-8") as f:
-            return json.load(f).get("collisions", [])
-    except Exception:
-        return []
-
-
-def _read_fy_tag_mismatch_log(ticker: str) -> list:
-    """
-    ARCH-DATA-1ステージ3（fyタグ裏取り）: parser.pyが年度バケツキー
-    （determine_fiscal_year()の計算結果）と採用エントリの生XBRL fyタグの
-    食い違いを検知した際に書き出す
-    common/sec_data/data/{ticker}/fy_tag_mismatch_log.json を読む。
-    CHECK-22（同一fyタグへの複数本人end_date競合）とは独立した別軸のチェックで、
-    「fyタグは単一だが値の年度バケツ配置自体がfyタグと異なる」ケース
-    （CDNS型）を対象とする。
-    """
-    path = os.path.join(SEC_DATA_DIR, ticker, "fy_tag_mismatch_log.json")
-    if not os.path.exists(path):
-        return []
-    try:
-        with open(path, encoding="utf-8") as f:
-            return json.load(f).get("mismatches", [])
-    except Exception:
-        return []
-
-
-def _read_fye_boundary_collision_log(ticker: str) -> list:
-    """
-    FYE-CHANGE-BOUNDARY-COLLISION-BLIND-1: parser.pyが決算期変更の境界年で
-    「本人データ」と生fyタグが異なる別エントリ（end_dateも異なる）が同一年度
-    バケツで競合したケースを検知した際に書き出す
-    common/sec_data/data/{ticker}/fye_boundary_collision_log.json を読む。
-    CHECK-22（同一fyタグへの複数本人end_date競合）・CHECK-23（勝者自身の
-    fyタグとバケツの不一致）のいずれとも異なる軸で、競合する2エントリの
-    生fyタグ・end_dateが両方とも異なるケース（RCAT型）を対象とする。
-    """
-    path = os.path.join(SEC_DATA_DIR, ticker, "fye_boundary_collision_log.json")
-    if not os.path.exists(path):
-        return []
-    try:
-        with open(path, encoding="utf-8") as f:
-            return json.load(f).get("collisions", [])
-    except Exception:
-        return []
-
-
-def _read_bs_identity_violations_log(ticker: str) -> list:
-    """
-    [[CHECK29-ACCOUNTING-IDENTITY-DETECTION-LAYER-1]]: parser.pyが会計恒等式
-    Total_Assets = Total_Liabilities + Stockholders_Equity（+NCI+一時的
-    持分）の検証結果を書き出す
-    common/sec_data/data/{ticker}/bs_identity_violations_log.json を読む。
-    本体一致で解消したケースはparser.py側で記録対象外済みのため、ここには
-    ①拡張形（NCI・一時的持分の許可リスト加算）で解消したケースと
-    ②いずれでも解消しないケースのみが含まれる。
-    """
-    path = os.path.join(SEC_DATA_DIR, ticker, "bs_identity_violations_log.json")
-    if not os.path.exists(path):
-        return []
-    try:
-        with open(path, encoding="utf-8") as f:
-            return json.load(f).get("violations", [])
-    except Exception:
-        return []
-
-
 # FY52WEEK-BS-NULL-SILENT-1 Phase A対象フィールド。全105銘柄実測でNone率が
 # ほぼ0-4%（CASH-TAG-MISSING-1系の既知欠落を除けばほぼ確実にデータ異常の
 # シグナル）のBS項目に限定する。short_term_investments/long_term_debt/
@@ -2623,10 +2502,10 @@ def check_ticker(ticker: str, whitelist: set, include_yfinance: bool = False,
     ng: list[str]   = []
     warn: list[str] = []
 
-    # CHECK-31: fixed_registry.json整合性検知。common/sec_data/側の検証
+    # CHECK-31: ファイルの再現（Layer3 から作り直した値との一致）。common/sec_data/側の検証
     # であり、TANUKI VALUATION出力（report.txt）の有無に依存しないため
     # report.txt存在チェックより前に実行する。
-    ng.extend(_check_fixed_registry_integrity(ticker))
+    ng.extend(_check_files_reproducible(ticker))
 
     # CHECK-35: operating_income再構成・取得不可の検知。CHECK-31と同様、
     # common/sec_data/側の検証でありreport.txtに依存しない。
@@ -3065,57 +2944,6 @@ def check_ticker(ticker: str, whitelist: set, include_yfinance: bool = False,
             f" → 実績と無関係な下駄履き値の可能性(GROWTH-FLOOR-VERDICT-1)"
         )
 
-    # CHECK-22: fyキー競合（FY52WEEK-BUCKET-MISPLACE-1根本修正で新設）
-    # parser.pyが本人データ同士のfyタグ衝突を検知した場合に記録するログを監視する。
-    # tie-breakで自動解決済みのため非ブロッキングWARNとする。CRM/FCX/CAKE/HON/COHR/
-    # AVAV/FICO/NVDAで実在確認済み。新規銘柄で発生した場合は本チェックで検知される。
-    _collisions_c22 = _read_fy_collision_log(ticker)
-    if _collisions_c22:
-        _fields_c22 = sorted({c.get("field", "?") for c in _collisions_c22})
-        warn.append(
-            f"  [WARN-22 fyキー競合] 本人データ同士で{len(_collisions_c22)}件"
-            f" (対象フィールド: {', '.join(_fields_c22[:5])}{'...' if len(_fields_c22) > 5 else ''})"
-            f" → tie-breakで自動解決済み。filing代行者側のタグ付け起因と推測"
-            f"（原因追及は対象外）"
-        )
-
-    # CHECK-23: fyタグ裏取り不一致（ARCH-DATA-1ステージ3で新設）
-    # parser.pyが年度バケツキーと採用エントリの生fyタグの食い違いを検知した場合に
-    # 記録するログを監視する。CHECK-22（同一fyタグへの複数本人end_date競合）とは
-    # 独立した別軸のチェック。fy_tag_mismatch_log.json自体がis_own_data=True
-    # （本人データ自身のfyタグが実際に採用されてしまっているケース）のみを対象に
-    # 絞り込み済み（is_own_data=Falseの比較年度再掲エントリは、fyタグが「その数値が
-    # どの10-Kに載っていたか」というfiling側の属性でしかなく企業の申告ミスとは
-    # 無関係な正常仕様のため、2026-07-17に検知対象から除外した。全105銘柄検証で
-    # 除外前は4,434件・105銘柄というノイズになっていた）。自動修正は行わない。
-    _mismatches_c23 = _read_fy_tag_mismatch_log(ticker)
-    if _mismatches_c23:
-        _fields_c23 = sorted({m.get("field", "?") for m in _mismatches_c23})
-        warn.append(
-            f"  [WARN-23 fyタグ裏取り不一致] {len(_mismatches_c23)}件"
-            f" (対象フィールド: {', '.join(_fields_c23[:5])}{'...' if len(_fields_c23) > 5 else ''})"
-            f" → 本人データ自身のfyタグが年度バケツと食い違う（裏取り検知、自動修正なし）"
-        )
-
-    # CHECK-24: 決算期変更境界の年度バケツ競合（FYE-CHANGE-BOUNDARY-COLLISION-BLIND-1）
-    # parser.pyが「本人データ」と生fyタグ・end_dateの両方が異なる別エントリが
-    # 同一年度バケツ（computed_year）で競合したケースを検知した場合に記録する
-    # ログを監視する。CHECK-22（同一fyタグ前提）・CHECK-23（勝者自身のfyタグと
-    # バケツの不一致、敗者側は対象外）のいずれとも異なる軸で、「fyタグが元々
-    # 異なる2エントリが同一バケツで競合する」ケース（RCAT型、決算期変更の
-    # 境界年）を対象とする。現状は_own_override_is_safe()の汎用accnベース判定
-    # の副次効果で正しい値が採用されているため実害はなく、将来の実装変更等で
-    # 崩れうる潜在リスクの予防的可視化が目的。自動修正は行わない。
-    _collisions_c24 = _read_fye_boundary_collision_log(ticker)
-    if _collisions_c24:
-        _fields_c24 = sorted({c.get("field", "?") for c in _collisions_c24})
-        warn.append(
-            f"  [WARN-24 決算期変更境界バケツ競合] {len(_collisions_c24)}件"
-            f" (対象フィールド: {', '.join(_fields_c24[:5])}{'...' if len(_fields_c24) > 5 else ''})"
-            f" → 決算期変更の境界年で生fyタグ・end_dateが異なる2エントリが同一"
-            f"年度バケツで競合（現状は本人データ側が正しく採用済み、自動修正なし）"
-        )
-
     # CHECK-25: BS項目None検知（FY52WEEK-BS-NULL-SILENT-1 Phase A）
     # total_assets/total_liabilities/stockholders_equity/current_assets/
     # current_liabilities/cash_and_equivalentsは全105銘柄実測でNone率が
@@ -3259,14 +3087,12 @@ def check_ticker(ticker: str, whitelist: set, include_yfinance: bool = False,
 
     # CHECK-29: 会計恒等式Total_Assets=Total_Liabilities+Stockholders_
     # Equity（+NCI+一時的持分）検知（[[CHECK29-ACCOUNTING-IDENTITY-
-    # DETECTION-LAYER-1]]）。parser.pyが①本体一致・②NCI/一時的持分を加算
-    # した拡張形一致（許可リスト方式、OR条件フォールバック）のいずれでも
-    # 解消しなかったケースを検知した際に書き出すログを監視する。①で解消
-    # したケース・②拡張形で解消したケースはparser.py側で記録対象外済み
-    # （ノイズ削減）のため、ここで発火するのはいずれでも未解消のケースのみ。
-    # 自動修正は行わない。
-    _violations_c29 = _read_bs_identity_violations_log(ticker)
-    _unresolved_c29 = [v for v in _violations_c29 if not v.get("resolved_by_extension")]
+    # DETECTION-LAYER-1]]）。①本体一致・②NCI/一時的持分を加算した拡張形一致
+    # （許可リスト方式、OR条件フォールバック）のいずれでも解消しないケースだけを
+    # 数える（common/sec_data/bs_identity.py。段7c で parser から移し、ログファイルは
+    # 作らず company_facts の本人の10-Kの値から毎回計算する）。①で解消したケース・
+    # ②拡張形で解消したケースは数えない（ノイズ削減）。自動修正は行わない。
+    _unresolved_c29 = _bs_identity.unresolved(ticker, SEC_DATA_DIR)
     if _unresolved_c29:
         _periods_c29 = sorted({str(v.get("period", "?")) for v in _unresolved_c29})
         warn.append(

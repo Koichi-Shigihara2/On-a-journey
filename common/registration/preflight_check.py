@@ -42,7 +42,7 @@ if _REPO_ROOT not in sys.path:
     sys.path.insert(0, _REPO_ROOT)
 
 from common.sec_data import tickers as _tickers_mod  # noqa: E402
-from common.sec_data.parser import SECParser  # noqa: E402
+from common.sec_data.fiscal_label import REVENUE_TAGS  # noqa: E402
 
 from common.external_api import sec_get  # noqa: E402  User-Agent・毎秒10件の制限・再試行（[[EXTERNAL-API-CLIENT-UNIFY-1]]）
 _SUBMISSIONS_URL   = "https://data.sec.gov/submissions/CIK{cik}.json"
@@ -61,11 +61,11 @@ _ANNUAL_OR_QUARTERLY_FORMS = _QUARTERLY_FORMS | {
     "20-F", "20-F/A", "40-F", "40-F/A", "6-K",
 }
 
-# ③: parser.py::SECParser.XBRL_MAPPING["revenue"]（cost_of_revenue等と
+# ③: fiscal_label.REVENUE_TAGS（売上の候補タグの1か所。段7c で parser の XBRL_MAPPING から移した。cost_of_revenue等と
 # 同じ候補タグリスト）をそのまま流用し、独自の重複リストを作らない
 # （依頼文「既存のcost_of_revenue調査等で使用した候補タグリストがあれば
 # 流用」に対応）。
-REVENUE_TAG_CANDIDATES = tuple(SECParser.XBRL_MAPPING["revenue"])
+REVENUE_TAG_CANDIDATES = tuple(REVENUE_TAGS)
 
 
 @dataclass

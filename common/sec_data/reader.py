@@ -468,9 +468,10 @@ class SECReader:
     def _finance_lease(self, ticker: str, lt_debt: float, st_debt: float) -> dict:
         """純有利子負債に足すファイナンス・リースの負債（common/sec_data/finance_lease.py）。読めなければ0"""
         from common.sec_data.finance_lease import finance_lease_liability
-        from common.sec_data.parser import SECParser
+        from common.sec_data.layer3_builder import load_concept_definitions
         from common.sec_data.quarterly import TICKER_RESTRICTIONS
-        tags = list(SECParser.XBRL_MAPPING["long_term_debt"]) + list(SECParser.XBRL_MAPPING["short_term_debt"])
+        from common.sec_data.tag_definitions import TAG_CANDIDATES
+        tags = list(TAG_CANDIDATES["LONG_TERM_DEBT"]) + list(load_concept_definitions()["fields"]["short_term_debt"]["candidates"])
         _ov = TICKER_RESTRICTIONS.get(ticker.upper(), {}).get("ltdebt_concept")
         if _ov:
             tags.append(_ov)

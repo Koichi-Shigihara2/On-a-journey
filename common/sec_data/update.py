@@ -29,7 +29,7 @@ sys.path.insert(0, repo_root)
 from common.sec_data.config import get_all
 from common.sec_data.fetcher import SECFetcher, load_company_facts
 from common.sec_data import freshness as fr
-from common.sec_data.parser import SECParser
+from common.sec_data.layer3_files import write_ticker as write_files
 from common.sec_data.quarterly import build_raw_table, check_revenue_quality
 from common.sec_data.normalizer import normalize, save_normalized
 from common.sec_data.layer3_builder import build_ticker_store
@@ -171,7 +171,7 @@ DATA_DIR = os.path.join(script_dir, "data")
 
 # 段階の名前（Step Summary・Discord・_freshness.jsonのfailed_stageに出る）
 STAGE_FETCH = "fetch"          # submissions・company_factsの取得
-STAGE_PARSE = "parse"          # parser.parse_and_save()（annual・quarterly）
+STAGE_PARSE = "parse"          # layer3_files.write_ticker()（annual・quarterly。段階名は失敗の記録の互換のため "parse" のまま）
 STAGE_RAW = "raw"              # 四半期Raw Table
 STAGE_NORMALIZE = "normalize"  # 正規化と保存
 STAGE_TTM = "ttm"              # Layer3・TTMの計算と保存
@@ -192,7 +192,7 @@ def exit_code(n_targets: int, n_failed: int, aborted: bool) -> int:
     return 0 if n_failed <= n_targets * FAILED_EXIT_RATIO else 1
 
 
-def process_ticker(ticker: str, fetcher: SECFetcher, parser: SECParser, data_dir: str,
+def process_ticker(ticker: str, fetcher: SECFetcher, data_dir: str,
                    ctx: dict, revenue_rows: list) -> dict:
     """1銘柄を取得からTTMまで処理し、_freshness.jsonの1銘柄分を返す。失敗はTickerFailedを送出する。
     ctxには途中の状態（段階・plan・取得の結果のentry）を入れる（失敗の記録に使う）。"""
@@ -221,11 +221,10 @@ def process_ticker(ticker: str, fetcher: SECFetcher, parser: SECParser, data_dir
 
     # 2. 従来パース＆保存（annual等）
     ctx["stage"] = STAGE_PARSE
-    parsed = parser.parse_and_save(ticker)
-    if not parsed:
-        raise TickerFailed(STAGE_PARSE, "parse_and_save()が空の結果を返した（company_facts.jsonが無い・読めない）")
-    annual_years = list(parsed.get("annual", {}).keys())[:3]
-    print(f"   年次: {annual_years}")
+    written = write_files(ticker, data_dir)
+    if not written or not (written.get("annual") or written.get("quarterly")):
+        raise TickerFailed(STAGE_PARSE, "年次・四半期のファイルを1つも作れなかった（company_facts.jsonが無い・読めない・Layer3 が作れない）")
+    print(f"   年次 {written.get('annual')}・四半期 {written.get('quarterly')} ファイル")
 
     # 3. 四半期Raw Table生成
     ctx["stage"] = STAGE_RAW
@@ -373,12 +372,11 @@ def run(tickers: list, full_run: bool, data_dir: Optional[str] = None) -> int:
 
     try:
         fetcher = SECFetcher(data_dir=data_dir)
-        parser = SECParser(data_dir=data_dir)
         for ticker in tickers:
             print(f"\n--- {ticker} ---")
             ctx = {"stage": STAGE_FETCH}
             try:
-                freshness_entries[ticker] = process_ticker(ticker, fetcher, parser, data_dir, ctx, revenue_rows)
+                freshness_entries[ticker] = process_ticker(ticker, fetcher, data_dir, ctx, revenue_rows)
                 watch_items[ticker] = ctx.get("watch") or []
                 success += 1
             except Exception as e:
