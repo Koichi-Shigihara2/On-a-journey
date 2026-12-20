@@ -274,3 +274,9 @@ ADBE:2013, ADBE:2014, ADBE:2015, ADBE:2016, ADBE:2017, ADBE:2018, ADBE:2019, ADB
 - 古い年は理論株価への効きが小さい（最新年は四半期の値を使う）。今回の試算で動いた10銘柄のうちこの22銘柄に入るのは LOAR（a2）と META（a4）だけで、どちらも (a)。
 
 **決めること（入れるのは決めてから）**: b1・c1 を規則で直す段（BACKLOG に登録して試算）にするか、fact_overrides に個別に入れるか。公開の前に直す必要があるのは b・c のうち価格に効くものだが、今回の試算で b・c の銘柄（AMD・LMT・JNJ・CDNS・INTU・CSGP・KO・HWM・AMZN）の理論株価は動いていない。
+
+## 公開の準備（2026-12-20）
+
+- **印**: (b)(c) の誤ったセル（JNJ の短期債務の丸め12セルを除く46セル）のうち値のある38セルに、既存の known_error の印（`known_error_marks[項目] = "known_error:PARSER-LAYER3-7C2-1"`、`val_guard.KNOWN_ERRORS_ANNUAL`）を付けた。値は変えない。値が無い6セル（AMD 2016・2017 と LMT 2017 と JNJ 2017 の粗利、LMT 2017 の売上原価〈どれも `gp_identity_broken`〉、AMD 2022 の D&A）には付けられない。残り2セルは下の b2。
+- **b2**: CDNS・INTU 2025 の売上原価を `fact_overrides.json` に引用つきで入れた（fill_missing）。CDNS 722,249 千ドル＝Product and maintenance 518,673 ＋ Services 203,576（FY2025 10-K R5、検算は総費用 3,804,717）、INTU 3,692 百万ドル＝Service 3,624 ＋ Product and other 68（FY2025 10-K R3、検算は総費用 13,908。同じ区分の Amortization of acquired technology 156 は別の行で含めない）。値は凍結の値と同じ。原本は SEC の R ページを読んで確かめた。
+- **7c-2**（b1・b3・c1 を規則で直す）は BACKLOG の段7に登録。直ったセルから印を外す。7d の前に行う。

@@ -168,3 +168,26 @@ def test_identity_annual_values_come_from_the_10k_in_company_facts():
                             "bs_provenance": {"total_assets": {"accn": "A1"}}}}
     no_liab = _gaap(Assets=[_row(100.0)], StockholdersEquity=[_row(40.0)])
     assert bi.annual_bs_from_facts(no_liab, labels) == {}                    # 負債合計の無い年は恒等式が自明なので対象外
+
+
+# ─── 7c-2: 公開前に分かった誤りのセルの印（値は変えない）と b2 の fact_overrides ───
+def test_7c2_known_error_ledger_marks_the_cell_without_changing_the_value():
+    from common.sec_data import val_guard as vg
+    ids = [k for k, v in vg.KNOWN_ERRORS_ANNUAL.items() if v == vg.C72_ID]
+    assert len(ids) == 38 and vg.C72_ID == "PARSER-LAYER3-7C2-1"
+    assert vg.annual_known_error("KO", "2013-12-31", "short_term_debt") == vg.C72_ID
+    assert vg.annual_known_error("JNJ", "2017-12-31", "short_term_debt") is None        # 丸めの12セルは対象外
+    st = _store(short_term_debt=[_e("2013-12-31", 1.0e9)], revenue=[_e("2013-12-31", 2.0e9)])
+    r = lf.build_record("KO", st, "2013-12-31", 2013, True)
+    assert r["bs"]["short_term_debt"] == 1.0e9 and r["known_error_marks"] == {"short_term_debt": "known_error:PARSER-LAYER3-7C2-1"}
+
+
+def test_7c2_cost_of_revenue_overrides_are_registered_with_a_citation():
+    here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    d = json.load(open(os.path.join(here, "common", "sec_data", "fact_overrides.json"), encoding="utf-8"))
+    for tk, accn, val in (("CDNS", "0000813672-26-000016", 722249000), ("INTU", "0000896878-25-000035", 3692000000)):
+        o = d[tk]["2025"]
+        f = o["fields"]["cost_of_revenue"]
+        assert f["value"] == val and f["source_accn"] == accn and f["fill_missing"] is True and accn in o["reason"]
+    r = lf.build_record("CDNS", _store(revenue=[_e("2025-12-31", 5.3e9)]), "2025-12-31", 2025, True)
+    assert r["pl"]["cost_of_revenue"] == 722249000 and r["replace_marks"]["cost_of_revenue"] == "fact_override"
