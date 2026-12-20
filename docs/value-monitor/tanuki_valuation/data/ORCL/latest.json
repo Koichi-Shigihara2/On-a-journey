@@ -1,19 +1,19 @@
 {
-  "intrinsic_value_per_share": 2.7187760467442814,
-  "intrinsic_value_beta": -12.17,
-  "upside_percent_beta": -110.1,
-  "intrinsic_value_rf": 124.46,
-  "upside_percent_rf": 3.3,
+  "intrinsic_value_per_share": 0.14779730816501058,
+  "intrinsic_value_beta": -14.75,
+  "upside_percent_beta": -112.2,
+  "intrinsic_value_rf": 121.89,
+  "upside_percent_rf": 1.2,
   "reverse_growth": {
     "status": "ok",
-    "reverse_g": 0.9522513279276154,
+    "reverse_g": 0.963382247228901,
     "reason": null,
     "consensus_growth": 0.45340002,
     "consensus_growth_raw": 0.45340002,
     "consensus_growth_clamped": false,
     "fcf_multiple": {
       "status": "ok",
-      "value": 2.3639670378997835,
+      "value": 2.403716828985125,
       "reason": null
     },
     "years_needed": {
@@ -28,41 +28,41 @@
   "alpha": 0.8,
   "alpha_was_capped": true,
   "future_values": {
-    "1年後": 3.2,
-    "2年後": 3.76,
-    "3年後": 4.42,
-    "4年後": 4.58,
-    "5年後": 4.74
+    "1年後": 0.18,
+    "2年後": 0.21,
+    "3年後": 0.24,
+    "4年後": 0.25,
+    "5年後": 0.26
   },
   "return_metrics": {
     "1年後": {
-      "future_value": 3.2,
-      "value_growth_pct": 17.6,
-      "expected_return_pct": -97.3
+      "future_value": 0.18,
+      "value_growth_pct": 20.0,
+      "expected_return_pct": -99.9
     },
     "2年後": {
-      "future_value": 3.76,
-      "value_growth_pct": 38.2,
-      "expected_return_pct": -96.9
+      "future_value": 0.21,
+      "value_growth_pct": 40.0,
+      "expected_return_pct": -99.8
     },
     "3年後": {
-      "future_value": 4.42,
-      "value_growth_pct": 62.5,
-      "expected_return_pct": -96.3
+      "future_value": 0.24,
+      "value_growth_pct": 60.0,
+      "expected_return_pct": -99.8
     },
     "4年後": {
-      "future_value": 4.58,
-      "value_growth_pct": 68.4,
-      "expected_return_pct": -96.2
+      "future_value": 0.25,
+      "value_growth_pct": 66.7,
+      "expected_return_pct": -99.8
     },
     "5年後": {
-      "future_value": 4.74,
-      "value_growth_pct": 74.3,
-      "expected_return_pct": -96.1
+      "future_value": 0.26,
+      "value_growth_pct": 73.3,
+      "expected_return_pct": -99.8
     }
   },
-  "upside_percent": -97.7,
-  "calculation_date": "2026-12-21T00:10:00+09:00",
+  "upside_percent": -99.9,
+  "calculation_date": "2026-12-21T00:41:19+09:00",
   "formula": "Koichi式 v8.2.0（動的WACC + two_stage DCF + FCFベース自動判定 + 成長オプション）",
   "dcf_type": "two_stage",
   "growth": {
@@ -80,19 +80,19 @@
   "sensitivity": {
     "matrix": [
       [
-        4.65,
-        9.23,
-        14.17
+        2.08,
+        6.66,
+        11.6
       ],
       [
-        -1.09,
-        2.72,
-        6.79
+        -3.66,
+        0.15,
+        4.22
       ],
       [
-        -5.3,
-        -2.06,
-        1.38
+        -7.87,
+        -4.63,
+        -1.2
       ]
     ],
     "wacc_values": [
@@ -123,15 +123,15 @@
   "scenario_valuations": {
     "bear": {
       "growth_rate": 0.123,
-      "intrinsic_value_per_share": -1.6
+      "intrinsic_value_per_share": -4.17
     },
     "base": {
       "growth_rate": 0.176,
-      "intrinsic_value_per_share": 2.72
+      "intrinsic_value_per_share": 0.15
     },
     "bull": {
       "growth_rate": 0.211,
-      "intrinsic_value_per_share": 5.81
+      "intrinsic_value_per_share": 3.24
     }
   },
   "growth_options": {
@@ -221,7 +221,7 @@
       "total_transient_amount": 1688000000,
       "ai_assessment": {
         "assessment": "transient",
-        "reasoning": "すべての項目が一過性の事業再編費用と明記されており、事業運営上の一時的な問題と判断される。"
+        "reasoning": "理由欄にすべて『一過性の事業再編費用』と明記されており、事業運営上の一時的なリストラ費用と判断される。"
       }
     },
     "action": "excluded",
@@ -269,14 +269,14 @@
   "bs_adjustment": {
     "cash": 33884000000.0,
     "short_term_investments": 854000000.0,
-    "long_term_debt": 130043000000.0,
-    "short_term_debt": 7199000000.0,
-    "net_cash": -102504000000.0,
-    "net_cash_per_share": -32.43914384777567,
+    "long_term_debt": 135442000000.0,
+    "short_term_debt": 9924000000.0,
+    "net_cash": -110628000000.0,
+    "net_cash_per_share": -35.01012258635494,
     "fiscal_year": 2026,
     "applied": true,
     "sector_guard": "none",
-    "net_debt_period": "Cash=2027Q2/Debt=FY2026",
+    "net_debt_period": "2027Q2",
     "cash_missing": false,
     "sti_approximated": false,
     "sti_residual_pct": null,
@@ -288,14 +288,14 @@
     "stdebt_estimated_zero": false,
     "stdebt_last_confirmed_zero_year": null,
     "finance_lease": {
-      "value": 7701000000.0,
-      "end": "2026-05-31",
+      "value": 10515000000.0,
+      "end": "2026-11-30",
       "basis": "same_end",
       "tags": [
         "FinanceLeaseLiabilityNoncurrent",
         "FinanceLeaseLiabilityCurrent"
       ],
-      "debt_end": "2026-05-31",
+      "debt_end": "2026-11-30",
       "included_in_debt": null
     }
   },
@@ -419,7 +419,7 @@
     "revenue_ttm": 77807000000,
     "revenue_ttm_end": "2026-11-30",
     "structural_deficit_kind": "capex_profit",
-    "analyst_vs_iv": 8175.8,
+    "analyst_vs_iv": 152135.5,
     "max_eps": 7.5654,
     "per_max_eps_ttm": 15.9,
     "max_eps_reliability": "HIGH",
@@ -432,7 +432,7 @@
     "checks": {
       "pt_shares_consistency": {
         "pass": true,
-        "detail": "(V₀ $111.10B + RPO $0.00B + GO $0.00B) / 3.160B + BS $-32.44/株 = $2.72 (差異0.00%、α=0.800は参考値・P_t未乗算)"
+        "detail": "(V₀ $111.10B + RPO $0.00B + GO $0.00B) / 3.160B + BS $-35.01/株 = $0.15 (差異0.00%、α=0.800は参考値・P_t未乗算)"
       },
       "dcf_components": {
         "pass": true,
@@ -464,7 +464,7 @@
   },
   "sell_reason": null,
   "pre_rounding_score": "TRIM",
-  "pre_rounding_comment": "割高(-98%超)、FCFマイナス（投資フェーズ）、売上成長加速",
+  "pre_rounding_comment": "割高(-100%超)、FCFマイナス（投資フェーズ）、売上成長加速",
   "rounded_by_policy": "A",
   "undetermined_reason": null,
   "undetermined_label": null,
@@ -517,7 +517,21 @@
     "PARSER-LAYER3-SINGLE-SOURCE-1-6",
     "PARSER-LAYER3-SINGLE-SOURCE-1-7"
   ],
-  "iv_move": null,
+  "iv_move": {
+    "date": "2026-12-21T00:41:19+09:00",
+    "before": 2.7187760467442814,
+    "after": 0.14779730816501058,
+    "ratio": -0.9456382925169592,
+    "parts": [
+      {
+        "key": "net_debt",
+        "label": "ネット負債",
+        "value": -2.5709787385792704,
+        "detail": "102.50B→110.63B"
+      }
+    ],
+    "other": -4.440892098500626e-16
+  },
   "fcf_history": [
     {
       "year": 2022,
@@ -546,14 +560,14 @@
     }
   ],
   "financial_health": {
-    "total_debt": 137242000000.0,
+    "total_debt": 145366000000.0,
     "cash_and_equivalents": 33884000000.0,
     "short_term_investments": 854000000.0,
-    "long_term_debt": 130043000000.0,
-    "short_term_debt": 7199000000.0,
-    "net_debt": 102504000000.0,
+    "long_term_debt": 135442000000.0,
+    "short_term_debt": 9924000000.0,
+    "net_debt": 110628000000.0,
     "sbc_ttm": 4811000000,
-    "net_debt_period": "Cash=2027Q2/Debt=FY2026",
+    "net_debt_period": "2027Q2",
     "cash_missing": false,
     "sti_approximated": false,
     "sti_residual_pct": null,
@@ -565,14 +579,14 @@
     "stdebt_estimated_zero": false,
     "stdebt_last_confirmed_zero_year": null,
     "finance_lease": {
-      "value": 7701000000.0,
-      "end": "2026-05-31",
+      "value": 10515000000.0,
+      "end": "2026-11-30",
       "basis": "same_end",
       "tags": [
         "FinanceLeaseLiabilityNoncurrent",
         "FinanceLeaseLiabilityCurrent"
       ],
-      "debt_end": "2026-05-31",
+      "debt_end": "2026-11-30",
       "included_in_debt": null
     },
     "dilution_3yr_annual_pct": 3.15,
@@ -654,12 +668,12 @@
     "estimates_fetched_at": "2026-12-14T04:31:44.631515+00:00"
   },
   "upside_context": {
-    "upside_percent_beta": -110.1,
-    "reverse_g": 0.9522513279276154,
+    "upside_percent_beta": -112.2,
+    "reverse_g": 0.963382247228901,
     "tanuki_growth": 0.1759,
     "analyst_revenue_growth": 0.45340002,
-    "gap_tanuki_pt": -77.6,
-    "gap_analyst_pt": -49.9,
+    "gap_tanuki_pt": -78.7,
+    "gap_analyst_pt": -51.0,
     "status": "ok",
     "reason": null,
     "consensus_growth": 0.45340002,
@@ -667,7 +681,7 @@
     "consensus_growth_clamped": false,
     "fcf_multiple": {
       "status": "ok",
-      "value": 2.3639670378997835,
+      "value": 2.403716828985125,
       "reason": null
     },
     "years_needed": {
