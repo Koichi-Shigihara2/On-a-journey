@@ -186,16 +186,7 @@
     "rpo": {
       "category": "excluded",
       "unit": "USD",
-      "candidates": [
-        "RevenueRemainingPerformanceObligation",
-        "RemainingPerformanceObligation",
-        "ContractWithCustomerLiability",
-        "DeferredRevenue",
-        "ContractWithCustomerLiabilityCurrent",
-        "DeferredRevenueCurrent",
-        "ContractWithCustomerLiabilityNoncurrent",
-        "DeferredRevenueNoncurrent"
-      ],
+      "candidates_source": "common/sec_data/tag_definitions.py::TAG_CANDIDATES['RPO']（parser.pyと共通）をlayer3_builder.load_concept_definitions()が候補として補う（[[PARSER-LAYER3-SINGLE-SOURCE-1]] 段7b、2026-12-20。契約負債・繰延収益の代用の候補を廃止し、本物の2タグだけ）",
       "_note": "2026-07-24 category=excludedはttm_calculator.pyのEXCLUDED_FIELDS分類を踏襲（reader.py::get_rpo_series()/get_rpo_context()が別経路で直接消費するためTTM集計対象外）"
     },
     "current_assets": {

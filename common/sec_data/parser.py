@@ -319,22 +319,7 @@ class SECParser:
         ],
 
         # RPO（残存履行義務）- SaaS企業向け
-        "rpo": [
-            "RevenueRemainingPerformanceObligation",
-            "RemainingPerformanceObligation",
-            "ContractWithCustomerLiability",
-            "DeferredRevenue",
-            # FY52WEEK-BS-NULL-SILENT-1 Phase B Stage1（2026-07-19追加）:
-            # 親タグ（流動+非流動合算のContractWithCustomerLiability/
-            # DeferredRevenue）を申告せず、Current変種のみ申告する企業向け。
-            # 10-K原本でBS本体の該当科目と一致することを個別確認済み
-            # （ADSK/ALAB/APP/BBAI/CAKE/CART/CELH/CIX/CPRT/DOCN/ENTG/FLYW/
-            # INTU/JOBY/KULR/MRVL/RXRX/TASK/VRT/ZETA）。非SaaS業態の
-            # 真のゼロ銘柄（ABBV/JNJ/KO/PEP/PM/XOM/SCCO等）は該当タグが
-            # 一切存在しないため引き続きNoneのまま。
-            "ContractWithCustomerLiabilityCurrent",
-            "DeferredRevenueCurrent",
-        ],
+        "rpo": list(TAG_CANDIDATES["RPO"]),
         
         # PL（損益計算書）
         "revenue": list(REVENUE_TAGS),

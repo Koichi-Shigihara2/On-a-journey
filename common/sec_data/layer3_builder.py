@@ -248,7 +248,7 @@ def load_concept_definitions() -> dict:
     # （[[PARSER-LAYER3-SINGLE-SOURCE-1]] 段7b、2026-12-20。現金は parser にだけあった4番目のタグ
     #  CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents が Layer3 に無く SITM・NVT・GEV の現金が欠けていた。
     #  長期債務は同じタグ・同じ順だったところに LongTermNotesAndLoans を足した）
-    for _field, _key in (("long_term_debt", "LONG_TERM_DEBT"), ("cash_and_equivalents", "CASH_AND_EQUIVALENTS")):
+    for _field, _key in (("long_term_debt", "LONG_TERM_DEBT"), ("cash_and_equivalents", "CASH_AND_EQUIVALENTS"), ("rpo", "RPO")):
         _d = defs.get("fields", {}).get(_field)
         if _d is not None:
             _d["candidates"] = list(TAG_CANDIDATES[_key])
