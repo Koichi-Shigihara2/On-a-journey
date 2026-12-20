@@ -8,12 +8,12 @@
     "total_liabilities": 1387847000,
     "cash_and_equivalents": 293751000,
     "short_term_investments": 28247000,
+    "long_term_debt": 0,
     "short_term_debt": 200000000,
     "current_assets": 1949300000,
     "current_liabilities": 1115207000,
     "goodwill": 521019000,
-    "intangible_assets_excl_goodwill": 51271000,
-    "long_term_debt": 0
+    "intangible_assets_excl_goodwill": 51271000
   },
   "pl": {
     "revenue": 3190024000,
@@ -77,6 +77,13 @@
       "is_own_data": true,
       "fy_tag": 2025
     },
+    "long_term_debt": {
+      "accn": "0001193125-26-059002",
+      "filed": "2026-02-19",
+      "is_own_data": false,
+      "override_applied": true,
+      "override_reason": "年次の長期債務が companyfacts に無く、bs_lines では行なしと確かめられない期（Short-term debt の行が近い名前に当たる）。FY2025 10-K（2025-12-31期）の貸借対照表の負債は、Short-term debt 200,000K（流動）のほかに長期の借入金・社債の行は無い（Long-term 側は退職給付・繰延収益・繰延税金・リース・その他だけ、Total liabilities 1,387,847K）。長期債務は0（短期債務 200M は別の項目 short_term_debt）。ROIC-PERIOD-MIX-1。"
+    },
     "short_term_debt": {
       "accn": "0001193125-26-059002",
       "filed": "2026-02-19",
@@ -106,12 +113,6 @@
       "filed": "2026-02-19",
       "is_own_data": true,
       "fy_tag": 2025
-    },
-    "long_term_debt": {
-      "accn": "0001193125-26-059002",
-      "filed": "2026-02-19",
-      "is_own_data": false,
-      "override_applied": true
     }
   },
   "pl_provenance": {
@@ -229,8 +230,5 @@
       "is_own_data": true,
       "fy_tag": 2025
     }
-  },
-  "replace_marks": {
-    "long_term_debt": "fact_override"
   }
 }

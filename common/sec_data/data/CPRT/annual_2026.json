@@ -6,13 +6,13 @@
     "total_assets": 10027810000,
     "stockholders_equity": 9080710000,
     "total_liabilities": 913930000,
+    "long_term_debt": 0,
     "current_assets": 5568194000,
     "current_liabilities": 703741000,
     "insurance_reserves": 26405000,
     "goodwill": 511297000,
     "intangible_assets_excl_goodwill": 50477000,
-    "preferred_stock": 0,
-    "long_term_debt": 0
+    "preferred_stock": 0
   },
   "pl": {
     "revenue": 4666209000,
@@ -61,6 +61,13 @@
       "is_own_data": true,
       "fy_tag": 2026
     },
+    "long_term_debt": {
+      "accn": "0001193125-26-492197",
+      "filed": "2026-12-09",
+      "is_own_data": false,
+      "override_applied": true,
+      "override_reason": "年次の長期債務が companyfacts に無く、bs_lines では行なしと確かめられない（リース負債の行が近い名前に当たる）期。FY2026 10-K（2026-07-31期）の貸借対照表の負債は、買掛金等・繰延収益・未払法人税・リース負債・繰延税金・未払法人税（長期）だけで、借入金・社債の行は無い（Total liabilities 1,449,698K）。長期債務は0。ROIC-PERIOD-MIX-1。"
+    },
     "current_assets": {
       "accn": "0001193125-26-405731",
       "filed": "2026-09-29",
@@ -96,12 +103,6 @@
       "filed": "2026-09-29",
       "is_own_data": true,
       "fy_tag": 2026
-    },
-    "long_term_debt": {
-      "accn": "0001193125-26-492197",
-      "filed": "2026-12-09",
-      "is_own_data": false,
-      "override_applied": true
     }
   },
   "pl_provenance": {
@@ -203,7 +204,6 @@
   },
   "replace_marks": {
     "stockholders_equity": "annual_layer3_definition",
-    "depreciation_and_amortization": "annual_layer3_definition",
-    "long_term_debt": "fact_override"
+    "depreciation_and_amortization": "annual_layer3_definition"
   }
 }
