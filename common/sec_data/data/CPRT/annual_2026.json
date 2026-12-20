@@ -11,7 +11,8 @@
     "insurance_reserves": 26405000,
     "goodwill": 511297000,
     "intangible_assets_excl_goodwill": 50477000,
-    "preferred_stock": 0
+    "preferred_stock": 0,
+    "long_term_debt": 0
   },
   "pl": {
     "revenue": 4666209000,
@@ -95,6 +96,12 @@
       "filed": "2026-09-29",
       "is_own_data": true,
       "fy_tag": 2026
+    },
+    "long_term_debt": {
+      "accn": "0001193125-26-492197",
+      "filed": "2026-12-09",
+      "is_own_data": false,
+      "override_applied": true
     }
   },
   "pl_provenance": {
@@ -196,6 +203,7 @@
   },
   "replace_marks": {
     "stockholders_equity": "annual_layer3_definition",
-    "depreciation_and_amortization": "annual_layer3_definition"
+    "depreciation_and_amortization": "annual_layer3_definition",
+    "long_term_debt": "fact_override"
   }
 }
