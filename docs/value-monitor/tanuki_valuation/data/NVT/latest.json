@@ -62,7 +62,7 @@
     }
   },
   "upside_percent": -50.6,
-  "calculation_date": "2026-12-20T23:24:24+09:00",
+  "calculation_date": "2026-12-20T23:50:37+09:00",
   "formula": "Koichi式 v8.2.0（動的WACC + tapering DCF + FCFベース自動判定 + 成長オプション）",
   "dcf_type": "tapering",
   "growth": {
@@ -238,7 +238,7 @@
       "total_transient_amount": 6800000,
       "ai_assessment": {
         "assessment": "transient",
-        "reasoning": "すべての項目が『一過性の事業再編費用』と明記されており、事業再編に伴う一時的な費用であるため、事業運営上の一時的な問題と判断される。"
+        "reasoning": "すべての項目が「一過性の事業再編費用」と明記されており、事業再編に伴う一時的費用と判断できるため。"
       }
     },
     "action": "flagged",
@@ -492,6 +492,7 @@
     "qx": false,
     "qy": true
   },
+  "method_change": "PARSER-LAYER3-SINGLE-SOURCE-1-7",
   "method_change_applied": [
     "FCF-DEFINITION-SINGLE-SOURCE-1",
     "FCF-DEFINITION-SINGLE-SOURCE-1-2",
@@ -530,7 +531,8 @@
     "LAYER3-DA-PARTIAL-CONCEPT-MRVL-1",
     "PARSER-LAYER3-SINGLE-SOURCE-1-4",
     "PARSER-LAYER3-SINGLE-SOURCE-1-5",
-    "PARSER-LAYER3-SINGLE-SOURCE-1-6"
+    "PARSER-LAYER3-SINGLE-SOURCE-1-6",
+    "PARSER-LAYER3-SINGLE-SOURCE-1-7"
   ],
   "iv_move": null,
   "fcf_history": [
@@ -600,8 +602,8 @@
     ],
     "buyback_ttm": 100200000
   },
-  "computed_runway_basis": "annual_fallback",
-  "computed_runway_basis_reason": "cash_end_mismatch:2023-12-31!=2026-09-30",
+  "computed_runway_basis": "ttm",
+  "computed_runway_ttm_end": "2026-09-30",
   "net_current_assets_ratio": 0.087,
   "dupont": {
     "ni_ttm": 679500000,

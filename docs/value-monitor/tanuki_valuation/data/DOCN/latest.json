@@ -62,7 +62,7 @@
     }
   },
   "upside_percent": -31.7,
-  "calculation_date": "2026-12-20T23:20:48+09:00",
+  "calculation_date": "2026-12-20T23:46:44+09:00",
   "formula": "Koichi式 v8.2.0（動的WACC + two_stage DCF + FCFベース自動判定 + 成長オプション）",
   "dcf_type": "two_stage",
   "growth": {
@@ -239,7 +239,7 @@
       "total_transient_amount": 17726000.0,
       "ai_assessment": {
         "assessment": "transient",
-        "reasoning": "すべてマクロ変動による一時的影響と明記されており、事業運営上の構造的悪化ではなく一過性の信用コスト増加を示す。"
+        "reasoning": "マクロ変動による一時的影響と明記された貸倒引当金の異常変動分であり、事業運営上の一過性要因と判断される。"
       }
     },
     "action": "flagged",
@@ -494,6 +494,7 @@
     "qx": false,
     "qy": false
   },
+  "method_change": "PARSER-LAYER3-SINGLE-SOURCE-1-7",
   "method_change_applied": [
     "FCF-DEFINITION-SINGLE-SOURCE-1",
     "FCF-DEFINITION-SINGLE-SOURCE-1-2",
@@ -532,7 +533,8 @@
     "LAYER3-DA-PARTIAL-CONCEPT-MRVL-1",
     "PARSER-LAYER3-SINGLE-SOURCE-1-4",
     "PARSER-LAYER3-SINGLE-SOURCE-1-5",
-    "PARSER-LAYER3-SINGLE-SOURCE-1-6"
+    "PARSER-LAYER3-SINGLE-SOURCE-1-6",
+    "PARSER-LAYER3-SINGLE-SOURCE-1-7"
   ],
   "iv_move": null,
   "fcf_history": [
