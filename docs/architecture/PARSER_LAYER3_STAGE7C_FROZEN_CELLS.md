@@ -233,4 +233,44 @@
 
 ## RPO（古い年）
 
-ADBE:2013, ADBE:2014, ADBE:2015, ADBE:2016, ADBE:2017, ADBE:2018, ADBE:2019, ADBE:2020, ADBE:2021, ADBE:2022, ADBE:2023, ADBE:2024, ADBE:2025, AMAT:2013, AMAT:2014, AMAT:2015, AMAT:2016, AMAT:2017, AMAT:2018, AMAT:2019, AMAT:2020, AMAT:2021, AMAT:2022, AMAT:2023, AMAT:2024, AMAT:2025, AMD:2012, AMD:2013, AMD:2014, AMD:2015, AMD:2016, AMD:2017, AMD:2018, AMD:2019, AMD:2020, AMD:2021, AMD:2022, AMD:2023, AMD:2024, AMD:2025, AMZN:2012, AMZN:2013, AMZN:2014, AMZN:2015, AMZN:2016, AMZN:2017, AMZN:2018, AMZN:2019, AMZN:2020, AMZN:2021, AMZN:2022, AMZN:2023, AMZN:2024, CDNS:2012, CDNS:2013, CDNS:2014, CDNS:2015, CDNS:2016, CDNS:2017, CDNS:2018, CDNS:2019, CDNS:2020, CDNS:2021, CDNS:2022, CDNS:2023, CDNS:2024, CDNS:2025, CSGP:2012, CSGP:2013, CSGP:2014, CSGP:2015, CSGP:2016, CSGP:2017, CSGP:2018, CSGP:2019, CSGP:2020, CSGP:2021, CSGP:2022, CSGP:2023, CSGP:2024, CSGP:2025, DDOG:2019, DDOG:2020, DDOG:2021, DDOG:2022, DDOG:2023, DDOG:2024, DDOG:2025, FLYW:2020, FLYW:2021, FLYW:2022, FLYW:2023, FLYW:2024, FLYW:2025, FROG:2020, FROG:2021, FROG:2022, FROG:2023, FROG:2024, FROG:2025, FRSH:2021, FRSH:2022, FRSH:2023, FRSH:2024, FRSH:2025, GTLB:2021, GTLB:2022, GTLB:2023, GTLB:2024, GTLB:2025, GTLB:2026, HQY:2018, HQY:2019, HQY:2020, HQY:2021, HQY:2022, HQY:2023, HQY:2024, HQY:2025, HQY:2026, HWM:2023, HWM:2024, HWM:2025, INTU:2013, INTU:2014, INTU:2015, INTU:2016, INTU:2017, INTU:2018, INTU:2019, INTU:2020, INTU:2021, INTU:2022, INTU:2023, INTU:2024, INTU:2025, IOT:2023, IOT:2024, IOT:2025, IOT:2026, LMT:2018, LMT:2019, LMT:2020, LMT:2021, LMT:2022, LMT:2023, LMT:2024, LMT:2025, LOAR:2023, LOAR:2024, LOAR:2025, META:2012, META:2013, META:2014, META:2015, META:2016, META:2017, META:2018, META:2019, META:2020, META:2021, META:2022, META:2023, META:2024, META:2025, NET:2019, NET:2020, NET:2021, NET:2022, NET:2023, NET:2024, NET:2025, TASK:2020, TASK:2021, TASK:2022, TASK:2023, TASK:2024, TASK:2025, ZETA:2020, ZETA:2021, ZETA:2022, ZETA:2023, ZETA:2024, ZETA:2025
+ADBE:2013, ADBE:2014, ADBE:2015, ADBE:2016, ADBE:2017, ADBE:2018, ADBE:2019, ADBE:2020, ADBE:2021, ADBE:2022, ADBE:2023, ADBE:2024, ADBE:2025, AMAT:2013, AMAT:2014, AMAT:2015, AMAT:2016, AMAT:2017, AMAT:2018, AMAT:2019, AMAT:2020, AMAT:2021, AMAT:2022, AMAT:2023, AMAT:2024, AMAT:2025, AMD:2012, AMD:2013, AMD:2014, AMD:2015, AMD:2016, AMD:2017, AMD:2018, AMD:2019, AMD:2020, AMD:2021, AMD:2022, AMD:2023, AMD:2024, AMD:2025, AMZN:2012, AMZN:2013, AMZN:2014, AMZN:2015, AMZN:2016, AMZN:2017, AMZN:2018, AMZN:2019, AMZN:2020, AMZN:2021, AMZN:2022, AMZN:2023, AMZN:2024, CDNS:2012, CDNS:2013, CDNS:2014, CDNS:2015, CDNS:2016, CDNS:2017, CDNS:2018, CDNS:2019, CDNS:2020, CDNS:2021, CDNS:2022, CDNS:2023, CDNS:2024, CDNS:2025, CSGP:2012, CSGP:2013, CSGP:2014, CSGP:2015, CSGP:2016, CSGP:2017, CSGP:2018, CSGP:2019, CSGP:2020, CSGP:2021, CSGP:2022, CSGP:2023, CSGP:2024, CSGP:2025, DDOG:2019, DDOG:2020, DDOG:2021, DDOG:2022, DDOG:2023, DDOG:2024, DDOG:2025, FLYW:2020, FLYW:2021, FLYW:2022, FLYW:2023, FLYW:2024, FLYW:2025, FROG:2020, FROG:2021, FROG:2022, FROG:2023, FROG:2024, FROG:2025, FRSH:2021, FRSH:2022, FRSH:2023, FRSH:2024, FRSH:2025, GTLB:2021, GTLB:2022, GTLB:2023, GTLB:2024, GTLB:2025, GTLB:2026, HQY:2018, HQY:2019, HQY:2020, HQY:2021, HQY:2022, HQY:2023, HQY:2024, HQY:2025, HQY:2026, HWM:2023, HWM:2024, HWM:2025, INTU:2013, INTU:2014, INTU:2015, INTU:2016, INTU:2017, INTU:2018, INTU:2019, INTU:2020, INTU:2021, INTU:2022, INTU:2023, INTU:2024, INTU:2025, IOT:2023, IOT:2024, IOT:2025, IOT:2026, LMT:2018, LMT:2019, LMT:2020, LMT:2021, LMT:2022, LMT:2023, LMT:2024, LMT:2025, LOAR:2023, LOAR:2024, LOAR:2025, META:2012, META:2013, META:2014, META:2015, META:2016, META:2017, META:2018, META:2019, META:2020, META:2021, META:2022, META:2023, META:2024, META:2025, NET:2019, NET:2020, NET:2021, NET:2022, NET:2023, NET:2024, NET:2025, TASK:2020, TASK:2021, TASK:2022, TASK:2023, TASK:2024, TASK:2025, ZETA:2020, ZETA:2021, ZETA:2022, ZETA:2023, ZETA:2024, ZETA:2025
+
+## 分類（2026-12-20、167セル・22銘柄）
+
+「原本」は、各申告（accn）に載った XBRL の値（`company_facts.json`）と、その申告の貸借対照表・キャッシュフロー計算書の行。10-K の本文そのものは取りに行っていない（SEC への通信なし）。確かめ方は、凍結の値・Layer3 の値それぞれがどのタグ・どの申告の値かを引き、設備投資と減価償却は「凍結のタグ ＋ 別のタグ ＝ Layer3 の値」になる組を探した。
+
+| 区分 | セル | 内容 |
+|---|---|---|
+| **(a) Layer3 が原本と一致（凍結が古い定義・古い申告）** | 109 | 下の a1〜a4 |
+| **(b) 凍結が原本と一致し Layer3 が違う** | 24 | b1〜b4 |
+| **(c) どちらも原本の貸借対照表の合計と違う（部分だけ）** | 34 | c1・c2・INTU 2013 STI |
+
+### (a) 109セル
+
+- **a1 設備投資に資本化ソフトを含める（47）**: HQY 8・DDOG 8・FRSH 7・ZETA 7・INTU 7 は「凍結のタグ（`PaymentsToAcquirePropertyPlantAndEquipment`）＋ ソフトの支出（`PaymentsForSoftware`・`PaymentsToDevelopSoftware`・`CapitalizedComputerSoftwareAdditions`）＝ Layer3 の値」を全セルで確認（例 HQY 2025: 2,084,000 ＋ 51,129,000 ＝ 53,213,000）。FLYW 5・CSGP 5 は Layer3 の値が単独のタグでなく合算で、同じ型と推す（FCF-DEFINITION の「設備投資は有形＋資本化ソフト」の定義どおり）。
+- **a2 減価償却に無形資産の償却を含める（35）**: INTU 12・TASK 7・LOAR 3 は「`Depreciation` ＋ `AmortizationOfIntangibleAssets` ＝ Layer3 の値」を確認（例 TASK 2025: 41,526,000 ＋ 19,983,000 ＝ 61,509,000 は C/F の D&A の合計）。AMD 2023〜25 は `OtherDepreciationAndAmortization ＋ AmortizationOfIntangibleAssets`（2023: 642M ＋ 2,800M ＝ 3,442M、凍結の 441M は `Depreciation` だけ）。GTLB 4・CSGP 2・HWM 2020 は同じ型と推す。**理論株価に効くのは LOAR（+0.6%）**で、D&A が 12M→50M になるのが C/F の合計。
+- **a3 後の改訂の値（2）**: ASTS 2020 の総資産・総負債。凍結は10-K/A（0001493152-21-010599）の値（総負債 76.8M）、Layer3 は翌年の10-K（0000950170-22-005212）で再改訂された値（99.6M・19.7M）。最初の申告は 8.7M。
+- **a4 丸め・改訂（25）**: CSGP（千ドル→百万ドルの丸め 0.1〜0.4%）・META 2023 設備投資（27,266M→27,045M、改訂 0.8%）・GTLB 2024（純利益 −424.2M→−425.7M）・FLYW 2023 営業CF（80.6M→76.3M）・IOT 2025 流動資産・LMT 2019 短期債務・AMD の SG&A 2か所・短期債務 1か所、CSGP 2024 の営業利益、FLYW 2024 の営業CFほか。凍結は最初の申告、Layer3 は最新の10-K に載る3年分の再掲（この規則は書き手の値の規則どおり）で、どちらも原本にある値。
+
+### (b) 24セル（凍結が正しい）
+
+- **b1 申告ごとのタグの第1回の値が、別の基準の申告から来る（9）**: AMD 2016・2017 売上（凍結 4,272M・5,329M ＝ 当時の10-Kの `SalesRevenueNet`、Layer3 4,319M・5,253M ＝ 2018年の10-Kで ASC 606 に組み替えた `RevenueFromContract…` の値）、LMT 2016・2017 売上（同型）、JNJ 2017（売上は組み替え後 76,450M、売上原価は 2019年の申告で 25,439M〈当時 25,354M〉、粗利は当時 51,096M）。この組み合わせは粗利の恒等式が合わず、書き手が **売上原価と粗利を欠けにした**（AMD 2・LMT 2・JNJ 2、`gp_identity_broken`）。
+- **b2 売上原価が Layer3 に無い（2）**: CDNS 2025（凍結 722M）・INTU 2025（3,692M）。原本は売上原価の内訳（製品・保守・サービス）の合計で、Layer3 の候補に単独のタグが無く粗利の補完も届かない。
+- **b3 CSGP 2019 の長期債務（1）**: 凍結 0（原本の貸借対照表に借入なし）、Layer3 133.72M。`LongTermDebtNoncurrent` が 0 のとき下位の候補 `OtherLongTermDebtNoncurrent`（その他の長期負債の行）の値を採っている。
+- **b4 JNJ 短期債務（12）**: 凍結は `ShortTermBorrowings`（4,676M など正確な値）、Layer3 は先頭の候補 `DebtCurrent`（注記の十億単位の丸め 4.7B）。差は 1% 未満で値の意味は同じ。
+
+### (c) 34セル（どちらも合計の一部）
+
+- **c1 短期債務・短期投資が「候補の1つだけ」（KO 20・HWM 9・AMZN 3 ＋ INTU 2013 の短期投資 1。計33）**: 原本の貸借対照表は複数の行の合計で、凍結と Layer3 は別の行を1つずつ採っている。KO 2013 は「Commercial paper 16,853M」（凍結）と「1年内返済の長期債務 1,024M」（Layer3）で、貸借対照表の短期債務はその両方の合計。KO の短期投資は「Short-term investments 6,707M」（凍結）と「Marketable securities 3,147M」（Layer3）の2行。HWM 2013 は 655M（1年内返済）と 57M（短期借入）、AMZN 2023 は 8,494M（1年内返済）と 147M（短期借入）。
+- **c2 AMD 2022 の減価償却（1。c の計34）**: 凍結 439M は `Depreciation` だけ（古い定義）、Layer3 は欠け。
+
+### (b)・(c) の直し方
+
+- **b1**: Layer3 の1か所（`layer3_builder` の候補のまとめ）で「`first_val`・`first_filed` はフィールドの全候補タグの中で最も早い申告の値」にする。いまはタグごとの最初の申告で、タグが新しい基準で初めて現れた申告の値になる。古い年の `first_val` 全体に効くので、直すときは試算（全銘柄の first_val の差）が要る。fact_overrides で個別に入れるなら AMD 2016・2017、LMT 2016・2017、JNJ 2017 の売上・売上原価・粗利の15セル前後で、規則で直すほうが筋。
+- **b2**: Layer3 の売上原価に「内訳の合計」の候補（または粗利の補完を CDNS・INTU の年にも効かせる）を入れる。2セルだけなら fact_overrides に原本の引用つきで入れる案もある（CDNS 2025・INTU 2025 の10-Kの損益計算書の売上原価の合計）。
+- **b3**: `OtherLongTermDebt` を長期債務の候補から外す（または上位の候補が 0 のとき下位を採らない）。1セルだけなら fact_overrides で 0 を引用つきで入れる（CSGP FY2019 10-K の貸借対照表）。規則は他銘柄に効くので試算が要る。
+- **b4**: 直さない（差 1% 未満）。
+- **c1**: 規則で直す。短期債務は `DebtCurrent` があればそれ、無ければ（短期借入・コマーシャルペーパー・1年内返済の長期債務）の足し合わせ、短期投資は（短期投資・市場性証券）の足し合わせ。足し合わせは二重計上の恐れがあり（同じ金額を別のタグが重ねて持つ銘柄がある）、全銘柄の試算が要るので 7c では入れていない。fact_overrides で入れると KO・HWM・AMZN の古い年の32セル前後になり、規則のほうがよい。
+- 古い年は理論株価への効きが小さい（最新年は四半期の値を使う）。今回の試算で動いた10銘柄のうちこの22銘柄に入るのは LOAR（a2）と META（a4）だけで、どちらも (a)。
+
+**決めること（入れるのは決めてから）**: b1・c1 を規則で直す段（BACKLOG に登録して試算）にするか、fact_overrides に個別に入れるか。公開の前に直す必要があるのは b・c のうち価格に効くものだが、今回の試算で b・c の銘柄（AMD・LMT・JNJ・CDNS・INTU・CSGP・KO・HWM・AMZN）の理論株価は動いていない。
