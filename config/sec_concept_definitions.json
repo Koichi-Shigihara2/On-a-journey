@@ -103,11 +103,7 @@
     "cash_and_equivalents": {
       "category": "stock",
       "unit": "USD",
-      "candidates": [
-        "CashAndCashEquivalentsAtCarryingValue",
-        "CashCashEquivalentsAndShortTermInvestments",
-        "Cash"
-      ]
+      "candidates_source": "common/sec_data/tag_definitions.py::TAG_CANDIDATES['CASH_AND_EQUIVALENTS']（parser.pyと共通）をlayer3_builder.load_concept_definitions()が候補として補う（[[PARSER-LAYER3-SINGLE-SOURCE-1]] 段7b、2026-12-20にJSON側の候補リストを廃止。parser にだけあった4番目のタグ CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents が Layer3 に無かった）"
     },
     "short_term_debt": {
       "category": "stock",

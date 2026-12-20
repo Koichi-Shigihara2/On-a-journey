@@ -15,3 +15,9 @@ def test_long_term_debt_has_notes_and_loans_before_senior_notes():
     assert c.index("LongTermNotesAndLoans") < c.index("SeniorNotes")   # ORCL の10-Qの貸借対照表の行
     assert c[0] == "LongTermDebtNoncurrent"                              # 二重計上防止の先頭固定
 
+
+def test_cash_candidates_are_one_list_with_restricted_cash_tag():
+    want = list(TAG_CANDIDATES["CASH_AND_EQUIVALENTS"])
+    assert SECParser.XBRL_MAPPING["cash_and_equivalents"] == want
+    got = load_concept_definitions()["fields"]["cash_and_equivalents"]["candidates"]
+    assert got == want and "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents" in got   # SITM・NVT・GEV
