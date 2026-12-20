@@ -62,7 +62,7 @@
     }
   },
   "upside_percent": -6.4,
-  "calculation_date": "2026-12-20T22:06:06+09:00",
+  "calculation_date": "2026-12-20T22:22:29+09:00",
   "formula": "Koichi式 v8.2.0（動的WACC + two_stage DCF + FCFベース自動判定 + 成長オプション）",
   "dcf_type": "two_stage",
   "growth": {
@@ -214,6 +214,18 @@
         {
           "category": "金融関連",
           "item_name": "貸倒引当金繰入（異常変動分）",
+          "amount": 10704000,
+          "reason": "マクロ変動による一時的影響"
+        },
+        {
+          "category": "リストラ・事業再編関連",
+          "item_name": "リストラ費用",
+          "amount": 149252000,
+          "reason": "一過性の事業再編費用"
+        },
+        {
+          "category": "金融関連",
+          "item_name": "貸倒引当金繰入（異常変動分）",
           "amount": 7005000,
           "reason": "マクロ変動による一時的影響"
         },
@@ -248,14 +260,14 @@
           "reason": "一過性の事業再編費用"
         }
       ],
-      "total_transient_amount": 258187000.0,
+      "total_transient_amount": 418143000.0,
       "ai_assessment": {
         "assessment": "transient",
-        "reasoning": "すべての項目がマクロ変動による一時的影響または一過性のリストラ費用と明記されており、構造的な収益悪化を示す内容ではない。"
+        "reasoning": "すべての項目の理由がマクロ変動による一時的影響または一過性の事業再編費用と明記されており、構造的悪化を示す内容はない。"
       }
     },
     "action": "flagged",
-    "note": "TTM 2026-10-31 FCF($3036M)が5年平均($1756M)から73%乖離。一過性費用$258Mはあるが、上方乖離のため一過性費用では除外しない。要確認。"
+    "note": "TTM 2026-10-31 FCF($3036M)が5年平均($1756M)から73%乖離。一過性費用$418Mはあるが、上方乖離のため一過性費用では除外しない。要確認。"
   },
   "fcf_estimation": {
     "period_label": "TTM 2026-10-31",
@@ -424,7 +436,7 @@
     "shares_cover": 190288762.0,
     "shares_cover_date": "2026-12-14",
     "outstanding_gap_pct": -1.0,
-    "per_adjusted_ttm": 32.63,
+    "per_adjusted_ttm": 37.8,
     "peg": 31.58,
     "ps_ttm_sec": 9.4530669906868,
     "ev_ebitda": 27.852,
@@ -446,12 +458,12 @@
     "revenue_ttm": 9773958000,
     "revenue_ttm_end": "2026-10-31",
     "analyst_vs_iv": 33.3,
-    "max_eps": 9.0318,
+    "max_eps": 9.0457,
     "per_max_eps_ttm": 53.2,
     "max_eps_reliability": "HIGH",
     "max_eps_ttm_end": "2026-10-31",
-    "max_eps_shares": 192135000,
-    "max_eps_shares_basis": "current_diluted_fallback"
+    "max_eps_shares": 191840000.0,
+    "max_eps_shares_basis": "ttm_weighted_avg"
   },
   "validation": {
     "model": "basic_checks_only",
@@ -481,7 +493,7 @@
   "risk_free_rate_live_date": "2026-12-18",
   "risk_free_rate_live_source": "tnx",
   "tanuki_score": "HOLD",
-  "funda_score": 100,
+  "funda_score": 75,
   "score_comment": "フェアバリュー近辺、FCF黒字、売上成長加速",
   "timing_score": 25,
   "upside_band": {
@@ -652,7 +664,7 @@
   "next_earnings_date": "2027-02-25",
   "earnings_pending": {
     "status": "none",
-    "earnings_date": "2026-12-09",
+    "earnings_date": "2026-12-08",
     "earnings_source": "yahoo_calendar",
     "layer3_period_end": "2026-10-31",
     "announced_period_end_est": "2027-01-31"

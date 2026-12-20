@@ -62,7 +62,7 @@
     }
   },
   "upside_percent": -97.7,
-  "calculation_date": "2026-12-20T22:06:49+09:00",
+  "calculation_date": "2026-12-20T22:23:12+09:00",
   "formula": "Koichi式 v8.2.0（動的WACC + two_stage DCF + FCFベース自動判定 + 成長オプション）",
   "dcf_type": "two_stage",
   "growth": {
@@ -196,6 +196,12 @@
         {
           "category": "リストラ・事業再編関連",
           "item_name": "リストラ費用",
+          "amount": 552000000,
+          "reason": "一過性の事業再編費用"
+        },
+        {
+          "category": "リストラ・事業再編関連",
+          "item_name": "リストラ費用",
           "amount": 165000000,
           "reason": "一過性の事業再編費用"
         },
@@ -212,14 +218,14 @@
           "reason": "一過性の事業再編費用"
         }
       ],
-      "total_transient_amount": 1136000000,
+      "total_transient_amount": 1688000000,
       "ai_assessment": {
         "assessment": "transient",
-        "reasoning": "すべての項目が理由欄で「一過性の事業再編費用」と明記されており、事業運営上の一時的な問題と判断される。"
+        "reasoning": "すべての項目が「一過性の事業再編費用」と明記されており、事業運営上の一時的なリストラ費用と判断される。構造的な収益力悪化を示す記述はない。"
       }
     },
     "action": "excluded",
-    "note": "TTM 2026-11-30 FCF($-43171.0M)がマイナス。一過性費用合計$1136M(リストラ・事業再編関連(リストラ費用 $165M)、リストラ・事業再編関連(リストラ費用 $818M)、リストラ・事業再編関連(リストラ費用 $153M))による影響と判断し除外。5年平均($-5662M)を採用。"
+    "note": "TTM 2026-11-30 FCF($-43171.0M)がマイナス。一過性費用合計$1688M(リストラ・事業再編関連(リストラ費用 $552M)、リストラ・事業再編関連(リストラ費用 $165M)、リストラ・事業再編関連(リストラ費用 $818M)、リストラ・事業再編関連(リストラ費用 $153M))による影響と判断し除外。5年平均($-5662M)を採用。"
   },
   "fcf_estimation": {
     "period_label": "TTM 2026-11-30",
@@ -391,7 +397,7 @@
     "shares_cover": 3139447000.0,
     "shares_cover_date": "2026-12-10",
     "outstanding_gap_pct": -0.6,
-    "per_adjusted_ttm": 15.63,
+    "per_adjusted_ttm": 15.33,
     "peg": 2.42,
     "ps_ttm_sec": 4.892103251449117,
     "ev_ebitda": 12.526,
@@ -414,12 +420,12 @@
     "revenue_ttm_end": "2026-11-30",
     "structural_deficit_kind": "capex_profit",
     "analyst_vs_iv": 8175.8,
-    "max_eps": 7.1335,
-    "per_max_eps_ttm": 16.9,
+    "max_eps": 7.5654,
+    "per_max_eps_ttm": 15.9,
     "max_eps_reliability": "HIGH",
     "max_eps_ttm_end": "2026-11-30",
-    "max_eps_shares": 3159886108,
-    "max_eps_shares_basis": "current_diluted_fallback"
+    "max_eps_shares": 2979500000.0,
+    "max_eps_shares_basis": "ttm_weighted_avg"
   },
   "validation": {
     "model": "basic_checks_only",
@@ -448,7 +454,7 @@
   "risk_free_rate_live_date": "2026-12-18",
   "risk_free_rate_live_source": "tnx",
   "tanuki_score": "WATCH",
-  "funda_score": 70,
+  "funda_score": 60,
   "score_comment": "DCF信頼性LOW(実績FCF赤字)のためupside依存判定を抑制→WATCH",
   "timing_score": 25,
   "upside_band": {
