@@ -102,8 +102,9 @@ def _entries(store: Dict[str, Any], field: str) -> List[Dict[str, Any]]:
     return out
 
 
-def resolve_period_end(record: Dict[str, Any], store: Dict[str, Any]) -> Optional[str]:
-    """parser の四半期のレコードの期末日（Layer3 の同じ値の期末日の多数決）。決まらなければ None"""
+def resolve_period_end(record: Dict[str, Any], store: Dict[str, Any], labels: Any = None) -> Optional[str]:
+    """parser の四半期のレコードの期末日（Layer3 の同じ値の期末日の多数決）。決まらなければ None。
+    labels（fiscal_label.FiscalLabels）を渡すと、候補を「その四半期のキーの期末日と同じもの」に絞る（四半期のキーの規則は fiscal_label の1か所）"""
     votes: collections.Counter = collections.Counter()
     n_vals = 0
     for (sec, f), lf in PARSER_TO_LAYER3.items():
@@ -120,6 +121,8 @@ def resolve_period_end(record: Dict[str, Any], store: Dict[str, Any]) -> Optiona
     except (TypeError, ValueError):
         ly = None
     votes = collections.Counter({en: n for en, n in votes.items() if ly is None or abs(int(en[:4]) - ly) <= 1})
+    if labels is not None and record.get("period"):
+        votes = collections.Counter({en: n for en, n in votes.items() if labels.quarter_matches(str(record["period"]), en)})
     if not votes or votes.most_common(1)[0][1] < max(MIN_VOTES, int(MIN_VOTE_SHARE * n_vals)):
         return None
     return votes.most_common(1)[0][0]
@@ -144,13 +147,13 @@ def _split_mark(sec: str, f: str, before: float, after: float, end: str, splits:
 
 
 def replace_record(record: Dict[str, Any], store: Dict[str, Any],
-                   splits: Optional[List[Dict[str, Any]]] = None) -> List[Tuple[str, Any, Any]]:
+                   splits: Optional[List[Dict[str, Any]]] = None, labels: Any = None) -> List[Tuple[str, Any, Any]]:
     """record の REPLACED_FIELDS の値を Layer3 の val で置き換える（その場で）。戻り値: [(項目, 前, 後)]。
     非負の項目が正→負になる場合は後を None（欠け）にして replace_marks に残す。EPS・株数は、Layer3 の val が0で parser が0でない値のとき
     0 に置き換えず欠け（None）にして印を付ける。splits（その銘柄の config/split_history.yaml の分割）を渡すと、EPS・株数の分割の印を付ける"""
     if not record.get("bs") and not record.get("pl") and not record.get("cf"):
         return []
-    end = resolve_period_end(record, store)
+    end = resolve_period_end(record, store, labels)
     if not end:
         return []
     changed = []
@@ -211,7 +214,7 @@ def _splits(ticker: str) -> List[Dict[str, Any]]:
     return load_split_history().get(ticker, [])
 
 
-def replace_from_layer3(ticker: str, parsed: Dict[str, Any], store: Optional[Dict[str, Any]] = None) -> int:
+def replace_from_layer3(ticker: str, parsed: Dict[str, Any], store: Optional[Dict[str, Any]] = None, labels: Any = None) -> int:
     """parse_company_facts の戻り（parsed['quarterly']）の bs を Layer3 の val で置き換える。置き換えたセルの数"""
     quarterly = (parsed or {}).get("quarterly") or {}
     if not quarterly:
@@ -223,7 +226,7 @@ def replace_from_layer3(ticker: str, parsed: Dict[str, Any], store: Optional[Dic
     n = 0
     for period, rec in quarterly.items():
         rec.setdefault("period", period)
-        n += len(replace_record(rec, store, splits))
+        n += len(replace_record(rec, store, splits, labels))
     return n
 
 
