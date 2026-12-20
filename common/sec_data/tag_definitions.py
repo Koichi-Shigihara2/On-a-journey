@@ -73,6 +73,43 @@ TAG_CANDIDATES: dict[str, tuple[str, ...]] = {
         "NetIncomeLossAttributableToParent",
         "IncomeLossFromContinuingOperations",
     ),
+    # 長期債務（[[PARSER-LAYER3-SINGLE-SOURCE-1]] 段7b、2026-12-20: parser.py の XBRL_MAPPING と
+    # config/sec_concept_definitions.json の2か所にあった候補をここ1か所にした。2か所は同じタグ・同じ順だった）
+    "LONG_TERM_DEBT": (
+        # LongTermDebtNoncurrent を優先する。
+        # LongTermDebt は current+non-current の合計値のため、LongTermDebtCurrent と
+        # 組み合わせると Total_Debt が二重計上される（BUG-NETDEBT-2）。
+        "LongTermDebtNoncurrent",
+        "LongTermDebt",
+        "LongTermNotesPayable",
+        # 段7b（2026-12-20）: ORCL の10-Qの貸借対照表の行は LongTermNotesAndLoans（Notes payable and other
+        # borrowings, non-current）。これが候補に無く、次の SeniorNotes（社債の発行の注記の値。2026-11-30 の
+        # 9,951M はその期の ProceedsFromIssuanceOfSeniorLongTermDebt と同額）を採っていた。10-K は LongTermNotesPayable
+        "LongTermNotesAndLoans",
+        "SeniorNotes",
+        # FY52WEEK-BS-NULL-SILENT-1 Phase B Stage1（2026-07-19追加）:
+        # AVGO型（VMware買収後にLongTermDebtNoncurrentの申告を停止し
+        # LongTermDebtAndCapitalLeaseObligationsへ移行）と同種のタグ切替
+        # 欠損。10-K原本で連結BS本体の「Long-term debt」行と一致することを
+        # 個別確認済み（AVGO/CDNS/CON/DDOG/HEI/KO/NET/NOW/ONDS/PM/RBRK/
+        # RXRX/VZ/XOM/ZS）。SOFIは既存のticker_restrictions
+        # （ltdebt_concept=DebtLongtermAndShorttermCombinedAmount、
+        # SOFI-DATA-1）で個別対応済みのため、本リストには追加しない
+        # （追加するとSOFIのcurrent/noncurrent二重計上リスクがあるため注意）。
+        "LongTermDebtAndCapitalLeaseObligations",
+        "UnsecuredLongTermDebt",
+        "ConvertibleLongTermNotesPayable",
+        "ConvertibleDebtNoncurrent",
+        "OtherLongTermDebt",
+    ),
+    # RPO（残存履行義務）。**本物の2タグだけ**（[[PARSER-LAYER3-SINGLE-SOURCE-1]] 段7b の決定2、2026-12-20）。
+    # 以前は契約負債・繰延収益（ContractWithCustomerLiability*・DeferredRevenue*）を代用として続けて候補にしていたが、
+    # それは RPO ではない（AMZN は本文の約244B に対し契約負債 25B、LITE は RPO の定義だけで金額が無いのに繰延収益 16.8M、
+    # AMAT は契約資産、V は繰延収益）。RPO の開示が無い期・銘柄は None
+    "RPO": (
+        "RevenueRemainingPerformanceObligation",
+        "RemainingPerformanceObligation",
+    ),
     "CASH_AND_EQUIVALENTS": (
         "CashAndCashEquivalentsAtCarryingValue",
         "CashCashEquivalentsAndShortTermInvestments",  # RCAT等

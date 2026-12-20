@@ -181,13 +181,18 @@ def _apply_fact_overrides(record: Dict[str, Any], ticker: Optional[str], end: st
     done: Set[str] = set()
     for (sec, f) in PARSER_TO_LAYER3:
         ov = (ov_year.get("fields") or {}).get(f)
-        if not ov or (record.get(sec) or {}).get(f) is None:
+        if not ov:
+            continue
+        cur = (record.get(sec) or {}).get(f)
+        # "fill_missing": true の上書きは、companyfacts に事実が無い値（本文だけの開示。AMZN の RPO など）を引用つきで埋める
+        # （parser.py::_apply_fact_overrides と同じ。段7b、2026-12-20）。それ以外は値がある期だけ差し替える
+        if cur is None and not ov.get("fill_missing"):
             continue
         done.add(f)
-        if record[sec][f] == ov["value"]:
+        if cur == ov["value"]:
             continue
-        changed.append((f"{sec}.{f}", record[sec][f], ov["value"]))
-        record[sec][f] = ov["value"]
+        changed.append((f"{sec}.{f}", cur, ov["value"]))
+        record.setdefault(sec, {})[f] = ov["value"]
         record.setdefault("replace_marks", {})[f] = "fact_override"
         record.setdefault(f"{sec}_provenance", {})[f] = {"accn": ov.get("source_accn"), "filed": ov.get("source_filed"),
                                                          "is_own_data": False, "override_applied": True}

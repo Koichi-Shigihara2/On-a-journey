@@ -2425,7 +2425,7 @@ Layer3の保持期間（[[LAYER3-RETENTION-PERIOD-1]]）・日足の履歴（[[M
 #### 残りの段
 - **STEP 0（2026-12-18、`PARSER_LAYER3_REMAINING_STEP0.md`・`_annual_cells.csv`）**: 四半期はparserの独自の選び方が残らない。年次は全部parserのまま（例外は年次キャペックスの`cf_lines`とFCFの式）。Layer3との違い1,372セル・96銘柄（定義の違い454・改訂718・丸め200）。全部を`val`にすると理論株価18銘柄・判定2〈WDC・SNPS〉・保有0、定義の違いだけなら10銘柄・判定0・保有0。改訂の置き換えは基準の混在（WDC +147%）が出る
 - 先に片付ける件（`LAYER3-DA-PARTIAL-CONCEPT-MRVL-1`）は 2026-12-19 に完了（BACKLOG_DONE）。次は段4
-- **段7（STEP 0 済 2026-12-19・7b の STEP 0 済 2026-12-20〈`PARSER_LAYER3_STAGE7B_STEP0.md`、欠けの直しは現金・長期債務のタグ・年次の営業利益の逆算・RPO の4つで理論株価が動く銘柄 16→8〉、`PARSER_LAYER3_STAGE7_STEP0.md`。案: 7a 年度ラベルを fiscal_label.py の1か所へ〈出力0・実装済 2026-12-20 ブランチ parser-layer3-stage7a・公開は12-20のSEC Data Update確認後〉→7b Layer3 の欠けを直す〈理論株価が動く唯一の段〉→7c 書き手を替え凍結を廃止→7d データを消す→7e parser.py を消す）**: parserの廃止（`fixed_registry.json`・`fact_overrides.json`・`dimension_aggregate_registry.json`・期の割り当ての衝突の検知・`insurance_reserves`・`restricted_cash`・`free_cash_flow`・`*_provenance`の移し先）。読み手は変えない
+- **段7（STEP 0 済 2026-12-19・7b の STEP 0 済 2026-12-20〈`PARSER_LAYER3_STAGE7B_STEP0.md`、欠けの直しは現金・長期債務のタグ・年次の営業利益の逆算・RPO の4つで理論株価が動く銘柄 16→8〉、`PARSER_LAYER3_STAGE7_STEP0.md`。案: 7a 年度ラベルを fiscal_label.py の1か所へ〈出力0・実装済 2026-12-20 ブランチ parser-layer3-stage7a・公開は12-20のSEC Data Update確認後〉→7b Layer3 の欠けを直す〈理論株価が動く唯一の段。実装済 2026-12-20 ブランチ parser-layer3-stage7b〈長期債務・現金のタグ・年次の営業利益の逆算〈GP法・pretax法〉・RPO の代用廃止＋AMZN fill_missing〉、試算 101銘柄中9銘柄・判定1〈GEV HOLD→WATCH、ROIC の期のずれが直った〉・保有 SOUN −0.2%、scope PARSER-LAYER3-SINGLE-SOURCE-1-7、公開は7aの公開の後に1回、結果は PARSER_LAYER3_STAGE7B_STEP0.md §9〉→7c 書き手を替え凍結を廃止→7d データを消す→7e parser.py を消す）**: parserの廃止（`fixed_registry.json`・`fact_overrides.json`・`dimension_aggregate_registry.json`・期の割り当ての衝突の検知・`insurance_reserves`・`restricted_cash`・`free_cash_flow`・`*_provenance`の移し先）。読み手は変えない
 - 別件: `WARN-INV-6b`のSECの16件の仕分け（`docs/architecture/INV6B_UNREAD_KEYS_2026-11-28.md`）。LAYER3-QUARTERLY-KNOWN-ERRORS-1は置き換えの前に直す必要なし（REMAINING_STEP0 §5）
 
 #### 決まり
@@ -5415,3 +5415,19 @@ common/sec_data統合フェーズ1）の着手条件「[[CAPEX-SIGN-UNNORMALIZED
 
 #### 規模の見込み
 小
+
+---
+
+### [ROIC-PERIOD-MIX-1] roic.py が年次の長期債務が無いと最新四半期の債務で代用し、投下資本の期が混ざる（GEV は FY2025 に 2026Q3 の 2,795M を使い、ROIC が 21% に出ていた〈正しくは 41%〉）
+**登録（2026-12-20、登録だけ）。** 由来は PARSER-LAYER3 段7b の GEV +22.2% の機序（`PARSER_LAYER3_STAGE7B_STEP0.md` §9.1）。
+
+- 現状: `common/sec_data/roic.py` は投下資本（純資産＋長期債務＋短期債務−現金）を年次で作るとき、年次の `long_term_debt` が無いと `get_lt_debt_fallback_fn`（normalized の最新四半期の債務）で代用する。純資産・現金は年次なので、期が混ざる
+- 案: 代用をやめ、債務の無い期は欠けとして印を付ける（ROIC を作らない・印を出す）
+- 今この代用を通っている銘柄・期の数: 着手のときに出す
+- 順: PARSER-LAYER3 段7の後に、最初に片付ける
+
+#### 投資判断への影響
+段7b の公開前は GEV の理論株価が過小（749 → 915、HOLD→WATCH）。同じ形の銘柄が他にあるかは未確認
+
+#### 規模の見込み
+小〜中

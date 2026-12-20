@@ -22,7 +22,7 @@
     "research_and_development": 198300000,
     "selling_and_marketing": 35200000,
     "selling_general_and_administrative": 1223800000,
-    "operating_income": 6370187.0
+    "operating_income": 17800000.0
   },
   "cf": {
     "operating_cash_flow": -221900000,
@@ -146,16 +146,10 @@
       "fy_tag": 2020
     },
     "operating_income": {
-      "accn": null,
-      "filed": "",
-      "is_own_data": false,
-      "fy_tag": 2018,
-      "derived": true,
-      "source": "reconstructed_pretax",
-      "nonop_items": {},
-      "pretax_raw": 6370187,
-      "cross_check": "rejected_by_integrity_guard",
-      "gp_rejected_reason": "revenue=0かつgross_profit=-2,865,200,000（revenue=0/未取得なのにgross_profitが非ゼロ、定義上gross_profit=revenue-COGSと矛盾）"
+      "accn": "0001104659-20-032055",
+      "filed": "2020-03-12",
+      "is_own_data": true,
+      "source": "layer3_val"
     }
   },
   "cf_provenance": {
@@ -203,9 +197,7 @@
     "stockholders_equity": "annual_layer3_revision",
     "capital_expenditure": "annual_layer3_definition",
     "operating_cash_flow": "annual_layer3_revision",
-    "net_income": "annual_layer3_revision"
-  },
-  "known_error_marks": {
-    "operating_income": "known_error:PARSER-LAYER3-SPAC-YEAR-1"
+    "net_income": "annual_layer3_revision",
+    "operating_income": "annual_layer3_definition"
   }
 }

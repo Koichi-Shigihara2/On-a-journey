@@ -244,6 +244,14 @@ def load_concept_definitions() -> dict:
     cx = defs.get("fields", {}).get("capital_expenditure")
     if cx is not None:
         cx["candidates"] = list(TAG_CANDIDATES["CAPITAL_EXPENDITURE"])
+    # 長期債務・現金の候補もJSONから廃止し、tag_definitions.pyのTAG_CANDIDATES（parser.pyと共通）を補う
+    # （[[PARSER-LAYER3-SINGLE-SOURCE-1]] 段7b、2026-12-20。現金は parser にだけあった4番目のタグ
+    #  CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents が Layer3 に無く SITM・NVT・GEV の現金が欠けていた。
+    #  長期債務は同じタグ・同じ順だったところに LongTermNotesAndLoans を足した）
+    for _field, _key in (("long_term_debt", "LONG_TERM_DEBT"), ("cash_and_equivalents", "CASH_AND_EQUIVALENTS"), ("rpo", "RPO")):
+        _d = defs.get("fields", {}).get(_field)
+        if _d is not None:
+            _d["candidates"] = list(TAG_CANDIDATES[_key])
     return defs
 
 
@@ -1556,7 +1564,8 @@ def _backfill_operating_income(fields_out: dict) -> None:
     同一アルゴリズムだが、以下2点は意図的にスコープを絞った（着手前の
     実消費者調査により判明した設計判断、詳細はBACKLOG_DONE.md参照）:
 
-    - **四半期粒度が対象**（parser.py版は年次のみ）。Layer3の実消費者
+    - **四半期粒度が対象**（parser.py版は年次のみ。年次は段7b〈2026-12-20〉で下の `_backfill_operating_income_annual` に移した。
+      pretax 法・RestructuringCharges 控除もそちら）。Layer3の実消費者
       `src/tail/tail_dcf_bridge.py`・`quarterly_review_generator.py`は
       いずれも`get_latest_quarterly()`/`get_quarterly_series()`で
       四半期粒度のoperating_incomeを参照しており、年次粒度の消費者は
@@ -1665,6 +1674,138 @@ def _backfill_operating_income(fields_out: dict) -> None:
 
     if backfilled:
         oi_field["entries"] = sorted(oi_entries + backfilled, key=lambda x: x["end"])
+
+
+# 年次の営業利益の逆算（[[PARSER-LAYER3-SINGLE-SOURCE-1]] 段7b、2026-12-20。parser.py::_backfill_operating_income の
+# 年次の逆算〈GP法・pretax法〉をここ1か所にした。四半期の GP 法は上の _backfill_operating_income）。
+# 営業利益の行が無い銘柄（LLY は OperatingIncomeLoss がどの年にも無い。SOFI・ETN・COHR は途中から申告をやめた）の
+# 年次の営業利益を、損益計算書の行どうしの引き算で作る。標準タグで取れた期末は上書きしない（欠けの穴埋めだけ）。
+_OI_PRETAX_TAGS = (
+    "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+    "IncomeLossFromContinuingOperationsBeforeIncomeTaxesMinorityInterestAndIncomeLossFromEquityMethodInvestments",
+)
+_OI_NONOP_AGGREGATE_TAGS = ("NonoperatingIncomeExpense",)
+# GP法が控除しない別建ての営業費用（全105銘柄・772件のバックテストで誤差の改善に寄与。OI-RECONSTRUCTION-MISSING-OPEX-LINES-1）
+_OI_RESTRUCTURING_TAGS = ("RestructuringCharges",)
+_OI_NONOP_EXPENSE_TAGS = ("InterestExpense", "InterestExpenseDebt")           # 費用側（正の値＝コスト）
+_OI_NONOP_INTEREST_INCOME_TAGS = ("InvestmentIncomeInterest", "InterestIncomeOther")   # 収益側
+_OI_NONOP_OTHER_INCOME_TAGS = ("OtherNonoperatingIncomeExpense",)
+
+
+def _oi_find_fy_value(us_gaap: dict, tags: tuple, end: str) -> float | None:
+    """10-K・10-K/A の fp=FY で、その期末（end）の最新申告の値（USD）。無ければ None"""
+    for tag in tags:
+        entries = ((us_gaap.get(tag) or {}).get("units") or {}).get("USD") or []
+        m = [e for e in entries if e.get("fp") == "FY" and e.get("form") in ("10-K", "10-K/A")
+             and e.get("end") == end and e.get("val") is not None]
+        if m:
+            m.sort(key=lambda e: e.get("filed", ""))
+            return m[-1]["val"]
+    return None
+
+
+def _oi_pretax_and_nonop(us_gaap: dict, end: str) -> tuple:
+    """(pretax, 営業利益 = pretax − nonop_adjustment の調整額, 見つかった非事業性項目)。pretax が無ければ (None, None, {})"""
+    pretax = _oi_find_fy_value(us_gaap, _OI_PRETAX_TAGS, end)
+    if pretax is None:
+        return None, None, {}
+    agg = _oi_find_fy_value(us_gaap, _OI_NONOP_AGGREGATE_TAGS, end)
+    if agg is not None:
+        return pretax, agg, {"nonop_net": agg}
+    adj, items = 0.0, {}
+    ex = _oi_find_fy_value(us_gaap, _OI_NONOP_EXPENSE_TAGS, end)
+    if ex is not None:
+        adj -= ex
+        items["interest_expense"] = ex
+    ii = _oi_find_fy_value(us_gaap, _OI_NONOP_INTEREST_INCOME_TAGS, end)
+    if ii is not None:
+        adj += ii
+        items["interest_income"] = ii
+    oo = _oi_find_fy_value(us_gaap, _OI_NONOP_OTHER_INCOME_TAGS, end)
+    if oo is not None:
+        adj += oo
+        items["other_nonop_income"] = oo
+    return pretax, adj, items
+
+
+def _backfill_operating_income_annual(fields_out: dict, us_gaap: dict) -> None:
+    """年次の営業利益が無い期末を、①GP法（売上総利益 − R&D − 販管費〈無ければ販売費〉− RestructuringCharges）、
+    ②GP法が作れない期末だけ pretax 法（税引前利益 − 非事業性項目。受取利息が本業の金融では営業利益が純利益を下回るので採らない）で作る。
+    GP法が作れる期末は常にGP法（実測でGP法が yfinance と一致、pretax 法は −11〜−82% 外れた。OPERATING-INCOME-EXTRACTION-GAP-1）。
+    売上総利益・R&D・販管費・売上・純利益は fields_out の年次のエントリ。_backfill_gross_profit の後に呼ぶ。
+    エントリには backfilled・backfill_source（reconstructed_gp / reconstructed_pretax）・backfill_detail を付ける"""
+    oi_field = fields_out.get("operating_income")
+    rev_field = fields_out.get("revenue")
+    if oi_field is None or rev_field is None:
+        return
+
+    def annual(name: str) -> dict:
+        d = (fields_out.get(name) or {}).get("entries") or []
+        return {e["end"]: e for e in d if e.get("is_annual") and e.get("val") is not None}
+
+    oi_ends = {e["end"] for e in oi_field["entries"] if e.get("is_annual")}
+    gp_by, rd_by, sga_by = annual("gross_profit"), annual("research_and_development"), annual("selling_general_and_administrative")
+    sm_by, rev_by, ni_by = annual("selling_and_marketing"), annual("revenue"), annual("net_income")
+    added: list = []
+    for end, rev_e in rev_by.items():
+        if end in oi_ends:
+            continue
+        gp_e, rd_e = gp_by.get(end), rd_by.get(end)
+        gp_val = gp_e["val"] if gp_e else None
+        # GP法の入力の整合性ガード: 売上が 0・無いのに売上総利益が非ゼロ、または |売上総利益| > |売上| は測定値として信頼しない
+        rejected = None
+        rev_val = rev_e["val"]
+        if gp_val is not None:
+            if (rev_val is None or rev_val == 0) and gp_val != 0:
+                rejected = "revenue=0/未取得なのに gross_profit が非ゼロ"
+                gp_val = None
+            elif rev_val and abs(gp_val) > abs(rev_val):
+                rejected = "|gross_profit| > |revenue|"
+                gp_val = None
+        parts = None
+        if gp_val is not None and rd_e is not None:
+            sga_e = sga_by.get(end) or sm_by.get(end)
+            if sga_e is not None:
+                parts = [(1, gp_e), (-1, rd_e), (-1, sga_e)]
+        pretax, adj, items = _oi_pretax_and_nonop(us_gaap, end)
+        val = source = None
+        detail: dict = {}
+        if rejected:
+            detail["gp_rejected_reason"] = rejected
+        if parts is not None:
+            val = gp_val - rd_e["val"] - parts[2][1]["val"]
+            restr = _oi_find_fy_value(us_gaap, _OI_RESTRUCTURING_TAGS, end)
+            if restr is not None:
+                val -= restr
+            source = "reconstructed_gp"
+            detail.update({"gp_estimate": val, "restructuring_charges_deducted": restr})
+            if pretax is not None:
+                gap = abs(val - pretax)
+                cover = sum(abs(v) for v in items.values())
+                detail.update({"pretax_raw": pretax, "nonop_coverage_ratio": round((cover / gap) if gap > 0 else 1.0, 4)})
+        elif pretax is not None and adj is not None:
+            val = pretax - adj
+            source = "reconstructed_pretax"
+            detail.update({"pretax_raw": pretax, "cross_check": "rejected_by_integrity_guard" if rejected else "unavailable_no_gp_estimate"})
+            ni = ni_by.get(end)
+            if ni is not None and val < ni["val"]:
+                continue        # 受取利息が本業収益の金融などで、非事業性項目の分類を誤っている印。採らない
+        if val is None:
+            continue
+        detail["nonop_items"] = items
+        first = derive(parts if parts is not None else [(1, rev_e)])
+        if source == "reconstructed_gp" and detail.get("restructuring_charges_deducted") is not None and first.get("first_val") is not None:
+            first["first_val"] -= detail["restructuring_charges_deducted"]    # 控除した別建て費用は最初の申告の値を持たないので今の値で引く
+        added.append({
+            **{k: rev_e[k] for k in ("end", "start", "fp", "fy", "form", "filed", "period_days", "is_ytd", "is_annual", "accn") if k in rev_e},
+            "val": val,
+            "backfilled": True,
+            "backfill_source": source,
+            "backfill_detail": detail,
+            **first,
+        })
+    if added:
+        oi_field["entries"] = sorted(oi_field["entries"] + added, key=lambda x: x["end"])
 
 
 def build_ticker_store(ticker: str) -> dict | None:
@@ -1836,6 +1977,7 @@ def build_ticker_store(ticker: str) -> dict | None:
     # _backfill_gross_profit()の後に実行する（理由は
     # _backfill_operating_income()のdocstring参照）。
     _backfill_operating_income(fields_out)
+    _backfill_operating_income_annual(fields_out, (company_facts.get("facts") or {}).get("us-gaap") or {})
 
     # CapExの欠けの規則（[[FCF-DEFINITION-SINGLE-SOURCE-1]] 段5b、2026-11-04。規則は cf_lines.py の1か所）:
     # 申告のCF計算書にCapExの行が無い期は0（印）、Layer3に無い期は cf_lines の有形固定資産等の行で埋める

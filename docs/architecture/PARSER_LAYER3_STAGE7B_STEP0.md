@@ -150,6 +150,58 @@ STEP 0（段7）の 7b を、次の順に細かくする（理論株価が動く
 4. **ORCL の −94.6%**: Layer3 の値が原本どおりになる訂正。理論株価が 0.15 になる（もともと 2.72）。保有ではない。7b-1 で公開してよいか。
 5. 公開の単位（7b-1〜7b-4 を 1 回か、7b-1 を先にするか）。
 
+## 7b. 決定（2026-12-20）
+
+1. pretax 法（年次 18 セル）は **Layer3 に移す**（`_backfill_operating_income_annual`。GP法が作れない期だけ、営業利益が純利益を下回る値は採らない規則も同じ）。
+2. GEV の +22.2% は **公開の前に解明する**（§9.1。解明済み）。
+3. LITE は **None**（定義の段落だけで金額が無い）。
+4. ORCL（−94.6%）は **公開する**（Layer3 が原本どおりになる訂正）。
+5. 公開は **1回**。commit は部分ごとに分ける。
+
 ## 8. 再現
 
 スクラッチパッドの `s7b/`: `orcl.py`（Layer3 の項目のエントリ）・`cf.py`（`companyfacts` の検索）・`bsl.py`・`cfl.py`（`bs_lines`・`cf_lines` の概念）・`nol3.py`（Layer3 に無いセル）・`adds.py`（Layer3 だけにあるセル）・`defs.py`（parser と Layer3 の候補の突き合わせ）・`rpo_orig2.py`・`lite2.py`（原本の本文）・`l3v5.py`（Layer3 だけで作る試算。`--keep=`・`--addsec=`・`--addf=`・`--oi-gp-only`）・`patch.py`（試算のための一時の変更。戻した）・`trial.sh`・`bis.sh`・`bis2.sh`。基準 `s7b_before` と各試算（`s7b_a`・`s7b_b`・`s7b_g_*`・`s7b_h_*`・`s7b_oigp`）は `sims4/`。SEC を取ったのは原本の本文の確認だけ（AMZN・APLD・HWM・LITE の最新の 10-K）。
+
+## 9. 実装の結果（2026-12-20、ブランチ parser-layer3-stage7b）
+
+commit: (a) 長期債務の候補に `LongTermNotesAndLoans`（ORCL）・(b) 現金の候補を `TAG_CANDIDATES` から（SITM・NVT・GEV）・(c) 年次の営業利益の逆算を `layer3_builder._backfill_operating_income_annual` の1か所に（GP法・RestructuringCharges 控除・pretax 法）・(d) RPO の代用を廃止（候補は本物の2タグ）＋AMZN を `fill_missing` 型の引用つき上書きで（`annual_layer3._apply_fact_overrides` にもその型を作った）・data（年次16セル・派生）・method_change（scope 42銘柄）。
+
+### 9.1 GEV +22.2% の機序（各段の分解）
+
+`iv_move` の段ごとの内訳（前→後、1株あたり）: 基準 0・**成長 +56.7**・**年数 +110.0**・永久 0・RPO 0・純負債 −0.12・株数 0。成長率 10.5%→12.5%、高成長の年数 5→7、`moat_score` 0.2533→0.5048、alpha 0.7→0.32。
+
+- 原因は **ROIC の投下資本の期のずれが直った**こと。GEV の FY2025 の年次 `long_term_debt` は parser が None で、`roic.py` は最新四半期の長期債務（2026Q3 の 2,795M）で代用していた。Layer3 は FY2025 末の値 265M を持つ（`LongTermDebtAndCapitalLeaseObligations`、2025-12-31）。
+- 原本: 10-Q 2026Q3（accn 0001996810-26-000163）の貸借対照表「Long-term borrowings 2,795（2026-09-30）／265（2025-12-31）」。
+- 投下資本 = 純資産 11,178M + 長期債務 + 短期債務 63M − 現金 8,848M が 5.19B → 2.66B、ROIC 21.1% → 41.3%（NOPAT = 営業利益 1,388M × 0.79）。moat_score と高成長の年数が上がる。
+- 前は FY2025 の純資産・現金に 2026Q3 の債務を足していた（期の混在）。後は FY2025 どうし。純負債の効きは −0.12/株だけ。ROE の10年平均の変化（18.0%→7.6%）は moat_score に効かない。分割 bisect: `bs.long_term_debt` の追加だけで 915.94（全部で 915.82）。
+- 範囲外: `roic.py` の代用（年次の債務が None のとき最新四半期の値）が期を混ぜる（FINDINGS）。
+
+### 9.2 全銘柄の前後（`s7b_before` → `s7b_fin2`、`sim.py chain/compare`）
+
+101銘柄中、理論株価が変わるのは9銘柄、判定が変わるのは1銘柄（GEV HOLD→WATCH）、保有は SOUN −0.2% だけ（SOFI・LLY は 0。TRIM→HOLD は消えた）。
+
+| 銘柄 | 理論株価 | 原因 | 原本 |
+|---|---|---|---|
+| ORCL | 2.72→0.15 | 長期債務 `LongTermNotesAndLoans` 124.9B | 10-Q の貸借対照表の概念と値（§1.1） |
+| GEV | 749.28→915.82（+22.2%） | 年次の長期債務 265M（§9.1） | 10-Q 2026Q3 の貸借対照表 |
+| WMT | −10.6% | `DepreciationAmortizationAndAccretionNet`（四半期28セル） | 単独四半期 4,017M = 累計 11,763M − 7,746M、年次 14,203M |
+| HEI | −5.8% | 年次2025ほか3セルの現金 217.8M | 10-K の貸借対照表 Cash and cash equivalents $217,781K（2025-10-31） |
+| LOAR | +0.6% | 旧 D&A の定義（凍結）と Layer3 の違い | — |
+| META | −0.2% | 短期債務 `LongTermDebtCurrent` 2,747M（24セル） | 10-Q 2026Q3「Long-term debt, current 2,747」 |
+| SOUN | −0.2%（保有） | 小さい BS の追加の合計 | — |
+| PAYS | −0.1% | 新たに RPO の代用が無くなった | — |
+| RCAT | −0.1% | `LongTermDebt` 862K（2026Q3） | 10-Q「Debt obligations - short-term 862」（貸借対照表上は短期。タグが LongTermDebt） |
+
+5%以上は ORCL・GEV・WMT・HEI の4銘柄で、4つとも原本で確かめた。判定の変化は GEV だけ。保有の変化は SOUN −0.2% だけ。
+
+### 9.3 営業利益の逆算の parser との一致（年次、`annual_*.json` の `derived` 77セル）
+
+GP法 59 のうち同じ値 36・最初の申告の値と同じ 11・違い 11（HON・JNJ・KLAC・LLY 2012〜2022 の古い年。入力〈売上・R&D〉の改訂の差で、`annual_layer3_apply.py` が Layer3 の値に置き換えた）、pretax 法 18 のうち同じ 11・違い 6・Layer3 に無い 1（MTZ 2015）。置き換えたセル 16（AMZN の RPO 1 を含む。7銘柄）。
+
+### 9.4 RPO
+
+`TAG_CANDIDATES["RPO"]` の2タグだけ（parser・Layer3）。AMZN の FY2025 は本文の「約 $244 billion」（accn 0001018724-26-000004）を `fact_overrides.json` に `fill_missing: true` で足した（以前の年次の値は契約負債の代用の 25B）。当初の期間が1年を超える契約だけの額で、1年以内は含まない（引用つき）。APLD・HWM・LITE は None。
+
+### 9.5 ゲートと公開
+
+公開は 7a の公開（12-20 の SEC Data Update の確認後）の後。手順: 7a を kaihatsu に入れる → このブランチを入れる → TANUKI → HypeCore → TANUKI（計算方法の変更の印 `PARSER-LAYER3-SINGLE-SOURCE-1-7`）。
