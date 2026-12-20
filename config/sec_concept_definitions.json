@@ -128,17 +128,7 @@
     "long_term_debt": {
       "category": "stock",
       "unit": "USD",
-      "candidates": [
-        "LongTermDebtNoncurrent",
-        "LongTermDebt",
-        "LongTermNotesPayable",
-        "SeniorNotes",
-        "LongTermDebtAndCapitalLeaseObligations",
-        "UnsecuredLongTermDebt",
-        "ConvertibleLongTermNotesPayable",
-        "ConvertibleDebtNoncurrent",
-        "OtherLongTermDebt"
-      ],
+      "candidates_source": "common/sec_data/tag_definitions.py::TAG_CANDIDATES['LONG_TERM_DEBT']（parser.pyと共通）をlayer3_builder.load_concept_definitions()が候補として補う（[[PARSER-LAYER3-SINGLE-SOURCE-1]] 段7b、2026-12-20にJSON側の候補リストを廃止。廃止の時点でparserと同じタグ・同じ順に LongTermNotesAndLoans を足した）",
       "_note": "2026-07-24 SCHEMA-LTDEBT-DOUBLECOUNT-RISK-1対応。Noncurrentを先頭固定（二重計上防止）"
     },
     "deferred_revenue": {

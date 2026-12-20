@@ -244,6 +244,12 @@ def load_concept_definitions() -> dict:
     cx = defs.get("fields", {}).get("capital_expenditure")
     if cx is not None:
         cx["candidates"] = list(TAG_CANDIDATES["CAPITAL_EXPENDITURE"])
+    # 長期債務の候補もJSONから廃止し、tag_definitions.pyのTAG_CANDIDATES（parser.pyと共通）を補う
+    # （[[PARSER-LAYER3-SINGLE-SOURCE-1]] 段7b、2026-12-20。同じタグ・同じ順だったところに LongTermNotesAndLoans を足した）
+    for _field, _key in (("long_term_debt", "LONG_TERM_DEBT"),):
+        _d = defs.get("fields", {}).get(_field)
+        if _d is not None:
+            _d["candidates"] = list(TAG_CANDIDATES[_key])
     return defs
 
 

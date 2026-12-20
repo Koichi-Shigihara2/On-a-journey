@@ -274,29 +274,7 @@ class SECParser:
             "DebtSecuritiesHeldToMaturityAmortizedCostAfterAllowanceForCreditLossCurrent",
             "OtherShortTermInvestments",
         ],
-        "long_term_debt": [
-            # LongTermDebtNoncurrent を優先する。
-            # LongTermDebt は current+non-current の合計値のため、LongTermDebtCurrent と
-            # 組み合わせると Total_Debt が二重計上される（BUG-NETDEBT-2）。
-            "LongTermDebtNoncurrent",
-            "LongTermDebt",
-            "LongTermNotesPayable",
-            "SeniorNotes",
-            # FY52WEEK-BS-NULL-SILENT-1 Phase B Stage1（2026-07-19追加）:
-            # AVGO型（VMware買収後にLongTermDebtNoncurrentの申告を停止し
-            # LongTermDebtAndCapitalLeaseObligationsへ移行）と同種のタグ切替
-            # 欠損。10-K原本で連結BS本体の「Long-term debt」行と一致することを
-            # 個別確認済み（AVGO/CDNS/CON/DDOG/HEI/KO/NET/NOW/ONDS/PM/RBRK/
-            # RXRX/VZ/XOM/ZS）。SOFIは既存のticker_restrictions
-            # （ltdebt_concept=DebtLongtermAndShorttermCombinedAmount、
-            # SOFI-DATA-1）で個別対応済みのため、本リストには追加しない
-            # （追加するとSOFIのcurrent/noncurrent二重計上リスクがあるため注意）。
-            "LongTermDebtAndCapitalLeaseObligations",
-            "UnsecuredLongTermDebt",
-            "ConvertibleLongTermNotesPayable",
-            "ConvertibleDebtNoncurrent",
-            "OtherLongTermDebt",
-        ],
+        "long_term_debt": list(TAG_CANDIDATES["LONG_TERM_DEBT"]),
         "short_term_debt": [
             "ShortTermBorrowings",
             "NotesPayableCurrent",
