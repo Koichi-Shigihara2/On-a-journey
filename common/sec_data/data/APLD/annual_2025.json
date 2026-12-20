@@ -106,7 +106,19 @@
     }
   },
   "pl_provenance": {
+    "revenue": {
+      "accn": "0001144879-26-000048",
+      "filed": "2026-07-29",
+      "is_own_data": true,
+      "source": "layer3_val"
+    },
     "gross_profit": {
+      "accn": "0001144879-26-000048",
+      "filed": "2026-07-29",
+      "is_own_data": true,
+      "source": "layer3_val"
+    },
+    "cost_of_revenue": {
       "accn": "0001144879-26-000048",
       "filed": "2026-07-29",
       "is_own_data": true,
@@ -137,18 +149,6 @@
       "source": "layer3_val"
     },
     "operating_income": {
-      "accn": "0001144879-26-000048",
-      "filed": "2026-07-29",
-      "is_own_data": true,
-      "source": "layer3_val"
-    },
-    "cost_of_revenue": {
-      "accn": "0001144879-26-000048",
-      "filed": "2026-07-29",
-      "is_own_data": true,
-      "source": "layer3_val"
-    },
-    "revenue": {
       "accn": "0001144879-26-000048",
       "filed": "2026-07-29",
       "is_own_data": true,
@@ -218,13 +218,13 @@
     "note": "S&M未取得かつSGA総額$83M（売上比58%）。企業がSGA内訳を非開示の可能性。投資強度が過小になる場合があります"
   },
   "replace_marks": {
-    "operating_income": "annual_layer3_revision",
-    "selling_general_and_administrative": "annual_layer3_revision",
     "cash_and_equivalents": "annual_layer3_revision",
     "current_assets": "annual_layer3_revision+val_suspect:neighbor_outlier",
     "current_liabilities": "annual_layer3_revision",
     "cost_of_revenue": "annual_layer3_revision",
     "gross_profit": "annual_layer3_definition",
-    "revenue": "annual_layer3_definition"
+    "operating_income": "annual_layer3_revision",
+    "revenue": "annual_layer3_definition",
+    "selling_general_and_administrative": "annual_layer3_revision"
   }
 }
