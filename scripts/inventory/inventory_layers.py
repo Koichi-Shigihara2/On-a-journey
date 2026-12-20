@@ -317,6 +317,12 @@ _TANUKI.update(
          "name": "EPSの分母の株式数（期間の利益＝期間の加重平均の株式数〈最大EPSはEPS ANALYZERのTTMの値、無ければ今の株式数〉・"
                  "1株あたりの理論株価・時価総額＝今の完全希薄化後の株式数）",
          "patterns": [r"def\s+_?\w*(?:max_eps_shares|eps_shares_basis)\w*\s*\("]},
+        # [[ROIC-PERIOD-MIX-1]]（2026-12-20）: 投下資本（純資産＋有利子負債−現金）の式と、材料（長期債務の期の決め方）は
+        # common/sec_data/roic.py の1か所（invested_capital・invested_capital_parts・resolve_long_term_debt）。
+        # TANUKI の ROIC・g_fundamental・EPS Analyzer・reader の長期債務の確認は呼ぶだけ。検出式は「定義」と「式の写し」
+        {"id": "invested_capital", "name": "投下資本の作り方（純資産＋有利子負債−現金の式・長期債務を別の期で代用しない決め方）",
+         "patterns": [r"def\s+_?(?:invested_capital|invested_capital_parts|resolve_long_term_debt)\s*\(",
+                      r"(?i)\b\w*equity\s*\+\s*\w+(?:\s*\+\s*\w*debt\w*)*\s*-\s*\w*cash\b"]},
     ],
 )
 # ---- HypeCore（段階1、2026-10-21）

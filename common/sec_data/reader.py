@@ -435,23 +435,6 @@ class SECReader:
             "rpo_series": self.get_rpo_series(ticker),
         }
 
-    def get_lt_debt_from_normalized(self, ticker: str) -> float:
-        """annual JSONでlong_term_debtが欠落した場合の補完値をnormalized quarterlyから取得。
-
-        BUG-NETDEBT-2/3の共通修正ロジック。pipeline.pyの同名メソッドもここに委譲。
-        """
-        norm_path = os.path.join(os.path.dirname(self.data_dir), "normalized",
-                                 f"{ticker}_quarterly_normalized.json")
-        try:
-            with open(norm_path, encoding="utf-8") as f:
-                norm = json.load(f)
-            lt_entries = [e for e in norm.get("fields", {}).get("LTDebt", []) if e.get("val") is not None]
-            if lt_entries:
-                return float(max(lt_entries, key=lambda e: e["end"])["val"])
-        except Exception:
-            pass
-        return 0.0
-
     def _lookup_last_confirmed_zero_year(self, ticker: str, field: str) -> Optional[int]:
         """
         FY52WEEK-BS-FADEOUT-FALLBACK-1: 最新年度でfieldが完全欠損（None）の
@@ -645,13 +628,14 @@ class SECReader:
                 stdebt_estimated_zero = True
                 stdebt_last_confirmed_zero_year = _yr
 
-        # BUG-NETDEBT-3: annual JSONでlong_term_debtが欠落した場合にnormalized quarterlyで補完
-        if lt_debt == 0:
-            _lt_debt_normalized = self.get_lt_debt_from_normalized(ticker)
-            if _lt_debt_normalized != 0:
-                # 正規化四半期データから真の値が見つかった場合、推定ゼロの
-                # 前提が崩れるためフラグを解除する
-                lt_debt = _lt_debt_normalized
+        # BUG-NETDEBT-3（[[ROIC-PERIOD-MIX-1]]、2026-12-20に作り直し）: 年次の長期債務が None のとき、normalized の最新四半期の値で
+        # 代用していた（別の期の混在）。やめた。年次の申告の貸借対照表に借入金の行が無いと bs_lines が確かめた期だけ 0 の
+        # 確認済み（推定ではない）とし、確かめられない期は従来の推定ゼロの扱い（下の最新四半期の全項目の取得で置き換わる）。
+        # 判定は roic.resolve_long_term_debt() の1か所（ROIC・g_fundamental と同じ）
+        if _ltdebt_raw is None:
+            from .roic import resolve_long_term_debt
+            _lt_resolved, _lt_basis = resolve_long_term_debt(ticker, self.data_dir, latest)
+            if _lt_basis == "bs_lines_no_row":
                 ltdebt_estimated_zero = False
                 ltdebt_last_confirmed_zero_year = None
 
