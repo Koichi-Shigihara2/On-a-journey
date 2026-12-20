@@ -56212,6 +56212,57 @@
           }
         }
       ]
+    },
+    {
+      "id": "ROIC-PERIOD-MIX-1",
+      "committed_at": "2026-12-20T13:12:06+09:00",
+      "scope": [
+        {
+          "ticker": "CPRT",
+          "fields": [
+            "bs_adjustment.long_term_debt",
+            "bs_adjustment.net_cash",
+            "financial_health.long_term_debt",
+            "financial_health.net_debt",
+            "financial_health.total_debt"
+          ],
+          "before": {
+            "bs_adjustment.long_term_debt": 22404000.0,
+            "bs_adjustment.net_cash": -22404000.0,
+            "financial_health.long_term_debt": 22404000.0,
+            "financial_health.net_debt": 22404000.0,
+            "financial_health.total_debt": 22404000.0
+          },
+          "after": {
+            "bs_adjustment.long_term_debt": 2726000.0,
+            "bs_adjustment.net_cash": -2726000.0,
+            "financial_health.long_term_debt": 2726000.0,
+            "financial_health.net_debt": 2726000.0,
+            "financial_health.total_debt": 2726000.0
+          }
+        },
+        {
+          "ticker": "TER",
+          "fields": [
+            "bs_adjustment.ltdebt_estimated_zero",
+            "bs_adjustment.ltdebt_last_confirmed_zero_year",
+            "financial_health.ltdebt_estimated_zero",
+            "financial_health.ltdebt_last_confirmed_zero_year"
+          ],
+          "before": {
+            "bs_adjustment.ltdebt_estimated_zero": true,
+            "bs_adjustment.ltdebt_last_confirmed_zero_year": 2022,
+            "financial_health.ltdebt_estimated_zero": true,
+            "financial_health.ltdebt_last_confirmed_zero_year": 2022
+          },
+          "after": {
+            "bs_adjustment.ltdebt_estimated_zero": false,
+            "bs_adjustment.ltdebt_last_confirmed_zero_year": null,
+            "financial_health.ltdebt_estimated_zero": false,
+            "financial_health.ltdebt_last_confirmed_zero_year": null
+          }
+        }
+      ]
     }
   ]
 }
