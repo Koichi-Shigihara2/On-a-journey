@@ -104,7 +104,7 @@ TAG_CANDIDATES: dict[str, tuple[str, ...]] = {
     ),
     # RPO（残存履行義務）。**本物の2タグだけ**（[[PARSER-LAYER3-SINGLE-SOURCE-1]] 段7b の決定2、2026-12-20）。
     # 以前は契約負債・繰延収益（ContractWithCustomerLiability*・DeferredRevenue*）を代用として続けて候補にしていたが、
-    # それは RPO ではない（AMZN は本文の約244B に対し契約負債 6.5B、LITE は RPO の定義だけで金額が無いのに繰延収益 16.8M、
+    # それは RPO ではない（AMZN は本文の約244B に対し契約負債 25B、LITE は RPO の定義だけで金額が無いのに繰延収益 16.8M、
     # AMAT は契約資産、V は繰延収益）。RPO の開示が無い期・銘柄は None
     "RPO": (
         "RevenueRemainingPerformanceObligation",
