@@ -1,7 +1,51 @@
 {
   "ticker": "MU",
-  "last_updated": "2026-12-15T08:49:11.567430",
+  "last_updated": "2026-12-20T12:58:28.253267",
   "quarters": [
+    {
+      "gaap_eps": 41.196335078534034,
+      "adjusted_eps": 41.54007904622945,
+      "gaap_net_income": 47211000000.0,
+      "adjusted_net_income": 47604930586.97895,
+      "diluted_shares_used": 1146000000.0,
+      "adjustments": [
+        {
+          "item_id": "sbc",
+          "item_name": "株式報酬費用",
+          "amount": 461000000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "非現金費用",
+          "extracted_from": "us-gaap:ShareBasedCompensation",
+          "category": "株式報酬関連",
+          "net_amount": 393930586.97894984,
+          "tax_rate_applied": 0.14548679614110663
+        }
+      ],
+      "net_adjustment_total": 393930586.97894984,
+      "filing_date": "2026-12-03",
+      "form": "10-Q",
+      "sector": "Technology",
+      "revenue": 63613000000.0,
+      "diluted_shares": 1146000000.0,
+      "period_end": "2026-12-03",
+      "fiscal_year": 2027,
+      "quarter": 1,
+      "tax_expense": 8038000000.0,
+      "pretax_income": 55249000000.0,
+      "ai_analysis": {
+        "health": "調整小",
+        "comment": "調整項目の株式報酬費用(SBC)は恒常的な運営コストであり一過性ではない。市場がGAAP EPSで判断する場合、非現金費用を反映した保守的な数値となるため、企業の真のキャッシュ生成実力が見えにくくなり過小評価の可能性がある。ただしSBCは株式希薄化を伴う実質コストのため、Adjusted EPS重視は過大評価リスクを孕む。投資家はSBCの規模推移と事業貢献度を注視し、持続的収益力を別途評価すべき。",
+        "sources": [
+          {
+            "item": "sbc",
+            "snippet": "株式報酬費用は非現金費用としてadd_backされているが、技術企業で毎期発生する恒常的なコストであり一過性ではない。",
+            "confidence": 0.2
+          }
+        ]
+      }
+    },
     {
       "gaap_eps": 32.98425196850393,
       "adjusted_eps": 33.222539328804025,
@@ -33,18 +77,7 @@
       "fiscal_year": 2026,
       "quarter": 4,
       "tax_expense": 14761000000.0,
-      "pretax_income": 52462000000.0,
-      "ai_analysis": {
-        "health": "調整中",
-        "comment": "SBCは恒常的なコスト（毎期発生する非現金報酬）であり一過性ではないため、この調整によってAdjusted EPSが上方修正されているが、市場がGAAP EPSで判断する場合でも企業の実力は比較的正確に反映されている。SBCを加算調整することで実力が見えにくくなる可能性は低いが、投資家は株式希薄化の影響を注視すべき。過小評価リスクは限定的だが、Adjusted EPSを過信すると過大評価のリスクが生じる。",
-        "sources": [
-          {
-            "item": "sbc",
-            "snippet": "株式報酬費用は非現金費用としてadd_backされているが、テック企業では毎期継続的に発生する恒常的コストであり、実質的な報酬支出を無視した調整は実態を歪める可能性がある。",
-            "confidence": 0.2
-          }
-        ]
-      }
+      "pretax_income": 52462000000.0
     },
     {
       "gaap_eps": 24.66637554585153,
@@ -423,9 +456,9 @@
     },
     {
       "gaap_eps": 0.7118491921005387,
-      "adjusted_eps": -0.04308797127468582,
+      "adjusted_eps": -0.05026929982046679,
       "gaap_net_income": 793000000.0,
-      "adjusted_net_income": -48000000.0,
+      "adjusted_net_income": -56000000.0,
       "diluted_shares_used": 1114000000.0,
       "adjustments": [
         {
@@ -457,12 +490,12 @@
         {
           "item_id": "tax_one_time_dta",
           "item_name": "DTA認識（繰延税金資産）除外",
-          "amount": -841000000.0,
-          "net_amount": -841000000.0,
-          "note": "tax_expense=-622,000,000, median_normal_tax=219,000,000"
+          "amount": -849000000.0,
+          "net_amount": -849000000.0,
+          "note": "tax_expense=-622,000,000, median_normal_tax=227,000,000"
         }
       ],
-      "net_adjustment_total": -841000000.0,
+      "net_adjustment_total": -849000000.0,
       "filing_date": "2024-02-29",
       "form": "10-Q",
       "sector": "Technology",
@@ -1628,11 +1661,11 @@
   ],
   "execution_metrics": {
     "revenue_growth_acceleration": {
-      "value": 1.932033690565658,
+      "value": 2.775130699349381,
       "reason": "ok",
       "method": "avg4q_yoy_diff",
-      "recent_4q_avg_yoy": 2.4448077723552637,
-      "prior_4q_avg_yoy": 0.5127740817896057
+      "recent_4q_avg_yoy": 3.2188437223124446,
+      "prior_4q_avg_yoy": 0.4437130229630636
     },
     "roic_trend": {
       "years": [
@@ -1660,9 +1693,9 @@
       "reason": "ok"
     },
     "sbc_ratio": {
-      "value": 0.006988880488299618,
+      "value": 0.007246946378884819,
       "reason": "ok",
-      "period_end": "2026-09-03"
+      "period_end": "2026-12-03"
     }
   }
 }

@@ -1,7 +1,31 @@
 {
   "ticker": "HEI",
-  "last_updated": "2026-12-15T08:46:26.314499",
+  "last_updated": "2026-12-20T12:56:34.591340",
   "quarters": [
+    {
+      "gaap_eps": 1.7739682359775018,
+      "adjusted_eps": 1.7739682359775018,
+      "gaap_net_income": 250424000.0,
+      "adjusted_net_income": 250424000.0,
+      "diluted_shares_used": 141166000.0,
+      "adjustments": [],
+      "net_adjustment_total": 0.0,
+      "filing_date": "2026-10-31",
+      "form": "10-K",
+      "sector": "宇宙・航空",
+      "revenue": 1459144000.0,
+      "diluted_shares": 141166000.0,
+      "period_end": "2026-10-31",
+      "fiscal_year": 2026,
+      "quarter": 4,
+      "tax_expense": 234800000.0,
+      "pretax_income": 485224000.0,
+      "ai_analysis": {
+        "health": "Excellent",
+        "comment": "調整項目がゼロです。GAAP EPSがそのまま実質EPSと一致しており、最高水準の信頼性です。",
+        "sources": []
+      }
+    },
     {
       "gaap_eps": 1.6666005988574988,
       "adjusted_eps": 1.6666005988574988,
@@ -19,12 +43,7 @@
       "fiscal_year": 2026,
       "quarter": 3,
       "tax_expense": 66100000.0,
-      "pretax_income": 301539000.0,
-      "ai_analysis": {
-        "health": "Excellent",
-        "comment": "調整項目がゼロです。GAAP EPSがそのまま実質EPSと一致しており、最高水準の信頼性です。",
-        "sources": []
-      }
+      "pretax_income": 301539000.0
     },
     {
       "gaap_eps": 1.6573638245385205,
@@ -751,14 +770,19 @@
   ],
   "execution_metrics": {
     "revenue_growth_acceleration": {
-      "value": 0.07103437733428375,
+      "value": 0.04671825930510948,
       "reason": "ok",
       "method": "avg4q_yoy_diff",
-      "recent_4q_avg_yoy": 0.20539128062827136,
-      "prior_4q_avg_yoy": 0.1343569032939876
+      "recent_4q_avg_yoy": 0.2087373391514376,
+      "prior_4q_avg_yoy": 0.16201907984632813
     },
     "roic_trend": {
       "years": [
+        {
+          "year": 2026,
+          "roic_wacc_ratio": null,
+          "reason": "missing_cash_data"
+        },
         {
           "year": 2025,
           "roic_wacc_ratio": null,
@@ -773,11 +797,6 @@
           "year": 2023,
           "roic_wacc_ratio": null,
           "reason": "missing_cash_data"
-        },
-        {
-          "year": 2022,
-          "roic_wacc_ratio": 1.423721954974163,
-          "reason": "ok"
         }
       ],
       "reason": "insufficient_data"
@@ -785,7 +804,7 @@
     "sbc_ratio": {
       "value": null,
       "reason": "no_sbc_data",
-      "period_end": "2026-07-31"
+      "period_end": "2026-10-31"
     }
   }
 }

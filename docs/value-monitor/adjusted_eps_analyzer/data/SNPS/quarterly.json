@@ -1,7 +1,123 @@
 {
   "ticker": "SNPS",
-  "last_updated": "2026-12-15T08:48:29.872008",
+  "last_updated": "2026-12-20T12:58:01.065546",
   "quarters": [
+    {
+      "gaap_eps": 0.8433237046868087,
+      "adjusted_eps": 3.1112920602701224,
+      "gaap_net_income": 162032000.0,
+      "adjusted_net_income": 597788100.0,
+      "diluted_shares_used": 192135000.0,
+      "adjustments": [
+        {
+          "item_id": "sbc",
+          "item_name": "株式報酬費用",
+          "amount": 232798000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "非現金費用",
+          "extracted_from": "us-gaap:ShareBasedCompensation",
+          "category": "株式報酬関連",
+          "net_amount": 183910420.0,
+          "tax_rate_applied": 0.21
+        },
+        {
+          "item_id": "amortization_intangibles",
+          "item_name": "無形資産償却費",
+          "amount": 155136000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "買収関連無形資産の償却",
+          "extracted_from": "us-gaap:AmortizationOfIntangibleAssets",
+          "category": "買収・統合関連",
+          "net_amount": 122557440.0,
+          "tax_rate_applied": 0.21
+        },
+        {
+          "item_id": "ma_integration",
+          "item_name": "M&A統合費用",
+          "amount": 3700000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "一過性の買収統合コスト",
+          "extracted_from": "us-gaap:BusinessCombinationAcquisitionRelatedCosts",
+          "category": "買収・統合関連",
+          "net_amount": 2923000.0,
+          "tax_rate_applied": 0.21
+        },
+        {
+          "item_id": "loan_loss_provision_abnormal",
+          "item_name": "貸倒引当金繰入（異常変動分）",
+          "amount": 10704000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "マクロ変動による一時的影響",
+          "extracted_from": "us-gaap:ProvisionForDoubtfulAccounts",
+          "category": "金融関連",
+          "net_amount": 8456160.0,
+          "tax_rate_applied": 0.21
+        },
+        {
+          "item_id": "restructuring",
+          "item_name": "リストラ費用",
+          "amount": 149252000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "一過性の事業再編費用",
+          "extracted_from": "us-gaap:RestructuringCharges",
+          "category": "リストラ・事業再編関連",
+          "net_amount": 117909080.0,
+          "tax_rate_applied": 0.21
+        }
+      ],
+      "net_adjustment_total": 435756100.0,
+      "filing_date": "2026-10-31",
+      "form": "10-K",
+      "sector": "Technology",
+      "revenue": 2612353000.0,
+      "diluted_shares": 192135000.0,
+      "period_end": "2026-10-31",
+      "fiscal_year": 2026,
+      "quarter": 4,
+      "tax_expense": 230107000.0,
+      "pretax_income": 392139000.0,
+      "ai_analysis": {
+        "health": "調整大",
+        "comment": "調整項目の多くはSBCや無形資産償却といった恒常的コストを含み、調整幅が極めて大きい(GAAP EPS 0.84→Adjusted 3.11)。市場がGAAP EPSで判断する場合、非現金・買収関連費用により企業の実力(特にキャッシュ生成力)が過小評価されている可能性が高い。ただしSBC・償却は毎期発生するため調整EPSの持続可能性に疑問があり、過大評価リスクも存在。投資家は一過性項目(リストラ・統合費用)と恒常性項目を分離して評価すべき。",
+        "sources": [
+          {
+            "item": "sbc",
+            "snippet": "非現金費用。恒常的に発生する株式報酬関連コスト",
+            "confidence": 0.2
+          },
+          {
+            "item": "amortization_intangibles",
+            "snippet": "買収関連無形資産の償却。継続的に発生する非現金費用",
+            "confidence": 0.2
+          },
+          {
+            "item": "ma_integration",
+            "snippet": "一過性の買収統合コスト",
+            "confidence": 0.8
+          },
+          {
+            "item": "loan_loss_provision_abnormal",
+            "snippet": "マクロ変動による一時的影響の異常変動分",
+            "confidence": 0.75
+          },
+          {
+            "item": "restructuring",
+            "snippet": "一過性の事業再編費用",
+            "confidence": 0.8
+          }
+        ]
+      }
+    },
     {
       "gaap_eps": 2.837993126004191,
       "adjusted_eps": 4.494890100476127,
@@ -85,38 +201,7 @@
       "fiscal_year": 2026,
       "quarter": 3,
       "tax_expense": 138216000.0,
-      "pretax_income": 684016000.0,
-      "ai_analysis": {
-        "health": "過大調整",
-        "comment": "SBC（231M）と無形資産償却（155M）が調整の大半を占め、これらは恒常的に発生する非現金費用であるため、Adjusted EPS（4.49）はGAAP EPS（2.84）を大幅に上振れさせ実力を過大に示す可能性が高い。市場がGAAPベースで評価する場合、非現金・買収関連費用により企業の実力が見えにくくなり過小評価のリスクがある一方、恒常費用のadd-backが大きいため過大調整の懸念も強く、投資家は持続可能なコア収益力とSBCの経済的実態を慎重に検証すべき。",
-        "sources": [
-          {
-            "item": "sbc",
-            "snippet": "非現金費用だが技術企業では毎期発生する恒常的な運用コスト",
-            "confidence": 0.2
-          },
-          {
-            "item": "amortization_intangibles",
-            "snippet": "買収関連無形資産の償却は買収後も複数期に発生する定期的な費用",
-            "confidence": 0.2
-          },
-          {
-            "item": "ma_integration",
-            "snippet": "一過性の買収統合コスト",
-            "confidence": 0.8
-          },
-          {
-            "item": "loan_loss_provision_abnormal",
-            "snippet": "マクロ変動による一時的影響のため異常変動分を調整",
-            "confidence": 0.7
-          },
-          {
-            "item": "restructuring",
-            "snippet": "一過性の事業再編費用",
-            "confidence": 0.8
-          }
-        ]
-      }
+      "pretax_income": 684016000.0
     },
     {
       "gaap_eps": 0.0890217753351653,
@@ -2922,14 +3007,19 @@
   ],
   "execution_metrics": {
     "revenue_growth_acceleration": {
-      "value": 0.41164616249260794,
+      "value": 0.2679001573126474,
       "reason": "ok",
       "method": "avg4q_yoy_diff",
-      "recent_4q_avg_yoy": 0.4689612788758432,
-      "prior_4q_avg_yoy": 0.05731511638323527
+      "recent_4q_avg_yoy": 0.4140250903602614,
+      "prior_4q_avg_yoy": 0.14612493304761406
     },
     "roic_trend": {
       "years": [
+        {
+          "year": 2026,
+          "roic_wacc_ratio": 0.2190898014222487,
+          "reason": "ok"
+        },
         {
           "year": 2025,
           "roic_wacc_ratio": 0.1856928153510704,
@@ -2944,19 +3034,14 @@
           "year": 2023,
           "roic_wacc_ratio": 2.1214859579225354,
           "reason": "ok"
-        },
-        {
-          "year": 2022,
-          "roic_wacc_ratio": 2.228752536149462,
-          "reason": "ok"
         }
       ],
       "reason": "ok"
     },
     "sbc_ratio": {
-      "value": 0.0935085363421352,
+      "value": 0.08911429657477378,
       "reason": "ok",
-      "period_end": "2026-07-31"
+      "period_end": "2026-10-31"
     }
   }
 }

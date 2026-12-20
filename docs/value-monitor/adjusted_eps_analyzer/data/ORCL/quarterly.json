@@ -1,7 +1,87 @@
 {
   "ticker": "ORCL",
-  "last_updated": "2026-12-15T08:49:04.491027",
+  "last_updated": "2026-12-20T12:58:24.077093",
   "quarters": [
+    {
+      "gaap_eps": 1.6034928848641656,
+      "adjusted_eps": 2.084515040961785,
+      "gaap_net_income": 4958000000.0,
+      "adjusted_net_income": 6445320506.65384,
+      "diluted_shares_used": 3092000000.0,
+      "adjustments": [
+        {
+          "item_id": "sbc",
+          "item_name": "株式報酬費用",
+          "amount": 1140000000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "非現金費用",
+          "extracted_from": "us-gaap:ShareBasedCompensation",
+          "category": "株式報酬関連",
+          "net_amount": 906224146.2241461,
+          "tax_rate_applied": 0.20506653839987174
+        },
+        {
+          "item_id": "amortization_intangibles",
+          "item_name": "無形資産償却費",
+          "amount": 179000000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "買収関連無形資産の償却",
+          "extracted_from": "us-gaap:AmortizationOfIntangibleAssets",
+          "category": "買収・統合関連",
+          "net_amount": 142293089.62642294,
+          "tax_rate_applied": 0.20506653839987174
+        },
+        {
+          "item_id": "restructuring",
+          "item_name": "リストラ費用",
+          "amount": 552000000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "一過性の事業再編費用",
+          "extracted_from": "us-gaap:RestructuringCharges",
+          "category": "リストラ・事業再編関連",
+          "net_amount": 438803270.80327076,
+          "tax_rate_applied": 0.20506653839987174
+        }
+      ],
+      "net_adjustment_total": 1487320506.6538398,
+      "filing_date": "2026-11-30",
+      "form": "10-Q",
+      "sector": "Technology",
+      "revenue": 22089000000.0,
+      "diluted_shares": 3092000000.0,
+      "period_end": "2026-11-30",
+      "fiscal_year": 2027,
+      "quarter": 2,
+      "tax_expense": 1279000000.0,
+      "pretax_income": 6237000000.0,
+      "ai_analysis": {
+        "health": "調整大",
+        "comment": "ORCLの調整ではSBCと無形資産償却が恒常的性格が強く、リストラは一過性である。市場がGAAP EPS（1.60）で判断する場合、非現金・一時項目の影響で企業の実力（Adjusted EPS 2.08）が過小評価される可能性がある。ただし恒常的コストであるSBC（約11.4億ドル）を加算しているため、調整後EPSが経済的実態を過大に示すリスクもあり、投資家はSBCの継続性と株式希薄化に特に注意する必要がある。全体として過小評価の可能性はあるが、調整の質には慎重な判断が求められる。",
+        "sources": [
+          {
+            "item": "sbc",
+            "snippet": "株式報酬費用は非現金費用だが、毎期発生する恒常的な人材関連コストである。",
+            "confidence": 0.2
+          },
+          {
+            "item": "amortization_intangibles",
+            "snippet": "無形資産償却費は買収関連の非現金償却で、一定期間継続して発生する恒常的項目。",
+            "confidence": 0.2
+          },
+          {
+            "item": "restructuring",
+            "snippet": "リストラ費用は事業再編に伴う一過性の費用であり、調整の根拠として適切。",
+            "confidence": 0.8
+          }
+        ]
+      }
+    },
     {
       "gaap_eps": 1.5866666666666667,
       "adjusted_eps": 2.0094382022471913,
@@ -59,28 +139,7 @@
       "fiscal_year": 2027,
       "quarter": 1,
       "tax_expense": 847000000.0,
-      "pretax_income": 5607000000.0,
-      "ai_analysis": {
-        "health": "調整大",
-        "comment": "調整項目のSBCと無形資産償却は恒常的・継続的な非現金費用であり、リストラは一過性に近い。GAAP EPS（1.59）はこれらを控除した結果であり、市場がGAAPのみで判断する場合、Oracleの真の実力（調整後EPS 2.01に見られるキャッシュ生成力や事業効率）を過小評価している可能性が高い。ただしSBCは実質的な報酬コストのため全額加算は過大調整のリスクもあり、持続可能利益を過大評価する危険性も存在する。投資家はSBCの希薄化効果と買収戦略の持続性を注視すべき。",
-        "sources": [
-          {
-            "item": "sbc",
-            "snippet": "株式報酬費用は毎期発生する恒常的な運用コストであり、非現金ながら従業員報酬の実態を反映する。",
-            "confidence": 0.2
-          },
-          {
-            "item": "amortization_intangibles",
-            "snippet": "無形資産償却費は買収関連で継続的に発生する非現金費用であり、恒常的な性質を持つ。",
-            "confidence": 0.2
-          },
-          {
-            "item": "restructuring",
-            "snippet": "リストラ費用は事業再編に伴う一過性の費用で、調整の正当性が高い。",
-            "confidence": 0.8
-          }
-        ]
-      }
+      "pretax_income": 5607000000.0
     },
     {
       "gaap_eps": 1.4770075497597803,
@@ -2824,11 +2883,11 @@
   ],
   "execution_metrics": {
     "revenue_growth_acceleration": {
-      "value": 0.11898690716584032,
+      "value": 0.16338568829811184,
       "reason": "ok",
       "method": "avg4q_yoy_diff",
-      "recent_4q_avg_yoy": 0.21528021224660726,
-      "prior_4q_avg_yoy": 0.09629330508076694
+      "recent_4q_avg_yoy": 0.27362759652543484,
+      "prior_4q_avg_yoy": 0.110241908227323
     },
     "roic_trend": {
       "years": [
@@ -2856,9 +2915,9 @@
       "reason": "ok"
     },
     "sbc_ratio": {
-      "value": 0.05825794779012665,
+      "value": 0.05160939834306669,
       "reason": "ok",
-      "period_end": "2026-08-31"
+      "period_end": "2026-11-30"
     }
   }
 }
