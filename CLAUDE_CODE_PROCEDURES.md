@@ -841,6 +841,7 @@ BACKLOG.mdのアクティブ項目は12件（`grep -c "^### \["`で確認）。�
    `python scripts/method_change_scope.py diff --id <BACKLOGの項目ID> --before <前> --after <後> --write`で`config/method_change.json`に
    `{"id", "committed_at", "scope": [{"ticker", "fields", "before", "after"}]}`を足す。**scopeは手で書かない**。公開のデータは`git checkout`で戻す。
    同じ項目で2回目の変更を出すときは、IDの末尾に番号を足す（例: `FCF-DEFINITION-SINGLE-SOURCE-1-2`）
+   **試算は、公開するブランチのコードを、本番と同じ入口（`update.py`・パイプライン）から走らせて取る。手元の置き換えのスクリプトの数は試算に使わない**（CHAT_RULES.md 事例49の3回目、2026-12-20 の 7b）
 2. **公開の時点を1つに**: 影響する派生ファイル（`common/sec_data/ttm/`・`normalized/`等、日曜のSEC_Data_Updateが作り直すもの）を、
    計算方法の変更のcommitと同時に作り直してcommitする。「その場で作る」経路（Layer3を`build_ticker_store()`で毎回作る読み手）と
    「日曜に作り直す」経路（TTM・normalizedを読む読み手）が、次の定時実行で同時に出る（CHAT_RULES.md 事例39・「計算方法の変更の公開の手順」）
