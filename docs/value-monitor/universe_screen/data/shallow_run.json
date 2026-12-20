@@ -1,58 +1,62 @@
 {
- "generated_at": "2026-12-14T04:50:47Z",
- "elapsed_sec": 776,
+ "generated_at": "2026-12-20T18:22:04Z",
+ "elapsed_sec": 866,
  "constituents": 503,
  "deep_skipped": 58,
  "targets": 445,
- "ok": 445,
- "failed": 0,
- "failures": [],
+ "ok": 444,
+ "failed": 1,
+ "failures": [
+  {
+   "ticker": "SYY",
+   "reason": "no_annual_10k_data"
+  }
+ ],
  "sec_requests": 890,
- "summary_bytes": 458414,
+ "summary_bytes": 454969,
  "missing_counts": {
   "p_tbv_own_pctl": {
    "invalid:base_missing": 158,
-   "unavailable:base_missing": 33,
-   "unavailable:history_short": 12
+   "unavailable:base_missing": 31,
+   "unavailable:history_short": 14
   },
   "p_tbv": {
    "invalid:tce_nonpositive": 158,
-   "unavailable:tce_missing": 30,
+   "unavailable:tce_missing": 28,
    "unavailable:no_shares": 3
   },
   "rotce_ttm": {
    "invalid:tce_nonpositive": 158,
    "unavailable:component_missing": 28,
-   "unavailable:insufficient_quarters": 7
+   "unavailable:insufficient_quarters": 4
   },
   "rotce_pctl": {
    "invalid:tce_nonpositive": 158,
    "unavailable:component_missing": 28,
-   "invalid:rotce_nonpositive": 10,
-   "unavailable:insufficient_quarters": 26,
-   "unavailable:shares_missing": 3,
-   "unavailable:price_missing": 2
+   "invalid:rotce_nonpositive": 11,
+   "unavailable:insufficient_quarters": 25,
+   "unavailable:shares_missing": 3
   },
   "op_margin_pct": {
    "na_industry:financial_sic": 50,
-   "unavailable:operating_income_missing": 60,
+   "unavailable:operating_income_missing": 53,
    "unavailable:revenue_missing": 3
   },
   "fcf_yield_pct": {
-   "na_industry:financial_sic": 33,
-   "unavailable:fcf_missing": 33,
-   "unavailable:market_cap_missing": 2
+   "na_industry:financial_sic": 32,
+   "unavailable:fcf_missing": 27,
+   "unavailable:market_cap_missing": 1
   },
   "ev_sales": {
-   "unavailable:revenue_or_shares_missing": 14,
+   "unavailable:revenue_or_shares_missing": 15,
    "unavailable:no_shares": 3
   },
   "ev_sales_own_pctl": {
-   "unavailable:base_missing": 17,
-   "unavailable:history_short": 3
+   "unavailable:base_missing": 18,
+   "unavailable:history_short": 5
   },
   "revenue_growth_pct": {
-   "unavailable:revenue_missing": 24
+   "unavailable:revenue_missing": 18
   },
   "per": {
    "invalid:net_income_nonpositive": 20,
@@ -61,20 +65,20 @@
   },
   "per_own_pctl": {
    "unavailable:base_missing": 30,
-   "unavailable:history_short": 5
+   "unavailable:history_short": 7
   },
   "dilution_annual_pct": {
-   "unavailable:shares_history_short": 16
+   "unavailable:shares_history_short": 15
   }
  },
  "cf_lines": {
-  "tried": 64,
+  "tried": 57,
   "filled": 29,
-  "requests": 970,
-  "seconds": 262,
-  "from_filed": "2025-09-05"
+  "requests": 886,
+  "seconds": 266,
+  "from_filed": "2025-09-11"
  },
- "deep_fingerprint_before": "e5f87b8c4a58d7e817de2237a2f9070e",
- "deep_fingerprint_after": "e5f87b8c4a58d7e817de2237a2f9070e",
+ "deep_fingerprint_before": "9a1ea962506381d871fd4cadc13343d1",
+ "deep_fingerprint_after": "9a1ea962506381d871fd4cadc13343d1",
  "deep_unchanged": true
 }
