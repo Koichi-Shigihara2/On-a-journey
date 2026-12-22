@@ -1,15 +1,25 @@
 {
   "_comment": "System Health の問題ごとの継続日数（common/health_history.py）。System_Health.yml が毎日書く。days＝日ごとの問題のキーと重大度、problems＝最新の日の問題ごとの最初に出た日・連続の日数・🆕・昇格。朝の確認では、🔴・🆕・3日以上続く ⚠️ を読んで報告する（CLAUDE_CODE_START.md「毎朝の確認」）",
-  "last_run": "2026-12-20",
+  "last_run": "2026-12-22",
   "overall": 1,
   "problems": {
-    "J": {
-      "item": "J",
-      "text": "19件監視 / 失敗（直前に成功あり）2件: Adjusted_Eps_Analyzer_update.yml(failure 12-19 03:52 UTC、直前の成功 12-19 03:48), Stonks_Silo_Update.yml(failure 12-19 03:",
+    "P:tag_gap:BROS:rpo": {
+      "item": "P",
+      "text": "tag_gap BROS rpo",
       "severity": 1,
-      "first_seen": "2026-12-20",
-      "streak_days": 1,
-      "new": true,
+      "first_seen": "2026-12-21",
+      "streak_days": 2,
+      "new": false,
+      "escalated": false,
+      "acknowledged": false
+    },
+    "P:tag_gap:HEI:cash_and_equivalents": {
+      "item": "P",
+      "text": "tag_gap HEI cash_and_equivalents",
+      "severity": 1,
+      "first_seen": "2026-12-21",
+      "streak_days": 2,
+      "new": false,
       "escalated": false,
       "acknowledged": false
     }
@@ -229,6 +239,22 @@
       "overall": 1,
       "keys": {
         "J": 1
+      }
+    },
+    {
+      "date": "2026-12-21",
+      "overall": 1,
+      "keys": {
+        "P:tag_gap:BROS:rpo": 1,
+        "P:tag_gap:HEI:cash_and_equivalents": 1
+      }
+    },
+    {
+      "date": "2026-12-22",
+      "overall": 1,
+      "keys": {
+        "P:tag_gap:BROS:rpo": 1,
+        "P:tag_gap:HEI:cash_and_equivalents": 1
       }
     }
   ]
