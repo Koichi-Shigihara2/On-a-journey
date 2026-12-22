@@ -57,6 +57,8 @@ import os
 import sys
 from datetime import datetime
 
+from common.sec_data.roic import invested_capital  # 投下資本の式は roic.py の1か所（[[ROIC-PERIOD-MIX-1]]）
+
 FCF_CAGR_FLOOR = 0.15
 FCF_CAGR_CAP = 0.50
 EPS = 1e-4
@@ -230,20 +232,20 @@ def check_d_invested_capital(repo_root, ticker, ic_revenue_threshold=0.15):
     lt_debt = bs.get("long_term_debt") or 0
     st_debt = bs.get("short_term_debt") or 0
     cash = bs.get("cash_and_equivalents") or 0
-    invested_capital = equity + lt_debt + st_debt - cash
+    ic = invested_capital(equity, lt_debt + st_debt, cash)      # 投下資本の式は roic.py の1か所
     revenue = pl.get("revenue") or 0
 
     flag = False
     reason = ""
     if equity < 0:
         flag = True
-        severity = "投下資本自体もマイナス(ROIC定義不能)" if invested_capital <= 0 else "投下資本はプラス(自社株買い等で分母圧縮)"
+        severity = "投下資本自体もマイナス(ROIC定義不能)" if ic <= 0 else "投下資本はプラス(自社株買い等で分母圧縮)"
         reason = f"{latest_year}期 株主資本マイナス(${equity/1e9:.2f}B)。{severity}"
-    elif invested_capital > 0 and revenue > 0 and invested_capital < ic_revenue_threshold * revenue:
+    elif ic > 0 and revenue > 0 and ic < ic_revenue_threshold * revenue:
         flag = True
-        reason = f"{latest_year}期 投下資本(${invested_capital/1e9:.2f}B)が売上(${revenue/1e9:.2f}B)の{ic_revenue_threshold:.0%}未満と小さく、ROICが跳ね上がりやすい構造"
+        reason = f"{latest_year}期 投下資本(${ic/1e9:.2f}B)が売上(${revenue/1e9:.2f}B)の{ic_revenue_threshold:.0%}未満と小さく、ROICが跳ね上がりやすい構造"
 
-    return flag, reason, {"fiscal_year": latest_year, "equity": equity, "invested_capital": invested_capital, "revenue": revenue}
+    return flag, reason, {"fiscal_year": latest_year, "equity": equity, "invested_capital": ic, "revenue": revenue}
 
 
 def check_e_transition_sample(repo_root, ticker, min_transitions=5):

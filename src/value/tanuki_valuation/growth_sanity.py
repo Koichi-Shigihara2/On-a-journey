@@ -17,6 +17,7 @@ _REPO_ROOT_FOR_IMPORT = os.path.dirname(os.path.dirname(os.path.dirname(_SCRIPT_
 if _REPO_ROOT_FOR_IMPORT not in sys.path:
     sys.path.insert(0, _REPO_ROOT_FOR_IMPORT)
 from common.sec_data.contracts import GrowthVerdict  # GATE2-PHASE3B-1③-a
+from common.sec_data.roic import invested_capital  # 投下資本の式は roic.py の1か所（[[ROIC-PERIOD-MIX-1]]）
 
 logger = logging.getLogger(__name__)
 
@@ -409,11 +410,11 @@ def calc_fundamental_growth(
         if nopat <= 0:
             return None
 
-        invested_capital = total_equity + total_debt - cash
-        if invested_capital <= 0:
+        ic = invested_capital(total_equity, total_debt, cash)      # 投下資本の式は roic.py の1か所
+        if ic <= 0:
             return None
 
-        roic = nopat / invested_capital
+        roic = nopat / ic
 
         reinvestment = capex - depreciation + delta_working_capital
         reinvestment_rate = reinvestment / nopat

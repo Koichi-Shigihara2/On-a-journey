@@ -164,10 +164,10 @@ def mixed_ttm_ends(qs_by: dict[str, list], recast_filed: str) -> list:
 
 def latest_annual_accn(store: Optional[dict]) -> Optional[str]:
     """最新の 10-K の申告番号（accn）。年次の「同じ申告の系列」＝この申告が val を持つ年（[[PARSER-LAYER3-SINGLE-SOURCE-1]] 段4、案B）。
-    年次のエントリ（annual_layer3.annual_entries）のうち form が 10-K 系のものの (filed, accn) の最大。10-K が無ければ None"""
+    年次のエントリ（layer3_files.annual_entries）のうち form が 10-K 系のものの (filed, accn) の最大。10-K が無ければ None"""
     if not store:
         return None
-    from .annual_layer3 import annual_entries
+    from .layer3_files import annual_entries
     best = None
     for f in (store.get("fields") or {}):
         for e in annual_entries(store, f):
@@ -188,7 +188,7 @@ def shell_year_ends(store: Optional[dict]) -> set:
     この年は最新の 10-K でなく、合併後の会社の値を持つ申告（Layer3 の val）を採る"""
     if not store:
         return set()
-    from .annual_layer3 import annual_entries
+    from .layer3_files import annual_entries
     out = set()
     for e in annual_entries(store, "net_income"):
         fv, v = e.get("first_val"), e.get("val")

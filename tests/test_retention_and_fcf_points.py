@@ -84,15 +84,18 @@ class TestRetentionPeriod:
             if ys:
                 assert min(ys) >= max(ys) - retention.ANNUAL_YEARS + 1, d
 
-    def test_save_parsed_data_skips_years_older_than_the_retention(self, tmp_path):
-        from common.sec_data.parser import SECParser
-        from common.sec_data import retention
-        p = SECParser.__new__(SECParser)
-        p.data_dir = str(tmp_path)
-        yrs = {2025: {"pl": {}}, 2025 - retention.ANNUAL_YEARS + 1: {"pl": {}}, 2025 - retention.ANNUAL_YEARS: {"pl": {}}}
-        p.save_parsed_data("ZZZ", {"annual": yrs, "quarterly": {}})
+    def test_layer3_files_skips_years_older_than_the_retention(self, tmp_path, monkeypatch):
+        from common.sec_data import layer3_files as lf, retention
+        from common.sec_data.fiscal_label import FiscalContext, FiscalLabels
+        ends = {y: f"{y}-12-31" for y in (2025, 2025 - retention.ANNUAL_YEARS + 1, 2025 - retention.ANNUAL_YEARS)}
+        entries = [{"end": e, "val": 1.0, "first_val": 1.0, "is_annual": True, "is_ytd": False, "accn": "a", "filed": e,
+                    "source_tag": "T"} for e in ends.values()]
+        store = {"fields": {f: {"category": "flow", "entries": entries} for f in ("revenue", "net_income", "operating_cash_flow", "stock_based_compensation")}}
+        labels = FiscalLabels(FiscalContext(12, 12, 31, []), {})
+        monkeypatch.setattr(lf, "_splits", lambda t: [])
+        n = lf.write_ticker("ZZZ", str(tmp_path), store=store, labels=labels)
         names = sorted(f.name for f in (tmp_path / "ZZZ").iterdir())
-        assert names == [f"annual_{2025 - retention.ANNUAL_YEARS + 1}.json", "annual_2025.json"]
+        assert names == [f"annual_{2025 - retention.ANNUAL_YEARS + 1}.json", "annual_2025.json"] and n["annual"] == 2
 
     def test_year_end_balance_sheet_values_keep_the_annual_retention_only_for_the_layer3_annual_store(self):
         old = _rel(365 * 10)

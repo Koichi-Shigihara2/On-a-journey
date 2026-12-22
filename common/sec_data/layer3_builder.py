@@ -371,6 +371,7 @@ def _apply_cross_filing_tags(
             "is_annual": is_annual,
             "cross_filing": True,
             "approx_residual_pct": rule.get("approx_residual_pct"),
+            "combined_tags": [comp.get("tag", "") for comp in components],
         })
 
     return result
@@ -1793,7 +1794,8 @@ def _backfill_operating_income_annual(fields_out: dict, us_gaap: dict) -> None:
         if val is None:
             continue
         detail["nonop_items"] = items
-        first = derive(parts if parts is not None else [(1, rev_e)])
+        # pretax 法は最初の申告の値を持たない（売上の first_val を入れると営業利益の最初の申告の値が売上になる。MTZ・JNJ・HON の年次、段7c）
+        first = derive(parts) if parts is not None else {"first_val": val, "first_filed": rev_e.get("first_filed") or rev_e.get("filed")}
         if source == "reconstructed_gp" and detail.get("restructuring_charges_deducted") is not None and first.get("first_val") is not None:
             first["first_val"] -= detail["restructuring_charges_deducted"]    # 控除した別建て費用は最初の申告の値を持たないので今の値で引く
         added.append({

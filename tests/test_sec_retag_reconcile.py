@@ -7,7 +7,7 @@ tests/test_sec_retag_reconcile.py
   2. 合計のタグが部分の値（減価償却だけ）のとき、無形資産の償却が別にあれば和を採る（ENTG型）。合計が本物の期は合計のまま。
      部分の1つしか無い期は値を変えず印（partial_concept_only）
   3. bs_lines: MarketableSecurities（Current無し）を短期投資に分類する。保存済みの申告の行はcompanyfactsから埋め戻す（SECを呼ばない）
-  4. quarterly_bs: parser の四半期のD&Aが部分のタグの値のとき、Layer3の値で置き換える
+  4. layer3_files: 四半期のファイルの D&A は Layer3 の val（部分のタグの値ではない）
 
 実行方法:
     python -m pytest tests/test_sec_retag_reconcile.py -v
@@ -19,7 +19,7 @@ import pytest
 
 from common.sec_data import bs_lines as bl
 from common.sec_data import layer3_builder as lb
-from common.sec_data import quarterly_bs as qb
+from common.sec_data import layer3_files as lf
 
 AMORT = "AmortizationOfIntangibleAssets"
 DEP = "Depreciation"
@@ -158,15 +158,12 @@ def test_backfill_skips_when_no_value():
     assert rec["lines"] == []
 
 
-# ─── 4. quarterly_bs（parser の四半期のD&A） ───
-def test_parser_quarterly_da_is_replaced_by_layer3_value():
-    store = {"fields": {k: {"entries": [{"end": "2026-06-30", "val": v, "is_annual": False, "is_ytd": False}]}
+# ─── 4. layer3_files（四半期のファイルの D&A） ───
+def test_quarterly_file_da_is_the_layer3_value():
+    store = {"fields": {k: {"category": "flow", "entries": [{"end": "2026-06-30", "val": v, "is_annual": False, "is_ytd": False,
+                                                              "source_tag": "T", "accn": "a", "filed": "2026-08-01"}]}
                         for k, v in {"depreciation_and_amortization": 160.0, "operating_cash_flow": 1000.0,
-                                     "stock_based_compensation": 30.0, "buyback": 7.0,
-                                     "cash_and_equivalents": 500.0}.items()}}
-    rec = {"period": "2026Q2", "bs": {"cash_and_equivalents": 500.0},
-           "cf": {"depreciation_and_amortization": 100.0, "operating_cash_flow": 1000.0, "stock_based_compensation": 30.0, "buyback": 7.0}}
-    changed = qb.replace_record(rec, store)
+                                     "stock_based_compensation": 30.0, "buyback": 7.0}.items()}}
+    rec = lf.build_record("T", store, "2026-06-30", "2026Q2", False)
     assert rec["cf"]["depreciation_and_amortization"] == 160.0
-    assert changed == [("depreciation_and_amortization", 100.0, 160.0)]
-    assert rec["cf"]["operating_cash_flow"] == 1000.0 and rec["cf"]["buyback"] == 7.0       # D&A以外のCFは置き換えない
+    assert rec["cf"]["operating_cash_flow"] == 1000.0 and rec["cf"]["buyback"] == 7.0

@@ -232,6 +232,18 @@
 
 ---
 
+## 7.2 7c の実装（2026-12-20、ブランチ parser-layer3-stage7c、公開は7a・7b・ROIC の公開の後）
+
+- **書き手**: `common/sec_data/layer3_files.py` が年次・四半期のファイルの唯一の書き手（Layer3 の `build_ticker_store` だけから作る）。`update.py` は `write_files(ticker, data_dir)` を呼ぶ（段階名は失敗の記録の互換のため "parse" のまま）。parser は保存しない（`save_parsed_data`・`parse_and_save`・4つのログの保存・凍結を削除）。`annual_layer3.py`・`quarterly_bs.py`・`tools/sim/annual_layer3_apply.py` を削除。
+- **値の規則**: 年次は「最新の10-Kの年は val、ほかの年は first_val」（設備投資・D&A も同じ）、四半期は val。0 は「貸借対照表に行なし」の確認済みか、`bs_lines` 以外のタグが 0 を申告したときだけ書く（それ以外は欠け。ORCL +1,243% の形を防ぐ）。粗利の恒等式が合わない年は売上原価と粗利を欠けにして印 `gp_identity_broken`。FCF は `fcf.free_cash_flow`、`fact_overrides.json`（fill_missing 含む）と `val_guard.annual_known_error` の印は書き手が付ける。
+- **凍結の廃止**: `fixed_registry.json`（5,835セル）・`utils` の凍結の関数・テスト4本を削除。残る台帳は `fact_overrides.json` だけ。作り直しで凍結の値と違うセルの一覧は `PARSER_LAYER3_STAGE7C_FROZEN_CELLS.md`。
+- **検査**: CHECK-22・23・24（年度バケツの衝突の記録）と、ログを読む4関数を削除（Layer3 は期末日で引くので同じ現象が無い）。CHECK-29 は `bs_identity.py` に移し、ログを作らず company_facts の本人の10-Kから毎回計算（最初に申告した10-Kと最後に申告した10-Kの両方で崩れたときだけ未解消。現在の未解消は BKNG 2012 だけ）。CHECK-31 は「ファイルを Layer3 から同じ値で作り直せるか」（`layer3_files.build_ticker` と比べる）に替えた。
+- **読み手**: `get_net_cash` の None と 0 の区別は書き手の0の規則（上）で保たれ、`reader` は変更なし。`get_rpo` は最新年だけを読むまま。`SECParser.XBRL_MAPPING` の読み手2つ（`preflight_check`・`reader._finance_lease`）は `fiscal_label.REVENUE_TAGS`・`tag_definitions`・`layer3_builder` の定義に替えた（長期債務・短期債務の候補は同じ集合）。
+- **7e に回したもの（STEP 0 §3 の5番）**: `revenue_tag_conflict_check.py`・`fye_change_candidate_scan.py` は parser の抽出メソッドを使う診断で値に効かないため、parser.py を消す 7e で書き直すか削除する。
+- **Layer3 側の直し**: `_backfill_operating_income_annual` の pretax 法が営業利益の first_val に売上の first_val を入れていた（MTZ・JNJ・HON の古い年）→ 営業利益の逆算の部品から first_val を作る。
+- **既知の限り**: Layer3 の候補の優先で、別の候補が持つ非ゼロの値を 0 が隠すセルが 32（AAPL 2014 短期債務、ETN 2012〜16 売上など）。書き手は確認済みの0しか書かないので、これらは欠けになる（FINDINGS）。古い年で期末が決まらないファイル（年次 39・四半期 1,752）は作り直さず残る（7d で消す）。
+- **前後**: 101銘柄、理論株価が動く10・判定の変化0・保有は SOUN −0.2% だけ。5%超は ORCL・WMT・HEI（7b で原本と照合済み）。scope は `PARSER-LAYER3-SINGLE-SOURCE-1-8`（7c。ID は数字で終わる形のため `-8`）55銘柄。
+
 ## 8. 再現
 
 スクラッチパッド（リポジトリ外）の `s7/`: `cells.py`（セルの分類）・`qage.py`（四半期の年齢）・`label.py`（年度ラベル）・`rpo.py`／`rpo_orig.py`／`rpo2.py`（RPO）・`avgo_orig.py`（AVGO の原本）・`l3cls.py`（種類を選んで当てる）・`trial2.sh`〜`trial4.sh`（chain）・`ivcmp.py`（理論株価の比べ）。データは各回の後に `git checkout` で戻した（作業ツリーは clean）。SEC への取得は原本確認の 3 回（AVGO の 10-K 2 本・RPO の 10-K 9 本）だけで、`external_api` の SEC 口を使った。Grok・Discord は呼んでいない。

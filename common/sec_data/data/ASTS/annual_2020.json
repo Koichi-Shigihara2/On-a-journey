@@ -3,10 +3,13 @@
   "period": "2020",
   "form": "10-K",
   "bs": {
-    "total_assets": 232404895,
+    "total_assets": 99645000,
     "stockholders_equity": 5000001,
-    "total_liabilities": 76807966,
+    "total_liabilities": 19658000,
     "cash_and_equivalents": 42777000,
+    "short_term_investments": 0,
+    "long_term_debt": 0,
+    "short_term_debt": 0,
     "current_assets": 50932000,
     "current_liabilities": 13117000,
     "goodwill": 3912000,
@@ -30,30 +33,7 @@
   },
   "shares": {},
   "other": {},
-  "bs_tag_sources": {
-    "goodwill": "Goodwill",
-    "intangible_assets_excl_goodwill": "IntangibleAssetsNetExcludingGoodwill",
-    "minority_interest": "MinorityInterest"
-  },
   "bs_provenance": {
-    "total_assets": {
-      "accn": "0001493152-21-010599",
-      "filed": "2021-05-06",
-      "is_own_data": true,
-      "fy_tag": 2020
-    },
-    "stockholders_equity": {
-      "accn": "0001493152-21-010599",
-      "filed": "2021-05-06",
-      "is_own_data": true,
-      "fy_tag": 2020
-    },
-    "total_liabilities": {
-      "accn": "0001493152-21-010599",
-      "filed": "2021-05-06",
-      "is_own_data": true,
-      "fy_tag": 2020
-    },
     "cash_and_equivalents": {
       "accn": "0000950170-22-005212",
       "filed": "2022-03-31",
@@ -73,69 +53,99 @@
       "source": "layer3_val"
     },
     "goodwill": {
-      "accn": "0000950170-22-005212",
-      "filed": "2022-03-31",
-      "is_own_data": false,
-      "fy_tag": 2021
+      "accn": "0000950170-23-011124",
+      "filed": "2023-03-31",
+      "is_own_data": true,
+      "source": "layer3_val"
     },
     "intangible_assets_excl_goodwill": {
-      "accn": "0000950170-22-005212",
-      "filed": "2022-03-31",
-      "is_own_data": false,
-      "fy_tag": 2021
-    },
-    "minority_interest": {
-      "accn": "0000950170-22-005212",
-      "filed": "2022-03-31",
-      "is_own_data": false,
-      "fy_tag": 2021
-    }
-  },
-  "pl_provenance": {
-    "revenue": {
-      "accn": "0000950170-22-005212",
-      "filed": "2022-03-31",
-      "is_own_data": false,
-      "fy_tag": 2021
-    },
-    "gross_profit": {
-      "accn": "0000950170-22-005212",
-      "filed": "2022-03-31",
-      "is_own_data": false,
-      "fy_tag": 2021
-    },
-    "cost_of_revenue": {
-      "accn": "0000950170-22-005212",
-      "filed": "2022-03-31",
-      "is_own_data": false,
-      "fy_tag": 2021
-    },
-    "net_income": {
-      "accn": "0001493152-21-010599",
-      "filed": "2021-05-06",
-      "is_own_data": true,
-      "fy_tag": 2020
-    },
-    "research_and_development": {
-      "accn": "0000950170-22-005212",
-      "filed": "2022-03-31",
-      "is_own_data": false,
-      "fy_tag": 2021
-    },
-    "operating_income": {
-      "accn": "0001493152-21-010599",
-      "filed": "2021-05-06",
-      "is_own_data": true,
-      "fy_tag": 2020
-    }
-  },
-  "cf_provenance": {
-    "operating_cash_flow": {
       "accn": "0000950170-22-005212",
       "filed": "2022-03-31",
       "is_own_data": true,
       "source": "layer3_val"
     },
+    "long_term_debt": {
+      "accn": "0001493152-21-010599",
+      "filed": "2021-05-06",
+      "is_own_data": true,
+      "source": "layer3_val"
+    },
+    "minority_interest": {
+      "accn": "0000950170-22-005212",
+      "filed": "2022-03-31",
+      "is_own_data": true,
+      "source": "layer3_val"
+    },
+    "short_term_debt": {
+      "accn": "0001493152-21-010599",
+      "filed": "2021-05-06",
+      "is_own_data": true,
+      "source": "layer3_val"
+    },
+    "short_term_investments": {
+      "accn": "0001493152-21-010599",
+      "filed": "2021-05-06",
+      "is_own_data": true,
+      "source": "layer3_val"
+    },
+    "stockholders_equity": {
+      "accn": "0001493152-21-012084",
+      "filed": "2021-05-18",
+      "is_own_data": true,
+      "source": "layer3_val"
+    },
+    "total_assets": {
+      "accn": "0000950170-22-005212",
+      "filed": "2022-03-31",
+      "is_own_data": true,
+      "source": "layer3_val"
+    },
+    "total_liabilities": {
+      "accn": "0000950170-22-005212",
+      "filed": "2022-03-31",
+      "is_own_data": true,
+      "source": "layer3_val"
+    }
+  },
+  "pl_provenance": {
+    "cost_of_revenue": {
+      "accn": "0000950170-22-005212",
+      "filed": "2022-03-31",
+      "is_own_data": true,
+      "source": "layer3_val"
+    },
+    "gross_profit": {
+      "accn": "0000950170-22-005212",
+      "filed": "2022-03-31",
+      "is_own_data": true,
+      "source": "layer3_val"
+    },
+    "net_income": {
+      "accn": "0001493152-21-010599",
+      "filed": "2021-05-06",
+      "is_own_data": true,
+      "source": "layer3_val"
+    },
+    "operating_income": {
+      "accn": "0001493152-21-010599",
+      "filed": "2021-05-06",
+      "is_own_data": true,
+      "source": "layer3_val"
+    },
+    "research_and_development": {
+      "accn": "0000950170-22-005212",
+      "filed": "2022-03-31",
+      "is_own_data": true,
+      "source": "layer3_val"
+    },
+    "revenue": {
+      "accn": "0000950170-22-005212",
+      "filed": "2022-03-31",
+      "is_own_data": true,
+      "source": "layer3_val"
+    }
+  },
+  "cf_provenance": {
     "capital_expenditure": {
       "accn": "0000950170-22-005212",
       "filed": "2022-03-31",
@@ -145,21 +155,20 @@
     "depreciation_and_amortization": {
       "accn": "0000950170-22-005212",
       "filed": "2022-03-31",
-      "is_own_data": false,
-      "fy_tag": 2021
+      "is_own_data": true,
+      "source": "layer3_val"
+    },
+    "operating_cash_flow": {
+      "accn": "0000950170-22-005212",
+      "filed": "2022-03-31",
+      "is_own_data": true,
+      "source": "layer3_val"
     },
     "stock_based_compensation": {
       "accn": "0000950170-22-005212",
       "filed": "2022-03-31",
-      "is_own_data": false,
-      "fy_tag": 2021
+      "is_own_data": true,
+      "source": "layer3_val"
     }
-  },
-  "replace_marks": {
-    "cash_and_equivalents": "annual_layer3_revision",
-    "current_assets": "annual_layer3_revision",
-    "current_liabilities": "annual_layer3_revision",
-    "capital_expenditure": "annual_layer3_definition",
-    "operating_cash_flow": "annual_layer3_revision"
   }
 }

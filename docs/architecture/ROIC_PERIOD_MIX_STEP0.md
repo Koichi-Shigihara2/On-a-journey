@@ -85,3 +85,17 @@ NOPAT = 営業利益 × (1−21%) は年次、純資産・現金も年次で、*
 ## 6. 再現
 
 スクラッチパッド `roic/`: `count.py`（代用の数）・`l12.py`（Layer3 の同じ期末の値）・`hook_v1.py`・`hook_v2.py`（`sim.py --hook`）・`tab.py`（ROIC・moat・年数・理論株価の前後）。基準は `sims4/s7b_fin2`、試算は `sims4/roic_v1`・`roic_v2`。7b の状態は `s7b/l3v5.py` で当て、試算の後に `git checkout -- common/sec_data/data` で戻した。
+
+## 決定（2026-12-20）
+
+期の代用はやめる。債務の None は、Layer3 の bs_lines が行なしと確かめた期だけ 0 にし、確かめられない期は ROIC を欠けにして印を付ける。営業利益の TTM の代用もやめる。投下資本の作り方は roic.py の1か所にまとめる。
+
+## 実装の結果（ブランチ roic-period-mix-1、parser-layer3-stage7b の上）
+
+- `common/sec_data/roic.py` の `invested_capital_parts()`（材料）・`resolve_long_term_debt()`（長期債務の決め方）・`invested_capital()`（式）の1か所。`calc_roic_wacc_ratio` の代用の引数2つ（`estimate_ttm_operating_income_fn`・`get_lt_debt_fallback_fn`）を廃止。年次の長期債務は、値（明示の 0 を含む）はそのまま、None は bs_lines が行なしと確かめた期だけ 0（`lt_debt_basis="bs_lines_no_row"`）、それ以外は理由 `debt_unconfirmed`（moat は除外扱い）。
+- 呼ぶ側: `pipeline._calc_g_fundamental`（別に書いていた代用を廃止、`_get_lt_debt_fallback`・`_estimate_ttm_operating_income` を削除）・EPS Analyzer の `execution_metrics`（同じ関数を呼ぶ形で、債務 None を 0 にしていたのが規則どおりになる）・`reader.get_net_cash`（BUG-NETDEBT-3 の normalized の最新四半期での代用を廃止し、確認済みの 0 の判定を `resolve_long_term_debt` で。使われなくなった `get_lt_debt_from_normalized` を削除）・`growth_sanity.calc_fundamental_growth` と `dcf_validity_checker` D の投下資本の式は `invested_capital()` を呼ぶ。
+- CHECK-INV-3 に `invested_capital`（定義3つの名前と式の形）を登録。リポジトリ全体で 1ファイル（roic.py）。
+- 債務 None の12銘柄（最新年度、7b の後）: bs_lines が行なしと確かめた **9**（ALAB・CART・CRDO・FROG・FRSH・GTLB・IOT・MPWR・RMBS）と、確かめられない **3**（CPRT・FLYW・TER）。確かめられない3つは原本の貸借対照表で長期の借入金の行が無いことを確認した（CPRT: リース負債だけ〈10-K accn 0001193125-26-492197〉、FLYW: 借入金の行なし〈0001193125-26-067540〉、TER: Short-term debt 200,000K〈流動〉のほかに長期の借入金なし〈0001193125-26-059002〉）。bs_lines が確かめられなかったのは近い名前の行（リース・短期債務）があるため。3つは `fact_overrides.json` に引用つきの `fill_missing` の 0 として入れた（TER の短期債務 200M は別項目）。
+- 全銘柄の前後（`s7b_fin2` → `roic_new`、7b を当てた状態）: **ROIC・moat_score・moat_phase1_years・理論株価・判定・保有はすべて変化 0**（101銘柄）。変わるのは次の出力だけ（scope 2銘柄）: CPRT の純債務（normalized の古い最新の値 22.4M → 最新四半期の 2.7M）・TER の `ltdebt_estimated_zero`（推定ゼロ → 確認済み）。EPS Analyzer の ROIC の推移（直近5年・508セル）が変わるのは TER の 2023・2024（年次の債務が None で、確かめていない期は欠けになった。FLYW 2025 は 0 の確認で変化なし）。
+- 5%超・判定・保有の変化は 0 のため、原本の確認は上の3銘柄（債務の有無）だけ。
+- 仕上げ（2026-12-20）: TER の 2023・2024 も原本（10-K accn 0000950170-24-018701・0000950170-25-023784）の貸借対照表に長期の借入金の行が無いことを確かめ、引用つきの 0 を `fact_overrides.json` に足した。EPS Analyzer の TER の ROIC の推移は 2021〜2025 の5年とも欠けなし（2023・2024 の値は以前と同じ 2.2385・2.0702）。

@@ -48,11 +48,10 @@ from common import method_change as _method_change  # 計算方法の変更の�
 from common.sec_data.layer3_builder import (  # フェーズD Step2-1
     build_ticker_store,
     get_field_entries,
-    get_long_term_debt_latest,
     get_quarterly_series,
     WEIGHTED_AVG_DILUTED_SHARES_TAG,
 )
-from common.sec_data.roic import calc_roic_wacc_ratio  # [[HYPECORE-EXPECTATION-FRAMEWORK-EPIC-1]]④共有モジュール化
+from common.sec_data.roic import calc_roic_wacc_ratio, invested_capital_parts  # [[HYPECORE-EXPECTATION-FRAMEWORK-EPIC-1]]④共有モジュール化
 from common.sec_data.reader import get_runway_cash  # [[BBAI-RDW-RUNWAY-VERIFICATION-1]] STONKS SILOとRunway cashを共通化
 from common.sec_data.reader import get_ttm_revenue  # 指示書㉑ STEP C: PS比率（表示用）の分母をTTM売上に
 from common.sec_data.split_adjust import load_split_history  # [[SPLIT-REALTIME-GAP-REVERSE-1]]
@@ -3549,68 +3548,24 @@ class TanukiValuationPipeline:
         except Exception:
             return None, None
 
-    def _get_lt_debt_fallback(self, ticker: str) -> float:
-        """annual JSONでlong_term_debtが欠落した場合の補完値を取得（BUG-NETDEBT-3共通化）。
-
-        フェーズD Step2-1: normalized/経由（SECReader.get_lt_debt_from_
-        normalized()）からLayer3経由（get_long_term_debt_latest()）へ
-        切替。normalized/へのフォールバックは行わない（2026-08-06の
-        SEC EDGAR照合で、両者が食い違う3銘柄〈RCAT/SPIR/CPRT〉全てで
-        Layer3側がより正確・現行と確認済み。詳細は
-        get_long_term_debt_latest()のdocstring参照）。
-        """
-        store = self._get_layer3_store(ticker)
-        if store is None:
-            return 0.0
-        return get_long_term_debt_latest(store)
-
     def _calc_g_fundamental(self, ticker: str) -> float | None:
         """最新年次データから RR×ROIC ファンダメンタル成長率を計算"""
-        sec_dir = os.path.join(self.repo_root, "common", "sec_data", "data", ticker)
-        if not os.path.exists(sec_dir):
-            return None
-        years = sorted([
-            int(fn[7:11]) for fn in os.listdir(sec_dir)
-            if fn.startswith("annual_") and fn.endswith(".json") and fn[7:11].isdigit()
-        ])
-        if not years:
+        # 投下資本の材料は roic.invested_capital_parts() の1か所（[[ROIC-PERIOD-MIX-1]]。別の期の債務・営業利益で代用しない。
+        # 長期債務が確かめられない期は欠け＝None）
+        p, _reason = invested_capital_parts(ticker, self.repo_root)
+        if p is None:
             return None
         try:
-            with open(os.path.join(sec_dir, f"annual_{years[-1]}.json"), encoding="utf-8") as f:
-                ann = json.load(f)
-            pl = ann.get("pl", {})
-            cf = ann.get("cf", {})
-            bs = ann.get("bs", {})
-            # FY52WEEK-BS-NULL-SILENT-1 Phase A: stockholders_equity/
-            # cash_and_equivalentsはNone率がほぼ0-4%（全105銘柄実測）で、
-            # Noneはほぼ確実にデータ異常のシグナル。従来は`or 0`で暗黙に
-            # ゼロ化して成長率計算を続行していたが、DuPont分解
-            # （_du_bs関連コード）と同じ「除外」方針に倣いNoneを返す。
-            # long_term_debt/short_term_debtは真のゼロとの判別困難のため
-            # 対象外（Phase B/C、従来通り`or 0`を維持）。
-            _equity_se = bs.get("stockholders_equity")
-            _equity_te = bs.get("total_equity")
-            _cash_raw = bs.get("cash_and_equivalents")
-            if _equity_se is None and _equity_te is None:
-                return None
-            if _cash_raw is None:
-                return None
-            # [[OPERATING-INCOME-EXTRACTION-GAP-1]]: `or 0`はNone（未報告）
-            # を実測ゼロと区別できなくしていた。parser.py側の再構成
-            # バックフィルにより大半の銘柄はoperating_incomeが取得できる
-            # ようになったため、ここでNoneになるのは再構成も失敗した
-            # 真の欠損のみ。calc_fundamental_growth()自体がnopat<=0を
-            # 内部でNone扱いするため、この分岐を通ることによる下流への
-            # 影響は無い（安全な変更）。
-            _oi = pl.get("operating_income")
-            if _oi is None:
-                return None
+            sec_dir = os.path.join(self.repo_root, "common", "sec_data", "data", ticker)
+            with open(os.path.join(sec_dir, f"annual_{p['year']}.json"), encoding="utf-8") as f:
+                cf = json.load(f).get("cf", {})
+            # calc_fundamental_growth()自体がnopat<=0を内部でNone扱いする
             return calc_fundamental_growth(
-                operating_income=_oi,
+                operating_income=p["oi"],
                 tax_rate=0.21,
-                total_equity=_equity_se or _equity_te or 0,
-                total_debt=(bs.get("long_term_debt") or self._get_lt_debt_fallback(ticker)) + (bs.get("short_term_debt") or 0),
-                cash=_cash_raw,
+                total_equity=p["equity"],
+                total_debt=p["lt_debt"] + p["st_debt"],
+                cash=p["cash"],
                 capex=abs(cf.get("capital_expenditure") or cf.get("capital_expenditures") or 0),
                 depreciation=cf.get("depreciation_and_amortization") or cf.get("depreciation_amortization") or 0,
                 delta_working_capital=0,
@@ -3670,52 +3625,15 @@ class TanukiValuationPipeline:
         [[HYPECORE-EXPECTATION-FRAMEWORK-EPIC-1]]④（2026-09-23）:
         計算本体は`common.sec_data.roic.calc_roic_wacc_ratio()`へ切り出し、
         EPS Analyzer側（ROICトレンド指標）と共有した。TANUKI VALUATION側の
-        既存動作（Layer3ベースのTTM営業利益フォールバック・LTDebtフォール
-        バックの利用）は変更していない。理由コード一覧・計算式の詳細は
+        Layer3ベースのTTM営業利益・最新四半期の長期債務での代用は
+        [[ROIC-PERIOD-MIX-1]]（2026-12-20）でやめた（別の期の値を混ぜない）。理由コード一覧・計算式の詳細は
         共有モジュールのdocstring参照。
         """
         return calc_roic_wacc_ratio(
             ticker,
             self.repo_root,
             wacc_rm=wacc_rm,
-            estimate_ttm_operating_income_fn=self._estimate_ttm_operating_income,
-            get_lt_debt_fallback_fn=self._get_lt_debt_fallback,
         )
-
-    def _estimate_ttm_operating_income(self, ticker: str) -> float | None:
-        """OperatingIncomeLossタグが欠落している銘柄向けTTM営業利益フォールバック
-
-        Layer3 storeの直近4四半期分 GrossProfit - RD - SM を合算する
-        （XBRL-TAG-KLAC-1、フェーズD Step2-1でnormalized/からLayer3へ
-        切替）。GrossProfit/RD/SMの3フィールドを独立に「直近4件」
-        取得すると、いずれかのフィールドのタグ報告が停止・欠落している場合に
-        期末日が食い違い、存在しないデータをdict.get(end, 0)で暗黙的に0円
-        扱いしてしまう（LLY: RDが2022-2023年で停止したままGP/SMは2025-2026年
-        分が取れてしまいR&D控除漏れでTTM営業利益を過大算出、ASTS: GPが2023年
-        で停止しRD/SMは2025-2026年分のためGPが実質0扱いになる、という2種類の
-        不具合が確認された）。3フィールド共通の期末日（intersection）でのみ
-        合算し、共通期末日が4件未満の場合はフォールバック不可としてNoneを返す。
-
-        フィルタは既存動作を維持（is_annualのみ除外、is_ytdは除外しない。
-        is_ytdフィルタの扱いは本切替のスコープ外、別途判断）。
-        """
-        store = self._get_layer3_store(ticker)
-        if store is None:
-            return None
-        try:
-            def _by_end(field_name: str) -> dict:
-                q = (x for x in get_field_entries(store, field_name) if not x.get("is_annual"))
-                return {x["end"]: x["val"] for x in q}
-
-            gp = _by_end("gross_profit")
-            rd = _by_end("research_and_development")
-            sm = _by_end("selling_and_marketing")
-            common_ends = sorted(set(gp) & set(rd) & set(sm))[-4:]
-            if len(common_ends) < 4:
-                return None
-            return sum(gp[end] - rd[end] - sm[end] for end in common_ends)
-        except Exception:
-            return None
 
     def _calc_moat_inputs(self, ticker: str, roic: float | None = None, roic_reason: str = "ok") -> dict:
         """Moat Score計算用インプット（gross_margin_3yr_avg, roic, fcf_margin_3yr_avg）を返す

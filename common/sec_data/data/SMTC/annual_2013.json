@@ -18,6 +18,7 @@
   "pl": {
     "revenue": 578827000,
     "gross_profit": 314612000,
+    "cost_of_revenue": 264215000,
     "net_income": 41939000,
     "eps_diluted": 0.62,
     "eps_basic": 0.64,
@@ -29,7 +30,7 @@
   "cf": {
     "operating_cash_flow": 101968000,
     "capital_expenditure": 23266000,
-    "depreciation_and_amortization": 47144000,
+    "depreciation_and_amortization": 47100000,
     "stock_based_compensation": 24528000,
     "buyback": 7769000,
     "free_cash_flow": 78702000
@@ -39,50 +40,10 @@
     "shares_basic": 65809000
   },
   "other": {},
-  "bs_tag_sources": {
-    "goodwill": "Goodwill",
-    "intangible_assets_excl_goodwill": "IntangibleAssetsNetExcludingGoodwill"
-  },
   "bs_provenance": {
-    "total_assets": {
-      "accn": "0001445305-14-001181",
-      "filed": "2014-03-27",
-      "is_own_data": true,
-      "source": "layer3_val"
-    },
-    "stockholders_equity": {
-      "accn": "0001628280-16-013952",
-      "filed": "2016-03-31",
-      "is_own_data": true,
-      "source": "layer3_val"
-    },
-    "total_liabilities": {
-      "accn": "0001445305-14-001181",
-      "filed": "2014-03-27",
-      "is_own_data": true,
-      "source": "layer3_val"
-    },
     "cash_and_equivalents": {
       "accn": "0001628280-16-013952",
       "filed": "2016-03-31",
-      "is_own_data": true,
-      "source": "layer3_val"
-    },
-    "short_term_investments": {
-      "accn": "0001445305-14-001181",
-      "filed": "2014-03-27",
-      "is_own_data": true,
-      "source": "layer3_val"
-    },
-    "long_term_debt": {
-      "accn": "0001445305-14-001181",
-      "filed": "2014-03-27",
-      "is_own_data": true,
-      "source": "layer3_val"
-    },
-    "short_term_debt": {
-      "accn": "0001445305-14-001181",
-      "filed": "2014-03-27",
       "is_own_data": true,
       "source": "layer3_val"
     },
@@ -109,20 +70,69 @@
       "filed": "2014-03-27",
       "is_own_data": true,
       "source": "layer3_val"
+    },
+    "long_term_debt": {
+      "accn": "0001445305-14-001181",
+      "filed": "2014-03-27",
+      "is_own_data": true,
+      "source": "layer3_val"
+    },
+    "short_term_debt": {
+      "accn": "0001445305-14-001181",
+      "filed": "2014-03-27",
+      "is_own_data": true,
+      "source": "layer3_val"
+    },
+    "short_term_investments": {
+      "accn": "0001445305-14-001181",
+      "filed": "2014-03-27",
+      "is_own_data": true,
+      "source": "layer3_val"
+    },
+    "stockholders_equity": {
+      "accn": "0001628280-16-013952",
+      "filed": "2016-03-31",
+      "is_own_data": true,
+      "source": "layer3_val"
+    },
+    "total_assets": {
+      "accn": "0001445305-14-001181",
+      "filed": "2014-03-27",
+      "is_own_data": true,
+      "source": "layer3_val"
+    },
+    "total_liabilities": {
+      "accn": "0001445305-14-001181",
+      "filed": "2014-03-27",
+      "is_own_data": true,
+      "source": "layer3_val",
+      "derived": true
     }
   },
   "pl_provenance": {
-    "revenue": {
-      "accn": "0001445305-14-001181",
-      "filed": "2014-03-27",
-      "is_own_data": false,
-      "fy_tag": 2013
+    "cost_of_revenue": {
+      "accn": "0001445305-13-000732",
+      "filed": "2013-03-28",
+      "is_own_data": true,
+      "source": "layer3_val"
+    },
+    "eps_basic": {
+      "accn": "0001628280-15-002037",
+      "filed": "2015-03-30",
+      "is_own_data": true,
+      "source": "layer3_val"
+    },
+    "eps_diluted": {
+      "accn": "0001628280-15-002037",
+      "filed": "2015-03-30",
+      "is_own_data": true,
+      "source": "layer3_val"
     },
     "gross_profit": {
-      "accn": "0001445305-14-001181",
-      "filed": "2014-03-27",
-      "is_own_data": false,
-      "fy_tag": 2013
+      "accn": "0001628280-15-002037",
+      "filed": "2015-03-30",
+      "is_own_data": true,
+      "source": "layer3_val"
     },
     "net_income": {
       "accn": "0001628280-15-002037",
@@ -130,55 +140,49 @@
       "is_own_data": true,
       "source": "layer3_val"
     },
-    "eps_diluted": {
-      "accn": "0001445305-14-001181",
-      "filed": "2014-03-27",
-      "is_own_data": false,
-      "fy_tag": 2013
-    },
-    "eps_basic": {
-      "accn": "0001445305-14-001181",
-      "filed": "2014-03-27",
-      "is_own_data": false,
-      "fy_tag": 2013
+    "operating_income": {
+      "accn": "0001628280-15-002037",
+      "filed": "2015-03-30",
+      "is_own_data": true,
+      "source": "layer3_val"
     },
     "research_and_development": {
-      "accn": "0001445305-14-001181",
-      "filed": "2014-03-27",
-      "is_own_data": false,
-      "fy_tag": 2013
+      "accn": "0001628280-15-002037",
+      "filed": "2015-03-30",
+      "is_own_data": true,
+      "source": "layer3_val"
+    },
+    "revenue": {
+      "accn": "0001628280-15-002037",
+      "filed": "2015-03-30",
+      "is_own_data": true,
+      "source": "layer3_val"
     },
     "selling_and_marketing": {
       "accn": "0001445305-14-001181",
       "filed": "2014-03-27",
-      "is_own_data": false,
-      "fy_tag": 2013
+      "is_own_data": true,
+      "source": "layer3_val"
     },
     "selling_general_and_administrative": {
-      "accn": "0001445305-14-001181",
-      "filed": "2014-03-27",
-      "is_own_data": false,
-      "fy_tag": 2013
-    },
-    "operating_income": {
-      "accn": "0001445305-14-001181",
-      "filed": "2014-03-27",
-      "is_own_data": false,
-      "fy_tag": 2013
+      "accn": "0001628280-15-002037",
+      "filed": "2015-03-30",
+      "is_own_data": true,
+      "source": "layer3_val"
     }
   },
   "cf_provenance": {
-    "operating_cash_flow": {
-      "accn": "0001445305-14-001181",
-      "filed": "2014-03-27",
-      "is_own_data": false,
-      "fy_tag": 2013
+    "buyback": {
+      "accn": "0001628280-15-002037",
+      "filed": "2015-03-30",
+      "is_own_data": true,
+      "source": "layer3_val"
     },
     "capital_expenditure": {
-      "accn": "0001445305-14-001181",
-      "filed": "2014-03-27",
-      "is_own_data": false,
-      "fy_tag": 2013
+      "accn": "0001628280-15-002037",
+      "filed": "2015-03-30",
+      "is_own_data": true,
+      "source": "layer3_val"
     },
     "depreciation_and_amortization": {
       "accn": "0001628280-15-002037",
@@ -186,46 +190,31 @@
       "is_own_data": true,
       "source": "layer3_val"
     },
-    "stock_based_compensation": {
-      "accn": "0001445305-14-001181",
-      "filed": "2014-03-27",
-      "is_own_data": false,
-      "fy_tag": 2013
+    "operating_cash_flow": {
+      "accn": "0001628280-15-002037",
+      "filed": "2015-03-30",
+      "is_own_data": true,
+      "source": "layer3_val"
     },
-    "buyback": {
-      "accn": "0001445305-14-001181",
-      "filed": "2014-03-27",
-      "is_own_data": false,
-      "fy_tag": 2013
+    "stock_based_compensation": {
+      "accn": "0001628280-15-002037",
+      "filed": "2015-03-30",
+      "is_own_data": true,
+      "source": "layer3_val"
     }
   },
   "shares_provenance": {
-    "shares_diluted": {
-      "accn": "0001445305-14-001181",
-      "filed": "2014-03-27",
-      "is_own_data": false,
-      "fy_tag": 2013
-    },
     "shares_basic": {
-      "accn": "0001445305-14-001181",
-      "filed": "2014-03-27",
-      "is_own_data": false,
-      "fy_tag": 2013
+      "accn": "0001628280-15-002037",
+      "filed": "2015-03-30",
+      "is_own_data": true,
+      "source": "layer3_val"
+    },
+    "shares_diluted": {
+      "accn": "0001628280-15-002037",
+      "filed": "2015-03-30",
+      "is_own_data": true,
+      "source": "layer3_val"
     }
-  },
-  "replace_marks": {
-    "cash_and_equivalents": "annual_layer3_definition",
-    "current_assets": "annual_layer3_definition",
-    "current_liabilities": "annual_layer3_definition",
-    "goodwill": "annual_layer3_definition",
-    "intangible_assets_excl_goodwill": "annual_layer3_definition",
-    "long_term_debt": "annual_layer3_definition",
-    "short_term_debt": "annual_layer3_definition",
-    "short_term_investments": "annual_layer3_definition",
-    "stockholders_equity": "annual_layer3_definition",
-    "total_assets": "annual_layer3_definition",
-    "total_liabilities": "annual_layer3_definition",
-    "depreciation_and_amortization": "annual_layer3_definition",
-    "net_income": "annual_layer3_definition"
   }
 }
