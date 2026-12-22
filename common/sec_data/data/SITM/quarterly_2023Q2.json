@@ -6,6 +6,7 @@
     "total_assets": 745504000,
     "stockholders_equity": 708267000,
     "total_liabilities": 37237000,
+    "cash_and_equivalents": 30375000,
     "short_term_investments": 544299000,
     "current_assets": 662977000,
     "current_liabilities": 30462000,
@@ -32,8 +33,148 @@
     "shares_basic": 22074000
   },
   "other": {},
-  "bs_tag_sources": {
-    "intangible_assets_excl_goodwill": "FiniteLivedIntangibleAssetsNet"
+  "bs_provenance": {
+    "cash_and_equivalents": {
+      "accn": "0001451809-24-000220",
+      "filed": "2024-08-08",
+      "is_own_data": true,
+      "source": "layer3_val"
+    },
+    "current_assets": {
+      "accn": "0001451809-24-000014",
+      "filed": "2024-01-29",
+      "is_own_data": true,
+      "source": "layer3_val"
+    },
+    "current_liabilities": {
+      "accn": "0001451809-24-000014",
+      "filed": "2024-01-29",
+      "is_own_data": true,
+      "source": "layer3_val"
+    },
+    "intangible_assets_excl_goodwill": {
+      "accn": "0001451809-24-000014",
+      "filed": "2024-01-29",
+      "is_own_data": true,
+      "source": "layer3_val"
+    },
+    "short_term_investments": {
+      "accn": "0001451809-24-000014",
+      "filed": "2024-01-29",
+      "is_own_data": true,
+      "source": "layer3_val"
+    },
+    "stockholders_equity": {
+      "accn": "0001451809-24-000279",
+      "filed": "2024-11-07",
+      "is_own_data": true,
+      "source": "layer3_val"
+    },
+    "total_assets": {
+      "accn": "0001451809-24-000014",
+      "filed": "2024-01-29",
+      "is_own_data": true,
+      "source": "layer3_val"
+    },
+    "total_liabilities": {
+      "accn": "0001451809-24-000014",
+      "filed": "2024-01-29",
+      "is_own_data": true,
+      "source": "layer3_val"
+    }
+  },
+  "pl_provenance": {
+    "cost_of_revenue": {
+      "accn": "0001451809-24-000220",
+      "filed": "2024-08-08",
+      "is_own_data": true,
+      "source": "layer3_val"
+    },
+    "eps_basic": {
+      "accn": "0001451809-24-000220",
+      "filed": "2024-08-08",
+      "is_own_data": true,
+      "source": "layer3_val"
+    },
+    "eps_diluted": {
+      "accn": "0001451809-24-000220",
+      "filed": "2024-08-08",
+      "is_own_data": true,
+      "source": "layer3_val"
+    },
+    "gross_profit": {
+      "accn": "0001451809-24-000220",
+      "filed": "2024-08-08",
+      "is_own_data": true,
+      "source": "layer3_val"
+    },
+    "net_income": {
+      "accn": "0001451809-24-000220",
+      "filed": "2024-08-08",
+      "is_own_data": true,
+      "source": "layer3_val"
+    },
+    "operating_income": {
+      "accn": "0001451809-24-000220",
+      "filed": "2024-08-08",
+      "is_own_data": true,
+      "source": "layer3_val"
+    },
+    "research_and_development": {
+      "accn": "0001451809-24-000220",
+      "filed": "2024-08-08",
+      "is_own_data": true,
+      "source": "layer3_val"
+    },
+    "revenue": {
+      "accn": "0001451809-24-000220",
+      "filed": "2024-08-08",
+      "is_own_data": true,
+      "source": "layer3_val"
+    },
+    "selling_general_and_administrative": {
+      "accn": "0001451809-24-000220",
+      "filed": "2024-08-08",
+      "is_own_data": true,
+      "source": "layer3_val"
+    }
+  },
+  "cf_provenance": {
+    "depreciation_and_amortization": {
+      "accn": "0001451809-24-000220",
+      "filed": "2024-08-08",
+      "is_own_data": true,
+      "source": "layer3_val"
+    },
+    "operating_cash_flow": {
+      "accn": "0001451809-24-000220",
+      "filed": "2024-08-08",
+      "is_own_data": true,
+      "source": "layer3_val"
+    },
+    "stock_based_compensation": {
+      "accn": "0001451809-24-000220",
+      "filed": "2024-08-08",
+      "is_own_data": true,
+      "source": "layer3_val"
+    }
+  },
+  "shares_provenance": {
+    "shares_basic": {
+      "accn": "0001451809-24-000220",
+      "filed": "2024-08-08",
+      "is_own_data": true,
+      "source": "layer3_val"
+    },
+    "shares_diluted": {
+      "accn": "0001451809-24-000220",
+      "filed": "2024-08-08",
+      "is_own_data": true,
+      "source": "layer3_val"
+    }
+  },
+  "replace_marks": {
+    "operating_cash_flow": "val_suspect:neighbor_outlier"
   },
   "data_quality": {
     "sga_gap_warning": true,
@@ -42,8 +183,5 @@
     "gap_amount": 21276000,
     "gap_ratio": 1.0,
     "note": "S&M未取得かつSGA総額$21M（売上比77%）。企業がSGA内訳を非開示の可能性。投資強度が過小になる場合があります"
-  },
-  "replace_marks": {
-    "operating_cash_flow": "val_suspect:neighbor_outlier"
   }
 }

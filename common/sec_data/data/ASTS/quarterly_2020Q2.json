@@ -4,23 +4,124 @@
   "form": "10-Q",
   "bs": {
     "total_assets": 232571334,
+    "stockholders_equity": 5000001,
     "total_liabilities": 25917307,
     "cash_and_equivalents": 399260,
     "current_assets": 496623,
     "current_liabilities": 204608
   },
   "pl": {
+    "revenue": 402000,
+    "gross_profit": -370000,
+    "cost_of_revenue": 772000,
     "net_income": -8675977,
-    "eps_diluted": null,
+    "eps_diluted": 0,
     "operating_income": -153931
   },
   "cf": {
-    "operating_cash_flow": -9198353
+    "operating_cash_flow": -9198353,
+    "depreciation_and_amortization": 185000,
+    "stock_based_compensation": 129000
   },
   "shares": {},
   "other": {},
+  "bs_provenance": {
+    "cash_and_equivalents": {
+      "accn": "0001213900-20-021916",
+      "filed": "2020-08-13",
+      "is_own_data": true,
+      "source": "layer3_val"
+    },
+    "current_assets": {
+      "accn": "0001213900-20-021916",
+      "filed": "2020-08-13",
+      "is_own_data": true,
+      "source": "layer3_val"
+    },
+    "current_liabilities": {
+      "accn": "0001213900-20-021916",
+      "filed": "2020-08-13",
+      "is_own_data": true,
+      "source": "layer3_val"
+    },
+    "stockholders_equity": {
+      "accn": "0001493152-21-010599",
+      "filed": "2021-05-06",
+      "is_own_data": true,
+      "source": "layer3_val"
+    },
+    "total_assets": {
+      "accn": "0001213900-20-021916",
+      "filed": "2020-08-13",
+      "is_own_data": true,
+      "source": "layer3_val"
+    },
+    "total_liabilities": {
+      "accn": "0001493152-21-010599",
+      "filed": "2021-05-06",
+      "is_own_data": true,
+      "source": "layer3_val"
+    }
+  },
+  "pl_provenance": {
+    "cost_of_revenue": {
+      "accn": "0001493152-21-020153",
+      "filed": "2021-08-16",
+      "is_own_data": true,
+      "source": "layer3_val"
+    },
+    "eps_diluted": {
+      "accn": "0001213900-20-021916",
+      "filed": "2020-08-13",
+      "is_own_data": true,
+      "source": "layer3_val"
+    },
+    "gross_profit": {
+      "accn": "0001493152-21-020153",
+      "filed": "2021-08-16",
+      "is_own_data": true,
+      "source": "layer3_val"
+    },
+    "net_income": {
+      "accn": "0001493152-21-010599",
+      "filed": "2021-05-06",
+      "is_own_data": true,
+      "source": "layer3_val"
+    },
+    "operating_income": {
+      "accn": "0001213900-20-021916",
+      "filed": "2020-08-13",
+      "is_own_data": true,
+      "source": "layer3_val"
+    },
+    "revenue": {
+      "accn": "0001493152-21-020153",
+      "filed": "2021-08-16",
+      "is_own_data": true,
+      "source": "layer3_val"
+    }
+  },
+  "cf_provenance": {
+    "depreciation_and_amortization": {
+      "accn": "0001493152-21-020153",
+      "filed": "2021-08-16",
+      "is_own_data": true,
+      "source": "layer3_val"
+    },
+    "operating_cash_flow": {
+      "accn": "0001493152-21-020153",
+      "filed": "2021-08-16",
+      "is_own_data": true,
+      "source": "layer3_val"
+    },
+    "stock_based_compensation": {
+      "accn": "0001493152-21-020153",
+      "filed": "2021-08-16",
+      "is_own_data": true,
+      "source": "layer3_val"
+    }
+  },
   "replace_marks": {
-    "operating_cash_flow": "val_suspect:neighbor_outlier",
-    "eps_diluted": "layer3_zero_parser_nonzero"
+    "operating_cash_flow": "val_suspect:neighbor_outlier"
   }
 }

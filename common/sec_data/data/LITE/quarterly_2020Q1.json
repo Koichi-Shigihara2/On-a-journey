@@ -2,42 +2,76 @@
   "ticker": "LITE",
   "period": "2020Q1",
   "form": "10-Q",
-  "bs": {
-    "total_assets": 2867800000,
-    "stockholders_equity": 1561300000,
-    "total_liabilities": 1306500000,
-    "cash_and_equivalents": 539000000,
-    "short_term_investments": 291900000,
-    "current_assets": 1423200000,
-    "current_liabilities": 316800000,
-    "goodwill": 368900000,
-    "intangible_assets_excl_goodwill": 376600000
-  },
+  "bs": {},
   "pl": {
     "revenue": 449900000,
-    "gross_profit": 167700000,
     "net_income": 47600000,
-    "eps_diluted": 0.61,
-    "eps_basic": 0.62,
     "research_and_development": 49900000,
     "selling_general_and_administrative": 56700000,
     "operating_income": 59800000
   },
   "cf": {
-    "operating_cash_flow": 87500000,
-    "depreciation_and_amortization": 31600000,
+    "depreciation_and_amortization": 50400000,
     "stock_based_compensation": 16700000
   },
-  "shares": {
-    "shares_diluted": 77600000,
-    "shares_basic": 76900000
+  "shares": {},
+  "other": {},
+  "pl_provenance": {
+    "net_income": {
+      "accn": "0001633978-21-000004",
+      "filed": "2021-02-02",
+      "is_own_data": true,
+      "source": "layer3_val",
+      "derived": true
+    },
+    "operating_income": {
+      "accn": "0001633978-21-000004",
+      "filed": "2021-02-02",
+      "is_own_data": true,
+      "source": "layer3_val",
+      "derived": true
+    },
+    "research_and_development": {
+      "accn": "0001633978-21-000004",
+      "filed": "2021-02-02",
+      "is_own_data": true,
+      "source": "layer3_val",
+      "derived": true
+    },
+    "revenue": {
+      "accn": "0001633978-21-000004",
+      "filed": "2021-02-02",
+      "is_own_data": true,
+      "source": "layer3_val",
+      "derived": true
+    },
+    "selling_general_and_administrative": {
+      "accn": "0001633978-21-000004",
+      "filed": "2021-02-02",
+      "is_own_data": true,
+      "source": "layer3_val",
+      "derived": true
+    }
   },
-  "other": {
-    "rpo": 414900000
+  "cf_provenance": {
+    "depreciation_and_amortization": {
+      "accn": "0001633978-21-000004",
+      "filed": "2021-02-02",
+      "is_own_data": true,
+      "source": "layer3_val",
+      "derived": true
+    },
+    "stock_based_compensation": {
+      "accn": "0001633978-21-000004",
+      "filed": "2021-02-02",
+      "is_own_data": true,
+      "source": "layer3_val",
+      "derived": true
+    }
   },
-  "bs_tag_sources": {
-    "goodwill": "Goodwill",
-    "intangible_assets_excl_goodwill": "IntangibleAssetsNetExcludingGoodwill"
+  "replace_marks": {
+    "cost_of_revenue": "gp_identity_broken",
+    "gross_profit": "gp_identity_broken"
   },
   "data_quality": {
     "sga_gap_warning": true,

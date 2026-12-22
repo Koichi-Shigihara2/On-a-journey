@@ -12,13 +12,13 @@
     "short_term_debt": 50000000,
     "current_assets": 1415000000,
     "current_liabilities": 1944000000,
-    "restricted_cash": 172000000,
     "goodwill": 1295000000,
     "intangible_assets_excl_goodwill": 22000000,
     "preferred_stock": 0
   },
   "pl": {
     "revenue": 5177000000,
+    "cost_of_revenue": 120000000,
     "net_income": 971000000,
     "eps_diluted": 3.72,
     "eps_basic": 3.78,
@@ -29,7 +29,7 @@
   "cf": {
     "operating_cash_flow": 1599000000,
     "capital_expenditure": 102000000,
-    "depreciation_and_amortization": 214000000,
+    "depreciation_and_amortization": 216000000,
     "stock_based_compensation": 326000000,
     "buyback": 839000000,
     "free_cash_flow": 1497000000
@@ -38,190 +38,175 @@
     "shares_diluted": 261000000,
     "shares_basic": 257000000
   },
-  "other": {
-    "rpo": 887000000
-  },
-  "bs_tag_sources": {
-    "goodwill": "Goodwill",
-    "intangible_assets_excl_goodwill": "FiniteLivedIntangibleAssetsNet",
-    "preferred_stock": "PreferredStockValue"
-  },
+  "other": {},
   "bs_provenance": {
-    "total_assets": {
-      "accn": "0000896878-17-000130",
-      "filed": "2017-09-01",
-      "is_own_data": true,
-      "fy_tag": 2017
-    },
-    "stockholders_equity": {
-      "accn": "0000896878-17-000130",
-      "filed": "2017-09-01",
-      "is_own_data": true,
-      "fy_tag": 2017
-    },
-    "total_liabilities": {
-      "accn": "0000896878-17-000130",
-      "filed": "2017-09-01",
-      "is_own_data": true,
-      "fy_tag": 2017
-    },
     "cash_and_equivalents": {
-      "accn": "0000896878-17-000130",
-      "filed": "2017-09-01",
-      "is_own_data": true,
-      "fy_tag": 2017
-    },
-    "short_term_investments": {
-      "accn": "0000896878-17-000130",
-      "filed": "2017-09-01",
-      "is_own_data": true,
-      "fy_tag": 2017
-    },
-    "long_term_debt": {
-      "accn": "0000896878-17-000130",
-      "filed": "2017-09-01",
-      "is_own_data": true,
-      "fy_tag": 2017
-    },
-    "short_term_debt": {
-      "accn": "0000896878-17-000130",
-      "filed": "2017-09-01",
-      "is_own_data": true,
-      "fy_tag": 2017
-    },
-    "current_assets": {
-      "accn": "0000896878-17-000130",
-      "filed": "2017-09-01",
-      "is_own_data": true,
-      "fy_tag": 2017
-    },
-    "current_liabilities": {
-      "accn": "0000896878-17-000130",
-      "filed": "2017-09-01",
-      "is_own_data": true,
-      "fy_tag": 2017
-    },
-    "restricted_cash": {
       "accn": "0000896878-19-000132",
       "filed": "2019-08-30",
-      "is_own_data": false,
-      "fy_tag": 2019
+      "is_own_data": true,
+      "source": "layer3_val"
+    },
+    "current_assets": {
+      "accn": "0000896878-18-000171",
+      "filed": "2018-08-31",
+      "is_own_data": true,
+      "source": "layer3_val"
+    },
+    "current_liabilities": {
+      "accn": "0000896878-18-000171",
+      "filed": "2018-08-31",
+      "is_own_data": true,
+      "source": "layer3_val"
     },
     "goodwill": {
-      "accn": "0000896878-17-000130",
-      "filed": "2017-09-01",
+      "accn": "0000896878-19-000132",
+      "filed": "2019-08-30",
       "is_own_data": true,
-      "fy_tag": 2017
+      "source": "layer3_val"
     },
     "intangible_assets_excl_goodwill": {
-      "accn": "0000896878-17-000130",
-      "filed": "2017-09-01",
+      "accn": "0000896878-18-000171",
+      "filed": "2018-08-31",
       "is_own_data": true,
-      "fy_tag": 2017
+      "source": "layer3_val"
+    },
+    "long_term_debt": {
+      "accn": "0000896878-18-000171",
+      "filed": "2018-08-31",
+      "is_own_data": true,
+      "source": "layer3_val"
     },
     "preferred_stock": {
-      "accn": "0000896878-17-000130",
-      "filed": "2017-09-01",
+      "accn": "0000896878-18-000171",
+      "filed": "2018-08-31",
       "is_own_data": true,
-      "fy_tag": 2017
+      "source": "layer3_val"
+    },
+    "short_term_debt": {
+      "accn": "0000896878-18-000171",
+      "filed": "2018-08-31",
+      "is_own_data": true,
+      "source": "layer3_val"
+    },
+    "short_term_investments": {
+      "accn": "0000896878-18-000171",
+      "filed": "2018-08-31",
+      "is_own_data": true,
+      "source": "layer3_val"
+    },
+    "stockholders_equity": {
+      "accn": "0000896878-20-000148",
+      "filed": "2020-08-31",
+      "is_own_data": true,
+      "source": "layer3_val"
+    },
+    "total_assets": {
+      "accn": "0000896878-18-000171",
+      "filed": "2018-08-31",
+      "is_own_data": true,
+      "source": "layer3_val"
+    },
+    "total_liabilities": {
+      "accn": "0000896878-18-000171",
+      "filed": "2018-08-31",
+      "is_own_data": true,
+      "source": "layer3_val"
     }
   },
   "pl_provenance": {
-    "revenue": {
+    "cost_of_revenue": {
       "accn": "0000896878-17-000130",
       "filed": "2017-09-01",
       "is_own_data": true,
-      "fy_tag": 2017
-    },
-    "net_income": {
-      "accn": "0000896878-17-000130",
-      "filed": "2017-09-01",
-      "is_own_data": true,
-      "fy_tag": 2017
-    },
-    "eps_diluted": {
-      "accn": "0000896878-17-000130",
-      "filed": "2017-09-01",
-      "is_own_data": true,
-      "fy_tag": 2017
+      "source": "layer3_val"
     },
     "eps_basic": {
-      "accn": "0000896878-17-000130",
-      "filed": "2017-09-01",
+      "accn": "0000896878-19-000132",
+      "filed": "2019-08-30",
       "is_own_data": true,
-      "fy_tag": 2017
+      "source": "layer3_val"
     },
-    "research_and_development": {
-      "accn": "0000896878-17-000130",
-      "filed": "2017-09-01",
+    "eps_diluted": {
+      "accn": "0000896878-19-000132",
+      "filed": "2019-08-30",
       "is_own_data": true,
-      "fy_tag": 2017
+      "source": "layer3_val"
     },
-    "selling_and_marketing": {
-      "accn": "0000896878-17-000130",
-      "filed": "2017-09-01",
+    "net_income": {
+      "accn": "0000896878-19-000132",
+      "filed": "2019-08-30",
       "is_own_data": true,
-      "fy_tag": 2017
+      "source": "layer3_val"
     },
     "operating_income": {
-      "accn": "0000896878-17-000130",
-      "filed": "2017-09-01",
+      "accn": "0000896878-19-000132",
+      "filed": "2019-08-30",
       "is_own_data": true,
-      "fy_tag": 2017
+      "source": "layer3_val"
+    },
+    "research_and_development": {
+      "accn": "0000896878-19-000132",
+      "filed": "2019-08-30",
+      "is_own_data": true,
+      "source": "layer3_val"
+    },
+    "revenue": {
+      "accn": "0000896878-19-000132",
+      "filed": "2019-08-30",
+      "is_own_data": true,
+      "source": "layer3_val"
+    },
+    "selling_and_marketing": {
+      "accn": "0000896878-19-000132",
+      "filed": "2019-08-30",
+      "is_own_data": true,
+      "source": "layer3_val"
     }
   },
   "cf_provenance": {
-    "operating_cash_flow": {
-      "accn": "0000896878-17-000130",
-      "filed": "2017-09-01",
+    "buyback": {
+      "accn": "0000896878-19-000132",
+      "filed": "2019-08-30",
       "is_own_data": true,
-      "fy_tag": 2017
+      "source": "layer3_val"
     },
     "capital_expenditure": {
-      "accn": "0000896878-17-000130",
-      "filed": "2017-09-01",
+      "accn": "0000896878-19-000132",
+      "filed": "2019-08-30",
       "is_own_data": true,
-      "fy_tag": 2017
+      "source": "layer3_val"
     },
     "depreciation_and_amortization": {
-      "accn": "0000896878-17-000130",
-      "filed": "2017-09-01",
+      "accn": "0000896878-19-000132",
+      "filed": "2019-08-30",
       "is_own_data": true,
-      "fy_tag": 2017
+      "source": "layer3_val"
+    },
+    "operating_cash_flow": {
+      "accn": "0000896878-19-000132",
+      "filed": "2019-08-30",
+      "is_own_data": true,
+      "source": "layer3_val"
     },
     "stock_based_compensation": {
-      "accn": "0000896878-17-000130",
-      "filed": "2017-09-01",
+      "accn": "0000896878-19-000132",
+      "filed": "2019-08-30",
       "is_own_data": true,
-      "fy_tag": 2017
-    },
-    "buyback": {
-      "accn": "0000896878-17-000130",
-      "filed": "2017-09-01",
-      "is_own_data": true,
-      "fy_tag": 2017
+      "source": "layer3_val"
     }
   },
   "shares_provenance": {
-    "shares_diluted": {
-      "accn": "0000896878-17-000130",
-      "filed": "2017-09-01",
-      "is_own_data": true,
-      "fy_tag": 2017
-    },
     "shares_basic": {
-      "accn": "0000896878-17-000130",
-      "filed": "2017-09-01",
+      "accn": "0000896878-19-000132",
+      "filed": "2019-08-30",
       "is_own_data": true,
-      "fy_tag": 2017
-    }
-  },
-  "other_provenance": {
-    "rpo": {
-      "accn": "0000896878-17-000130",
-      "filed": "2017-09-01",
+      "source": "layer3_val"
+    },
+    "shares_diluted": {
+      "accn": "0000896878-19-000132",
+      "filed": "2019-08-30",
       "is_own_data": true,
-      "fy_tag": 2017
+      "source": "layer3_val"
     }
   }
 }

@@ -8,6 +8,7 @@
     "total_liabilities": 1539600000,
     "cash_and_equivalents": 1085000000,
     "short_term_investments": 230600000,
+    "long_term_debt": 1541800000,
     "current_assets": 1883000000,
     "current_liabilities": 304200000,
     "goodwill": 368900000,
@@ -15,8 +16,6 @@
   },
   "pl": {
     "revenue": 457800000,
-    "gross_profit": 189100000,
-    "cost_of_revenue": 256300000,
     "net_income": 49100000,
     "eps_diluted": 0.63,
     "eps_basic": 0.64,
@@ -25,7 +24,6 @@
     "operating_income": 74800000
   },
   "cf": {
-    "operating_cash_flow": 162300000,
     "depreciation_and_amortization": 47300000,
     "stock_based_compensation": 20200000
   },
@@ -36,9 +34,151 @@
   "other": {
     "rpo": 464200000
   },
-  "bs_tag_sources": {
-    "goodwill": "Goodwill",
-    "intangible_assets_excl_goodwill": "IntangibleAssetsNetExcludingGoodwill"
+  "bs_provenance": {
+    "cash_and_equivalents": {
+      "accn": "0001633978-20-000003",
+      "filed": "2020-02-04",
+      "is_own_data": true,
+      "source": "layer3_val"
+    },
+    "current_assets": {
+      "accn": "0001633978-20-000003",
+      "filed": "2020-02-04",
+      "is_own_data": true,
+      "source": "layer3_val"
+    },
+    "current_liabilities": {
+      "accn": "0001633978-20-000003",
+      "filed": "2020-02-04",
+      "is_own_data": true,
+      "source": "layer3_val"
+    },
+    "goodwill": {
+      "accn": "0001633978-20-000003",
+      "filed": "2020-02-04",
+      "is_own_data": true,
+      "source": "layer3_val"
+    },
+    "intangible_assets_excl_goodwill": {
+      "accn": "0001633978-20-000003",
+      "filed": "2020-02-04",
+      "is_own_data": true,
+      "source": "layer3_val"
+    },
+    "long_term_debt": {
+      "accn": "0001633978-20-000003",
+      "filed": "2020-02-04",
+      "is_own_data": true,
+      "source": "layer3_val"
+    },
+    "short_term_investments": {
+      "accn": "0001633978-20-000003",
+      "filed": "2020-02-04",
+      "is_own_data": true,
+      "source": "layer3_val"
+    },
+    "stockholders_equity": {
+      "accn": "0001633978-21-000009",
+      "filed": "2021-05-12",
+      "is_own_data": true,
+      "source": "layer3_val"
+    },
+    "total_assets": {
+      "accn": "0001633978-20-000003",
+      "filed": "2020-02-04",
+      "is_own_data": true,
+      "source": "layer3_val"
+    },
+    "total_liabilities": {
+      "accn": "0001633978-20-000003",
+      "filed": "2020-02-04",
+      "is_own_data": true,
+      "source": "layer3_val"
+    }
+  },
+  "pl_provenance": {
+    "eps_basic": {
+      "accn": "0001628280-21-017799",
+      "filed": "2021-08-31",
+      "is_own_data": true,
+      "source": "layer3_val"
+    },
+    "eps_diluted": {
+      "accn": "0001628280-21-017799",
+      "filed": "2021-08-31",
+      "is_own_data": true,
+      "source": "layer3_val"
+    },
+    "net_income": {
+      "accn": "0001628280-21-017799",
+      "filed": "2021-08-31",
+      "is_own_data": true,
+      "source": "layer3_val"
+    },
+    "operating_income": {
+      "accn": "0001628280-21-017799",
+      "filed": "2021-08-31",
+      "is_own_data": true,
+      "source": "layer3_val"
+    },
+    "research_and_development": {
+      "accn": "0001628280-21-017799",
+      "filed": "2021-08-31",
+      "is_own_data": true,
+      "source": "layer3_val"
+    },
+    "revenue": {
+      "accn": "0001628280-21-017799",
+      "filed": "2021-08-31",
+      "is_own_data": true,
+      "source": "layer3_val"
+    },
+    "selling_general_and_administrative": {
+      "accn": "0001628280-21-017799",
+      "filed": "2021-08-31",
+      "is_own_data": true,
+      "source": "layer3_val"
+    }
+  },
+  "cf_provenance": {
+    "depreciation_and_amortization": {
+      "accn": "0001633978-21-000004",
+      "filed": "2021-02-02",
+      "is_own_data": true,
+      "source": "layer3_val"
+    },
+    "stock_based_compensation": {
+      "accn": "0001633978-21-000004",
+      "filed": "2021-02-02",
+      "is_own_data": true,
+      "source": "layer3_val"
+    }
+  },
+  "shares_provenance": {
+    "shares_basic": {
+      "accn": "0001628280-21-017799",
+      "filed": "2021-08-31",
+      "is_own_data": true,
+      "source": "layer3_val"
+    },
+    "shares_diluted": {
+      "accn": "0001628280-21-017799",
+      "filed": "2021-08-31",
+      "is_own_data": true,
+      "source": "layer3_val"
+    }
+  },
+  "other_provenance": {
+    "rpo": {
+      "accn": "0001633978-20-000003",
+      "filed": "2020-02-04",
+      "is_own_data": true,
+      "source": "layer3_val"
+    }
+  },
+  "replace_marks": {
+    "cost_of_revenue": "gp_identity_broken",
+    "gross_profit": "gp_identity_broken"
   },
   "data_quality": {
     "sga_gap_warning": true,
