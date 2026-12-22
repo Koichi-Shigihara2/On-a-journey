@@ -29,11 +29,36 @@ def invested_capital(equity: float, total_debt: float, cash: float) -> float:
     return equity + total_debt - cash
 
 
+def _record_end(bs_lines, rec: dict) -> Optional[str]:
+    """申告の貸借対照表の当期の時点。現金の行が無い申告（GEV）は、載っている行のいちばん新しい時点"""
+    ds = [d for (_k, d) in bs_lines.record_values(rec)]
+    return max(ds) if ds else None
+
+
+def _layer3_has_long_term_debt(ticker: str, end: Optional[str]) -> bool:
+    """Layer3 の long_term_debt に、期末 end の値（0 でも）があるか（どの申告の値でも）。作れなければ False"""
+    if not end:
+        return False
+    try:
+        import contextlib
+        import io
+        from .layer3_builder import build_ticker_store
+        with contextlib.redirect_stdout(io.StringIO()):
+            store = build_ticker_store(ticker)
+        entries = ((store or {}).get("fields") or {}).get("long_term_debt", {}).get("entries") or []
+        return any(e.get("end") == end and e.get("val") is not None for e in entries)
+    except Exception:
+        return False
+
+
 def resolve_long_term_debt(ticker: str, data_dir: str, ann: dict) -> tuple:
     """年次ファイルの長期債務を、別の期で代用せずに決める。戻り値: (値 or None, 根拠)
 
     根拠: "reported"（年次の値。明示の 0 を含む）・"bs_lines_no_row"（年次の値は None だが、その年次の申告の貸借対照表に
     借入金の行も近い名前の行も無いと bs_lines が確かめた＝0）・"unconfirmed"（確かめられない＝値は None）
+
+    「行なし」は、その年次の申告1つの貸借対照表だけを見た判定。Layer3 に同じ期末の値が（あとの申告の比較列などで）
+    あるなら 0 とは言えないので "unconfirmed" にする（GEV FY2025: 10-K に行が無く、2026Q3 の 10-Q の比較列に 265M）
     """
     bs = ann.get("bs") or {}
     v = bs.get("long_term_debt")
@@ -51,6 +76,8 @@ def resolve_long_term_debt(ticker: str, data_dir: str, ann: dict) -> tuple:
         rec = recs.get(accn)
         if rec and rec.get("status") == "ok" and rec.get("concepts") and \
                 "long_term_debt" in bs_lines.zero_fields_with_10k(rec, recs):
+            if _layer3_has_long_term_debt(ticker, _record_end(bs_lines, rec)):
+                return None, "unconfirmed"
             return 0.0, "bs_lines_no_row"
     return None, "unconfirmed"
 
