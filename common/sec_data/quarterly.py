@@ -168,6 +168,10 @@ TICKER_RESTRICTIONS: dict[str, dict] = {
     },
     "HEI": {
         "cash_concept": "CashAndCashEquivalentsAtCarryingValue",
+        # FY2026（2026-10-31）の10-Kから貸借対照表の「Cash and cash equivalents」の行のタグが
+        # CashCashEquivalentsRestrictedCash...（値 236,728千＝行の値、制限付き現金の別行なし）に変わった
+        # （原本 R5 で確認、2026-12-23）。固定したタグに値が無い期だけ使う（Layer3 の期ごとの優先順位マージ）
+        "cash_concept_fallback": "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
         "note": "CPRTと同型。CashAndCashEquivalentsAtCarryingValueが2022年"
                 "まで機能しているが、新設タグの方が2025年まで新しいため"
                 "無対応だと2022年以前を含め過大計上になる。既存タグへ固定して"

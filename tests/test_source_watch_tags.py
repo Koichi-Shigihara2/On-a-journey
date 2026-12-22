@@ -22,7 +22,8 @@ def _facts(accn, end, tags):
 DEFS = {"rpo": {"candidates": ["RevenueRemainingPerformanceObligation"]},
         "revenue": {"candidates": ["Revenues", "RevenueFromContractWithCustomerExcludingAssessedTax"]},
         "stock_based_compensation": {"candidates": ["ShareBasedCompensation"]},
-        "net_income": {"candidates": ["NetIncomeLoss"]}}
+        "net_income": {"candidates": ["NetIncomeLoss"]},
+        "operating_cash_flow": {"candidates": ["NetCashProvidedByUsedInOperatingActivities"]}}
 
 
 def test_tag_gap_switch_outside_dup():
@@ -31,11 +32,13 @@ def test_tag_gap_switch_outside_dup():
         "revenue": {"entries": [_e(d, 100.0, "Revenues") for d in ("2025-09-30", "2025-12-31", "2026-03-31")]
                     + [_e("2026-06-30", 200.0, "RevenueFromContractWithCustomerExcludingAssessedTax")]},
         "stock_based_compensation": {"entries": [_e("2025-06-30", 3.0, "ShareBasedCompensation")]},
+        "operating_cash_flow": {"entries": [_e("2025-06-30", 7.0, "NetCashProvidedByUsedInOperatingActivities")]},
         "net_income": {"entries": [_e("2025-09-30", 1.0, "NetIncomeLoss"), _e("2025-10-02", 1.0, "NetIncomeLoss"), _e("2026-06-30", 1.0, "NetIncomeLoss")]},
     }}
     items = sw.tag_items("X", store, _facts("a1", "2026-06-30", ["StockOptionPlanExpense"]), DEFS)
     kinds = {(i["kind"], i["match"]) for i in items}
-    assert ("tag_gap", "rpo") in kinds                                                    # 前の年の同じ四半期に値、今は無い
+    assert ("tag_gap", "operating_cash_flow") in kinds                                    # 前の年の同じ四半期に値、今は無い
+    assert ("tag_gap", "rpo") not in kinds                                                # RPO は開示が申告ごと（無いのは途切れでない）
     assert ("tag_switch", "revenue Revenues→RevenueFromContractWithCustomerExcludingAssessedTax") in kinds   # 2.0倍
     assert ("tag_outside", "stock_based_compensation StockOptionPlanExpense") in kinds   # 候補外のタグに値、項目に値なし
     assert ("dup_period", "net_income 2025-09-30/2025-10-02") in kinds
@@ -69,3 +72,13 @@ def test_tag_gap_only_when_rules_cannot_fill():
     got = {(i["kind"], i["match"]) for i in sw.tag_items("X", store, _facts("a1", "2026-06-30", []), defs)}
     assert ("tag_gap", "short_term_investments") not in got and ("tag_gap", "goodwill") not in got
     assert ("tag_gap", "long_term_debt") in got
+
+
+def test_hei_cash_tag_fallback_after_10k_tag_change():
+    """HEI FY2026（2026-10-31）の10-Kから現金の行のタグが CashCashEquivalentsRestrictedCash... に変わった（原本 R5 の行の値 236,728千）。
+    固定したタグに値が無い期だけ fallback を使うので、それまでの期のタグは変わらない"""
+    from common.sec_data import layer3_builder as lb
+    ov = lb._get_ticker_field_override({}, "HEI", "cash_and_equivalents")
+    assert ov["override_concept"] == "CashAndCashEquivalentsAtCarryingValue"
+    assert ov["fallback_concepts"] == ["CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents"]
+    assert not lb._get_ticker_field_override({}, "CPRT", "cash_and_equivalents").get("fallback_concepts")

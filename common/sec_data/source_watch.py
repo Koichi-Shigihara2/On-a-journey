@@ -28,6 +28,10 @@ RESULT_FILE = os.path.join(_DIR, "data", "_source_watch.json")
 CIK_LOOKUP = os.path.join(_REPO, "config", "cik_lookup.csv")
 CONCEPT_DEFS = os.path.join(_REPO, "config", "sec_concept_definitions.json")
 
+# 4aの対象外: 申告ごとに開示するかが決まる項目。RPO は 10-Q に載せない期・銘柄があり（BROS は 2026 の 10-Q に無い）、
+# 別の項目での代用は許さない（PARSER-LAYER3 段7b の決定）ので、前の年に値があって今は無いのは開示が無いだけで途切れではない
+# （候補外のタグに値がある件は 4c が拾う）
+DISCLOSURE_OPTIONAL = ("rpo",)
 # 出力（理論株価・判定・funda・Stonks・ROTCE・P/TBV等）に効く項目（4aの対象）
 KEY_FIELDS = (
     "revenue", "operating_cash_flow", "capital_expenditure", "stock_based_compensation", "depreciation_and_amortization",
@@ -94,7 +98,7 @@ def tag_items(ticker: str, store: Dict[str, Any], company_facts: Dict[str, Any],
         ents = [e for e in get_field_entries(store, field) if not e.get("is_ytd") and e.get("val") is not None]
         at_end = [e for e in ents if e["end"] == end]
         prev = sorted((e for e in ents if e["end"] < end and _days(e["end"], end) <= 400), key=lambda e: e["end"])
-        if field in KEY_FIELDS:
+        if field in KEY_FIELDS and field not in DISCLOSURE_OPTIONAL:
             yago = [e for e in ents if 350 <= _days(e["end"], end) <= 380 and e.get("val") not in (0, 0.0)]
             # 決めた補いの規則（bs_lines.py: 申告の貸借対照表の行・行なしの0・直近の10-Kの年度末の値）でも埋まらない件だけ
             if yago and not at_end and not (cands & in_latest) and not covered_by_rules(field, ents, end):

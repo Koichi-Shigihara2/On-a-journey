@@ -301,7 +301,13 @@ def _get_ticker_field_override(concept_defs: dict, ticker: str, field_name: str)
         return {"field": field_name, "action": "exclude"}
     for key, (target_field, action) in _TICKER_CONCEPT_OVERRIDE_KEYS.items():
         if target_field == field_name and restrictions.get(key):
-            return {"field": field_name, "action": action, "override_concept": restrictions[key]}
+            out = {"field": field_name, "action": action, "override_concept": restrictions[key]}
+            # 固定したタグのあとに足す候補（固定したタグに値が無い期だけ使う。期ごとの優先順位マージ）。
+            # 例: HEI は FY2026 の10-K から現金の行のタグが CashCashEquivalentsRestrictedCash... に変わった
+            fallback = restrictions.get(key.replace("_concept", "_concept_fallback"))
+            if fallback:
+                out["fallback_concepts"] = list(fallback) if isinstance(fallback, (list, tuple)) else [fallback]
+            return out
     return None
 
 
@@ -1867,7 +1873,7 @@ def build_ticker_store(ticker: str) -> dict | None:
             # なる問題を避けるため、SOFI等のnoteが要求する「単一タグに
             # 固定」を実現する）。
             override_field_def = dict(field_def)
-            override_field_def["candidates"] = [override["override_concept"]]
+            override_field_def["candidates"] = [override["override_concept"]] + list(override.get("fallback_concepts") or [])
             raw_entries, source_tag = extract_field_raw_entries(
                 company_facts, override_field_def, field_name, ticker,
             )
