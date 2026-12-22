@@ -277,6 +277,8 @@ def _patch_main(monkeypatch, j, k_ok=True, k_detail="すべて正常"):
     # [M]（SECの一次データの鮮度）は実データの_freshness.jsonを読むため、正常に固定する
     monkeypatch.setattr(sh, "_check_m", lambda: {"label": "✅", "ok": True, "detail": "OK", "critical": False})
     monkeypatch.setattr(sh, "get_registered_tickers", lambda: [])
+    # 継続日数の履歴（common/_health_history.json）は実データ。J の問題が3日続くと🔴に昇格して終了コードが1になるため、空に固定する
+    monkeypatch.setattr("common.health_history.load_history", lambda *a, **k: {"days": [], "problems": {}})
     # [N]（見出しの積み足しの鮮度）は実データの headlines/ を読むため、正常に固定する
     monkeypatch.setattr(sh, "_check_n", lambda: {"label": "✅", "ok": True, "detail": "OK", "critical": False})
     monkeypatch.setattr(sh, "_check_o", lambda: {"label": "✅", "ok": True, "detail": "OK", "critical": False})
