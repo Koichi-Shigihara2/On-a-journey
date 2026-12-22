@@ -62,7 +62,7 @@
     }
   },
   "upside_percent": 35.1,
-  "calculation_date": "2026-12-23T06:47:54+09:00",
+  "calculation_date": "2026-12-23T07:45:20+09:00",
   "formula": "Koichi式 v8.2.0（動的WACC + two_stage DCF + FCFベース自動判定 + 成長オプション）",
   "dcf_type": "two_stage",
   "growth": {
@@ -239,7 +239,7 @@
       "total_transient_amount": 297000,
       "ai_assessment": {
         "assessment": "transient",
-        "reasoning": "すべての項目がマクロ変動による一時的影響と明記されており、事業運営上の構造的問題ではなく一過性の調整と判断される。"
+        "reasoning": "すべての項目の理由がマクロ変動による一時的影響と明記されており、事業運営上の構造的問題を示す内容ではない。"
       }
     },
     "action": "flagged",
@@ -294,17 +294,17 @@
     "fiscal_year": 2026,
     "applied": true,
     "sector_guard": "none",
-    "net_debt_period": "Cash=2026Q3/Debt=FY2026",
+    "net_debt_period": "2026Q3",
     "cash_missing": false,
     "sti_approximated": false,
     "sti_residual_pct": null,
     "sti_quarterly_missing": false,
     "sti_estimated_zero": false,
     "sti_last_confirmed_zero_year": null,
-    "ltdebt_estimated_zero": true,
-    "ltdebt_last_confirmed_zero_year": 2022,
-    "stdebt_estimated_zero": true,
-    "stdebt_last_confirmed_zero_year": 2022,
+    "ltdebt_estimated_zero": false,
+    "ltdebt_last_confirmed_zero_year": null,
+    "stdebt_estimated_zero": false,
+    "stdebt_last_confirmed_zero_year": null,
     "finance_lease": {
       "value": 0.0,
       "end": null,
@@ -489,6 +489,7 @@
     "qx": true,
     "qy": true
   },
+  "method_change": "PARSER-LAYER3-SINGLE-SOURCE-1-8",
   "method_change_applied": [
     "FCF-DEFINITION-SINGLE-SOURCE-1",
     "FCF-DEFINITION-SINGLE-SOURCE-1-2",
@@ -528,7 +529,9 @@
     "PARSER-LAYER3-SINGLE-SOURCE-1-4",
     "PARSER-LAYER3-SINGLE-SOURCE-1-5",
     "PARSER-LAYER3-SINGLE-SOURCE-1-6",
-    "PARSER-LAYER3-SINGLE-SOURCE-1-7"
+    "PARSER-LAYER3-SINGLE-SOURCE-1-7",
+    "ROIC-PERIOD-MIX-1",
+    "PARSER-LAYER3-SINGLE-SOURCE-1-8"
   ],
   "iv_move": null,
   "fcf_history": [
@@ -566,17 +569,17 @@
     "short_term_debt": 0.0,
     "net_debt": -633561000.0,
     "sbc_ttm": 6790000,
-    "net_debt_period": "Cash=2026Q3/Debt=FY2026",
+    "net_debt_period": "2026Q3",
     "cash_missing": false,
     "sti_approximated": false,
     "sti_residual_pct": null,
     "sti_quarterly_missing": false,
     "sti_estimated_zero": false,
     "sti_last_confirmed_zero_year": null,
-    "ltdebt_estimated_zero": true,
-    "ltdebt_last_confirmed_zero_year": 2022,
-    "stdebt_estimated_zero": true,
-    "stdebt_last_confirmed_zero_year": 2022,
+    "ltdebt_estimated_zero": false,
+    "ltdebt_last_confirmed_zero_year": null,
+    "stdebt_estimated_zero": false,
+    "stdebt_last_confirmed_zero_year": null,
     "finance_lease": {
       "value": 0.0,
       "end": null,

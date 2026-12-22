@@ -25,7 +25,7 @@
   "intrinsic_value_rf_rate": 0.050110001564025876,
   "v0": 7743507016.6552925,
   "v0_note": "v0はβ込みCAPMベース（intrinsic_value_betaの参考値）。メインの理論株価計算根拠はdcf_components.v0_rm（market_return 10%固定・βなし）を参照すること。",
-  "alpha": 0.47061540194465834,
+  "alpha": 0.4202729875840265,
   "alpha_was_capped": false,
   "future_values": {
     "1年後": -44.19,
@@ -62,7 +62,7 @@
     }
   },
   "upside_percent": -114.4,
-  "calculation_date": "2026-12-23T06:36:27+09:00",
+  "calculation_date": "2026-12-23T07:35:15+09:00",
   "formula": "Koichi式 v8.2.0（動的WACC + tapering DCF + FCFベース自動判定 + 成長オプション）",
   "dcf_type": "tapering",
   "growth": {
@@ -219,7 +219,7 @@
       "total_transient_amount": 27000000,
       "ai_assessment": {
         "assessment": "transient",
-        "reasoning": "マクロ変動による一時的影響と明記されており、事業運営上の一過性費用と判断される。構造的な収益力悪化を示す内容ではない。"
+        "reasoning": "マクロ変動による一時的影響と明記されており、事業運営上の構造的な問題ではなく一過性の費用であるため。"
       }
     },
     "action": "flagged",
@@ -326,8 +326,8 @@
       -3576000000.0
     ],
     "diluted_shares": 351608504,
-    "roe_10yr_avg": 0.11205128617729962,
-    "roe_years_used": 5,
+    "roe_10yr_avg": 0.10006499704381583,
+    "roe_years_used": 6,
     "roe_outlier_adj": false,
     "current_price": 279.80999755859375,
     "latest_revenue": 25533000000.0,
@@ -351,7 +351,7 @@
     "moat_phase1_years_uncapped": 4,
     "pv_high": 2044777269.5024521,
     "pv_terminal": 5698729747.152841,
-    "roe_used": 0.11205128617729962,
+    "roe_used": 0.10006499704381583,
     "fcf_floor_applied": 0.0,
     "fcf_floor_used_in_base": false,
     "fcf_growth_floor": 0.15,
@@ -360,7 +360,7 @@
     "bull_multiplier": 1.2,
     "rpo_pv": 0.0,
     "growth_option_pv": 0,
-    "alpha_uncapped": 0.47061540194465834,
+    "alpha_uncapped": 0.4202729875840265,
     "per_gaap_ttm_sec": 22.51340380911231,
     "per_forward_yf": 20.453066,
     "market_cap_sec": 98383574645.8208,
@@ -406,7 +406,7 @@
     "checks": {
       "pt_shares_consistency": {
         "pass": true,
-        "detail": "(V₀ $8.61B + RPO $0.00B + GO $0.00B) / 0.352B + BS $-64.80/株 = $-40.30 (差異0.00%、α=0.471は参考値・P_t未乗算)"
+        "detail": "(V₀ $8.61B + RPO $0.00B + GO $0.00B) / 0.352B + BS $-64.80/株 = $-40.30 (差異0.00%、α=0.420は参考値・P_t未乗算)"
       },
       "dcf_components": {
         "pass": true,
@@ -414,7 +414,7 @@
       },
       "formula_verification": {
         "pass": true,
-        "detail": "α計算: ROE 11.2% × 60% / Rm 10.00% × 0.7 = 0.4706 (実際0.4706)"
+        "detail": "α計算: ROE 10.0% × 60% / Rm 10.00% × 0.7 = 0.4203 (実際0.4203)"
       },
       "anomaly_detection": {
         "pass": false,
@@ -446,10 +446,11 @@
     "matrix": "②収益性系",
     "quadrant": "左下",
     "label": "割高×低ROE",
-    "key_metric_y": "ROE_avg (5yr) = 11.2%",
+    "key_metric_y": "ROE_avg (6yr) = 10.0%",
     "qx": false,
     "qy": false
   },
+  "method_change": "PARSER-LAYER3-SINGLE-SOURCE-1-8",
   "method_change_applied": [
     "FCF-DEFINITION-SINGLE-SOURCE-1",
     "FCF-DEFINITION-SINGLE-SOURCE-1-2",
@@ -489,7 +490,9 @@
     "PARSER-LAYER3-SINGLE-SOURCE-1-4",
     "PARSER-LAYER3-SINGLE-SOURCE-1-5",
     "PARSER-LAYER3-SINGLE-SOURCE-1-6",
-    "PARSER-LAYER3-SINGLE-SOURCE-1-7"
+    "PARSER-LAYER3-SINGLE-SOURCE-1-7",
+    "ROIC-PERIOD-MIX-1",
+    "PARSER-LAYER3-SINGLE-SOURCE-1-8"
   ],
   "iv_move": null,
   "fcf_history": [

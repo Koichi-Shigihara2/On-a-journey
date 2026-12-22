@@ -62,7 +62,7 @@
     }
   },
   "upside_percent": 26.9,
-  "calculation_date": "2026-12-23T06:37:32+09:00",
+  "calculation_date": "2026-12-23T07:36:10+09:00",
   "formula": "Koichi式 v8.2.0（動的WACC + two_stage DCF + FCFベース自動判定 + 成長オプション）",
   "dcf_type": "two_stage",
   "growth": {
@@ -245,7 +245,7 @@
       "total_transient_amount": 23746000.0,
       "ai_assessment": {
         "assessment": "transient",
-        "reasoning": "すべての項目がマクロ変動による一時的影響と明記されており、事業運営上の構造的問題ではなく一過性の信用コスト増加を示す。"
+        "reasoning": "マクロ変動による一時的影響と明記された貸倒引当金の異常変動であり、外部要因による一過性の調整と判断される。"
       }
     },
     "action": "flagged",
@@ -388,7 +388,7 @@
     "high_growth_rate_used": 0.308297005024907,
     "high_growth_years": 7,
     "terminal_growth_used": 0.035,
-    "moat_score": 0.5217,
+    "moat_score": 0.5076,
     "moat_score_source": "measured",
     "moat_score_n_present": 3,
     "moat_phase1_years": 7,
@@ -495,6 +495,7 @@
     "qx": true,
     "qy": false
   },
+  "method_change": "PARSER-LAYER3-SINGLE-SOURCE-1-8",
   "method_change_applied": [
     "FCF-DEFINITION-SINGLE-SOURCE-1",
     "FCF-DEFINITION-SINGLE-SOURCE-1-2",
@@ -534,34 +535,36 @@
     "PARSER-LAYER3-SINGLE-SOURCE-1-4",
     "PARSER-LAYER3-SINGLE-SOURCE-1-5",
     "PARSER-LAYER3-SINGLE-SOURCE-1-6",
-    "PARSER-LAYER3-SINGLE-SOURCE-1-7"
+    "PARSER-LAYER3-SINGLE-SOURCE-1-7",
+    "ROIC-PERIOD-MIX-1",
+    "PARSER-LAYER3-SINGLE-SOURCE-1-8"
   ],
   "iv_move": null,
   "fcf_history": [
     {
       "year": 2021,
-      "fcf": 276589000,
-      "fcf_margin": 26.9
+      "fcf": 250520000,
+      "fcf_margin": 24.4
     },
     {
       "year": 2022,
-      "fcf": 383146000,
-      "fcf_margin": 22.9
+      "fcf": 353518000,
+      "fcf_margin": 21.1
     },
     {
       "year": 2023,
-      "fcf": 632368000,
-      "fcf_margin": 29.7
+      "fcf": 597548000,
+      "fcf_margin": 28.1
     },
     {
       "year": 2024,
-      "fcf": 835884000,
-      "fcf_margin": 31.1
+      "fcf": 775103000,
+      "fcf_margin": 28.9
     },
     {
       "year": 2025,
-      "fcf": 1000557000,
-      "fcf_margin": 29.2
+      "fcf": 914717000,
+      "fcf_margin": 26.7
     }
   ],
   "financial_health": {

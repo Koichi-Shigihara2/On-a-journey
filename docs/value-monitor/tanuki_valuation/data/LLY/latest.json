@@ -62,7 +62,7 @@
     }
   },
   "upside_percent": -31.0,
-  "calculation_date": "2026-12-23T06:38:53+09:00",
+  "calculation_date": "2026-12-23T07:37:24+09:00",
   "formula": "Koichi式 v8.2.0（動的WACC + two_stage DCF + FCFベース自動判定 + 成長オプション）",
   "dcf_type": "two_stage",
   "growth": {
@@ -276,7 +276,7 @@
     "cash_missing": false,
     "sti_approximated": false,
     "sti_residual_pct": null,
-    "sti_quarterly_missing": true,
+    "sti_quarterly_missing": false,
     "sti_estimated_zero": false,
     "sti_last_confirmed_zero_year": null,
     "ltdebt_estimated_zero": false,
@@ -344,7 +344,7 @@
       6434500000.0
     ],
     "diluted_shares": 893400000,
-    "roe_10yr_avg": 0.5325182713825203,
+    "roe_10yr_avg": 0.5320968130371384,
     "roe_years_used": 10,
     "roe_outlier_adj": true,
     "current_price": 1321.719970703125,
@@ -369,7 +369,7 @@
     "moat_phase1_years_uncapped": 8,
     "pv_high": 251858228106.67133,
     "pv_terminal": 1558440096772.834,
-    "roe_used": 0.5325182713825203,
+    "roe_used": 0.5320968130371384,
     "fcf_floor_applied": 0.0,
     "fcf_floor_used_in_base": false,
     "fcf_growth_floor": 0.15,
@@ -378,7 +378,7 @@
     "bull_multiplier": 1.2,
     "rpo_pv": 0.0,
     "growth_option_pv": 0,
-    "alpha_uncapped": 2.236576739806585,
+    "alpha_uncapped": 2.234806614755981,
     "per_gaap_ttm_sec": 42.81499152732524,
     "per_forward_yf": 25.731087,
     "market_cap_sec": 1180824621826.1719,
@@ -408,7 +408,7 @@
     "insider_buy_count": 0,
     "insider_sell_count": 1,
     "insider_net_direction": "Sell優勢",
-    "insider_latest_date": "2026-12-02",
+    "insider_latest_date": "2026-12-22",
     "revenue_ttm": 86462000000,
     "revenue_ttm_end": "2026-09-30",
     "analyst_vs_iv": 75.4,
@@ -432,7 +432,7 @@
       },
       "formula_verification": {
         "pass": true,
-        "detail": "α計算: ROE 53.3% × 60% / Rm 10.00% × 0.7 = 2.2366 → cap適用 → 0.7000"
+        "detail": "α計算: ROE 53.2% × 60% / Rm 10.00% × 0.7 = 2.2348 → cap適用 → 0.7000"
       },
       "anomaly_detection": {
         "pass": true,
@@ -469,6 +469,7 @@
     "qx": false,
     "qy": true
   },
+  "method_change": "PARSER-LAYER3-SINGLE-SOURCE-1-8",
   "method_change_applied": [
     "FCF-DEFINITION-SINGLE-SOURCE-1",
     "FCF-DEFINITION-SINGLE-SOURCE-1-2",
@@ -508,7 +509,9 @@
     "PARSER-LAYER3-SINGLE-SOURCE-1-4",
     "PARSER-LAYER3-SINGLE-SOURCE-1-5",
     "PARSER-LAYER3-SINGLE-SOURCE-1-6",
-    "PARSER-LAYER3-SINGLE-SOURCE-1-7"
+    "PARSER-LAYER3-SINGLE-SOURCE-1-7",
+    "ROIC-PERIOD-MIX-1",
+    "PARSER-LAYER3-SINGLE-SOURCE-1-8"
   ],
   "iv_move": null,
   "fcf_history": [
@@ -524,12 +527,12 @@
     },
     {
       "year": 2023,
-      "fcf": 792500000,
+      "fcf": 792000000,
       "fcf_margin": 2.3
     },
     {
       "year": 2024,
-      "fcf": 3760100000,
+      "fcf": 3760000000,
       "fcf_margin": 8.3
     },
     {
@@ -550,7 +553,7 @@
     "cash_missing": false,
     "sti_approximated": false,
     "sti_residual_pct": null,
-    "sti_quarterly_missing": true,
+    "sti_quarterly_missing": false,
     "sti_estimated_zero": false,
     "sti_last_confirmed_zero_year": null,
     "ltdebt_estimated_zero": false,

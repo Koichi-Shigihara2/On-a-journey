@@ -62,7 +62,7 @@
     }
   },
   "upside_percent": -41.2,
-  "calculation_date": "2026-12-23T06:44:33+09:00",
+  "calculation_date": "2026-12-23T07:42:19+09:00",
   "formula": "Koichi式 v8.2.0（動的WACC + two_stage DCF + FCFベース自動判定 + 成長オプション）",
   "dcf_type": "two_stage",
   "growth": {
@@ -239,7 +239,7 @@
       "total_transient_amount": 603000000,
       "ai_assessment": {
         "assessment": "transient",
-        "reasoning": "すべての項目の理由欄に「一過性の事業再編費用」と明記されており、事業運営上の一時的なリストラ費用と判断される。"
+        "reasoning": "すべての項目が『一過性の事業再編費用』と明記されており、事業運営上の一時的なリストラ費用と判断される。"
       }
     },
     "action": "flagged",
@@ -366,7 +366,7 @@
       5151000000.0
     ],
     "diluted_shares": 460900000,
-    "roe_10yr_avg": 0.3417467616052462,
+    "roe_10yr_avg": 0.341779166188679,
     "roe_years_used": 10,
     "roe_outlier_adj": false,
     "current_price": 574.3200073242188,
@@ -391,7 +391,7 @@
     "moat_phase1_years_uncapped": 6,
     "pv_high": 49851613260.35749,
     "pv_terminal": 70030268775.92316,
-    "roe_used": 0.3417467616052462,
+    "roe_used": 0.341779166188679,
     "fcf_floor_applied": 0.0,
     "fcf_floor_used_in_base": false,
     "fcf_growth_floor": 0.15,
@@ -400,7 +400,7 @@
     "bull_multiplier": 1.2,
     "rpo_pv": 0.0,
     "growth_option_pv": 0,
-    "alpha_uncapped": 1.4353363987420338,
+    "alpha_uncapped": 1.4354724979924516,
     "per_gaap_ttm_sec": 22.37377156417314,
     "per_forward_yf": 17.74192,
     "market_cap_sec": 264704091375.73242,
@@ -454,7 +454,7 @@
       },
       "formula_verification": {
         "pass": true,
-        "detail": "α計算: ROE 34.2% × 60% / Rm 10.00% × 0.7 = 1.4353 → cap適用 → 0.7000"
+        "detail": "α計算: ROE 34.2% × 60% / Rm 10.00% × 0.7 = 1.4355 → cap適用 → 0.7000"
       },
       "anomaly_detection": {
         "pass": true,
@@ -491,6 +491,7 @@
     "qx": false,
     "qy": false
   },
+  "method_change": "PARSER-LAYER3-SINGLE-SOURCE-1-8",
   "method_change_applied": [
     "FCF-DEFINITION-SINGLE-SOURCE-1",
     "FCF-DEFINITION-SINGLE-SOURCE-1-2",
@@ -530,7 +531,9 @@
     "PARSER-LAYER3-SINGLE-SOURCE-1-4",
     "PARSER-LAYER3-SINGLE-SOURCE-1-5",
     "PARSER-LAYER3-SINGLE-SOURCE-1-6",
-    "PARSER-LAYER3-SINGLE-SOURCE-1-7"
+    "PARSER-LAYER3-SINGLE-SOURCE-1-7",
+    "ROIC-PERIOD-MIX-1",
+    "PARSER-LAYER3-SINGLE-SOURCE-1-8"
   ],
   "iv_move": null,
   "fcf_history": [

@@ -62,7 +62,7 @@
     }
   },
   "upside_percent": 35.5,
-  "calculation_date": "2026-12-23T06:45:00+09:00",
+  "calculation_date": "2026-12-23T07:42:43+09:00",
   "formula": "Koichi式 v8.2.0（動的WACC + two_stage DCF + FCFベース自動判定 + 成長オプション）",
   "dcf_type": "two_stage",
   "growth": {
@@ -122,8 +122,8 @@
   },
   "scenario_valuations": {
     "bear": {
-      "growth_rate": 0.239,
-      "intrinsic_value_per_share": 25.68
+      "growth_rate": 0.233,
+      "intrinsic_value_per_share": 25.24
     },
     "base": {
       "growth_rate": 0.295,
@@ -227,7 +227,7 @@
       "total_transient_amount": 2743000.0,
       "ai_assessment": {
         "assessment": "transient",
-        "reasoning": "すべての項目がマクロ変動による一時的影響と明記されており、事業運営上の一過性問題を示すため構造的な悪化とは判断されない。"
+        "reasoning": "すべての項目がマクロ変動による一時的影響と明記されており、事業運営上の構造的問題ではなく外部要因による一過性の貸倒引当金繰入と判断される。"
       }
     },
     "action": "flagged",
@@ -372,7 +372,7 @@
     "high_growth_rate_used": 0.29545266871159576,
     "high_growth_years": 4,
     "terminal_growth_used": 0.035,
-    "moat_score": 0.2,
+    "moat_score": 0.1879,
     "moat_score_source": "measured",
     "moat_score_n_present": 2,
     "moat_phase1_years": 4,
@@ -479,6 +479,7 @@
     "qx": true,
     "qy": false
   },
+  "method_change": "PARSER-LAYER3-SINGLE-SOURCE-1-8",
   "method_change_applied": [
     "FCF-DEFINITION-SINGLE-SOURCE-1",
     "FCF-DEFINITION-SINGLE-SOURCE-1-2",
@@ -518,34 +519,36 @@
     "PARSER-LAYER3-SINGLE-SOURCE-1-4",
     "PARSER-LAYER3-SINGLE-SOURCE-1-5",
     "PARSER-LAYER3-SINGLE-SOURCE-1-6",
-    "PARSER-LAYER3-SINGLE-SOURCE-1-7"
+    "PARSER-LAYER3-SINGLE-SOURCE-1-7",
+    "ROIC-PERIOD-MIX-1",
+    "PARSER-LAYER3-SINGLE-SOURCE-1-8"
   ],
   "iv_move": null,
   "fcf_history": [
     {
       "year": 2021,
-      "fcf": 10447000,
-      "fcf_margin": 5.2
+      "fcf": 4812000,
+      "fcf_margin": 2.4
     },
     {
       "year": 2022,
-      "fcf": -1643000,
-      "fcf_margin": -0.6
+      "fcf": -7360000,
+      "fcf_margin": -2.5
     },
     {
       "year": 2023,
-      "fcf": 79616000,
-      "fcf_margin": 19.8
+      "fcf": 70333000,
+      "fcf_margin": 17.4
     },
     {
       "year": 2024,
-      "fcf": 90544000,
-      "fcf_margin": 18.4
+      "fcf": 92428000,
+      "fcf_margin": 18.8
     },
     {
       "year": 2025,
-      "fcf": 98825000,
-      "fcf_margin": 15.9
+      "fcf": 90319000,
+      "fcf_margin": 14.5
     }
   ],
   "financial_health": {
@@ -613,7 +616,7 @@
   "phase1_growth_auto_adjusted": true,
   "recommended_g": 0.29545266871159576,
   "fcf_margin_bear_mult_applied": true,
-  "fcf_margin_note": "FCFマージン悪化(18.0%→15.9%) BEAR補正係数=0.882",
+  "fcf_margin_note": "FCFマージン悪化(16.9%→14.5%) BEAR補正係数=0.858",
   "guidance_gap": {
     "status": "ok",
     "growth_gap_pt": 14.4,
@@ -671,7 +674,7 @@
     "damodaran_year": 2025,
     "rev_cagr_3yr": 0.2912633417793986,
     "rev_cagr_5yr": 0.3643607489978873,
-    "g_fundamental": -0.04893952478667691,
+    "g_fundamental": -0.032091556604894746,
     "recommended_g_median": 0.29545266871159576,
     "recommended_g": 0.29545266871159576,
     "growth_blend_s": 0.0,
@@ -686,8 +689,8 @@
       "過去実績(3yr:29.1% / 5yr:36.4%)と整合 ✅"
     ],
     "warnings": [],
-    "fcf_margin_bear_multiplier": 0.8817,
-    "fcf_margin_note": "FCFマージン悪化(18.0%→15.9%) BEAR補正係数=0.882"
+    "fcf_margin_bear_multiplier": 0.858,
+    "fcf_margin_note": "FCFマージン悪化(16.9%→14.5%) BEAR補正係数=0.858"
   },
   "erp": 0.0107,
   "dilution_severity": "low",

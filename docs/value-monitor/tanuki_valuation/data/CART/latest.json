@@ -62,7 +62,7 @@
     }
   },
   "upside_percent": 86.4,
-  "calculation_date": "2026-12-23T06:36:17+09:00",
+  "calculation_date": "2026-12-23T07:35:06+09:00",
   "formula": "Koichi式 v8.2.0（動的WACC + two_stage DCF + FCFベース自動判定 + 成長オプション）",
   "dcf_type": "two_stage",
   "growth": {
@@ -245,7 +245,7 @@
       "total_transient_amount": 11000000.0,
       "ai_assessment": {
         "assessment": "transient",
-        "reasoning": "マクロ変動による一時的影響と明記された貸倒引当金の異常変動分であり、事業運営の構造的悪化ではなく外部要因による一過性費用と判断される。"
+        "reasoning": "全ての項目がマクロ変動による一時的影響と明記されており、外部要因による一過性の貸倒引当金増加であるため事業運営上の構造的悪化とは判断されない。"
       }
     },
     "action": "flagged",
@@ -455,7 +455,7 @@
   "tanuki_score": "BUY",
   "funda_score": 80,
   "score_comment": "割安圏(86%)で買い余地大、FCF黒字、売上安定成長",
-  "timing_score": 70,
+  "timing_score": 80,
   "upside_band": {
     "key": "strong",
     "label": "割安圏",
@@ -514,7 +514,9 @@
     "PARSER-LAYER3-SINGLE-SOURCE-1-4",
     "PARSER-LAYER3-SINGLE-SOURCE-1-5",
     "PARSER-LAYER3-SINGLE-SOURCE-1-6",
-    "PARSER-LAYER3-SINGLE-SOURCE-1-7"
+    "PARSER-LAYER3-SINGLE-SOURCE-1-7",
+    "ROIC-PERIOD-MIX-1",
+    "PARSER-LAYER3-SINGLE-SOURCE-1-8"
   ],
   "iv_move": null,
   "fcf_history": [
@@ -684,7 +686,7 @@
     "ttm_rev_yoy": 0.1420313790255987,
     "growth_model": "median",
     "growth_model_reason": "CAGR_max=14.2%のため候補の重み付き平均モデル適用",
-    "hype_phase_used": 3,
+    "hype_phase_used": 2,
     "signals": [
       "業界平均Retail (General)(12.8%)の1.1倍以内 ✅",
       "過去実績(3yr:13.6% / 5yr:N/A)と整合 ✅"

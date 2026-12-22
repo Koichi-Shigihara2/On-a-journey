@@ -62,7 +62,7 @@
     }
   },
   "upside_percent": -89.0,
-  "calculation_date": "2026-12-23T06:43:02+09:00",
+  "calculation_date": "2026-12-23T07:40:54+09:00",
   "formula": "Koichi式 v8.2.0（動的WACC + two_stage DCF + FCFベース自動判定 + 成長オプション）",
   "dcf_type": "two_stage",
   "growth": {
@@ -233,7 +233,7 @@
       "total_transient_amount": 232000000,
       "ai_assessment": {
         "assessment": "transient",
-        "reasoning": "すべての項目の理由欄に「一過性の事業再編費用」と明記されており、事業運営上の一時的な費用と判断される。"
+        "reasoning": "すべての項目が「一過性の事業再編費用」と明記されており、事業運営上の一時的なリストラ費用と判断される。"
       }
     },
     "action": "flagged",
@@ -358,7 +358,7 @@
     "high_growth_rate_used": 0.026350000000000002,
     "high_growth_years": 5,
     "terminal_growth_used": 0.03,
-    "moat_score": 0.3453,
+    "moat_score": 0.3492,
     "moat_score_source": "measured",
     "moat_score_n_present": 3,
     "moat_phase1_years": 5,
@@ -522,6 +522,7 @@
     "qx": false,
     "qy": false
   },
+  "method_change": "PARSER-LAYER3-SINGLE-SOURCE-1-8",
   "method_change_applied": [
     "FCF-DEFINITION-SINGLE-SOURCE-1",
     "FCF-DEFINITION-SINGLE-SOURCE-1-2",
@@ -561,7 +562,9 @@
     "PARSER-LAYER3-SINGLE-SOURCE-1-4",
     "PARSER-LAYER3-SINGLE-SOURCE-1-5",
     "PARSER-LAYER3-SINGLE-SOURCE-1-6",
-    "PARSER-LAYER3-SINGLE-SOURCE-1-7"
+    "PARSER-LAYER3-SINGLE-SOURCE-1-7",
+    "ROIC-PERIOD-MIX-1",
+    "PARSER-LAYER3-SINGLE-SOURCE-1-8"
   ],
   "iv_move": null,
   "fcf_history": [
@@ -577,13 +580,13 @@
     },
     {
       "year": 2023,
-      "fcf": 4301000000,
-      "fcf_margin": 13.0
+      "fcf": 4599000000,
+      "fcf_margin": 13.9
     },
     {
       "year": 2024,
-      "fcf": 4933000000,
-      "fcf_margin": 14.2
+      "fcf": 5226000000,
+      "fcf_margin": 15.1
     },
     {
       "year": 2025,

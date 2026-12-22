@@ -62,7 +62,7 @@
     }
   },
   "upside_percent": -62.3,
-  "calculation_date": "2026-12-23T06:35:34+09:00",
+  "calculation_date": "2026-12-23T07:34:25+09:00",
   "formula": "Koichi式 v8.2.0（動的WACC + three_stage DCF + FCFベース自動判定 + 成長オプション）",
   "dcf_type": "three_stage",
   "growth": {
@@ -536,6 +536,7 @@
     "qx": false,
     "qy": false
   },
+  "method_change": "PARSER-LAYER3-SINGLE-SOURCE-1-8",
   "method_change_applied": [
     "FCF-DEFINITION-SINGLE-SOURCE-1",
     "FCF-DEFINITION-SINGLE-SOURCE-1-2",
@@ -575,7 +576,9 @@
     "PARSER-LAYER3-SINGLE-SOURCE-1-4",
     "PARSER-LAYER3-SINGLE-SOURCE-1-5",
     "PARSER-LAYER3-SINGLE-SOURCE-1-6",
-    "PARSER-LAYER3-SINGLE-SOURCE-1-7"
+    "PARSER-LAYER3-SINGLE-SOURCE-1-7",
+    "ROIC-PERIOD-MIX-1",
+    "PARSER-LAYER3-SINGLE-SOURCE-1-8"
   ],
   "iv_move": null,
   "fcf_history": [
@@ -706,7 +709,7 @@
   "segment_ttm_applied": false,
   "phase1_growth_original": 0.246,
   "phase1_growth_auto_adjusted": false,
-  "recommended_g": 0.21933826406284856,
+  "recommended_g": 0.2272465830375547,
   "fcf_margin_bear_mult_applied": false,
   "fcf_margin_note": null,
   "guidance_gap": {
@@ -766,19 +769,18 @@
     "damodaran_year": 2025,
     "rev_cagr_3yr": 0.13643599335368428,
     "rev_cagr_5yr": 0.2882389065515516,
-    "g_fundamental": 0.007465146171846676,
-    "recommended_g_median": 0.21933826406284856,
-    "recommended_g": 0.21933826406284856,
+    "g_fundamental": -0.03421113344978742,
+    "recommended_g_median": 0.2272465830375547,
+    "recommended_g": 0.2272465830375547,
     "growth_blend_s": 0.0,
-    "rec_evidence_weight": 4.149302923436934,
+    "rec_evidence_weight": 4.0,
     "rev_cagr_2yr": null,
     "ttm_rev_yoy": 0.41867799044556153,
     "growth_model": "median",
     "growth_model_reason": "CAGR_max=28.8%のため候補の重み付き平均モデル適用",
     "hype_phase_used": 4,
     "signals": [
-      "過去実績(3yr:13.6% / 5yr:28.8%)と整合 ✅",
-      "RR×ROIC(0.7%)：再投資より還元重視型、または期待値先行 ℹ️"
+      "過去実績(3yr:13.6% / 5yr:28.8%)と整合 ✅"
     ],
     "warnings": [
       "業界平均Semiconductor(9.6%)の2.6倍超 ⚠️"

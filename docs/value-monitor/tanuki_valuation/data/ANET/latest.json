@@ -1,19 +1,19 @@
 {
-  "intrinsic_value_per_share": 223.33732711409033,
+  "intrinsic_value_per_share": 223.3378312225381,
   "intrinsic_value_beta": 140.08,
   "upside_percent_beta": -38.1,
   "intrinsic_value_rf": 1043.26,
   "upside_percent_rf": 361.0,
   "reverse_growth": {
     "status": "ok",
-    "reverse_g": 0.27094806226882606,
+    "reverse_g": 0.2709471641445361,
     "reason": null,
     "consensus_growth": 0.4003,
     "consensus_growth_raw": 0.4003,
     "consensus_growth_clamped": false,
     "fcf_multiple": {
       "status": "ok",
-      "value": 0.7180823790349677,
+      "value": 0.7180806724591093,
       "reason": null
     },
     "years_needed": {
@@ -23,7 +23,7 @@
     }
   },
   "intrinsic_value_rf_rate": 0.050110001564025876,
-  "v0": 164864027311.91565,
+  "v0": 164864419125.98877,
   "v0_note": "v0はβ込みCAPMベース（intrinsic_value_betaの参考値）。メインの理論株価計算根拠はdcf_components.v0_rm（market_return 10%固定・βなし）を参照すること。",
   "alpha": 0.8,
   "alpha_was_capped": true,
@@ -62,7 +62,7 @@
     }
   },
   "upside_percent": -1.3,
-  "calculation_date": "2026-12-23T06:46:47+09:00",
+  "calculation_date": "2026-12-23T07:44:18+09:00",
   "formula": "Koichi式 v8.2.0（動的WACC + two_stage DCF + FCFベース自動判定 + 成長オプション）",
   "dcf_type": "two_stage",
   "growth": {
@@ -142,58 +142,58 @@
   },
   "maturity_profile": null,
   "dcf_components": {
-    "v0": 164864027311.91565,
-    "pv_high_growth": 54573187560.78616,
-    "pv_terminal": 110290839751.1295,
+    "v0": 164864419125.98877,
+    "pv_high_growth": 54573317258.836426,
+    "pv_terminal": 110291101867.15236,
     "high_growth_detail": [
       {
         "year": 1,
-        "fcf": 6213382228.428305,
+        "fcf": 6213396995.085641,
         "discount_factor": 1.134257,
-        "pv": 5477931569.67804
+        "pv": 5477944588.471255
       },
       {
         "year": 2,
-        "fcf": 7864361679.511581,
+        "fcf": 7864380369.868914,
         "discount_factor": 1.286538942049,
-        "pv": 6112805001.445539
+        "pv": 6112819529.072121
       },
       {
         "year": 3,
-        "fcf": 9954028635.675117,
+        "fcf": 9954052292.31245,
         "discount_factor": 1.4592658007916728,
-        "pv": 6821258080.7930355
+        "pv": 6821274292.121581
       },
       {
         "year": 4,
-        "fcf": 12598948283.11022,
+        "fcf": 12598978225.635124,
         "discount_factor": 1.6551824494085605,
-        "pv": 7611818435.854095
+        "pv": 7611836526.019875
       },
       {
         "year": 5,
-        "fcf": 15946658749.964516,
+        "fcf": 15946696648.62209,
         "discount_factor": 1.877402279518806,
-        "pv": 8494002017.5387125
+        "pv": 8494022204.292499
       },
       {
         "year": 6,
-        "fcf": 20183901034.717438,
+        "fcf": 20183949003.559425,
         "discount_factor": 2.1294566773601624,
-        "pv": 9478427642.744509
+        "pv": 9478450169.07364
       },
       {
         "year": 7,
-        "fcf": 25547035737.512985,
+        "fcf": 25547096452.323193,
         "discount_factor": 2.4153511424925056,
-        "pv": 10576944812.732235
+        "pv": 10576969949.785452
       }
     ],
-    "terminal_fcf": 26441181988.32594,
-    "terminal_value": 266391105799.3485,
-    "v0_rm": 271382701686.62854,
-    "pv_fcf_rm": 62636437180.09028,
-    "pv_tv_rm": 208746264506.53827
+    "terminal_fcf": 26441244828.154503,
+    "terminal_value": 266391738901.58377,
+    "v0_rm": 271383346651.83685,
+    "pv_fcf_rm": 62636586041.172806,
+    "pv_tv_rm": 208746760610.66406
   },
   "fcf_base": {
     "base_fcf": 4531705500.0,
@@ -242,10 +242,10 @@
   "rd_capitalization": {
     "applied": true,
     "rd_current": 1237300000.0,
-    "rd_avg_3yr": 860009666.6666666,
+    "rd_avg_3yr": 859998000.0,
     "capitalized_rd": 1237300000.0,
-    "amortization_current": 860009666.6666666,
-    "rd_adjustment": 377290333.3333334,
+    "amortization_current": 859998000.0,
+    "rd_adjustment": 377302000.0,
     "rd_revenue_ratio": 0.1374,
     "threshold": 0.05,
     "years_used": 3,
@@ -333,7 +333,7 @@
     "fcf_5yr_avg": 2876963000.0,
     "fcf_2yr_avg": 4531705500.0,
     "structural_deficit": false,
-    "fcf_base_used": 4908995833.333333,
+    "fcf_base_used": 4909007500.0,
     "fcf_base_method": "recent_2yr",
     "fcf_outlier_excl_avg": null,
     "fcf_list_raw": [
@@ -344,7 +344,7 @@
       634111000.0
     ],
     "diluted_shares": 1279417576,
-    "roe_10yr_avg": 0.24086579636671096,
+    "roe_10yr_avg": 0.2408663153297527,
     "roe_years_used": 10,
     "roe_outlier_adj": false,
     "current_price": 226.3000030517578,
@@ -367,9 +367,9 @@
     "moat_score_n_present": 3,
     "moat_phase1_years": 7,
     "moat_phase1_years_uncapped": 8,
-    "pv_high": 54573187560.78616,
-    "pv_terminal": 110290839751.1295,
-    "roe_used": 0.24086579636671096,
+    "pv_high": 54573317258.836426,
+    "pv_terminal": 110291101867.15236,
+    "roe_used": 0.2408663153297527,
     "fcf_floor_applied": 0.0,
     "fcf_floor_used_in_base": false,
     "fcf_growth_floor": 0.15,
@@ -378,7 +378,7 @@
     "bull_multiplier": 1.2,
     "rpo_pv": 0.0,
     "growth_option_pv": 0,
-    "alpha_uncapped": 1.011636344740186,
+    "alpha_uncapped": 1.011638524384961,
     "per_gaap_ttm_sec": 60.92849355717931,
     "per_forward_yf": 37.29147,
     "market_cap_sec": 289532201383.71606,
@@ -469,6 +469,7 @@
     "qx": false,
     "qy": true
   },
+  "method_change": "PARSER-LAYER3-SINGLE-SOURCE-1-8",
   "method_change_applied": [
     "FCF-DEFINITION-SINGLE-SOURCE-1",
     "FCF-DEFINITION-SINGLE-SOURCE-1-2",
@@ -508,7 +509,9 @@
     "PARSER-LAYER3-SINGLE-SOURCE-1-4",
     "PARSER-LAYER3-SINGLE-SOURCE-1-5",
     "PARSER-LAYER3-SINGLE-SOURCE-1-6",
-    "PARSER-LAYER3-SINGLE-SOURCE-1-7"
+    "PARSER-LAYER3-SINGLE-SOURCE-1-7",
+    "ROIC-PERIOD-MIX-1",
+    "PARSER-LAYER3-SINGLE-SOURCE-1-8"
   ],
   "iv_move": null,
   "fcf_history": [
@@ -524,12 +527,12 @@
     },
     {
       "year": 2023,
-      "fcf": 1999580000,
+      "fcf": 1999600000,
       "fcf_margin": 34.1
     },
     {
       "year": 2024,
-      "fcf": 3676203000,
+      "fcf": 3676200000,
       "fcf_margin": 52.5
     },
     {
@@ -627,7 +630,7 @@
   },
   "upside_context": {
     "upside_percent_beta": -38.1,
-    "reverse_g": 0.27094806226882606,
+    "reverse_g": 0.2709471641445361,
     "tanuki_growth": 0.2657,
     "analyst_revenue_growth": 0.4003,
     "gap_tanuki_pt": -0.5,
@@ -639,7 +642,7 @@
     "consensus_growth_clamped": false,
     "fcf_multiple": {
       "status": "ok",
-      "value": 0.7180823790349677,
+      "value": 0.7180806724591093,
       "reason": null
     },
     "years_needed": {

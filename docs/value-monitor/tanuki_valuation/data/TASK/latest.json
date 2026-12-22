@@ -62,7 +62,7 @@
     }
   },
   "upside_percent": 58.1,
-  "calculation_date": "2026-12-23T06:44:13+09:00",
+  "calculation_date": "2026-12-23T07:41:57+09:00",
   "formula": "Koichi式 v8.2.0（動的WACC + two_stage DCF + FCFベース自動判定 + 成長オプション）",
   "dcf_type": "two_stage",
   "growth": {
@@ -241,11 +241,11 @@
   },
   "rpo_adjustment": {
     "rpo_pv": 0.0,
-    "rpo_raw": 3273000.0,
+    "rpo_raw": 0.0,
     "discount_rate": 0.15,
     "applied": false,
-    "application_rate": 0.0,
-    "sector_category": "Non-SaaS",
+    "application_rate": 1.0,
+    "sector_category": "",
     "rpo_incremental": 0.0,
     "op_margin": 0.11435167006752364,
     "exclusion_reason": ""
@@ -337,7 +337,7 @@
     "roe_outlier_adj": false,
     "current_price": 10.050000190734863,
     "latest_revenue": 1183547000.0,
-    "rpo": 3273000.0,
+    "rpo": 0.0,
     "beta": 2.002,
     "sector": "Technology",
     "industry": "Information Technology Services",
@@ -456,6 +456,7 @@
     "qx": true,
     "qy": true
   },
+  "method_change": "PARSER-LAYER3-SINGLE-SOURCE-1-8",
   "method_change_applied": [
     "FCF-DEFINITION-SINGLE-SOURCE-1",
     "FCF-DEFINITION-SINGLE-SOURCE-1-2",
@@ -495,7 +496,9 @@
     "PARSER-LAYER3-SINGLE-SOURCE-1-4",
     "PARSER-LAYER3-SINGLE-SOURCE-1-5",
     "PARSER-LAYER3-SINGLE-SOURCE-1-6",
-    "PARSER-LAYER3-SINGLE-SOURCE-1-7"
+    "PARSER-LAYER3-SINGLE-SOURCE-1-7",
+    "ROIC-PERIOD-MIX-1",
+    "PARSER-LAYER3-SINGLE-SOURCE-1-8"
   ],
   "iv_move": null,
   "fcf_history": [
@@ -596,7 +599,7 @@
   "segment_ttm_applied": false,
   "phase1_growth_original": 0.08,
   "phase1_growth_auto_adjusted": false,
-  "recommended_g": 0.10596930681027668,
+  "recommended_g": 0.1165773920234715,
   "fcf_margin_bear_mult_applied": true,
   "fcf_margin_note": "FCFマージン悪化(9.5%→6.2%) BEAR補正係数=0.655",
   "guidance_gap": {
@@ -656,11 +659,11 @@
     "damodaran_year": 2025,
     "rev_cagr_3yr": 0.07208948827806005,
     "rev_cagr_5yr": 0.19879014504360537,
-    "g_fundamental": 0.03489764479806883,
-    "recommended_g_median": 0.10596930681027668,
-    "recommended_g": 0.10596930681027668,
+    "g_fundamental": 0.0031619737322724603,
+    "recommended_g_median": 0.1165773920234715,
+    "recommended_g": 0.1165773920234715,
     "growth_blend_s": 0.0,
-    "rec_evidence_weight": 4.697952895961377,
+    "rec_evidence_weight": 4.063239474645449,
     "rev_cagr_2yr": null,
     "ttm_rev_yoy": 0.0855941434252856,
     "growth_model": "median",
@@ -669,7 +672,7 @@
     "signals": [
       "業界平均Computer Services(11.7%)の0.7倍以内 ✅",
       "過去実績(3yr:7.2% / 5yr:19.9%)と整合 ✅",
-      "RR×ROIC(3.5%)：再投資より還元重視型、または期待値先行 ℹ️"
+      "RR×ROIC(0.3%)：再投資より還元重視型、または期待値先行 ℹ️"
     ],
     "warnings": [],
     "fcf_margin_bear_multiplier": 0.6549,

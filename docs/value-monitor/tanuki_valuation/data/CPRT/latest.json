@@ -62,7 +62,7 @@
     }
   },
   "upside_percent": -30.9,
-  "calculation_date": "2026-12-23T06:43:19+09:00",
+  "calculation_date": "2026-12-23T07:41:12+09:00",
   "formula": "Koichi式 v8.2.0（動的WACC + two_stage DCF + FCFベース自動判定 + 成長オプション）",
   "dcf_type": "two_stage",
   "growth": {
@@ -265,9 +265,9 @@
   "bs_adjustment": {
     "cash": 0.0,
     "short_term_investments": 0.0,
-    "long_term_debt": 22404000.0,
+    "long_term_debt": 2726000.0,
     "short_term_debt": 0.0,
-    "net_cash": -22404000.0,
+    "net_cash": -2726000.0,
     "net_cash_per_share": 0.0,
     "fiscal_year": 2026,
     "applied": false,
@@ -284,14 +284,14 @@
     "stdebt_estimated_zero": false,
     "stdebt_last_confirmed_zero_year": null,
     "finance_lease": {
-      "value": 36000.0,
-      "end": "2022-07-31",
+      "value": 2726000.0,
+      "end": "2026-07-31",
       "basis": "latest_within_400d",
       "tags": [
         "FinanceLeaseLiabilityNoncurrent",
         "FinanceLeaseLiabilityCurrent"
       ],
-      "debt_end": "2023-04-30",
+      "debt_end": null,
       "included_in_debt": null
     }
   },
@@ -345,7 +345,7 @@
       750295000.0
     ],
     "diluted_shares": 878479093,
-    "roe_10yr_avg": 0.2459304085853511,
+    "roe_10yr_avg": 0.24594785955579637,
     "roe_years_used": 10,
     "roe_outlier_adj": false,
     "current_price": 33.58000183105469,
@@ -370,7 +370,7 @@
     "moat_phase1_years_uncapped": 9,
     "pv_high": 6866085643.5633955,
     "pv_terminal": 14093690871.426046,
-    "roe_used": 0.2459304085853511,
+    "roe_used": 0.24594785955579637,
     "fcf_floor_applied": 0.0,
     "fcf_floor_used_in_base": false,
     "fcf_growth_floor": 0.15,
@@ -379,7 +379,7 @@
     "bull_multiplier": 1.2,
     "rpo_pv": 0.0,
     "growth_option_pv": 0,
-    "alpha_uncapped": 1.0329077160584745,
+    "alpha_uncapped": 1.0329810101343446,
     "per_gaap_ttm_sec": 20.95795636414769,
     "per_forward_yf": 18.279022,
     "market_cap_sec": 29499329564.443356,
@@ -433,7 +433,7 @@
       },
       "formula_verification": {
         "pass": true,
-        "detail": "α計算: ROE 24.6% × 60% / Rm 10.00% × 0.7 = 1.0329 → cap適用 → 0.7000"
+        "detail": "α計算: ROE 24.6% × 60% / Rm 10.00% × 0.7 = 1.0330 → cap適用 → 0.7000"
       },
       "anomaly_detection": {
         "pass": true,
@@ -470,6 +470,7 @@
     "qx": false,
     "qy": false
   },
+  "method_change": "ROIC-PERIOD-MIX-1,PARSER-LAYER3-SINGLE-SOURCE-1-8",
   "method_change_applied": [
     "FCF-DEFINITION-SINGLE-SOURCE-1",
     "FCF-DEFINITION-SINGLE-SOURCE-1-2",
@@ -509,7 +510,9 @@
     "PARSER-LAYER3-SINGLE-SOURCE-1-4",
     "PARSER-LAYER3-SINGLE-SOURCE-1-5",
     "PARSER-LAYER3-SINGLE-SOURCE-1-6",
-    "PARSER-LAYER3-SINGLE-SOURCE-1-7"
+    "PARSER-LAYER3-SINGLE-SOURCE-1-7",
+    "ROIC-PERIOD-MIX-1",
+    "PARSER-LAYER3-SINGLE-SOURCE-1-8"
   ],
   "iv_move": null,
   "fcf_history": [
@@ -540,12 +543,12 @@
     }
   ],
   "financial_health": {
-    "total_debt": 22404000.0,
+    "total_debt": 2726000.0,
     "cash_and_equivalents": 0.0,
     "short_term_investments": 0.0,
-    "long_term_debt": 22404000.0,
+    "long_term_debt": 2726000.0,
     "short_term_debt": 0.0,
-    "net_debt": 22404000.0,
+    "net_debt": 2726000.0,
     "sbc_ttm": 38818000,
     "net_debt_period": "FY2026",
     "cash_missing": true,
@@ -559,14 +562,14 @@
     "stdebt_estimated_zero": false,
     "stdebt_last_confirmed_zero_year": null,
     "finance_lease": {
-      "value": 36000.0,
-      "end": "2022-07-31",
+      "value": 2726000.0,
+      "end": "2026-07-31",
       "basis": "latest_within_400d",
       "tags": [
         "FinanceLeaseLiabilityNoncurrent",
         "FinanceLeaseLiabilityCurrent"
       ],
-      "debt_end": "2023-04-30",
+      "debt_end": null,
       "included_in_debt": null
     },
     "dilution_3yr_annual_pct": -1.42,

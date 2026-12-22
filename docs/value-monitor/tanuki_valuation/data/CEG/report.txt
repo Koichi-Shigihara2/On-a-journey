@@ -1,5 +1,5 @@
 CEG INTEGRATED INVESTMENT REPORT
-Generated: 2026-12-23T06:36:27+09:00
+Generated: 2026-12-23T07:35:15+09:00
 Price: $279.81
 Validation_Status: FAIL ⚠️ (要注意チェック: anomaly_detection)
 
@@ -33,7 +33,7 @@ PASS: Funda<25, excluded from consideration
 Matrix: ②収益性系
 Quadrant: 左下
 Label: 割高×低ROE
-Key_Metric_Y: ROE_avg (5yr) = 11.2%
+Key_Metric_Y: ROE_avg (6yr) = 10.0%
 Deviation_Rate: -114.4%
 Thresholds:
   RICE_Threshold: 3.0/1.0/0 (>=3.0=high, 1.0-3.0=medium, 0-1.0=low, <0=undefined OCF-negative)
@@ -45,7 +45,7 @@ Definition:
 Matrix①(投資効率系): Y=RICE, X=Deviation Rate
 RICE = (G × VC_Factor × Q × CF) / WACC
 Applied to: RICE-calculable tickers
-Matrix②(収益性系): Y=ROE_5yr_avg, X=Deviation Rate
+Matrix②(収益性系): Y=ROE_6yr_avg, X=Deviation Rate
 Applied to: Sector-excluded tickers
 (Consumer/Financial/Utilities/RealEstate/Insurance)
 Matrix③(成長性系): Y=Revenue_Growth%, X=Runway(years)
@@ -88,7 +88,7 @@ Upside_Context: β込みWACCの上昇余地 -115%／逆算した成長率は空�
 DCF_FCF_PV: $2.09B (4yr discounted FCF sum, pre-alpha, Rm=10%)
 DCF_TV_PV:  $6.53B (terminal value present value, pre-alpha, Rm=10%)
 DCF_v0:     $8.61B (= FCF_PV + TV_PV, Rm=10% enterprise value)
-Alpha_Premium: 0.4706 (HypeCore expectation premium; Rm basis)
+Alpha_Premium: 0.4203 (HypeCore expectation premium; Rm basis)
 RPO_PV: $0
 Growth_Option_PV: $0
 Equity_Value: $-14.17B (= v0 + RPO_PV + GO_PV + Net_Cash $-22.78B)
@@ -101,7 +101,7 @@ Sensitivity_Matrix (WACC×成長期間 → IV/share):
   11.0%       $-45.36  $-43.08  $-40.88
 一過性費用の定性評価（AI・参考情報、action判定には未使用）:
   Assessment: 一時的な問題と判断（参考）
-  Reasoning: マクロ変動による一時的影響と明記されており、事業運営上の一過性費用と判断される。構造的な収益力悪化を示す内容ではない。
+  Reasoning: マクロ変動による一時的影響と明記されており、事業運営上の構造的な問題ではなく一過性の費用であるため。
 Financial_Health:
   Net_Debt: $+22.78B (negative=net cash)
   Total_Debt: $23.39B  Cash: $0.60B
@@ -280,7 +280,7 @@ Compare with TANUKI G scenario for cross-validation
 
 [7. HYPECORE]
 Current_Phase: Phase4 (期待剥落期)
-Alpha_Premium: 0.47
+Alpha_Premium: 0.42
 HYPE_Signal: 底打ち兆候 — 実体（売上・EPS）は強く、MA200乖離の縮小が鈍化。期待と実体が近づいている。
 Phase_History (recent 6 months):
 2026-07: Phase4 (期待剥落期)

@@ -62,7 +62,7 @@
     }
   },
   "upside_percent": 2.0,
-  "calculation_date": "2026-12-23T06:41:56+09:00",
+  "calculation_date": "2026-12-23T07:40:03+09:00",
   "formula": "Koichi式 v8.2.0（動的WACC + two_stage DCF + FCFベース自動判定 + 成長オプション）",
   "dcf_type": "two_stage",
   "growth": {
@@ -221,7 +221,7 @@
       "total_transient_amount": 9375000,
       "ai_assessment": {
         "assessment": "transient",
-        "reasoning": "両項目とも理由欄に『一過性の事業再編費用』と明記されており、事業運営上の一時的なリストラ費用と判断される。"
+        "reasoning": "理由欄に「一過性の事業再編費用」と明記されており、事業再編に伴う一時的な費用と判断される。"
       }
     },
     "action": "flagged",
@@ -257,14 +257,14 @@
   },
   "rpo_adjustment": {
     "rpo_pv": 0.0,
-    "rpo_raw": 35398000.0,
+    "rpo_raw": 0.0,
     "discount_rate": 0.15,
     "applied": false,
     "application_rate": 1.0,
-    "sector_category": "SaaS",
+    "sector_category": "",
     "rpo_incremental": 0.0,
     "op_margin": 0.035838866150051614,
-    "exclusion_reason": "RPO/Revenue=0.02 < 0.3, not applied"
+    "exclusion_reason": ""
   },
   "bs_adjustment": {
     "cash": 340085000.0,
@@ -353,7 +353,7 @@
     "roe_outlier_adj": true,
     "current_price": 38.04999923706055,
     "latest_revenue": 1304668000.0,
-    "rpo": 35398000.0,
+    "rpo": 0.0,
     "beta": 1.21,
     "sector": "Technology",
     "industry": "Software - Infrastructure",
@@ -366,7 +366,7 @@
     "high_growth_rate_used": 0.3021208173110963,
     "high_growth_years": 5,
     "terminal_growth_used": 0.035,
-    "moat_score": 0.3205,
+    "moat_score": 0.3088,
     "moat_score_source": "measured",
     "moat_score_n_present": 3,
     "moat_phase1_years": 5,
@@ -473,6 +473,7 @@
     "qx": true,
     "qy": false
   },
+  "method_change": "PARSER-LAYER3-SINGLE-SOURCE-1-8",
   "method_change_applied": [
     "FCF-DEFINITION-SINGLE-SOURCE-1",
     "FCF-DEFINITION-SINGLE-SOURCE-1-2",
@@ -512,34 +513,36 @@
     "PARSER-LAYER3-SINGLE-SOURCE-1-4",
     "PARSER-LAYER3-SINGLE-SOURCE-1-5",
     "PARSER-LAYER3-SINGLE-SOURCE-1-6",
-    "PARSER-LAYER3-SINGLE-SOURCE-1-7"
+    "PARSER-LAYER3-SINGLE-SOURCE-1-7",
+    "ROIC-PERIOD-MIX-1",
+    "PARSER-LAYER3-SINGLE-SOURCE-1-8"
   ],
   "iv_move": null,
   "fcf_history": [
     {
       "year": 2021,
-      "fcf": 34810000,
-      "fcf_margin": 7.6
+      "fcf": 17536000,
+      "fcf_margin": 3.8
     },
     {
       "year": 2022,
-      "fcf": 56254000,
-      "fcf_margin": 9.5
+      "fcf": 39250000,
+      "fcf_margin": 6.6
     },
     {
       "year": 2023,
-      "fcf": 70040000,
-      "fcf_margin": 9.6
+      "fcf": 54553000,
+      "fcf_margin": 7.5
     },
     {
       "year": 2024,
-      "fcf": 108134000,
-      "fcf_margin": 10.8
+      "fcf": 92094000,
+      "fcf_margin": 9.2
     },
     {
       "year": 2025,
-      "fcf": 185087000,
-      "fcf_margin": 14.2
+      "fcf": 164994000,
+      "fcf_margin": 12.6
     }
   ],
   "financial_health": {
@@ -674,7 +677,7 @@
     "damodaran_year": 2025,
     "rev_cagr_3yr": 0.3021081679345077,
     "rev_cagr_5yr": 0.28795924082319035,
-    "g_fundamental": -0.08538395208737835,
+    "g_fundamental": -0.055918100388908765,
     "recommended_g_median": 0.3021208173110963,
     "recommended_g": 0.3021208173110963,
     "growth_blend_s": 0.0,
