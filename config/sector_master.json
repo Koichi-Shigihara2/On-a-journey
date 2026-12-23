@@ -1,7 +1,7 @@
 {
  "_schema_version": "1.0",
  "_description": "業種のマスター（common/sector_master.py が機械で作る。手で書かない）。主は yfinance の sector・industry、SIC・社名は控え。区分と写像は本モジュールの定数（業種の名前の規則）で決める。読み手は [[SECTOR-MASTER-ADOPT-1]] で寄せる",
- "generated_at": "2026-12-11T11:23:10+00:00",
+ "generated_at": "2026-12-23T12:10:59+00:00",
  "tickers": {
   "AAPL": {
    "sector": "Technology",
@@ -43,6 +43,23 @@
    "sic": 7372,
    "sic_description": "Services-Prepackaged Software",
    "entity_name": "ADOBE INC.",
+   "cyclical": false,
+   "mega_tech": false,
+   "financial": {
+    "value": false,
+    "basis": "sector+sic"
+   },
+   "unclassified": null,
+   "eps_category": "Technology",
+   "damodaran_industry": "Software (System & Application)",
+   "etf": "XLK"
+  },
+  "ADP": {
+   "sector": "Technology",
+   "industry": "Software - Application",
+   "sic": 7374,
+   "sic_description": "Services-Computer Processing & Data Preparation",
+   "entity_name": "AUTOMATIC DATA PROCESSING INC",
    "cyclical": false,
    "mega_tech": false,
    "financial": {
@@ -1057,6 +1074,23 @@
    "damodaran_industry": "Aerospace/Defense",
    "etf": "XLI"
   },
+  "LOW": {
+   "sector": "Consumer Cyclical",
+   "industry": "Home Improvement Retail",
+   "sic": 5211,
+   "sic_description": "Retail-Lumber & Other Building Materials Dealers",
+   "entity_name": "LOWES COMPANIES INC",
+   "cyclical": false,
+   "mega_tech": false,
+   "financial": {
+    "value": false,
+    "basis": "sector+sic"
+   },
+   "unclassified": null,
+   "eps_category": "一般消費財 / 製造 / EV",
+   "damodaran_industry": null,
+   "etf": "XLY"
+  },
   "LRCX": {
    "sector": "Technology",
    "industry": "Semiconductor Equipment & Materials",
@@ -1719,6 +1753,23 @@
    "eps_category": "一般消費財 / 製造 / EV",
    "damodaran_industry": "Retail (General)",
    "etf": "XLP"
+  },
+  "WYNN": {
+   "sector": "Consumer Cyclical",
+   "industry": "Resorts & Casinos",
+   "sic": 7011,
+   "sic_description": "Hotels & Motels",
+   "entity_name": "WYNN RESORTS LTD",
+   "cyclical": false,
+   "mega_tech": false,
+   "financial": {
+    "value": false,
+    "basis": "sector+sic"
+   },
+   "unclassified": null,
+   "eps_category": "一般消費財 / 製造 / EV",
+   "damodaran_industry": null,
+   "etf": "XLY"
   },
   "ZETA": {
    "sector": "Technology",

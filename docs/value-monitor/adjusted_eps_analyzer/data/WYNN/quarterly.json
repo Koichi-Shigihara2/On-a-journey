@@ -1,0 +1,2276 @@
+{
+  "ticker": "WYNN",
+  "last_updated": "2026-12-23T21:22:59.782772",
+  "quarters": [
+    {
+      "gaap_eps": 0.16937037362981217,
+      "adjusted_eps": 0.3079111675020447,
+      "gaap_net_income": 17321000.0,
+      "adjusted_net_income": 31489151.36693161,
+      "diluted_shares_used": 102267000.0,
+      "adjustments": [
+        {
+          "item_id": "sbc",
+          "item_name": "株式報酬費用",
+          "amount": 20205000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "非現金費用",
+          "extracted_from": "us-gaap:ShareBasedCompensation",
+          "category": "株式報酬関連",
+          "net_amount": 15283902.742597608,
+          "tax_rate_applied": 0.24355838937898505
+        },
+        {
+          "item_id": "loan_loss_provision_abnormal",
+          "item_name": "貸倒引当金繰入（異常変動分）",
+          "amount": 9023000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "マクロ変動による一時的影響",
+          "extracted_from": "us-gaap:ProvisionForDoubtfulAccounts",
+          "category": "金融関連",
+          "net_amount": 6825372.652633418,
+          "tax_rate_applied": 0.24355838937898505
+        },
+        {
+          "item_id": "derivative_fv_change",
+          "item_name": "デリバティブ公正価値変動損益",
+          "amount": -10498000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "非現金・非経常のデリバティブ時価評価変動",
+          "extracted_from": "us-gaap:GainLossOnDerivativeInstrumentsNetPretax",
+          "category": "公正価値変動関連",
+          "net_amount": -7941124.0282994155,
+          "tax_rate_applied": 0.24355838937898505
+        }
+      ],
+      "net_adjustment_total": 14168151.366931612,
+      "filing_date": "2026-09-30",
+      "form": "10-Q",
+      "sector": "一般消費財 / 製造 / EV",
+      "revenue": 1689053000.0,
+      "diluted_shares": 102267000.0,
+      "period_end": "2026-09-30",
+      "fiscal_year": 2026,
+      "quarter": 3,
+      "tax_expense": 5577000.0,
+      "pretax_income": 22898000.0,
+      "special_flags": [
+        "FAIR_VALUE_ADJUSTED"
+      ],
+      "special_notes": {
+        "fair_value_auto_detect": {
+          "flag": "FAIR_VALUE_ADJUSTED",
+          "note": "公正価値変動（非現金・非経常）が純利益の30%以上を占めると判定されました。GAAP EPSは経済実態を反映していない可能性があります。Adj EPSは以下の項目を除外して再計算しています: デリバティブ公正価値変動損益"
+        }
+      },
+      "ai_analysis": {
+        "health": "調整大",
+        "comment": "調整項目にはSBCのような恒常的コスト（非現金だが継続発生）と異常貸倒引当・デリバティブFV変動（一過性・非経常）が入り混在。GAAP EPSが0.17に対しAdjusted EPSが0.31と大幅に加算されており、市場がGAAPベースで判断する場合、非現金・一時的項目を無視してWYNNの実力を過小評価している可能性が高い。ただしSBC加算が持続的利益を過大に見せているリスクもあり、投資家はコア事業の持続可能性を注視すべき。全体として過小評価リスクが優勢だが調整の質に注意。",
+        "sources": [
+          {
+            "item": "sbc",
+            "snippet": "非現金費用",
+            "confidence": 0.2
+          },
+          {
+            "item": "loan_loss_provision_abnormal",
+            "snippet": "マクロ変動による一時的影響",
+            "confidence": 0.8
+          },
+          {
+            "item": "derivative_fv_change",
+            "snippet": "非現金・非経常のデリバティブ時価評価変動",
+            "confidence": 0.85
+          }
+        ]
+      }
+    },
+    {
+      "gaap_eps": 1.3600497169435732,
+      "adjusted_eps": 1.1906703496371691,
+      "gaap_net_income": 140062000.0,
+      "adjusted_net_income": 122618804.61668459,
+      "diluted_shares_used": 102983000.0,
+      "adjustments": [
+        {
+          "item_id": "sbc",
+          "item_name": "株式報酬費用",
+          "amount": 16902000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "非現金費用",
+          "extracted_from": "us-gaap:ShareBasedCompensation",
+          "category": "株式報酬関連",
+          "net_amount": 15154196.266707635,
+          "tax_rate_applied": 0.1034081016029088
+        },
+        {
+          "item_id": "loan_loss_provision_abnormal",
+          "item_name": "貸倒引当金繰入（異常変動分）",
+          "amount": 6930000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "マクロ変動による一時的影響",
+          "extracted_from": "us-gaap:ProvisionForDoubtfulAccounts",
+          "category": "金融関連",
+          "net_amount": 6213381.855891842,
+          "tax_rate_applied": 0.1034081016029088
+        },
+        {
+          "item_id": "derivative_fv_change",
+          "item_name": "デリバティブ公正価値変動損益",
+          "amount": -43287000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "非現金・非経常のデリバティブ時価評価変動",
+          "extracted_from": "us-gaap:GainLossOnDerivativeInstrumentsNetPretax",
+          "category": "公正価値変動関連",
+          "net_amount": -38810773.50591489,
+          "tax_rate_applied": 0.1034081016029088
+        }
+      ],
+      "net_adjustment_total": -17443195.383315414,
+      "filing_date": "2026-06-30",
+      "form": "10-Q",
+      "sector": "一般消費財 / 製造 / EV",
+      "revenue": 1856933000.0,
+      "diluted_shares": 102983000.0,
+      "period_end": "2026-06-30",
+      "fiscal_year": 2026,
+      "quarter": 2,
+      "tax_expense": 16154000.0,
+      "pretax_income": 156216000.0,
+      "special_flags": [
+        "FAIR_VALUE_ADJUSTED"
+      ],
+      "special_notes": {
+        "fair_value_auto_detect": {
+          "flag": "FAIR_VALUE_ADJUSTED",
+          "note": "公正価値変動（非現金・非経常）が純利益の30%以上を占めると判定されました。GAAP EPSは経済実態を反映していない可能性があります。Adj EPSは以下の項目を除外して再計算しています: デリバティブ公正価値変動損益"
+        }
+      }
+    },
+    {
+      "gaap_eps": 1.1604431599229288,
+      "adjusted_eps": 1.0095960351186486,
+      "gaap_net_income": 120454000.0,
+      "adjusted_net_income": 104796068.44531573,
+      "diluted_shares_used": 103800000.0,
+      "adjustments": [
+        {
+          "item_id": "sbc",
+          "item_name": "株式報酬費用",
+          "amount": 25738000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "非現金費用",
+          "extracted_from": "us-gaap:ShareBasedCompensation",
+          "category": "株式報酬関連",
+          "net_amount": 23741021.640910972,
+          "tax_rate_applied": 0.07758871548251726
+        },
+        {
+          "item_id": "loan_loss_provision_abnormal",
+          "item_name": "貸倒引当金繰入（異常変動分）",
+          "amount": 4057000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "マクロ変動による一時的影響",
+          "extracted_from": "us-gaap:ProvisionForDoubtfulAccounts",
+          "category": "金融関連",
+          "net_amount": 3742222.581287428,
+          "tax_rate_applied": 0.07758871548251726
+        },
+        {
+          "item_id": "derivative_fv_change",
+          "item_name": "デリバティブ公正価値変動損益",
+          "amount": -46770000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "非現金・非経常のデリバティブ時価評価変動",
+          "extracted_from": "us-gaap:GainLossOnDerivativeInstrumentsNetPretax",
+          "category": "公正価値変動関連",
+          "net_amount": -43141175.77688267,
+          "tax_rate_applied": 0.07758871548251726
+        }
+      ],
+      "net_adjustment_total": -15657931.55468427,
+      "filing_date": "2026-03-31",
+      "form": "10-Q",
+      "sector": "一般消費財 / 製造 / EV",
+      "revenue": 1856762000.0,
+      "diluted_shares": 103800000.0,
+      "period_end": "2026-03-31",
+      "fiscal_year": 2026,
+      "quarter": 1,
+      "tax_expense": 10132000.0,
+      "pretax_income": 130586000.0,
+      "special_flags": [
+        "FAIR_VALUE_ADJUSTED"
+      ],
+      "special_notes": {
+        "fair_value_auto_detect": {
+          "flag": "FAIR_VALUE_ADJUSTED",
+          "note": "公正価値変動（非現金・非経常）が純利益の30%以上を占めると判定されました。GAAP EPSは経済実態を反映していない可能性があります。Adj EPSは以下の項目を除外して再計算しています: デリバティブ公正価値変動損益"
+        }
+      }
+    },
+    {
+      "gaap_eps": 0.9595656303061116,
+      "adjusted_eps": 1.078077376898209,
+      "gaap_net_income": 100028000.0,
+      "adjusted_net_income": 112382020.0,
+      "diluted_shares_used": 104243000.0,
+      "adjustments": [
+        {
+          "item_id": "sbc",
+          "item_name": "株式報酬費用",
+          "amount": 21026000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "非現金費用",
+          "extracted_from": "us-gaap:ShareBasedCompensation",
+          "category": "株式報酬関連",
+          "net_amount": 16610540.0,
+          "tax_rate_applied": 0.21
+        },
+        {
+          "item_id": "loan_loss_provision_abnormal",
+          "item_name": "貸倒引当金繰入（異常変動分）",
+          "amount": 3570000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "マクロ変動による一時的影響",
+          "extracted_from": "us-gaap:ProvisionForDoubtfulAccounts",
+          "category": "金融関連",
+          "net_amount": 2820300.0,
+          "tax_rate_applied": 0.21
+        },
+        {
+          "item_id": "derivative_fv_change",
+          "item_name": "デリバティブ公正価値変動損益",
+          "amount": -8958000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "非現金・非経常のデリバティブ時価評価変動",
+          "extracted_from": "us-gaap:GainLossOnDerivativeInstrumentsNetPretax",
+          "category": "公正価値変動関連",
+          "net_amount": -7076820.0,
+          "tax_rate_applied": 0.21
+        }
+      ],
+      "net_adjustment_total": 12354020.0,
+      "filing_date": "2025-12-31",
+      "form": "10-K",
+      "sector": "一般消費財 / 製造 / EV",
+      "revenue": 1865983000.0,
+      "diluted_shares": 104243000.0,
+      "period_end": "2025-12-31",
+      "fiscal_year": 2025,
+      "quarter": 4,
+      "tax_expense": 105005000.0,
+      "pretax_income": 205033000.0,
+      "special_flags": [
+        "FAIR_VALUE_ADJUSTED"
+      ],
+      "special_notes": {
+        "fair_value_auto_detect": {
+          "flag": "FAIR_VALUE_ADJUSTED",
+          "note": "同じ会計年度のほかの四半期で公正価値変動（非現金・非経常）を調整したため、この四半期の同じ項目も除外して再計算しています（年度内でそろえる）: デリバティブ公正価値変動損益"
+        }
+      }
+    },
+    {
+      "gaap_eps": 0.8524161488285924,
+      "adjusted_eps": 1.0824898693641234,
+      "gaap_net_income": 88341000.0,
+      "adjusted_net_income": 112184920.10142028,
+      "diluted_shares_used": 103636000.0,
+      "adjustments": [
+        {
+          "item_id": "sbc",
+          "item_name": "株式報酬費用",
+          "amount": 22664000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "非現金費用",
+          "extracted_from": "us-gaap:ShareBasedCompensation",
+          "category": "株式報酬関連",
+          "net_amount": 13394438.100844946,
+          "tax_rate_applied": 0.40899937783070306
+        },
+        {
+          "item_id": "loan_loss_provision_abnormal",
+          "item_name": "貸倒引当金繰入（異常変動分）",
+          "amount": 4505000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "マクロ変動による一時的影響",
+          "extracted_from": "us-gaap:ProvisionForDoubtfulAccounts",
+          "category": "金融関連",
+          "net_amount": 2662457.802872683,
+          "tax_rate_applied": 0.40899937783070306
+        },
+        {
+          "item_id": "derivative_fv_change",
+          "item_name": "デリバティブ公正価値変動損益",
+          "amount": 13176000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "非現金・非経常のデリバティブ時価評価変動",
+          "extracted_from": "us-gaap:GainLossOnDerivativeInstrumentsNetPretax",
+          "category": "公正価値変動関連",
+          "net_amount": 7787024.1977026565,
+          "tax_rate_applied": 0.40899937783070306
+        }
+      ],
+      "net_adjustment_total": 23843920.101420287,
+      "filing_date": "2025-09-30",
+      "form": "10-Q",
+      "sector": "一般消費財 / 製造 / EV",
+      "revenue": 1833747000.0,
+      "diluted_shares": 103636000.0,
+      "period_end": "2025-09-30",
+      "fiscal_year": 2025,
+      "quarter": 3,
+      "tax_expense": 61136000.0,
+      "pretax_income": 149477000.0,
+      "special_flags": [
+        "FAIR_VALUE_ADJUSTED"
+      ],
+      "special_notes": {
+        "fair_value_auto_detect": {
+          "flag": "FAIR_VALUE_ADJUSTED",
+          "note": "同じ会計年度のほかの四半期で公正価値変動（非現金・非経常）を調整したため、この四半期の同じ項目も除外して再計算しています（年度内でそろえる）: デリバティブ公正価値変動損益"
+        }
+      }
+    },
+    {
+      "gaap_eps": 0.6380612834842937,
+      "adjusted_eps": 0.9147156706753197,
+      "gaap_net_income": 66218000.0,
+      "adjusted_net_income": 94929192.30268468,
+      "diluted_shares_used": 103780000.0,
+      "adjustments": [
+        {
+          "item_id": "sbc",
+          "item_name": "株式報酬費用",
+          "amount": 28837000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "非現金費用",
+          "extracted_from": "us-gaap:ShareBasedCompensation",
+          "category": "株式報酬関連",
+          "net_amount": 24861709.579980727,
+          "tax_rate_applied": 0.13785381350415332
+        },
+        {
+          "item_id": "loan_loss_provision_abnormal",
+          "item_name": "貸倒引当金繰入（異常変動分）",
+          "amount": 3353000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "マクロ変動による一時的影響",
+          "extracted_from": "us-gaap:ProvisionForDoubtfulAccounts",
+          "category": "金融関連",
+          "net_amount": 2890776.1633205735,
+          "tax_rate_applied": 0.13785381350415332
+        },
+        {
+          "item_id": "derivative_fv_change",
+          "item_name": "デリバティブ公正価値変動損益",
+          "amount": 1112000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "非現金・非経常のデリバティブ時価評価変動",
+          "extracted_from": "us-gaap:GainLossOnDerivativeInstrumentsNetPretax",
+          "category": "公正価値変動関連",
+          "net_amount": 958706.5593833814,
+          "tax_rate_applied": 0.13785381350415332
+        }
+      ],
+      "net_adjustment_total": 28711192.302684683,
+      "filing_date": "2025-06-30",
+      "form": "10-Q",
+      "sector": "一般消費財 / 製造 / EV",
+      "revenue": 1737797000.0,
+      "diluted_shares": 103780000.0,
+      "period_end": "2025-06-30",
+      "fiscal_year": 2025,
+      "quarter": 2,
+      "tax_expense": 10588000.0,
+      "pretax_income": 76806000.0,
+      "special_flags": [
+        "FAIR_VALUE_ADJUSTED"
+      ],
+      "special_notes": {
+        "fair_value_auto_detect": {
+          "flag": "FAIR_VALUE_ADJUSTED",
+          "note": "同じ会計年度のほかの四半期で公正価値変動（非現金・非経常）を調整したため、この四半期の同じ項目も除外して再計算しています（年度内でそろえる）: デリバティブ公正価値変動損益"
+        }
+      }
+    },
+    {
+      "gaap_eps": 0.6880450203348151,
+      "adjusted_eps": 1.10147655346226,
+      "gaap_net_income": 72747000.0,
+      "adjusted_net_income": 116459115.99756473,
+      "diluted_shares_used": 105730000.0,
+      "adjustments": [
+        {
+          "item_id": "sbc",
+          "item_name": "株式報酬費用",
+          "amount": 19400000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "非現金費用",
+          "extracted_from": "us-gaap:ShareBasedCompensation",
+          "category": "株式報酬関連",
+          "net_amount": 16847423.271138486,
+          "tax_rate_applied": 0.13157612004440783
+        },
+        {
+          "item_id": "loan_loss_provision_abnormal",
+          "item_name": "貸倒引当金繰入（異常変動分）",
+          "amount": 1396000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "マクロ変動による一時的影響",
+          "extracted_from": "us-gaap:ProvisionForDoubtfulAccounts",
+          "category": "金融関連",
+          "net_amount": 1212319.7364180067,
+          "tax_rate_applied": 0.13157612004440783
+        },
+        {
+          "item_id": "derivative_fv_change",
+          "item_name": "デリバティブ公正価値変動損益",
+          "amount": 29539000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "非現金・非経常のデリバティブ時価評価変動",
+          "extracted_from": "us-gaap:GainLossOnDerivativeInstrumentsNetPretax",
+          "category": "公正価値変動関連",
+          "net_amount": 25652372.990008235,
+          "tax_rate_applied": 0.13157612004440783
+        }
+      ],
+      "net_adjustment_total": 43712115.997564726,
+      "filing_date": "2025-03-31",
+      "form": "10-Q",
+      "sector": "一般消費財 / 製造 / EV",
+      "revenue": 1700397000.0,
+      "diluted_shares": 105730000.0,
+      "period_end": "2025-03-31",
+      "fiscal_year": 2025,
+      "quarter": 1,
+      "tax_expense": 11022000.0,
+      "pretax_income": 83769000.0,
+      "special_flags": [
+        "FAIR_VALUE_ADJUSTED"
+      ],
+      "special_notes": {
+        "fair_value_auto_detect": {
+          "flag": "FAIR_VALUE_ADJUSTED",
+          "note": "公正価値変動（非現金・非経常）が純利益の30%以上を占めると判定されました。GAAP EPSは経済実態を反映していない可能性があります。Adj EPSは以下の項目を除外して再計算しています: デリバティブ公正価値変動損益"
+        }
+      }
+    },
+    {
+      "gaap_eps": 2.5118303753616225,
+      "adjusted_eps": 2.6501692627887197,
+      "gaap_net_income": 276972000.0,
+      "adjusted_net_income": 292226214.09992373,
+      "diluted_shares_used": 110267000.0,
+      "adjustments": [
+        {
+          "item_id": "sbc",
+          "item_name": "株式報酬費用",
+          "amount": 14823000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "非現金費用",
+          "extracted_from": "us-gaap:ShareBasedCompensation",
+          "category": "株式報酬関連",
+          "net_amount": 14628531.772217749,
+          "tax_rate_applied": 0.013119356930597818
+        },
+        {
+          "item_id": "loan_loss_provision_abnormal",
+          "item_name": "貸倒引当金繰入（異常変動分）",
+          "amount": 634000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "マクロ変動による一時的影響",
+          "extracted_from": "us-gaap:ProvisionForDoubtfulAccounts",
+          "category": "金融関連",
+          "net_amount": 625682.327706001,
+          "tax_rate_applied": 0.013119356930597818
+        }
+      ],
+      "net_adjustment_total": 15254214.09992375,
+      "filing_date": "2024-12-31",
+      "form": "10-K",
+      "sector": "一般消費財 / 製造 / EV",
+      "revenue": 1838797000.0,
+      "diluted_shares": 110267000.0,
+      "period_end": "2024-12-31",
+      "fiscal_year": 2024,
+      "quarter": 4,
+      "tax_expense": 3682000.0,
+      "pretax_income": 280654000.0
+    },
+    {
+      "gaap_eps": -0.2921158876119825,
+      "adjusted_eps": -0.180477548825722,
+      "gaap_net_income": -32053000.0,
+      "adjusted_net_income": -19803260.0,
+      "diluted_shares_used": 109727000.0,
+      "adjustments": [
+        {
+          "item_id": "sbc",
+          "item_name": "株式報酬費用",
+          "amount": 13670000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "非現金費用",
+          "extracted_from": "us-gaap:ShareBasedCompensation",
+          "category": "株式報酬関連",
+          "net_amount": 10799300.0,
+          "tax_rate_applied": 0.21
+        },
+        {
+          "item_id": "loan_loss_provision_abnormal",
+          "item_name": "貸倒引当金繰入（異常変動分）",
+          "amount": 1836000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "マクロ変動による一時的影響",
+          "extracted_from": "us-gaap:ProvisionForDoubtfulAccounts",
+          "category": "金融関連",
+          "net_amount": 1450440.0,
+          "tax_rate_applied": 0.21
+        }
+      ],
+      "net_adjustment_total": 12249740.0,
+      "filing_date": "2024-09-30",
+      "form": "10-Q",
+      "sector": "一般消費財 / 製造 / EV",
+      "revenue": 1693323000.0,
+      "diluted_shares": 109727000.0,
+      "period_end": "2024-09-30",
+      "fiscal_year": 2024,
+      "quarter": 3,
+      "tax_expense": 17127000.0,
+      "pretax_income": -14926000.0
+    },
+    {
+      "gaap_eps": 1.0069080278839668,
+      "adjusted_eps": 1.1631040078513522,
+      "gaap_net_income": 111943000.0,
+      "adjusted_net_income": 129308088.07287408,
+      "diluted_shares_used": 111175000.0,
+      "adjustments": [
+        {
+          "item_id": "sbc",
+          "item_name": "株式報酬費用",
+          "amount": 16167000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "非現金費用",
+          "extracted_from": "us-gaap:ShareBasedCompensation",
+          "category": "株式報酬関連",
+          "net_amount": 15096869.15864462,
+          "tax_rate_applied": 0.06619229550042544
+        },
+        {
+          "item_id": "loan_loss_provision_abnormal",
+          "item_name": "貸倒引当金繰入（異常変動分）",
+          "amount": 2429000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "マクロ変動による一時的影響",
+          "extracted_from": "us-gaap:ProvisionForDoubtfulAccounts",
+          "category": "金融関連",
+          "net_amount": 2268218.9142294666,
+          "tax_rate_applied": 0.06619229550042544
+        }
+      ],
+      "net_adjustment_total": 17365088.072874088,
+      "filing_date": "2024-06-30",
+      "form": "10-Q",
+      "sector": "一般消費財 / 製造 / EV",
+      "revenue": 1732932000.0,
+      "diluted_shares": 111175000.0,
+      "period_end": "2024-06-30",
+      "fiscal_year": 2024,
+      "quarter": 2,
+      "tax_expense": 7935000.0,
+      "pretax_income": 119878000.0
+    },
+    {
+      "gaap_eps": 1.295357171728059,
+      "adjusted_eps": 1.409378259680935,
+      "gaap_net_income": 144216000.0,
+      "adjusted_net_income": 156910309.78505754,
+      "diluted_shares_used": 111333000.0,
+      "adjustments": [
+        {
+          "item_id": "sbc",
+          "item_name": "株式報酬費用",
+          "amount": 14369000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "非現金費用",
+          "extracted_from": "us-gaap:ShareBasedCompensation",
+          "category": "株式報酬関連",
+          "net_amount": 12617912.098885708,
+          "tax_rate_applied": 0.12186567618583694
+        },
+        {
+          "item_id": "loan_loss_provision_abnormal",
+          "item_name": "貸倒引当金繰入（異常変動分）",
+          "amount": 87000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "マクロ変動による一時的影響",
+          "extracted_from": "us-gaap:ProvisionForDoubtfulAccounts",
+          "category": "金融関連",
+          "net_amount": 76397.68617183219,
+          "tax_rate_applied": 0.12186567618583694
+        }
+      ],
+      "net_adjustment_total": 12694309.78505754,
+      "filing_date": "2024-03-31",
+      "form": "10-Q",
+      "sector": "一般消費財 / 製造 / EV",
+      "revenue": 1862909000.0,
+      "diluted_shares": 111333000.0,
+      "period_end": "2024-03-31",
+      "fiscal_year": 2024,
+      "quarter": 1,
+      "tax_expense": 20014000.0,
+      "pretax_income": 164230000.0
+    },
+    {
+      "gaap_eps": 6.460998626556201,
+      "adjusted_eps": 1.6436102077887556,
+      "gaap_net_income": 729156000.0,
+      "adjusted_net_income": 185489630.0,
+      "diluted_shares_used": 112855000.0,
+      "adjustments": [
+        {
+          "item_id": "sbc",
+          "item_name": "株式報酬費用",
+          "amount": 15376000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "非現金費用",
+          "extracted_from": "us-gaap:ShareBasedCompensation",
+          "category": "株式報酬関連",
+          "net_amount": 12147040.0,
+          "tax_rate_applied": 0.21
+        },
+        {
+          "item_id": "goodwill_impairment",
+          "item_name": "のれん減損",
+          "amount": 2000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "非現金減損",
+          "extracted_from": "us-gaap:GoodwillImpairmentLoss",
+          "category": "買収・統合関連",
+          "net_amount": 1580.0,
+          "tax_rate_applied": 0.21
+        },
+        {
+          "item_id": "loan_loss_provision_abnormal",
+          "item_name": "貸倒引当金繰入（異常変動分）",
+          "amount": 2350000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "マクロ変動による一時的影響",
+          "extracted_from": "us-gaap:ProvisionForDoubtfulAccounts",
+          "category": "金融関連",
+          "net_amount": 1856500.0,
+          "tax_rate_applied": 0.21
+        },
+        {
+          "item_id": "tax_one_time_dta",
+          "item_name": "DTA認識（繰延税金資産）除外",
+          "amount": -505467500.0,
+          "net_amount": -505467500.0,
+          "note": "tax_expense=-496,834,000, median_normal_tax=8,633,500"
+        },
+        {
+          "item_id": "derivative_fv_change",
+          "item_name": "デリバティブ公正価値変動損益",
+          "amount": -48353000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "非現金・非経常のデリバティブ時価評価変動",
+          "extracted_from": "us-gaap:GainLossOnDerivativeInstrumentsNetPretax",
+          "category": "公正価値変動関連",
+          "net_amount": -38198870.0,
+          "tax_rate_applied": 0.21
+        }
+      ],
+      "net_adjustment_total": -543666370.0,
+      "filing_date": "2023-12-31",
+      "form": "10-K",
+      "sector": "一般消費財 / 製造 / EV",
+      "revenue": 1840460000.0,
+      "diluted_shares": 112855000.0,
+      "period_end": "2023-12-31",
+      "fiscal_year": 2023,
+      "quarter": 4,
+      "tax_expense": -496834000.0,
+      "pretax_income": 232322000.0,
+      "special_flags": [
+        "FAIR_VALUE_ADJUSTED"
+      ],
+      "special_notes": {
+        "fair_value_auto_detect": {
+          "flag": "FAIR_VALUE_ADJUSTED",
+          "note": "同じ会計年度のほかの四半期で公正価値変動（非現金・非経常）を調整したため、この四半期の同じ項目も除外して再計算しています（年度内でそろえる）: デリバティブ公正価値変動損益"
+        }
+      }
+    },
+    {
+      "gaap_eps": -1.0344069434470775,
+      "adjusted_eps": 0.1760346213052191,
+      "gaap_net_income": -116678000.0,
+      "adjusted_net_income": 19856177.1793648,
+      "diluted_shares_used": 112797000.0,
+      "adjustments": [
+        {
+          "item_id": "sbc",
+          "item_name": "株式報酬費用",
+          "amount": 16144000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "非現金費用",
+          "extracted_from": "us-gaap:ShareBasedCompensation",
+          "category": "株式報酬関連",
+          "net_amount": 15772393.445368301,
+          "tax_rate_applied": 0.023018245455382787
+        },
+        {
+          "item_id": "goodwill_impairment",
+          "item_name": "のれん減損",
+          "amount": 72100000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "非現金減損",
+          "extracted_from": "us-gaap:GoodwillImpairmentLoss",
+          "category": "買収・統合関連",
+          "net_amount": 70440384.5026669,
+          "tax_rate_applied": 0.023018245455382787
+        },
+        {
+          "item_id": "loan_loss_provision_abnormal",
+          "item_name": "貸倒引当金繰入（異常変動分）",
+          "amount": 870000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "マクロ変動による一時的影響",
+          "extracted_from": "us-gaap:ProvisionForDoubtfulAccounts",
+          "category": "金融関連",
+          "net_amount": 849974.126453817,
+          "tax_rate_applied": 0.023018245455382787
+        },
+        {
+          "item_id": "derivative_fv_change",
+          "item_name": "デリバティブ公正価値変動損益",
+          "amount": 50637000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "非現金・非経常のデリバティブ時価評価変動",
+          "extracted_from": "us-gaap:GainLossOnDerivativeInstrumentsNetPretax",
+          "category": "公正価値変動関連",
+          "net_amount": 49471425.10487578,
+          "tax_rate_applied": 0.023018245455382787
+        }
+      ],
+      "net_adjustment_total": 136534177.1793648,
+      "filing_date": "2023-09-30",
+      "form": "10-Q",
+      "sector": "一般消費財 / 製造 / EV",
+      "revenue": 1671936000.0,
+      "diluted_shares": 112797000.0,
+      "period_end": "2023-09-30",
+      "fiscal_year": 2023,
+      "quarter": 3,
+      "tax_expense": -2749000.0,
+      "pretax_income": -119427000.0,
+      "special_flags": [
+        "FAIR_VALUE_ADJUSTED"
+      ],
+      "special_notes": {
+        "fair_value_auto_detect": {
+          "flag": "FAIR_VALUE_ADJUSTED",
+          "note": "同じ会計年度のほかの四半期で公正価値変動（非現金・非経常）を調整したため、この四半期の同じ項目も除外して再計算しています（年度内でそろえる）: デリバティブ公正価値変動損益"
+        }
+      }
+    },
+    {
+      "gaap_eps": 0.9292036961783777,
+      "adjusted_eps": 0.8214985923944379,
+      "gaap_net_income": 105184000.0,
+      "adjusted_net_income": 92991997.66186558,
+      "diluted_shares_used": 113198000.0,
+      "adjustments": [
+        {
+          "item_id": "sbc",
+          "item_name": "株式報酬費用",
+          "amount": 18285000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "非現金費用",
+          "extracted_from": "us-gaap:ShareBasedCompensation",
+          "category": "株式報酬関連",
+          "net_amount": 17566051.749490816,
+          "tax_rate_applied": 0.03931901834887523
+        },
+        {
+          "item_id": "loan_loss_provision_abnormal",
+          "item_name": "貸倒引当金繰入（異常変動分）",
+          "amount": -6640000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "マクロ変動による一時的影響",
+          "extracted_from": "us-gaap:ProvisionForDoubtfulAccounts",
+          "category": "金融関連",
+          "net_amount": -6378921.718163469,
+          "tax_rate_applied": 0.03931901834887523
+        },
+        {
+          "item_id": "derivative_fv_change",
+          "item_name": "デリバティブ公正価値変動損益",
+          "amount": -24336000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "非現金・非経常のデリバティブ時価評価変動",
+          "extracted_from": "us-gaap:GainLossOnDerivativeInstrumentsNetPretax",
+          "category": "公正価値変動関連",
+          "net_amount": -23379132.369461775,
+          "tax_rate_applied": 0.03931901834887523
+        }
+      ],
+      "net_adjustment_total": -12192002.338134427,
+      "filing_date": "2023-06-30",
+      "form": "10-Q",
+      "sector": "一般消費財 / 製造 / EV",
+      "revenue": 1595822000.0,
+      "diluted_shares": 113198000.0,
+      "period_end": "2023-06-30",
+      "fiscal_year": 2023,
+      "quarter": 2,
+      "tax_expense": 4305000.0,
+      "pretax_income": 109489000.0,
+      "special_flags": [
+        "FAIR_VALUE_ADJUSTED"
+      ],
+      "special_notes": {
+        "fair_value_auto_detect": {
+          "flag": "FAIR_VALUE_ADJUSTED",
+          "note": "同じ会計年度のほかの四半期で公正価値変動（非現金・非経常）を調整したため、この四半期の同じ項目も除外して再計算しています（年度内でそろえる）: デリバティブ公正価値変動損益"
+        }
+      }
+    },
+    {
+      "gaap_eps": 0.10902082817638531,
+      "adjusted_eps": 0.036503603142205444,
+      "gaap_net_income": 12332000.0,
+      "adjusted_net_income": 4129141.573033711,
+      "diluted_shares_used": 113116000.0,
+      "adjustments": [
+        {
+          "item_id": "sbc",
+          "item_name": "株式報酬費用",
+          "amount": 14710000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "非現金費用",
+          "extracted_from": "us-gaap:ShareBasedCompensation",
+          "category": "株式報酬関連",
+          "net_amount": 13588293.632958801,
+          "tax_rate_applied": 0.07625468164794008
+        },
+        {
+          "item_id": "loan_loss_provision_abnormal",
+          "item_name": "貸倒引当金繰入（異常変動分）",
+          "amount": -544000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "マクロ変動による一時的影響",
+          "extracted_from": "us-gaap:ProvisionForDoubtfulAccounts",
+          "category": "金融関連",
+          "net_amount": -502517.4531835206,
+          "tax_rate_applied": 0.07625468164794008
+        },
+        {
+          "item_id": "derivative_fv_change",
+          "item_name": "デリバティブ公正価値変動損益",
+          "amount": -23046000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "非現金・非経常のデリバティブ時価評価変動",
+          "extracted_from": "us-gaap:GainLossOnDerivativeInstrumentsNetPretax",
+          "category": "公正価値変動関連",
+          "net_amount": -21288634.60674157,
+          "tax_rate_applied": 0.07625468164794008
+        }
+      ],
+      "net_adjustment_total": -8202858.426966289,
+      "filing_date": "2023-03-31",
+      "form": "10-Q",
+      "sector": "一般消費財 / 製造 / EV",
+      "revenue": 1423679000.0,
+      "diluted_shares": 113116000.0,
+      "period_end": "2023-03-31",
+      "fiscal_year": 2023,
+      "quarter": 1,
+      "tax_expense": 1018000.0,
+      "pretax_income": 13350000.0,
+      "special_flags": [
+        "FAIR_VALUE_ADJUSTED"
+      ],
+      "special_notes": {
+        "fair_value_auto_detect": {
+          "flag": "FAIR_VALUE_ADJUSTED",
+          "note": "公正価値変動（非現金・非経常）が純利益の30%以上を占めると判定されました。GAAP EPSは経済実態を反映していない可能性があります。Adj EPSは以下の項目を除外して再計算しています: デリバティブ公正価値変動損益"
+        }
+      }
+    },
+    {
+      "gaap_eps": 0.28525034544062383,
+      "adjusted_eps": 0.44306294821487985,
+      "gaap_net_income": 32411000.0,
+      "adjusted_net_income": 50342141.36501929,
+      "diluted_shares_used": 113623000.0,
+      "adjustments": [
+        {
+          "item_id": "sbc",
+          "item_name": "株式報酬費用",
+          "amount": 19058000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "非現金費用",
+          "extracted_from": "us-gaap:ShareBasedCompensation",
+          "category": "株式報酬関連",
+          "net_amount": 14797423.23263781,
+          "tax_rate_applied": 0.22355844093620486
+        },
+        {
+          "item_id": "loan_loss_provision_abnormal",
+          "item_name": "貸倒引当金繰入（異常変動分）",
+          "amount": 4036000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "マクロ変動による一時的影響",
+          "extracted_from": "us-gaap:ProvisionForDoubtfulAccounts",
+          "category": "金融関連",
+          "net_amount": 3133718.1323814774,
+          "tax_rate_applied": 0.22355844093620486
+        }
+      ],
+      "net_adjustment_total": 17931141.365019288,
+      "filing_date": "2022-12-31",
+      "form": "10-K",
+      "sector": "一般消費財 / 製造 / EV",
+      "revenue": 1004937000.0,
+      "diluted_shares": 113623000.0,
+      "period_end": "2022-12-31",
+      "fiscal_year": 2022,
+      "quarter": 4,
+      "tax_expense": 9332000.0,
+      "pretax_income": 41743000.0
+    },
+    {
+      "gaap_eps": -1.2677958281947315,
+      "adjusted_eps": -1.163356768280002,
+      "gaap_net_income": -142892000.0,
+      "adjusted_net_income": -131120777.99607073,
+      "diluted_shares_used": 112709000.0,
+      "adjustments": [
+        {
+          "item_id": "sbc",
+          "item_name": "株式報酬費用",
+          "amount": 20074000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "非現金費用",
+          "extracted_from": "us-gaap:ShareBasedCompensation",
+          "category": "株式報酬関連",
+          "net_amount": 19876809.430255402,
+          "tax_rate_applied": 0.009823182711198428
+        },
+        {
+          "item_id": "loan_loss_provision_abnormal",
+          "item_name": "貸倒引当金繰入（異常変動分）",
+          "amount": -8186000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "マクロ変動による一時的影響",
+          "extracted_from": "us-gaap:ProvisionForDoubtfulAccounts",
+          "category": "金融関連",
+          "net_amount": -8105587.42632613,
+          "tax_rate_applied": 0.009823182711198428
+        }
+      ],
+      "net_adjustment_total": 11771222.003929272,
+      "filing_date": "2022-09-30",
+      "form": "10-Q",
+      "sector": "一般消費財 / 製造 / EV",
+      "revenue": 889722000.0,
+      "diluted_shares": 112709000.0,
+      "period_end": "2022-09-30",
+      "fiscal_year": 2022,
+      "quarter": 3,
+      "tax_expense": 1390000.0,
+      "pretax_income": -141502000.0
+    },
+    {
+      "gaap_eps": -1.1361043408374174,
+      "adjusted_eps": -0.9747891337599603,
+      "gaap_net_income": -130051000.0,
+      "adjusted_net_income": -111585086.93063642,
+      "diluted_shares_used": 114471000.0,
+      "adjustments": [
+        {
+          "item_id": "sbc",
+          "item_name": "株式報酬費用",
+          "amount": 14595000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "非現金費用",
+          "extracted_from": "us-gaap:ShareBasedCompensation",
+          "category": "株式報酬関連",
+          "net_amount": 14513974.971584978,
+          "tax_rate_applied": 0.005551560699898711
+        },
+        {
+          "item_id": "goodwill_impairment",
+          "item_name": "のれん減損",
+          "amount": 7461000.0,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "非現金減損",
+          "extracted_from": "us-gaap:GoodwillImpairmentLoss",
+          "category": "買収・統合関連",
+          "net_amount": 7419579.805618056,
+          "tax_rate_applied": 0.005551560699898711
+        },
+        {
+          "item_id": "loan_loss_provision_abnormal",
+          "item_name": "貸倒引当金繰入（異常変動分）",
+          "amount": -3487000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "マクロ変動による一時的影響",
+          "extracted_from": "us-gaap:ProvisionForDoubtfulAccounts",
+          "category": "金融関連",
+          "net_amount": -3467641.707839453,
+          "tax_rate_applied": 0.005551560699898711
+        }
+      ],
+      "net_adjustment_total": 18465913.069363583,
+      "filing_date": "2022-06-30",
+      "form": "10-Q",
+      "sector": "一般消費財 / 製造 / EV",
+      "revenue": 908832000.0,
+      "diluted_shares": 114471000.0,
+      "period_end": "2022-06-30",
+      "fiscal_year": 2022,
+      "quarter": 2,
+      "tax_expense": 718000.0,
+      "pretax_income": -129333000.0
+    },
+    {
+      "gaap_eps": -1.5937059897418064,
+      "adjusted_eps": -1.208908263585749,
+      "gaap_net_income": -183324000.0,
+      "adjusted_net_income": -139060717.56026873,
+      "diluted_shares_used": 115030000.0,
+      "adjustments": [
+        {
+          "item_id": "sbc",
+          "item_name": "株式報酬費用",
+          "amount": 13900000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "非現金費用",
+          "extracted_from": "us-gaap:ShareBasedCompensation",
+          "category": "株式報酬関連",
+          "net_amount": 13813021.99973653,
+          "tax_rate_applied": 0.006257410090897115
+        },
+        {
+          "item_id": "goodwill_impairment",
+          "item_name": "のれん減損",
+          "amount": 30300000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "非現金減損",
+          "extracted_from": "us-gaap:GoodwillImpairmentLoss",
+          "category": "買収・統合関連",
+          "net_amount": 30110400.474245816,
+          "tax_rate_applied": 0.006257410090897115
+        },
+        {
+          "item_id": "loan_loss_provision_abnormal",
+          "item_name": "貸倒引当金繰入（異常変動分）",
+          "amount": 342000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "マクロ変動による一時的影響",
+          "extracted_from": "us-gaap:ProvisionForDoubtfulAccounts",
+          "category": "金融関連",
+          "net_amount": 339859.9657489132,
+          "tax_rate_applied": 0.006257410090897115
+        }
+      ],
+      "net_adjustment_total": 44263282.43973126,
+      "filing_date": "2022-03-31",
+      "form": "10-Q",
+      "sector": "一般消費財 / 製造 / EV",
+      "revenue": 953334000.0,
+      "diluted_shares": 115030000.0,
+      "period_end": "2022-03-31",
+      "fiscal_year": 2022,
+      "quarter": 1,
+      "tax_expense": 1140000.0,
+      "pretax_income": -182184000.0
+    },
+    {
+      "gaap_eps": -1.5575773558368495,
+      "adjusted_eps": -1.097448830286831,
+      "gaap_net_income": -177190000.0,
+      "adjusted_net_income": -124845778.93342991,
+      "diluted_shares_used": 113760000.0,
+      "adjustments": [
+        {
+          "item_id": "sbc",
+          "item_name": "株式報酬費用",
+          "amount": 20205000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "非現金費用",
+          "extracted_from": "us-gaap:ShareBasedCompensation",
+          "category": "株式報酬関連",
+          "net_amount": 20150804.737544987,
+          "tax_rate_applied": 0.0026822698567192556
+        },
+        {
+          "item_id": "goodwill_impairment",
+          "item_name": "のれん減損",
+          "amount": 10254000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "非現金減損",
+          "extracted_from": "us-gaap:GoodwillImpairmentLoss",
+          "category": "買収・統合関連",
+          "net_amount": 10226496.004889201,
+          "tax_rate_applied": 0.0026822698567192556
+        },
+        {
+          "item_id": "loan_loss_provision_abnormal",
+          "item_name": "貸倒引当金繰入（異常変動分）",
+          "amount": 22026000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "マクロ変動による一時的影響",
+          "extracted_from": "us-gaap:ProvisionForDoubtfulAccounts",
+          "category": "金融関連",
+          "net_amount": 21966920.324135903,
+          "tax_rate_applied": 0.0026822698567192556
+        }
+      ],
+      "net_adjustment_total": 52344221.06657009,
+      "filing_date": "2021-12-31",
+      "form": "10-K",
+      "sector": "一般消費財 / 製造 / EV",
+      "revenue": 1042225000.0,
+      "diluted_shares": 113760000.0,
+      "period_end": "2021-12-31",
+      "fiscal_year": 2021,
+      "quarter": 4,
+      "tax_expense": 474000.0,
+      "pretax_income": -176716000.0
+    },
+    {
+      "gaap_eps": -1.44999345863678,
+      "adjusted_eps": -1.2314555006859562,
+      "gaap_net_income": -166249000.0,
+      "adjusted_net_income": -141192530.43114832,
+      "diluted_shares_used": 114655000.0,
+      "adjustments": [
+        {
+          "item_id": "sbc",
+          "item_name": "株式報酬費用",
+          "amount": 25580000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "非現金費用",
+          "extracted_from": "us-gaap:ShareBasedCompensation",
+          "category": "株式報酬関連",
+          "net_amount": 25401041.951857727,
+          "tax_rate_applied": 0.006996014391801034
+        },
+        {
+          "item_id": "loan_loss_provision_abnormal",
+          "item_name": "貸倒引当金繰入（異常変動分）",
+          "amount": -347000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "マクロ変動による一時的影響",
+          "extracted_from": "us-gaap:ProvisionForDoubtfulAccounts",
+          "category": "金融関連",
+          "net_amount": -344572.383006045,
+          "tax_rate_applied": 0.006996014391801034
+        }
+      ],
+      "net_adjustment_total": 25056469.568851683,
+      "filing_date": "2021-09-30",
+      "form": "10-Q",
+      "sector": "一般消費財 / 製造 / EV",
+      "revenue": 994644000.0,
+      "diluted_shares": 114655000.0,
+      "period_end": "2021-09-30",
+      "fiscal_year": 2021,
+      "quarter": 3,
+      "tax_expense": 1155000.0,
+      "pretax_income": -165094000.0
+    },
+    {
+      "gaap_eps": -1.146876773320529,
+      "adjusted_eps": -0.9250274753359877,
+      "gaap_net_income": -131369000.0,
+      "adjusted_net_income": -105957272.16236071,
+      "diluted_shares_used": 114545000.0,
+      "adjustments": [
+        {
+          "item_id": "sbc",
+          "item_name": "株式報酬費用",
+          "amount": 25107000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "非現金費用",
+          "extracted_from": "us-gaap:ShareBasedCompensation",
+          "category": "株式報酬関連",
+          "net_amount": 24973080.116627894,
+          "tax_rate_applied": 0.005333965960573038
+        },
+        {
+          "item_id": "loan_loss_provision_abnormal",
+          "item_name": "貸倒引当金繰入（異常変動分）",
+          "amount": 441000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "マクロ変動による一時的影響",
+          "extracted_from": "us-gaap:ProvisionForDoubtfulAccounts",
+          "category": "金融関連",
+          "net_amount": 438647.7210113873,
+          "tax_rate_applied": 0.005333965960573038
+        }
+      ],
+      "net_adjustment_total": 25411727.837639283,
+      "filing_date": "2021-06-30",
+      "form": "10-Q",
+      "sector": "一般消費財 / 製造 / EV",
+      "revenue": 990113000.0,
+      "diluted_shares": 114545000.0,
+      "period_end": "2021-06-30",
+      "fiscal_year": 2021,
+      "quarter": 2,
+      "tax_expense": 697000.0,
+      "pretax_income": -130672000.0
+    },
+    {
+      "gaap_eps": -2.5308773194019096,
+      "adjusted_eps": -2.245728165923267,
+      "gaap_net_income": -280978000.0,
+      "adjusted_net_income": -249320740.9808011,
+      "diluted_shares_used": 111020000.0,
+      "adjustments": [
+        {
+          "item_id": "sbc",
+          "item_name": "株式報酬費用",
+          "amount": 24346000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "非現金費用",
+          "extracted_from": "us-gaap:ShareBasedCompensation",
+          "category": "株式報酬関連",
+          "net_amount": 24303207.772251636,
+          "tax_rate_applied": 0.0017576697506105495
+        },
+        {
+          "item_id": "loan_loss_provision_abnormal",
+          "item_name": "貸倒引当金繰入（異常変動分）",
+          "amount": 7367000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "マクロ変動による一時的影響",
+          "extracted_from": "us-gaap:ProvisionForDoubtfulAccounts",
+          "category": "金融関連",
+          "net_amount": 7354051.246947252,
+          "tax_rate_applied": 0.0017576697506105495
+        }
+      ],
+      "net_adjustment_total": 31657259.019198887,
+      "filing_date": "2021-03-31",
+      "form": "10-Q",
+      "sector": "一般消費財 / 製造 / EV",
+      "revenue": 736682000.0,
+      "diluted_shares": 111020000.0,
+      "period_end": "2021-03-31",
+      "fiscal_year": 2021,
+      "quarter": 1,
+      "tax_expense": 493000.0,
+      "pretax_income": -280485000.0
+    },
+    {
+      "gaap_eps": -2.524727153496651,
+      "adjusted_eps": -2.3354143051196776,
+      "gaap_net_income": -269502000.0,
+      "adjusted_net_income": -249293800.0,
+      "diluted_shares_used": 106745000.0,
+      "adjustments": [
+        {
+          "item_id": "sbc",
+          "item_name": "株式報酬費用",
+          "amount": 21753000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "非現金費用",
+          "extracted_from": "us-gaap:ShareBasedCompensation",
+          "category": "株式報酬関連",
+          "net_amount": 17184870.0,
+          "tax_rate_applied": 0.21
+        },
+        {
+          "item_id": "loan_loss_provision_abnormal",
+          "item_name": "貸倒引当金繰入（異常変動分）",
+          "amount": 3827000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "マクロ変動による一時的影響",
+          "extracted_from": "us-gaap:ProvisionForDoubtfulAccounts",
+          "category": "金融関連",
+          "net_amount": 3023330.0,
+          "tax_rate_applied": 0.21
+        }
+      ],
+      "net_adjustment_total": 20208200.0,
+      "filing_date": "2020-12-31",
+      "form": "10-K",
+      "sector": "一般消費財 / 製造 / EV",
+      "revenue": 685995000.0,
+      "diluted_shares": 106745000.0,
+      "period_end": "2020-12-31",
+      "fiscal_year": 2020,
+      "quarter": 4,
+      "tax_expense": 564671000.0,
+      "pretax_income": 295169000.0
+    },
+    {
+      "gaap_eps": -7.099837989193037,
+      "adjusted_eps": -6.939733946414692,
+      "gaap_net_income": -758142000.0,
+      "adjusted_net_income": -741045610.0,
+      "diluted_shares_used": 106783000.0,
+      "adjustments": [
+        {
+          "item_id": "sbc",
+          "item_name": "株式報酬費用",
+          "amount": 10053000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "非現金費用",
+          "extracted_from": "us-gaap:ShareBasedCompensation",
+          "category": "株式報酬関連",
+          "net_amount": 7941870.0,
+          "tax_rate_applied": 0.21
+        },
+        {
+          "item_id": "loan_loss_provision_abnormal",
+          "item_name": "貸倒引当金繰入（異常変動分）",
+          "amount": 11588000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "マクロ変動による一時的影響",
+          "extracted_from": "us-gaap:ProvisionForDoubtfulAccounts",
+          "category": "金融関連",
+          "net_amount": 9154520.0,
+          "tax_rate_applied": 0.21
+        }
+      ],
+      "net_adjustment_total": 17096390.0,
+      "filing_date": "2020-09-30",
+      "form": "10-Q",
+      "sector": "一般消費財 / 製造 / EV",
+      "revenue": 370452000.0,
+      "diluted_shares": 106783000.0,
+      "period_end": "2020-09-30",
+      "fiscal_year": 2020,
+      "quarter": 3,
+      "tax_expense": 407365000.0,
+      "pretax_income": -350777000.0
+    },
+    {
+      "gaap_eps": -5.974567297330222,
+      "adjusted_eps": -5.578708068276249,
+      "gaap_net_income": -637564000.0,
+      "adjusted_net_income": -595320674.0899634,
+      "diluted_shares_used": 106713000.0,
+      "adjustments": [
+        {
+          "item_id": "sbc",
+          "item_name": "株式報酬費用",
+          "amount": 21084000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "非現金費用",
+          "extracted_from": "us-gaap:ShareBasedCompensation",
+          "category": "株式報酬関連",
+          "net_amount": 18018212.932920847,
+          "tax_rate_applied": 0.1454082274273929
+        },
+        {
+          "item_id": "loan_loss_provision_abnormal",
+          "item_name": "貸倒引当金繰入（異常変動分）",
+          "amount": 28347000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "マクロ変動による一時的影響",
+          "extracted_from": "us-gaap:ProvisionForDoubtfulAccounts",
+          "category": "金融関連",
+          "net_amount": 24225112.977115694,
+          "tax_rate_applied": 0.1454082274273929
+        }
+      ],
+      "net_adjustment_total": 42243325.91003654,
+      "filing_date": "2020-06-30",
+      "form": "10-Q",
+      "sector": "一般消費財 / 製造 / EV",
+      "revenue": 85698000.0,
+      "diluted_shares": 106713000.0,
+      "period_end": "2020-06-30",
+      "fiscal_year": 2020,
+      "quarter": 2,
+      "tax_expense": 80938000.0,
+      "pretax_income": -556626000.0
+    },
+    {
+      "gaap_eps": -3.769226442158949,
+      "adjusted_eps": -3.5534819827142305,
+      "gaap_net_income": -402037000.0,
+      "adjusted_net_income": -379025048.72224796,
+      "diluted_shares_used": 106663000.0,
+      "adjustments": [
+        {
+          "item_id": "sbc",
+          "item_name": "株式報酬費用",
+          "amount": 9364000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "非現金費用",
+          "extracted_from": "us-gaap:ShareBasedCompensation",
+          "category": "株式報酬関連",
+          "net_amount": 7188308.095035205,
+          "tax_rate_applied": 0.2323464229992306
+        },
+        {
+          "item_id": "loan_loss_provision_abnormal",
+          "item_name": "貸倒引当金繰入（異常変動分）",
+          "amount": 20613000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "マクロ変動による一時的影響",
+          "extracted_from": "us-gaap:ProvisionForDoubtfulAccounts",
+          "category": "金融関連",
+          "net_amount": 15823643.18271686,
+          "tax_rate_applied": 0.2323464229992306
+        }
+      ],
+      "net_adjustment_total": 23011951.277752064,
+      "filing_date": "2020-03-31",
+      "form": "10-Q",
+      "sector": "一般消費財 / 製造 / EV",
+      "revenue": 953716000.0,
+      "diluted_shares": 106663000.0,
+      "period_end": "2020-03-31",
+      "fiscal_year": 2020,
+      "quarter": 1,
+      "tax_expense": 75800000.0,
+      "pretax_income": -326237000.0
+    },
+    {
+      "gaap_eps": -0.6817965135299341,
+      "adjusted_eps": -0.5702875169416274,
+      "gaap_net_income": -72942000.0,
+      "adjusted_net_income": -61012210.0,
+      "diluted_shares_used": 106985000.0,
+      "adjustments": [
+        {
+          "item_id": "sbc",
+          "item_name": "株式報酬費用",
+          "amount": 9928000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "非現金費用",
+          "extracted_from": "us-gaap:ShareBasedCompensation",
+          "category": "株式報酬関連",
+          "net_amount": 7843120.0,
+          "tax_rate_applied": 0.21
+        },
+        {
+          "item_id": "loan_loss_provision_abnormal",
+          "item_name": "貸倒引当金繰入（異常変動分）",
+          "amount": 8859000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "マクロ変動による一時的影響",
+          "extracted_from": "us-gaap:ProvisionForDoubtfulAccounts",
+          "category": "金融関連",
+          "net_amount": 6998610.0,
+          "tax_rate_applied": 0.21
+        },
+        {
+          "item_id": "derivative_fv_change",
+          "item_name": "デリバティブ公正価値変動損益",
+          "amount": -3686000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "非現金・非経常のデリバティブ時価評価変動",
+          "extracted_from": "us-gaap:GainLossOnDerivativeInstrumentsNetPretax",
+          "category": "公正価値変動関連",
+          "net_amount": -2911940.0,
+          "tax_rate_applied": 0.21
+        }
+      ],
+      "net_adjustment_total": 11929790.0,
+      "filing_date": "2019-12-31",
+      "form": "10-K",
+      "sector": "一般消費財 / 製造 / EV",
+      "revenue": 1653459000.0,
+      "diluted_shares": 106985000.0,
+      "period_end": "2019-12-31",
+      "fiscal_year": 2019,
+      "quarter": 4,
+      "tax_expense": 176840000.0,
+      "pretax_income": 103898000.0,
+      "special_flags": [
+        "FAIR_VALUE_ADJUSTED"
+      ],
+      "special_notes": {
+        "fair_value_auto_detect": {
+          "flag": "FAIR_VALUE_ADJUSTED",
+          "note": "同じ会計年度のほかの四半期で公正価値変動（非現金・非経常）を調整したため、この四半期の同じ項目も除外して再計算しています（年度内でそろえる）: デリバティブ公正価値変動損益"
+        }
+      }
+    },
+    {
+      "gaap_eps": -0.03276261163747458,
+      "adjusted_eps": 0.08875022257208993,
+      "gaap_net_income": -3496000.0,
+      "adjusted_net_income": 9470270.0,
+      "diluted_shares_used": 106707000.0,
+      "adjustments": [
+        {
+          "item_id": "sbc",
+          "item_name": "株式報酬費用",
+          "amount": 10276000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "非現金費用",
+          "extracted_from": "us-gaap:ShareBasedCompensation",
+          "category": "株式報酬関連",
+          "net_amount": 8118040.0,
+          "tax_rate_applied": 0.21
+        },
+        {
+          "item_id": "loan_loss_provision_abnormal",
+          "item_name": "貸倒引当金繰入（異常変動分）",
+          "amount": 4036000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "マクロ変動による一時的影響",
+          "extracted_from": "us-gaap:ProvisionForDoubtfulAccounts",
+          "category": "金融関連",
+          "net_amount": 3188440.0,
+          "tax_rate_applied": 0.21
+        },
+        {
+          "item_id": "derivative_fv_change",
+          "item_name": "デリバティブ公正価値変動損益",
+          "amount": 2101000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "非現金・非経常のデリバティブ時価評価変動",
+          "extracted_from": "us-gaap:GainLossOnDerivativeInstrumentsNetPretax",
+          "category": "公正価値変動関連",
+          "net_amount": 1659790.0,
+          "tax_rate_applied": 0.21
+        }
+      ],
+      "net_adjustment_total": 12966270.0,
+      "filing_date": "2019-09-30",
+      "form": "10-Q",
+      "sector": "一般消費財 / 製造 / EV",
+      "revenue": 1647762000.0,
+      "diluted_shares": 106707000.0,
+      "period_end": "2019-09-30",
+      "fiscal_year": 2019,
+      "quarter": 3,
+      "tax_expense": 19727000.0,
+      "pretax_income": 16231000.0,
+      "special_flags": [
+        "FAIR_VALUE_ADJUSTED"
+      ],
+      "special_notes": {
+        "fair_value_auto_detect": {
+          "flag": "FAIR_VALUE_ADJUSTED",
+          "note": "公正価値変動（非現金・非経常）が純利益の30%以上を占めると判定されました。GAAP EPSは経済実態を反映していない可能性があります。Adj EPSは以下の項目を除外して再計算しています: デリバティブ公正価値変動損益"
+        }
+      }
+    },
+    {
+      "gaap_eps": 0.8824912965158063,
+      "adjusted_eps": 1.0320397202211833,
+      "gaap_net_income": 94551000.0,
+      "adjusted_net_income": 110573767.6642178,
+      "diluted_shares_used": 107141000.0,
+      "adjustments": [
+        {
+          "item_id": "sbc",
+          "item_name": "株式報酬費用",
+          "amount": 9490000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "非現金費用",
+          "extracted_from": "us-gaap:ShareBasedCompensation",
+          "category": "株式報酬関連",
+          "net_amount": 9285866.57303371,
+          "tax_rate_applied": 0.02151037165082109
+        },
+        {
+          "item_id": "loan_loss_provision_abnormal",
+          "item_name": "貸倒引当金繰入（異常変動分）",
+          "amount": 3581000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "マクロ変動による一時的影響",
+          "extracted_from": "us-gaap:ProvisionForDoubtfulAccounts",
+          "category": "金融関連",
+          "net_amount": 3503971.35911841,
+          "tax_rate_applied": 0.02151037165082109
+        },
+        {
+          "item_id": "derivative_fv_change",
+          "item_name": "デリバティブ公正価値変動損益",
+          "amount": 3304000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "非現金・非経常のデリバティブ時価評価変動",
+          "extracted_from": "us-gaap:GainLossOnDerivativeInstrumentsNetPretax",
+          "category": "公正価値変動関連",
+          "net_amount": 3232929.7320656874,
+          "tax_rate_applied": 0.02151037165082109
+        }
+      ],
+      "net_adjustment_total": 16022767.664217805,
+      "filing_date": "2019-06-30",
+      "form": "10-Q",
+      "sector": "一般消費財 / 製造 / EV",
+      "revenue": 1658332000.0,
+      "diluted_shares": 107141000.0,
+      "period_end": "2019-06-30",
+      "fiscal_year": 2019,
+      "quarter": 2,
+      "tax_expense": -1991000.0,
+      "pretax_income": 92560000.0,
+      "special_flags": [
+        "FAIR_VALUE_ADJUSTED"
+      ],
+      "special_notes": {
+        "fair_value_auto_detect": {
+          "flag": "FAIR_VALUE_ADJUSTED",
+          "note": "同じ会計年度のほかの四半期で公正価値変動（非現金・非経常）を調整したため、この四半期の同じ項目も除外して再計算しています（年度内でそろえる）: デリバティブ公正価値変動損益"
+        }
+      }
+    },
+    {
+      "gaap_eps": 0.9794439307761994,
+      "adjusted_eps": 1.1351427656103075,
+      "gaap_net_income": 104872000.0,
+      "adjusted_net_income": 121543141.34219244,
+      "diluted_shares_used": 107073000.0,
+      "adjustments": [
+        {
+          "item_id": "sbc",
+          "item_name": "株式報酬費用",
+          "amount": 10008000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "非現金費用",
+          "extracted_from": "us-gaap:ShareBasedCompensation",
+          "category": "株式報酬関連",
+          "net_amount": 9849742.166164588,
+          "tax_rate_applied": 0.01581313287723941
+        },
+        {
+          "item_id": "loan_loss_provision_abnormal",
+          "item_name": "貸倒引当金繰入（異常変動分）",
+          "amount": 5422000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "マクロ変動による一時的影響",
+          "extracted_from": "us-gaap:ProvisionForDoubtfulAccounts",
+          "category": "金融関連",
+          "net_amount": 5336261.193539608,
+          "tax_rate_applied": 0.01581313287723941
+        },
+        {
+          "item_id": "derivative_fv_change",
+          "item_name": "デリバティブ公正価値変動損益",
+          "amount": 1509000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "非現金・非経常のデリバティブ時価評価変動",
+          "extracted_from": "us-gaap:GainLossOnDerivativeInstrumentsNetPretax",
+          "category": "公正価値変動関連",
+          "net_amount": 1485137.9824882457,
+          "tax_rate_applied": 0.01581313287723941
+        }
+      ],
+      "net_adjustment_total": 16671141.342192441,
+      "filing_date": "2019-03-31",
+      "form": "10-Q",
+      "sector": "一般消費財 / 製造 / EV",
+      "revenue": 1651546000.0,
+      "diluted_shares": 107073000.0,
+      "period_end": "2019-03-31",
+      "fiscal_year": 2019,
+      "quarter": 1,
+      "tax_expense": 1685000.0,
+      "pretax_income": 106557000.0,
+      "special_flags": [
+        "FAIR_VALUE_ADJUSTED"
+      ],
+      "special_notes": {
+        "fair_value_auto_detect": {
+          "flag": "FAIR_VALUE_ADJUSTED",
+          "note": "同じ会計年度のほかの四半期で公正価値変動（非現金・非経常）を調整したため、この四半期の同じ項目も除外して再計算しています（年度内でそろえる）: デリバティブ公正価値変動損益"
+        }
+      }
+    },
+    {
+      "gaap_eps": 4.343243142237835,
+      "adjusted_eps": -0.3841047537185141,
+      "gaap_net_income": 464866000.0,
+      "adjusted_net_income": -41111500.0,
+      "diluted_shares_used": 107032000.0,
+      "adjustments": [
+        {
+          "item_id": "sbc",
+          "item_name": "株式報酬費用",
+          "amount": 8226000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "非現金費用",
+          "extracted_from": "us-gaap:ShareBasedCompensation",
+          "category": "株式報酬関連",
+          "net_amount": 6498540.0,
+          "tax_rate_applied": 0.21
+        },
+        {
+          "item_id": "loan_loss_provision_abnormal",
+          "item_name": "貸倒引当金繰入（異常変動分）",
+          "amount": 3941000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "マクロ変動による一時的影響",
+          "extracted_from": "us-gaap:ProvisionForDoubtfulAccounts",
+          "category": "金融関連",
+          "net_amount": 3113390.0,
+          "tax_rate_applied": 0.21
+        },
+        {
+          "item_id": "tax_one_time_dta",
+          "item_name": "DTA認識（繰延税金資産）除外",
+          "amount": -505977500.0,
+          "net_amount": -505977500.0,
+          "note": "tax_expense=-497,344,000, median_normal_tax=8,633,500"
+        }
+      ],
+      "net_adjustment_total": -505977500.0,
+      "filing_date": "2018-12-31",
+      "form": "10-K",
+      "sector": "一般消費財 / 製造 / EV",
+      "revenue": 1687586000.0,
+      "diluted_shares": 107032000.0,
+      "period_end": "2018-12-31",
+      "fiscal_year": 2018,
+      "quarter": 4,
+      "tax_expense": -497344000.0,
+      "pretax_income": -32478000.0
+    },
+    {
+      "gaap_eps": 1.4384104373784932,
+      "adjusted_eps": 1.5722291051739299,
+      "gaap_net_income": 156115000.0,
+      "adjusted_net_income": 170638741.47184214,
+      "diluted_shares_used": 108533000.0,
+      "adjustments": [
+        {
+          "item_id": "sbc",
+          "item_name": "株式報酬費用",
+          "amount": 11619000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "非現金費用",
+          "extracted_from": "us-gaap:ShareBasedCompensation",
+          "category": "株式報酬関連",
+          "net_amount": 11322554.492843114,
+          "tax_rate_applied": 0.025513857230130527
+        },
+        {
+          "item_id": "loan_loss_provision_abnormal",
+          "item_name": "貸倒引当金繰入（異常変動分）",
+          "amount": 3285000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "マクロ変動による一時的影響",
+          "extracted_from": "us-gaap:ProvisionForDoubtfulAccounts",
+          "category": "金融関連",
+          "net_amount": 3201186.978999021,
+          "tax_rate_applied": 0.025513857230130527
+        }
+      ],
+      "net_adjustment_total": 14523741.471842134,
+      "filing_date": "2018-09-30",
+      "form": "10-Q",
+      "sector": "一般消費財 / 製造 / EV",
+      "revenue": 1709072000.0,
+      "diluted_shares": 108533000.0,
+      "period_end": "2018-09-30",
+      "fiscal_year": 2018,
+      "quarter": 3,
+      "tax_expense": -3884000.0,
+      "pretax_income": 152231000.0
+    },
+    {
+      "gaap_eps": 1.4367971957013053,
+      "adjusted_eps": 1.5052789874407926,
+      "gaap_net_income": 155756000.0,
+      "adjusted_net_income": 163179768.6335191,
+      "diluted_shares_used": 108405000.0,
+      "adjustments": [
+        {
+          "item_id": "sbc",
+          "item_name": "株式報酬費用",
+          "amount": 9342000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "非現金費用",
+          "extracted_from": "us-gaap:ShareBasedCompensation",
+          "category": "株式報酬関連",
+          "net_amount": 8721434.428362112,
+          "tax_rate_applied": 0.06642748572445807
+        },
+        {
+          "item_id": "loan_loss_provision_abnormal",
+          "item_name": "貸倒引当金繰入（異常変動分）",
+          "amount": -1390000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "マクロ変動による一時的影響",
+          "extracted_from": "us-gaap:ProvisionForDoubtfulAccounts",
+          "category": "金融関連",
+          "net_amount": -1297665.7948430032,
+          "tax_rate_applied": 0.06642748572445807
+        }
+      ],
+      "net_adjustment_total": 7423768.633519109,
+      "filing_date": "2018-06-30",
+      "form": "10-Q",
+      "sector": "一般消費財 / 製造 / EV",
+      "revenue": 1605424000.0,
+      "diluted_shares": 108405000.0,
+      "period_end": "2018-06-30",
+      "fiscal_year": 2018,
+      "quarter": 2,
+      "tax_expense": -9702000.0,
+      "pretax_income": 146054000.0
+    },
+    {
+      "gaap_eps": -1.991878716973774,
+      "adjusted_eps": -1.9413793691269066,
+      "gaap_net_income": -204307000.0,
+      "adjusted_net_income": -199127281.8913468,
+      "diluted_shares_used": 102570000.0,
+      "adjustments": [
+        {
+          "item_id": "sbc",
+          "item_name": "株式報酬費用",
+          "amount": 7304000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "非現金費用",
+          "extracted_from": "us-gaap:ShareBasedCompensation",
+          "category": "株式報酬関連",
+          "net_amount": 4732040.158299297,
+          "tax_rate_applied": 0.3521303178670184
+        },
+        {
+          "item_id": "loan_loss_provision_abnormal",
+          "item_name": "貸倒引当金繰入（異常変動分）",
+          "amount": 691000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "マクロ変動による一時的影響",
+          "extracted_from": "us-gaap:ProvisionForDoubtfulAccounts",
+          "category": "金融関連",
+          "net_amount": 447677.95035389025,
+          "tax_rate_applied": 0.3521303178670184
+        }
+      ],
+      "net_adjustment_total": 5179718.108653188,
+      "filing_date": "2018-03-31",
+      "form": "10-Q",
+      "sector": "一般消費財 / 製造 / EV",
+      "revenue": 1715578000.0,
+      "diluted_shares": 102570000.0,
+      "period_end": "2018-03-31",
+      "fiscal_year": 2018,
+      "quarter": 1,
+      "tax_expense": -111045000.0,
+      "pretax_income": -315352000.0
+    },
+    {
+      "gaap_eps": 4.792315639681085,
+      "adjusted_eps": 1.5016228386518256,
+      "gaap_net_income": 491682000.0,
+      "adjusted_net_income": 154063500.0,
+      "diluted_shares_used": 102598000.0,
+      "adjustments": [
+        {
+          "item_id": "sbc",
+          "item_name": "株式報酬費用",
+          "amount": 14681000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "非現金費用",
+          "extracted_from": "us-gaap:ShareBasedCompensation",
+          "category": "株式報酬関連",
+          "net_amount": 11597990.0,
+          "tax_rate_applied": 0.21
+        },
+        {
+          "item_id": "loan_loss_provision_abnormal",
+          "item_name": "貸倒引当金繰入（異常変動分）",
+          "amount": -2118000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "マクロ変動による一時的影響",
+          "extracted_from": "us-gaap:ProvisionForDoubtfulAccounts",
+          "category": "金融関連",
+          "net_amount": -1673220.0,
+          "tax_rate_applied": 0.21
+        },
+        {
+          "item_id": "tax_one_time_dta",
+          "item_name": "DTA認識（繰延税金資産）除外",
+          "amount": -337618500.0,
+          "net_amount": -337618500.0,
+          "note": "tax_expense=-328,985,000, median_normal_tax=8,633,500"
+        }
+      ],
+      "net_adjustment_total": -337618500.0,
+      "filing_date": "2017-12-31",
+      "form": "10-K",
+      "sector": "一般消費財 / 製造 / EV",
+      "revenue": 1622164000.0,
+      "diluted_shares": 102598000.0,
+      "period_end": "2017-12-31",
+      "fiscal_year": 2017,
+      "quarter": 4,
+      "tax_expense": -328985000.0,
+      "pretax_income": 162697000.0
+    },
+    {
+      "gaap_eps": 0.7759888709457751,
+      "adjusted_eps": 0.8935924025018134,
+      "gaap_net_income": 79767000.0,
+      "adjusted_net_income": 91855937.42277141,
+      "diluted_shares_used": 102794000.0,
+      "adjustments": [
+        {
+          "item_id": "sbc",
+          "item_name": "株式報酬費用",
+          "amount": 10503000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "非現金費用",
+          "extracted_from": "us-gaap:ShareBasedCompensation",
+          "category": "株式報酬関連",
+          "net_amount": 10442479.624259235,
+          "tax_rate_applied": 0.005762198966082461
+        },
+        {
+          "item_id": "loan_loss_provision_abnormal",
+          "item_name": "貸倒引当金繰入（異常変動分）",
+          "amount": 1656000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "マクロ変動による一時的影響",
+          "extracted_from": "us-gaap:ProvisionForDoubtfulAccounts",
+          "category": "金融関連",
+          "net_amount": 1646457.7985121675,
+          "tax_rate_applied": 0.005762198966082461
+        }
+      ],
+      "net_adjustment_total": 12088937.422771404,
+      "filing_date": "2017-09-30",
+      "form": "10-Q",
+      "sector": "一般消費財 / 製造 / EV",
+      "revenue": 1551347000.0,
+      "diluted_shares": 102794000.0,
+      "period_end": "2017-09-30",
+      "fiscal_year": 2017,
+      "quarter": 3,
+      "tax_expense": -457000.0,
+      "pretax_income": 79310000.0
+    },
+    {
+      "gaap_eps": 0.7309305910589888,
+      "adjusted_eps": 0.8110451020070717,
+      "gaap_net_income": 74916000.0,
+      "adjusted_net_income": 83127256.6851128,
+      "diluted_shares_used": 102494000.0,
+      "adjustments": [
+        {
+          "item_id": "sbc",
+          "item_name": "株式報酬費用",
+          "amount": 10580000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "非現金費用",
+          "extracted_from": "us-gaap:ShareBasedCompensation",
+          "category": "株式報酬関連",
+          "net_amount": 10224208.041484464,
+          "tax_rate_applied": 0.03362872953833056
+        },
+        {
+          "item_id": "loan_loss_provision_abnormal",
+          "item_name": "貸倒引当金繰入（異常変動分）",
+          "amount": -2083000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "マクロ変動による一時的影響",
+          "extracted_from": "us-gaap:ProvisionForDoubtfulAccounts",
+          "category": "金融関連",
+          "net_amount": -2012951.3563716575,
+          "tax_rate_applied": 0.03362872953833056
+        }
+      ],
+      "net_adjustment_total": 8211256.685112806,
+      "filing_date": "2017-06-30",
+      "form": "10-Q",
+      "sector": "一般消費財 / 製造 / EV",
+      "revenue": 1472892000.0,
+      "diluted_shares": 102494000.0,
+      "period_end": "2017-06-30",
+      "fiscal_year": 2017,
+      "quarter": 2,
+      "tax_expense": 2607000.0,
+      "pretax_income": 77523000.0
+    },
+    {
+      "gaap_eps": 0.9877239906337869,
+      "adjusted_eps": 1.0262115674967567,
+      "gaap_net_income": 100816000.0,
+      "adjusted_net_income": 104744388.48282646,
+      "diluted_shares_used": 102069000.0,
+      "adjustments": [
+        {
+          "item_id": "sbc",
+          "item_name": "株式報酬費用",
+          "amount": 8207000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "非現金費用",
+          "extracted_from": "us-gaap:ShareBasedCompensation",
+          "category": "株式報酬関連",
+          "net_amount": 7978293.560642586,
+          "tax_rate_applied": 0.02786724008254103
+        },
+        {
+          "item_id": "loan_loss_provision_abnormal",
+          "item_name": "貸倒引当金繰入（異常変動分）",
+          "amount": -4166000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "マクロ変動による一時的影響",
+          "extracted_from": "us-gaap:ProvisionForDoubtfulAccounts",
+          "category": "金融関連",
+          "net_amount": -4049905.077816134,
+          "tax_rate_applied": 0.02786724008254103
+        }
+      ],
+      "net_adjustment_total": 3928388.4828264522,
+      "filing_date": "2017-03-31",
+      "form": "10-Q",
+      "sector": "一般消費財 / 製造 / EV",
+      "revenue": 1423757000.0,
+      "diluted_shares": 102069000.0,
+      "period_end": "2017-03-31",
+      "fiscal_year": 2017,
+      "quarter": 1,
+      "tax_expense": 2890000.0,
+      "pretax_income": 103706000.0
+    }
+  ],
+  "execution_metrics": {
+    "revenue_growth_acceleration": {
+      "value": 0.024698977909027985,
+      "reason": "ok",
+      "method": "avg4q_yoy_diff",
+      "recent_4q_avg_yoy": 0.024098042671427327,
+      "prior_4q_avg_yoy": -0.0006009352376006596
+    },
+    "roic_trend": {
+      "years": [
+        {
+          "year": 2025,
+          "roic_wacc_ratio": 1.0031058105028248,
+          "reason": "ok"
+        },
+        {
+          "year": 2024,
+          "roic_wacc_ratio": 1.1339628568655213,
+          "reason": "ok"
+        },
+        {
+          "year": 2023,
+          "roic_wacc_ratio": 0.7710884086224897,
+          "reason": "ok"
+        },
+        {
+          "year": 2022,
+          "roic_wacc_ratio": null,
+          "reason": "reported_negative_oi"
+        }
+      ],
+      "reason": "ok"
+    },
+    "sbc_ratio": {
+      "value": 0.011962324450446492,
+      "reason": "ok",
+      "period_end": "2026-09-30"
+    }
+  }
+}
