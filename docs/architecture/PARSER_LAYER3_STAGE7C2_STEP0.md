@@ -61,4 +61,8 @@
 
 ## 6. 公開の手順（案1のとき）
 
-`fact_overrides.json` の CSGP・AMD の2か所、`val_guard.KNOWN_ERRORS_ANNUAL` から5セルを外す、`quarterly.py`・`layer3_builder.py` の b1。計算方法の変更の印（scope）は本番の入口の前後から作る（手順どおり。理論株価は動かないので、変わるのは古い年の年次の値だけ）。ゲート3種のあと push → SEC Data Update。
+`fact_overrides.json` の CSGP・AMD の2か所、`val_guard.KNOWN_ERRORS_ANNUAL` から5セルを外す、`quarterly.py`・`layer3_builder.py` の b1。計算方法の変更の印（scope）は本番の入口の前後から作る（手順どおり。理論株価は動かないので、変わるのは古い年の年次の値だけ）。ゲート3種のあと push → SEC Data Update。
+
+## 決定（2026-12-23、案1を縮めた）
+
+b1 は入れない（APLD の部分的な組み替えで TTM が動き、Q4 の逆算の規則の変更が要ることが分かった。価格に効かない印つきのセルのために全銘柄の TTM に効く規則は変えない）。入れるのは fact_overrides の2件（CSGP 2019 の長期債務 0・AMD 2022 の D&A 4,174M、引用つき）と、それで直る CSGP 2019 の印の取り外しだけ（印 38→37）。残りのセルは印を残す。7c-2 は 7d の前提ではない。Q4 の逆算の基準の混在は BACKLOG の Q4-IMPLIED-BASIS-MIX-1 に登録だけ。

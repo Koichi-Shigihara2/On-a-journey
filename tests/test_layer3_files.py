@@ -174,7 +174,7 @@ def test_identity_annual_values_come_from_the_10k_in_company_facts():
 def test_7c2_known_error_ledger_marks_the_cell_without_changing_the_value():
     from common.sec_data import val_guard as vg
     ids = [k for k, v in vg.KNOWN_ERRORS_ANNUAL.items() if v == vg.C72_ID]
-    assert len(ids) == 38 and vg.C72_ID == "PARSER-LAYER3-7C2-1"
+    assert len(ids) == 37 and vg.C72_ID == "PARSER-LAYER3-7C2-1"
     assert vg.annual_known_error("KO", "2013-12-31", "short_term_debt") == vg.C72_ID
     assert vg.annual_known_error("JNJ", "2017-12-31", "short_term_debt") is None        # 丸めの12セルは対象外
     st = _store(short_term_debt=[_e("2013-12-31", 1.0e9)], revenue=[_e("2013-12-31", 2.0e9)])
@@ -191,3 +191,15 @@ def test_7c2_cost_of_revenue_overrides_are_registered_with_a_citation():
         assert f["value"] == val and f["source_accn"] == accn and f["fill_missing"] is True and accn in o["reason"]
     r = lf.build_record("CDNS", _store(revenue=[_e("2025-12-31", 5.3e9)]), "2025-12-31", 2025, True)
     assert r["pl"]["cost_of_revenue"] == 722249000 and r["replace_marks"]["cost_of_revenue"] == "fact_override"
+
+
+def test_7c2_csgp_amd_overrides_are_registered_with_a_citation():
+    here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    d = json.load(open(os.path.join(here, "common", "sec_data", "fact_overrides.json"), encoding="utf-8"))
+    for tk, yr, fld, accn, val in (("CSGP", "2019", "long_term_debt", "0001057352-20-000036", 0),
+                                   ("AMD", "2022", "depreciation_and_amortization", "0000002488-23-000047", 4174000000)):
+        o = d[tk][yr]
+        f = o["fields"][fld]
+        assert f["value"] == val and f["source_accn"] == accn and accn in o["reason"]
+    from common.sec_data import val_guard as vg
+    assert vg.annual_known_error("CSGP", "2019-12-31", "long_term_debt") is None

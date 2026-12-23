@@ -64,7 +64,6 @@ KNOWN_ERRORS_ANNUAL.update({
     ("AMZN", "2021-12-31", "short_term_debt"): C72_ID,   # 貸借対照表の複数行の合計の一部だけ
     ("AMZN", "2022-12-31", "short_term_debt"): C72_ID,   # 貸借対照表の複数行の合計の一部だけ
     ("AMZN", "2023-12-31", "short_term_debt"): C72_ID,   # 貸借対照表の複数行の合計の一部だけ
-    ("CSGP", "2019-12-31", "long_term_debt"): C72_ID,   # 原本の貸借対照表に借入なし（下位候補 OtherLongTermDebtNoncurrent の値を採っている）
     ("KO", "2012-12-31", "short_term_debt"): C72_ID,   # 貸借対照表の複数行の合計の一部だけ
     ("KO", "2012-12-31", "short_term_investments"): C72_ID,   # 貸借対照表の複数行の合計の一部だけ
     ("KO", "2013-12-31", "short_term_debt"): C72_ID,   # 貸借対照表の複数行の合計の一部だけ
