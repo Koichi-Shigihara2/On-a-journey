@@ -5365,22 +5365,6 @@ common/sec_data統合フェーズ1）の着手条件「[[CAPEX-SIGN-UNNORMALIZED
 
 ---
 
-### [ROIC-PERIOD-MIX-1] roic.py が年次の長期債務が無いと最新四半期の債務で代用し、投下資本の期が混ざる（GEV は FY2025 に 2026Q3 の 2,795M を使い、ROIC が 21% に出ていた〈正しくは 41%〉）
-**実装済（2026-12-20、ブランチ roic-period-mix-1、公開は報告を見てから。STEP 0 と結果は `ROIC_PERIOD_MIX_STEP0.md`）。** 登録の経緯: 由来は PARSER-LAYER3 段7b の GEV +22.2% の機序（`PARSER_LAYER3_STAGE7B_STEP0.md` §9.1）。
-
-- 現状: `common/sec_data/roic.py` は投下資本（純資産＋長期債務＋短期債務−現金）を年次で作るとき、年次の `long_term_debt` が無いと `get_lt_debt_fallback_fn`（normalized の最新四半期の債務）で代用する。純資産・現金は年次なので、期が混ざる
-- 案: 代用をやめ、債務の無い期は欠けとして印を付ける（ROIC を作らない・印を出す）
-- 今この代用を通っている銘柄・期の数: 着手のときに出す
-- 順: PARSER-LAYER3 段7の後に、最初に片付ける
-
-#### 投資判断への影響
-段7b の公開前は GEV の理論株価が過小（749 → 915、HOLD→WATCH）。同じ形の銘柄が他にあるかは未確認
-
-#### 規模の見込み
-小〜中
-
----
-
 ### [Q4-IMPLIED-BASIS-MIX-1] Q4 の逆算と TTM の基準が、APLD のような部分的な組み替えで混ざる
 **型・処置:** 調査
 **優先度:** 低
