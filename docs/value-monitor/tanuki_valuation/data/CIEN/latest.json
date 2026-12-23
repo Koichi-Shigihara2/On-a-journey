@@ -1,19 +1,19 @@
 {
   "intrinsic_value_per_share": 130.76953302340465,
   "intrinsic_value_beta": 98.04,
-  "upside_percent_beta": -64.0,
-  "intrinsic_value_rf": 415.6,
-  "upside_percent_rf": 52.8,
+  "upside_percent_beta": -64.3,
+  "intrinsic_value_rf": 412.72,
+  "upside_percent_rf": 50.4,
   "reverse_growth": {
     "status": "ok",
-    "reverse_g": 0.5693912812057081,
+    "reverse_g": 0.5746678770773997,
     "reason": null,
     "consensus_growth": 0.2932,
     "consensus_growth_raw": 0.2932,
     "consensus_growth_clamped": false,
     "fcf_multiple": {
       "status": "ok",
-      "value": 1.632693303099586,
+      "value": 1.647003789412338,
       "reason": null
     },
     "years_needed": {
@@ -22,7 +22,7 @@
       "reason": null
     }
   },
-  "intrinsic_value_rf_rate": 0.050110001564025876,
+  "intrinsic_value_rf_rate": 0.050279998779296876,
   "v0": 14928335932.449064,
   "v0_note": "v0はβ込みCAPMベース（intrinsic_value_betaの参考値）。メインの理論株価計算根拠はdcf_components.v0_rm（market_return 10%固定・βなし）を参照すること。",
   "alpha": 0.558407301946001,
@@ -38,31 +38,31 @@
     "1年後": {
       "future_value": 154.12,
       "value_growth_pct": 17.9,
-      "expected_return_pct": -43.3
+      "expected_return_pct": -43.8
     },
     "2年後": {
       "future_value": 181.65,
       "value_growth_pct": 38.9,
-      "expected_return_pct": -33.2
+      "expected_return_pct": -33.8
     },
     "3年後": {
       "future_value": 214.08,
       "value_growth_pct": 63.7,
-      "expected_return_pct": -21.3
+      "expected_return_pct": -22.0
     },
     "4年後": {
       "future_value": 252.32,
       "value_growth_pct": 92.9,
-      "expected_return_pct": -7.2
+      "expected_return_pct": -8.0
     },
     "5年後": {
       "future_value": 297.37,
       "value_growth_pct": 127.4,
-      "expected_return_pct": 9.3
+      "expected_return_pct": 8.4
     }
   },
-  "upside_percent": -51.9,
-  "calculation_date": "2026-12-24T00:26:47+09:00",
+  "upside_percent": -52.3,
+  "calculation_date": "2026-12-24T06:50:07+09:00",
   "formula": "Koichi式 v8.2.0（動的WACC + tapering DCF + FCFベース自動判定 + 成長オプション）",
   "dcf_type": "tapering",
   "growth": {
@@ -262,7 +262,7 @@
       "total_transient_amount": 200077000.0,
       "ai_assessment": {
         "assessment": "transient",
-        "reasoning": "すべての項目の理由が「一過性の在庫評価損」「一過性の事業再編費用」と明記されており、事業運営上の一時的な調整を示す内容のため。"
+        "reasoning": "すべての項目の理由欄に「一過性の」と明記されており、性質上事業運営上の一時的な費用と判断できるため。"
       }
     },
     "action": "flagged",
@@ -355,19 +355,19 @@
     "bear": {
       "growth_rate": 0.125,
       "rice": 1.874,
-      "rice_per_ratio": 0.04,
+      "rice_per_ratio": 0.0397,
       "rice_adj": 16.839
     },
     "base": {
       "growth_rate": 0.179,
       "rice": 2.684,
-      "rice_per_ratio": 0.0573,
+      "rice_per_ratio": 0.0568,
       "rice_adj": 24.113
     },
     "bull": {
       "growth_rate": 0.214,
       "rice": 3.209,
-      "rice_per_ratio": 0.0685,
+      "rice_per_ratio": 0.0679,
       "rice_adj": 28.828
     }
   },
@@ -394,7 +394,7 @@
     "roe_10yr_avg": 0.13295411951095262,
     "roe_years_used": 10,
     "roe_outlier_adj": false,
-    "current_price": 271.9599914550781,
+    "current_price": 274.3800048828125,
     "latest_revenue": 6466491000.0,
     "rpo": 4100000000,
     "beta": 1.393,
@@ -426,22 +426,22 @@
     "rpo_pv": 0.0,
     "growth_option_pv": 0,
     "alpha_uncapped": 0.558407301946001,
-    "per_gaap_ttm_sec": 46.82003291452696,
+    "per_gaap_ttm_sec": 47.236657094186256,
     "per_forward_yf": 15.960025,
-    "market_cap_sec": 39731994951.62964,
+    "market_cap_sec": 40085546813.35449,
     "market_cap_source": "sec",
-    "market_cap_yf_gap": 0.04643679459379091,
+    "market_cap_yf_gap": 0.037207291535527265,
     "shares_wd": 146095000.0,
     "shares_issued": 0.0,
     "shares_note": "wd_not_quarterly:annual_weighted",
     "shares_cover": 141751120.0,
     "shares_cover_date": "2026-12-04",
     "outstanding_gap_pct": -3.0,
-    "per_adjusted_ttm": 39.96,
+    "per_adjusted_ttm": 40.31,
     "peg": 4.03,
-    "ps_ttm_sec": 6.144289839981164,
+    "ps_ttm_sec": 6.198964293517843,
     "ev_ebitda": 36.351,
-    "ma200": 401.3124501037598,
+    "ma200": 400.997550201416,
     "forward_eps": 18.37779,
     "next_quarter_eps": 2.36,
     "analyst_target_median": 375.0,
@@ -460,7 +460,7 @@
     "revenue_ttm_end": "2026-10-31",
     "analyst_vs_iv": 186.8,
     "max_eps": 7.3646,
-    "per_max_eps_ttm": 36.9,
+    "per_max_eps_ttm": 37.3,
     "max_eps_reliability": "HIGH",
     "max_eps_ttm_end": "2026-10-31",
     "max_eps_shares": 146043750.0,
@@ -489,8 +489,8 @@
     "overall": "PASS",
     "ai_comment": null
   },
-  "risk_free_rate_live": 0.050110001564025876,
-  "risk_free_rate_live_date": "2026-12-22",
+  "risk_free_rate_live": 0.050279998779296876,
+  "risk_free_rate_live_date": "2026-12-23",
   "risk_free_rate_live_source": "tnx",
   "tanuki_score": "TRIM",
   "funda_score": 100,
@@ -628,7 +628,7 @@
   },
   "computed_runway_basis": "ttm",
   "computed_runway_ttm_end": "2026-10-31",
-  "net_current_assets_ratio": 0.0976,
+  "net_current_assets_ratio": 0.0967,
   "dupont": {
     "ni_ttm": 848611000,
     "revenue_ttm": 6466491000,
@@ -701,12 +701,12 @@
     "estimates_fetched_at": "2026-12-20T17:52:41.217405+00:00"
   },
   "upside_context": {
-    "upside_percent_beta": -64.0,
-    "reverse_g": 0.5693912812057081,
+    "upside_percent_beta": -64.3,
+    "reverse_g": 0.5746678770773997,
     "tanuki_growth": 0.1786,
     "analyst_revenue_growth": 0.2932,
-    "gap_tanuki_pt": -39.1,
-    "gap_analyst_pt": -27.6,
+    "gap_tanuki_pt": -39.6,
+    "gap_analyst_pt": -28.1,
     "status": "ok",
     "reason": null,
     "consensus_growth": 0.2932,
@@ -714,7 +714,7 @@
     "consensus_growth_clamped": false,
     "fcf_multiple": {
       "status": "ok",
-      "value": 1.632693303099586,
+      "value": 1.647003789412338,
       "reason": null
     },
     "years_needed": {
@@ -757,7 +757,7 @@
     "fcf_margin_bear_multiplier": 1.0,
     "fcf_margin_note": null
   },
-  "erp": 0.0175,
+  "erp": 0.0167,
   "dilution_severity": "positive",
   "dilution_comment": "自社株買いによる株主還元 ✅"
 }
