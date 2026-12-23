@@ -185,7 +185,7 @@ def test_web_get_text_is_not_json_checked_but_json_call_is(monkeypatch, no_wait)
     assert len(calls) == 2
 
 
-def test_grok_usage_is_logged_one_line_per_call_and_a_failed_log_does_not_stop_the_call(monkeypatch, tmp_path):
+def test_grok_usage_is_logged_one_summary_line_per_process_and_a_failed_log_does_not_stop_the_call(monkeypatch, tmp_path):
     import json
     body = {"choices": [{"message": {"content": "x"}}], "usage": {"prompt_tokens": 1000, "completion_tokens": 200,
             "prompt_tokens_details": {"cached_tokens": 100}, "completion_tokens_details": {"reasoning_tokens": 50}}}
@@ -201,15 +201,37 @@ def test_grok_usage_is_logged_one_line_per_call_and_a_failed_log_does_not_stop_t
     ea.grok_request({"model": "grok-4.3"}, "テスト label", api_key="k")
     monkeypatch.setenv("GITHUB_WORKFLOW", "TANUKI TAIL RSS Monitor")
     ea.grok_request({"model": "grok-4.3"}, "別のワークフロー", api_key="k")
+    assert list(tmp_path.glob("*/*.jsonl")) == []          # 呼び出しの途中では書かない（プロセスの終わりに1行）
+    ea.flush_grok_usage()
     assert sorted(f.name for f in tmp_path.glob("*/*.jsonl")) == ["TANUKI_TAIL_RSS_Monitor.jsonl", "local.jsonl"]       # ワークフローごとの別のファイル
     lines = [json.loads(x) for f in tmp_path.glob("*/local.jsonl") for x in f.read_text(encoding="utf-8").splitlines()]
-    assert len(lines) == 2 and lines[0]["label"] == "テスト label" and lines[0]["prompt_tokens"] == 1000 and lines[0]["cached_tokens"] == 100
-    assert lines[0]["cost_usd"] == round((900 * 1.25 + 100 * 0.20 + 250 * 2.50) / 1e6, 6)       # 推論のトークンは出力に足す
+    one = round((900 * 1.25 + 100 * 0.20 + 250 * 2.50) / 1e6, 6)       # 推論のトークンは出力に足す
+    assert len(lines) == 1 and lines[0]["calls"] == 2 and lines[0]["prompt_tokens"] == 2000 and lines[0]["completion_tokens"] == 400
+    assert lines[0]["labels"] == {"テスト label": {"calls": 2, "prompt_tokens": 2000, "completion_tokens": 400, "cost_usd": round(one * 2, 6)}}
+    assert lines[0]["cost_usd"] == round(one * 2, 6)
+    ea.flush_grok_usage()                                  # 空の合計は何も書かない
+    assert len([x for f in tmp_path.glob("*/local.jsonl") for x in f.read_text(encoding="utf-8").splitlines()]) == 1
     assert ea.grok_cost_usd({"cost_in_usd_ticks": 52756000}) == 0.005276
     bad = tmp_path / "file"
     bad.write_text("x")
     monkeypatch.setenv(ea.AI_USAGE_DIR_ENV, str(bad / "sub"))       # 書けない場所でも呼び出しは返る
     assert ea.grok_request({"model": "grok-4.3"}, "t", api_key="k") == body
+    ea.flush_grok_usage()       # 書けない場所でも落ちない
+
+
+def test_usage_summary_reads_both_the_old_per_call_rows_and_the_new_process_rows(tmp_path):
+    import json, os, sys
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "scripts"))
+    import ai_usage_summary as s
+    d = tmp_path / "2026-12"
+    d.mkdir()
+    old = {"ts": "2026-12-23T01:00:00Z", "label": "A x", "prompt_tokens": 10, "completion_tokens": 5, "cost_usd": 0.5}
+    new = {"ts": "2026-12-24T01:00:00Z", "run": "1", "calls": 3, "prompt_tokens": 30, "completion_tokens": 9, "cost_usd": 1.0,
+           "labels": {"A x": {"calls": 2, "prompt_tokens": 20, "completion_tokens": 6, "cost_usd": 0.6},
+                      "B y": {"calls": 1, "prompt_tokens": 10, "completion_tokens": 3, "cost_usd": 0.4}}}
+    (d / "W.jsonl").write_text(json.dumps(old) + "\n" + json.dumps(new) + "\n", encoding="utf-8")
+    total, by = s.summarize(s.load(directory=str(tmp_path)))
+    assert total == {"calls": 4, "prompt": 40, "completion": 14, "cost_usd": 1.5} and by["W / A"] == (3, 1.1) and by["W / B"] == (1, 0.4)
 
 
 def test_every_workflow_that_calls_grok_commits_its_own_usage_file():

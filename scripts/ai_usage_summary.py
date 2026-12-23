@@ -1,6 +1,8 @@
 """Grok の使用量の記録（common/ai_usage/{YYYY-MM}/{ワークフロー名}.jsonl）の集計。
 使い方: python scripts/ai_usage_summary.py [--since 2026-12-18T00:00:00Z] [--label 前方一致]
-出力: 呼び出し回数・トークン・費用（USD）の合計と、ワークフローごと・label の先頭の語ごとの内訳。"""
+出力: 呼び出し回数・トークン・費用（USD）の合計と、ワークフローごと・label の先頭の語ごとの内訳。
+行の形は2つ: 呼び出しごとの行（2026-12-23 まで。label・prompt_tokens…）と、プロセスごとの合計の行（2026-12-24 から。labels に label ごとの
+calls・prompt_tokens・completion_tokens・cost_usd）。どちらも同じ形の行にそろえて数える。"""
 import collections
 import glob
 import json
@@ -16,19 +18,27 @@ def load(since="", prefix="", directory=DIR):
         with open(path, encoding="utf-8") as f:
             for line in f:
                 if line.strip():
-                    r = json.loads(line)
-                    if r["ts"] >= since and r["label"].startswith(prefix):
-                        rows.append({**r, "workflow": os.path.splitext(os.path.basename(path))[0]})
+                    wf = os.path.splitext(os.path.basename(path))[0]
+                    for r in expand(json.loads(line)):
+                        if r["ts"] >= since and r["label"].startswith(prefix):
+                            rows.append({**r, "workflow": wf})
     return rows
 
 
+def expand(r):
+    """プロセスごとの合計の行（labels がある）を label ごとの行にほどく。呼び出しごとの行はそのまま（calls は 1）。"""
+    if "labels" not in r:
+        return [{**r, "calls": 1}]
+    return [{"ts": r["ts"], "label": lb, **v} for lb, v in r["labels"].items()]
+
+
 def summarize(rows):
-    total = {"calls": len(rows), "prompt": sum(r.get("prompt_tokens") or 0 for r in rows),
+    total = {"calls": sum(r.get("calls", 1) for r in rows), "prompt": sum(r.get("prompt_tokens") or 0 for r in rows),
              "completion": sum(r.get("completion_tokens") or 0 for r in rows), "cost_usd": round(sum(r.get("cost_usd") or 0 for r in rows), 4)}
     by = collections.defaultdict(lambda: [0, 0.0])
     for r in rows:
         k = r.get("workflow", "") + " / " + (r["label"].split()[0] if r["label"] else "")
-        by[k][0] += 1
+        by[k][0] += r.get("calls", 1)
         by[k][1] += r.get("cost_usd") or 0
     return total, {k: (n, round(c, 4)) for k, (n, c) in sorted(by.items())}
 

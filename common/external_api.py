@@ -6,8 +6,11 @@ common/external_api.py
 失敗の戻り値の形・ログ。プロンプト・モデル・温度・応答の読み方は呼び出し側に残す。
 
   - Grok（xAI）: grok_request(payload) が応答のJSONを返す。失敗は ExternalApiError。トークンの使用量をログに出し、
-    呼び出しごとに1行を、ワークフローごとの別のファイル
-    common/ai_usage/{YYYY-MM}/{ワークフロー名}.jsonl（ts・label・model・入力・キャッシュ入力・出力・推論のトークン・概算の費用 USD）へ追記する
+    **1つのプロセス（1回のスクリプトの実行）の終わりに1行**を、ワークフローごとの別のファイル
+    common/ai_usage/{YYYY-MM}/{ワークフロー名}.jsonl へ追記する（2026-12-24 から。以前の月・日は呼び出しごとの行のまま）。
+    行は {ts・run・calls・prompt_tokens・completion_tokens・cost_usd（全部の合計）・labels: {label: {calls・prompt_tokens・
+    completion_tokens・cost_usd}}}。プロセスの終わり（atexit・SIGTERM。例外で落ちても、ワークフローの取り消しでも書く）に
+    flush_grok_usage() が書く（SIGKILL だけは書けない）。
     （Grok の費用の記録の1か所。ワークフローは環境変数 GITHUB_WORKFLOW、手元は local。ワークフローは自分のファイルだけを commit するので
     ほかのワークフローと衝突しない。書けなくても呼び出しは止めない。集計は scripts/ai_usage_summary.py）。
     Grokが使えないときに画面・データに出す代わりの文は GROK_UNAVAILABLE_TEXT の1つ
@@ -31,6 +34,7 @@ JSONを期待する呼び出し（expect_json=True。Grok・FREDは常に、SEC�
 import json
 import os
 import re
+import threading
 import time
 from datetime import datetime, timezone
 from typing import Any, Dict, Optional
@@ -138,25 +142,66 @@ def grok_cost_usd(usage: Dict[str, Any]) -> Optional[float]:
     return round(((prompt - cached) * p["input"] + cached * p["cached_input"] + (out + reasoning) * p["output"]) / 1e6, 6)
 
 
+_USAGE_ACC: Dict[tuple, Dict[str, Any]] = {}      # (使用量のフォルダ, ワークフローの名前) → このプロセスの合計
+_USAGE_HOOKED = [False]
+
+
 def _log_grok_usage(label: str, model: Optional[str], usage: Dict[str, Any]) -> None:
-    """Grok の1回の呼び出しの使用量を、月ごとの JSONL に1行追記する。書けなくても呼び出しは止めない。"""
+    """Grok の1回の呼び出しの使用量を、このプロセスの合計に足す（書くのはプロセスの終わりの flush_grok_usage の1行）。"""
     try:
-        now = datetime.now(timezone.utc)
         d = os.environ.get(AI_USAGE_DIR_ENV) or AI_USAGE_DEFAULT_DIR
-        os.makedirs(d, exist_ok=True)
         slug = re.sub(r"[^A-Za-z0-9_-]+", "_", os.environ.get("GITHUB_WORKFLOW") or "local").strip("_") or "local"
-        d = os.path.join(d, now.strftime("%Y-%m"))
-        os.makedirs(d, exist_ok=True)
-        row = {"ts": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "label": label, "model": model,
-               "prompt_tokens": usage.get("prompt_tokens"),
-               "cached_tokens": (usage.get("prompt_tokens_details") or {}).get("cached_tokens"),
-               "completion_tokens": usage.get("completion_tokens"),
-               "reasoning_tokens": (usage.get("completion_tokens_details") or {}).get("reasoning_tokens"),
-               "cost_usd": grok_cost_usd(usage)}
-        with open(os.path.join(d, slug + ".jsonl"), "a", encoding="utf-8", newline="\n") as f:
-            f.write(json.dumps(row, ensure_ascii=False) + "\n")
-    except OSError as e:
+        acc = _USAGE_ACC.setdefault((d, slug), {"run": os.environ.get("GITHUB_RUN_ID", ""), "labels": {}})
+        s = acc["labels"].setdefault(label, {"calls": 0, "prompt_tokens": 0, "completion_tokens": 0, "cost_usd": 0.0})
+        s["calls"] += 1
+        s["prompt_tokens"] += usage.get("prompt_tokens") or 0
+        s["completion_tokens"] += usage.get("completion_tokens") or 0
+        s["cost_usd"] = round(s["cost_usd"] + (grok_cost_usd(usage) or 0.0), 6)
+        _hook_usage_flush()
+    except Exception as e:      # 記録の失敗で呼び出しを止めない
         print(f"  [grok] 使用量の記録に失敗（呼び出しは成功）: {e}")
+
+
+def _hook_usage_flush() -> None:
+    """プロセスの終わり（atexit）と SIGTERM（ワークフローの取り消し）で flush_grok_usage を呼ぶ。1回だけ。"""
+    if _USAGE_HOOKED[0]:
+        return
+    _USAGE_HOOKED[0] = True
+    import atexit
+    atexit.register(flush_grok_usage)
+    try:
+        import signal
+        if threading.current_thread() is threading.main_thread() and signal.getsignal(signal.SIGTERM) == signal.SIG_DFL:
+            def _on_term(signum, frame):
+                flush_grok_usage()
+                signal.signal(signal.SIGTERM, signal.SIG_DFL)
+                os.kill(os.getpid(), signal.SIGTERM)
+            signal.signal(signal.SIGTERM, _on_term)
+    except (ValueError, OSError, AttributeError):
+        pass
+
+
+def flush_grok_usage() -> None:
+    """たまった合計を、ワークフローごとのファイルに1行（プロセスごと）で書き、合計を空にする。書けなくても止めない。"""
+    items = list(_USAGE_ACC.items())
+    _USAGE_ACC.clear()
+    for (d, slug), acc in items:
+        try:
+            labels = acc["labels"]
+            if not labels:
+                continue
+            now = datetime.now(timezone.utc)
+            row = {"ts": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "run": acc["run"],
+                   "calls": sum(v["calls"] for v in labels.values()),
+                   "prompt_tokens": sum(v["prompt_tokens"] for v in labels.values()),
+                   "completion_tokens": sum(v["completion_tokens"] for v in labels.values()),
+                   "cost_usd": round(sum(v["cost_usd"] for v in labels.values()), 6), "labels": labels}
+            dd = os.path.join(d, now.strftime("%Y-%m"))
+            os.makedirs(dd, exist_ok=True)
+            with open(os.path.join(dd, slug + ".jsonl"), "a", encoding="utf-8", newline="\n") as f:
+                f.write(json.dumps(row, ensure_ascii=False) + "\n")
+        except OSError as e:
+            print(f"  [grok] 使用量の記録に失敗（呼び出しは成功）: {e}")
 
 
 def grok_text(messages: list, model: str, label: str, api_key: Optional[str] = None, **params) -> str:
