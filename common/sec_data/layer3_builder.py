@@ -1578,13 +1578,8 @@ def _backfill_operating_income(fields_out: dict) -> None:
       いずれも`get_latest_quarterly()`/`get_quarterly_series()`で
       四半期粒度のoperating_incomeを参照しており、年次粒度の消費者は
       現状存在しないため。
-    - **pretax調整法のフォールバックは未実装**。gross_profit自体が
-      構造的に存在しない銘柄（ASTS/XOM等、業態上COGS区分が無い）は
-      本関数では回収できず欠損のまま残る。pretax法はGP法より複雑な
-      非事業性項目ロジックを要し、raw XBRLの四半期/YTD変換という
-      Layer3が既に持つ複雑性を重複実装するリスクがあるため、GP法単独
-      でも対象10銘柄中6銘柄・92四半期を回収できると実測確認した上で
-      今回は見送った（残るASTS/XOMは既知の残課題として記録）。
+    - pretax調整法は本関数ではなく `_backfill_operating_income_quarterly_pretax`（段7f、2026-12-24）が、本関数の後に
+      GP法で取れなかった四半期へ年次と同じ規則で当てる（gross_profit自体が構造的に存在しないASTS等）。
     - **RestructuringCharges控除
       （`[[OI-RECONSTRUCTION-MISSING-OPEX-LINES-1]]`相当）は未実装**。
       Layer3に`restructuring_charges`フィールド自体が未定義であり、
@@ -1712,28 +1707,82 @@ def _oi_find_fy_value(us_gaap: dict, tags: tuple, end: str) -> float | None:
     return None
 
 
-def _oi_pretax_and_nonop(us_gaap: dict, end: str) -> tuple:
-    """(pretax, 営業利益 = pretax − nonop_adjustment の調整額, 見つかった非事業性項目)。pretax が無ければ (None, None, {})"""
-    pretax = _oi_find_fy_value(us_gaap, _OI_PRETAX_TAGS, end)
+def _oi_pretax_and_nonop(us_gaap: dict, end: str, find=None) -> tuple:
+    """(pretax, 営業利益 = pretax − nonop_adjustment の調整額, 見つかった非事業性項目)。pretax が無ければ (None, None, {})。
+    find(tags) は値の探し方（既定は年次: その期末の10-K・fp=FY の最新申告。四半期は _oi_find_quarter_value を渡す）。年次と四半期で同じ規則"""
+    if find is None:
+        def find(tags):
+            return _oi_find_fy_value(us_gaap, tags, end)
+    pretax = find(_OI_PRETAX_TAGS)
     if pretax is None:
         return None, None, {}
-    agg = _oi_find_fy_value(us_gaap, _OI_NONOP_AGGREGATE_TAGS, end)
+    agg = find(_OI_NONOP_AGGREGATE_TAGS)
     if agg is not None:
         return pretax, agg, {"nonop_net": agg}
     adj, items = 0.0, {}
-    ex = _oi_find_fy_value(us_gaap, _OI_NONOP_EXPENSE_TAGS, end)
+    ex = find(_OI_NONOP_EXPENSE_TAGS)
     if ex is not None:
         adj -= ex
         items["interest_expense"] = ex
-    ii = _oi_find_fy_value(us_gaap, _OI_NONOP_INTEREST_INCOME_TAGS, end)
+    ii = find(_OI_NONOP_INTEREST_INCOME_TAGS)
     if ii is not None:
         adj += ii
         items["interest_income"] = ii
-    oo = _oi_find_fy_value(us_gaap, _OI_NONOP_OTHER_INCOME_TAGS, end)
+    oo = find(_OI_NONOP_OTHER_INCOME_TAGS)
     if oo is not None:
         adj += oo
         items["other_nonop_income"] = oo
     return pretax, adj, items
+
+
+_OI_OPEX_TAGS = ("OperatingExpenses",)
+_OI_COST_OF_REVENUE_TAGS = ("CostOfRevenue", "CostOfGoodsAndServicesSold", "CostOfGoodsSold")
+OI_OPEX_CONFIRM_TOLERANCE = 0.01
+
+
+def _oi_opex_confirms(val: float, revenue: float | None, find) -> bool:
+    """逆算した営業利益 val が、申告の別の行の引き算（売上 − 売上原価 − OperatingExpenses）と一致するか（誤差1%以内）。
+    売上は Layer3 の売上と「売上なし（0）」の両方で比べる（無収益の期に、別の意味の売上タグが残る銘柄のため。ASTS 2023Q1）。
+    OperatingExpenses の行が無ければ False（確認できない）。純利益との比べ（営業利益 < 純利益なら採らない）が外れる銘柄
+    （ASTS: 純利益が非支配持分の按分後で、営業外の利益〈受取利息・ワラントの評価益〉が大きい年）を、独立の道で確かめて通す"""
+    opex = find(_OI_OPEX_TAGS)
+    if opex is None or revenue is None:
+        return False
+    cost = find(_OI_COST_OF_REVENUE_TAGS) or 0.0
+    return any(abs(val - (r - cost - opex)) <= OI_OPEX_CONFIRM_TOLERANCE * max(abs(r - cost - opex), 1.0) for r in (revenue, 0.0))
+
+
+def _oi_days(start: str, end: str) -> int:
+    return (date.fromisoformat(end) - date.fromisoformat(start)).days
+
+
+def _oi_find_quarter_value(us_gaap: dict, tags: tuple, start: str, end: str) -> float | None:
+    """四半期（start〜end）の単独の値（USD）。10-Q の3か月の申告があればその最新申告、無ければ同じ会計年度の累計（YTD）の差
+    （この期末までの累計 − 前の四半期末までの累計）。どちらも無ければ None。年次の _oi_find_fy_value の四半期版"""
+    for tag in tags:
+        entries = [e for e in ((us_gaap.get(tag) or {}).get("units") or {}).get("USD") or []
+                   if e.get("form") in ("10-Q", "10-Q/A") and e.get("val") is not None and e.get("start") and e.get("end")]
+        if not entries:
+            continue
+
+        def latest(rows):
+            return sorted(rows, key=lambda e: e.get("filed", ""))[-1]["val"] if rows else None
+        direct = latest([e for e in entries if e["end"] == end and e["start"] == start])
+        if direct is not None:
+            return direct
+        ytd = [e for e in entries if e["end"] == end and _oi_days(e["start"], e["end"]) > 100]
+        if not ytd:
+            continue
+        s0 = sorted(ytd, key=lambda e: e.get("filed", ""))[-1]["start"]
+        cur = latest([e for e in ytd if e["start"] == s0])
+        prev_end = (date.fromisoformat(start) - timedelta(days=1)).isoformat()
+        prev = latest([e for e in entries if e["start"] == s0 and e["end"] == prev_end])
+        if prev is None:
+            # 前の四半期末の累計が10-Qに無い（直前が Q1 なら単独の3か月が累計と同じ）
+            prev = latest([e for e in entries if e["end"] == prev_end and abs(_oi_days(e["start"], e["end"]) - 91) <= 10 and e["start"] == s0])
+        if cur is not None and prev is not None:
+            return cur - prev
+    return None
 
 
 def _backfill_operating_income_annual(fields_out: dict, us_gaap: dict) -> None:
@@ -1796,8 +1845,10 @@ def _backfill_operating_income_annual(fields_out: dict, us_gaap: dict) -> None:
             source = "reconstructed_pretax"
             detail.update({"pretax_raw": pretax, "cross_check": "rejected_by_integrity_guard" if rejected else "unavailable_no_gp_estimate"})
             ni = ni_by.get(end)
-            if ni is not None and val < ni["val"]:
+            if ni is not None and val < ni["val"] and not _oi_opex_confirms(
+                    val, rev_e.get("val"), lambda tags, e=end: _oi_find_fy_value(us_gaap, tags, e)):
                 continue        # 受取利息が本業収益の金融などで、非事業性項目の分類を誤っている印。採らない
+                                # （売上 − 売上原価 − OperatingExpenses と一致すれば通す。ASTS 2021〜2023、段7f）
         if val is None:
             continue
         detail["nonop_items"] = items
@@ -1815,6 +1866,77 @@ def _backfill_operating_income_annual(fields_out: dict, us_gaap: dict) -> None:
         })
     if added:
         oi_field["entries"] = sorted(oi_field["entries"] + added, key=lambda x: x["end"])
+
+
+def _backfill_operating_income_quarterly_pretax(fields_out: dict, us_gaap: dict) -> None:
+    """四半期の営業利益が、GP法（_backfill_operating_income）でも作れず欠けている期を、年次と同じ pretax 法
+    （税引前利益 − 非事業性項目。`_oi_pretax_and_nonop`）で作る（段7f、2026-12-24。ASTS: OperatingIncomeLoss は 2021Q1 で申告をやめ、
+    売上総利益の行が無い）。標準タグ・GP法で取れた期末は上書きしない。年次と同じく、営業利益が純利益を下回る期は、売上 − 売上原価 − OperatingExpenses と一致しない限り採らない。
+    _backfill_operating_income の後に呼ぶ。エントリには backfilled・backfill_source=reconstructed_pretax・backfill_detail を付ける"""
+    oi_field = fields_out.get("operating_income")
+    if oi_field is None:
+        return
+    oi_ends = {e["end"] for e in oi_field["entries"] if not e.get("is_annual")}
+    rev_by = _index_quarterly_by_end((fields_out.get("revenue") or {}).get("entries") or [])
+    ni_by = _index_quarterly_by_end((fields_out.get("net_income") or {}).get("entries") or [])
+    added: list = []
+    for end, base in sorted({**ni_by, **rev_by}.items()):
+        if end in oi_ends or base.get("fp") == "Q4" or not base.get("start"):
+            continue
+        if not 60 <= _oi_days(base["start"], end) <= 100:
+            continue        # 3か月でない（YTD の未解決・52/53週の年次スケールなど）
+        start = base["start"]
+        pretax, adj, items = _oi_pretax_and_nonop(
+            us_gaap, end, find=lambda tags, s=start, e=end: _oi_find_quarter_value(us_gaap, tags, s, e))
+        if pretax is None or adj is None:
+            continue
+        val = pretax - adj
+        ni = ni_by.get(end)
+        if ni is not None and ni.get("val") is not None and val < ni["val"] and not _oi_opex_confirms(
+                val, (rev_by.get(end) or {}).get("val"),
+                lambda tags, s=start, e=end: _oi_find_quarter_value(us_gaap, tags, s, e)):
+            continue
+        added.append({
+            **{k: base[k] for k in ("end", "start", "fp", "fy", "form", "filed", "period_days", "is_ytd", "is_annual", "accn") if k in base},
+            "val": val,
+            "backfilled": True,
+            "backfill_source": "reconstructed_pretax",
+            "backfill_detail": {"pretax_raw": pretax, "nonop_items": items, "cross_check": "unavailable_no_gp_estimate"},
+            "first_val": val,
+            "first_filed": base.get("first_filed") or base.get("filed"),
+        })
+    # 年単位で採る: 年次の期間の中の Q1〜Q3 に営業利益の無い四半期が残る年は、逆算した四半期も採らない（飛び飛びの値は4四半期のTTMを
+    # 作れず、古い期末のTTMだけが残って「最新」に見えるため。年次が出ていない最新の年は対象外）
+    have = oi_ends | {a["end"] for a in added}
+    spans = {(e["start"], e["end"]) for f in ("revenue", "operating_income", "net_income")
+             for e in (fields_out.get(f) or {}).get("entries") or [] if e.get("is_annual") and e.get("start")}
+    bad_years = set()
+    for a in added:
+        span = next(((s, e) for s, e in spans if s <= a["end"] <= e), None)
+        if span and any(q_end not in have for q_end, q in {**ni_by, **rev_by}.items()
+                        if span[0] <= q_end <= span[1] and q.get("fp") != "Q4" and q.get("start") and 60 <= _oi_days(q["start"], q_end) <= 100):
+            bad_years.add(span)
+    added = [a for a in added if not any(s <= a["end"] <= e for s, e in bad_years)]
+    if added:
+        oi_field["entries"] = sorted(oi_field["entries"] + added, key=lambda x: x["end"])
+
+
+def _backfill_operating_income_fourth_quarter(fields_out: dict) -> None:
+    """逆算で作った年次・四半期の営業利益のあと、Q4（年次 − Q1 − Q2 − Q3）が欠けている年の分を作る（段7f）。
+    Q4の逆算はフィールドごとのループの中で済んでいて、その後に作った営業利益（_backfill_operating_income*）には当たらないため。
+    既に Q4 のある期末日・年次か Q1〜Q3 の欠ける年は作らない（build_q4_implied_entries が判定）"""
+    oi_field = fields_out.get("operating_income")
+    if oi_field is None:
+        return
+    entries = oi_field["entries"]
+    if not any(e.get("backfilled") for e in entries):
+        return
+    annual = [e for e in entries if e.get("is_annual")]
+    quarterly = [e for e in entries if not e.get("is_annual") and not e.get("is_ytd")]
+    have = {e["end"] for e in entries if not e.get("is_annual")}
+    added = [e for e in build_q4_implied_entries(annual, quarterly, "operating_income") if e["end"] not in have]
+    if added:
+        oi_field["entries"] = sorted(entries + added, key=lambda x: x["end"])
 
 
 def build_ticker_store(ticker: str) -> dict | None:
@@ -1987,6 +2109,8 @@ def build_ticker_store(ticker: str) -> dict | None:
     # _backfill_operating_income()のdocstring参照）。
     _backfill_operating_income(fields_out)
     _backfill_operating_income_annual(fields_out, (company_facts.get("facts") or {}).get("us-gaap") or {})
+    _backfill_operating_income_quarterly_pretax(fields_out, (company_facts.get("facts") or {}).get("us-gaap") or {})
+    _backfill_operating_income_fourth_quarter(fields_out)
 
     # CapExの欠けの規則（[[FCF-DEFINITION-SINGLE-SOURCE-1]] 段5b、2026-11-04。規則は cf_lines.py の1か所）:
     # 申告のCF計算書にCapExの行が無い期は0（印）、Layer3に無い期は cf_lines の有形固定資産等の行で埋める

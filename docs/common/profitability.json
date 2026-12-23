@@ -1,7 +1,7 @@
 {
  "_schema_version": "1.0",
  "_description": "収益の段階・黒字化の見込み・構造的赤字・赤字の質の点数（common/profitability.py が機械で作る）。読み手は [[DEFICIT-QUALITY-ADOPT-1]] で寄せる（今は読む処理なし）",
- "generated_at": "2026-12-23T12:11:00+00:00",
+ "generated_at": "2026-12-23T13:57:45+00:00",
  "rules": {
   "revenue_stage": "TTMの営業利益（GAAP）",
   "breakeven_method": "ttm_operating_margin_ols_8q",
@@ -920,30 +920,42 @@
   },
   "ASTS": {
    "as_of": "2026-12-23",
-   "ttm_end": "2021-03-31",
-   "ttm_operating_income": -2374272.0,
-   "ttm_revenue": 6145000.0,
-   "operating_margin": -0.3864,
-   "revenue_stage": "loss",
-   "revenue_stage_label": "赤字",
-   "stage_reason": "TTMの営業利益率の点が8点に足りない",
+   "ttm_end": "2026-09-30",
+   "ttm_operating_income": -687971000.0,
+   "ttm_revenue": 142881000.0,
+   "operating_margin": -4.815,
+   "revenue_stage": "near_profit",
+   "revenue_stage_label": "黒字化目前",
+   "stage_reason": "最新のTTMの営業利益率から直近8点の回帰の傾きで0.54四半期後に0（2026年、R² 0.784）",
    "breakeven": {
     "method": "ttm_operating_margin_ols_8q",
     "basis_ends": [
-     "2020-12-31",
-     "2021-03-31"
+     "2024-12-31",
+     "2025-03-31",
+     "2025-06-30",
+     "2025-09-30",
+     "2025-12-31",
+     "2026-03-31",
+     "2026-06-30",
+     "2026-09-30"
     ],
     "margins": [
-     -0.1885,
-     -0.3864
+     -55.1732,
+     -54.1847,
+     -53.3502,
+     -14.809,
+     -4.057,
+     -4.4053,
+     -5.1947,
+     -4.815
     ],
-    "slope_per_quarter": null,
-    "r2": null,
-    "quarters_to_zero": null,
-    "year": null,
-    "reason": "NO_DATA"
+    "slope_per_quarter": 8.98862,
+    "r2": 0.784,
+    "quarters_to_zero": 0.54,
+    "year": 2026,
+    "reason": "PREDICTED"
    },
-   "ttm_operating_income_adjusted": -2374272.0,
+   "ttm_operating_income_adjusted": -687971000.0,
    "noncash_adjustment": {
     "status": "none",
     "ttm_addback": 0.0,
@@ -5521,36 +5533,42 @@
   },
   "MTZ": {
    "as_of": "2026-12-23",
-   "ttm_end": null,
-   "ttm_operating_income": null,
-   "ttm_revenue": null,
-   "operating_margin": null,
-   "revenue_stage": "unclassified",
-   "revenue_stage_label": "区分なし",
-   "stage_reason": "TTMの営業利益・売上を作れない（4四半期がそろわない）",
+   "ttm_end": "2021-12-31",
+   "ttm_operating_income": 396667000.0,
+   "ttm_revenue": 7951781000.0,
+   "operating_margin": 0.0499,
+   "revenue_stage": "profit",
+   "revenue_stage_label": "黒字",
+   "stage_reason": "TTMの営業利益がプラス（2021-12-31）",
    "breakeven": null,
-   "ttm_operating_income_adjusted": null,
-   "noncash_adjustment": null,
+   "ttm_operating_income_adjusted": 396667000.0,
+   "noncash_adjustment": {
+    "status": "none",
+    "ttm_addback": 0.0,
+    "share_of_ttm_operating_income": 0.0,
+    "by_kind": {},
+    "candidates": []
+   },
    "operating_state_history": [
     [
      "2026-08-31",
      "profit",
-     "annual"
+     "ttm"
     ],
     [
      "2026-09-30",
      "profit",
-     "annual"
+     "ttm"
     ],
     [
      "2026-10-31",
      "profit",
-     "annual"
+     "ttm"
     ],
     [
      "2026-11-30",
      "profit",
-     "annual"
+     "ttm"
     ]
    ],
    "structural_deficit": {

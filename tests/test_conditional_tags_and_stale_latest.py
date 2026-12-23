@@ -145,8 +145,9 @@ class TestStaleLatestSynthetic:
 
 # 全数調査（2026-10-14）で見つかった、申告が止まった項目
 # PMは抹消（2026-11-23）。同じ型（SBCの申告が止まる）はCEGが実データで、TestStaleLatestSyntheticが作りのデータで見る
+# ASTSの営業利益は段7f（2026-12-24）で四半期にも pretax 法を当て、申告が止まった項目ではなくなった（同じ型は INTU・CAKE の粗利が実データで見る）
 _STOPPED = [("CEG", "stock_based_compensation", "SBC"),
-            ("ASTS", "operating_income", "OperatingIncome"), ("INTU", "gross_profit", "GrossProfit"),
+            ("INTU", "gross_profit", "GrossProfit"),
             ("CAKE", "gross_profit", "GrossProfit"), ("BROS", "selling_and_marketing", None)]
 
 
