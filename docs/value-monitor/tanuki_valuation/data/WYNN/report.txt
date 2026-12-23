@@ -1,15 +1,15 @@
 WYNN INTEGRATED INVESTMENT REPORT
-Generated: 2026-12-23T21:22:31+09:00
+Generated: 2026-12-24T00:08:11+09:00
 Price: $79.66
 Validation_Status: FAIL ⚠️ (要注意チェック: anomaly_detection)
 
 [1. TANUKI SCORE]
 Classification: UNDETERMINED
-Funda_Score: 25/100
+Funda_Score: 40/100
 Timing_Score (components):
   Deviation_Rate: -109.8%
   MA200_Deviation: -14.7%
-  HypeCore_Phase: N/A
+  HypeCore_Phase: Phase4 (期待剥落期)
   Analyst_Consensus: Strong Buy | Target: $111 median ($93-$132) | 20 analysts | vs IV: +1519.0%
 Comment: 理論株価が0以下（FCF の基準では評価できない）ため判定なし
 Definition:
@@ -67,6 +67,8 @@ Return_Outlook(BASE): 1年後: $-7.85 (-109.9%) / 3年後: $-7.91 (-109.9%) / 5�
   5yr_Annualized_Return: -48.7+37.3j%/yr
 Growth_Rate_Rec: 17.4% (recommended)
 FCF_Margin_Bear_Adj: FCFマージン悪化(12.0%→9.7%) BEAR補正係数=0.806
+TTM_YoY_Growth: 2.2%
+(DCF Base vs TTM actual: -1.8pt discount)
 Discount_Rate_Primary: 10.00% (DCF discount rate used)
 WACC_CAPM_Reference: 9.30%
   参考①β込みWACC_IV: $1.23 (Deviation: -98.5%)
@@ -169,7 +171,7 @@ market-priced future potential.
 
 [4. 成長率根拠]
 Phase1成長率 : 0.4%
-成長モデル: セグメント加重モデル（Layer 1）
+成長モデル: セグメント加重モデル（Layer 1）  HypePhase=4
 DCF適用値:  0.4%（セグメント加重平均 → DCF G として直接使用）
 推奨成長率: 17.4%（Layer 2 参考値・DCF未適用）
 推奨成長率の候補: 今の伸び(TTM売上の前年比) 2.2%
@@ -233,12 +235,15 @@ for unconfigured segments.
 
 
 [6. EPS ANALYZER]
-Latest_Adjusted_EPS: N/A
-Latest_GAAP_EPS: N/A
-Adjustment_Delta: N/A
-YoY_Growth: N/A%
+Latest_Adjusted_EPS: $0.3079 (直近四半期値)
+Latest_GAAP_EPS: $0.1694
+Adjustment_Delta: $0.1385 (sbc/loan_loss_provision_abnormal/derivative_fv_change)
+YoY_Growth: -71.6%
 Recent Surprises (Adjusted EPS):
-  N/A
+  2026 Q3: Actual=$0.3079 vs Est=N/A -> N/A%
+  2026 Q2: Actual=$1.1907 vs Est=N/A -> N/A%
+  2026 Q1: Actual=$1.0096 vs Est=N/A -> N/A%
+  2025 Q4: Actual=$1.0781 vs Est=N/A -> N/A%
 Definition:
 
 EPS_Source: SEC EDGAR XBRL (EPS Basic/Diluted tags). May differ from
@@ -253,7 +258,8 @@ Positive surprise historically correlates with
 short-term price appreciation (PEAD effect)
 PER_Comparison:
   Market_PER_GAAP: 21.6x
-  Adjusted_EPS_PER: N/A
+  Adjusted_EPS_PER: 22.2x (TTM調整後EPS: $3.5863)
+  Delta: +0.7x (more expensive on adjusted basis)
 Forward_Estimates:
   Next_Earnings_Date: 2027-02-12
   Next_Quarter_EPS: $0.87 (yfinance analyst estimate)
@@ -268,11 +274,16 @@ Compare with TANUKI G scenario for cross-validation
 
 
 [7. HYPECORE]
-Current_Phase: N/A
+Current_Phase: Phase4 (期待剥落期)
 Alpha_Premium: 0.6
-HYPE_Signal: N/A
+HYPE_Signal: 実体も崩壊中 — 売上・EPSの悪化も確認される本格的な下落局面。
 Phase_History (recent 6 months):
-N/A
+2026-07: Phase4 (期待剥落期)
+2026-08: Phase4 (期待剥落期)
+2026-09: Phase4 (期待剥落期)
+2026-10: Phase4 (期待剥落期)
+2026-11: Phase4 (期待剥落期)
+2026-12: Phase4 (期待剥落期)
 Valuation_Multiples (PER・PS: 倍率の部品〈SEC〉、PEG・EV_EBITDA・Forward PER: yfinance):
   PER: 21.6x
   PER_Forward_yf: 19.7x
@@ -323,13 +334,13 @@ Note: Uses ForwardEPS from yfinance (analyst consensus).
 
 [8. STONKS SILO]
 Short_Report_Target: no
-Short_Interest: N/A%
+Short_Interest: 13.7%
 Institutional_Ownership: N/A (not in data source)
 Analyst_Consensus: Strong Buy | Target: $111 median ($93-$132) | 20 analysts | vs IV: +1519.0%
 Insider_Activity: 中立 | 買い0件 / 売り0件 | 直近90日
 Runway_Months: N/A (profitable or not in STONKS)
 Runway_Basis: 直近4四半期（営業CF−設備投資）・期末 2026-09-30
-Revenue_Growth_YoY: N/A%
+Revenue_Growth_YoY: 2.2%
 Next_Earnings_Date: 2027-02-12
 Breakeven_Estimate: 営業黒字：達成済み（TTM営業利益）
 Definition:

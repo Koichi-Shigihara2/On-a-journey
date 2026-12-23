@@ -62,7 +62,7 @@
     }
   },
   "upside_percent": -34.2,
-  "calculation_date": "2026-12-23T21:16:01+09:00",
+  "calculation_date": "2026-12-24T00:08:06+09:00",
   "formula": "Koichi式 v8.2.0（動的WACC + two_stage DCF + FCFベース自動判定 + 成長オプション）",
   "dcf_type": "two_stage",
   "growth": {
@@ -214,14 +214,42 @@
     "threshold_pct": 0.2,
     "deviation_pct": 22.580419090335692,
     "transient_evidence": {
-      "found": false,
-      "source": null,
-      "items": [],
-      "total_transient_amount": 0.0,
-      "ai_assessment": null
+      "found": true,
+      "source": "adjusted_eps_analyzer",
+      "items": [
+        {
+          "category": "金融関連",
+          "item_name": "貸倒引当金繰入（異常変動分）",
+          "amount": 16400000,
+          "reason": "マクロ変動による一時的影響"
+        },
+        {
+          "category": "金融関連",
+          "item_name": "貸倒引当金繰入（異常変動分）",
+          "amount": 13100000,
+          "reason": "マクロ変動による一時的影響"
+        },
+        {
+          "category": "金融関連",
+          "item_name": "貸倒引当金繰入（異常変動分）",
+          "amount": 11900000,
+          "reason": "マクロ変動による一時的影響"
+        },
+        {
+          "category": "金融関連",
+          "item_name": "貸倒引当金繰入（異常変動分）",
+          "amount": 12200000.0,
+          "reason": "マクロ変動による一時的影響"
+        }
+      ],
+      "total_transient_amount": 53600000.0,
+      "ai_assessment": {
+        "assessment": "transient",
+        "reasoning": "マクロ変動による貸倒引当金の異常変動は外部要因による一時的影響で、事業の収益力や運営構造の悪化を示すものではない。"
+      }
     },
     "action": "flagged",
-    "note": "TTM 2026-09-30 FCF($5247M)が5年平均($4281M)から23%乖離。一過性費用はEPSアナライザーの同じ期の調整に無い。要確認。"
+    "note": "TTM 2026-09-30 FCF($5247M)が5年平均($4281M)から23%乖離。一過性費用$54Mはあるが、上方乖離のため一過性費用では除外しない。要確認。"
   },
   "fcf_estimation": {
     "period_label": "TTM 2026-09-30",
@@ -390,7 +418,7 @@
     "shares_cover": 394759432.0,
     "shares_cover_date": "2026-10-27",
     "outstanding_gap_pct": -0.3,
-    "per_adjusted_ttm": null,
+    "per_adjusted_ttm": 24.78,
     "peg": 2.23,
     "ps_ttm_sec": 5.554044533842804,
     "ev_ebitda": 19.179,
@@ -412,12 +440,12 @@
     "revenue_ttm": 22262900000,
     "revenue_ttm_end": "2026-09-30",
     "analyst_vs_iv": 56.6,
-    "max_eps": 12.0671,
-    "per_max_eps_ttm": 25.9,
+    "max_eps": 11.8818,
+    "per_max_eps_ttm": 26.3,
     "max_eps_reliability": "HIGH",
     "max_eps_ttm_end": "2026-09-30",
-    "max_eps_shares": 395854603,
-    "max_eps_shares_basis": "current_diluted_fallback"
+    "max_eps_shares": 402025000.0,
+    "max_eps_shares_basis": "ttm_weighted_avg"
   },
   "validation": {
     "model": "basic_checks_only",
@@ -445,10 +473,10 @@
   "risk_free_rate_live": 0.050110001564025876,
   "risk_free_rate_live_date": "2026-12-22",
   "risk_free_rate_live_source": "tnx",
-  "tanuki_score": "HOLD",
-  "funda_score": 25,
-  "score_comment": "割高(-34%超)、FCF黒字",
-  "timing_score": 25,
+  "tanuki_score": "TRIM",
+  "funda_score": 70,
+  "score_comment": "割高(-34%超)、FCF黒字、売上安定成長",
+  "timing_score": 30,
   "upside_band": {
     "key": "rich",
     "label": "割高",
@@ -657,7 +685,7 @@
   "handset_growth_age": {
     "status": "fresh",
     "updated": "2026-12-24",
-    "age_days": -1,
+    "age_days": 0,
     "label": null
   },
   "growth_sanity": {
@@ -678,7 +706,7 @@
     "ttm_rev_yoy": 0.06503726666475318,
     "growth_model": "median",
     "growth_model_reason": "CAGR_max=7.9%のため候補の重み付き平均モデル適用",
-    "hype_phase_used": null,
+    "hype_phase_used": 3,
     "signals": [
       "業界平均Software (System & Application)(21.6%)の0.3倍以内 ✅",
       "過去実績(3yr:6.8% / 5yr:7.9%)と整合 ✅"
