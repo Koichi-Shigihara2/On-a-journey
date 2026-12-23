@@ -78,8 +78,8 @@ from common.external_api import sec_get  # noqa: E402
 
 
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-# レジストリ読み込み（common/sec_data/parser.pyの
-# _load_fact_overrides()/_load_fixed_registry()と同型のロード方式）
+# レジストリ読み込み（parser.py の _load_fact_overrides() と同型だったロード方式。
+# 凍結の台帳〈_load_fixed_registry〉は 7c で廃止）
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 def load_dimension_aggregate_registry() -> dict:

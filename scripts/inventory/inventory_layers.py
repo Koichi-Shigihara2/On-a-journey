@@ -156,8 +156,6 @@ SCREEN_SECTION_DECISIONS: List[Tuple[str, str, str, str]] = []   # (ページ, �
 UNREAD_KEY_NOTES: Dict[str, str] = {
     **{k: "残す（監査用）: 取り込みの補正・突き合わせの印。『この年・四半期の値は補正されたか、どの補正か』を、rcc（report_consistency_check）の NG・WARN の原因調査や、PARSER-LAYER3 の段階の前後の比較のときに、人（Claude Code）が annual_{YYYY}.json・quarterly_{Q}.json を直接開いて読む"
        for k in ("accn_aligned", "accn_aligned_anchor", "aligned_to_sibling_accn", "bs_tag_sources", "cross_check", "dimension_aggregate_applied", "gap_amount", "gp_anchor_realigned", "gp_anchor_realigned_tag", "gp_rejected_reason", "override_applied", "override_reason", "revenue_tag_realigned", "revenue_tag_realigned_to", "restructuring_charges_deducted", "source_is_own_data", "sga_captured")},
-    **{k: "残す（監査用）: 取り込みの検査ログ（*_log.json）。SEC_Data_Update の Summary や rcc に違反・衝突の件数が出たとき、人（Claude Code）がログを開いて、該当の銘柄・期の差〈diff_*・own_data_side など〉を調べる"
-       for k in ("computed_year", "diff_base", "diff_base_pct", "diff_extended", "extra_components", "other_side", "own_data_side")},
     "verification_command": "残す（監査用）: dimension_aggregate_registry の登録の検証コマンド。新しい銘柄を登録する手順（register_ticker）や登録の見直しのとき、人（Claude Code）がこのコマンドをそのまま実行して確かめる",
     **{k: "残す（監査用）: 貸借・CF の行の出所（どの申告のどの行〈lab・role〉から作ったか）。TCE・CapEx の値が疑わしいとき、人（Claude Code）が bs_lines・cf_lines を開いて元の行を辿る"
        for k in ("lab", "role", "source_files")},

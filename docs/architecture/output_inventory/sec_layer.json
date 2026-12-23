@@ -200,7 +200,7 @@
    "readers": [
     {
      "file": "common/sec_data/rollback_failed.py",
-     "line": 30,
+     "line": 29,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "grep",
@@ -304,10 +304,6 @@
     {
      "key": "generated_at",
      "reader_files": 5
-    },
-    {
-     "key": "last_partial_run_at",
-     "reader_files": 2
     },
     {
      "key": "tickers",
@@ -605,7 +601,7 @@
     },
     {
      "file": "tests/test_system_health_workflow_monitor.py",
-     "line": 308,
+     "line": 310,
      "func": "test_main_one_line_shows_j_and_k_in_full",
      "how": "保存済みファイル",
      "via": "common/sec_data/freshness.py::load",
@@ -613,7 +609,7 @@
     },
     {
      "file": "tests/test_system_health_workflow_monitor.py",
-     "line": 316,
+     "line": 318,
      "func": "test_main_warning_only_j_exits_zero",
      "how": "保存済みファイル",
      "via": "common/sec_data/freshness.py::load",
@@ -621,7 +617,7 @@
     },
     {
      "file": "tests/test_system_health_workflow_monitor.py",
-     "line": 448,
+     "line": 450,
      "func": "test_main_overall_severity_matches_discord_and_exit_code",
      "how": "保存済みファイル",
      "via": "common/sec_data/freshness.py::load",
@@ -629,7 +625,7 @@
     },
     {
      "file": "tests/test_system_health_workflow_monitor.py",
-     "line": 461,
+     "line": 463,
      "func": "test_main_red_label_of_other_check_is_critical",
      "how": "保存済みファイル",
      "via": "common/sec_data/freshness.py::load",
@@ -655,7 +651,7 @@
     {
      "file": "common/sec_data/source_watch.py",
      "func": "write",
-     "line": 160
+     "line": 164
     }
    ],
    "writers_outside_layer": [],
@@ -705,7 +701,7 @@
     },
     {
      "file": "common/sec_data/source_watch.py",
-     "line": 168,
+     "line": 172,
      "func": "load",
      "how": "保存済みファイル",
      "via": "AST",
@@ -713,7 +709,7 @@
     },
     {
      "file": "common/sec_data/source_watch.py",
-     "line": 175,
+     "line": 179,
      "func": "all_items",
      "how": "保存済みファイル",
      "via": "common/sec_data/source_watch.py::load",
@@ -753,7 +749,7 @@
     },
     {
      "file": "tests/test_source_watch_tags.py",
-     "line": 51,
+     "line": 54,
      "func": "test_saved_source_watch_matches_rules",
      "how": "保存済みファイル",
      "via": "common/sec_data/source_watch.py::load",
@@ -761,7 +757,7 @@
     },
     {
      "file": "tests/test_source_watch_tags.py",
-     "line": 53,
+     "line": 56,
      "func": "test_saved_source_watch_matches_rules",
      "how": "保存済みファイル",
      "via": "common/sec_data/source_watch.py::load",
@@ -797,8 +793,8 @@
     ".github/workflows/Market_Data_Weekly_Update.yml",
     ".github/workflows/SEC_Data_Update.yml"
    ],
-   "files_tracked": 2391,
-   "top_keys_sampled_files": 2391,
+   "files_tracked": 2395,
+   "top_keys_sampled_files": 2395,
    "top_keys": [
     {
      "key": "accn",
@@ -920,7 +916,7 @@
     },
     {
      "file": "common/sec_data/layer3_builder.py",
-     "line": 1993,
+     "line": 1999,
      "func": "build_ticker_store",
      "how": "保存済みファイル",
      "via": "common/sec_data/bs_lines.py::load_records",
@@ -928,7 +924,7 @@
     },
     {
      "file": "common/sec_data/layer3_builder.py",
-     "line": 1995,
+     "line": 2001,
      "func": "build_ticker_store",
      "how": "保存済みファイル",
      "via": "common/sec_data/bs_lines.py::load_records",
@@ -984,7 +980,15 @@
     },
     {
      "file": "common/sec_data/roic.py",
-     "line": 50,
+     "line": 47,
+     "func": "_layer3_has_long_term_debt",
+     "how": "保存済みファイル",
+     "via": "common/sec_data/bs_lines.py::load_records",
+     "type": "Python"
+    },
+    {
+     "file": "common/sec_data/roic.py",
+     "line": 75,
      "func": "resolve_long_term_debt",
      "how": "保存済みファイル",
      "via": "common/sec_data/bs_lines.py::load_records",
@@ -992,7 +996,7 @@
     },
     {
      "file": "common/sec_data/roic.py",
-     "line": 96,
+     "line": 123,
      "func": "invested_capital_parts",
      "how": "保存済みファイル",
      "via": "common/sec_data/bs_lines.py::load_records",
@@ -1000,7 +1004,7 @@
     },
     {
      "file": "common/sec_data/roic.py",
-     "line": 155,
+     "line": 182,
      "func": "calc_roic_wacc_ratio",
      "how": "保存済みファイル",
      "via": "common/sec_data/bs_lines.py::load_records",
@@ -1040,7 +1044,7 @@
     },
     {
      "file": "common/sec_data/val_guard.py",
-     "line": 169,
+     "line": 213,
      "func": "load_marks",
      "how": "保存済みファイル",
      "via": "common/sec_data/bs_lines.py::load_records",
@@ -1447,6 +1451,30 @@
      "type": "テスト"
     },
     {
+     "file": "tests/test_roic_shared_module.py",
+     "line": 181,
+     "func": "TestCalcRoicWaccRatioBasic.test_no_row_is_not_zero_when_layer3_has_the_period_end",
+     "how": "保存済みファイル",
+     "via": "grep",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_roic_shared_module.py",
+     "line": 188,
+     "func": "TestCalcRoicWaccRatioBasic.test_no_row_is_not_zero_when_layer3_has_the_period_end",
+     "how": "保存済みファイル",
+     "via": "common/sec_data/bs_lines.py::load_records",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_roic_shared_module.py",
+     "line": 191,
+     "func": "TestCalcRoicWaccRatioBasic.test_no_row_is_not_zero_when_layer3_has_the_period_end",
+     "how": "保存済みファイル",
+     "via": "common/sec_data/bs_lines.py::load_records",
+     "type": "テスト"
+    },
+    {
      "file": "tests/test_runway_cash_unify.py",
      "line": 149,
      "func": "TestStiQuarterlyMissing.test_sitm_type_measured_zero_is_not_missing",
@@ -1567,12 +1595,12 @@
     ".github/workflows/Market_Data_Weekly_Update.yml",
     ".github/workflows/SEC_Data_Update.yml"
    ],
-   "files_tracked": 2391,
-   "top_keys_sampled_files": 2391,
+   "files_tracked": 2395,
+   "top_keys_sampled_files": 2395,
    "top_keys": [
     {
      "key": "accn",
-     "reader_files": 13
+     "reader_files": 14
     },
     {
      "key": "filed",
@@ -1600,7 +1628,7 @@
     },
     {
      "key": "status",
-     "reader_files": 12
+     "reader_files": 13
     }
    ],
    "readers": [
@@ -1662,7 +1690,7 @@
     },
     {
      "file": "common/sec_data/layer3_builder.py",
-     "line": 749,
+     "line": 755,
      "func": "da_range_includes_accretion",
      "how": "保存済みファイル",
      "via": "common/sec_data/cf_lines.py::load_records",
@@ -1670,7 +1698,7 @@
     },
     {
      "file": "common/sec_data/layer3_builder.py",
-     "line": 766,
+     "line": 772,
      "func": "_da_object_line_ends",
      "how": "保存済みファイル",
      "via": "common/sec_data/cf_lines.py::load_records",
@@ -1678,7 +1706,7 @@
     },
     {
      "file": "common/sec_data/layer3_builder.py",
-     "line": 853,
+     "line": 859,
      "func": "_apply_da_scope_rules",
      "how": "保存済みファイル",
      "via": "common/sec_data/cf_lines.py::load_records",
@@ -1686,7 +1714,7 @@
     },
     {
      "file": "common/sec_data/layer3_builder.py",
-     "line": 1988,
+     "line": 1994,
      "func": "build_ticker_store",
      "how": "保存済みファイル",
      "via": "common/sec_data/cf_lines.py::load_records",
@@ -1733,6 +1761,14 @@
      "type": "Python"
     },
     {
+     "file": "common/sec_data/roic.py",
+     "line": 47,
+     "func": "_layer3_has_long_term_debt",
+     "how": "保存済みファイル",
+     "via": "common/sec_data/cf_lines.py::load_records",
+     "type": "Python"
+    },
+    {
      "file": "common/sec_data/rotce.py",
      "line": 425,
      "func": "compute_ticker",
@@ -1766,7 +1802,7 @@
     },
     {
      "file": "common/sec_data/val_guard.py",
-     "line": 169,
+     "line": 213,
      "func": "load_marks",
      "how": "保存済みファイル",
      "via": "common/sec_data/cf_lines.py::load_records",
@@ -2193,7 +2229,7 @@
     "HypeCore（TANUKI のtiming・判定の入力）",
     "保有銘柄の監視（TANUKI TAIL）"
    ],
-   "reader_count": 25,
+   "reader_count": 26,
    "reader_count_test": 6,
    "reader_count_compute": 0,
    "group": "2件以上",
@@ -2434,7 +2470,7 @@
     },
     {
      "file": "common/sec_data/layer3_builder.py",
-     "line": 1832,
+     "line": 1838,
      "func": "build_ticker_store",
      "how": "保存済みファイル",
      "via": "common/sec_data/layer3_builder.py::load_company_facts",
@@ -2745,6 +2781,22 @@
      "type": "Python"
     },
     {
+     "file": "common/sec_data/roic.py",
+     "line": 47,
+     "func": "_layer3_has_long_term_debt",
+     "how": "保存済みファイル",
+     "via": "common/sec_data/layer3_builder.py::load_company_facts",
+     "type": "Python"
+    },
+    {
+     "file": "common/sec_data/roic.py",
+     "line": 79,
+     "func": "resolve_long_term_debt",
+     "how": "保存済みファイル",
+     "via": "common/sec_data/layer3_builder.py::load_company_facts",
+     "type": "Python"
+    },
+    {
      "file": "common/sec_data/rotce.py",
      "line": 425,
      "func": "compute_ticker",
@@ -2858,7 +2910,7 @@
     },
     {
      "file": "common/sec_data/val_guard.py",
-     "line": 169,
+     "line": 213,
      "func": "load_marks",
      "how": "保存済みファイル",
      "via": "common/sec_data/layer3_builder.py::load_company_facts",
@@ -4666,7 +4718,7 @@
     },
     {
      "file": "tests/test_system_health_workflow_monitor.py",
-     "line": 308,
+     "line": 310,
      "func": "test_main_one_line_shows_j_and_k_in_full",
      "how": "保存済みファイル",
      "via": "common/sec_data/registration_validator.py::check_p4_orphan_configs",
@@ -4674,7 +4726,7 @@
     },
     {
      "file": "tests/test_system_health_workflow_monitor.py",
-     "line": 316,
+     "line": 318,
      "func": "test_main_warning_only_j_exits_zero",
      "how": "保存済みファイル",
      "via": "common/sec_data/registration_validator.py::check_p4_orphan_configs",
@@ -4682,7 +4734,7 @@
     },
     {
      "file": "tests/test_system_health_workflow_monitor.py",
-     "line": 448,
+     "line": 450,
      "func": "test_main_overall_severity_matches_discord_and_exit_code",
      "how": "保存済みファイル",
      "via": "common/sec_data/registration_validator.py::check_p4_orphan_configs",
@@ -4690,7 +4742,7 @@
     },
     {
      "file": "tests/test_system_health_workflow_monitor.py",
-     "line": 461,
+     "line": 463,
      "func": "test_main_red_label_of_other_check_is_critical",
      "how": "保存済みファイル",
      "via": "common/sec_data/registration_validator.py::check_p4_orphan_configs",
@@ -4827,7 +4879,7 @@
     "HypeCore（TANUKI のtiming・判定の入力）",
     "保有銘柄の監視（TANUKI TAIL）"
    ],
-   "reader_count": 36,
+   "reader_count": 37,
    "reader_count_test": 30,
    "reader_count_compute": 0,
    "group": "2件以上",
@@ -5939,7 +5991,7 @@
     },
     {
      "file": "tests/test_system_health_workflow_monitor.py",
-     "line": 308,
+     "line": 310,
      "func": "test_main_one_line_shows_j_and_k_in_full",
      "how": "保存済みファイル",
      "via": "common/system_health.py::_check_t",
@@ -5947,7 +5999,7 @@
     },
     {
      "file": "tests/test_system_health_workflow_monitor.py",
-     "line": 316,
+     "line": 318,
      "func": "test_main_warning_only_j_exits_zero",
      "how": "保存済みファイル",
      "via": "common/system_health.py::_check_t",
@@ -5955,7 +6007,7 @@
     },
     {
      "file": "tests/test_system_health_workflow_monitor.py",
-     "line": 448,
+     "line": 450,
      "func": "test_main_overall_severity_matches_discord_and_exit_code",
      "how": "保存済みファイル",
      "via": "common/system_health.py::_check_t",
@@ -5963,7 +6015,7 @@
     },
     {
      "file": "tests/test_system_health_workflow_monitor.py",
-     "line": 461,
+     "line": 463,
      "func": "test_main_red_label_of_other_check_is_critical",
      "how": "保存済みファイル",
      "via": "common/system_health.py::_check_t",
@@ -6148,8 +6200,8 @@
    "launched_by": [
     ".github/workflows/SEC_Data_Update.yml"
    ],
-   "files_tracked": 5546,
-   "top_keys_sampled_files": 5546,
+   "files_tracked": 5547,
+   "top_keys_sampled_files": 5547,
    "top_keys": [
     {
      "key": "0000046619-25-000082",
@@ -6165,6 +6217,10 @@
     },
     {
      "key": "0000046619-26-000020",
+     "reader_files": 0
+    },
+    {
+     "key": "0000046619-26-000025",
      "reader_files": 0
     },
     {
@@ -6564,10 +6620,6 @@
      "reader_files": 10
     },
     {
-     "key": "bs_tag_sources",
-     "reader_files": 1
-    },
-    {
      "key": "cf",
      "reader_files": 17
     },
@@ -6578,10 +6630,6 @@
     {
      "key": "cik",
      "reader_files": 8
-    },
-    {
-     "key": "collisions",
-     "reader_files": 0
     },
     {
      "key": "data_quality",
@@ -6605,11 +6653,7 @@
     },
     {
      "key": "known_error_marks",
-     "reader_files": 2
-    },
-    {
-     "key": "mismatches",
-     "reader_files": 0
+     "reader_files": 3
     },
     {
      "key": "note",
@@ -6658,10 +6702,6 @@
     {
      "key": "ticker",
      "reader_files": 50
-    },
-    {
-     "key": "violations",
-     "reader_files": 0
     }
    ],
    "readers": [
@@ -7115,7 +7155,7 @@
     },
     {
      "file": "common/sec_data/layer3_builder.py",
-     "line": 1832,
+     "line": 1838,
      "func": "build_ticker_store",
      "how": "保存済みファイル",
      "via": "common/sec_data/layer3_builder.py::load_company_facts",
@@ -7795,7 +7835,23 @@
     },
     {
      "file": "common/sec_data/roic.py",
-     "line": 80,
+     "line": 47,
+     "func": "_layer3_has_long_term_debt",
+     "how": "保存済みファイル",
+     "via": "common/sec_data/layer3_builder.py::load_company_facts",
+     "type": "Python"
+    },
+    {
+     "file": "common/sec_data/roic.py",
+     "line": 79,
+     "func": "resolve_long_term_debt",
+     "how": "保存済みファイル",
+     "via": "common/sec_data/layer3_builder.py::load_company_facts",
+     "type": "Python"
+    },
+    {
+     "file": "common/sec_data/roic.py",
+     "line": 107,
      "func": "invested_capital_parts",
      "how": "保存済みファイル",
      "via": "AST",
@@ -7803,7 +7859,7 @@
     },
     {
      "file": "common/sec_data/roic.py",
-     "line": 155,
+     "line": 182,
      "func": "calc_roic_wacc_ratio",
      "how": "保存済みファイル",
      "via": "common/sec_data/roic.py::invested_capital_parts",
@@ -7939,7 +7995,7 @@
     },
     {
      "file": "common/sec_data/val_guard.py",
-     "line": 169,
+     "line": 213,
      "func": "load_marks",
      "how": "保存済みファイル",
      "via": "common/sec_data/layer3_builder.py::load_company_facts",
@@ -10139,7 +10195,39 @@
     },
     {
      "file": "tests/test_roic_shared_module.py",
-     "line": 176,
+     "line": 173,
+     "func": "TestCalcRoicWaccRatioBasic.test_no_row_is_not_zero_when_layer3_has_the_period_end",
+     "how": "保存済みファイル",
+     "via": "grep",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_roic_shared_module.py",
+     "line": 174,
+     "func": "TestCalcRoicWaccRatioBasic.test_no_row_is_not_zero_when_layer3_has_the_period_end",
+     "how": "保存済みファイル",
+     "via": "AST",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_roic_shared_module.py",
+     "line": 188,
+     "func": "TestCalcRoicWaccRatioBasic.test_no_row_is_not_zero_when_layer3_has_the_period_end",
+     "how": "保存済みファイル",
+     "via": "common/sec_data/roic.py::invested_capital_parts",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_roic_shared_module.py",
+     "line": 191,
+     "func": "TestCalcRoicWaccRatioBasic.test_no_row_is_not_zero_when_layer3_has_the_period_end",
+     "how": "保存済みファイル",
+     "via": "common/sec_data/roic.py::invested_capital_parts",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_roic_shared_module.py",
+     "line": 205,
      "func": "TestCalcRoicWaccRatioBasic.test_year_param_selects_specific_year",
      "how": "保存済みファイル",
      "via": "common/sec_data/roic.py::invested_capital_parts",
@@ -10147,7 +10235,7 @@
     },
     {
      "file": "tests/test_roic_shared_module.py",
-     "line": 177,
+     "line": 206,
      "func": "TestCalcRoicWaccRatioBasic.test_year_param_selects_specific_year",
      "how": "保存済みファイル",
      "via": "common/sec_data/roic.py::invested_capital_parts",
@@ -10155,7 +10243,7 @@
     },
     {
      "file": "tests/test_roic_shared_module.py",
-     "line": 178,
+     "line": 207,
      "func": "TestCalcRoicWaccRatioBasic.test_year_param_selects_specific_year",
      "how": "保存済みファイル",
      "via": "common/sec_data/roic.py::invested_capital_parts",
@@ -10163,7 +10251,7 @@
     },
     {
      "file": "tests/test_roic_shared_module.py",
-     "line": 189,
+     "line": 218,
      "func": "TestCalcRoicWaccRatioBasic.test_year_not_found",
      "how": "保存済みファイル",
      "via": "common/sec_data/roic.py::invested_capital_parts",
@@ -11115,7 +11203,7 @@
     },
     {
      "file": "tests/test_system_health_workflow_monitor.py",
-     "line": 308,
+     "line": 310,
      "func": "test_main_one_line_shows_j_and_k_in_full",
      "how": "保存済みファイル",
      "via": "common/sec_data/registration_validator.py::check_p4_orphan_configs",
@@ -11123,7 +11211,7 @@
     },
     {
      "file": "tests/test_system_health_workflow_monitor.py",
-     "line": 316,
+     "line": 318,
      "func": "test_main_warning_only_j_exits_zero",
      "how": "保存済みファイル",
      "via": "common/sec_data/registration_validator.py::check_p4_orphan_configs",
@@ -11131,7 +11219,7 @@
     },
     {
      "file": "tests/test_system_health_workflow_monitor.py",
-     "line": 448,
+     "line": 450,
      "func": "test_main_overall_severity_matches_discord_and_exit_code",
      "how": "保存済みファイル",
      "via": "common/sec_data/registration_validator.py::check_p4_orphan_configs",
@@ -11139,7 +11227,7 @@
     },
     {
      "file": "tests/test_system_health_workflow_monitor.py",
-     "line": 461,
+     "line": 463,
      "func": "test_main_red_label_of_other_check_is_critical",
      "how": "保存済みファイル",
      "via": "common/sec_data/registration_validator.py::check_p4_orphan_configs",
@@ -11784,7 +11872,7 @@
     },
     {
      "file": "common/sec_data/rollback_failed.py",
-     "line": 45,
+     "line": 44,
      "func": "ticker_paths",
      "how": "保存済みファイル",
      "via": "grep",
@@ -11792,7 +11880,7 @@
     },
     {
      "file": "common/sec_data/rollback_failed.py",
-     "line": 57,
+     "line": 56,
      "func": "rollback_ticker",
      "how": "保存済みファイル",
      "via": "common/sec_data/rollback_failed.py::ticker_paths",
@@ -11800,7 +11888,7 @@
     },
     {
      "file": "common/sec_data/rollback_failed.py",
-     "line": 95,
+     "line": 94,
      "func": "main",
      "how": "保存済みファイル",
      "via": "common/sec_data/rollback_failed.py::ticker_paths",
@@ -11808,7 +11896,7 @@
     },
     {
      "file": "common/sec_data/rollback_failed.py",
-     "line": 112,
+     "line": 111,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "common/sec_data/rollback_failed.py::ticker_paths",
@@ -13291,7 +13379,7 @@
     },
     {
      "file": "common/sec_data/rollback_failed.py",
-     "line": 46,
+     "line": 45,
      "func": "ticker_paths",
      "how": "保存済みファイル",
      "via": "grep",
@@ -13299,7 +13387,7 @@
     },
     {
      "file": "common/sec_data/rollback_failed.py",
-     "line": 57,
+     "line": 56,
      "func": "rollback_ticker",
      "how": "保存済みファイル",
      "via": "common/sec_data/rollback_failed.py::ticker_paths",
@@ -13307,7 +13395,7 @@
     },
     {
      "file": "common/sec_data/rollback_failed.py",
-     "line": 95,
+     "line": 94,
      "func": "main",
      "how": "保存済みファイル",
      "via": "common/sec_data/rollback_failed.py::ticker_paths",
@@ -13315,7 +13403,7 @@
     },
     {
      "file": "common/sec_data/rollback_failed.py",
-     "line": 112,
+     "line": 111,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "common/sec_data/rollback_failed.py::ticker_paths",
@@ -14644,7 +14732,7 @@
     },
     {
      "file": "common/sec_data/source_watch.py",
-     "line": 135,
+     "line": 139,
      "func": "cik_items",
      "how": "保存済みファイル",
      "via": "common/sec_data/tickers.py::_load",
@@ -15860,7 +15948,7 @@
     },
     {
      "file": "tests/test_system_health_workflow_monitor.py",
-     "line": 308,
+     "line": 310,
      "func": "test_main_one_line_shows_j_and_k_in_full",
      "how": "保存済みファイル",
      "via": "common/sec_data/registration_validator.py::check_p4_orphan_configs",
@@ -15868,7 +15956,7 @@
     },
     {
      "file": "tests/test_system_health_workflow_monitor.py",
-     "line": 316,
+     "line": 318,
      "func": "test_main_warning_only_j_exits_zero",
      "how": "保存済みファイル",
      "via": "common/sec_data/registration_validator.py::check_p4_orphan_configs",
@@ -15876,7 +15964,7 @@
     },
     {
      "file": "tests/test_system_health_workflow_monitor.py",
-     "line": 448,
+     "line": 450,
      "func": "test_main_overall_severity_matches_discord_and_exit_code",
      "how": "保存済みファイル",
      "via": "common/sec_data/registration_validator.py::check_p4_orphan_configs",
@@ -15884,7 +15972,7 @@
     },
     {
      "file": "tests/test_system_health_workflow_monitor.py",
-     "line": 461,
+     "line": 463,
      "func": "test_main_red_label_of_other_check_is_critical",
      "how": "保存済みファイル",
      "via": "common/sec_data/registration_validator.py::check_p4_orphan_configs",
@@ -16316,7 +16404,7 @@
     {
      "file": "common/sec_data/rollback_failed.py",
      "func": "main",
-     "line": 103
+     "line": 102
     },
     {
      "file": "common/sec_data/update.py",
@@ -16928,7 +17016,7 @@
    "dir": "common/sec_data",
    "file": "common/sec_data/layer3_builder.py",
    "decision": "残す（2026-10-20）",
-   "lines": 2268,
+   "lines": 2274,
    "workflows": [],
    "code": [
     "common/multiples.py",
@@ -16954,6 +17042,7 @@
     "common/sec_data/normalizer.py",
     "common/sec_data/parser.py",
     "common/sec_data/reader.py",
+    "common/sec_data/roic.py",
     "common/sec_data/rotce.py",
     "common/sec_data/source_watch.py",
     "common/sec_data/split_adjust.py",
@@ -16990,6 +17079,7 @@
     "tests/test_runway_ttm.py",
     "tests/test_sec_retag_reconcile.py",
     "tests/test_shallow_screen.py",
+    "tests/test_source_watch_tags.py",
     "tests/test_tangible_equity_tags.py"
    ]
   },
@@ -17107,7 +17197,7 @@
    "dir": "common/sec_data",
    "file": "common/sec_data/quarterly.py",
    "decision": "残す（2026-10-20）",
-   "lines": 1139,
+   "lines": 1143,
    "workflows": [],
    "code": [
     "tools/sim/regen_derived.py"
@@ -17257,7 +17347,7 @@
    "dir": "common/sec_data",
    "file": "common/sec_data/roic.py",
    "decision": "残す（2026-10-20）",
-   "lines": 170,
+   "lines": 197,
    "workflows": [],
    "code": [
     "common/screening/dcf_validity_checker.py",
@@ -17276,7 +17366,7 @@
    "dir": "common/sec_data",
    "file": "common/sec_data/rollback_failed.py",
    "decision": "残す（2026-10-20）",
-   "lines": 112,
+   "lines": 111,
    "workflows": [
     ".github/workflows/SEC_Data_Update.yml"
    ],
@@ -17334,7 +17424,7 @@
    "dir": "common/sec_data",
    "file": "common/sec_data/source_watch.py",
    "decision": "残す（2026-10-20）",
-   "lines": 176,
+   "lines": 180,
    "workflows": [],
    "code": [
     "common/external_watch.py"
@@ -17570,7 +17660,7 @@
    "dir": "common/sec_data",
    "file": "common/sec_data/val_guard.py",
    "decision": "残す（2026-10-20）",
-   "lines": 183,
+   "lines": 227,
    "workflows": [],
    "code": [
     "src/value/adjusted_eps_analyzer/extract_key_facts.py",
@@ -17582,6 +17672,7 @@
     "common/sec_data/layer3_files.py"
    ],
    "tests": [
+    "tests/test_layer3_files.py",
     "tests/test_layer3_val_guard_stage1.py",
     "tests/test_val_guard.py"
    ]
@@ -17705,7 +17796,7 @@
    },
    {
     "file": "common/market_data/fetcher.py",
-    "line": 340,
+    "line": 339,
     "output": "common/sec_data/data/{T}/{kind}_{key}.json",
     "text": "DAILY_REJECT_LOG = \"_daily_rejected_overwrites.json\""
    },
@@ -17753,7 +17844,7 @@
    },
    {
     "file": "common/sec_data/rollback_failed.py",
-    "line": 30,
+    "line": 29,
     "output": "common/sec_data/data/{T}/{kind}_{key}.json",
     "text": "RESULT_FILENAME = \"sec_update_result.json\""
    },
@@ -17947,53 +18038,11 @@
     "note": "残す（監査用）: ROTCE・P/TBV のパーセンタイルの基準（何四半期の、どの系列で、どの範囲で出したか）。SOFI の『安い・高い』の判定（percentile.signal）を疑うとき、ROTCE の基準を変えた前後の比較のときに、人（Claude Code）が rotce/{T}.json・_summary.json を読む"
    },
    {
-    "key": "bs_tag_sources",
-    "sources": [
-     "common/sec_data/data/{T}/{kind}_{key}.json"
-    ],
-    "note": "残す（監査用）: 取り込みの補正・突き合わせの印。『この年・四半期の値は補正されたか、どの補正か』を、rcc（report_consistency_check）の NG・WARN の原因調査や、PARSER-LAYER3 の段階の前後の比較のときに、人（Claude Code）が annual_{YYYY}.json・quarterly_{Q}.json を直接開いて読む"
-   },
-   {
-    "key": "computed_year",
-    "sources": [
-     "common/sec_data/data/{T}/{kind}_{key}.json"
-    ],
-    "note": "残す（監査用）: 取り込みの検査ログ（*_log.json）。SEC_Data_Update の Summary や rcc に違反・衝突の件数が出たとき、人（Claude Code）がログを開いて、該当の銘柄・期の差〈diff_*・own_data_side など〉を調べる"
-   },
-   {
-    "key": "diff_base",
-    "sources": [
-     "common/sec_data/data/{T}/{kind}_{key}.json"
-    ],
-    "note": "残す（監査用）: 取り込みの検査ログ（*_log.json）。SEC_Data_Update の Summary や rcc に違反・衝突の件数が出たとき、人（Claude Code）がログを開いて、該当の銘柄・期の差〈diff_*・own_data_side など〉を調べる"
-   },
-   {
-    "key": "diff_base_pct",
-    "sources": [
-     "common/sec_data/data/{T}/{kind}_{key}.json"
-    ],
-    "note": "残す（監査用）: 取り込みの検査ログ（*_log.json）。SEC_Data_Update の Summary や rcc に違反・衝突の件数が出たとき、人（Claude Code）がログを開いて、該当の銘柄・期の差〈diff_*・own_data_side など〉を調べる"
-   },
-   {
-    "key": "diff_extended",
-    "sources": [
-     "common/sec_data/data/{T}/{kind}_{key}.json"
-    ],
-    "note": "残す（監査用）: 取り込みの検査ログ（*_log.json）。SEC_Data_Update の Summary や rcc に違反・衝突の件数が出たとき、人（Claude Code）がログを開いて、該当の銘柄・期の差〈diff_*・own_data_side など〉を調べる"
-   },
-   {
     "key": "dividends_per_share",
     "sources": [
      "common/sec_data/ttm/{T}_ttm_series.json"
     ],
     "note": "これから作る: [[STAGE-V2-ROLLOUT-1]]（定義v2の資本の使い方。読み手は段C〈本番の部品での再検証〉と STAGE-V2-ROLLOUT-1 の切り替えで作る）"
-   },
-   {
-    "key": "end_dates",
-    "sources": [
-     "common/sec_data/data/{T}/{kind}_{key}.json"
-    ],
-    "note": ""
    },
    {
     "key": "eps_basic",
@@ -18009,13 +18058,6 @@
      "common/sec_data/ttm/{T}_ttm_series.json"
     ],
     "note": "これから作る: [[STAGE-V2-ROLLOUT-1]]（定義v2の資本の使い方。読み手は段C〈本番の部品での再検証〉と STAGE-V2-ROLLOUT-1 の切り替えで作る）"
-   },
-   {
-    "key": "extra_components",
-    "sources": [
-     "common/sec_data/data/{T}/{kind}_{key}.json"
-    ],
-    "note": "残す（監査用）: 取り込みの検査ログ（*_log.json）。SEC_Data_Update の Summary や rcc に違反・衝突の件数が出たとき、人（Claude Code）がログを開いて、該当の銘柄・期の差〈diff_*・own_data_side など〉を調べる"
    },
    {
     "key": "finance_lease_payments",
@@ -18055,13 +18097,6 @@
     "note": ""
    },
    {
-    "key": "insurance_reserves",
-    "sources": [
-     "common/sec_data/data/{T}/{kind}_{key}.json"
-    ],
-    "note": ""
-   },
-   {
     "key": "investing_cash_flow",
     "sources": [
      "common/sec_data/ttm/{T}_ttm_series.json"
@@ -18074,13 +18109,6 @@
      "common/sec_data/data/{T}/cf_lines/{accn}.json"
     ],
     "note": "残す（監査用）: 貸借・CF の行の出所（どの申告のどの行〈lab・role〉から作ったか）。TCE・CapEx の値が疑わしいとき、人（Claude Code）が bs_lines・cf_lines を開いて元の行を辿る"
-   },
-   {
-    "key": "last_partial_run_at",
-    "sources": [
-     "common/sec_data/data/_freshness.json"
-    ],
-    "note": ""
    },
    {
     "key": "last_quarter",
@@ -18139,25 +18167,11 @@
     "note": ""
    },
    {
-    "key": "other_side",
-    "sources": [
-     "common/sec_data/data/{T}/{kind}_{key}.json"
-    ],
-    "note": "残す（監査用）: 取り込みの検査ログ（*_log.json）。SEC_Data_Update の Summary や rcc に違反・衝突の件数が出たとき、人（Claude Code）がログを開いて、該当の銘柄・期の差〈diff_*・own_data_side など〉を調べる"
-   },
-   {
     "key": "override_applied",
     "sources": [
      "common/sec_data/data/{T}/{kind}_{key}.json"
     ],
     "note": "残す（監査用）: 取り込みの補正・突き合わせの印。『この年・四半期の値は補正されたか、どの補正か』を、rcc（report_consistency_check）の NG・WARN の原因調査や、PARSER-LAYER3 の段階の前後の比較のときに、人（Claude Code）が annual_{YYYY}.json・quarterly_{Q}.json を直接開いて読む"
-   },
-   {
-    "key": "own_data_side",
-    "sources": [
-     "common/sec_data/data/{T}/{kind}_{key}.json"
-    ],
-    "note": "残す（監査用）: 取り込みの検査ログ（*_log.json）。SEC_Data_Update の Summary や rcc に違反・衝突の件数が出たとき、人（Claude Code）がログを開いて、該当の銘柄・期の差〈diff_*・own_data_side など〉を調べる"
    },
    {
     "key": "ptbv_pctl_max",
@@ -18183,20 +18197,6 @@
    },
    {
     "key": "replace_marks",
-    "sources": [
-     "common/sec_data/data/{T}/{kind}_{key}.json"
-    ],
-    "note": ""
-   },
-   {
-    "key": "resolution",
-    "sources": [
-     "common/sec_data/data/{T}/{kind}_{key}.json"
-    ],
-    "note": ""
-   },
-   {
-    "key": "restricted_cash",
     "sources": [
      "common/sec_data/data/{T}/{kind}_{key}.json"
     ],
@@ -18289,7 +18289,7 @@
     "note": "残す（監査用）: dimension_aggregate_registry の登録の検証コマンド。新しい銘柄を登録する手順（register_ticker）や登録の見直しのとき、人（Claude Code）がこのコマンドをそのまま実行して確かめる"
    }
   ],
-  "written_key_count": 482,
+  "written_key_count": 476,
   "stale_keys": [
    {
     "key": "acquisition",
@@ -18380,12 +18380,6 @@
     "key": "class_action_lawsuit",
     "sources": [
      "common/sec_data/data/{T}/company_facts.json",
-     "common/sec_data/data/{T}/{kind}_{key}.json"
-    ]
-   },
-   {
-    "key": "collisions",
-    "sources": [
      "common/sec_data/data/{T}/{kind}_{key}.json"
     ]
    },
@@ -18585,12 +18579,6 @@
     "key": "lender",
     "sources": [
      "common/sec_data/data/{T}/company_facts.json",
-     "common/sec_data/data/{T}/{kind}_{key}.json"
-    ]
-   },
-   {
-    "key": "mismatches",
-    "sources": [
      "common/sec_data/data/{T}/{kind}_{key}.json"
     ]
    },
@@ -18877,12 +18865,6 @@
     "key": "usdPerShare",
     "sources": [
      "common/sec_data/data/{T}/company_facts.json",
-     "common/sec_data/data/{T}/{kind}_{key}.json"
-    ]
-   },
-   {
-    "key": "violations",
-    "sources": [
      "common/sec_data/data/{T}/{kind}_{key}.json"
     ]
    },

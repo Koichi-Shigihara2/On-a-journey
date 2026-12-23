@@ -118,3 +118,7 @@ WARN は種類が増えず、4 行が減るだけ。ELF のα・CRWV の STONKS 
 ## 7. 再現
 
 スクラッチパッド `s7d/`: `left.py`（書き手が今は作らないファイルの一覧）・`keys.py`（キーが古いファイルにしか無いこと）・`cap.py`（読み手の出力の前後）・`del.py`（試算の削除）・`sz2.py`（大きさ）。比べる前後の読み合いは `tools/sim/sim.py chain d_base`／`d_del`、STONKS は `src/value/stonks_silo/pipeline.py`。削除は試算のあとに `git checkout -- common/sec_data/data` で戻し、作業ツリーの差は 0。
+
+## 決定（2026-12-23）
+
+ELF のα・CRWV の STONKS の 2022 の列は了承（古いデータの重複・上場前の殻が消える正しい変化）。1つの commit で消す。
