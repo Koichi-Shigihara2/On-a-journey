@@ -25,7 +25,7 @@
   "intrinsic_value_rf_rate": 0.050110001564025876,
   "v0": 6755835694.421574,
   "v0_note": "v0はβ込みCAPMベース（intrinsic_value_betaの参考値）。メインの理論株価計算根拠はdcf_components.v0_rm（market_return 10%固定・βなし）を参照すること。",
-  "alpha": 0.4039093512804799,
+  "alpha": 0.4047558516926275,
   "alpha_was_capped": false,
   "future_values": {
     "1年後": 220.3,
@@ -62,7 +62,7 @@
     }
   },
   "upside_percent": 70.5,
-  "calculation_date": "2026-12-23T10:22:36+09:00",
+  "calculation_date": "2026-12-23T12:17:04+09:00",
   "formula": "Koichi式 v8.2.0（動的WACC + two_stage DCF + FCFベース自動判定 + 成長オプション）",
   "dcf_type": "two_stage",
   "growth": {
@@ -312,7 +312,7 @@
       59922000.0
     ],
     "diluted_shares": 60208738,
-    "roe_10yr_avg": 0.09616889316201903,
+    "roe_10yr_avg": 0.09637044087919704,
     "roe_years_used": 10,
     "roe_outlier_adj": false,
     "current_price": 96.12999725341797,
@@ -337,7 +337,7 @@
     "moat_phase1_years_uncapped": 5,
     "pv_high": 1797773720.420427,
     "pv_terminal": 4958061974.001146,
-    "roe_used": 0.09616889316201903,
+    "roe_used": 0.09637044087919704,
     "fcf_floor_applied": 0.0,
     "fcf_floor_used_in_base": false,
     "fcf_growth_floor": 0.15,
@@ -346,7 +346,7 @@
     "bull_multiplier": 1.2,
     "rpo_pv": 0.0,
     "growth_option_pv": 0,
-    "alpha_uncapped": 0.4039093512804799,
+    "alpha_uncapped": 0.4047558516926275,
     "per_gaap_ttm_sec": 66.80362288257709,
     "per_forward_yf": 26.64836,
     "market_cap_sec": 5787865886.546479,
@@ -392,7 +392,7 @@
     "checks": {
       "pt_shares_consistency": {
         "pass": true,
-        "detail": "(V₀ $10.34B + RPO $0.00B + GO $0.00B) / 0.060B + BS $-7.87/株 = $163.93 (差異0.00%、α=0.404は参考値・P_t未乗算)"
+        "detail": "(V₀ $10.34B + RPO $0.00B + GO $0.00B) / 0.060B + BS $-7.87/株 = $163.93 (差異0.00%、α=0.405は参考値・P_t未乗算)"
       },
       "dcf_components": {
         "pass": true,
@@ -400,7 +400,7 @@
       },
       "formula_verification": {
         "pass": true,
-        "detail": "α計算: ROE 9.6% × 60% / Rm 10.00% × 0.7 = 0.4039 (実際0.4039)"
+        "detail": "α計算: ROE 9.6% × 60% / Rm 10.00% × 0.7 = 0.4048 (実際0.4048)"
       },
       "anomaly_detection": {
         "pass": true,
