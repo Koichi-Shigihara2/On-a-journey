@@ -7,7 +7,7 @@
     "stockholders_equity": 3405593000,
     "total_liabilities": 448393000,
     "cash_and_equivalents": 1070731000,
-    "long_term_debt": 133720000,
+    "long_term_debt": 0,
     "current_assets": 1199165000,
     "current_liabilities": 207056000,
     "goodwill": 1882020000,
@@ -68,10 +68,10 @@
       "source": "layer3_val"
     },
     "long_term_debt": {
-      "accn": "0001057352-21-000032",
-      "filed": "2021-02-24",
-      "is_own_data": true,
-      "source": "layer3_val"
+      "accn": "0001057352-20-000036",
+      "filed": "2020-02-26",
+      "is_own_data": false,
+      "override_applied": true
     },
     "preferred_stock": {
       "accn": "0001057352-21-000032",
@@ -188,7 +188,7 @@
       "source": "layer3_val"
     }
   },
-  "known_error_marks": {
-    "long_term_debt": "known_error:PARSER-LAYER3-7C2-1"
+  "replace_marks": {
+    "long_term_debt": "fact_override"
   }
 }

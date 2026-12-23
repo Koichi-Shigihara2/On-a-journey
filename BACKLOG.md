@@ -2425,7 +2425,7 @@ Layer3の保持期間（[[LAYER3-RETENTION-PERIOD-1]]）・日足の履歴（[[M
 #### 残りの段
 - **STEP 0（2026-12-18、`PARSER_LAYER3_REMAINING_STEP0.md`・`_annual_cells.csv`）**: 四半期はparserの独自の選び方が残らない。年次は全部parserのまま（例外は年次キャペックスの`cf_lines`とFCFの式）。Layer3との違い1,372セル・96銘柄（定義の違い454・改訂718・丸め200）。全部を`val`にすると理論株価18銘柄・判定2〈WDC・SNPS〉・保有0、定義の違いだけなら10銘柄・判定0・保有0。改訂の置き換えは基準の混在（WDC +147%）が出る
 - 先に片付ける件（`LAYER3-DA-PARTIAL-CONCEPT-MRVL-1`）は 2026-12-19 に完了（BACKLOG_DONE）。次は段4
-- **段7（STEP 0 済 2026-12-19・7b の STEP 0 済 2026-12-20〈`PARSER_LAYER3_STAGE7B_STEP0.md`、欠けの直しは現金・長期債務のタグ・年次の営業利益の逆算・RPO の4つで理論株価が動く銘柄 16→8〉、`PARSER_LAYER3_STAGE7_STEP0.md`。案: 7a 年度ラベルを fiscal_label.py の1か所へ〈出力0・実装済 2026-12-20 ブランチ parser-layer3-stage7a・公開は12-20のSEC Data Update確認後〉→7b Layer3 の欠けを直す〈理論株価が動く唯一の段。実装済 2026-12-20 ブランチ parser-layer3-stage7b〈長期債務・現金のタグ・年次の営業利益の逆算〈GP法・pretax法〉・RPO の代用廃止＋AMZN fill_missing〉、試算 101銘柄中9銘柄・判定1〈GEV HOLD→WATCH、ROIC の期のずれが直った〉・保有 SOUN −0.2%、scope PARSER-LAYER3-SINGLE-SOURCE-1-7、公開は7aの公開の後に1回、結果は PARSER_LAYER3_STAGE7B_STEP0.md §9〉→7c 書き手を替え凍結を廃止〈実装済 2026-12-20 ブランチ parser-layer3-stage7c: 書き手は layer3_files.py・凍結〈fixed_registry.json〉と CHECK-22/23/24 を廃止・CHECK-29 は bs_identity.py・CHECK-31 はファイルの再現、試算 101銘柄中10銘柄・判定0・保有 SOUN −0.2%、scope PARSER-LAYER3-SINGLE-SOURCE-1-8、公開は7a→7b→ROIC の後、結果は PARSER_LAYER3_STAGE7_STEP0.md §7.2・PARSER_LAYER3_STAGE7C_FROZEN_CELLS.md〉→**7c-2: b1（first_val を全候補タグで最も早い申告の値に）・b3（OtherLongTermDebt を候補から外す）・c1（短期債務・短期投資を複数行の足し合わせに）を規則の1か所で直す。全銘柄の試算を通し、直ったセルから印（val_guard.KNOWN_ERRORS_ANNUAL の PARSER-LAYER3-7C2-1、38セル）を外す。7d の前に行う**（**STEP 0 済 2026-12-23〈PARSER_LAYER3_STAGE7C2_STEP0.md〉: b1 は売上・売上原価だけなら規則で直る〈56セル・価格0〉、b3 は規則では直せず〈MRVL・RBRK が壊れる〉CSGP 2019 は fact_overrides、c1 はタグの足し合わせが二重計上で規則では直せず、AMD 2022 D&A は fact_overrides。案1〈勧め〉＝b1 規則＋2セルの override・印38→33、案2＝案1＋c1 の33セルを原本で個別に直す。決めるのはチャット側**）（印と b2 の fact_overrides〈CDNS・INTU 2025 の売上原価〉は実装済 2026-12-20）→7d データを消す→7e parser.py を消す）**: parserの廃止（`fixed_registry.json`・`fact_overrides.json`・`dimension_aggregate_registry.json`・期の割り当ての衝突の検知・`insurance_reserves`・`restricted_cash`・`free_cash_flow`・`*_provenance`の移し先）。読み手は変えない
+- **段7（STEP 0 済 2026-12-19・7b の STEP 0 済 2026-12-20〈`PARSER_LAYER3_STAGE7B_STEP0.md`、欠けの直しは現金・長期債務のタグ・年次の営業利益の逆算・RPO の4つで理論株価が動く銘柄 16→8〉、`PARSER_LAYER3_STAGE7_STEP0.md`。案: 7a 年度ラベルを fiscal_label.py の1か所へ〈出力0・実装済 2026-12-20 ブランチ parser-layer3-stage7a・公開は12-20のSEC Data Update確認後〉→7b Layer3 の欠けを直す〈理論株価が動く唯一の段。実装済 2026-12-20 ブランチ parser-layer3-stage7b〈長期債務・現金のタグ・年次の営業利益の逆算〈GP法・pretax法〉・RPO の代用廃止＋AMZN fill_missing〉、試算 101銘柄中9銘柄・判定1〈GEV HOLD→WATCH、ROIC の期のずれが直った〉・保有 SOUN −0.2%、scope PARSER-LAYER3-SINGLE-SOURCE-1-7、公開は7aの公開の後に1回、結果は PARSER_LAYER3_STAGE7B_STEP0.md §9〉→7c 書き手を替え凍結を廃止〈実装済 2026-12-20 ブランチ parser-layer3-stage7c: 書き手は layer3_files.py・凍結〈fixed_registry.json〉と CHECK-22/23/24 を廃止・CHECK-29 は bs_identity.py・CHECK-31 はファイルの再現、試算 101銘柄中10銘柄・判定0・保有 SOUN −0.2%、scope PARSER-LAYER3-SINGLE-SOURCE-1-8、公開は7a→7b→ROIC の後、結果は PARSER_LAYER3_STAGE7_STEP0.md §7.2・PARSER_LAYER3_STAGE7C_FROZEN_CELLS.md〉→**7c-2: b1（first_val を全候補タグで最も早い申告の値に）・b3（OtherLongTermDebt を候補から外す）・c1（短期債務・短期投資を複数行の足し合わせに）を規則の1か所で直す。全銘柄の試算を通し、直ったセルから印（val_guard.KNOWN_ERRORS_ANNUAL の PARSER-LAYER3-7C2-1、38セル）を外す。7d の前に行う→縮めて閉じた〈2026-12-23: b1 は入れない・fact_overrides 2件と CSGP の印だけ。7c-2 は 7d の前提ではない。理由は STEP 0 の決定〉**（**STEP 0 済 2026-12-23〈PARSER_LAYER3_STAGE7C2_STEP0.md〉: b1 は売上・売上原価だけなら規則で直る〈56セル・価格0〉、b3 は規則では直せず〈MRVL・RBRK が壊れる〉CSGP 2019 は fact_overrides、c1 はタグの足し合わせが二重計上で規則では直せず、AMD 2022 D&A は fact_overrides。案1〈勧め〉＝b1 規則＋2セルの override・印38→33、案2＝案1＋c1 の33セルを原本で個別に直す。決めるのはチャット側**）（印と b2 の fact_overrides〈CDNS・INTU 2025 の売上原価〉は実装済 2026-12-20）→7d データを消す→7e parser.py を消す）**: parserの廃止（`fixed_registry.json`・`fact_overrides.json`・`dimension_aggregate_registry.json`・期の割り当ての衝突の検知・`insurance_reserves`・`restricted_cash`・`free_cash_flow`・`*_provenance`の移し先）。読み手は変えない
 - 別件: `WARN-INV-6b`のSECの16件の仕分け（`docs/architecture/INV6B_UNREAD_KEYS_2026-11-28.md`）。LAYER3-QUARTERLY-KNOWN-ERRORS-1は置き換えの前に直す必要なし（REMAINING_STEP0 §5）
 
 #### 決まり
@@ -5431,3 +5431,19 @@ common/sec_data統合フェーズ1）の着手条件「[[CAPEX-SIGN-UNNORMALIZED
 
 #### 規模の見込み
 小〜中
+
+---
+
+### [Q4-IMPLIED-BASIS-MIX-1] Q4 の逆算と TTM の基準が、APLD のような部分的な組み替えで混ざる
+**型・処置:** 調査
+**優先度:** 低
+**分類:** SEC層（Layer3・TTM）
+**登録日:** 2026-12-23
+**発見:** 2026-12-23 PARSER-LAYER3 段7c-2（b1 の試算で APLD の TTM 売上が 221.1M→274.7M に動いた）
+**着手条件:** 先に [[LAYER3-QUARTERLY-KNOWN-ERRORS-1]] と一緒に見る
+
+#### 内容
+APLD のように Q1・Q2 だけ組み替えられ、9か月累計・年度は組み替え前の申告で、Q4 の逆算と TTM の基準が混ざる。案: Q4 は年度−同じ基準の9か月累計（同じ基準の9か月累計が無い期は逆算せず欠けにして印）。変えると全銘柄の Q4 と TTM に効くため、試算は本番の入口から取る。
+
+#### 規模の見込み
+中
