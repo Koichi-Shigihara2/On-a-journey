@@ -798,7 +798,7 @@
    "top_keys": [
     {
      "key": "accn",
-     "reader_files": 18
+     "reader_files": 19
     },
     {
      "key": "concepts",
@@ -806,11 +806,11 @@
     },
     {
      "key": "filed",
-     "reader_files": 20
+     "reader_files": 22
     },
     {
      "key": "form",
-     "reader_files": 20
+     "reader_files": 22
     },
     {
      "key": "lines",
@@ -830,7 +830,7 @@
     },
     {
      "key": "status",
-     "reader_files": 18
+     "reader_files": 20
     }
    ],
    "readers": [
@@ -916,7 +916,7 @@
     },
     {
      "file": "common/sec_data/layer3_builder.py",
-     "line": 1999,
+     "line": 2000,
      "func": "build_ticker_store",
      "how": "保存済みファイル",
      "via": "common/sec_data/bs_lines.py::load_records",
@@ -924,7 +924,7 @@
     },
     {
      "file": "common/sec_data/layer3_builder.py",
-     "line": 2001,
+     "line": 2002,
      "func": "build_ticker_store",
      "how": "保存済みファイル",
      "via": "common/sec_data/bs_lines.py::load_records",
@@ -974,6 +974,14 @@
      "file": "common/sec_data/report_consistency_check.py",
      "line": 1074,
      "func": "_check_sti_quarterly_missing",
+     "how": "保存済みファイル",
+     "via": "common/sec_data/bs_lines.py::load_records",
+     "type": "Python"
+    },
+    {
+     "file": "common/sec_data/revenue_tag_conflict_check.py",
+     "line": 77,
+     "func": "_adopted_values",
      "how": "保存済みファイル",
      "via": "common/sec_data/bs_lines.py::load_records",
      "type": "Python"
@@ -1284,7 +1292,7 @@
     },
     {
      "file": "tests/test_cf_lines.py",
-     "line": 263,
+     "line": 262,
      "func": "TestRule.test_fetch_skips_saved_and_records_404",
      "how": "保存済みファイル",
      "via": "common/sec_data/bs_lines.py::load_records",
@@ -1292,7 +1300,7 @@
     },
     {
      "file": "tests/test_cf_lines.py",
-     "line": 268,
+     "line": 267,
      "func": "TestRule.test_fetch_skips_saved_and_records_404",
      "how": "保存済みファイル",
      "via": "common/sec_data/bs_lines.py::load_records",
@@ -1350,6 +1358,14 @@
      "file": "tests/test_layer3_capital_allocation.py",
      "line": 82,
      "func": "_store",
+     "how": "保存済みファイル",
+     "via": "common/sec_data/bs_lines.py::load_records",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_layer3_stage7e.py",
+     "line": 39,
+     "func": "test_shell_years_of_the_real_spac_tickers_are_exactly_the_four_known_years",
      "how": "保存済みファイル",
      "via": "common/sec_data/bs_lines.py::load_records",
      "type": "テスト"
@@ -1573,8 +1589,8 @@
     "HypeCore（TANUKI のtiming・判定の入力）",
     "保有銘柄の監視（TANUKI TAIL）"
    ],
-   "reader_count": 28,
-   "reader_count_test": 12,
+   "reader_count": 29,
+   "reader_count_test": 13,
    "reader_count_compute": 0,
    "group": "2件以上",
    "note": "申告ごとの貸借対照表の行（借入金・短期投資・優先株・のれん・無形資産・非支配持分、独自タグを含む）。Layer3の欠けの補いとTANUKIの純有利子負債の補いで使う（bs_lines.py）",
@@ -1604,11 +1620,11 @@
     },
     {
      "key": "filed",
-     "reader_files": 16
+     "reader_files": 17
     },
     {
      "key": "form",
-     "reader_files": 15
+     "reader_files": 16
     },
     {
      "key": "lines",
@@ -1616,7 +1632,7 @@
     },
     {
      "key": "reason",
-     "reader_files": 12
+     "reader_files": 11
     },
     {
      "key": "role",
@@ -1628,7 +1644,7 @@
     },
     {
      "key": "status",
-     "reader_files": 13
+     "reader_files": 15
     }
    ],
    "readers": [
@@ -1690,7 +1706,7 @@
     },
     {
      "file": "common/sec_data/layer3_builder.py",
-     "line": 755,
+     "line": 756,
      "func": "da_range_includes_accretion",
      "how": "保存済みファイル",
      "via": "common/sec_data/cf_lines.py::load_records",
@@ -1698,7 +1714,7 @@
     },
     {
      "file": "common/sec_data/layer3_builder.py",
-     "line": 772,
+     "line": 773,
      "func": "_da_object_line_ends",
      "how": "保存済みファイル",
      "via": "common/sec_data/cf_lines.py::load_records",
@@ -1706,7 +1722,7 @@
     },
     {
      "file": "common/sec_data/layer3_builder.py",
-     "line": 859,
+     "line": 860,
      "func": "_apply_da_scope_rules",
      "how": "保存済みファイル",
      "via": "common/sec_data/cf_lines.py::load_records",
@@ -1714,7 +1730,7 @@
     },
     {
      "file": "common/sec_data/layer3_builder.py",
-     "line": 1994,
+     "line": 1995,
      "func": "build_ticker_store",
      "how": "保存済みファイル",
      "via": "common/sec_data/cf_lines.py::load_records",
@@ -1724,22 +1740,6 @@
      "file": "common/sec_data/layer3_files.py",
      "line": 111,
      "func": "_build_store",
-     "how": "保存済みファイル",
-     "via": "common/sec_data/cf_lines.py::load_records",
-     "type": "Python"
-    },
-    {
-     "file": "common/sec_data/parser.py",
-     "line": 729,
-     "func": "SECParser._parse_raw_data",
-     "how": "保存済みファイル",
-     "via": "common/sec_data/cf_lines.py::load_records",
-     "type": "Python"
-    },
-    {
-     "file": "common/sec_data/parser.py",
-     "line": 3307,
-     "func": "SECParser._apply_cf_lines_capex",
      "how": "保存済みファイル",
      "via": "common/sec_data/cf_lines.py::load_records",
      "type": "Python"
@@ -1756,6 +1756,14 @@
      "file": "common/sec_data/reader.py",
      "line": 143,
      "func": "get_runway_burn",
+     "how": "保存済みファイル",
+     "via": "common/sec_data/cf_lines.py::load_records",
+     "type": "Python"
+    },
+    {
+     "file": "common/sec_data/revenue_tag_conflict_check.py",
+     "line": 77,
+     "func": "_adopted_values",
      "how": "保存済みファイル",
      "via": "common/sec_data/cf_lines.py::load_records",
      "type": "Python"
@@ -1938,7 +1946,7 @@
     },
     {
      "file": "tests/test_cf_lines.py",
-     "line": 109,
+     "line": 108,
      "func": "TestAmbiguousLines.test_saved_records_have_labels",
      "how": "保存済みファイル",
      "via": "common/sec_data/cf_lines.py::load_records",
@@ -1946,7 +1954,7 @@
     },
     {
      "file": "tests/test_cf_lines.py",
-     "line": 162,
+     "line": 161,
      "func": "TestRule.test_no_capex_line_is_zero_with_mark",
      "how": "保存済みファイル",
      "via": "common/sec_data/cf_lines.py::load_records",
@@ -1954,7 +1962,7 @@
     },
     {
      "file": "tests/test_cf_lines.py",
-     "line": 175,
+     "line": 174,
      "func": "TestRule.test_custom_tag_fills_missing_quarters",
      "how": "保存済みファイル",
      "via": "common/sec_data/cf_lines.py::load_records",
@@ -1962,7 +1970,7 @@
     },
     {
      "file": "tests/test_cf_lines.py",
-     "line": 190,
+     "line": 189,
      "func": "TestRule.test_same_value_keeps_layer3_entry",
      "how": "保存済みファイル",
      "via": "common/sec_data/cf_lines.py::load_records",
@@ -1970,7 +1978,7 @@
     },
     {
      "file": "tests/test_cf_lines.py",
-     "line": 202,
+     "line": 201,
      "func": "TestRule.test_different_value_shifts_first_val_and_history",
      "how": "保存済みファイル",
      "via": "common/sec_data/cf_lines.py::load_records",
@@ -1978,7 +1986,7 @@
     },
     {
      "file": "tests/test_cf_lines.py",
-     "line": 219,
+     "line": 218,
      "func": "TestRule.test_q4_rebuilt_across_tags",
      "how": "保存済みファイル",
      "via": "common/sec_data/cf_lines.py::load_records",
@@ -1986,8 +1994,16 @@
     },
     {
      "file": "tests/test_cf_lines.py",
-     "line": 231,
+     "line": 230,
      "func": "TestRule.test_dimension_only_filing_not_used",
+     "how": "保存済みファイル",
+     "via": "common/sec_data/cf_lines.py::load_records",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_cf_lines.py",
+     "line": 240,
+     "func": "TestRule.test_capex_is_ppe_plus_software",
      "how": "保存済みファイル",
      "via": "common/sec_data/cf_lines.py::load_records",
      "type": "テスト"
@@ -2002,15 +2018,7 @@
     },
     {
      "file": "tests/test_cf_lines.py",
-     "line": 242,
-     "func": "TestRule.test_capex_is_ppe_plus_software",
-     "how": "保存済みファイル",
-     "via": "common/sec_data/cf_lines.py::load_records",
-     "type": "テスト"
-    },
-    {
-     "file": "tests/test_cf_lines.py",
-     "line": 263,
+     "line": 262,
      "func": "TestRule.test_fetch_skips_saved_and_records_404",
      "how": "保存済みファイル",
      "via": "common/sec_data/cf_lines.py::load_records",
@@ -2018,7 +2026,7 @@
     },
     {
      "file": "tests/test_cf_lines.py",
-     "line": 266,
+     "line": 265,
      "func": "TestRule.test_fetch_skips_saved_and_records_404",
      "how": "保存済みファイル",
      "via": "common/sec_data/cf_lines.py::load_records",
@@ -2026,7 +2034,7 @@
     },
     {
      "file": "tests/test_cf_lines.py",
-     "line": 294,
+     "line": 281,
      "func": "TestSavedRecords._annual",
      "how": "保存済みファイル",
      "via": "common/sec_data/cf_lines.py::load_records",
@@ -2034,7 +2042,7 @@
     },
     {
      "file": "tests/test_cf_lines.py",
-     "line": 299,
+     "line": 286,
      "func": "TestSavedRecords.test_lyft_custom_tag_matches_10k",
      "how": "保存済みファイル",
      "via": "common/sec_data/cf_lines.py::load_records",
@@ -2042,7 +2050,7 @@
     },
     {
      "file": "tests/test_cf_lines.py",
-     "line": 300,
+     "line": 287,
      "func": "TestSavedRecords.test_lyft_custom_tag_matches_10k",
      "how": "保存済みファイル",
      "via": "common/sec_data/cf_lines.py::load_records",
@@ -2050,7 +2058,7 @@
     },
     {
      "file": "tests/test_cf_lines.py",
-     "line": 301,
+     "line": 288,
      "func": "TestSavedRecords.test_lyft_custom_tag_matches_10k",
      "how": "保存済みファイル",
      "via": "common/sec_data/cf_lines.py::load_records",
@@ -2058,7 +2066,7 @@
     },
     {
      "file": "tests/test_cf_lines.py",
-     "line": 304,
+     "line": 291,
      "func": "TestSavedRecords.test_app_no_capex_line",
      "how": "保存済みファイル",
      "via": "common/sec_data/cf_lines.py::load_records",
@@ -2066,7 +2074,7 @@
     },
     {
      "file": "tests/test_cf_lines.py",
-     "line": 309,
+     "line": 296,
      "func": "TestSavedRecords.test_vz_and_loar",
      "how": "保存済みファイル",
      "via": "common/sec_data/cf_lines.py::load_records",
@@ -2140,6 +2148,14 @@
      "file": "tests/test_layer3_capital_allocation.py",
      "line": 82,
      "func": "_store",
+     "how": "保存済みファイル",
+     "via": "common/sec_data/cf_lines.py::load_records",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_layer3_stage7e.py",
+     "line": 39,
+     "func": "test_shell_years_of_the_real_spac_tickers_are_exactly_the_four_known_years",
      "how": "保存済みファイル",
      "via": "common/sec_data/cf_lines.py::load_records",
      "type": "テスト"
@@ -2230,7 +2246,7 @@
     "保有銘柄の監視（TANUKI TAIL）"
    ],
    "reader_count": 26,
-   "reader_count_test": 6,
+   "reader_count_test": 7,
    "reader_count_compute": 0,
    "group": "2件以上",
    "note": "申告ごとのCF計算書の投資CFの区分の行（2021年以降の10-K・10-Q。CapExの欠けの規則・独自タグの行で使う、cf_lines.py）",
@@ -2256,11 +2272,11 @@
    "top_keys": [
     {
      "key": "cik",
-     "reader_files": 8
+     "reader_files": 7
     },
     {
      "key": "entityName",
-     "reader_files": 4
+     "reader_files": 3
     },
     {
      "key": "facts",
@@ -2438,7 +2454,7 @@
     },
     {
      "file": "common/sec_data/fye_change_candidate_scan.py",
-     "line": 151,
+     "line": 149,
      "func": "main",
      "how": "保存済みファイル",
      "via": "common/sec_data/fetcher.py::load_company_facts",
@@ -2446,7 +2462,7 @@
     },
     {
      "file": "common/sec_data/fye_change_candidate_scan.py",
-     "line": 168,
+     "line": 166,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "common/sec_data/fetcher.py::load_company_facts",
@@ -2454,7 +2470,7 @@
     },
     {
      "file": "common/sec_data/layer3_builder.py",
-     "line": 218,
+     "line": 219,
      "func": "load_company_facts",
      "how": "保存済みファイル",
      "via": "grep",
@@ -2462,7 +2478,7 @@
     },
     {
      "file": "common/sec_data/layer3_builder.py",
-     "line": 222,
+     "line": 223,
      "func": "load_company_facts",
      "how": "保存済みファイル",
      "via": "AST",
@@ -2470,7 +2486,7 @@
     },
     {
      "file": "common/sec_data/layer3_builder.py",
-     "line": 1838,
+     "line": 1839,
      "func": "build_ticker_store",
      "how": "保存済みファイル",
      "via": "common/sec_data/layer3_builder.py::load_company_facts",
@@ -2514,22 +2530,6 @@
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "common/sec_data/layer3_files.py::build_ticker",
-     "type": "Python"
-    },
-    {
-     "file": "common/sec_data/parser.py",
-     "line": 412,
-     "func": "SECParser.parse_company_facts",
-     "how": "保存済みファイル",
-     "via": "grep",
-     "type": "Python"
-    },
-    {
-     "file": "common/sec_data/parser.py",
-     "line": 419,
-     "func": "SECParser.parse_company_facts",
-     "how": "保存済みファイル",
-     "via": "AST",
      "type": "Python"
     },
     {
@@ -2758,7 +2758,23 @@
     },
     {
      "file": "common/sec_data/revenue_tag_conflict_check.py",
-     "line": 91,
+     "line": 77,
+     "func": "_adopted_values",
+     "how": "保存済みファイル",
+     "via": "common/sec_data/layer3_builder.py::load_company_facts",
+     "type": "Python"
+    },
+    {
+     "file": "common/sec_data/revenue_tag_conflict_check.py",
+     "line": 82,
+     "func": "_adopted_values",
+     "how": "保存済みファイル",
+     "via": "common/sec_data/fetcher.py::load_company_facts",
+     "type": "Python"
+    },
+    {
+     "file": "common/sec_data/revenue_tag_conflict_check.py",
+     "line": 118,
      "func": "check_revenue_tag_conflict",
      "how": "保存済みファイル",
      "via": "common/sec_data/fetcher.py::load_company_facts",
@@ -2766,7 +2782,15 @@
     },
     {
      "file": "common/sec_data/revenue_tag_conflict_check.py",
-     "line": 176,
+     "line": 157,
+     "func": "check_revenue_tag_conflict",
+     "how": "保存済みファイル",
+     "via": "common/sec_data/fetcher.py::load_company_facts",
+     "type": "Python"
+    },
+    {
+     "file": "common/sec_data/revenue_tag_conflict_check.py",
+     "line": 195,
      "func": "main",
      "how": "保存済みファイル",
      "via": "common/sec_data/fetcher.py::load_company_facts",
@@ -2774,7 +2798,7 @@
     },
     {
      "file": "common/sec_data/revenue_tag_conflict_check.py",
-     "line": 188,
+     "line": 207,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "common/sec_data/fetcher.py::load_company_facts",
@@ -3373,22 +3397,6 @@
      "type": "テスト"
     },
     {
-     "file": "tests/test_bs_field_cross_year_misselect.py",
-     "line": 305,
-     "func": "TestRealDataCrmVrt.test_crm_2011_stockholders_equity_uses_own_fy2011_10k_value",
-     "how": "保存済みファイル",
-     "via": "common/sec_data/parser.py::SECParser.parse_company_facts",
-     "type": "テスト"
-    },
-    {
-     "file": "tests/test_bs_field_cross_year_misselect.py",
-     "line": 315,
-     "func": "TestRealDataCrmVrt.test_vrt_2017_stockholders_equity_matches_ta_tl_shared_accn",
-     "how": "保存済みファイル",
-     "via": "common/sec_data/parser.py::SECParser.parse_company_facts",
-     "type": "テスト"
-    },
-    {
      "file": "tests/test_check41_registration_ng.py",
      "line": 89,
      "func": "test_run_checks_passes_registration_mode",
@@ -3502,15 +3510,7 @@
     },
     {
      "file": "tests/test_conditional_tags_and_stale_latest.py",
-     "line": 109,
-     "func": "TestSegmentTotalCapexSynthetic.test_parser_q2_2026",
-     "how": "保存済みファイル",
-     "via": "common/sec_data/parser.py::SECParser.parse_company_facts",
-     "type": "テスト"
-    },
-    {
-     "file": "tests/test_conditional_tags_and_stale_latest.py",
-     "line": 121,
+     "line": 106,
      "func": "TestSegmentTotalCapexSynthetic.test_not_adopted_for_mismatching_tickers",
      "how": "保存済みファイル",
      "via": "common/sec_data/layer3_builder.py::load_company_facts",
@@ -3518,7 +3518,7 @@
     },
     {
      "file": "tests/test_conditional_tags_and_stale_latest.py",
-     "line": 171,
+     "line": 156,
      "func": "TestStaleLatestRealData.test_stopped_field_is_not_latest_anywhere",
      "how": "保存済みファイル",
      "via": "common/sec_data/layer3_builder.py::load_company_facts",
@@ -3805,6 +3805,62 @@
      "type": "テスト"
     },
     {
+     "file": "tests/test_layer3_stage7e.py",
+     "line": 39,
+     "func": "test_shell_years_of_the_real_spac_tickers_are_exactly_the_four_known_years",
+     "how": "保存済みファイル",
+     "via": "common/sec_data/layer3_builder.py::load_company_facts",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_layer3_stage7e.py",
+     "line": 60,
+     "func": "_check",
+     "how": "保存済みファイル",
+     "via": "common/sec_data/fetcher.py::load_company_facts",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_layer3_stage7e.py",
+     "line": 64,
+     "func": "test_tag_conflict_is_detected_when_two_revenue_tags_differ_by_two_times_or_more",
+     "how": "保存済みファイル",
+     "via": "common/sec_data/fetcher.py::load_company_facts",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_layer3_stage7e.py",
+     "line": 72,
+     "func": "test_tag_conflict_ignores_values_under_one_million_and_single_tags",
+     "how": "保存済みファイル",
+     "via": "common/sec_data/fetcher.py::load_company_facts",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_layer3_stage7e.py",
+     "line": 73,
+     "func": "test_tag_conflict_ignores_values_under_one_million_and_single_tags",
+     "how": "保存済みファイル",
+     "via": "common/sec_data/fetcher.py::load_company_facts",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_layer3_stage7e.py",
+     "line": 81,
+     "func": "test_tag_conflict_is_detected_for_the_real_sofi_and_ionq_cases",
+     "how": "保存済みファイル",
+     "via": "common/sec_data/fetcher.py::load_company_facts",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_layer3_stage7e.py",
+     "line": 82,
+     "func": "test_tag_conflict_is_detected_for_the_real_sofi_and_ionq_cases",
+     "how": "保存済みファイル",
+     "via": "common/sec_data/fetcher.py::load_company_facts",
+     "type": "テスト"
+    },
+    {
      "file": "tests/test_pipeline_logic.py",
      "line": 1978,
      "func": "TestFadeoutZeroFallback.test_pltr_type_clean_fadeout_gets_estimated_zero",
@@ -3858,38 +3914,6 @@
      "func": "TestFadeoutZeroFallback.test_latest_year_has_real_value_not_flagged",
      "how": "保存済みファイル",
      "via": "common/sec_data/reader.py::SECReader._finance_lease",
-     "type": "テスト"
-    },
-    {
-     "file": "tests/test_pipeline_logic.py",
-     "line": 2537,
-     "func": "TestFinancialSectorRevenueParsing.test_revenue_concept_override_uses_single_tag",
-     "how": "保存済みファイル",
-     "via": "grep",
-     "type": "テスト"
-    },
-    {
-     "file": "tests/test_pipeline_logic.py",
-     "line": 2543,
-     "func": "TestFinancialSectorRevenueParsing.test_revenue_concept_override_uses_single_tag",
-     "how": "保存済みファイル",
-     "via": "common/sec_data/parser.py::SECParser.parse_company_facts",
-     "type": "テスト"
-    },
-    {
-     "file": "tests/test_pl_field_cross_accn_alignment.py",
-     "line": 414,
-     "func": "TestRealDataCrmRevenueCogsGrossProfit.test_crm_2018_revenue_cost_of_revenue_gross_profit_reconcile_exactly",
-     "how": "保存済みファイル",
-     "via": "common/sec_data/parser.py::SECParser.parse_company_facts",
-     "type": "テスト"
-    },
-    {
-     "file": "tests/test_pl_field_cross_accn_alignment.py",
-     "line": 431,
-     "func": "TestRealDataCrmRevenueCogsGrossProfit.test_crm_2017_revenue_cost_of_revenue_gross_profit_reconcile_exactly",
-     "how": "保存済みファイル",
-     "via": "common/sec_data/parser.py::SECParser.parse_company_facts",
      "type": "テスト"
     },
     {
@@ -4879,8 +4903,8 @@
     "HypeCore（TANUKI のtiming・判定の入力）",
     "保有銘柄の監視（TANUKI TAIL）"
    ],
-   "reader_count": 37,
-   "reader_count_test": 30,
+   "reader_count": 36,
+   "reader_count_test": 29,
    "reader_count_compute": 0,
    "group": "2件以上",
    "note": "SECから取った、その銘柄の全XBRLの申告の生データ",
@@ -4913,7 +4937,7 @@
     },
     {
      "key": "cik",
-     "reader_files": 7
+     "reader_files": 6
     },
     {
      "key": "entity_name",
@@ -4937,7 +4961,7 @@
     },
     {
      "key": "ticker",
-     "reader_files": 19
+     "reader_files": 17
     }
    ],
    "readers": [
@@ -5003,22 +5027,6 @@
      "func": "load_former_names",
      "how": "保存済みファイル",
      "via": "AST",
-     "type": "Python"
-    },
-    {
-     "file": "common/sec_data/parser.py",
-     "line": 428,
-     "func": "SECParser.parse_company_facts",
-     "how": "保存済みファイル",
-     "via": "common/sec_data/fetcher.py::load_submissions",
-     "type": "Python"
-    },
-    {
-     "file": "common/sec_data/parser.py",
-     "line": 433,
-     "func": "SECParser.parse_company_facts",
-     "how": "保存済みファイル",
-     "via": "common/sec_data/fetcher.py::load_former_names",
      "type": "Python"
     },
     {
@@ -5382,22 +5390,6 @@
      "type": "Python"
     },
     {
-     "file": "tests/test_bs_field_cross_year_misselect.py",
-     "line": 305,
-     "func": "TestRealDataCrmVrt.test_crm_2011_stockholders_equity_uses_own_fy2011_10k_value",
-     "how": "保存済みファイル",
-     "via": "common/sec_data/fetcher.py::load_submissions",
-     "type": "テスト"
-    },
-    {
-     "file": "tests/test_bs_field_cross_year_misselect.py",
-     "line": 315,
-     "func": "TestRealDataCrmVrt.test_vrt_2017_stockholders_equity_matches_ta_tl_shared_accn",
-     "how": "保存済みファイル",
-     "via": "common/sec_data/fetcher.py::load_submissions",
-     "type": "テスト"
-    },
-    {
      "file": "tests/test_check41_registration_ng.py",
      "line": 40,
      "func": "run41._run",
@@ -5409,14 +5401,6 @@
      "file": "tests/test_check41_registration_ng.py",
      "line": 89,
      "func": "test_run_checks_passes_registration_mode",
-     "how": "保存済みファイル",
-     "via": "common/sec_data/fetcher.py::load_submissions",
-     "type": "テスト"
-    },
-    {
-     "file": "tests/test_conditional_tags_and_stale_latest.py",
-     "line": 109,
-     "func": "TestSegmentTotalCapexSynthetic.test_parser_q2_2026",
      "how": "保存済みファイル",
      "via": "common/sec_data/fetcher.py::load_submissions",
      "type": "テスト"
@@ -5639,15 +5623,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 2543,
-     "func": "TestFinancialSectorRevenueParsing.test_revenue_concept_override_uses_single_tag",
-     "how": "保存済みファイル",
-     "via": "common/sec_data/fetcher.py::load_submissions",
-     "type": "テスト"
-    },
-    {
-     "file": "tests/test_pipeline_logic.py",
-     "line": 3249,
+     "line": 3175,
      "func": "TestDuPontNormalCalculation.test_normal_case_computes_three_factors_correctly",
      "how": "保存済みファイル",
      "via": "common/dilution.py::first_report_end",
@@ -5655,7 +5631,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 3276,
+     "line": 3202,
      "func": "TestDuPontEquityExclusion.test_negative_equity_excludes_dupont_with_explicit_reason",
      "how": "保存済みファイル",
      "via": "common/dilution.py::first_report_end",
@@ -5663,7 +5639,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 3294,
+     "line": 3220,
      "func": "TestDuPontOtherExclusionReasons.test_total_assets_missing_gives_total_assets_unavailable",
      "how": "保存済みファイル",
      "via": "common/dilution.py::first_report_end",
@@ -5671,7 +5647,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 3303,
+     "line": 3229,
      "func": "TestDuPontOtherExclusionReasons.test_equity_missing_with_valid_assets_gives_equity_unavailable",
      "how": "保存済みファイル",
      "via": "common/dilution.py::first_report_end",
@@ -5679,7 +5655,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 3312,
+     "line": 3238,
      "func": "TestDuPontOtherExclusionReasons.test_ni_ttm_missing_gives_ni_ttm_unavailable",
      "how": "保存済みファイル",
      "via": "common/dilution.py::first_report_end",
@@ -5687,7 +5663,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 3325,
+     "line": 3251,
      "func": "TestDuPontRevenueThresholdExclusion.test_revenue_below_15m_is_excluded",
      "how": "保存済みファイル",
      "via": "common/dilution.py::first_report_end",
@@ -5695,7 +5671,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 3335,
+     "line": 3261,
      "func": "TestDuPontRevenueThresholdExclusion.test_revenue_at_15m_is_not_excluded",
      "how": "保存済みファイル",
      "via": "common/dilution.py::first_report_end",
@@ -5703,7 +5679,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 3361,
+     "line": 3287,
      "func": "TestDuPontReliabilityLowFlag.test_single_quarter_concentration_sets_reliability_low",
      "how": "保存済みファイル",
      "via": "common/dilution.py::first_report_end",
@@ -5711,7 +5687,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 3382,
+     "line": 3308,
      "func": "TestDuPontReliabilityLowFlag.test_evenly_distributed_quarters_no_reliability_flag",
      "how": "保存済みファイル",
      "via": "common/dilution.py::first_report_end",
@@ -5719,26 +5695,10 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 3399,
+     "line": 3325,
      "func": "TestDuPontExtremeRoeCalculation.test_high_margin_high_leverage_produces_roe_over_100_percent",
      "how": "保存済みファイル",
      "via": "common/dilution.py::first_report_end",
-     "type": "テスト"
-    },
-    {
-     "file": "tests/test_pl_field_cross_accn_alignment.py",
-     "line": 414,
-     "func": "TestRealDataCrmRevenueCogsGrossProfit.test_crm_2018_revenue_cost_of_revenue_gross_profit_reconcile_exactly",
-     "how": "保存済みファイル",
-     "via": "common/sec_data/fetcher.py::load_submissions",
-     "type": "テスト"
-    },
-    {
-     "file": "tests/test_pl_field_cross_accn_alignment.py",
-     "line": 431,
-     "func": "TestRealDataCrmRevenueCogsGrossProfit.test_crm_2017_revenue_cost_of_revenue_gross_profit_reconcile_exactly",
-     "how": "保存済みファイル",
-     "via": "common/sec_data/fetcher.py::load_submissions",
      "type": "テスト"
     },
     {
@@ -6078,8 +6038,8 @@
    "decision_effect": [
     "理論株価・判定（TANUKI VALUATION）"
    ],
-   "reader_count": 16,
-   "reader_count_test": 15,
+   "reader_count": 15,
+   "reader_count_test": 12,
    "reader_count_compute": 0,
    "group": "2件以上",
    "note": "SECから取った、その銘柄の提出書類の一覧（提出日・対象期末）",
@@ -6200,8 +6160,8 @@
    "launched_by": [
     ".github/workflows/SEC_Data_Update.yml"
    ],
-   "files_tracked": 5547,
-   "top_keys_sampled_files": 5547,
+   "files_tracked": 3347,
+   "top_keys_sampled_files": 3347,
    "top_keys": [
     {
      "key": "0000046619-25-000082",
@@ -6613,31 +6573,31 @@
     },
     {
      "key": "bs",
-     "reader_files": 18
+     "reader_files": 16
     },
     {
      "key": "bs_provenance",
-     "reader_files": 10
+     "reader_files": 9
     },
     {
      "key": "cf",
-     "reader_files": 17
+     "reader_files": 15
     },
     {
      "key": "cf_provenance",
-     "reader_files": 7
-    },
-    {
-     "key": "cik",
-     "reader_files": 8
-    },
-    {
-     "key": "data_quality",
      "reader_files": 5
     },
     {
-     "key": "entityName",
+     "key": "cik",
+     "reader_files": 7
+    },
+    {
+     "key": "data_quality",
      "reader_files": 4
+    },
+    {
+     "key": "entityName",
+     "reader_files": 3
     },
     {
      "key": "facts",
@@ -6657,11 +6617,11 @@
     },
     {
      "key": "note",
-     "reader_files": 18
+     "reader_files": 17
     },
     {
      "key": "other",
-     "reader_files": 9
+     "reader_files": 8
     },
     {
      "key": "other_provenance",
@@ -6669,15 +6629,15 @@
     },
     {
      "key": "period",
-     "reader_files": 21
+     "reader_files": 20
     },
     {
      "key": "pl",
-     "reader_files": 22
+     "reader_files": 20
     },
     {
      "key": "pl_provenance",
-     "reader_files": 5
+     "reader_files": 4
     },
     {
      "key": "replace_marks",
@@ -6693,7 +6653,7 @@
     },
     {
      "key": "shares",
-     "reader_files": 15
+     "reader_files": 14
     },
     {
      "key": "shares_provenance",
@@ -6701,7 +6661,7 @@
     },
     {
      "key": "ticker",
-     "reader_files": 50
+     "reader_files": 49
     }
    ],
    "readers": [
@@ -7123,7 +7083,7 @@
     },
     {
      "file": "common/sec_data/fye_change_candidate_scan.py",
-     "line": 151,
+     "line": 149,
      "func": "main",
      "how": "保存済みファイル",
      "via": "common/sec_data/fetcher.py::load_company_facts",
@@ -7131,7 +7091,7 @@
     },
     {
      "file": "common/sec_data/fye_change_candidate_scan.py",
-     "line": 168,
+     "line": 166,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "common/sec_data/fetcher.py::load_company_facts",
@@ -7139,7 +7099,7 @@
     },
     {
      "file": "common/sec_data/layer3_builder.py",
-     "line": 218,
+     "line": 219,
      "func": "load_company_facts",
      "how": "保存済みファイル",
      "via": "grep",
@@ -7147,7 +7107,7 @@
     },
     {
      "file": "common/sec_data/layer3_builder.py",
-     "line": 222,
+     "line": 223,
      "func": "load_company_facts",
      "how": "保存済みファイル",
      "via": "AST",
@@ -7155,7 +7115,7 @@
     },
     {
      "file": "common/sec_data/layer3_builder.py",
-     "line": 1838,
+     "line": 1839,
      "func": "build_ticker_store",
      "how": "保存済みファイル",
      "via": "common/sec_data/layer3_builder.py::load_company_facts",
@@ -7181,22 +7141,6 @@
      "file": "common/sec_data/layer3_files.py",
      "line": 363,
      "func": "build_ticker",
-     "how": "保存済みファイル",
-     "via": "AST",
-     "type": "Python"
-    },
-    {
-     "file": "common/sec_data/parser.py",
-     "line": 412,
-     "func": "SECParser.parse_company_facts",
-     "how": "保存済みファイル",
-     "via": "grep",
-     "type": "Python"
-    },
-    {
-     "file": "common/sec_data/parser.py",
-     "line": 419,
-     "func": "SECParser.parse_company_facts",
      "how": "保存済みファイル",
      "via": "AST",
      "type": "Python"
@@ -7811,7 +7755,23 @@
     },
     {
      "file": "common/sec_data/revenue_tag_conflict_check.py",
-     "line": 91,
+     "line": 77,
+     "func": "_adopted_values",
+     "how": "保存済みファイル",
+     "via": "common/sec_data/layer3_builder.py::load_company_facts",
+     "type": "Python"
+    },
+    {
+     "file": "common/sec_data/revenue_tag_conflict_check.py",
+     "line": 82,
+     "func": "_adopted_values",
+     "how": "保存済みファイル",
+     "via": "common/sec_data/fetcher.py::load_company_facts",
+     "type": "Python"
+    },
+    {
+     "file": "common/sec_data/revenue_tag_conflict_check.py",
+     "line": 118,
      "func": "check_revenue_tag_conflict",
      "how": "保存済みファイル",
      "via": "common/sec_data/fetcher.py::load_company_facts",
@@ -7819,7 +7779,15 @@
     },
     {
      "file": "common/sec_data/revenue_tag_conflict_check.py",
-     "line": 176,
+     "line": 157,
+     "func": "check_revenue_tag_conflict",
+     "how": "保存済みファイル",
+     "via": "common/sec_data/fetcher.py::load_company_facts",
+     "type": "Python"
+    },
+    {
+     "file": "common/sec_data/revenue_tag_conflict_check.py",
+     "line": 195,
      "func": "main",
      "how": "保存済みファイル",
      "via": "common/sec_data/fetcher.py::load_company_facts",
@@ -7827,7 +7795,7 @@
     },
     {
      "file": "common/sec_data/revenue_tag_conflict_check.py",
-     "line": 188,
+     "line": 207,
      "func": "<module>",
      "how": "保存済みファイル",
      "via": "common/sec_data/fetcher.py::load_company_facts",
@@ -8786,22 +8754,6 @@
      "type": "テスト"
     },
     {
-     "file": "tests/test_bs_field_cross_year_misselect.py",
-     "line": 305,
-     "func": "TestRealDataCrmVrt.test_crm_2011_stockholders_equity_uses_own_fy2011_10k_value",
-     "how": "保存済みファイル",
-     "via": "common/sec_data/parser.py::SECParser.parse_company_facts",
-     "type": "テスト"
-    },
-    {
-     "file": "tests/test_bs_field_cross_year_misselect.py",
-     "line": 315,
-     "func": "TestRealDataCrmVrt.test_vrt_2017_stockholders_equity_matches_ta_tl_shared_accn",
-     "how": "保存済みファイル",
-     "via": "common/sec_data/parser.py::SECParser.parse_company_facts",
-     "type": "テスト"
-    },
-    {
      "file": "tests/test_check41_registration_ng.py",
      "line": 40,
      "func": "run41._run",
@@ -8923,15 +8875,7 @@
     },
     {
      "file": "tests/test_conditional_tags_and_stale_latest.py",
-     "line": 109,
-     "func": "TestSegmentTotalCapexSynthetic.test_parser_q2_2026",
-     "how": "保存済みファイル",
-     "via": "common/sec_data/parser.py::SECParser.parse_company_facts",
-     "type": "テスト"
-    },
-    {
-     "file": "tests/test_conditional_tags_and_stale_latest.py",
-     "line": 121,
+     "line": 106,
      "func": "TestSegmentTotalCapexSynthetic.test_not_adopted_for_mismatching_tickers",
      "how": "保存済みファイル",
      "via": "common/sec_data/layer3_builder.py::load_company_facts",
@@ -8939,7 +8883,7 @@
     },
     {
      "file": "tests/test_conditional_tags_and_stale_latest.py",
-     "line": 171,
+     "line": 156,
      "func": "TestStaleLatestRealData.test_stopped_field_is_not_latest_anywhere",
      "how": "保存済みファイル",
      "via": "common/sec_data/layer3_builder.py::load_company_facts",
@@ -9347,7 +9291,7 @@
     },
     {
      "file": "tests/test_fcf_definition_single_source.py",
-     "line": 157,
+     "line": 140,
      "func": "TestStage5dQuarterlyCapexNotWritten.test_saved_quarterly_files_have_no_capex_or_fcf",
      "how": "保存済みファイル",
      "via": "grep",
@@ -9479,6 +9423,62 @@
      "func": "test_check31_ignores_old_files_that_are_not_rebuilt",
      "how": "保存済みファイル",
      "via": "common/sec_data/report_consistency_check.py::_check_files_reproducible",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_layer3_stage7e.py",
+     "line": 39,
+     "func": "test_shell_years_of_the_real_spac_tickers_are_exactly_the_four_known_years",
+     "how": "保存済みファイル",
+     "via": "common/sec_data/layer3_builder.py::load_company_facts",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_layer3_stage7e.py",
+     "line": 60,
+     "func": "_check",
+     "how": "保存済みファイル",
+     "via": "common/sec_data/fetcher.py::load_company_facts",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_layer3_stage7e.py",
+     "line": 64,
+     "func": "test_tag_conflict_is_detected_when_two_revenue_tags_differ_by_two_times_or_more",
+     "how": "保存済みファイル",
+     "via": "common/sec_data/fetcher.py::load_company_facts",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_layer3_stage7e.py",
+     "line": 72,
+     "func": "test_tag_conflict_ignores_values_under_one_million_and_single_tags",
+     "how": "保存済みファイル",
+     "via": "common/sec_data/fetcher.py::load_company_facts",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_layer3_stage7e.py",
+     "line": 73,
+     "func": "test_tag_conflict_ignores_values_under_one_million_and_single_tags",
+     "how": "保存済みファイル",
+     "via": "common/sec_data/fetcher.py::load_company_facts",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_layer3_stage7e.py",
+     "line": 81,
+     "func": "test_tag_conflict_is_detected_for_the_real_sofi_and_ionq_cases",
+     "how": "保存済みファイル",
+     "via": "common/sec_data/fetcher.py::load_company_facts",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_layer3_stage7e.py",
+     "line": 82,
+     "func": "test_tag_conflict_is_detected_for_the_real_sofi_and_ionq_cases",
+     "how": "保存済みファイル",
+     "via": "common/sec_data/fetcher.py::load_company_facts",
      "type": "テスト"
     },
     {
@@ -9715,23 +9715,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 2537,
-     "func": "TestFinancialSectorRevenueParsing.test_revenue_concept_override_uses_single_tag",
-     "how": "保存済みファイル",
-     "via": "grep",
-     "type": "テスト"
-    },
-    {
-     "file": "tests/test_pipeline_logic.py",
-     "line": 2543,
-     "func": "TestFinancialSectorRevenueParsing.test_revenue_concept_override_uses_single_tag",
-     "how": "保存済みファイル",
-     "via": "common/sec_data/parser.py::SECParser.parse_company_facts",
-     "type": "テスト"
-    },
-    {
-     "file": "tests/test_pipeline_logic.py",
-     "line": 2659,
+     "line": 2585,
      "func": "TestIonqRevenueSPACBug.test_ionq_annual_2022_revenue_corrected",
      "how": "保存済みファイル",
      "via": "grep",
@@ -9739,7 +9723,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 2664,
+     "line": 2590,
      "func": "TestIonqRevenueSPACBug.test_ionq_annual_2022_revenue_corrected",
      "how": "保存済みファイル",
      "via": "AST",
@@ -9747,7 +9731,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 2686,
+     "line": 2612,
      "func": "TestIonqRevenueSPACBug.test_ionq_fcf_margin_2022_not_anomalous",
      "how": "保存済みファイル",
      "via": "grep",
@@ -9755,7 +9739,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 2689,
+     "line": 2615,
      "func": "TestIonqRevenueSPACBug.test_ionq_fcf_margin_2022_not_anomalous",
      "how": "保存済みファイル",
      "via": "AST",
@@ -9763,7 +9747,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 2883,
+     "line": 2809,
      "func": "TestNvdaCrossFilingSTI.test_nvda_annual_2026_sti_is_cross_filing_sum",
      "how": "保存済みファイル",
      "via": "grep",
@@ -9771,7 +9755,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 2887,
+     "line": 2813,
      "func": "TestNvdaCrossFilingSTI.test_nvda_annual_2026_sti_is_cross_filing_sum",
      "how": "保存済みファイル",
      "via": "AST",
@@ -9779,7 +9763,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 2910,
+     "line": 2836,
      "func": "TestNvdaCrossFilingSTI.test_nvda_quarterly_2027q1_sti_is_exact_sum",
      "how": "保存済みファイル",
      "via": "grep",
@@ -9787,7 +9771,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 2914,
+     "line": 2840,
      "func": "TestNvdaCrossFilingSTI.test_nvda_quarterly_2027q1_sti_is_exact_sum",
      "how": "保存済みファイル",
      "via": "AST",
@@ -9795,7 +9779,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 2931,
+     "line": 2857,
      "func": "TestNvdaCrossFilingSTI.test_nvda_quarterly_2027q2_sti_is_bs_current_sum",
      "how": "保存済みファイル",
      "via": "grep",
@@ -9803,7 +9787,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 2935,
+     "line": 2861,
      "func": "TestNvdaCrossFilingSTI.test_nvda_quarterly_2027q2_sti_is_bs_current_sum",
      "how": "保存済みファイル",
      "via": "AST",
@@ -9811,7 +9795,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 3249,
+     "line": 3175,
      "func": "TestDuPontNormalCalculation.test_normal_case_computes_three_factors_correctly",
      "how": "保存済みファイル",
      "via": "src/value/tanuki_valuation/pipeline.py::TanukiValuationPipeline._load_extra_data",
@@ -9819,7 +9803,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 3276,
+     "line": 3202,
      "func": "TestDuPontEquityExclusion.test_negative_equity_excludes_dupont_with_explicit_reason",
      "how": "保存済みファイル",
      "via": "src/value/tanuki_valuation/pipeline.py::TanukiValuationPipeline._load_extra_data",
@@ -9827,7 +9811,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 3294,
+     "line": 3220,
      "func": "TestDuPontOtherExclusionReasons.test_total_assets_missing_gives_total_assets_unavailable",
      "how": "保存済みファイル",
      "via": "src/value/tanuki_valuation/pipeline.py::TanukiValuationPipeline._load_extra_data",
@@ -9835,7 +9819,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 3303,
+     "line": 3229,
      "func": "TestDuPontOtherExclusionReasons.test_equity_missing_with_valid_assets_gives_equity_unavailable",
      "how": "保存済みファイル",
      "via": "src/value/tanuki_valuation/pipeline.py::TanukiValuationPipeline._load_extra_data",
@@ -9843,7 +9827,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 3312,
+     "line": 3238,
      "func": "TestDuPontOtherExclusionReasons.test_ni_ttm_missing_gives_ni_ttm_unavailable",
      "how": "保存済みファイル",
      "via": "src/value/tanuki_valuation/pipeline.py::TanukiValuationPipeline._load_extra_data",
@@ -9851,7 +9835,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 3325,
+     "line": 3251,
      "func": "TestDuPontRevenueThresholdExclusion.test_revenue_below_15m_is_excluded",
      "how": "保存済みファイル",
      "via": "src/value/tanuki_valuation/pipeline.py::TanukiValuationPipeline._load_extra_data",
@@ -9859,7 +9843,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 3335,
+     "line": 3261,
      "func": "TestDuPontRevenueThresholdExclusion.test_revenue_at_15m_is_not_excluded",
      "how": "保存済みファイル",
      "via": "src/value/tanuki_valuation/pipeline.py::TanukiValuationPipeline._load_extra_data",
@@ -9867,7 +9851,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 3361,
+     "line": 3287,
      "func": "TestDuPontReliabilityLowFlag.test_single_quarter_concentration_sets_reliability_low",
      "how": "保存済みファイル",
      "via": "src/value/tanuki_valuation/pipeline.py::TanukiValuationPipeline._load_extra_data",
@@ -9875,7 +9859,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 3382,
+     "line": 3308,
      "func": "TestDuPontReliabilityLowFlag.test_evenly_distributed_quarters_no_reliability_flag",
      "how": "保存済みファイル",
      "via": "src/value/tanuki_valuation/pipeline.py::TanukiValuationPipeline._load_extra_data",
@@ -9883,26 +9867,10 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 3399,
+     "line": 3325,
      "func": "TestDuPontExtremeRoeCalculation.test_high_margin_high_leverage_produces_roe_over_100_percent",
      "how": "保存済みファイル",
      "via": "src/value/tanuki_valuation/pipeline.py::TanukiValuationPipeline._load_extra_data",
-     "type": "テスト"
-    },
-    {
-     "file": "tests/test_pl_field_cross_accn_alignment.py",
-     "line": 414,
-     "func": "TestRealDataCrmRevenueCogsGrossProfit.test_crm_2018_revenue_cost_of_revenue_gross_profit_reconcile_exactly",
-     "how": "保存済みファイル",
-     "via": "common/sec_data/parser.py::SECParser.parse_company_facts",
-     "type": "テスト"
-    },
-    {
-     "file": "tests/test_pl_field_cross_accn_alignment.py",
-     "line": 431,
-     "func": "TestRealDataCrmRevenueCogsGrossProfit.test_crm_2017_revenue_cost_of_revenue_gross_profit_reconcile_exactly",
-     "how": "保存済みファイル",
-     "via": "common/sec_data/parser.py::SECParser.parse_company_facts",
      "type": "テスト"
     },
     {
@@ -11379,8 +11347,8 @@
     "HypeCore（TANUKI のtiming・判定の入力）",
     "保有銘柄の監視（TANUKI TAIL）"
    ],
-   "reader_count": 44,
-   "reader_count_test": 47,
+   "reader_count": 43,
+   "reader_count_test": 46,
    "reader_count_compute": 0,
    "group": "2件以上",
    "note": "",
@@ -11508,30 +11476,6 @@
      "type": "Python"
     },
     {
-     "file": "common/sec_data/parser.py",
-     "line": 435,
-     "func": "SECParser.parse_company_facts",
-     "how": "保存済みファイル",
-     "via": "common/sec_data/dimension_aggregate_fetcher.py::load_dimension_aggregate_registry",
-     "type": "Python"
-    },
-    {
-     "file": "common/sec_data/parser.py",
-     "line": 703,
-     "func": "SECParser._parse_raw_data",
-     "how": "保存済みファイル",
-     "via": "common/sec_data/dimension_aggregate_fetcher.py::load_dimension_aggregate_registry",
-     "type": "Python"
-    },
-    {
-     "file": "common/sec_data/parser.py",
-     "line": 3275,
-     "func": "SECParser._apply_dimension_aggregate_field_overrides",
-     "how": "保存済みファイル",
-     "via": "common/sec_data/dimension_aggregate_fetcher.py::load_dimension_aggregate_registry",
-     "type": "Python"
-    },
-    {
      "file": "tests/test_layer3_files.py",
      "line": 147,
      "func": "test_identity_base_match_is_not_recorded",
@@ -11564,14 +11508,6 @@
      "how": "その場で計算",
      "via": "common/sec_data/dimension_aggregate_fetcher.py::load_dimension_aggregate_registry",
      "type": "Python"
-    },
-    {
-     "file": "common/sec_data/parser.py",
-     "line": 3275,
-     "func": "SECParser._apply_dimension_aggregate_field_overrides",
-     "how": "その場で計算",
-     "via": "common/sec_data/dimension_aggregate_fetcher.py::load_dimension_aggregate_registry",
-     "type": "Python"
     }
    ],
    "producers": [
@@ -11580,9 +11516,9 @@
    "screens": [],
    "definitions": [],
    "decision_effect": [],
-   "reader_count": 3,
+   "reader_count": 2,
    "reader_count_test": 1,
-   "reader_count_compute": 2,
+   "reader_count_compute": 1,
    "group": "2件以上",
    "note": "セグメント等の内訳タグを合計して使う銘柄・項目の登録簿",
    "decision": "残す（2026-10-20）"
@@ -12360,7 +12296,7 @@
     },
     {
      "file": "tests/test_fcf_definition_single_source.py",
-     "line": 166,
+     "line": 149,
      "func": "TestStage5dQuarterlyCapexNotWritten.test_saved_normalized_has_no_capex",
      "how": "保存済みファイル",
      "via": "grep",
@@ -12624,7 +12560,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 3217,
+     "line": 3143,
      "func": "_write_dupont_normalized_ni",
      "how": "保存済みファイル",
      "via": "grep",
@@ -12632,7 +12568,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 3249,
+     "line": 3175,
      "func": "TestDuPontNormalCalculation.test_normal_case_computes_three_factors_correctly",
      "how": "保存済みファイル",
      "via": "common/earnings_pending.py::layer3_latest_period_end",
@@ -12640,7 +12576,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 3276,
+     "line": 3202,
      "func": "TestDuPontEquityExclusion.test_negative_equity_excludes_dupont_with_explicit_reason",
      "how": "保存済みファイル",
      "via": "common/earnings_pending.py::layer3_latest_period_end",
@@ -12648,7 +12584,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 3294,
+     "line": 3220,
      "func": "TestDuPontOtherExclusionReasons.test_total_assets_missing_gives_total_assets_unavailable",
      "how": "保存済みファイル",
      "via": "common/earnings_pending.py::layer3_latest_period_end",
@@ -12656,7 +12592,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 3303,
+     "line": 3229,
      "func": "TestDuPontOtherExclusionReasons.test_equity_missing_with_valid_assets_gives_equity_unavailable",
      "how": "保存済みファイル",
      "via": "common/earnings_pending.py::layer3_latest_period_end",
@@ -12664,7 +12600,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 3312,
+     "line": 3238,
      "func": "TestDuPontOtherExclusionReasons.test_ni_ttm_missing_gives_ni_ttm_unavailable",
      "how": "保存済みファイル",
      "via": "common/earnings_pending.py::layer3_latest_period_end",
@@ -12672,7 +12608,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 3325,
+     "line": 3251,
      "func": "TestDuPontRevenueThresholdExclusion.test_revenue_below_15m_is_excluded",
      "how": "保存済みファイル",
      "via": "common/earnings_pending.py::layer3_latest_period_end",
@@ -12680,7 +12616,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 3335,
+     "line": 3261,
      "func": "TestDuPontRevenueThresholdExclusion.test_revenue_at_15m_is_not_excluded",
      "how": "保存済みファイル",
      "via": "common/earnings_pending.py::layer3_latest_period_end",
@@ -12688,7 +12624,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 3361,
+     "line": 3287,
      "func": "TestDuPontReliabilityLowFlag.test_single_quarter_concentration_sets_reliability_low",
      "how": "保存済みファイル",
      "via": "common/earnings_pending.py::layer3_latest_period_end",
@@ -12696,7 +12632,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 3382,
+     "line": 3308,
      "func": "TestDuPontReliabilityLowFlag.test_evenly_distributed_quarters_no_reliability_flag",
      "how": "保存済みファイル",
      "via": "common/earnings_pending.py::layer3_latest_period_end",
@@ -12704,7 +12640,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 3399,
+     "line": 3325,
      "func": "TestDuPontExtremeRoeCalculation.test_high_margin_high_leverage_produces_roe_over_100_percent",
      "how": "保存済みファイル",
      "via": "common/earnings_pending.py::layer3_latest_period_end",
@@ -12954,7 +12890,7 @@
     },
     {
      "file": "tests/test_fcf_definition_single_source.py",
-     "line": 175,
+     "line": 158,
      "func": "TestStage5dQuarterlyCapexNotWritten.test_normalize_drops_capex",
      "how": "その場で計算",
      "via": "common/sec_data/normalizer.py::normalize",
@@ -12994,7 +12930,7 @@
     },
     {
      "file": "tests/test_tag_fallback_selection.py",
-     "line": 153,
+     "line": 152,
      "func": "test_build_raw_table_ltdebt_flyw_scenario_uses_fresher_tag",
      "how": "その場で計算",
      "via": "common/sec_data/quarterly.py::build_raw_table",
@@ -13002,7 +12938,7 @@
     },
     {
      "file": "tests/test_tag_fallback_selection.py",
-     "line": 185,
+     "line": 184,
      "func": "test_select_best_candidate_stale_check_does_not_break_lly_capex_count_route",
      "how": "その場で計算",
      "via": "common/sec_data/quarterly.py::build_raw_table",
@@ -13010,7 +12946,7 @@
     },
     {
      "file": "tests/test_tag_fallback_selection.py",
-     "line": 216,
+     "line": 215,
      "func": "test_build_raw_table_lly_capex_uses_new_tag",
      "how": "その場で計算",
      "via": "common/sec_data/quarterly.py::build_raw_table",
@@ -13931,7 +13867,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 3183,
+     "line": 3109,
      "func": "_write_dupont_ttm",
      "how": "保存済みファイル",
      "via": "grep",
@@ -13939,7 +13875,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 3246,
+     "line": 3172,
      "func": "TestDuPontNormalCalculation.test_normal_case_computes_three_factors_correctly",
      "how": "保存済みファイル",
      "via": "tests/test_pipeline_logic.py::_write_dupont_ttm",
@@ -13947,7 +13883,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 3249,
+     "line": 3175,
      "func": "TestDuPontNormalCalculation.test_normal_case_computes_three_factors_correctly",
      "how": "保存済みファイル",
      "via": "src/value/tanuki_valuation/pipeline.py::TanukiValuationPipeline._load_extra_data",
@@ -13955,7 +13891,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 3273,
+     "line": 3199,
      "func": "TestDuPontEquityExclusion.test_negative_equity_excludes_dupont_with_explicit_reason",
      "how": "保存済みファイル",
      "via": "tests/test_pipeline_logic.py::_write_dupont_ttm",
@@ -13963,7 +13899,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 3276,
+     "line": 3202,
      "func": "TestDuPontEquityExclusion.test_negative_equity_excludes_dupont_with_explicit_reason",
      "how": "保存済みファイル",
      "via": "src/value/tanuki_valuation/pipeline.py::TanukiValuationPipeline._load_extra_data",
@@ -13971,7 +13907,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 3291,
+     "line": 3217,
      "func": "TestDuPontOtherExclusionReasons.test_total_assets_missing_gives_total_assets_unavailable",
      "how": "保存済みファイル",
      "via": "tests/test_pipeline_logic.py::_write_dupont_ttm",
@@ -13979,7 +13915,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 3294,
+     "line": 3220,
      "func": "TestDuPontOtherExclusionReasons.test_total_assets_missing_gives_total_assets_unavailable",
      "how": "保存済みファイル",
      "via": "src/value/tanuki_valuation/pipeline.py::TanukiValuationPipeline._load_extra_data",
@@ -13987,7 +13923,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 3300,
+     "line": 3226,
      "func": "TestDuPontOtherExclusionReasons.test_equity_missing_with_valid_assets_gives_equity_unavailable",
      "how": "保存済みファイル",
      "via": "tests/test_pipeline_logic.py::_write_dupont_ttm",
@@ -13995,7 +13931,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 3303,
+     "line": 3229,
      "func": "TestDuPontOtherExclusionReasons.test_equity_missing_with_valid_assets_gives_equity_unavailable",
      "how": "保存済みファイル",
      "via": "src/value/tanuki_valuation/pipeline.py::TanukiValuationPipeline._load_extra_data",
@@ -14003,7 +13939,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 3309,
+     "line": 3235,
      "func": "TestDuPontOtherExclusionReasons.test_ni_ttm_missing_gives_ni_ttm_unavailable",
      "how": "保存済みファイル",
      "via": "tests/test_pipeline_logic.py::_write_dupont_ttm",
@@ -14011,8 +13947,72 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 3312,
+     "line": 3238,
      "func": "TestDuPontOtherExclusionReasons.test_ni_ttm_missing_gives_ni_ttm_unavailable",
+     "how": "保存済みファイル",
+     "via": "src/value/tanuki_valuation/pipeline.py::TanukiValuationPipeline._load_extra_data",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_pipeline_logic.py",
+     "line": 3248,
+     "func": "TestDuPontRevenueThresholdExclusion.test_revenue_below_15m_is_excluded",
+     "how": "保存済みファイル",
+     "via": "tests/test_pipeline_logic.py::_write_dupont_ttm",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_pipeline_logic.py",
+     "line": 3251,
+     "func": "TestDuPontRevenueThresholdExclusion.test_revenue_below_15m_is_excluded",
+     "how": "保存済みファイル",
+     "via": "src/value/tanuki_valuation/pipeline.py::TanukiValuationPipeline._load_extra_data",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_pipeline_logic.py",
+     "line": 3258,
+     "func": "TestDuPontRevenueThresholdExclusion.test_revenue_at_15m_is_not_excluded",
+     "how": "保存済みファイル",
+     "via": "tests/test_pipeline_logic.py::_write_dupont_ttm",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_pipeline_logic.py",
+     "line": 3261,
+     "func": "TestDuPontRevenueThresholdExclusion.test_revenue_at_15m_is_not_excluded",
+     "how": "保存済みファイル",
+     "via": "src/value/tanuki_valuation/pipeline.py::TanukiValuationPipeline._load_extra_data",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_pipeline_logic.py",
+     "line": 3274,
+     "func": "TestDuPontReliabilityLowFlag.test_single_quarter_concentration_sets_reliability_low",
+     "how": "保存済みファイル",
+     "via": "tests/test_pipeline_logic.py::_write_dupont_ttm",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_pipeline_logic.py",
+     "line": 3287,
+     "func": "TestDuPontReliabilityLowFlag.test_single_quarter_concentration_sets_reliability_low",
+     "how": "保存済みファイル",
+     "via": "src/value/tanuki_valuation/pipeline.py::TanukiValuationPipeline._load_extra_data",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_pipeline_logic.py",
+     "line": 3298,
+     "func": "TestDuPontReliabilityLowFlag.test_evenly_distributed_quarters_no_reliability_flag",
+     "how": "保存済みファイル",
+     "via": "tests/test_pipeline_logic.py::_write_dupont_ttm",
+     "type": "テスト"
+    },
+    {
+     "file": "tests/test_pipeline_logic.py",
+     "line": 3308,
+     "func": "TestDuPontReliabilityLowFlag.test_evenly_distributed_quarters_no_reliability_flag",
      "how": "保存済みファイル",
      "via": "src/value/tanuki_valuation/pipeline.py::TanukiValuationPipeline._load_extra_data",
      "type": "テスト"
@@ -14020,70 +14020,6 @@
     {
      "file": "tests/test_pipeline_logic.py",
      "line": 3322,
-     "func": "TestDuPontRevenueThresholdExclusion.test_revenue_below_15m_is_excluded",
-     "how": "保存済みファイル",
-     "via": "tests/test_pipeline_logic.py::_write_dupont_ttm",
-     "type": "テスト"
-    },
-    {
-     "file": "tests/test_pipeline_logic.py",
-     "line": 3325,
-     "func": "TestDuPontRevenueThresholdExclusion.test_revenue_below_15m_is_excluded",
-     "how": "保存済みファイル",
-     "via": "src/value/tanuki_valuation/pipeline.py::TanukiValuationPipeline._load_extra_data",
-     "type": "テスト"
-    },
-    {
-     "file": "tests/test_pipeline_logic.py",
-     "line": 3332,
-     "func": "TestDuPontRevenueThresholdExclusion.test_revenue_at_15m_is_not_excluded",
-     "how": "保存済みファイル",
-     "via": "tests/test_pipeline_logic.py::_write_dupont_ttm",
-     "type": "テスト"
-    },
-    {
-     "file": "tests/test_pipeline_logic.py",
-     "line": 3335,
-     "func": "TestDuPontRevenueThresholdExclusion.test_revenue_at_15m_is_not_excluded",
-     "how": "保存済みファイル",
-     "via": "src/value/tanuki_valuation/pipeline.py::TanukiValuationPipeline._load_extra_data",
-     "type": "テスト"
-    },
-    {
-     "file": "tests/test_pipeline_logic.py",
-     "line": 3348,
-     "func": "TestDuPontReliabilityLowFlag.test_single_quarter_concentration_sets_reliability_low",
-     "how": "保存済みファイル",
-     "via": "tests/test_pipeline_logic.py::_write_dupont_ttm",
-     "type": "テスト"
-    },
-    {
-     "file": "tests/test_pipeline_logic.py",
-     "line": 3361,
-     "func": "TestDuPontReliabilityLowFlag.test_single_quarter_concentration_sets_reliability_low",
-     "how": "保存済みファイル",
-     "via": "src/value/tanuki_valuation/pipeline.py::TanukiValuationPipeline._load_extra_data",
-     "type": "テスト"
-    },
-    {
-     "file": "tests/test_pipeline_logic.py",
-     "line": 3372,
-     "func": "TestDuPontReliabilityLowFlag.test_evenly_distributed_quarters_no_reliability_flag",
-     "how": "保存済みファイル",
-     "via": "tests/test_pipeline_logic.py::_write_dupont_ttm",
-     "type": "テスト"
-    },
-    {
-     "file": "tests/test_pipeline_logic.py",
-     "line": 3382,
-     "func": "TestDuPontReliabilityLowFlag.test_evenly_distributed_quarters_no_reliability_flag",
-     "how": "保存済みファイル",
-     "via": "src/value/tanuki_valuation/pipeline.py::TanukiValuationPipeline._load_extra_data",
-     "type": "テスト"
-    },
-    {
-     "file": "tests/test_pipeline_logic.py",
-     "line": 3396,
      "func": "TestDuPontExtremeRoeCalculation.test_high_margin_high_leverage_produces_roe_over_100_percent",
      "how": "保存済みファイル",
      "via": "tests/test_pipeline_logic.py::_write_dupont_ttm",
@@ -14091,7 +14027,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 3399,
+     "line": 3325,
      "func": "TestDuPontExtremeRoeCalculation.test_high_margin_high_leverage_produces_roe_over_100_percent",
      "how": "保存済みファイル",
      "via": "src/value/tanuki_valuation/pipeline.py::TanukiValuationPipeline._load_extra_data",
@@ -14708,7 +14644,7 @@
     },
     {
      "file": "common/sec_data/revenue_tag_conflict_check.py",
-     "line": 165,
+     "line": 184,
      "func": "main",
      "how": "保存済みファイル",
      "via": "common/sec_data/tickers.py::_load",
@@ -15548,7 +15484,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 3852,
+     "line": 3778,
      "func": "TestFilterTanukiTickers.test_tanuki_false_ticker_excluded",
      "how": "保存済みファイル",
      "via": "common/sec_data/tickers.py::_load",
@@ -15556,7 +15492,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 3857,
+     "line": 3783,
      "func": "TestFilterTanukiTickers.test_tanuki_true_ticker_kept",
      "how": "保存済みファイル",
      "via": "common/sec_data/tickers.py::_load",
@@ -15564,7 +15500,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 3863,
+     "line": 3789,
      "func": "TestFilterTanukiTickers.test_mixed_tickers_only_tanuki_true_kept",
      "how": "保存済みファイル",
      "via": "common/sec_data/tickers.py::_load",
@@ -15572,7 +15508,7 @@
     },
     {
      "file": "tests/test_pipeline_logic.py",
-     "line": 3868,
+     "line": 3794,
      "func": "TestFilterTanukiTickers.test_lowercase_input_still_matched",
      "how": "保存済みファイル",
      "via": "common/sec_data/tickers.py::_load",
@@ -15580,7 +15516,7 @@
     },
     {
      "file": "tests/test_preflight_check.py",
-     "line": 179,
+     "line": 173,
      "func": "TestRunPreflightCheck.test_error_when_cik_not_registered",
      "how": "保存済みファイル",
      "via": "common/sec_data/tickers.py::_load",
@@ -15588,7 +15524,7 @@
     },
     {
      "file": "tests/test_preflight_check.py",
-     "line": 192,
+     "line": 186,
      "func": "TestRunPreflightCheck.test_error_when_submissions_fetch_fails",
      "how": "保存済みファイル",
      "via": "common/sec_data/tickers.py::_load",
@@ -15596,7 +15532,7 @@
     },
     {
      "file": "tests/test_preflight_check.py",
-     "line": 205,
+     "line": 199,
      "func": "TestRunPreflightCheck.test_error_when_company_facts_fetch_fails",
      "how": "保存済みファイル",
      "via": "common/sec_data/tickers.py::_load",
@@ -15604,7 +15540,7 @@
     },
     {
      "file": "tests/test_preflight_check.py",
-     "line": 218,
+     "line": 212,
      "func": "TestRunPreflightCheck.test_clean_ticker_produces_no_flags_or_errors",
      "how": "保存済みファイル",
      "via": "common/sec_data/tickers.py::_load",
@@ -15612,7 +15548,7 @@
     },
     {
      "file": "tests/test_preflight_check.py",
-     "line": 229,
+     "line": 223,
      "func": "TestRunPreflightCheck.test_does_not_raise_and_does_not_write_files",
      "how": "保存済みファイル",
      "via": "common/sec_data/tickers.py::_load",
@@ -16604,7 +16540,7 @@
    "dir": "common/sec_data",
    "file": "common/sec_data/fye_change_candidate_scan.py",
    "decision": "残す（2026-10-20）",
-   "lines": 168,
+   "lines": 166,
    "workflows": [],
    "code": [],
    "same_dir": [],
@@ -16666,7 +16602,7 @@
    "dir": "common/sec_data",
    "file": "common/sec_data/__init__.py",
    "decision": "残す（2026-10-20）",
-   "lines": 42,
+   "lines": 40,
    "workflows": [],
    "code": [],
    "same_dir": [],
@@ -16714,7 +16650,8 @@
     "common/sec_data/update.py"
    ],
    "tests": [
-    "tests/test_basis_mix.py"
+    "tests/test_basis_mix.py",
+    "tests/test_layer3_stage7e.py"
    ]
   },
   {
@@ -16768,7 +16705,6 @@
    "same_dir": [
     "common/sec_data/bs_lines.py",
     "common/sec_data/layer3_builder.py",
-    "common/sec_data/parser.py",
     "common/sec_data/update.py"
    ],
    "tests": [
@@ -16785,8 +16721,7 @@
    "workflows": [],
    "code": [],
    "same_dir": [
-    "common/sec_data/layer3_builder.py",
-    "common/sec_data/parser.py"
+    "common/sec_data/layer3_builder.py"
    ],
    "tests": [
     "tests/test_conditional_tags_and_stale_latest.py"
@@ -16802,7 +16737,6 @@
    "same_dir": [
     "common/sec_data/__init__.py",
     "common/sec_data/fetcher.py",
-    "common/sec_data/parser.py",
     "common/sec_data/reader.py",
     "common/sec_data/rotce.py",
     "common/sec_data/update.py"
@@ -16845,8 +16779,7 @@
    "workflows": [],
    "code": [],
    "same_dir": [
-    "common/sec_data/bs_identity.py",
-    "common/sec_data/parser.py"
+    "common/sec_data/bs_identity.py"
    ],
    "tests": []
   },
@@ -16885,7 +16818,6 @@
    "same_dir": [
     "common/sec_data/cf_lines.py",
     "common/sec_data/layer3_files.py",
-    "common/sec_data/parser.py",
     "common/sec_data/reader.py",
     "common/sec_data/ttm_calculator.py"
    ],
@@ -16914,7 +16846,6 @@
     "common/sec_data/__init__.py",
     "common/sec_data/dimension_aggregate_fetcher.py",
     "common/sec_data/fye_change_candidate_scan.py",
-    "common/sec_data/parser.py",
     "common/sec_data/report_consistency_check.py",
     "common/sec_data/revenue_tag_conflict_check.py",
     "common/sec_data/update.py"
@@ -16952,12 +16883,12 @@
    ],
    "same_dir": [
     "common/sec_data/bs_identity.py",
+    "common/sec_data/fye_change_candidate_scan.py",
     "common/sec_data/layer3_files.py",
-    "common/sec_data/parser.py",
+    "common/sec_data/revenue_tag_conflict_check.py",
     "common/sec_data/utils.py"
    ],
    "tests": [
-    "tests/test_bs_field_cross_year_misselect.py",
     "tests/test_fiscal_label.py",
     "tests/test_fiscal_year_anchor_window.py",
     "tests/test_layer3_files.py",
@@ -16990,7 +16921,7 @@
    "dir": "common/sec_data",
    "file": "common/sec_data/fye_change_candidate_scan.py",
    "decision": "残す（2026-10-20）",
-   "lines": 168,
+   "lines": 166,
    "workflows": [],
    "code": [],
    "same_dir": [],
@@ -17016,7 +16947,7 @@
    "dir": "common/sec_data",
    "file": "common/sec_data/layer3_builder.py",
    "decision": "残す（2026-10-20）",
-   "lines": 2274,
+   "lines": 2275,
    "workflows": [],
    "code": [
     "common/multiples.py",
@@ -17040,8 +16971,8 @@
     "common/sec_data/basis_mix.py",
     "common/sec_data/layer3_files.py",
     "common/sec_data/normalizer.py",
-    "common/sec_data/parser.py",
     "common/sec_data/reader.py",
+    "common/sec_data/revenue_tag_conflict_check.py",
     "common/sec_data/roic.py",
     "common/sec_data/rotce.py",
     "common/sec_data/source_watch.py",
@@ -17070,6 +17001,7 @@
     "tests/test_layer3_operating_income_annual.py",
     "tests/test_layer3_operating_income_backfill.py",
     "tests/test_layer3_shares_non_additive.py",
+    "tests/test_layer3_stage7e.py",
     "tests/test_layer3_ticker_overrides_single_source.py",
     "tests/test_layer3_val_guard_stage1.py",
     "tests/test_net_income_parent_attribution.py",
@@ -17092,8 +17024,8 @@
    "code": [],
    "same_dir": [
     "common/sec_data/basis_mix.py",
-    "common/sec_data/parser.py",
     "common/sec_data/report_consistency_check.py",
+    "common/sec_data/revenue_tag_conflict_check.py",
     "common/sec_data/update.py"
    ],
    "tests": [
@@ -17124,48 +17056,6 @@
   },
   {
    "dir": "common/sec_data",
-   "file": "common/sec_data/parser.py",
-   "decision": "残す（2026-10-20）",
-   "lines": 3336,
-   "workflows": [],
-   "code": [
-    "src/value/tanuki_valuation/calculator/rice.py"
-   ],
-   "same_dir": [
-    "common/sec_data/__init__.py",
-    "common/sec_data/fye_change_candidate_scan.py",
-    "common/sec_data/report_consistency_check.py",
-    "common/sec_data/revenue_tag_conflict_check.py"
-   ],
-   "tests": [
-    "tests/test_bs_entity_mixing.py",
-    "tests/test_bs_field_cross_year_misselect.py",
-    "tests/test_cash_tag_missing.py",
-    "tests/test_cf_lines.py",
-    "tests/test_conditional_tags_and_stale_latest.py",
-    "tests/test_fcf_bottom_up_capex_concept.py",
-    "tests/test_fcf_definition_single_source.py",
-    "tests/test_fiscal_label.py",
-    "tests/test_fiscal_year_anchor_window.py",
-    "tests/test_fy_tag_provenance.py",
-    "tests/test_gross_profit_backfill.py",
-    "tests/test_layer3_candidates_single_source.py",
-    "tests/test_layer3_files.py",
-    "tests/test_net_income_parent_attribution.py",
-    "tests/test_output_inventory_check.py",
-    "tests/test_parser_merge_duration.py",
-    "tests/test_parser_period_length_validated_fields.py",
-    "tests/test_pipeline_logic.py",
-    "tests/test_pl_field_cross_accn_alignment.py",
-    "tests/test_preflight_check.py",
-    "tests/test_rpo_no_substitute.py",
-    "tests/test_tag_fallback_selection.py",
-    "tests/test_tangible_equity_tags.py",
-    "tests/test_total_liabilities_backfill.py"
-   ]
-  },
-  {
-   "dir": "common/sec_data",
    "file": "common/sec_data/q4_implied.py",
    "decision": "残す（2026-10-20）",
    "lines": 349,
@@ -17178,7 +17068,6 @@
     "common/sec_data/cf_lines.py",
     "common/sec_data/layer3_builder.py",
     "common/sec_data/normalizer.py",
-    "common/sec_data/parser.py",
     "common/sec_data/rotce.py",
     "common/sec_data/ttm_calculator.py"
    ],
@@ -17197,7 +17086,7 @@
    "dir": "common/sec_data",
    "file": "common/sec_data/quarterly.py",
    "decision": "残す（2026-10-20）",
-   "lines": 1143,
+   "lines": 873,
    "workflows": [],
    "code": [
     "tools/sim/regen_derived.py"
@@ -17205,15 +17094,11 @@
    "same_dir": [
     "common/sec_data/layer3_builder.py",
     "common/sec_data/layer3_files.py",
-    "common/sec_data/parser.py",
     "common/sec_data/q4_implied.py",
-    "common/sec_data/reader.py",
     "common/sec_data/update.py"
    ],
    "tests": [
     "tests/test_capex_sign.py",
-    "tests/test_cash_tag_missing.py",
-    "tests/test_fcf_bottom_up_capex_concept.py",
     "tests/test_first_filed.py",
     "tests/test_layer3_definition_stage0.py",
     "tests/test_layer3_no_merge_window_independent.py",
@@ -17221,7 +17106,6 @@
     "tests/test_ltdebt_priority_reversal.py",
     "tests/test_net_income_parent_attribution.py",
     "tests/test_normalized_selection_window.py",
-    "tests/test_pipeline_logic.py",
     "tests/test_quarterly_classify_period.py",
     "tests/test_retention_and_fcf_points.py",
     "tests/test_tag_fallback_selection.py"
@@ -17335,13 +17219,15 @@
    "dir": "common/sec_data",
    "file": "common/sec_data/revenue_tag_conflict_check.py",
    "decision": "残す（2026-10-20）",
-   "lines": 188,
+   "lines": 207,
    "workflows": [],
    "code": [],
    "same_dir": [
     "common/sec_data/update.py"
    ],
-   "tests": []
+   "tests": [
+    "tests/test_layer3_stage7e.py"
+   ]
   },
   {
    "dir": "common/sec_data",
@@ -17413,7 +17299,6 @@
    "code": [],
    "same_dir": [
     "common/sec_data/layer3_builder.py",
-    "common/sec_data/parser.py",
     "common/sec_data/report_consistency_check.py"
    ],
    "tests": [
@@ -17491,7 +17376,6 @@
    "same_dir": [
     "common/sec_data/fiscal_label.py",
     "common/sec_data/layer3_builder.py",
-    "common/sec_data/parser.py",
     "common/sec_data/quarterly.py",
     "common/sec_data/reader.py",
     "common/sec_data/rotce.py"
@@ -17506,6 +17390,25 @@
     "tests/test_rpo_no_substitute.py",
     "tests/test_tag_fallback_selection.py",
     "tests/test_tangible_equity_tags.py"
+   ]
+  },
+  {
+   "dir": "common/sec_data",
+   "file": "common/sec_data/ticker_overrides.py",
+   "decision": "残す（2026-10-20）",
+   "lines": 249,
+   "workflows": [],
+   "code": [],
+   "same_dir": [
+    "common/sec_data/layer3_builder.py",
+    "common/sec_data/quarterly.py",
+    "common/sec_data/reader.py"
+   ],
+   "tests": [
+    "tests/test_cash_tag_missing.py",
+    "tests/test_fcf_bottom_up_capex_concept.py",
+    "tests/test_layer3_ticker_overrides_single_source.py",
+    "tests/test_pipeline_logic.py"
    ]
   },
   {
@@ -17733,11 +17636,11 @@
  "deleted": [
   {
    "what": "common/sec_data/data/{T}/share_unit_fix_log.json",
-   "detail": "書き手 parser.py:SECParser._save_share_unit_fix_log と呼び出し、既存15ファイル。単位を直す処理は残す"
+   "detail": "書き手 parser.py:SECParser._save_share_unit_fix_log と呼び出し、既存15ファイル（parser.py は段7eで削除。単位を直す処理は share_unit_fix.py に残る）"
   },
   {
    "what": "common/sec_data/data/{T}/spac_shell_detection_log.json",
-   "detail": "書き手 parser.py:SECParser._save_spac_shell_detection_log と呼び出し、既存98ファイル。SPACの時期の値を外す処理は残す"
+   "detail": "書き手 parser.py:SECParser._save_spac_shell_detection_log と呼び出し、既存98ファイル（parser.py は段7eで削除。SPACの時期の値を外す処理は basis_mix.shell_year_ends に残る）"
   },
   {
    "what": "common/sec_data/store_v2/{T}.json",
@@ -17771,7 +17674,7 @@
     "path": "<?>/{T}/company_facts.json"
    }
   ],
-  "python_read_sites_into_layer_resolved": 66,
+  "python_read_sites_into_layer_resolved": 65,
   "python_read_sites_unresolved_in_files_mentioning_sec_data": [
    {
     "file": "common/method_change.py",
@@ -17780,7 +17683,7 @@
     "path": "docs/common/sec_data/rotce/<?>"
    }
   ],
-  "name_hit_sites_resolved": 87,
+  "name_hit_sites_resolved": 86,
   "name_hit_sites_undetermined": [
    {
     "file": ".github/workflows/SEC_Data_Update.yml",
@@ -17946,7 +17849,7 @@
    }
   ],
   "ratio_writer": 0.05,
-  "ratio_reader": 0.155,
+  "ratio_reader": 0.156,
   "threshold": 0.1,
   "hit": true
  },
@@ -18260,6 +18163,13 @@
     "note": ""
    },
    {
+    "key": "source_citation",
+    "sources": [
+     "common/sec_data/dimension_aggregate_registry.json"
+    ],
+    "note": ""
+   },
+   {
     "key": "source_files",
     "sources": [
      "common/sec_data/data/{T}/bs_lines/{accn}.json",
@@ -18289,7 +18199,7 @@
     "note": "残す（監査用）: dimension_aggregate_registry の登録の検証コマンド。新しい銘柄を登録する手順（register_ticker）や登録の見直しのとき、人（Claude Code）がこのコマンドをそのまま実行して確かめる"
    }
   ],
-  "written_key_count": 476,
+  "written_key_count": 447,
   "stale_keys": [
    {
     "key": "acquisition",
@@ -18473,6 +18383,12 @@
     "key": "entity",
     "sources": [
      "common/sec_data/data/{T}/company_facts.json",
+     "common/sec_data/data/{T}/{kind}_{key}.json"
+    ]
+   },
+   {
+    "key": "entityName",
+    "sources": [
      "common/sec_data/data/{T}/{kind}_{key}.json"
     ]
    },

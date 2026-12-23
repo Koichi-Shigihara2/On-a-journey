@@ -13,7 +13,6 @@ parser.py::_extract_values_best_candidate）と、タグリスト統合
 """
 
 from common.sec_data.quarterly import build_raw_table, _select_best_candidate
-from common.sec_data.parser import SECParser
 from common.sec_data.tag_definitions import TAG_CANDIDATES
 
 
@@ -225,51 +224,3 @@ def test_build_raw_table_lly_capex_uses_new_tag():
 # ─────────────────────────────────────────────
 # parser.py::_extract_values_best_candidate / _extract_single_key
 # ─────────────────────────────────────────────
-
-def test_parser_capital_expenditure_lly_scenario():
-    """LLY型: 旧タグはquarterlyのみでannualなし、新タグはannual/quarterly両方 → 新タグ採用"""
-    us_gaap = {
-        "PaymentsToAcquireProductiveAssets": {"units": {"USD": [
-            _entry("2022-01-01", "2022-03-31", 365400000, "Q1"),
-            _entry("2022-01-01", "2022-06-30", 736400000, "Q2"),
-            _entry("2022-01-01", "2022-09-30", 1353600000, "Q3"),
-        ]}},
-        "PaymentsToAcquireOtherPropertyPlantAndEquipment": {"units": {"USD": [
-            _entry("2023-01-01", "2023-12-31", 3448000000, "FY", form="10-K"),
-            _entry("2024-01-01", "2024-12-31", 5058000000, "FY", form="10-K"),
-            _entry("2025-01-01", "2025-12-31", 7841000000, "FY", form="10-K"),
-            _entry("2026-01-01", "2026-03-31", 2326000000, "Q1"),
-        ]}},
-    }
-    parser = SECParser()
-    result = parser._extract_values_best_candidate(
-        us_gaap,
-        ["PaymentsToAcquirePropertyPlantAndEquipment",
-         "PaymentsToAcquireProductiveAssets",
-         "PaymentsForCapitalImprovements",
-         "PaymentsToAcquireOtherPropertyPlantAndEquipment"],
-        fiscal_end_month=12,
-    )
-    assert result["annual"] == {2023: 3448000000, 2024: 5058000000, 2025: 7841000000}
-    assert result["quarterly"].get("2026Q1") == 2326000000
-
-
-def test_parser_best_candidate_no_annual_data_falls_back_gracefully():
-    """annualデータを持つ候補が皆無の場合は空を返す（従来のall-or-nothing挙動を維持）"""
-    us_gaap = {
-        "QUARTERLY_ONLY_TAG": {"units": {"USD": [
-            _entry("2022-01-01", "2022-03-31", 100, "Q1"),
-        ]}},
-    }
-    parser = SECParser()
-    result = parser._extract_values_best_candidate(
-        us_gaap, ["QUARTERLY_ONLY_TAG"], fiscal_end_month=12,
-    )
-    assert result["annual"] == {}
-    assert result["quarterly"] == {"2022Q1": 100}
-
-
-def test_parser_missing_all_keys_returns_empty():
-    parser = SECParser()
-    result = parser._extract_values_best_candidate({}, ["NOT_PRESENT"], fiscal_end_month=12)
-    assert result == {"annual": {}, "quarterly": {}}

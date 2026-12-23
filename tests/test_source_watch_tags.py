@@ -76,9 +76,16 @@ def test_tag_gap_only_when_rules_cannot_fill():
 
 def test_hei_cash_tag_fallback_after_10k_tag_change():
     """HEI FY2026（2026-10-31）の10-Kから現金の行のタグが CashCashEquivalentsRestrictedCash... に変わった（原本 R5 の行の値 236,728千）。
-    固定したタグに値が無い期だけ fallback を使うので、それまでの期のタグは変わらない"""
+    段7e（2026-12-23）で固定を外した。Layer3 の期ごとの優先順位マージで、FY2026 は行の値になり、それまでの期は変わらない
+    （HEI も CPRT も固定なし。外しても 0 セル・14 セルの欠けが埋まるだけ）"""
+    import logging
     from common.sec_data import layer3_builder as lb
-    ov = lb._get_ticker_field_override({}, "HEI", "cash_and_equivalents")
-    assert ov["override_concept"] == "CashAndCashEquivalentsAtCarryingValue"
-    assert ov["fallback_concepts"] == ["CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents"]
-    assert not lb._get_ticker_field_override({}, "CPRT", "cash_and_equivalents").get("fallback_concepts")
+    assert lb._get_ticker_field_override({}, "HEI", "cash_and_equivalents") is None
+    assert lb._get_ticker_field_override({}, "CPRT", "cash_and_equivalents") is None
+    logging.disable(logging.CRITICAL)
+    try:
+        store = lb.build_ticker_store("HEI")
+    finally:
+        logging.disable(logging.NOTSET)
+    cash = {e["end"]: e["val"] for e in store["fields"]["cash_and_equivalents"]["entries"] if not e.get("is_ytd")}
+    assert cash["2026-10-31"] == 236_728_000

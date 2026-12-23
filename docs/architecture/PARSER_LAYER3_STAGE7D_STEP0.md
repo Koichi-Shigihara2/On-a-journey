@@ -55,7 +55,7 @@ STONKS・ROTCE・EPS の出力: STONKS は 19 銘柄を本番の入口（`pipeli
 |---|---|---|
 | `common/sec_data/rollback_failed.py` 9 行（docstring） | 戻すファイルの例に `fy_collision_log.json` | 例を `annual_*.json`・`quarterly_*.json` だけにする |
 | `common/market_data/fetcher.py` 19・243 行、`common/macro_data/fetcher.py` 191 行、`dimension_aggregate_fetcher.py` 81 行 | 「`fy_collision_log.json` 型」と言い回しに使っている | 言い回しを変える（コードの動きは無関係） |
-| `common/sec_data/parser.py` 2740 行 | コメント | 7e で parser ごと消える |
+| `common/sec_data/parser.py`（段7eで削除済み） 2740 行 | コメント | 7e で parser ごと消える |
 | `SYSTEM_MAP.md` 1247〜1287 行 | 検査・ログの説明 | 「廃止・削除済み」の注記に直す |
 | `scripts/inventory/inventory_layers.py` の `UNREAD_KEY_NOTES`（ログのキー `computed_year`・`diff_base` ほか 7 個の注記） | 「残す（監査用）: 取り込みの検査ログ」 | 注記を消し、`build_output_inventory.py --layer sec` で一覧を作り直す。`docs/architecture/output_inventory/sec_layer.json` の `_check_bs_identity_violations` の行も同時に消える |
 | `docs/architecture/SEC_CHECK_LOGS_STEP0.md`・`CLEANUP_CANDIDATES_2026-12-19.md`・`INV6B_UNREAD_KEYS_2026-11-28.md`・BACKLOG・BACKLOG_DONE | 経緯の記録 | 変えない（記録）。`SEC-CHECK-LOGS-READER-1` は 7d で完了にして BACKLOG_DONE へ |

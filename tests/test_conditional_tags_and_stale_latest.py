@@ -98,21 +98,6 @@ class TestSegmentTotalCapexSynthetic:
         assert e is not None and abs(e["val"]) == 1104 and e["fallback_reason"] == "segment_total"
         assert abs(q[("2026-01-01", "2026-03-31")]["val"]) + abs(e["val"]) == 2077
 
-    def test_parser_q2_2026(self, tmp_path):
-        import json
-        from common.sec_data.parser import SECParser
-        facts = dict(_cf(), cik=1, entityName="TEST CO")
-        (tmp_path / "TEST").mkdir()
-        (tmp_path / "TEST" / "company_facts.json").write_text(json.dumps(facts), encoding="utf-8")
-        p = SECParser(data_dir=str(tmp_path))
-        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
-            r = p.parse_company_facts("TEST")
-        # parserの四半期はCapExを書かない（[[FCF-DEFINITION-SINGLE-SOURCE-1]] 段5d、2026-11-04）。軸つきの合計の値は Layer3 の側
-        assert r is not None and "2026Q2" in r["quarterly"]
-        for q in ("2025Q2", "2026Q2"):
-            assert "capital_expenditure" not in r["quarterly"][q]["cf"]
-            assert "capital_expenditure" not in (r["quarterly"][q].get("cf_provenance") or {})
-
     # HONは事業の分離後に過去の設備投資を修正再表示しており、Layer3が持つ最後の申告の値とは
     # 一致する（13期間一致・不一致0）ため採用される。最初の申告の値とは一致しない。
     # XOMは抹消（2026-11-23）。値が食い違うときに採らない経路は test_not_adopted_when_values_differ（作りのデータ）が見る

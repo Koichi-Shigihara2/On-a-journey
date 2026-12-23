@@ -13,7 +13,7 @@
 
 ## 1. parser が今やっていること
 
-`common/sec_data/parser.py` 4,153 行（`SECParser`）。`parse_and_save` は「parser が作った値 → `quarterly_bs.replace_from_layer3`（四半期）→ `annual_layer3.replace_from_layer3`（年次）→ 保存」の順。
+`common/sec_data/parser.py`（段7eで削除済み） 4,153 行（`SECParser`）。`parse_and_save` は「parser が作った値 → `quarterly_bs.replace_from_layer3`（四半期）→ `annual_layer3.replace_from_layer3`（年次）→ 保存」の順。
 
 | # | parser のしていること | 行（概数） | 状態 | 試算の裏づけ（§5 の種類） |
 |---|---|---|---|---|

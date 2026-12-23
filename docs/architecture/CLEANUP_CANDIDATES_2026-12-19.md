@@ -8,7 +8,7 @@
 
 | 出力 | 読み手 | 実体 | 消した場合 | 影響 |
 |---|---|---|---|---|
-| `common/sec_data/data/{T}/bs_identity_violations_log.json`・`fy_collision_log.json`・`fy_tag_mismatch_log.json`・`fye_boundary_collision_log.json`（各103ファイル） | `report_consistency_check.py`（rcc）の読み関数4つ＋CHECK-41系・`tests/test_check41_registration_ng.py`・`tests/test_registration_consistency_gate.py` | 計約 181 KB・412ファイル。書き手は `parser.py` | 書き込み（parser）と読み関数4つ・該当の検査・テスト2本の直し。コードで約 120〜180 行（読み関数＋検査の分岐＋書く側）＋データ412ファイル | rcc の検査（CHECK-41 の登録の整合）が弱くなる。**消すなら検査も同時に不要か決める**（Koichiさん・チャット側の判断）。parser の出力は変わるが、計算には使われていない |
+| `common/sec_data/data/{T}/bs_identity_violations_log.json`（7d で削除済み）・`fy_collision_log.json`・`fy_tag_mismatch_log.json`・`fye_boundary_collision_log.json`（各103ファイル） | `report_consistency_check.py`（rcc）の読み関数4つ＋CHECK-41系・`tests/test_check41_registration_ng.py`・`tests/test_registration_consistency_gate.py` | 計約 181 KB・412ファイル。書き手は `parser.py` | 書き込み（parser）と読み関数4つ・該当の検査・テスト2本の直し。コードで約 120〜180 行（読み関数＋検査の分岐＋書く側）＋データ412ファイル | rcc の検査（CHECK-41 の登録の整合）が弱くなる。**消すなら検査も同時に不要か決める**（Koichiさん・チャット側の判断）。parser の出力は変わるが、計算には使われていない |
 | `common/_health_history.json`（1ファイル） | `system_health.py`・`health_history.py`・`System_Health.yml` | System Health 自身の履歴 | **消さない**。System Health の機能そのもの（検査だけが読み手で正しい） | — |
 
 注: 上の行数は読み関数・分岐を数えた概算で、消す前の STEP 0 で数え直す。
@@ -183,3 +183,10 @@ e の SEC 層の検査ログ4種（412本）は段7d で、書き手が今は作
 - **最後にあった commit**: `a10dcbca46`（削除 commit の親。ここまでの履歴に全ファイルがある）。取り出し方: `git show a10dcbca46:common/sec_data/data/{T}/{ファイル名}`。
 - **一覧の再現**: `layer3_files.build_ticker(T)` が今作る年次・四半期の集合に無い `annual_*.json`・`quarterly_*.json`（銘柄ごとに作って、ディスクにあるものと差を取る）と、`data/{T}/` の `bs_identity_violations_log.json`・`fy_collision_log.json`・`fy_tag_mismatch_log.json`・`fye_boundary_collision_log.json`。
 - 検査ログの検査（CHECK-22・23・24）は 7c で廃止、CHECK-29 は `bs_identity.py` に移し済み。
+
+### 8-5. 消したコード（2026-12-23、PARSER-LAYER3 段7e）
+
+- **`common/sec_data/parser.py`（段7eで削除済み）（3,336行、SECParser）** と、parser のテスト 8 ファイル（`test_bs_entity_mixing`・`test_bs_field_cross_year_misselect`・`test_pl_field_cross_accn_alignment`・`test_total_liabilities_backfill`・`test_gross_profit_backfill`・`test_fy_tag_provenance`・`test_parser_merge_duration`・`test_parser_period_length_validated_fields`）、ほか 14 ファイルの parser のテスト 約 40 件。
+- **取り出し方**: 最後にあった commit は `d13e85ec62`（この段の直前）。`git show d13e85ec62:common/sec_data/parser.py（段7eで削除済み）`、テストは `git show d13e85ec62:tests/test_xxx.py（段7eで削除済み）`。
+- **移したもの**: 銘柄ごとの固定の表は `quarterly.py` から `common/sec_data/ticker_overrides.py` に（GOOGL・HEI・LOAR の固定と CPRT の現金の固定は外した）。タグ競合の検知は `revenue_tag_conflict_check.py` を Layer3 の側で作り直した。`fye_change_candidate_scan.py` は `fiscal_label` の検出キーを使う。
+- **parser にだけあって移していないもの**: 旧会社名（`former_names`）の期間による BBAI・KULR・SPIR の判定（Layer3 は `val` の accn で足りる）、fy タグ・FY 衝突の検査（ログは 7d で削除）、`insurance_reserves`・`restricted_cash`（7d で作らないと決めた）。

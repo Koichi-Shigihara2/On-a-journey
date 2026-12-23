@@ -15,7 +15,6 @@
 
 from .config import TICKERS, get_all, get_holdings, get_watchlist, get_ticker_info
 from .fetcher import SECFetcher
-from .parser import SECParser
 from .reader import SECReader, get_reader
 from .utils import determine_fiscal_year, detect_fiscal_end_month, detect_fiscal_anchor_date
 
@@ -29,7 +28,6 @@ __all__ = [
 
     # Classes
     "SECFetcher",
-    "SECParser",
     "SECReader",
 
     # Singleton

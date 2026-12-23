@@ -20,16 +20,16 @@
 | `common/sec_data/layer3_builder.py:1757` | SPIR | `（RCAT/SPIR/CPRT）全てでLayer3側の値がより正確・現行であることを` |
 | `common/sec_data/layer3_builder.py:1764` | SPIR | `- SPIR: 同一accn・同一end日で、normalized/はLongTermDebt` |
 | `common/sec_data/parser.py:900` | BBAI・ONDS・RDW | `採用されているケースを是正する（実例: BBAI/RDW/RKLB/SOFI/VRT/ONDS/` |
-| `common/sec_data/parser.py:901` | KULR | `KULR(2016)、段階2追加によりSPIR(2020)も対象）。` |
-| `common/sec_data/parser.py:924` | KULR | `条件④なしでは、KULR(2019)のshort_term_debt（矛盾とは無関係な別` |
+| `common/sec_data/parser.py（段7eで削除済み）:901` | KULR | `KULR(2016)、段階2追加によりSPIR(2020)も対象）。` |
+| `common/sec_data/parser.py（段7eで削除済み）:924` | KULR | `条件④なしでは、KULR(2019)のshort_term_debt（矛盾とは無関係な別` |
 | `common/sec_data/parser.py:1156` | BBAI・RDW | `Noneの年度、例: ELF 2014/2019・BBAI/RDW/RKLB/SOFI/VRT 2020/2019）は` |
-| `common/sec_data/parser.py:1294` | XOM | `算出不可能な年度（gross_profit/R&D/SGAのいずれかが欠落。XOM・` |
-| `common/sec_data/parser.py:1685` | SCCO | `比較を避けることで、GOOGL(2008)/HON(2008)/SCCO(2009/2010)等` |
-| `common/sec_data/parser.py:1695` | KULR | `現状を維持する（KULR(2019)型の巻き添え防止と同じ設計、` |
+| `common/sec_data/parser.py（段7eで削除済み）:1294` | XOM | `算出不可能な年度（gross_profit/R&D/SGAのいずれかが欠落。XOM・` |
+| `common/sec_data/parser.py（段7eで削除済み）:1685` | SCCO | `比較を避けることで、GOOGL(2008)/HON(2008)/SCCO(2009/2010)等` |
+| `common/sec_data/parser.py（段7eで削除済み）:1695` | KULR | `現状を維持する（KULR(2019)型の巻き添え防止と同じ設計、` |
 | `common/sec_data/parser.py:2031` | ONDS | `- ONDS(2017)実例: gross_profitは本人データ（accn内に` |
-| `common/sec_data/parser.py:2350` | FCX | `同一fyキーに複数の本人end_dateが競合した場合（CRM/FCX/CAKE/HON/COHR/AVAV/` |
-| `common/sec_data/parser.py:3456` | FCX | `本人データ同士のfyキー衝突（CRM/FCX/CAKE/HON/COHR/AVAV/FICO/NVDA等で` |
-| `common/sec_data/parser.py:3464` | FCX | `（AVAV/CAKE/COHR/CRM/FCX/FICO/HONで実在確認済み。決定的なバグであり、` |
+| `common/sec_data/parser.py（段7eで削除済み）:2350` | FCX | `同一fyキーに複数の本人end_dateが競合した場合（CRM/FCX/CAKE/HON/COHR/AVAV/` |
+| `common/sec_data/parser.py（段7eで削除済み）:3456` | FCX | `本人データ同士のfyキー衝突（CRM/FCX/CAKE/HON/COHR/AVAV/FICO/NVDA等で` |
+| `common/sec_data/parser.py（段7eで削除済み）:3464` | FCX | `（AVAV/CAKE/COHR/CRM/FCX/FICO/HONで実在確認済み。決定的なバグであり、` |
 | `common/sec_data/parser.py:3704` | FCX | `を防ぐ。実例: FCX(2015)の'RedeemableNoncontrollingInterest` |
 | `common/sec_data/quarterly.py:95` | MO・ONDS | `"CRWV/DELL/LRCX/LYFT/MO/ONDS）も同タグを別の意味で申告している"` |
 | `common/sec_data/quarterly.py:161` | FCX | `"Operatingは他銘柄（AMZN/CAKE/CAT/FCX/KO/LMT/META/RCAT等）"` |
@@ -72,7 +72,7 @@
 
 | ファイル | 行数 |
 |---|---|
-| `common/sec_data/parser.py` | 35 |
+| `common/sec_data/parser.py`（段7eで削除済み） | 35 |
 | `common/sec_data/report_consistency_check.py` | 16 |
 | `src/value/tanuki_valuation/pipeline.py` | 13 |
 | `src/value/adjusted_eps_analyzer/extract_key_facts.py` | 8 |

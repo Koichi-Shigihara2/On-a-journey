@@ -16,7 +16,7 @@ import json
 import pytest
 
 from common.sec_data import layer3_builder as lb
-from common.sec_data.quarterly import TICKER_RESTRICTIONS
+from common.sec_data.ticker_overrides import TICKER_RESTRICTIONS
 
 
 def test_json_has_no_ticker_overrides_copy():
@@ -27,10 +27,7 @@ def test_json_has_no_ticker_overrides_copy():
 
 @pytest.mark.parametrize("ticker,field,expected", [
     # 2026-07-24移行以降に追加され、Layer3に反映されていなかった設定
-    # [[FCF-DEFINITION-SINGLE-SOURCE-1]] 段1（2026-11-02）: LYFTの上書きはやめ、LOARを銘柄別に（VZは2026-11-23に登録を抹消）
-    ("LOAR", "capital_expenditure", ("override_concept", "PaymentsForProceedsFromProductiveAssets")),
-    ("CPRT", "cash_and_equivalents", ("override_concept", "CashAndCashEquivalentsAtCarryingValue")),
-    ("HEI", "cash_and_equivalents", ("override_concept", "CashAndCashEquivalentsAtCarryingValue")),
+    # 段7e（2026-12-23）: LOAR の capex・CPRT/HEI の現金の固定は外した（原本と合う。test_7e_removed_pins_stay_removed）
     ("CPRT", "cost_of_revenue", ("append_concept", "CostDirectMaterial")),
     ("CEG", "cost_of_revenue", ("append_concept", "CostDirectMaterial")),
     ("JOBY", "cost_of_revenue", ("append_concept", "OtherCostAndExpenseOperating")),
@@ -74,3 +71,20 @@ def test_every_concept_key_in_ticker_restrictions_reaches_layer3():
 
 def test_no_override_for_unlisted_ticker():
     assert lb._get_ticker_field_override({}, "AAPL", "revenue") is None
+
+
+def test_7e_removed_pins_stay_removed():
+    """段7e（2026-12-23）: 外した固定が戻らない。GOOGL（誰も読まない注記だけ）・HEI（現金。外しても0セル）・LOAR（capex。外すと同じ10-Qの
+    当期と前年の累計どうしの差になる）・CPRT の現金（FY2023の10-Kから貸借対照表の行のタグ自体が制限付き現金入りに替わった）"""
+    assert "GOOGL" not in TICKER_RESTRICTIONS
+    assert "HEI" not in TICKER_RESTRICTIONS
+    assert "LOAR" not in TICKER_RESTRICTIONS
+    assert "cash_concept" not in TICKER_RESTRICTIONS["CPRT"]
+    assert TICKER_RESTRICTIONS["CPRT"]["cogs_concept"] == "CostDirectMaterial"   # 売上原価の固定は残す
+
+
+def test_ticker_overrides_table_lives_in_one_module():
+    """表は ticker_overrides.py の1か所。quarterly.py は import するだけで写しを持たない"""
+    import common.sec_data.quarterly as q
+    import common.sec_data.ticker_overrides as o
+    assert q.TICKER_RESTRICTIONS is o.TICKER_RESTRICTIONS

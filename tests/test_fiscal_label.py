@@ -1,7 +1,6 @@
 """fiscal_label.py（年度ラベルの規則の1か所）のテスト。PARSER-LAYER3 段7a。"""
 from common.sec_data import fiscal_label as fl
 from common.sec_data import utils
-from common.sec_data.parser import SECParser
 
 
 def _us_gaap(rows):
@@ -15,12 +14,6 @@ def _row(form, fp, fy, start, end, val=1.0):
 def test_utils_reexports_the_same_functions():
     for name in ("determine_fiscal_year", "detect_fiscal_end_month", "detect_fiscal_anchor_date", "detect_fiscal_anchor_clusters"):
         assert getattr(utils, name) is getattr(fl, name)
-
-
-def test_parser_uses_the_single_revenue_list_and_has_no_own_label_rules():
-    assert SECParser.XBRL_MAPPING["revenue"] == list(fl.REVENUE_TAGS)
-    for name in ("_own_override_is_safe", "_is_boundary_collision", "_fiscal_anchors_far_apart"):
-        assert not hasattr(SECParser, name)
 
 
 def test_annual_label_follows_the_anchor_window():

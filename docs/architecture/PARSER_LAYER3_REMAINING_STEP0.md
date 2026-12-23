@@ -13,7 +13,7 @@
 
 ## 1. parser が今も自分で値を選んでいる箇所
 
-`common/sec_data/parser.py`（4,144行）の `_parse_raw_data` の流れで、年次・四半期とも company_facts から次の順に作る。**四半期は保存の直前に `quarterly_bs.replace_from_layer3`（`common/sec_data/quarterly_bs.py`）が Layer3 の `val` で上書きする**（`parse_and_save`）。年次にはこの上書きが無い。
+`common/sec_data/parser.py`（段7eで削除済み）（4,144行）の `_parse_raw_data` の流れで、年次・四半期とも company_facts から次の順に作る。**四半期は保存の直前に `quarterly_bs.replace_from_layer3`（`common/sec_data/quarterly_bs.py`）が Layer3 の `val` で上書きする**（`parse_and_save`）。年次にはこの上書きが無い。
 
 | # | 箇所（`parser.py`） | 内容 | 四半期 | 年次 |
 |---|---|---|---|---|

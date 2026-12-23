@@ -95,23 +95,6 @@ class TestFactOverridesFillMissing:
     def _extracted(self):
         return {"capital_expenditure": {"annual": {2024: None}, "_annual_provenance": {}}}
 
-    def test_fill_missing_fills_none_year(self, monkeypatch):
-        import common.sec_data.parser as parser_mod
-        monkeypatch.setattr(parser_mod, "_load_fact_overrides", lambda: {"LYFT": {"2024": {"reason": "r", "fields": {
-            "capital_expenditure": {"value": 83_470_000, "source_accn": "A", "source_filed": "2026-02-11", "fill_missing": True}}}}})
-        ex = self._extracted()
-        parser_mod.SECParser()._apply_fact_overrides("LYFT", ex)
-        assert ex["capital_expenditure"]["annual"][2024] == 83_470_000
-        assert ex["capital_expenditure"]["_annual_provenance"][2024]["override_applied"] is True
-
-    def test_without_fill_missing_none_year_is_kept(self, monkeypatch):
-        import common.sec_data.parser as parser_mod
-        monkeypatch.setattr(parser_mod, "_load_fact_overrides", lambda: {"X": {"2024": {"reason": "r", "fields": {
-            "capital_expenditure": {"value": 1, "source_accn": "A", "source_filed": "x"}}}}})
-        ex = self._extracted()
-        parser_mod.SECParser()._apply_fact_overrides("X", ex)
-        assert ex["capital_expenditure"]["annual"][2024] is None
-
     def test_repo_lyft_entries_removed(self):
         """段5b（2026-11-04）: LYFTの10-Kの年次3年の手入れはやめた（申告のCF計算書の独自タグの行を cf_lines.py で読む）"""
         with open(os.path.join(_ROOT, "common", "sec_data", "fact_overrides.json"), encoding="utf-8") as f:

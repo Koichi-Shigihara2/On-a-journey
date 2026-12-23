@@ -6,7 +6,6 @@ import pytest
 
 from common.sec_data import cf_lines as cl
 from common.sec_data.fcf import CAPEX_NO_CF_LINE_MARK
-from common.sec_data.parser import SECParser
 
 LB = 'xmlns:link="http://www.xbrl.org/2003/linkbase" xmlns:xlink="http://www.w3.org/1999/xlink"'
 
@@ -273,18 +272,6 @@ class TestRule:
         b.used = 1
         with pytest.raises(RuntimeError):
             cl._get("http://x", "x", b)
-
-
-class TestParserFcf:
-    def test_missing_capex_is_missing_fcf(self):
-        d = {"cf": {"operating_cash_flow": 100.0}}
-        SECParser._set_free_cash_flow(d)
-        assert "free_cash_flow" not in d["cf"]
-
-    def test_zero_capex_gives_ocf(self):
-        d = {"cf": {"operating_cash_flow": 100.0, "capital_expenditure": 0.0}}
-        SECParser._set_free_cash_flow(d)
-        assert d["cf"]["free_cash_flow"] == 100.0
 
 
 class TestSavedRecords:
