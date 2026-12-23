@@ -18,9 +18,8 @@ _extract_values_best_candidate()の「最新annual年が新しい候補が全期
     python -m pytest tests/test_cash_tag_missing.py -v
 """
 
-from common.sec_data.parser import SECParser
 from common.sec_data.tag_definitions import TAG_CANDIDATES
-from common.sec_data.quarterly import TICKER_RESTRICTIONS
+from common.sec_data.ticker_overrides import TICKER_RESTRICTIONS
 
 
 def _entry(start, end, val, fy, accn="0000000000-00-000001", fp="FY", form="10-K", filed=None):
@@ -36,24 +35,6 @@ class TestNewTagRegisteredAsCandidate:
             "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents"
             in TAG_CANDIDATES["CASH_AND_EQUIVALENTS"]
         )
-
-
-class TestGapFillingForTickersWithNoOtherCandidate:
-    """GEV/SITM型: 従来3タグのいずれも報告しない銘柄では、新タグが唯一の
-    候補として採用され、欠落が解消される"""
-
-    def test_ticker_with_only_new_tag_gets_value(self):
-        us_gaap = {
-            "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents": {"units": {"USD": [
-                _entry("2024-01-01", "2024-12-31", 8205000000, fy=2024),
-            ]}},
-        }
-        parser = SECParser()
-        result = parser._extract_values_best_candidate(
-            us_gaap, list(TAG_CANDIDATES["CASH_AND_EQUIVALENTS"]), fiscal_end_month=12,
-            anchor_month=12, anchor_day=31, field_name="cash_and_equivalents",
-        )
-        assert result["annual"][2024] == 8205000000
 
 
 class TestCprtHeiPinnedToOriginalTag:
@@ -72,37 +53,8 @@ class TestCprtHeiPinnedToOriginalTag:
             ]}},
         }
 
-    def test_without_override_fresher_tag_wins_and_changes_old_year(self):
-        """オーバーライド無しでは新タグ（より新しい年度を持つ）が全期間の
-        勝者になり、2019年の値も制限付き現金混入版に置き換わってしまう
-        （これがCPRT/HEIで発生していた回帰リスクそのもの）"""
-        us_gaap = self._make_us_gaap()
-        parser = SECParser()
-        result = parser._extract_values_best_candidate(
-            us_gaap,
-            [
-                "CashAndCashEquivalentsAtCarryingValue",
-                "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
-            ],
-            fiscal_end_month=12, anchor_month=12, anchor_day=31,
-            field_name="cash_and_equivalents",
-        )
-        assert result["annual"][2019] == 520_000_000  # 過大計上版に置き換わる
-
-    def test_cprt_and_hei_have_cash_concept_override(self):
-        assert TICKER_RESTRICTIONS["CPRT"]["cash_concept"] == "CashAndCashEquivalentsAtCarryingValue"
-        assert TICKER_RESTRICTIONS["HEI"]["cash_concept"] == "CashAndCashEquivalentsAtCarryingValue"
-
-    def test_with_override_pinned_tag_preserves_old_value(self):
-        """cash_concept上書き適用後（xbrl_keysを単一タグに絞る、parser.py
-        本体の配線と同じ操作）は2019年の値が元のまま保たれる"""
-        us_gaap = self._make_us_gaap()
-        parser = SECParser()
-        result = parser._extract_values_best_candidate(
-            us_gaap,
-            ["CashAndCashEquivalentsAtCarryingValue"],  # cash_concept適用後の状態
-            fiscal_end_month=12, anchor_month=12, anchor_day=31,
-            field_name="cash_and_equivalents",
-        )
-        assert result["annual"][2019] == 500_000_000
-        assert 2025 not in result["annual"]  # 新タグは参照しないため2025は増えない
+    def test_cprt_and_hei_cash_pins_removed_in_7e(self):
+        """段7e（2026-12-23）: Layer3 の期ごとの優先順位マージで旧規則の問題は起きない。CPRT は FY2023 の10-Kから貸借対照表の
+        現金の行のタグ自体が制限付き現金入りに替わったので、固定すると2023年以降が欠けていた"""
+        assert "cash_concept" not in TICKER_RESTRICTIONS.get("CPRT", {})
+        assert "HEI" not in TICKER_RESTRICTIONS

@@ -5,32 +5,34 @@ depreciation_and_amortization）の候補XBRLタグ間で、同一会計年度�
 値が大きく食い違う「タグ競合」を検知する（読み取り専用・自動修正なし）。
 
 ARCH-DATA-1残課題③: SEC-REV-FINTECH-1（SOFI）・BUG-REV-SPAC-1（IONQ）は
-いずれも parser.py::_extract_values_merged() が複数候補タグを
-tie-breakで静かに1つに一本化してしまい、「競合が発生した事実」自体が
+複数候補タグが静かに1つに一本化され、「競合が発生した事実」自体が
 失われることが発見を遅らせた根本原因だった
 （BACKLOG_DONE.md参照: SOFI=RevenueFromContractWithCustomer($0.62B) vs
 RevenuesNetOfInterestExpense($3.61B)、IONQ=Revenues($1,235M) vs
 RevenueFromContractWithCustomerExcludingAssessedTax($11.1M)）。
 
-本モジュールは parser.py 本体を一切変更せず、company_facts.json
-（update.py Step1で既に取得済み・ネットワーク再取得なし）を再読込し、
-SECParser の既存メソッド（_detect_fiscal_end_month/_extract_single_key/
-_extract_values_merged）をそのまま呼び出して候補タグ一覧・年度判定
-ロジックを再利用する（候補タグ一覧を新規に作り直さない）。
+[[PARSER-LAYER3-SINGLE-SOURCE-1]] 段7e（2026-12-23）: parser.py の廃止に伴い Layer3 の側で作り直した。
+company_facts.json（update.py Step1で既に取得済み・ネットワーク再取得なし）の年次（10-K・FY・約1年）を、
+Layer3 の候補タグ（layer3_builder.load_concept_definitions）と年度ラベルの1か所（fiscal_label.py）だけで読む。
+全103銘柄で旧版（parser経由）と突き合わせ、旧の検知1,212件のうち1,192件（98.4%）が一致、実例のSOFI・IONQは新旧とも検知した
+（docs/architecture/PARSER_LAYER3_STAGE7E_STEP0.md §1.1）。
 
 正誤判定（どの候補タグが正しいか）は行わない。SOFI/IONQの実例が示す
 通り判断には業種知識（銀行の収益表示・SPAC上場企業の資金調達）が
-必要なため、人間が TICKER_RESTRICTIONS への登録可否を判断する
-既存フローに委ねる。
+必要なため、人間が ticker_overrides.py への登録可否を判断する既存フローに委ねる。
 """
 
 import sys
+from datetime import date
 
+from . import fiscal_label
 from .fetcher import load_company_facts
-from .parser import SECParser
 from .tickers import get_tanuki_tickers
 
-# タグ競合とみなす閾値: 同一end_yearで最大値/最小値の比が2.0倍以上。
+# 検査する項目（旧 parser.MERGE_ALL_TAGS_FIELDS と同じ3つ）
+CHECKED_FIELDS = ("revenue", "selling_and_marketing", "depreciation_and_amortization")
+
+# タグ競合とみなす閾値: 同一会計年度で最大値/最小値の比が2.0倍以上。
 # CHECK-21 Revenue段差型急変（common/screening/dcf_validity_checker.py::
 # check_c_data_jump()）が採用する2.0倍/0.5倍の閾値を踏襲し、既存の
 # 異常検知基準との一貫性を保つ。実例のSOFI(5.8倍)・IONQ(111倍)双方に
@@ -41,34 +43,57 @@ CONFLICT_RATIO_THRESHOLD = 2.0
 MIN_VALUE_FOR_COMPARISON = 1_000_000
 
 
-def _candidate_values_by_year(parser: SECParser, us_gaap: dict, xbrl_keys: list,
-                                fiscal_end_month: int) -> dict:
-    """
-    1フィールド分の全候補タグについて、{end_year: {tag_name: val}} 形式で
-    年次(10-K/FY)値を独立に抽出する。
-
-    各タグ単体の抽出には SECParser._extract_single_key() をそのまま使う
-    （同一タグ内の複数エントリのtie-break——exact match優先・最新end_date
-    優先——を再実装せず再利用するため）。tie-breakで1つに絞り込む前の
-    「タグごとの代表値」を候補として横に並べる点が _extract_values_merged()
-    と異なる。
-    """
-    by_year: dict = {}
-    for key in xbrl_keys:
-        if key not in us_gaap:
+def _annual_by_end(us_gaap: dict, tag: str) -> dict:
+    """タグの年次（10-K・FY・340〜380日）の値を {期末: 値} で返す。同じ期末は最後に申告されたもの"""
+    out: dict = {}
+    for e in us_gaap.get(tag, {}).get("units", {}).get("USD", []):
+        if e.get("form") not in ("10-K", "10-K/A") or e.get("fp") != "FY":
             continue
-        key_result = parser._extract_single_key(us_gaap, key, fiscal_end_month)
-        for yr, val in key_result.get("annual", {}).items():
-            if val is None:
-                continue
-            by_year.setdefault(yr, {})[key] = val
+        try:
+            days = (date.fromisoformat(e["end"]) - date.fromisoformat(e["start"])).days
+        except (KeyError, ValueError):
+            continue
+        if not 340 <= days <= 380:
+            continue
+        if e["end"] not in out or e.get("filed", "") >= out[e["end"]][0]:
+            out[e["end"]] = (e.get("filed", ""), e["val"])
+    return {end: fv[1] for end, fv in out.items()}
+
+
+def _candidate_values_by_year(us_gaap: dict, tags: list, ctx) -> dict:
+    """1項目分の全候補タグについて、{会計年度: {タグ名: 値}} を作る（年度ラベルは fiscal_label の1か所）"""
+    by_year: dict = {}
+    for tag in tags:
+        for end, val in _annual_by_end(us_gaap, tag).items():
+            by_year.setdefault(fiscal_label.annual_label(ctx, end), {})[tag] = val
     return by_year
+
+
+def _adopted_values(ticker: str) -> dict:
+    """Layer3 が実際に採っている年次の値 {(項目, 会計年度): 値}。作れなければ空"""
+    from .layer3_builder import build_ticker_store
+    from .layer3_files import annual_entries
+    try:
+        store = build_ticker_store(ticker)
+    except Exception:  # noqa: BLE001  採用値は表示のための補足。作れなくても検知は止めない
+        return {}
+    if not store:
+        return {}
+    facts = load_company_facts(ticker)
+    us_gaap = (facts or {}).get("facts", {}).get("us-gaap", {})
+    ctx = fiscal_label.detect_context(us_gaap)
+    out = {}
+    for f in CHECKED_FIELDS:
+        for e in annual_entries(store, f):
+            if e.get("val") is not None:
+                out[(f, fiscal_label.annual_label(ctx, e["end"]))] = e["val"]
+    return out
 
 
 def check_revenue_tag_conflict(ticker: str, data_dir: str | None = None) -> dict:
     """
-    company_facts.jsonを再読込し、MERGE_ALL_TAGS_FIELDS対象フィールドの
-    候補タグ間で同一年度の値が閾値以上乖離していないか検査する。
+    company_facts.jsonを再読込し、CHECKED_FIELDSの候補タグ間で同一年度の値が
+    閾値以上乖離していないか検査する。
 
     Returns:
     {
@@ -79,7 +104,7 @@ def check_revenue_tag_conflict(ticker: str, data_dir: str | None = None) -> dict
           "field": str,                  # "revenue" 等
           "fiscal_year": int,
           "candidates": {tag_name: val, ...},  # 競合した全候補タグと値
-          "adopted_tag": str | None,     # _extract_values_merged()が実際に採用したタグ名
+          "adopted_tag": str | None,     # Layer3が実際に採っている値と一致する候補タグ名
           "adopted_value": float | None,
           "max_ratio": float,            # 最大値/最小値
         },
@@ -87,6 +112,8 @@ def check_revenue_tag_conflict(ticker: str, data_dir: str | None = None) -> dict
       ],
     }
     """
+    from .layer3_builder import load_concept_definitions
+
     ticker = ticker.upper()
     raw_data = load_company_facts(ticker, data_dir=data_dir)
     if raw_data is None:
@@ -96,23 +123,15 @@ def check_revenue_tag_conflict(ticker: str, data_dir: str | None = None) -> dict
     if not us_gaap:
         return {"ticker": ticker, "status": "OK", "conflicts": []}
 
-    parser = SECParser(data_dir=data_dir)
-    fiscal_end_month = parser._detect_fiscal_end_month(us_gaap)
+    ctx = fiscal_label.detect_context(us_gaap)
+    defs = load_concept_definitions()["fields"]
 
     conflicts = []
-    for field_name in sorted(SECParser.MERGE_ALL_TAGS_FIELDS):
-        xbrl_keys = SECParser.XBRL_MAPPING.get(field_name, [])
-        if not xbrl_keys:
+    for field_name in CHECKED_FIELDS:
+        tags = list(defs.get(field_name, {}).get("candidates", []))
+        if not tags:
             continue
-
-        by_year = _candidate_values_by_year(parser, us_gaap, xbrl_keys, fiscal_end_month)
-
-        # _extract_values_merged()が実際に採用する値（比較の基準として提示するため）
-        merged_annual = parser._extract_values_merged(
-            us_gaap, xbrl_keys, use_max=False, fiscal_end_month=fiscal_end_month
-        ).get("annual", {})
-
-        for yr, tag_values in by_year.items():
+        for yr, tag_values in _candidate_values_by_year(us_gaap, tags, ctx).items():
             if len(tag_values) < 2:
                 continue  # 候補が1つしかなければ競合しようがない
             comparable = {t: v for t, v in tag_values.items() if abs(v) >= MIN_VALUE_FOR_COMPARISON}
@@ -125,23 +144,22 @@ def check_revenue_tag_conflict(ticker: str, data_dir: str | None = None) -> dict
             ratio = max_v / min_v
             if ratio < CONFLICT_RATIO_THRESHOLD:
                 continue
-
-            adopted_value = merged_annual.get(yr)
-            adopted_tag = None
-            if adopted_value is not None:
-                for tag, v in comparable.items():
-                    if v == adopted_value:
-                        adopted_tag = tag
-                        break
-
             conflicts.append({
                 "field": field_name,
                 "fiscal_year": yr,
                 "candidates": comparable,
-                "adopted_tag": adopted_tag,
-                "adopted_value": adopted_value,
+                "adopted_tag": None,
+                "adopted_value": None,
                 "max_ratio": round(ratio, 2),
             })
+
+    if conflicts:
+        adopted = _adopted_values(ticker)
+        for c in conflicts:
+            v = adopted.get((c["field"], c["fiscal_year"]))
+            if v is not None:
+                c["adopted_value"] = v
+                c["adopted_tag"] = next((t for t, tv in c["candidates"].items() if tv == v), None)
 
     status = "WARN" if conflicts else "OK"
     return {"ticker": ticker, "status": status, "conflicts": conflicts}
@@ -149,11 +167,12 @@ def check_revenue_tag_conflict(ticker: str, data_dir: str | None = None) -> dict
 
 def _format_conflict(c: dict) -> str:
     cand_str = ", ".join(f"{tag}=${v/1e6:,.1f}M" for tag, v in c["candidates"].items())
-    adopted_str = (
-        f"{c['adopted_tag']}=${c['adopted_value']/1e6:,.1f}M"
-        if c["adopted_tag"] is not None
-        else "不明（_extract_values_mergedの採用値と一致する候補なし）"
-    )
+    if c["adopted_tag"] is not None:
+        adopted_str = f"{c['adopted_tag']}=${c['adopted_value']/1e6:,.1f}M"
+    elif c["adopted_value"] is not None:
+        adopted_str = f"${c['adopted_value']/1e6:,.1f}M（どの候補タグとも一致しない: 補完・差し替えの値）"
+    else:
+        adopted_str = "不明（Layer3 にこの年の値なし）"
     return (
         f"  [WARN {c['field']} FY{c['fiscal_year']}] 候補タグ競合 (乖離{c['max_ratio']:.1f}倍): "
         f"{cand_str} → 採用値: {adopted_str}"
@@ -167,7 +186,7 @@ def main():
         print("対象銘柄が見つかりません。config/cik_lookup.csv を確認してください。")
         sys.exit(1)
 
-    print(f"=== Revenue系タグ競合チェック ===")
+    print("=== Revenue系タグ競合チェック ===")
     print(f"対象: {len(tickers)}銘柄 / 閾値: {CONFLICT_RATIO_THRESHOLD}倍")
     print()
 

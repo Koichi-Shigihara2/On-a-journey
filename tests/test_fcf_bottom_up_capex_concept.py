@@ -23,8 +23,7 @@ capital_expenditure抽出箇所）でそのタグのみを使用するよう配�
     python -m pytest tests/test_fcf_bottom_up_capex_concept.py -v
 """
 
-from common.sec_data.parser import SECParser
-from common.sec_data.quarterly import TICKER_RESTRICTIONS
+from common.sec_data.ticker_overrides import TICKER_RESTRICTIONS
 from common.sec_data.tag_definitions import TAG_CANDIDATES
 
 
@@ -42,76 +41,6 @@ class TestLyftCapexConceptOverride:
         （全体の候補に足すとFCX・VZの過去の値が変わる）"""
         assert "capex_concept" not in TICKER_RESTRICTIONS.get("LYFT", {})
         assert "VZ" not in TICKER_RESTRICTIONS   # 2026-11-23に登録を抹消（UNIVERSE-REBALANCE-2026Q4-1）
-        assert TICKER_RESTRICTIONS["LOAR"]["capex_concept"] == "PaymentsForProceedsFromProductiveAssets"
+        assert "LOAR" not in TICKER_RESTRICTIONS   # 段7e（2026-12-23）に外した。cf_lines（申告のCF計算書の行）が値を持つ
         for tag in ("PaymentsToAcquireOtherProductiveAssets", "PaymentsForProceedsFromProductiveAssets"):
             assert tag not in TAG_CANDIDATES["CAPITAL_EXPENDITURE"]
-
-    def test_standard_candidates_yield_nothing_for_lyft_shaped_data(self):
-        """標準4候補タグのいずれも申告されていない場合、
-        capex_concept未適用のままだとcapital_expenditureは抽出できない
-        （LYFTの実データ形状を模したケース、これが本タスク着手前の状態）"""
-        us_gaap = {
-            "CapitalizedComputerSoftwareAdditions": {"units": {"USD": [
-                _entry("2022-01-01", "2022-12-31", 12_100_000, fy=2022),
-            ]}},
-        }
-        parser = SECParser()
-        result = parser._extract_values_best_candidate(
-            us_gaap, list(TAG_CANDIDATES["CAPITAL_EXPENDITURE"]), fiscal_end_month=12,
-            anchor_month=12, anchor_day=31, field_name="capital_expenditure",
-        )
-        assert 2022 not in result["annual"]
-
-    def test_with_capex_concept_override_lyft_value_is_extracted(self):
-        """capex_concept適用後（xbrl_keysを単一タグに絞る、parser.py本体の
-        配線と同じ操作）はLYFTのソフトウェア資産化費用が抽出できる"""
-        us_gaap = {
-            "CapitalizedComputerSoftwareAdditions": {"units": {"USD": [
-                _entry("2022-01-01", "2022-12-31", 12_100_000, fy=2022),
-            ]}},
-        }
-        parser = SECParser()
-        result = parser._extract_values_best_candidate(
-            us_gaap, ["CapitalizedComputerSoftwareAdditions"],  # capex_concept適用後の状態
-            fiscal_end_month=12, anchor_month=12, anchor_day=31,
-            field_name="capital_expenditure",
-        )
-        assert result["annual"][2022] == 12_100_000
-
-
-class TestFloatDisclosureFields:
-    """[[FCF-CONVRATE-LOWER-DIVERGENCE-1]]: 決済/フロート型事業の運転資本
-    開示用フィールド（DCF計算には未使用、report.txt参考表示専用）"""
-
-    def test_insurance_reserves_and_restricted_cash_registered_as_instant_fields(self):
-        parser = SECParser()
-        assert "insurance_reserves" in parser.INSTANT_FACT_FIELDS
-        assert "restricted_cash" in parser.INSTANT_FACT_FIELDS
-
-    def test_insurance_reserves_extracted_from_accrued_insurance_current(self):
-        entry = _entry("2025-12-31", "2025-12-31", 2_180_426_000, fy=2025)
-        entry.pop("start")  # instant fact（start_dateを持たない）を模す
-        us_gaap = {"AccruedInsuranceCurrent": {"units": {"USD": [entry]}}}
-        parser = SECParser()
-        result = parser._extract_values_best_candidate(
-            us_gaap, ["AccruedInsuranceCurrent"], fiscal_end_month=12,
-            anchor_month=12, anchor_day=31, field_name="insurance_reserves",
-        )
-        assert result["annual"][2025] == 2_180_426_000
-
-    def test_restricted_cash_priority_order_prefers_first_available_tag(self):
-        e1 = _entry("2025-12-31", "2025-12-31", 143_917_060, fy=2025)
-        e1.pop("start")
-        e2 = _entry("2025-12-31", "2025-12-31", 164_984_711, fy=2025)
-        e2.pop("start")
-        us_gaap = {
-            "RestrictedCash": {"units": {"USD": [e1]}},
-            "RestrictedCashAndCashEquivalents": {"units": {"USD": [e2]}},
-        }
-        parser = SECParser()
-        result = parser._extract_values_best_candidate(
-            us_gaap, list(parser.XBRL_MAPPING["restricted_cash"]),
-            fiscal_end_month=12, anchor_month=12, anchor_day=31,
-            field_name="restricted_cash",
-        )
-        assert result["annual"][2025] == 143_917_060  # 優先タグ（RestrictedCash）を採用

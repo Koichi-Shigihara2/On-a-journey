@@ -1,6 +1,6 @@
 # PARSER-LAYER3-SINGLE-SOURCE-1 STEP 0（2026-11-11、読み取りと手元の試算のみ。実装・公開はしない）
 
-parser（`common/sec_data/parser.py`、年次`annual_YYYY.json`・四半期`quarterly_YYYYQn.json`）の値を、Layer3（`layer3_builder.build_ticker_store`。companyfactsとLayer2の候補定義から作り、`cf_lines`・`bs_lines`で欠けを補う）から作る案の調査。
+parser（`common/sec_data/parser.py`（段7eで削除済み）、年次`annual_YYYY.json`・四半期`quarterly_YYYYQn.json`）の値を、Layer3（`layer3_builder.build_ticker_store`。companyfactsとLayer2の候補定義から作り、`cf_lines`・`bs_lines`で欠けを補う）から作る案の調査。
 「Layer3」はこの文書では`build_ticker_store`の結果（41項目。申告の行の補いを含む）を指す。
 
 道具（再現）: `tools/sim/parser_l3/`（`parser_vs_l3.py`＝parserとLayer3を全銘柄・全期・全項目で比べる、`parser_overlay.py`＝parserの値をLayer3の値に置き換えた試算用のファイルを作る、`parser_redirect.py`＝`tools/sim/sim.py chain --hook`でparserの読みだけを差し替える）。値が違う2,884セルは`docs/architecture/PARSER_LAYER3_STEP0_diff_cells.csv`。

@@ -61,7 +61,7 @@
 
 | kind | 元の出力 | 銘柄数（件数） |
 |---|---|---|
-| `fy_collision` | `common/sec_data/data/{T}/fy_collision_log.json` | 8（194） |
+| `fy_collision` | `common/sec_data/data/{T}/fy_collision_log.json`（7d で削除済み） | 8（194） |
 | `fy_tag_mismatch` | `.../fy_tag_mismatch_log.json` | 12（336） |
 | `fye_boundary_collision` | `.../fye_boundary_collision_log.json` | 1（2） |
 | `bs_identity_violation` | `.../bs_identity_violations_log.json` | 48（153） |
@@ -92,7 +92,7 @@ C に入れたものも、`share_unit_fix`・`fixed_registry` のように値を
 |---|---|---|
 | `docs/value-monitor/tanuki_valuation/data/{T}/latest.json` | A・B・C | 保存済みのファイル（同じ実行で TANUKI が書いた後） |
 | `common/sec_data/data/_freshness.json` | A | 保存済みのファイル |
-| `common/sec_data/data/{T}/*_log.json`（parser の 6 種） | C | 保存済みのファイル |
+| `common/sec_data/data/{T}/*_log.json`（7d で削除済み）（parser の 6 種） | C | 保存済みのファイル |
 | `docs/value-monitor/stonks-silo/data/results.json` | B | 保存済みのファイル |
 | `docs/value-monitor/adjusted_eps_analyzer/data/{T}/quarterly.json` | B・C | 保存済みのファイル |
 | `common/market_data/{SYM}/market_data_violations_log.json`（`4ed11677f8`〈2026-10-22〉で削除） | C | 保存済みのファイル |

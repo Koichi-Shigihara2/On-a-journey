@@ -164,12 +164,6 @@ class TestRevenueTagFlag:
         pc._check_revenue_tags(result, company_facts)
         assert not any("③" in f for f in result.flags)
 
-    def test_uses_same_candidate_list_as_parser(self):
-        """独自の重複リストではなくparser.pyのXBRL_MAPPING["revenue"]を
-        そのまま流用していること"""
-        from common.sec_data.parser import SECParser
-        assert pc.REVENUE_TAG_CANDIDATES == tuple(SECParser.XBRL_MAPPING["revenue"])
-
 
 class TestRunPreflightCheck:
     """run_preflight_check()の統合的な挙動（CIK未登録・API失敗時の扱い）"""

@@ -659,7 +659,7 @@ diluted_shares, net_cash_per_share)`という関数へ切り出し、
 
 ### operating_income（営業利益）の再構成方式とprovenance（2026-08-16追記）
 
-`common/sec_data/parser.py`は`OperatingIncomeLoss`タグが欠落する年度
+`common/sec_data/parser.py`（段7eで削除済み）は`OperatingIncomeLoss`タグが欠落する年度
 （未報告、または過去に報告していたが開示を打ち切った銘柄。LLY/XOM/
 JNJ/KLAC/ASTS/COHRで確認、[[OPERATING-INCOME-EXTRACTION-GAP-1]]）に
 ついて、`SECParser._backfill_operating_income()`が2段階で再構成する
@@ -931,6 +931,7 @@ SCOREが`BUY`と判定されているが、**これは測定されたモート�
 ## データフロー（上流→下流）
 
 > 【2026-12-23 段7d】下の parser の検査ログ4種（fy_collision_log・fy_tag_mismatch_log・fye_boundary_collision_log・bs_identity_violations_log）と CHECK-22・23・24 は廃止・削除済み（CHECK-29 は bs_identity.py）。以下の記述は当時の経緯。
+> 【2026-12-23 段7e】`common/sec_data/parser.py`（SECParser）は削除済み（最後にあった commit は `d13e85ec62`）。年次・四半期のファイルは `layer3_files.py`、銘柄ごとの固定の表は `ticker_overrides.py`（旧 quarterly.py の TICKER_RESTRICTIONS）、タグ競合の検知は `revenue_tag_conflict_check.py`（Layer3 の側）。以下の parser.py の記述は当時の経緯。
 【SECデータ取得層】
 SEC EDGAR
 └─ common/sec_data/update.py
@@ -1119,7 +1120,7 @@ SEC EDGAR
 │    EXCLUDED_FIELDS（_COGS・RPO）新設・FIELD_CONCEPTS全キーの分類網羅性を
 │    モジュールロード時に検証する契約チェック（contracts.py::
 │    validate_field_classification()）も同時に追加済み。
-├─ parser.py         # XBRL解析
+├─ （parser.py は段7e〈2026-12-23〉で削除。年次・四半期のファイルは layer3_files.py、銘柄ごとの固定の表は ticker_overrides.py）
 │    **追記（CIK-DISCONTINUITY-OLDEST-YEAR-GAP-1 2026-07-20新設）**:
 │    `common/sec_data/fact_overrides.json`（`{TICKER: {YEAR: {reason, fields:
 │    {field: {value, ...}}}}}`）による年度・フィールド単位の個別上書き機構を
@@ -1129,7 +1130,7 @@ SEC EDGAR
 │    事業区分変更に伴う遡及修正値など、本人データ優先では当初申告値のまま
 │    残ってしまうケース向け）。ファイル不在時は空dictで無効化。
 │    **追記（[[SEC-DATA-REDESIGN-OPERATIONAL-POLICY-1]] 2026-08-05新設）**:
-│    `common/sec_data/fixed_registry.json`（`{TICKER: {YEAR: {fixed_at,
+│    `common/sec_data/fixed_registry.json`（7d で削除済み）（`{TICKER: {YEAR: {fixed_at,
 │    fixed_by, verified_against, fields_snapshot, snapshot_hash}}}`）による
 │    「フィックス」機構を追加。`fact_overrides.json`（値の個別上書き）とは
 │    役割が異なり、`_apply_fixed_registry_freeze()`が`_apply_fact_
@@ -1160,7 +1161,7 @@ SEC EDGAR
 │    凍結の後に凍結した入力から引き直す。入力が無く逆算の値そのものを
 │    凍結する年は、エントリの`frozen_derived`（項目の一覧）に書く（「逆算
 │    の凍結」の印。`operating_income`の逆算も式が複数のためこの印が要る）。
-│    テスト`tests/test_freeze_inputs_only.py`が登録の側を検査する。
+│    テスト`tests/test_freeze_inputs_only.py`（7d で削除済み）が登録の側を検査する。
 │    **追記（[[SECDATA-STORAGE-FRAGMENTATION-1]] 2026-08-05実装完了、
 │    新DB構築プロジェクト フェーズ1 Step1本線）**: `data/quarterly_
 │    {FYQ}.json`のpl/cf/shares区分が従来XBRL申告のYTD累積値のまま
@@ -1266,7 +1267,7 @@ SEC EDGAR
 │    ことが判明した）ため、`_fiscal_anchors_far_apart()`（(月,日)の循環距離が
 │    30日超かを判定。`fye_change_candidate_scan.py`のMIN_CLUSTER_DISTANCE_DAYS
 │    と同じ閾値）を追加の必須条件とし、決算日そのものが動いたケースのみに
-│    限定した。検知結果は`common/sec_data/data/{ticker}/fye_boundary_
+│    限定した。検知結果（7d で削除済み）は`common/sec_data/data/{ticker}/fye_boundary_
 │    collision_log.json`に記録（fy_collision_log.json等と同一パターン、
 │    0件でも毎回書き込み）。全100銘柄再生成でRCAT/LITE/WSTの3銘柄が該当
 │    （事前調査時点の想定はRCATのみだったが、LITE/WSTは単発の孤立した
@@ -2382,7 +2383,7 @@ Grok・SEC・FREDへの通信はこの1ファイルを通す。そろえるの�
 | 変更ファイル | 必要な追加作業 |
 |---|---|
 | quarterly.py / normalizer.py / ttm_calculator.py | 全銘柄TTM再生成（update.py）→ audit.py |
-| parser.py | 影響銘柄のupdate.py → audit.py。`XBRL_MAPPING`の`short_term_investments`/`long_term_debt`/`short_term_debt`/`rpo`候補タグリストは[[FY52WEEK-BS-NULL-SILENT-1]] Phase B Stage1（2026-07-19）で拡充済み（各フィールドの追加タグはコード内コメント参照）。**候補タグを追加する際は`quarterly.py`の`TICKER_RESTRICTIONS`（`ltdebt_concept`等の銘柄別override、SOFI-DATA-1）と衝突しないか個別確認すること**（SOFIは流動/非流動を分けず合算タグ`DebtLongtermAndShorttermCombinedAmount`を`long_term_debt`に固定済みのため、`short_term_debt`側に同種の合算タグを追加すると二重計上になる） |
+| parser.py（段7eで削除済み） | 影響銘柄のupdate.py → audit.py。`XBRL_MAPPING`の`short_term_investments`/`long_term_debt`/`short_term_debt`/`rpo`候補タグリストは[[FY52WEEK-BS-NULL-SILENT-1]] Phase B Stage1（2026-07-19）で拡充済み（各フィールドの追加タグはコード内コメント参照）。**候補タグを追加する際は`quarterly.py`の`TICKER_RESTRICTIONS`（`ltdebt_concept`等の銘柄別override、SOFI-DATA-1）と衝突しないか個別確認すること**（SOFIは流動/非流動を分けず合算タグ`DebtLongtermAndShorttermCombinedAmount`を`long_term_debt`に固定済みのため、`short_term_debt`側に同種の合算タグを追加すると二重計上になる） |
 | tag_definitions.py（TAG_CANDIDATES） | quarterly.py/parser.py双方に波及するため、変更前後で全銘柄のbuild_raw_table/_extract_values出力を比較し影響銘柄を特定（同日生成のcompany_facts.jsonで新旧比較すること。generated_atタイムスタンプ差だけで見かけ上の差分が出るため単純な過去ファイル比較は不可。raw/は2026-08-05にデッドコード除去のため廃止済み、normalized/の`generated_at`フィールドで同様の注意が必要）→ 影響銘柄のみupdate.py → audit.py |
 | contracts.py（FinancialEntry必須キー変更等） | quarterly.py::save_raw_table()・normalizer.py::save_normalized()の検証が全銘柄で走るため、変更後は全105銘柄のupdate.pyを実行しContractViolationが新規発生しないか確認 → report_consistency_check.py |
 | data_fetcher.py（TTMReader・_select_fcf_source） | 全銘柄fcf_list_raw/fcf_5yr_avgに影響するため全銘柄pipeline.py再実行 → report_consistency_check.py |

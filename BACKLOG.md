@@ -2402,46 +2402,6 @@ Layer3の保持期間（[[LAYER3-RETENTION-PERIOD-1]]）・日足の履歴（[[M
 ---
 
 
-### [PARSER-LAYER3-SINGLE-SOURCE-1] parserの年次・四半期がcompanyfactsから独自に値を選び、Layer3（cf_lines・bs_lines）と選び方が二重にある（SOUNのSPACの年・ZSのD&Aのタグ・CAKEの前年度末の列）
-**型・処置（2026-11-11 束ね）:** 型B・型C・根治策
-**優先度:** 高
-**分類:** SEC層 / `common/sec_data/parser.py`（年次`annual_YYYY.json`・四半期`quarterly_*.json`）とその読み手（TANUKI・STONKS・EPS ANALYZER・TAIL・screening・rcc）
-**登録日:** 2026-11-11
-**注（2026-11-23）:** 本件の調べに出るKULR・SPIR・BBAI・ONDS・XOM・FCX・VZ等は[[UNIVERSE-REBALANCE-2026Q4-1]]で登録を抹消した（過去の試算・記録はそのまま）
-**着手条件:** 段3は決定済み（2026-12-18）。次の作業の順は`PROJECT_STATUS.md`
-**発見:** FINDINGS 2026-11-04の3行（束ね: `docs/architecture/BUNDLING_2026-11-11.md`）。束ねた3件: (1) 年次がSPACの合併の年に器の会社の値を採る（SOUN 2021年・VRT 2018・2019年） (2) ZSのD&A（2024・2025年） (3) 四半期が前年度末の列を当期にする（CAKE）
-**残りの段の決定・案:** `docs/architecture/PARSER_LAYER3_REMAINING_STEP0.md`（§6 段の案、§8 決定 2026-12-18）。各段の経緯・試算は`PARSER_LAYER3_STEP0.md`・`_STAGE0`〜`_STAGE2_STEP0.md`
-
-#### 済んだ段
-- **STEP 0・決定（2026-11-11）**: 置き換えはLayer3の`val`（最新の申告）。保持期間は読み手が要る期間から導く。0で埋めない。各段の公開の前に、理論株価が5%を超えて動く銘柄・判定が変わる銘柄・保有銘柄は理由を原本で確かめて一覧にする（`PARSER_LAYER3_STEP0.md`）
-- **段0（2026-11-11 公開、ID `PARSER-LAYER3-SINGLE-SOURCE-1-0`、`PARSER_LAYER3_STAGE0.md`）**: Layer3の定義の修正（負債合計の候補・D&Aの部分概念・保持期間を`retention.py`で導く）。出力の変化0
-- **段1（2026-11-16 公開、ID `-1-1`、`PARSER_LAYER3_STAGE1.md`・`_STAGE1_STEP0.md`）**: 四半期の貸借対照表をLayer3の`val`に（`quarterly_bs.py`・`val_guard.py`・`bs_lines.prefer_face_debt`）。CAKEが直る。確認合格（2026-11-23）
-- **段2（2a＋2b、2026-12-01 公開、`PARSER_LAYER3_STAGE2_STEP0.md`）**: 四半期の CF・PL・株数・RPOの979セル。理論株価・判定の変化0。確認合格（手順56、2026-12-07）
-- **段3（2026-12-18 公開、ID `-1-3`、`PARSER_LAYER3_STAGE3.md`・`annual_layer3.py`）**: 年次の定義の違い454セルのうち346セルをLayer3の`val`に（凍結87・Layer3が0 11・粗利の整合で取消6・EPS株数4は置き換えず）。原本でD&A・キャペックスはLayer3が正。ZSのD&Aが直る。理論株価9銘柄（MSCI +12.2%・GEV −4.2%ほか）・判定0・保有0・scope28銘柄
-- **段4（2026-12-19 公開、ID `-1-4`、`PARSER_LAYER3_STAGE4.md`・`basis_mix.latest_annual_accn`・`annual_layer3.replace_record`の`basis_accn`）**: 年次の PL・EPS・株数の改訂91セル（21銘柄）を、最新の10-Kの申告が`val`を持つ年だけ Layer3 の`val`に（案B）。理論株価5銘柄（WDC +12.0%・SNPS +1.6%・DOCN +0.6%・RCAT −0.5%・CRDO −0.1%）・判定 SNPS TRIM→HOLD だけ・保有0・scope7銘柄・scopeの外0。SOUN・VRTのSPACの年は印だけ（[[PARSER-LAYER3-SPAC-YEAR-1]]）。確認合格（公開の読み合い、2026-12-19）
-- **段5（2026-12-19 公開、ID `-1-5`、`PARSER_LAYER3_STAGE5.md`）**: 年次のCFの改訂（営業CF・SBC・買戻し）を段4と同じ`basis_accn`の規則で置き換え。5セル・4銘柄・理論株価0・判定0・scope ENTG 1銘柄。粗利の整合の取り消しで parser の出所が消える不具合も直した。読み合い合格（TANUKI 50467730662→HypeCore 50469215848→TANUKI 50469396358）: 変化は ENTG の moat_score と FCF 履歴1セルだけ、IV・判定は全銘柄同じ
-- **段6（2026-12-19 公開、ID `-1-6`、`PARSER_LAYER3_STAGE6.md`・`_STEP0.md`）**: 案A。年次の保持期間を14年・14年より古い年次ファイル301本を削除・年次のBSをLayer3に・粗利をLayer3で作る（年次）・BSの改訂20セル・SPACの年を規則（`basis_mix.shell_year_ends`）で・MPWRの買戻しを`fact_overrides.json`で。moatの粗利率は売上の重みの1つの読み方（3年度の合計÷合計）、売上・売上原価・粗利は同じ申告からまとめて置き換え。読み合い合格（TANUKI 50488603116→HypeCore 50490236622→TANUKI 50490466689）: 理論株価・判定の変化0、moat_scoreの変化は87銘柄でscopeの外0。squash 1 commit（`bc22e800be`）
-
-#### 残りの段
-- **STEP 0（2026-12-18、`PARSER_LAYER3_REMAINING_STEP0.md`・`_annual_cells.csv`）**: 四半期はparserの独自の選び方が残らない。年次は全部parserのまま（例外は年次キャペックスの`cf_lines`とFCFの式）。Layer3との違い1,372セル・96銘柄（定義の違い454・改訂718・丸め200）。全部を`val`にすると理論株価18銘柄・判定2〈WDC・SNPS〉・保有0、定義の違いだけなら10銘柄・判定0・保有0。改訂の置き換えは基準の混在（WDC +147%）が出る
-- 先に片付ける件（`LAYER3-DA-PARTIAL-CONCEPT-MRVL-1`）は 2026-12-19 に完了（BACKLOG_DONE）。次は段4
-- **段7（STEP 0 済 2026-12-19・7b の STEP 0 済 2026-12-20〈`PARSER_LAYER3_STAGE7B_STEP0.md`、欠けの直しは現金・長期債務のタグ・年次の営業利益の逆算・RPO の4つで理論株価が動く銘柄 16→8〉、`PARSER_LAYER3_STAGE7_STEP0.md`。案: 7a 年度ラベルを fiscal_label.py の1か所へ〈出力0・実装済 2026-12-20 ブランチ parser-layer3-stage7a・公開は12-20のSEC Data Update確認後〉→7b Layer3 の欠けを直す〈理論株価が動く唯一の段。実装済 2026-12-20 ブランチ parser-layer3-stage7b〈長期債務・現金のタグ・年次の営業利益の逆算〈GP法・pretax法〉・RPO の代用廃止＋AMZN fill_missing〉、試算 101銘柄中9銘柄・判定1〈GEV HOLD→WATCH、ROIC の期のずれが直った〉・保有 SOUN −0.2%、scope PARSER-LAYER3-SINGLE-SOURCE-1-7、公開は7aの公開の後に1回、結果は PARSER_LAYER3_STAGE7B_STEP0.md §9〉→7c 書き手を替え凍結を廃止〈実装済 2026-12-20 ブランチ parser-layer3-stage7c: 書き手は layer3_files.py・凍結〈fixed_registry.json〉と CHECK-22/23/24 を廃止・CHECK-29 は bs_identity.py・CHECK-31 はファイルの再現、試算 101銘柄中10銘柄・判定0・保有 SOUN −0.2%、scope PARSER-LAYER3-SINGLE-SOURCE-1-8、公開は7a→7b→ROIC の後、結果は PARSER_LAYER3_STAGE7_STEP0.md §7.2・PARSER_LAYER3_STAGE7C_FROZEN_CELLS.md〉→**7c-2: b1（first_val を全候補タグで最も早い申告の値に）・b3（OtherLongTermDebt を候補から外す）・c1（短期債務・短期投資を複数行の足し合わせに）を規則の1か所で直す。全銘柄の試算を通し、直ったセルから印（val_guard.KNOWN_ERRORS_ANNUAL の PARSER-LAYER3-7C2-1、38セル）を外す。7d の前に行う→縮めて閉じた〈2026-12-23: b1 は入れない・fact_overrides 2件と CSGP の印だけ。7c-2 は 7d の前提ではない。理由は STEP 0 の決定〉**（**STEP 0 済 2026-12-23〈PARSER_LAYER3_STAGE7C2_STEP0.md〉: b1 は売上・売上原価だけなら規則で直る〈56セル・価格0〉、b3 は規則では直せず〈MRVL・RBRK が壊れる〉CSGP 2019 は fact_overrides、c1 はタグの足し合わせが二重計上で規則では直せず、AMD 2022 D&A は fact_overrides。案1〈勧め〉＝b1 規則＋2セルの override・印38→33、案2＝案1＋c1 の33セルを原本で個別に直す。決めるのはチャット側**）（印と b2 の fact_overrides〈CDNS・INTU 2025 の売上原価〉は実装済 2026-12-20）→7d データを消す→7e parser.py を消す）**: parserの廃止（`fixed_registry.json`・`fact_overrides.json`・`dimension_aggregate_registry.json`・期の割り当ての衝突の検知・`insurance_reserves`・`restricted_cash`・`free_cash_flow`・`*_provenance`の移し先）。読み手は変えない
-- 別件: `WARN-INV-6b`のSECの16件の仕分け（`docs/architecture/INV6B_UNREAD_KEYS_2026-11-28.md`）。LAYER3-QUARTERLY-KNOWN-ERRORS-1は置き換えの前に直す必要なし（REMAINING_STEP0 §5）
-
-#### 決まり
-- 置き換えはLayer3の`val`。0で埋めない。parserにない項目は足さない。読み手は変えない
-- 保持期間は読み手が要る一番長い期間から導く（手で年数を書かない）。古い年はparserに残さず捨てる
-- 基準の混在を作らない（改訂は同じ申告の系列で揃える）。新しい規則は作らず既存の仕組みを広げる
-- 計算方法の変更の手順（`CLAUDE_CODE_PROCEDURES.md`）で行う: scope・派生ファイル・読み合い・印。各段で前後比較（tools/sim）をとり、scopeの外の変化0を確かめる
-
-#### 投資判断への影響
-あり（小さい）。段3は10銘柄の理論株価が動く（MSCI +12.2%・GEV −4.2%ほか）。判定0・保有0（試算）
-
-#### 規模の見込み
-大（段3〜7）
-
----
-
 ### [OUTPUT-INVENTORY-COMMON-LAYER-1] 出力の一覧（CHECK-INV）に`common/`直下の出力の段階が無く、画面が読むキーに書き手が無い場合も検査していない
 **型・処置（2026-11-11 束ね）:** 型A・型E・根治策
 **優先度:** 中
@@ -5384,19 +5344,6 @@ common/sec_data統合フェーズ1）の着手条件「[[CAPEX-SIGN-UNNORMALIZED
 次セッションの筆頭候補自体は変更しない。
 
 ---
-
-### [SEC-CHECK-LOGS-READER-1] rcc だけが読む SEC 層の検査ログ4種（412ファイル）を、検査が要るかを決めてから扱いを決める
-**型・処置:** 型A（読み手が検査だけの出力）・登録だけ（実装は許可されていない）
-**優先度:** 低
-**分類:** SEC層 / `common/sec_data/parser.py`（書き手）・`common/sec_data/report_consistency_check.py`（読み手）
-**登録日:** 2026-12-19
-**発見:** `docs/architecture/CLEANUP_CANDIDATES_2026-12-19.md` §1（CHECK-INV の洗い出し）。2026-12-19 の削除の依頼で「e は消さない」と決めた
-
-#### 内容
-- 対象: `common/sec_data/data/{T}/` の `bs_identity_violations_log.json`・`fy_collision_log.json`・`fy_tag_mismatch_log.json`・`fye_boundary_collision_log.json`（各103ファイル、計412ファイル・約 181 KB）。読み手は rcc（`report_consistency_check.py`）の読み関数4つと CHECK-41 系・`tests/test_check41_registration_ng.py`・`tests/test_registration_consistency_gate.py` だけで、計算・画面は読まない
-- 先に決めること: これらの検査（登録の整合）が今も要るか。要らなければ検査・テストごと外し、要るなら残す。そのあとで、ログの扱い（書き続ける・置き場を変える・消す）を決める
-- 消すとコードで約 120〜180 行（parser の書き込み・rcc の読み関数と分岐・テスト）とデータ412ファイルが減る見込み（数え直しは STEP 0 で）
-- 関連: `docs/architecture/CLEANUP_CANDIDATES_2026-12-19.md` §1・§6（上位5件の5つ目）
 
 ### [RCC-CONDITIONAL-WARN-SPLIT-1] rcc の WARN の合計に、条件つきで出入りするもの（IV 過大の疑い・絞った実行のときだけのキー）が混ざる
 **型・処置:** 型C（検査の数え方）・登録だけ（実装は許可されていない）

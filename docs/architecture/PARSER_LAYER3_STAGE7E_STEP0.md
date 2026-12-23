@@ -6,7 +6,7 @@
 
 1. `parser.py`（3,336 行）は**本番の経路から外れている**。import するのは `__init__.py` の export・`revenue_tag_conflict_check.py`（`update.py` が登録のときに呼ぶ）・`fye_change_candidate_scan.py`（手で動かす）の 3 つだけ。年次・四半期ファイルは Layer3（`layer3_files.py`）が作り、parser は何も書かない。
 2. **試算（本番の入口 `process_ticker` を 103 銘柄全部）**: parser を import できないスタブにし、タグ競合の検査を差し替え、GOOGL の注記だけのキーと HEI の現金の固定を外した状態で回すと、`data/`・`normalized/`・`ttm/` の**実質の変更は 0**（丸めと時刻だけの 206 ファイルは戻した）。読み手が読むファイルが同じなので、理論株価・判定・保有・全出力の変化は 0。
-3. `TICKER_RESTRICTIONS` 13 銘柄のうち、**外せるのは GOOGL（誰も読まないキーだけ）と HEI（外しても 0 セル）の 2 つ**。残り 11 銘柄は外すと値が変わる。`fact_overrides.json` は年次のセルにしか当てられないので、四半期・TTM に値を持つ 11 銘柄は**どれも `fact_overrides` で済まず、Layer3 の設定として残す**（表だけ `quarterly.py` から新しい `common/sec_data/ticker_overrides.py` に移す）。
+3. `TICKER_RESTRICTIONS` 13 銘柄のうち、**外せるのは GOOGL（誰も読まないキーだけ）と HEI（外しても 0 セル）の 2 つ**。残り 11 銘柄は外すと値が変わる。`fact_overrides.json` は年次のセルにしか当てられないので、四半期・TTM に値を持つ 11 銘柄は**どれも `fact_overrides` で済まず、Layer3 の設定として残す**（表だけ `quarterly.py` から新しい `common/sec_data/ticker_overrides.py`（これから作る） に移す）。
 4. 機械的な判定は 5 つの条件を試した。**全銘柄に広がらず・どちらが正かを決められるものは無かった**（§2.2）。固定のまま Layer3 の設定にする。
 5. テスト: `SECParser` を import するのは **22 ファイル**（そのうち 8 ファイル 1,646 行は全部 parser のテスト）。parser に当たるテストは 108 件・約 1,516 行。Layer3 に同じ検査が**既にあるもの**と**無いもの**に分けた（§3）。無いのは 3 件（SPAC の年の判定・タグ競合の検知・粗利の欠けの場合分け）で、Layer3 のテストに足す。
 6. 消せる行数の見込み: 本番コード約 −3,400 行・テスト約 −1,900 行（足す約 130 行を引いた後）。合計 約 −5,300 行。
@@ -53,7 +53,7 @@
 
 ### 2.1 Layer3 の設定として残す形
 
-表（`quarterly.py` 22〜292 行、約 270 行）を新しい `common/sec_data/ticker_overrides.py` に**そのまま移す**（コメントが出所の記録なので消さない）。GOOGL と HEI の固定は消す。読み手は `layer3_builder.py`（66・259〜340 行）・`quarterly.py`（497・984 行。normalized の経路）・`reader.py:472`・テスト 4 ファイルで、import 先を替える。`quarterly.py` に表の写しは残さない。
+表（`quarterly.py` 22〜292 行、約 270 行）を新しい `common/sec_data/ticker_overrides.py`（これから作る） に**そのまま移す**（コメントが出所の記録なので消さない）。GOOGL と HEI の固定は消す。読み手は `layer3_builder.py`（66・259〜340 行）・`quarterly.py`（497・984 行。normalized の経路）・`reader.py:472`・テスト 4 ファイルで、import 先を替える。`quarterly.py` に表の写しは残さない。
 
 ### 2.2 機械的な判定を試した記録（5 つの条件）
 
@@ -123,3 +123,40 @@ parser のテストにあった旧会社名（`former_names`）の期間によ�
 5. 3 つのゲート（pytest・audit・rcc）→ push → kaihatsu に統合 → 読み合い。
 
 **判断を仰ぐこと**: (a) LOAR の固定を外すか（TTM の FCF 2 セル +0.35%）。(b) CPRT の現金に fallback を入れるか（§2.3、別の件）。MSFT の D&A の固定の理由は原本で確かめていない。
+
+## 決定（2026-12-23）
+
+方針: **TICKER_RESTRICTIONS は、外した値が原本と合う銘柄は外す。合わない銘柄は理由を書いて Layer3 の設定（`ticker_overrides.py`）として残す。** LOAR の capex・MSFT の D&A・CPRT の現金は、原本の CF 計算書・貸借対照表で決めた。
+
+| 銘柄 | 決定 | 原本で確かめたこと |
+|---|---|---|
+| GOOGL | 外す | 誰も読まない注記だけ（0 セル） |
+| HEI | 外す | 外しても 0 セル |
+| LOAR（capex） | **外す** | 外すと cf_lines（申告のCF計算書の行）の値になり、TTM（2025-09-30）の CapEx は 10,280→9,958（千ドル）、FCF は 92,305→92,627（+0.35%）。原本: 10-Q 2025-11-12（accn 0001193125-25-276199）の CF 計算書は 2025年の9か月 7,493・前年の9か月 **6,406**（2024-11-13 の10-Q では 6,084 だった組み替え後の値）、FY2024 は 8,871。外した値は 8,871＋7,493−6,406＝9,958 で、**同じ10-Qの当期と前年の累計どうしの差**になる。固定は古い 6,084 を引いて基準が混ざる（Q4-IMPLIED-BASIS-MIX-1 と同じ型） |
+| CPRT（現金） | **外す** | `bs_lines` の貸借対照表の行の概念: FY2022 までは `CashAndCashEquivalentsAtCarryingValue`、**FY2023 の10-K（2023-09-28）以降は行のタグ自体が `CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents`**（以降の10-Q・10-K 全部）。固定すると2023年以降が欠けていた。外すと年次 2023〜2026・四半期 10 期（14 セル、FY2026 1,907.9M）が貸借対照表の行の値で埋まり、2022年以前は変わらない |
+| CPRT（売上原価） | 残す | `CostDirectMaterial`（「Cost of vehicle sales」）。標準候補に無く、LYFT 等は別の意味で使う |
+| MSFT（D&A 除外） | **残す** | CF 計算書の行は「Depreciation, amortization, and other」（FY2026 10-K accn 0001193125-26-323660 の R6: FY2026 38,534・FY2025 29,433・FY2024 20,958、百万ドル）。company_facts に合計のタグが無く、外すと入る部分和（Depreciation＋AmortizationOfIntangibleAssets）は FY2025 28.0B・FY2024 20.0B で行より小さい。原本と合わないので残し、理由を `ticker_overrides.py` に書いた |
+| SOFI・IONQ・KLAC・TER・V・CEG・JOBY・NVDA | 残す | §2 の表のとおり（外すと 24〜768 セルが動く。四半期にも効くので `fact_overrides` では当てられない）。機械的な判定を 5 条件試した記録は §2.2 |
+
+残す 10 銘柄は `common/sec_data/ticker_overrides.py` に移し、各銘柄のコメントに固定の理由を残した。モジュールの先頭から §2.2 を指す。
+
+### 0. rcc の WARN 210→224 の 14 件
+
+bot のデータ更新ではない。**14 件はすべて WARN-68（文書のパスが無い）**:
+
+- 12 件: 7d で消した検査ログ（`fy_collision_log.json`・`fy_tag_mismatch_log.json`・`bs_identity_violations_log.json`・`fye_boundary_collision_log.json`・`*_log.json`）のパスが残る文書（`INV6B_UNREAD_KEYS_2026-11-28.md` 8・`TICKER_EXCEPTION_LEDGER.md` 2・`CLEANUP_CANDIDATES_2026-12-19.md` 1・`SYSTEM_MAP.md` 1）。7d の文書側の取りこぼし。
+- 2 件: この STEP 0 が書いた「これから作る」`ticker_overrides.py`（行に「これから作る」と書いていなかった）。
+
+12 件の行に「（7d で削除済み）」、2 件に「（これから作る）」を書き足して消した（7e の実装で `ticker_overrides.py` ができたので、後者は実在するパスになる）。
+
+## 実装の結果（2026-12-23、ブランチ `parser-layer3-stage7e`）
+
+- **消したもの**: `parser.py`（3,336 行）・parser のテスト 8 ファイル（1,646 行）・ほか 14 ファイルの parser のテスト（約 480 行）・`__init__.py` の export。`quarterly.py` の表（約 270 行）は `ticker_overrides.py` に移した（GOOGL・HEI・LOAR と CPRT の現金は外した）。
+- **足したもの**: `ticker_overrides.py`・Layer3 のテスト 9 件（`tests/test_layer3_stage7e.py`: SPAC の年・タグ競合の検知・粗利の欠けの場合分け）・固定が戻らないテスト 2 件。`revenue_tag_conflict_check.py` を Layer3 の側で書き直し、`fye_change_candidate_scan.py` は `fiscal_label.FISCAL_DETECTION_KEYS` に差し替えた。
+- **試算（本番の入口 `process_ticker` を 103 銘柄、実装後のコード）**: 実質の変更は CPRT の現金 14 セル（年次 2023〜2026・四半期 10 期。来歴を含め 70 セル）と LOAR の TTM（FCF 92.305→92.627M・CapEx 10.280→9.958M）だけ。**外した制限の分だけで、ほかは 0**（`ok 103 bad []`）。
+- **読み合いの試算（TANUKI→HypeCore→TANUKI、公開のとおりの順、sim.py chain）**: 101 銘柄のうち理論株価が変わるのは **CPRT 23.21→24.35（+4.9%、TRIM→HOLD）と LOAR 24.68→24.72（+0.1%）の 2 銘柄だけ**。判定が変わるのは CPRT の 1 件。保有 11 銘柄は 0 変化（CPRT・LOAR は保有ではない）。CPRT は現金が欠けていたのが貸借対照表の行の値で入った分、LOAR は同じ10-Qの当期と前年の累計どうしの差になった分で、決定の欄で説明がつく。
+- **計算方法の変更の印**: `config/method_change.json` に `PARSER-LAYER3-SINGLE-SOURCE-1-9`（scope は CPRT・LOAR。`sim.py scope --write` で作った）。
+- **消えた行数（`python tools/count_close.py` の出力。実装の commit の中身と直前 `d13e85ec62` の比較）**: Python（本番側）82,450行・197ファイル → **79,109行・197ファイル（−3,341行。`parser.py` −1・`ticker_overrides.py` +1）**、テスト 48,147行・256ファイル → **46,165行・249ファイル（−1,982行）**。見込み（本番 −3,400・テスト −1,900）とほぼ同じ。
+- **二重の規則の検出器**: rcc の CHECK-INV-3（二重の規則）は NG 0・WARN 0 のまま。`parser.py` が持っていた「タグ候補を選ぶ規則」の写しが消えたので、二重は減る方向。
+- **ゲート**: pytest（`tests/ src/subport/day_trade/test_logic.py`）3495 passed・4 skipped（parser のテストを消した分、前の 3598 から減った）、audit 0、rcc NG 0。CPRT・LOAR の派生ファイル（CPRT の年次 4・四半期 10、LOAR の TTM）は新しいコードで作り直して同じ commit に入れた（入れないと rcc の CHECK-31「ファイルが Layer3 から作り直した値と違う」が NG 14 件になる）。
+- **rcc の WARN**: 210→224 の 14 件（上の「0.」）は直した。実装でさらに、消した `common/sec_data/parser.py` のパスが残る文書の行 20 件が WARN-68 に出たので、行に「（段7eで削除済み）」と書いて消した。

@@ -44,7 +44,7 @@ BUG-CON-YTD-1等）を経て確定した実装のため、重複再実装によ�
   （Q4以外の任意欠落四半期の逆算）
 - normalizer.py::_calc_gross_profit() 相当
   （Revenue - cost_of_revenue からのGrossProfit逆算）
-- quarterly.py::TICKER_RESTRICTIONS 相当の銘柄別override
+- ticker_overrides.py::TICKER_RESTRICTIONS の銘柄別override
   （MSFTのexcludeのみ簡易反映、他8銘柄は未移行）
 - quarterly.py::_FALLBACK_MIN/_FALLBACK_MIN_FIELDS 相当の
   「件数が少なければより多いフォールバックを採用」ロジック
@@ -63,7 +63,8 @@ import re
 from collections import defaultdict
 from datetime import date, datetime, timedelta
 
-from .quarterly import TICKER_RESTRICTIONS, _classify_period, _process_entries, earliest_filed_by_period
+from .quarterly import _classify_period, _process_entries, earliest_filed_by_period
+from .ticker_overrides import TICKER_RESTRICTIONS
 from .fact_selection import select_latest_filed  # noqa: F401  (contract of _process_entries)
 from .fact_selection import ZERO_TERM, abs_entry, abs_term, derive, set_derived, strip_asof
 from .q4_implied import _SNAKE_TO_PASCAL, build_q4_implied_entries
@@ -256,7 +257,7 @@ def load_concept_definitions() -> dict:
 
 
 # ---------------------------------------------------------------------------
-# 銘柄別の上書き設定（quarterly.py::TICKER_RESTRICTIONSが唯一の正）
+# 銘柄別の上書き設定（ticker_overrides.py::TICKER_RESTRICTIONSが唯一の正）
 # ---------------------------------------------------------------------------
 # [[TICKER-OVERRIDES-SINGLE-SOURCE-1]]（2026-09-24）: 従来はconfig/
 # sec_concept_definitions.jsonのticker_overridesへ2026-07-24に一度だけ移行した

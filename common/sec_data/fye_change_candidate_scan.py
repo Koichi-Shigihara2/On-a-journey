@@ -5,7 +5,7 @@ common/sec_data/fye_change_candidate_scan.py
 
 FYE-CHANGE-BOUNDARY-COLLISION-BLIND-1の設計調査時に、105銘柄全体を
 一時的にスキャンして手法として使ったもの（RCAT/ELF/MSCI/NOWの4銘柄を検出）を、
-独立ツールとして常設化した。`parser.py::_detect_fiscal_anchor_date()`が
+独立ツールとして常設化した。`fiscal_label.detect_fiscal_anchor_date()`が
 既に使っている`common/sec_data/utils.py::_cluster_fiscal_anchor_candidates()`
 （ARCH-DATA-1ステージ2導入、JNJ/TDY型の52/53週対応）をそのまま再利用する。
 
@@ -33,7 +33,7 @@ import sys
 from datetime import datetime
 
 from .fetcher import load_company_facts
-from .parser import SECParser
+from .fiscal_label import FISCAL_DETECTION_KEYS
 from .tickers import get_tanuki_tickers
 from .utils import _cluster_fiscal_anchor_candidates
 
@@ -50,7 +50,7 @@ def _build_day_counts(us_gaap: dict, candidate_keys: list) -> dict:
     """
     common/sec_data/utils.py::detect_fiscal_anchor_date()と同一の入力構築
     ロジック（本人10-K annualエントリ・340-380日の真の年次期間のend日）を
-    再利用する。parser.py本体を変更せず、ここで独立に再実装する
+    再利用する。ここで独立に再実装する
     （detect_fiscal_anchor_date()自体はクラスタ選定後の代表日1点のみを
     返す設計のため、クラスタ一覧そのものが欲しい本ツールでは低レベルの
     day_counts構築部分だけを共有する）。
@@ -88,7 +88,7 @@ def _circular_distance(doy1: int, doy2: int) -> int:
     return min(d, 366 - d)
 
 
-def scan_ticker(parser: SECParser, ticker: str) -> dict | None:
+def scan_ticker(ticker: str, data_dir: str | None = None) -> dict | None:
     """
     1銘柄をスキャンし、候補に該当する場合のみ詳細dictを返す
     （非該当の場合はNone）。
@@ -97,11 +97,11 @@ def scan_ticker(parser: SECParser, ticker: str) -> dict | None:
         {"ticker": str, "clusters": [(support, [(month,day), ...]), ...],
          "max_distance_days": int} または None
     """
-    cf = load_company_facts(ticker, data_dir=parser.data_dir)
+    cf = load_company_facts(ticker, data_dir=data_dir)
     if not cf:
         return None
     us_gaap = cf.get("facts", {}).get("us-gaap", {})
-    candidate_keys = parser._fiscal_detection_keys()
+    candidate_keys = list(FISCAL_DETECTION_KEYS)
     day_counts = _build_day_counts(us_gaap, candidate_keys)
     clusters = _cluster_fiscal_anchor_candidates(day_counts)
 
@@ -136,8 +136,6 @@ def main():
         print("対象銘柄が見つかりません。config/cik_lookup.csv を確認してください。")
         sys.exit(1)
 
-    parser = SECParser()
-
     print("=== 決算期変更（FYE change）候補スキャン ===")
     print(f"対象: {len(tickers)}銘柄 / "
           f"クラスタ最小支持度: {MIN_CLUSTER_SUPPORT} / 最小循環距離: {MIN_CLUSTER_DISTANCE_DAYS}日")
@@ -148,7 +146,7 @@ def main():
 
     candidates = []
     for ticker in tickers:
-        result = scan_ticker(parser, ticker)
+        result = scan_ticker(ticker)
         if result:
             candidates.append(result)
 

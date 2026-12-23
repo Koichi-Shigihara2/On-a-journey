@@ -4,15 +4,7 @@ import os
 
 from common.sec_data import layer3_files as lf
 from common.sec_data.layer3_builder import load_concept_definitions
-from common.sec_data.parser import SECParser
 from common.sec_data.tag_definitions import TAG_CANDIDATES
-
-
-def test_rpo_candidates_are_only_the_two_real_tags_everywhere():
-    want = ["RevenueRemainingPerformanceObligation", "RemainingPerformanceObligation"]
-    assert list(TAG_CANDIDATES["RPO"]) == want
-    assert SECParser.XBRL_MAPPING["rpo"] == want
-    assert load_concept_definitions()["fields"]["rpo"]["candidates"] == want
 
 
 def test_fill_missing_override_fills_a_missing_cell_with_citation(monkeypatch):

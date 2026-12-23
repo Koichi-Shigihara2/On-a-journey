@@ -96,8 +96,7 @@ def test_record_key_order_follows_the_old_files():
 
 def test_writer_is_one_place_and_parser_does_not_write():
     here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    parser = open(os.path.join(here, "common", "sec_data", "parser.py"), encoding="utf-8").read()
-    assert "def save_parsed_data" not in parser and "def parse_and_save" not in parser
+    assert not os.path.exists(os.path.join(here, "common", "sec_data", "parser.py"))   # 段7e（2026-12-23）に削除。書き手は layer3_files.py だけ
     assert not os.path.exists(os.path.join(here, "common", "sec_data", "fixed_registry.json"))
     update = open(os.path.join(here, "common", "sec_data", "update.py"), encoding="utf-8").read()
     assert "write_files(ticker, data_dir)" in update and "parse_and_save" not in update

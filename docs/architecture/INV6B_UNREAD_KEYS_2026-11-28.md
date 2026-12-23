@@ -15,14 +15,14 @@
 | `aligned_to_sibling_accn` | common/sec_data/data/{T}/annual_{YYYY}.json | B 残す | 年次・四半期の取り込みの補正・突き合わせの印（どの補正を当てたかの根拠。`*_log.json` と合わせて人が確かめる） |
 | `annual_fill_max_days` | docs/common/sec_data/rotce/_summary.json | B 残す | ROTCE の P/TBV のパーセンタイルの根拠・基準の記録（`percentile` の `signal` を読む側は読み、根拠のキーは検証用） |
 | `bs_tag_sources` | common/sec_data/data/{T}/annual_{YYYY}.json、common/sec_data/data/{T}/quarterly_{Q}.json | B 残す | 年次・四半期の取り込みの補正・突き合わせの印（どの補正を当てたかの根拠。`*_log.json` と合わせて人が確かめる） |
-| `computed_year` | common/sec_data/data/{T}/fy_tag_mismatch_log.json | B 残す | 取り込みの監査ログ・出所の記録（`*_log.json`・`bs_lines`・`cf_lines`・`submissions`）。人が確かめる |
+| `computed_year` | common/sec_data/data/{T}/fy_tag_mismatch_log.json（7d で削除済み） | B 残す | 取り込みの監査ログ・出所の記録（`*_log.json`・`bs_lines`・`cf_lines`・`submissions`）。人が確かめる |
 | `cross_check` | common/sec_data/data/{T}/annual_{YYYY}.json | B 残す | 年次・四半期の取り込みの補正・突き合わせの印（どの補正を当てたかの根拠。`*_log.json` と合わせて人が確かめる） |
-| `diff_base` | common/sec_data/data/{T}/bs_identity_violations_log.json | B 残す | 取り込みの監査ログ・出所の記録（`*_log.json`・`bs_lines`・`cf_lines`・`submissions`）。人が確かめる |
-| `diff_base_pct` | common/sec_data/data/{T}/bs_identity_violations_log.json | B 残す | 取り込みの監査ログ・出所の記録（`*_log.json`・`bs_lines`・`cf_lines`・`submissions`）。人が確かめる |
-| `diff_extended` | common/sec_data/data/{T}/bs_identity_violations_log.json | B 残す | 取り込みの監査ログ・出所の記録（`*_log.json`・`bs_lines`・`cf_lines`・`submissions`）。人が確かめる |
+| `diff_base` | common/sec_data/data/{T}/bs_identity_violations_log.json（7d で削除済み） | B 残す | 取り込みの監査ログ・出所の記録（`*_log.json`・`bs_lines`・`cf_lines`・`submissions`）。人が確かめる |
+| `diff_base_pct` | common/sec_data/data/{T}/bs_identity_violations_log.json（7d で削除済み） | B 残す | 取り込みの監査ログ・出所の記録（`*_log.json`・`bs_lines`・`cf_lines`・`submissions`）。人が確かめる |
+| `diff_extended` | common/sec_data/data/{T}/bs_identity_violations_log.json（7d で削除済み） | B 残す | 取り込みの監査ログ・出所の記録（`*_log.json`・`bs_lines`・`cf_lines`・`submissions`）。人が確かめる |
 | `dimension_aggregate_applied` | common/sec_data/data/{T}/annual_{YYYY}.json | B 残す | 年次・四半期の取り込みの補正・突き合わせの印（どの補正を当てたかの根拠。`*_log.json` と合わせて人が確かめる） |
 | `eps_basic` | common/sec_data/data/{T}/annual_{YYYY}.json、common/sec_data/data/{T}/quarterly_{Q}.json | D 要判断 | Layer3 の項目。`PARSER_LAYER3_*_STEP0.md` に出てくるので、段階〈段2b・段3 年次〉で読み手を作るか決める。決まるまで『これから作る：[[PARSER-LAYER3-SINGLE-SOURCE-1]] の段階』と注記する案 |
-| `extra_components` | common/sec_data/data/{T}/bs_identity_violations_log.json | B 残す | 取り込みの監査ログ・出所の記録（`*_log.json`・`bs_lines`・`cf_lines`・`submissions`）。人が確かめる |
+| `extra_components` | common/sec_data/data/{T}/bs_identity_violations_log.json（7d で削除済み） | B 残す | 取り込みの監査ログ・出所の記録（`*_log.json`・`bs_lines`・`cf_lines`・`submissions`）。人が確かめる |
 | `finance_lease_payments` | common/sec_data/ttm/{T}_ttm_series.json | C 消す候補 | 読み手の予定が文書・BACKLOG・コードに無い。取り込みはしているが使っていない項目。書き出しごと消す案（PARSER-LAYER3 の段3〈年次〉で一緒に） |
 | `financing_cash_flow` | common/sec_data/ttm/{T}_ttm_series.json | C 消す候補 | 読み手の予定が文書・BACKLOG・コードに無い。取り込みはしているが使っていない項目。書き出しごと消す案（PARSER-LAYER3 の段3〈年次〉で一緒に） |
 | `first_quarter` | docs/common/sec_data/rotce/{T}.json | B 残す | ROTCE の P/TBV のパーセンタイルの根拠・基準の記録（`percentile` の `signal` を読む側は読み、根拠のキーは検証用） |
@@ -45,10 +45,10 @@
 | `nonop_items` | common/sec_data/data/{T}/annual_{YYYY}.json | C 消す候補 | 読み手の予定が文書・BACKLOG・コードに無い。取り込みはしているが使っていない項目。書き出しごと消す案（PARSER-LAYER3 の段3〈年次〉で一緒に） |
 | `nonop_net` | common/sec_data/data/{T}/annual_{YYYY}.json | C 消す候補 | 読み手の予定が文書・BACKLOG・コードに無い。取り込みはしているが使っていない項目。書き出しごと消す案（PARSER-LAYER3 の段3〈年次〉で一緒に） |
 | `other_nonop_income` | common/sec_data/data/{T}/annual_{YYYY}.json | C 消す候補 | 読み手の予定が文書・BACKLOG・コードに無い。取り込みはしているが使っていない項目。書き出しごと消す案（PARSER-LAYER3 の段3〈年次〉で一緒に） |
-| `other_side` | common/sec_data/data/{T}/fye_boundary_collision_log.json | B 残す | 取り込みの監査ログ・出所の記録（`*_log.json`・`bs_lines`・`cf_lines`・`submissions`）。人が確かめる |
-| `override_applied` | common/sec_data/data/{T}/annual_{YYYY}.json、common/sec_data/data/{T}/fye_boundary_collision_log.json | B 残す | 年次・四半期の取り込みの補正・突き合わせの印（どの補正を当てたかの根拠。`*_log.json` と合わせて人が確かめる） |
+| `other_side` | common/sec_data/data/{T}/fye_boundary_collision_log.json（7d で削除済み） | B 残す | 取り込みの監査ログ・出所の記録（`*_log.json`・`bs_lines`・`cf_lines`・`submissions`）。人が確かめる |
+| `override_applied` | common/sec_data/data/{T}/annual_{YYYY}.json、common/sec_data/data/{T}/fye_boundary_collision_log.json（7d で削除済み） | B 残す | 年次・四半期の取り込みの補正・突き合わせの印（どの補正を当てたかの根拠。`*_log.json` と合わせて人が確かめる） |
 | `override_reason` | common/sec_data/data/{T}/annual_{YYYY}.json | B 残す | 年次・四半期の取り込みの補正・突き合わせの印（どの補正を当てたかの根拠。`*_log.json` と合わせて人が確かめる） |
-| `own_data_side` | common/sec_data/data/{T}/fye_boundary_collision_log.json | B 残す | 取り込みの監査ログ・出所の記録（`*_log.json`・`bs_lines`・`cf_lines`・`submissions`）。人が確かめる |
+| `own_data_side` | common/sec_data/data/{T}/fye_boundary_collision_log.json（7d で削除済み） | B 残す | 取り込みの監査ログ・出所の記録（`*_log.json`・`bs_lines`・`cf_lines`・`submissions`）。人が確かめる |
 | `pretax_raw` | common/sec_data/data/{T}/annual_{YYYY}.json | C 消す候補 | 読み手の予定が文書・BACKLOG・コードに無い。取り込みはしているが使っていない項目。書き出しごと消す案（PARSER-LAYER3 の段3〈年次〉で一緒に） |
 | `ptbv_pctl_max` | docs/common/sec_data/rotce/_summary.json | B 残す | ROTCE の P/TBV のパーセンタイルの根拠・基準の記録（`percentile` の `signal` を読む側は読み、根拠のキーは検証用） |
 | `ptbv_pctl_min` | docs/common/sec_data/rotce/_summary.json | B 残す | ROTCE の P/TBV のパーセンタイルの根拠・基準の記録（`percentile` の `signal` を読む側は読み、根拠のキーは検証用） |

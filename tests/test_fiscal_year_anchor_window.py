@@ -36,7 +36,6 @@ from common.sec_data.utils import (
     detect_fiscal_end_month,
     _cluster_fiscal_anchor_candidates,
 )
-from common.sec_data.parser import SECParser
 from common.sec_data.fiscal_label import own_override_is_safe, anchors_far_apart, is_boundary_collision
 
 
@@ -248,45 +247,6 @@ def test_jnj_type_early_january_end_date_maps_to_prior_year():
 # ============================================
 # _own_override_is_safe(): 条件2のCDNS FY2015相当の回帰
 # ============================================
-
-def test_own_override_is_safe_cdns_type_regression():
-    """_own_override_is_safe条件2の回帰テスト（CDNS FY2015相当）。
-
-    12月決算企業（fiscal_end_month=12）で、フォールバックがbucket[2015]に
-    「真のFY2014データ」（end=2015-01-03）を自己整合的に採用してしまっている
-    状態で、本人データ（真のFY2015、end=2016-01-02）による上書きが
-    許可されるべきケース。
-
-    旧ロジック（no_crossing_needed = existing_end_dt.month <= fiscal_end_month）は
-    12月決算企業でmonth<=12が恒常的にTrueとなり、determine_fiscal_year()も
-    月のみ比較のため自己整合(2015)と誤判定し、上書きをブロックしていた
-    （CDNS FY2015のtotal_assets/revenueがFY2014値のまま保持される実害を
-    発生させていた実例）。
-
-    本テストではanchor_month/anchor_day省略（None）の呼び出しで旧ロジック相当の
-    バグ（誤ブロック）を再現し、アンカー日ウィンドウ方式を指定した呼び出しで
-    正しく上書きが許可されることを確認する。
-    """
-    parser = SECParser()
-    annual_end_dates = {2015: "2015-01-03"}
-    annual_durations = {2015: 365}
-    annual_accn = {2015: "0000000000-14-000001"}
-    # 既存accnがreportDateと一致しない（＝別の本人データとして採用済みではない）
-    # 構成にして、accn一致による早期Falseを避け、条件2（月/アンカー判定）を検証する
-    accn_reportdate = {"0000000000-14-000001": "2099-01-01"}
-
-    # 旧ロジック相当（アンカー未指定）: 月のみ比較で自己整合し誤ってブロックされる
-    is_safe_without_anchor = own_override_is_safe(
-        2015, "2016-01-02", 12, annual_end_dates, annual_durations, annual_accn, accn_reportdate,
-    )
-    assert is_safe_without_anchor is False
-
-    # 新ロジック（アンカー日ウィンドウ方式）: 正しく上書きが許可される
-    is_safe_with_anchor = own_override_is_safe(
-        2015, "2016-01-02", 12, annual_end_dates, annual_durations, annual_accn, accn_reportdate,
-        anchor_month=12, anchor_day=31,
-    )
-    assert is_safe_with_anchor is True
 
 
 # ============================================

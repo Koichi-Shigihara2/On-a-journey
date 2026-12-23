@@ -425,7 +425,7 @@ fetchパスが正しい場合に限り、JSONファイルの
 - `common/sec_data/quarterly.py`
 - `common/sec_data/normalizer.py`
 - `common/sec_data/ttm_calculator.py`
-- `common/sec_data/parser.py`（[[SEC-DATA-REDESIGN-OPERATIONAL-POLICY-1]]
+- `common/sec_data/parser.py`（段7eで削除済み）（[[SEC-DATA-REDESIGN-OPERATIONAL-POLICY-1]]
   Stage1で発見: `fixed_registry.json`に登録済みの銘柄×年度
   （2026-08-05時点Stage1〜3b累計44銘柄・432エントリ）は
   `_apply_fixed_registry_freeze()`により抽出ロジック変更の影響を受けない

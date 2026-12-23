@@ -29,7 +29,6 @@ import pytest
 
 from common.sec_data import layer3_builder
 from common.sec_data.layer3_builder import build_ticker_store, get_quarterly_series
-from common.sec_data.parser import SECParser
 from common.sec_data.quarterly import build_raw_table
 
 _TICKER = "ZZNI"
@@ -113,15 +112,6 @@ def _by_end(entries, key_start="start"):
 
 
 @pytest.mark.parametrize("pattern", sorted(_PATTERNS))
-def test_parser_annual_is_parent_attributable(pattern, tmp_path):
-    parser = SECParser(data_dir=str(tmp_path))
-    parsed = _quiet(parser._parse_raw_data, _TICKER, _PATTERNS[pattern])
-    annual = parsed["annual"]
-    assert 2025 in annual, sorted(annual)
-    assert annual[2025]["pl"].get("net_income") == _EXPECTED[pattern][0]
-
-
-@pytest.mark.parametrize("pattern", sorted(_PATTERNS))
 def test_normalized_quarters_are_parent_attributable(pattern):
     raw = _quiet(build_raw_table, _TICKER, _PATTERNS[pattern])
     got = _by_end(raw["fields"].get("NetIncome", []))
@@ -140,22 +130,6 @@ def test_layer3_quarters_are_parent_attributable(pattern, monkeypatch):
     _, q3, q1 = _EXPECTED[pattern]
     assert got.get(("2025-07-01", "2025-09-30")) == q3
     assert got.get(("2026-01-01", "2026-03-31")) == q1
-
-
-def test_layer3_json_has_no_net_income_candidate_list():
-    """JSON側の候補リストは廃止され、3系統が同じ共通定義を参照する"""
-    import json
-    from common.sec_data.parser import SECParser as _P
-    from common.sec_data.quarterly import FIELD_CONCEPTS, _FIELD_FALLBACKS
-    from common.sec_data.tag_definitions import NET_INCOME_CANDIDATES
-    with open(layer3_builder.CONFIG_PATH, encoding="utf-8") as f:
-        raw = json.load(f)
-    assert "candidates" not in raw["fields"]["net_income"]
-    defs = layer3_builder.load_concept_definitions()
-    # 3系統とも同一の候補定義（順序込み）を参照していること
-    assert defs["fields"]["net_income"]["candidates"] == list(NET_INCOME_CANDIDATES)
-    assert _P.XBRL_MAPPING["net_income"] == list(NET_INCOME_CANDIDATES)
-    assert (FIELD_CONCEPTS["NetIncome"][0],) + tuple(_FIELD_FALLBACKS["NetIncome"]) == NET_INCOME_CANDIDATES
 
 
 def test_layer3_json_candidates_match_tag_definitions():
