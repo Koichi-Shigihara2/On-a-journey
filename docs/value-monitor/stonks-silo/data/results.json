@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T08:23:42.296275+00:00",
+  "generated_at": "2026-12-23T14:49:47.418198+00:00",
   "tickers": {
     "APLD": {
       "ticker": "APLD",
@@ -132,7 +132,7 @@
         "ev_sales": 7.6,
         "sales_basis": "TTM 2026-08-31",
         "net_cash": -3472630000.0,
-        "fetched_at": "2026-12-23T08:23:42.297017+00:00",
+        "fetched_at": "2026-12-23T14:49:47.418615+00:00",
         "error": null
       },
       "financial_as_of": {
@@ -143,7 +143,7 @@
         "stale_threshold_days": 135
       },
       "financial_vectors": {
-        "updated_at": "2026-12-23T08:23:49.328900+00:00",
+        "updated_at": "2026-12-23T14:49:51.080392+00:00",
         "fields": {
           "Revenue": {
             "series_q": [
@@ -315,8 +315,8 @@
               }
             ],
             "yoy": {
-              "length": 0.888,
-              "percentile": 5.6,
+              "length": 0.894,
+              "percentile": 5.3,
               "change_pct": -539.0,
               "val_latest": -62379000,
               "val_prev": -9762000,
@@ -325,8 +325,8 @@
               "fp": ""
             },
             "qoq": {
-              "length": 0.222,
-              "percentile": 61.1,
+              "length": 0.158,
+              "percentile": 57.9,
               "change_pct": 36.1,
               "val_latest": -62379000,
               "val_prev": -97545000,
@@ -595,13 +595,13 @@
           "2025": -71517000
         },
         "ocf_trend": "ACCELERATING",
-        "op_breakeven_year": null,
-        "op_breakeven_reason": "NO_DATA",
+        "op_breakeven_year": 2026,
+        "op_breakeven_reason": "PREDICTED",
         "ocf_breakeven_year": null,
         "ocf_breakeven_reason": "NO_DATA",
         "hidden_profit_already": false,
         "ocf_breakeven_basis_year": null,
-        "verdict_reason": "NO_DATA | NO_DATA",
+        "verdict_reason": "PREDICTED | NO_DATA",
         "score": 50.0,
         "path_score_basis": "推定不能: OCF加速中（上限50）",
         "noncash_adjustment": {
@@ -611,11 +611,11 @@
           "by_kind": {},
           "candidates": [],
           "exclusions": [],
-          "ttm_operating_income": -2374272.0,
-          "ttm_operating_income_adjusted": -2374272.0
+          "ttm_operating_income": -687971000.0,
+          "ttm_operating_income_adjusted": -687971000.0
         },
-        "discontinuous_growth": false,
-        "discontinuous_growth_note": "",
+        "discontinuous_growth": true,
+        "discontinuous_growth_note": "直近売上が急拡大（+1512%）、予測精度が低下している可能性があります",
         "incremental_margin": 159.7887323943662,
         "incremental_margin_prev": null,
         "incremental_margin_trend": "UNKNOWN",
@@ -626,7 +626,7 @@
       },
       "overall_score": 67.0,
       "overall_verdict": "PROMISING",
-      "summary": "【総合スコア判定根拠】\n\n赤字品質 55点　（成長・投資のバランス要確認）\n• 売上成長率 72.5%　→　極めて強い成長エンジン\n• 研究開発+販管費 39.6%　→　標準的な投資水準\n• 粗利率 N/A%　→　データなし\n\n生存能力 100点　（極めて安全水準）\n• 現金 $5.3B・月次バーン $-150M/月　→　ランウェイ35ヶ月確保\n\n黒字化パス 50点　（推定不能: OCF加速中（上限50））\n• 営業CFトレンド（金額） 加速中\n• 営業CF黒字化：データ不足\n• 営業黒字化：TTMの点が足りない",
+      "summary": "【総合スコア判定根拠】\n\n赤字品質 55点　（成長・投資のバランス要確認）\n• 売上成長率 72.5%　→　極めて強い成長エンジン\n• 研究開発+販管費 39.6%　→　標準的な投資水準\n• 粗利率 N/A%　→　データなし\n\n生存能力 100点　（極めて安全水準）\n• 現金 $5.3B・月次バーン $-150M/月　→　ランウェイ35ヶ月確保\n\n黒字化パス 50点　（推定不能: OCF加速中（上限50））\n• 営業CFトレンド（金額） 加速中\n• 営業CF黒字化：データ不足\n• 営業黒字化予測：2026年頃（TTM営業利益率の回帰）",
       "records": {
         "2021": {
           "revenue": 12405000,
@@ -660,7 +660,7 @@
         "ev_sales": 54.8,
         "sales_basis": "TTM 2026-09-30",
         "net_cash": 1206414000.0,
-        "fetched_at": "2026-12-23T08:23:42.526637+00:00",
+        "fetched_at": "2026-12-23T14:49:47.542772+00:00",
         "error": null
       },
       "financial_as_of": {
@@ -671,7 +671,7 @@
         "stale_threshold_days": 135
       },
       "financial_vectors": {
-        "updated_at": "2026-12-23T08:23:49.329113+00:00",
+        "updated_at": "2026-12-23T14:49:51.080524+00:00",
         "fields": {
           "Revenue": {
             "series_q": [
@@ -742,9 +742,67 @@
             "qoq": null
           },
           "OperatingIncome": {
-            "series_q": [],
-            "yoy": null,
-            "qoq": null
+            "series_q": [
+              {
+                "end": "2024-12-31",
+                "fp": "Q4",
+                "val": -58723000
+              },
+              {
+                "end": "2025-03-31",
+                "fp": "Q1",
+                "val": -62963000
+              },
+              {
+                "end": "2025-06-30",
+                "fp": "Q2",
+                "val": -72797000
+              },
+              {
+                "end": "2025-09-30",
+                "fp": "Q3",
+                "val": -79676000
+              },
+              {
+                "end": "2025-12-31",
+                "fp": "Q4",
+                "val": -72277000
+              },
+              {
+                "end": "2026-03-31",
+                "fp": "Q1",
+                "val": -149412000
+              },
+              {
+                "end": "2026-06-30",
+                "fp": "Q2",
+                "val": -297577000
+              },
+              {
+                "end": "2026-09-30",
+                "fp": "Q3",
+                "val": -168705000
+              }
+            ],
+            "yoy": {
+              "length": 0.368,
+              "percentile": 31.6,
+              "change_pct": -111.7,
+              "val_latest": -168705000,
+              "val_prev": -79676000,
+              "end_latest": "2026-09-30",
+              "end_prev": "2025-09-30",
+              "fp": ""
+            },
+            "qoq": {
+              "length": 0.264,
+              "percentile": 63.2,
+              "change_pct": 43.3,
+              "val_latest": -168705000,
+              "val_prev": -297577000,
+              "end_latest": "2026-09-30",
+              "end_prev": "2026-06-30"
+            }
           },
           "RD": {
             "series_q": [
@@ -1134,7 +1192,7 @@
         "ev_sales": 3.5,
         "sales_basis": "TTM 2026-10-31",
         "net_cash": -234394000.0,
-        "fetched_at": "2026-12-23T08:23:42.782879+00:00",
+        "fetched_at": "2026-12-23T14:49:47.677398+00:00",
         "error": null
       },
       "financial_as_of": {
@@ -1145,7 +1203,7 @@
         "stale_threshold_days": 135
       },
       "financial_vectors": {
-        "updated_at": "2026-12-23T08:23:49.329436+00:00",
+        "updated_at": "2026-12-23T14:49:51.080708+00:00",
         "fields": {
           "Revenue": {
             "series_q": [
@@ -1317,8 +1375,8 @@
               }
             ],
             "yoy": {
-              "length": 0.556,
-              "percentile": 77.8,
+              "length": 0.578,
+              "percentile": 78.9,
               "change_pct": 123.6,
               "val_latest": 7145000,
               "val_prev": -30224000,
@@ -1327,8 +1385,8 @@
               "fp": ""
             },
             "qoq": {
-              "length": 0.666,
-              "percentile": 83.3,
+              "length": 0.684,
+              "percentile": 84.2,
               "change_pct": 165.7,
               "val_latest": 7145000,
               "val_prev": -10871000,
@@ -1706,7 +1764,7 @@
         "ev_sales": 7.3,
         "sales_basis": "TTM 2026-09-30",
         "net_cash": -43338000000.0,
-        "fetched_at": "2026-12-23T08:23:43.228811+00:00",
+        "fetched_at": "2026-12-23T14:49:47.928460+00:00",
         "error": null
       },
       "financial_as_of": {
@@ -1717,7 +1775,7 @@
         "stale_threshold_days": 135
       },
       "financial_vectors": {
-        "updated_at": "2026-12-23T08:23:49.329589+00:00",
+        "updated_at": "2026-12-23T14:49:51.080799+00:00",
         "fields": {
           "Revenue": {
             "series_q": [
@@ -1889,8 +1947,8 @@
               }
             ],
             "yoy": {
-              "length": 0.778,
-              "percentile": 88.9,
+              "length": 0.79,
+              "percentile": 89.5,
               "change_pct": 298.1,
               "val_latest": 207000000,
               "val_prev": 52000000,
@@ -1899,8 +1957,8 @@
               "fp": ""
             },
             "qoq": {
-              "length": 0.888,
-              "percentile": 94.4,
+              "length": 0.894,
+              "percentile": 94.7,
               "change_pct": 522.4,
               "val_latest": 207000000,
               "val_prev": -49000000,
@@ -2292,7 +2350,7 @@
         "ev_sales": 4.1,
         "sales_basis": "TTM 2026-10-31",
         "net_cash": 851103000.0,
-        "fetched_at": "2026-12-23T08:23:43.316129+00:00",
+        "fetched_at": "2026-12-23T14:49:47.972392+00:00",
         "error": null
       },
       "financial_as_of": {
@@ -2303,7 +2361,7 @@
         "stale_threshold_days": 135
       },
       "financial_vectors": {
-        "updated_at": "2026-12-23T08:23:49.329888+00:00",
+        "updated_at": "2026-12-23T14:49:51.081088+00:00",
         "fields": {
           "Revenue": {
             "series_q": [
@@ -2475,8 +2533,8 @@
               }
             ],
             "yoy": {
-              "length": 0.888,
-              "percentile": 94.4,
+              "length": 0.894,
+              "percentile": 94.7,
               "change_pct": 367.8,
               "val_latest": 22058000,
               "val_prev": -8236000,
@@ -2485,8 +2543,8 @@
               "fp": ""
             },
             "qoq": {
-              "length": 0.778,
-              "percentile": 88.9,
+              "length": 0.79,
+              "percentile": 89.5,
               "change_pct": 193.6,
               "val_latest": 22058000,
               "val_prev": -23574000,
@@ -2878,7 +2936,7 @@
         "ev_sales": 22.1,
         "sales_basis": "TTM 2026-09-30",
         "net_cash": 880888000.0,
-        "fetched_at": "2026-12-23T08:23:43.599628+00:00",
+        "fetched_at": "2026-12-23T14:49:48.115780+00:00",
         "error": null
       },
       "financial_as_of": {
@@ -2889,7 +2947,7 @@
         "stale_threshold_days": 135
       },
       "financial_vectors": {
-        "updated_at": "2026-12-23T08:23:49.330163+00:00",
+        "updated_at": "2026-12-23T14:49:51.081236+00:00",
         "fields": {
           "Revenue": {
             "series_q": [
@@ -3061,8 +3119,8 @@
               }
             ],
             "yoy": {
-              "length": 0.444,
-              "percentile": 72.2,
+              "length": 0.474,
+              "percentile": 73.7,
               "change_pct": 91.4,
               "val_latest": -1849000,
               "val_prev": -21590000,
@@ -3071,8 +3129,8 @@
               "fp": ""
             },
             "qoq": {
-              "length": 0.556,
-              "percentile": 77.8,
+              "length": 0.578,
+              "percentile": 78.9,
               "change_pct": 86.0,
               "val_latest": -1849000,
               "val_prev": -13249000,
@@ -3464,7 +3522,7 @@
         "ev_sales": 7.0,
         "sales_basis": "TTM 2026-10-31",
         "net_cash": 1184390000.0,
-        "fetched_at": "2026-12-23T08:23:43.951167+00:00",
+        "fetched_at": "2026-12-23T14:49:48.302730+00:00",
         "error": null
       },
       "financial_as_of": {
@@ -3475,7 +3533,7 @@
         "stale_threshold_days": 135
       },
       "financial_vectors": {
-        "updated_at": "2026-12-23T08:23:49.330402+00:00",
+        "updated_at": "2026-12-23T14:49:51.081369+00:00",
         "fields": {
           "Revenue": {
             "series_q": [
@@ -3647,8 +3705,8 @@
               }
             ],
             "yoy": {
-              "length": 0.778,
-              "percentile": 11.1,
+              "length": 0.79,
+              "percentile": 10.5,
               "change_pct": -232.8,
               "val_latest": -41116000,
               "val_prev": -12356000,
@@ -3657,8 +3715,8 @@
               "fp": ""
             },
             "qoq": {
-              "length": 0.112,
-              "percentile": 55.6,
+              "length": 0.052,
+              "percentile": 52.6,
               "change_pct": 27.8,
               "val_latest": -41116000,
               "val_prev": -56935000,
@@ -4057,7 +4115,7 @@
         "ev_sales": 35.9,
         "sales_basis": "TTM 2026-09-30",
         "net_cash": 903910000.0,
-        "fetched_at": "2026-12-23T08:23:44.249802+00:00",
+        "fetched_at": "2026-12-23T14:49:48.453038+00:00",
         "error": null
       },
       "financial_as_of": {
@@ -4068,7 +4126,7 @@
         "stale_threshold_days": 135
       },
       "financial_vectors": {
-        "updated_at": "2026-12-23T08:23:49.330611+00:00",
+        "updated_at": "2026-12-23T14:49:51.081493+00:00",
         "fields": {
           "Revenue": {
             "series_q": [
@@ -4240,8 +4298,8 @@
               }
             ],
             "yoy": {
-              "length": 0.556,
-              "percentile": 22.2,
+              "length": 0.578,
+              "percentile": 21.1,
               "change_pct": -156.5,
               "val_latest": -433075000,
               "val_prev": -168813000,
@@ -4250,8 +4308,8 @@
               "fp": ""
             },
             "qoq": {
-              "length": 0.666,
-              "percentile": 16.7,
+              "length": 0.684,
+              "percentile": 15.8,
               "change_pct": -28.4,
               "val_latest": -433075000,
               "val_prev": -337243000,
@@ -4647,7 +4705,7 @@
         "ev_sales": 14.1,
         "sales_basis": "TTM 2026-09-30",
         "net_cash": 1481471000.0,
-        "fetched_at": "2026-12-23T08:23:44.467199+00:00",
+        "fetched_at": "2026-12-23T14:49:48.561103+00:00",
         "error": null
       },
       "financial_as_of": {
@@ -4658,7 +4716,7 @@
         "stale_threshold_days": 135
       },
       "financial_vectors": {
-        "updated_at": "2026-12-23T08:23:49.330805+00:00",
+        "updated_at": "2026-12-23T14:49:51.081606+00:00",
         "fields": {
           "Revenue": {
             "series_q": [
@@ -4830,8 +4888,8 @@
               }
             ],
             "yoy": {
-              "length": 0.222,
-              "percentile": 38.9,
+              "length": 0.158,
+              "percentile": 42.1,
               "change_pct": -53.1,
               "val_latest": -278097000,
               "val_prev": -181667000,
@@ -4840,8 +4898,8 @@
               "fp": ""
             },
             "qoq": {
-              "length": 0.334,
-              "percentile": 33.3,
+              "length": 0.368,
+              "percentile": 31.6,
               "change_pct": -6.6,
               "val_latest": -278097000,
               "val_prev": -260883000,
@@ -5233,7 +5291,7 @@
         "ev_sales": 0.7,
         "sales_basis": "TTM 2026-09-30",
         "net_cash": 796909000.0,
-        "fetched_at": "2026-12-23T08:23:44.671373+00:00",
+        "fetched_at": "2026-12-23T14:49:48.662503+00:00",
         "error": null
       },
       "financial_as_of": {
@@ -5244,7 +5302,7 @@
         "stale_threshold_days": 135
       },
       "financial_vectors": {
-        "updated_at": "2026-12-23T08:23:49.331051+00:00",
+        "updated_at": "2026-12-23T14:49:51.081752+00:00",
         "fields": {
           "Revenue": {
             "series_q": [
@@ -5416,8 +5474,8 @@
               }
             ],
             "yoy": {
-              "length": 0.666,
-              "percentile": 16.7,
+              "length": 0.684,
+              "percentile": 15.8,
               "change_pct": -184.1,
               "val_latest": -19378000,
               "val_prev": 23053000,
@@ -5819,7 +5877,7 @@
         "ev_sales": 50.7,
         "sales_basis": "TTM 2026-09-30",
         "net_cash": 686793000.0,
-        "fetched_at": "2026-12-23T08:23:44.946092+00:00",
+        "fetched_at": "2026-12-23T14:49:48.818187+00:00",
         "error": null
       },
       "financial_as_of": {
@@ -5830,7 +5888,7 @@
         "stale_threshold_days": 135
       },
       "financial_vectors": {
-        "updated_at": "2026-12-23T08:23:49.331316+00:00",
+        "updated_at": "2026-12-23T14:49:51.081916+00:00",
         "fields": {
           "Revenue": {
             "series_q": [
@@ -6002,8 +6060,8 @@
               }
             ],
             "yoy": {
-              "length": 0.334,
-              "percentile": 33.3,
+              "length": 0.264,
+              "percentile": 36.8,
               "change_pct": -81.3,
               "val_latest": -67926000,
               "val_prev": -37460000,
@@ -6012,8 +6070,8 @@
               "fp": ""
             },
             "qoq": {
-              "length": 0.444,
-              "percentile": 72.2,
+              "length": 0.474,
+              "percentile": 73.7,
               "change_pct": 67.0,
               "val_latest": -67926000,
               "val_prev": -205696000,
@@ -6414,7 +6472,7 @@
         "ev_sales": 6.4,
         "sales_basis": "TTM 2026-09-30",
         "net_cash": 783827000.0,
-        "fetched_at": "2026-12-23T08:23:45.201330+00:00",
+        "fetched_at": "2026-12-23T14:49:48.944385+00:00",
         "error": null
       },
       "financial_as_of": {
@@ -6425,7 +6483,7 @@
         "stale_threshold_days": 135
       },
       "financial_vectors": {
-        "updated_at": "2026-12-23T08:23:49.331573+00:00",
+        "updated_at": "2026-12-23T14:49:51.082069+00:00",
         "fields": {
           "Revenue": {
             "series_q": [
@@ -6607,8 +6665,8 @@
               "fp": ""
             },
             "qoq": {
-              "length": 0.556,
-              "percentile": 22.2,
+              "length": 0.578,
+              "percentile": 21.1,
               "change_pct": -16.3,
               "val_latest": -189506000,
               "val_prev": -162946000,
@@ -6993,7 +7051,7 @@
         "ev_sales": 17.4,
         "sales_basis": "TTM 2026-10-31",
         "net_cash": 641842000.0,
-        "fetched_at": "2026-12-23T08:23:45.537231+00:00",
+        "fetched_at": "2026-12-23T14:49:49.116306+00:00",
         "error": null
       },
       "financial_as_of": {
@@ -7004,7 +7062,7 @@
         "stale_threshold_days": 135
       },
       "financial_vectors": {
-        "updated_at": "2026-12-23T08:23:49.331737+00:00",
+        "updated_at": "2026-12-23T14:49:51.082177+00:00",
         "fields": {
           "Revenue": {
             "series_q": [
@@ -7176,8 +7234,8 @@
               }
             ],
             "yoy": {
-              "length": 0.112,
-              "percentile": 55.6,
+              "length": 0.158,
+              "percentile": 57.9,
               "change_pct": 22.6,
               "val_latest": -58409000,
               "val_prev": -75483000,
@@ -7186,8 +7244,8 @@
               "fp": ""
             },
             "qoq": {
-              "length": 0.0,
-              "percentile": 50.0,
+              "length": 0.052,
+              "percentile": 47.4,
               "change_pct": 18.8,
               "val_latest": -58409000,
               "val_prev": -71902000,
@@ -7583,7 +7641,7 @@
         "ev_sales": 1.6,
         "sales_basis": "TTM 2026-09-30",
         "net_cash": 241007000.0,
-        "fetched_at": "2026-12-23T08:23:45.653660+00:00",
+        "fetched_at": "2026-12-23T14:49:49.175357+00:00",
         "error": null
       },
       "financial_as_of": {
@@ -7594,7 +7652,7 @@
         "stale_threshold_days": 135
       },
       "financial_vectors": {
-        "updated_at": "2026-12-23T08:23:49.332102+00:00",
+        "updated_at": "2026-12-23T14:49:51.082366+00:00",
         "fields": {
           "Revenue": {
             "series_q": [
@@ -7766,8 +7824,8 @@
               }
             ],
             "yoy": {
-              "length": 0.444,
-              "percentile": 27.8,
+              "length": 0.474,
+              "percentile": 26.3,
               "change_pct": -147.5,
               "val_latest": -43391000,
               "val_prev": -17531000,
@@ -7776,8 +7834,8 @@
               "fp": ""
             },
             "qoq": {
-              "length": 0.444,
-              "percentile": 27.8,
+              "length": 0.474,
+              "percentile": 26.3,
               "change_pct": -12.3,
               "val_latest": -43391000,
               "val_prev": -38645000,
@@ -8173,7 +8231,7 @@
         "ev_sales": 36.4,
         "sales_basis": "TTM 2026-09-30",
         "net_cash": 4591865000.0,
-        "fetched_at": "2026-12-23T08:23:46.006181+00:00",
+        "fetched_at": "2026-12-23T14:49:49.367014+00:00",
         "error": null
       },
       "financial_as_of": {
@@ -8184,7 +8242,7 @@
         "stale_threshold_days": 135
       },
       "financial_vectors": {
-        "updated_at": "2026-12-23T08:23:49.332309+00:00",
+        "updated_at": "2026-12-23T14:49:51.082484+00:00",
         "fields": {
           "Revenue": {
             "series_q": [
@@ -8356,8 +8414,8 @@
               }
             ],
             "yoy": {
-              "length": 0.112,
-              "percentile": 44.4,
+              "length": 0.052,
+              "percentile": 47.4,
               "change_pct": -34.3,
               "val_latest": -79189000,
               "val_prev": -58969000,
@@ -8366,8 +8424,8 @@
               "fp": ""
             },
             "qoq": {
-              "length": 0.778,
-              "percentile": 11.1,
+              "length": 0.79,
+              "percentile": 10.5,
               "change_pct": -37.7,
               "val_latest": -79189000,
               "val_prev": -57514000,
@@ -8763,7 +8821,7 @@
         "ev_sales": 10.0,
         "sales_basis": "TTM 2026-10-31",
         "net_cash": 229003000.0,
-        "fetched_at": "2026-12-23T08:23:46.232947+00:00",
+        "fetched_at": "2026-12-23T14:49:49.481251+00:00",
         "error": null
       },
       "financial_as_of": {
@@ -8774,7 +8832,7 @@
         "stale_threshold_days": 135
       },
       "financial_vectors": {
-        "updated_at": "2026-12-23T08:23:49.332522+00:00",
+        "updated_at": "2026-12-23T14:49:51.082604+00:00",
         "fields": {
           "Revenue": {
             "series_q": [
@@ -8946,8 +9004,8 @@
               }
             ],
             "yoy": {
-              "length": 0.222,
-              "percentile": 61.1,
+              "length": 0.264,
+              "percentile": 63.2,
               "change_pct": 43.7,
               "val_latest": -41259000,
               "val_prev": -73311000,
@@ -8956,8 +9014,8 @@
               "fp": ""
             },
             "qoq": {
-              "length": 0.334,
-              "percentile": 66.7,
+              "length": 0.368,
+              "percentile": 68.4,
               "change_pct": 54.5,
               "val_latest": -41259000,
               "val_prev": -90761000,
@@ -9358,7 +9416,7 @@
         "ev_sales": 9.0,
         "sales_basis": "TTM 2026-09-30",
         "net_cash": -994787000.0,
-        "fetched_at": "2026-12-23T08:23:46.428568+00:00",
+        "fetched_at": "2026-12-23T14:49:49.576746+00:00",
         "error": null
       },
       "financial_as_of": {
@@ -9369,7 +9427,7 @@
         "stale_threshold_days": 135
       },
       "financial_vectors": {
-        "updated_at": "2026-12-23T08:23:49.332743+00:00",
+        "updated_at": "2026-12-23T14:49:51.082727+00:00",
         "fields": {
           "Revenue": {
             "series_q": [
@@ -9541,8 +9599,8 @@
               }
             ],
             "yoy": {
-              "length": 0.666,
-              "percentile": 83.3,
+              "length": 0.684,
+              "percentile": 84.2,
               "change_pct": 152.0,
               "val_latest": 8333000,
               "val_prev": -16021000,
@@ -9551,8 +9609,8 @@
               "fp": ""
             },
             "qoq": {
-              "length": 0.112,
-              "percentile": 44.4,
+              "length": 0.158,
+              "percentile": 42.1,
               "change_pct": 1.4,
               "val_latest": 8333000,
               "val_prev": 8215000,
@@ -9948,7 +10006,7 @@
         "ev_sales": 4.8,
         "sales_basis": "TTM 2026-09-30",
         "net_cash": 203626000.0,
-        "fetched_at": "2026-12-23T08:23:46.606846+00:00",
+        "fetched_at": "2026-12-23T14:49:49.664928+00:00",
         "error": null
       },
       "financial_as_of": {
@@ -9959,7 +10017,7 @@
         "stale_threshold_days": 135
       },
       "financial_vectors": {
-        "updated_at": "2026-12-23T08:23:49.332929+00:00",
+        "updated_at": "2026-12-23T14:49:51.082840+00:00",
         "fields": {
           "Revenue": {
             "series_q": [
@@ -10131,8 +10189,8 @@
               }
             ],
             "yoy": {
-              "length": 0.334,
-              "percentile": 66.7,
+              "length": 0.368,
+              "percentile": 68.4,
               "change_pct": 60.4,
               "val_latest": -45950000,
               "val_prev": -115891000,
@@ -10141,8 +10199,8 @@
               "fp": ""
             },
             "qoq": {
-              "length": 0.222,
-              "percentile": 38.9,
+              "length": 0.264,
+              "percentile": 36.8,
               "change_pct": -6.1,
               "val_latest": -45950000,
               "val_prev": -43298000,
@@ -10534,7 +10592,7 @@
         "ev_sales": 12.6,
         "sales_basis": "TTM 2026-10-31",
         "net_cash": 2194536000.0,
-        "fetched_at": "2026-12-23T08:23:46.907713+00:00",
+        "fetched_at": "2026-12-23T14:49:49.828588+00:00",
         "error": null
       },
       "financial_as_of": {
@@ -10545,7 +10603,7 @@
         "stale_threshold_days": 135
       },
       "financial_vectors": {
-        "updated_at": "2026-12-23T08:23:49.333204+00:00",
+        "updated_at": "2026-12-23T14:49:51.082971+00:00",
         "fields": {
           "Revenue": {
             "series_q": [
@@ -10717,8 +10775,8 @@
               }
             ],
             "yoy": {
-              "length": 0.0,
-              "percentile": 50.0,
+              "length": 0.052,
+              "percentile": 52.6,
               "change_pct": 8.6,
               "val_latest": -33242000,
               "val_prev": -36362000,
@@ -10727,8 +10785,8 @@
               "fp": ""
             },
             "qoq": {
-              "length": 0.888,
-              "percentile": 5.6,
+              "length": 0.894,
+              "percentile": 5.3,
               "change_pct": -114.6,
               "val_latest": -33242000,
               "val_prev": -15492000,
@@ -10993,7 +11051,6 @@
     }
   },
   "errors": {},
-  "method_change": "PARSER-LAYER3-SINGLE-SOURCE-1-9",
   "method_change_applied": [
     "FCF-DEFINITION-SINGLE-SOURCE-1",
     "FCF-DEFINITION-SINGLE-SOURCE-1-2",
