@@ -6,6 +6,23 @@
 
 ---
 
+## 2026-12-23 手順72 合格（Grok の使用量の記録、7本のワークフロー）
+
+- **結果: 合格（2026-12-23）**。Grok を呼んだ回は、自分のファイルだけが commit され push が成功していた: TANUKI VALUATION（12-18〜23、2,428行・約 510KB）・Market_Pulse_Update（12-18・19・21・22の回に各2行、`Market Pulse 見出しの訳`・`AIの見解`）・MACRO_PULSE_Update（12-20）・TANUKI_TAIL_SEC_Items_Update（12-21）・Adjusted_EPS_Data_Update（181行）。
+- **ファイルが無いのが正しい2本**: TAIL RSS Monitor は 12-18 以降の4回（12-18・19・21・22）すべてログが「pending なし → レビュー生成スキップ」で Grok を呼んでいない。TAIL SEC Ctrl は 12-21 の回が全銘柄「変更なし」で Grok を呼んでいない（`git add common/ai_usage/` の手順は両方に入っている）。
+- 依頼文の「Market Pulse の見出しのワークフロー」（`Market_Pulse_Headlines.yml`）は `XAI_API_KEY` を渡しておらず Grok を呼ばない。見出しの訳を呼ぶのは `Market_Pulse_Update` で、そのファイルは commit されている（直す所なし）。
+- 大きさ: TANUKI は1行 約 209 バイト。日々の回は 200〜320行（約 40〜67KB）なので、1か月で約 1.2〜2MB、1年で約 15〜24MB（手で動かした回が増えるともっと）。gzip の git では1年 数MB。減らす案（直さない）: ①1回の実行を1行にまとめる（label ごとの回数・トークン・費用の合計。約 300行→数行）②各行の `model`・`label` の固定の文字列を省く ③月が替わったら gzip。
+- 元の手順の本文:
+
+72. **Grok の使用量の記録（`common/ai_usage/`）の、Grok を呼ぶ7本のワークフローでの最初の本番の実行の確認**（`[[EXPECTATIONS-INVESTING-EPIC-1]]` 案B の記録の仕組み、2026-12-18 公開。EPIC は移設済み）
+   - 日時: それぞれ次の本番の実行の後（毎日: `TANUKI VALUATION Daily Update`・`Market_Pulse_Update`・`MACRO_PULSE_Update`、平日 17:00 JST: `TANUKI TAIL RSS Monitor`、月曜: `TANUKI TAIL SEC Items Update`・`TANUKI TAIL SEC Ctrl Update`、`Adjusted_EPS_Data_Update` は次の回）
+   - 期限: 12-22（月）。月曜の2本が間に合わなければ 12-23 まで
+   - 確認: 各ワークフローについて `gh run list --workflow <名前> --limit 3` で次の本番の実行を選び、`gh run view <id> --log` で ①push の再試行（`push_with_retry.sh`）がぶつかって失敗していない ②その回で Grok を呼んだなら、`git log -3 --stat origin/kaihatsu` に `common/ai_usage/{YYYY-MM}/{ワークフロー名}.jsonl`（名前は `GITHUB_WORKFLOW` の英数字以外を `_` にしたもの。例 `TANUKI_TAIL_RSS_Monitor.jsonl`・`TANUKI_VALUATION_Daily_Update.jsonl`）の追記が入っている。Grok を呼ばない回はファイルが無くてよい（失敗ではない）
+   - 合格: 7本それぞれで、Grok を呼んだ回に自分のファイルだけが commit され、push が成功している。ほかのワークフローのファイルを触っていない。`python scripts/ai_usage_summary.py` で本番の回の費用が集計できる
+   - 不合格: push が衝突して失敗した・ファイルが commit されない・別のファイルに混ざった → 直さずに報告（その workflow の `git add` と `GITHUB_WORKFLOW` の名前を確かめる）
+
+---
+
 ## 2026-12-23 終業で置き換えた分（12-19 終業の「今の状態」の行・済んだ手順71）
 
 - 手順71 は済（開示の本文の保存とリスクの印の最初の週次の回。12-20 の SEC Data Update・12-21 の TAIL の回の後に System Health [T]・[U] が ✅。発火待ちから外した）。元の手順の本文:

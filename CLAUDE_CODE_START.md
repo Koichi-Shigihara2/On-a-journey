@@ -7,7 +7,7 @@
 
 - BACKLOG.md のアクティブは **24件**（`^### [` の機械カウント）。ゲート（12-23 終業）: pytest **3495件通過**・失敗0・skip 4（3623→3495は、parser.py のテスト約130件を消した分）、audit 0、rcc NG 0・**WARN 207**（段7e の前は 210。消したパスが文書に残った WARN-68 の分を直した）。二重の規則（CHECK-INV-3）は NG 0・WARN 0。コマンド: `env -u DISCORD_WEB_HOOK python -m pytest tests/ src/subport/day_trade/test_logic.py -q -p no:cacheprovider`（`PYTHONUTF8=1`。約6〜8分。長いので分けるときは`-k`で絞る）＋`common/sec_data/audit.py`＋`report_consistency_check.py --fail-on-ng`。**3種が通ってから push する**（事例51）
 - **12-23 に公開したもの（PARSER-LAYER3 を閉じた）**: 段0〜7e が全部済み。段7c-2（Q4 の規則の縮小）・段7d（検査ログ4種・データ2,200ファイルの削除）・**段7e（`parser.py` 3,336行を削除。銘柄ごとの固定の表は `common/sec_data/ticker_overrides.py` に移し、GOOGL・HEI・LOAR の固定と CPRT の現金の固定を外した。原本と合うため。MSFT の D&A など10銘柄は四半期にも効くので残した）**。公開（ID `PARSER-LAYER3-SINGLE-SOURCE-1-9`）の差は CPRT 23.21→24.35（TRIM→HOLD）・LOAR +0.15% だけで、**本番の入口の試算と完全に一致**、保有は0変化。BACKLOG の PARSER-LAYER3-SINGLE-SOURCE-1・SEC-CHECK-LOGS-READER-1・ROIC-PERIOD-MIX-1 は BACKLOG_DONE へ。復元の手がかりは `CLEANUP_CANDIDATES_2026-12-19.md` §8-4・§8-5。**試算の決まり（事例49 の3回目）**: 試算は、公開するブランチのコードを本番と同じ入口（`update.py`・`process_ticker`・pipeline）から走らせて取る。手元の全セル置き換えのスクリプトの数は使わない（7e はこれで取り、公開と一致した）。**事例51**: ゲートが落ちたまま push しない（7e は3種が通ってから push した）。終業の数は `PROJECT_STATUS.md`
-- **発火待ち**: 手順68（`iv_move`）・手順69 ②（±2σの夜）・**手順72**（Grok の使用量の記録、7本のワークフローの次の本番の実行。期限 12-22、月曜の2本は 12-23 まで）。手順71 は済（履歴へ）
+- **発火待ち**: 手順68（`iv_move`）・手順69 ②（±2σの夜）。手順72 は合格（履歴へ）
 - **持ち場の分担**: **画面の作業はすべて UI共通化のチャット。このチャットは土台とデータ**（コード・保存・検査・出力の一覧。画面に出す部分は読み方のメモ〈例: `docs/architecture/RISK_MARKS_UI_MEMO.md`〉を渡す）。MACRO PULSE と金利の画面は**別のチャットが持つ**（このチャットでは直さない。worktree の `macro-outlook-1`・`rate-turn-screen-1`・`rates-*` と、ブランチ `feature/macro-pulse-*` も触らない）
 
 - **運用の決まり（2026-12-11）: Market Data Daily を手で動かすのは米国の引け（21:00Z ごろ。冬時間。引けの20分後の21:20Z 以降）の後だけ。** 取引時間中に動かすと、その日の足が暫定（`_provisional`・途中の値）で保存される（12-10 は手順62 で 15:30Z に動かし、全577行が途中の値になった）。起動ガードは、暫定の行を「終値がそろっている」に数えていたため、引けの後の起動 3回（20:25Z 以降）がすべて cancelled になった。ガードは暫定を数えないよう直した（`common/market_data/daily_guard.py`）。暫定の行は `python scripts/analysis/daily_intraday_rows_scan.py（削除済み。復元の手がかりは `docs/architecture/CLEANUP_CANDIDATES_2026-12-19.md` の表） --out X` → `python common/market_data/fetcher.py --repair-provisional X` で確定値にできる
@@ -29,13 +29,6 @@
 ## 次回の確認手順（未済のものだけ。日時〈JST〉の順。番号は前のまま〈BACKLOGが番号を参照するため〉）
 
 済んだ手順・日付つきの確認の記録は `docs/history/CLAUDE_CODE_START_HISTORY.md`。各項目は「日時｜期限｜確認の手順」。
-
-72. **Grok の使用量の記録（`common/ai_usage/`）の、Grok を呼ぶ7本のワークフローでの最初の本番の実行の確認**（`[[EXPECTATIONS-INVESTING-EPIC-1]]` 案B の記録の仕組み、2026-12-18 公開。EPIC は移設済み）
-   - 日時: それぞれ次の本番の実行の後（毎日: `TANUKI VALUATION Daily Update`・`Market_Pulse_Update`・`MACRO_PULSE_Update`、平日 17:00 JST: `TANUKI TAIL RSS Monitor`、月曜: `TANUKI TAIL SEC Items Update`・`TANUKI TAIL SEC Ctrl Update`、`Adjusted_EPS_Data_Update` は次の回）
-   - 期限: 12-22（月）。月曜の2本が間に合わなければ 12-23 まで
-   - 確認: 各ワークフローについて `gh run list --workflow <名前> --limit 3` で次の本番の実行を選び、`gh run view <id> --log` で ①push の再試行（`push_with_retry.sh`）がぶつかって失敗していない ②その回で Grok を呼んだなら、`git log -3 --stat origin/kaihatsu` に `common/ai_usage/{YYYY-MM}/{ワークフロー名}.jsonl`（名前は `GITHUB_WORKFLOW` の英数字以外を `_` にしたもの。例 `TANUKI_TAIL_RSS_Monitor.jsonl`・`TANUKI_VALUATION_Daily_Update.jsonl`）の追記が入っている。Grok を呼ばない回はファイルが無くてよい（失敗ではない）
-   - 合格: 7本それぞれで、Grok を呼んだ回に自分のファイルだけが commit され、push が成功している。ほかのワークフローのファイルを触っていない。`python scripts/ai_usage_summary.py` で本番の回の費用が集計できる
-   - 不合格: push が衝突して失敗した・ファイルが commit されない・別のファイルに混ざった → 直さずに報告（その workflow の `git add` と `GITHUB_WORKFLOW` の名前を確かめる）
 
 69. **大きく動いた日の事後分析の材料の、夜の回での確認**（`[[MARKETPULSE-MOVE-POSTMORTEM-EPIC-1]]` ③④⑤、2026-12-16 公開。移設済み）
    - 日時: （①は12-17に合格、履歴へ）②発火待ち＝次に S&P500 か NASDAQ が ±2σ 動いた日の夜の回
