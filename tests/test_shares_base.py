@@ -173,10 +173,19 @@ def test_wd_covers_part_of_classes_is_decided_by_numbers_only():
     assert f(None, [1, 2]) is False
 
 
-def test_base_shares_part_of_classes_hides_gap_and_gives_reason():
+def test_omitted_classes_shares_adds_only_classes_wd_leaves_out():
+    from common.shares_base import omitted_classes_shares as f
+    assert abs(f(300.1, [300.7, 11.2, 78.2]) - 89.4) < 1e-9         # ASTS: B・C（交換できる）を足す
+    assert f(2573.9, [2306.7, 101.8, 1.0]) is None                   # PLTR: A＋B に合う（議決権だけの F は足さない）
+    assert f(438.6, [411.6, 32.5]) is None                           # SOUN: 全クラスに合う
+    assert f(None, [1, 2]) is None
+
+
+def test_base_shares_part_of_classes_adds_other_classes_and_gives_reason():
     cf = _cf_classes([{"end": "2026-10-31", "val": 390, "accn": "a", "form": "10-Q", "filed": "2026-11-07",
                        "classes": [301, 11, 78]}])
     from common.shares_base import base_shares
     r = base_shares(300.0, "2026-09-30", "quarterly_weighted", cf)
-    assert r["outstanding_gap_pct"] is None and r["shares_note"] == "wd_covers_part_of_classes"
-    assert r["shares"] == 300.0 and r["cover_shares"] == 390          # 補正しない・表紙の合計は出す
+    assert r["shares_note"] == "wd_covers_part_of_classes" and r["shares_basis"] == "weighted_plus_other_classes"
+    assert r["shares"] == 300.0 + 11 + 78 and r["shares_wd"] == 300.0 and r["cover_shares"] == 390
+    assert abs(r["outstanding_gap_pct"] - (390 / 389 - 1) * 100) < 1e-9

@@ -1,7 +1,7 @@
 {
  "_schema_version": "1.0",
  "_description": "収益の段階・黒字化の見込み・構造的赤字・赤字の質の点数（common/profitability.py が機械で作る）。読み手は [[DEFICIT-QUALITY-ADOPT-1]] で寄せる（今は読む処理なし）",
- "generated_at": "2026-12-23T13:57:45+00:00",
+ "generated_at": "2026-12-23T20:22:20+00:00",
  "rules": {
   "revenue_stage": "TTMの営業利益（GAAP）",
   "breakeven_method": "ttm_operating_margin_ols_8q",
@@ -924,9 +924,9 @@
    "ttm_operating_income": -687971000.0,
    "ttm_revenue": 142881000.0,
    "operating_margin": -4.815,
-   "revenue_stage": "near_profit",
-   "revenue_stage_label": "黒字化目前",
-   "stage_reason": "最新のTTMの営業利益率から直近8点の回帰の傾きで0.54四半期後に0（2026年、R² 0.784）",
+   "revenue_stage": "loss",
+   "revenue_stage_label": "赤字",
+   "stage_reason": "TTMの営業利益率が上向きでない",
    "breakeven": {
     "method": "ttm_operating_margin_ols_8q",
     "basis_ends": [
@@ -951,9 +951,10 @@
     ],
     "slope_per_quarter": 8.98862,
     "r2": 0.784,
-    "quarters_to_zero": 0.54,
-    "year": 2026,
-    "reason": "PREDICTED"
+    "quarters_to_zero": null,
+    "year": null,
+    "reason": "NO_TREND",
+    "recent_slope_per_quarter": -0.30634
    },
    "ttm_operating_income_adjusted": -687971000.0,
    "noncash_adjustment": {
@@ -2955,7 +2956,8 @@
     "r2": 0.58,
     "quarters_to_zero": 1.82,
     "year": 2027,
-    "reason": "PREDICTED"
+    "reason": "PREDICTED",
+    "recent_slope_per_quarter": 0.00171
    },
    "ttm_operating_income_adjusted": -17316000.0,
    "noncash_adjustment": {
@@ -3356,7 +3358,8 @@
     "r2": 0.895,
     "quarters_to_zero": 3.8,
     "year": 2027,
-    "reason": "PREDICTED"
+    "reason": "PREDICTED",
+    "recent_slope_per_quarter": 0.03176
    },
    "ttm_operating_income_adjusted": -49351000.0,
    "noncash_adjustment": {
@@ -3644,7 +3647,7 @@
    "operating_margin": -0.1077,
    "revenue_stage": "loss",
    "revenue_stage_label": "赤字",
-   "stage_reason": "0に届くのが2年より先（8.07四半期後）",
+   "stage_reason": "TTMの営業利益率が上向きでない",
    "breakeven": {
     "method": "ttm_operating_margin_ols_8q",
     "basis_ends": [
@@ -3669,9 +3672,10 @@
     ],
     "slope_per_quarter": 0.01335,
     "r2": 0.548,
-    "quarters_to_zero": 8.07,
-    "year": 2028,
-    "reason": "TOO_FAR"
+    "quarters_to_zero": null,
+    "year": null,
+    "reason": "NO_TREND",
+    "recent_slope_per_quarter": -0.01359
    },
    "ttm_operating_income_adjusted": -118964000.0,
    "noncash_adjustment": {
@@ -4146,7 +4150,8 @@
     "r2": 0.635,
     "quarters_to_zero": 8.63,
     "year": 2028,
-    "reason": "TOO_FAR"
+    "reason": "TOO_FAR",
+    "recent_slope_per_quarter": 0.4955
    },
    "ttm_operating_income_adjusted": -1270456000.0,
    "noncash_adjustment": {
@@ -4402,7 +4407,8 @@
     "r2": 0.619,
     "quarters_to_zero": 0.01,
     "year": 2026,
-    "reason": "PREDICTED"
+    "reason": "PREDICTED",
+    "recent_slope_per_quarter": 2.34367
    },
    "ttm_operating_income_adjusted": -987336000.0,
    "noncash_adjustment": {
@@ -5537,9 +5543,9 @@
    "ttm_operating_income": 396667000.0,
    "ttm_revenue": 7951781000.0,
    "operating_margin": 0.0499,
-   "revenue_stage": "profit",
-   "revenue_stage_label": "黒字",
-   "stage_reason": "TTMの営業利益がプラス（2021-12-31）",
+   "revenue_stage": "unclassified",
+   "revenue_stage_label": "区分なし",
+   "stage_reason": "営業利益のTTMの最新の期末（2021-12-31）が売上のTTM（2026-09-30）より古い（直近の営業利益が取れていない。古い期を根拠にしない）",
    "breakeven": null,
    "ttm_operating_income_adjusted": 396667000.0,
    "noncash_adjustment": {
@@ -6008,9 +6014,9 @@
    "ttm_operating_income": -418443908.0,
    "ttm_revenue": 331494120.0,
    "operating_margin": -1.2623,
-   "revenue_stage": "near_profit",
-   "revenue_stage_label": "黒字化目前",
-   "stage_reason": "最新のTTMの営業利益率から直近8点の回帰の傾きで2.51四半期後に0（2027年、R² 0.752）",
+   "revenue_stage": "loss",
+   "revenue_stage_label": "赤字",
+   "stage_reason": "TTMの営業利益率が上向きでない",
    "breakeven": {
     "method": "ttm_operating_margin_ols_8q",
     "basis_ends": [
@@ -6035,9 +6041,10 @@
     ],
     "slope_per_quarter": 0.47643,
     "r2": 0.752,
-    "quarters_to_zero": 2.51,
-    "year": 2027,
-    "reason": "PREDICTED"
+    "quarters_to_zero": null,
+    "year": null,
+    "reason": "NO_TREND",
+    "recent_slope_per_quarter": -0.04865
    },
    "ttm_operating_income_adjusted": -396119908.0,
    "noncash_adjustment": {
@@ -6509,7 +6516,8 @@
     "r2": 0.638,
     "quarters_to_zero": 1.34,
     "year": 2027,
-    "reason": "PREDICTED"
+    "reason": "PREDICTED",
+    "recent_slope_per_quarter": 0.03369
    },
    "ttm_operating_income_adjusted": -265324000.0,
    "noncash_adjustment": {
@@ -6575,7 +6583,7 @@
    "operating_margin": -1.7594,
    "revenue_stage": "loss",
    "revenue_stage_label": "赤字",
-   "stage_reason": "見込み不明（TTMの営業利益率が直線に乗らない、R² 0.04 < 0.5）",
+   "stage_reason": "TTMの営業利益率が上向きでない",
    "breakeven": {
     "method": "ttm_operating_margin_ols_8q",
     "basis_ends": [
@@ -6602,7 +6610,8 @@
     "r2": 0.04,
     "quarters_to_zero": null,
     "year": null,
-    "reason": "LOW_FIT"
+    "reason": "NO_TREND",
+    "recent_slope_per_quarter": -0.06301
    },
    "ttm_operating_income_adjusted": -133179165.0,
    "noncash_adjustment": {
@@ -6689,7 +6698,8 @@
     "r2": 0.889,
     "quarters_to_zero": 12.21,
     "year": 2029,
-    "reason": "TOO_FAR"
+    "reason": "TOO_FAR",
+    "recent_slope_per_quarter": 0.0365
    },
    "ttm_operating_income_adjusted": -256396000.0,
    "noncash_adjustment": {
@@ -6866,7 +6876,8 @@
     "r2": 0.979,
     "quarters_to_zero": 12.18,
     "year": 2029,
-    "reason": "TOO_FAR"
+    "reason": "TOO_FAR",
+    "recent_slope_per_quarter": 0.02042
    },
    "ttm_operating_income_adjusted": -291089000.0,
    "noncash_adjustment": {
@@ -7352,7 +7363,8 @@
     "r2": 0.964,
     "quarters_to_zero": 14.99,
     "year": 2030,
-    "reason": "TOO_FAR"
+    "reason": "TOO_FAR",
+    "recent_slope_per_quarter": 0.0446
    },
    "ttm_operating_income_adjusted": -221041000.0,
    "noncash_adjustment": {
@@ -8275,7 +8287,8 @@
     "r2": 0.236,
     "quarters_to_zero": null,
     "year": null,
-    "reason": "LOW_FIT"
+    "reason": "LOW_FIT",
+    "recent_slope_per_quarter": 0.00421
    },
    "ttm_operating_income_adjusted": -130147000.0,
    "noncash_adjustment": {

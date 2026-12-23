@@ -8,6 +8,11 @@
 読み手は common/multiples.py の部品（docs/common/multiples/{T}.json の current の行）を通してこの株数を読む:
 TANUKI の分母（data_fetcher._determine_diluted_shares）・時価総額（multiples.at_price）・STONKS SILO・HypeCore が同じ値。
 DILUTION の share_count_change は加重平均の希薄化後株数の系列（同じ Layer3・shares_by_end）で、補正前の Wd を使う（CAGR の端点に表紙の補正を混ぜない）。
+
+種類株（2026-12-24の決定。TANUKI_SHARES_STEP0.md）: 経済的な持ち分のある株（交換できる B・C を含む）は全部分母に入れる。議決権だけの株は入れない。
+  加重平均が表紙のクラスの一部だけに合う銘柄（Up-C 型: 1株利益は Class A だけ。ASTS・BROS）は、加重平均が含まないクラスの株数（表紙）を足す
+  （shares_basis=weighted_plus_other_classes）。加重平均が全クラスに合う銘柄（PLTR は A＋B に合い、議決権だけの F は入らない。SOUN は A＋B）は足さない。
+  分母の株数にクラスを足す場合の前提: 分子（FCF等）は連結で、交換できるクラスの持ち分を含む。
 """
 import datetime as dt
 from typing import Any, Dict, List, Optional, Tuple
@@ -16,6 +21,7 @@ COVER_MAX_DAYS = 120            # 表紙の日付が期末から120日以内
 COVER_KEY = "EntityCommonStockSharesOutstanding"
 SOURCE_PLAIN = "weighted"       # 補正なし（Wd）
 SOURCE_ADJUSTED = "weighted_plus_issuance"
+SOURCE_OTHER_CLASSES = "weighted_plus_other_classes"     # 加重平均が一部のクラスだけの銘柄に、含まれないクラスを足した
 _FORMS = ("10-Q", "10-K", "10-K/A", "10-Q/A")
 
 
@@ -109,11 +115,25 @@ def wd_covers_part_of_classes(wd: Optional[float], classes: List[float]) -> bool
     return False
 
 
+def omitted_classes_shares(wd: Optional[float], classes: List[float]) -> Optional[float]:
+    """加重平均（wd）が含まないクラスの株数の和（wd_covers_part_of_classes が真のとき）。含むクラス = wd に最も近い和になる、空でない真部分集合。
+    偽なら None"""
+    if not wd_covers_part_of_classes(wd, classes):
+        return None
+    n = len(classes)
+    best = None
+    for mask in range(1, (1 << n) - 1):
+        s = sum(c for i, c in enumerate(classes) if mask >> i & 1)
+        if best is None or abs(s / wd - 1) < best[0]:
+            best = (abs(s / wd - 1), s)
+    return sum(classes) - best[1]
+
+
 def base_shares(wd: Optional[float], period_end: Optional[str], wd_source: Optional[str],
                 cf: Optional[Dict[str, Any]], splits: Optional[List[dict]] = None) -> Dict[str, Any]:
     """分母にする株数と、その印。補正できない時は Wd のまま（shares_note に理由）。
 
-    戻り値: shares / shares_wd / shares_basis(weighted | weighted_plus_issuance) / shares_issued / shares_note /
+    戻り値: shares / shares_wd / shares_basis(weighted | weighted_plus_issuance | weighted_plus_other_classes) / shares_issued / shares_note /
             cover_shares・cover_date / outstanding_gap_pct（表紙÷採用の株数−1、%。TSLA型の差の印。表示だけ）"""
     out: Dict[str, Any] = {"shares": wd, "shares_wd": wd, "shares_basis": SOURCE_PLAIN, "shares_issued": 0.0,
                            "shares_note": None, "cover_shares": None, "cover_date": None, "outstanding_gap_pct": None}
@@ -129,10 +149,13 @@ def base_shares(wd: Optional[float], period_end: Optional[str], wd_source: Optio
     if cover_fresh:
         out.update(cover_shares=ser[latest], cover_date=latest)
         out["outstanding_gap_pct"] = gap_pct(ser[latest], wd)
-    if cover_fresh and wd_covers_part_of_classes(wd, cover_classes(cf).get(latest, [])):
-        out["outstanding_gap_pct"] = None                             # 分母は一部のクラスだけ。合計との差は出さず、理由を出す（補正もしない）
-        out["shares_note"] = "wd_covers_part_of_classes"
-        return out
+    if cover_fresh:
+        omitted = omitted_classes_shares(wd, cover_classes(cf).get(latest, []))
+        if omitted is not None:                                       # 分母は一部のクラスだけ → 含まれないクラスを足す（発行の補正はしない）
+            out.update(shares=wd + omitted, shares_basis=SOURCE_OTHER_CLASSES)
+            out["outstanding_gap_pct"] = gap_pct(ser[latest], out["shares"])
+            out["shares_note"] = "wd_covers_part_of_classes"
+            return out
     if wd_source != "quarterly_weighted":
         out["shares_note"] = f"wd_not_quarterly:{wd_source}"          # 年度の平均・Q4が無い銘柄は印だけ（決定3）
         return out

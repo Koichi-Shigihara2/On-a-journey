@@ -3,7 +3,7 @@
 決まり（チャット側の決定 2026-11-05）:
   1. 収益の段階は TTM の営業利益（GAAP）。プラスなら「黒字」
   2. 黒字化の見込みは、TTM の営業利益率の直近8四半期（8点）の回帰の傾きで、最新の実際の率から2年（8四半期）以内に0に届くか。
-     届けば「黒字化目前」、届かない・上向きでない・点が足りない・当てはまり（R²）が MIN_R2 未満（見込み不明）なら「赤字」
+     届けば「黒字化目前」（直近4点の傾きも上向きであること。古い段差だけで傾きが正になるのを防ぐ、2026-12-24）、届かない・上向きでない・点が足りない・当てはまり（R²）が MIN_R2 未満（見込み不明）なら「赤字」
   3. 構造的赤字（FCF の5点・2点の平均がともに0以下）は収益の段階と別の項目。判定は TANUKI の
      src/value/tanuki_valuation/calculator/adjustments.py::is_structural_deficit を呼ぶだけ（定義は1つ）。
      TANUKI の下限・Policy A は今のまま（この部品を読まない）
@@ -57,6 +57,8 @@ NEAR_HORIZON_QUARTERS = 8         # 2年以内に0に届けば「黒字化目前
 # KULR・FROG・ESTC・BBAI）と 0.393 以下の群（SOUN・IONQ・JOBY・NET・QBTS・LYFT・ZS・RCAT）に分かれ、間（0.4〜0.6）に銘柄が無い。
 # 0.5 はその切れ目。R²が低いのは率が直線に乗らない（売上がほぼ0の期を含みJOBYの率が数千%から動く等）ときで、傾きで伸ばした時期に意味が無い
 MIN_R2 = 0.5
+RECENT_POINTS = 4                 # 直近の勢いの確認（直近4点の傾きも上向きであること。古い大きな段差だけで傾きが正になるのを防ぐ。2026-12-24）
+STALE_TTM_DAYS = 100              # 営業利益のTTMの期末が、売上のTTMの最新の期末よりこれ以上古ければ「古い根拠」（約1四半期。2026-12-24）
 BREAKEVEN_METHOD = "ttm_operating_margin_ols_8q"
 HISTORY_MONTHS = 4                # 月末ごとの TTM 営業利益の符号を何か月ぶん出すか（持続の条件〈2か月〉を通すのに足りる数）
 FCF_POINTS = 5                    # 構造的赤字の5点の平均（TANUKI の TTM の系列と同じく、毎年同じ期末の点）
@@ -286,6 +288,11 @@ def breakeven(margins: List[Tuple[str, float]]) -> Dict[str, Any]:
     if slope <= 0:
         out["reason"] = "NO_TREND"
         return out
+    recent_slope, _i, _r = _ols([m for _, m in pts[-RECENT_POINTS:]])
+    out["recent_slope_per_quarter"] = round(recent_slope, 5)
+    if recent_slope <= 0:                              # 直近は上向きでない（8点の傾きは古い段差による。ASTS 2026-12-24）
+        out["reason"] = "NO_TREND"
+        return out
     if r2 < MIN_R2:
         out["reason"] = "LOW_FIT"
         return out
@@ -480,6 +487,9 @@ def compute(ticker: str, as_of: str, store: Dict[str, Any], sector_entry: Option
         stage, why = STAGE_UNCLASSIFIED, "業種のマスター: 金融・資産の重い業種（P/TBV÷ROTCE の側）"
     elif not ends:
         stage, why = STAGE_UNCLASSIFIED, "TTMの営業利益・売上を作れない（4四半期がそろわない）"
+    elif rev_ttm and (_d(max(rev_ttm)) - _d(ends[-1])).days >= STALE_TTM_DAYS:
+        stage, why = STAGE_UNCLASSIFIED, (f"営業利益のTTMの最新の期末（{ends[-1]}）が売上のTTM（{max(rev_ttm)}）より古い"
+                                          "（直近の営業利益が取れていない。古い期を根拠にしない）")
     elif oi_ttm[ends[-1]] > 0:
         stage, why = STAGE_PROFIT, f"TTMの営業利益がプラス（{ends[-1]}）"
     else:

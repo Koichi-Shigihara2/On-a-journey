@@ -69,6 +69,22 @@ def test_breakeven_starts_from_actual_latest_margin_not_fitted_line():
     assert abs(be["quarters_to_zero"] - 0.05 / slope) < 0.01
 
 
+def test_old_step_alone_does_not_make_near_profit():
+    """古い大きな段差で8点の傾きが正でも、直近4点が上向きでなければ黒字化目前にしない（ASTS型、2026-12-24）"""
+    ms = [-55.2, -54.2, -53.4, -14.8, -4.06, -4.41, -5.19, -4.82]
+    be = pf.breakeven([(f"2025-{m:02d}-30", v) for m, v in zip(range(1, 9), ms)])
+    assert be["slope_per_quarter"] > 0 and be["recent_slope_per_quarter"] < 0 and be["reason"] == "NO_TREND"
+
+
+def test_stale_operating_income_ttm_is_unclassified_not_profit():
+    """営業利益のTTMが売上のTTMより1四半期以上古ければ、古い期を根拠にせず区分なし（MTZ型、2026-12-24）"""
+    ends = _qends(14)
+    st = _store([100] * 14, [5] * 14)
+    st["fields"]["operating_income"]["entries"] = [e for e in st["fields"]["operating_income"]["entries"] if e["end"] <= ends[7]]
+    r = pf.compute("A", "2026-12-31", st)
+    assert r["revenue_stage"] == "unclassified" and "古い" in r["stage_reason"]
+
+
 def test_low_fit_is_loss_with_unknown_outlook():
     zigzag = [-0.9, -0.1, -0.8, -0.05, -0.7, -0.02, -0.6, -0.5]  # 上向きだが直線に乗らない
     be = pf.breakeven([(f"2025-{m:02d}-30", v) for m, v in zip(range(1, 9), zigzag)])
