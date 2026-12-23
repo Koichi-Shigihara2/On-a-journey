@@ -879,6 +879,24 @@ def earliest_filed_by_period(raw_lists) -> dict:
     return out
 
 
+def earliest_first_by_period(raw_lists) -> dict:
+    """候補のタグ全体で、期間ごとに最初に申告された書類の（提出日, その申告の値）。同じ提出日は先のタグ（優先順位）。
+    [[PARSER-LAYER3-7C2]] b1: first_val を「全候補タグで最も早い申告の値」にするための材料"""
+    out: dict = {}
+    for raw in raw_lists:
+        by_k: dict = {}
+        for e in _classified_entries(raw or []):
+            if not e["filed"]:
+                continue
+            k = _period_key(e)
+            if k not in by_k or e["filed"] < by_k[k][0]:
+                by_k[k] = (e["filed"], e["val"])
+        for k, fv in by_k.items():
+            if k not in out or fv[0] < out[k][0]:
+                out[k] = fv
+    return out
+
+
 def period_entries(raw_entries: list) -> dict:
     """生の申告（1タグ分）→ {期間の単位（_period_key）: エントリ}。保持期間で切らない。
 
@@ -935,6 +953,10 @@ def _process_entries(raw_entries: list, quarterly_years: float | None = None,
         chosen["first_val"] = first["val"]
         chosen[ASOF_KEY] = asof_history(same_tag)
         floor = (first_filed_floor or {}).get(_period_key(chosen))
+        if isinstance(floor, tuple):
+            floor, floor_val = floor
+            if floor and floor < min(c.get("filed", "") for c in same_tag):
+                chosen["first_val"] = floor_val          # b1: 別のタグが先に申告していた期は、その申告の値
         if floor and floor < chosen["first_filed"]:
             chosen["first_filed"] = floor
         return chosen

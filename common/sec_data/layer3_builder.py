@@ -63,7 +63,7 @@ import re
 from collections import defaultdict
 from datetime import date, datetime, timedelta
 
-from .quarterly import TICKER_RESTRICTIONS, _classify_period, _process_entries, earliest_filed_by_period
+from .quarterly import TICKER_RESTRICTIONS, _classify_period, _process_entries, earliest_filed_by_period, earliest_first_by_period
 from .fact_selection import select_latest_filed  # noqa: F401  (contract of _process_entries)
 from .fact_selection import ZERO_TERM, abs_entry, abs_term, derive, set_derived, strip_asof
 from .q4_implied import _SNAKE_TO_PASCAL, build_q4_implied_entries
@@ -280,6 +280,13 @@ _TICKER_CONCEPT_OVERRIDE_KEYS: dict[str, tuple[str, str]] = {
 }
 # TICKER_RESTRICTIONSのexclude（quarterly.pyのPascalCase名）→ Layer3フィールド名
 _PASCAL_TO_SNAKE = {v: k for k, v in _SNAKE_TO_PASCAL.items()}
+
+
+# 範囲を売上・売上原価に絞る理由: ASC 606 のような組み替えは収益の認識の系列に固有で、全項目に当てると合算・別の行を採る項目で first_val が部分の値になる（AVGO の D&A 3,749M→1,004M）
+# b1: first_val（最初の申告の値）を、全候補タグで最も早い申告の値にする項目。候補のタグが同じ概念の呼び名の違い
+# （売上: SalesRevenueNet→RevenueFromContract… ASC 606 の組み替え）の項目だけ。合算・別の行を採る項目
+# （D&A・設備投資・債務・現金）では、先に申告した別のタグが部分の値で、first_val が部分になる
+FIRST_VAL_ACROSS_TAGS_FIELDS = ("revenue", "cost_of_revenue")
 
 
 def _get_ticker_field_override(concept_defs: dict, ticker: str, field_name: str) -> dict | None:
@@ -602,7 +609,7 @@ def _merge_candidate_entries(
     per_tag_normalized: list = []
     apply_missing_quarter = field_name in MISSING_QUARTER_IMPLIED_FIELDS
     # [[LAYER3-FIRST-FILED-DATE-1]]: first_filed は候補のタグ全体で最小にする（first_val は各タグの値）
-    floor = earliest_filed_by_period(_get_concept_units(company_facts, c, unit) for c in candidates)
+    floor = (earliest_first_by_period if field_name in FIRST_VAL_ACROSS_TAGS_FIELDS else earliest_filed_by_period)(_get_concept_units(company_facts, c, unit) for c in candidates)
     for concept in candidates:
         raw_entries = _get_concept_units(company_facts, concept, unit)
         if not raw_entries:

@@ -1,4 +1,12 @@
 {
+  "AMD": {
+    "2022": {
+      "reason": "年次の D&A（減価償却費及び償却費）。FY2022 10-K（accn 0000002488-23-000047、filed 2023-02-27）のキャッシュフロー計算書（R8）「Depreciation and amortization」の 2022 年は 4,174（百万ドル）。company_facts の OtherDepreciationAndAmortization は 4,174M だったが、FY2024 10-K（accn 0000002488-25-000012、2025-02-05）で同じ期が 626M に改訂され（償却を AmortizationOfIntangibleAssets に分けた）、相手の AmortizationOfIntangibleAssets の FY2022 年次の値が company_facts に無いため足し合わせが成立せず欠けていた。PARSER-LAYER3-SINGLE-SOURCE-1 段7c-2。",
+      "fields": {
+        "depreciation_and_amortization": {"value": 4174000000, "source_accn": "0000002488-23-000047", "source_filed": "2023-02-27", "fill_missing": true}
+      }
+    }
+  },
   "AMZN": {
     "2025": {
       "reason": "年次の RPO（残存履行義務）。FY2025 10-K（accn 0001018724-26-000004、filed 2026-02-06）の注記「Unearned revenue」の本文に「we have performance obligations, primarily related to AWS, associated with commitments in customer contracts for future services that we expect to fulfill but have not yet been recognized in our financial statements. For contracts with original terms that exceed one year, those commitments not yet recognized were approximately $ 244 billion」とある。金額は本文だけで XBRL の事実ではない（companyfacts の RevenueRemainingPerformanceObligation は 2020-06-30 で止まる）。当初の期間が1年を超える契約だけの額で、1年以内の契約は含まない。契約負債（ContractWithCustomerLiability 25B）は RPO ではないので代用しない。PARSER-LAYER3-SINGLE-SOURCE-1 段7b。",
@@ -12,6 +20,14 @@
       "reason": "年次の売上原価。FY2025 10-K（accn 0000813672-26-000016、filed 2026-02-19）の連結損益計算書（R5）で、売上の区分ごとの原価（Product and maintenance の Cost of sales 518,673 千ドル ＋ Services の Cost of sales 203,576 千ドル）の合計 722,249 千ドル。合計の1行（単独のタグ）が無く Layer3 の候補に載らない。検算: Total costs and expenses 3,804,717 千ドル＝売上原価 722,249 ＋ Marketing and sales 802,633 ＋ R&D 1,768,772 ＋ G&A 313,387 ＋ Amortization of acquired intangibles 39,937 ＋ Loss related to contingent liability 128,545 ＋ Restructuring 29,194",
       "fields": {
         "cost_of_revenue": {"value": 722249000, "source_accn": "0000813672-26-000016", "source_filed": "2026-02-19", "fill_missing": true}
+      }
+    }
+  },
+  "CSGP": {
+    "2019": {
+      "reason": "年次の長期債務。FY2019 10-K（accn 0001057352-20-000036、filed 2020-02-26）の貸借対照表（R4）に借入金の行は無い（「Lease and other long-term liabilities」133,720 千ドル＝タグ OtherLongTermDebtNoncurrent は借入金ではなくリースとその他の長期負債）。Layer3 は bs_lines の名前の規則（…DebtNoncurrent）でこの行を長期債務に数えて 133.72M にしていた。規則を直すと MRVL・RBRK（同じタグが本物の借入金）が壊れるので、この1セルを直す。PARSER-LAYER3-SINGLE-SOURCE-1 段7c-2。",
+      "fields": {
+        "long_term_debt": {"value": 0, "source_accn": "0001057352-20-000036", "source_filed": "2020-02-26"}
       }
     }
   },

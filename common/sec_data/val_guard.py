@@ -59,12 +59,9 @@ KNOWN_ERRORS_ANNUAL = {
 # 値が無いセル（AMD 2016・2017・LMT 2017・JNJ 2017 の粗利、LMT 2017 の売上原価〈gp_identity_broken〉、AMD 2022 の D&A）には印を付けられない
 C72_ID = "PARSER-LAYER3-7C2-1"
 KNOWN_ERRORS_ANNUAL.update({
-    ("AMD", "2016-12-31", "revenue"): C72_ID,   # 売上が組み替え後の基準の値（凍結は当時の10-Kの値）
-    ("AMD", "2017-12-30", "revenue"): C72_ID,   # 売上が組み替え後の基準の値（凍結は当時の10-Kの値）
     ("AMZN", "2021-12-31", "short_term_debt"): C72_ID,   # 貸借対照表の複数行の合計の一部だけ
     ("AMZN", "2022-12-31", "short_term_debt"): C72_ID,   # 貸借対照表の複数行の合計の一部だけ
     ("AMZN", "2023-12-31", "short_term_debt"): C72_ID,   # 貸借対照表の複数行の合計の一部だけ
-    ("CSGP", "2019-12-31", "long_term_debt"): C72_ID,   # 原本の貸借対照表に借入なし（下位候補 OtherLongTermDebtNoncurrent の値を採っている）
     ("KO", "2012-12-31", "short_term_debt"): C72_ID,   # 貸借対照表の複数行の合計の一部だけ
     ("KO", "2012-12-31", "short_term_investments"): C72_ID,   # 貸借対照表の複数行の合計の一部だけ
     ("KO", "2013-12-31", "short_term_debt"): C72_ID,   # 貸借対照表の複数行の合計の一部だけ
@@ -86,8 +83,6 @@ KNOWN_ERRORS_ANNUAL.update({
     ("KO", "2021-12-31", "short_term_debt"): C72_ID,   # 貸借対照表の複数行の合計の一部だけ
     ("KO", "2022-12-31", "short_term_debt"): C72_ID,   # 貸借対照表の複数行の合計の一部だけ
     ("KO", "2023-12-31", "short_term_debt"): C72_ID,   # 貸借対照表の複数行の合計の一部だけ
-    ("LMT", "2016-12-31", "revenue"): C72_ID,   # 売上が組み替え後の基準の値（凍結は当時の10-Kの値）
-    ("LMT", "2017-12-31", "revenue"): C72_ID,   # 売上が組み替え後の基準の値（凍結は当時の10-Kの値）
     ("INTU", "2013-07-31", "short_term_investments"): C72_ID,   # 貸借対照表の複数行の合計の一部だけ
     ("HWM", "2012-12-31", "short_term_debt"): C72_ID,   # 貸借対照表の複数行の合計の一部だけ
     ("HWM", "2013-12-31", "short_term_debt"): C72_ID,   # 貸借対照表の複数行の合計の一部だけ

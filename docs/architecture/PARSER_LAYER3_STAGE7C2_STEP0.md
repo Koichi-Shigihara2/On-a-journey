@@ -61,4 +61,8 @@
 
 ## 6. 公開の手順（案1のとき）
 
-`fact_overrides.json` の CSGP・AMD の2か所、`val_guard.KNOWN_ERRORS_ANNUAL` から5セルを外す、`quarterly.py`・`layer3_builder.py` の b1。計算方法の変更の印（scope）は本番の入口の前後から作る（手順どおり。理論株価は動かないので、変わるのは古い年の年次の値だけ）。ゲート3種のあと push → SEC Data Update。
+`fact_overrides.json` の CSGP・AMD の2か所、`val_guard.KNOWN_ERRORS_ANNUAL` から5セルを外す、`quarterly.py`・`layer3_builder.py` の b1。計算方法の変更の印（scope）は本番の入口の前後から作る（手順どおり。理論株価は動かないので、変わるのは古い年の年次の値だけ）。ゲート3種のあと push → SEC Data Update。
+
+## 決定（2026-12-23）
+
+案1。b1 は売上・売上原価に限る（ASC 606 のような組み替えは収益の認識の系列に固有。全項目では AVGO の D&A が悪化）。b3・c1 は規則では直せない。CSGP 2019・AMD 2022 は fact_overrides（引用つき）。c1 の33セルは印を残す（印 38→33）。
