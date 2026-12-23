@@ -6,6 +6,22 @@
 
 ---
 
+## 2026-12-23 終業で置き換えた分（12-19 終業の「今の状態」の行・済んだ手順71）
+
+- 手順71 は済（開示の本文の保存とリスクの印の最初の週次の回。12-20 の SEC Data Update・12-21 の TAIL の回の後に System Health [T]・[U] が ✅。発火待ちから外した）。元の手順の本文:
+
+71. **開示の本文の保存とリスクの印の、最初の週次の回の確認**（`[[STONKS-DEFICIT-REALITY-EPIC-1]]` ③・④のデータの側、2026-12-17 公開）
+   - 日時: ①12-20（日）の `SEC_Data_Update` の後 ②12-21（月）の `TANUKI_TAIL_SEC_Items`（10:20 JST）・`TANUKI_TAIL_SEC_Ctrl`（10:00 JST）の後
+   - 期限: 12-22
+   - 確認の手順: ① `gh run list --workflow SEC_Data_Update.yml` が success。ログの「開示の本文: 取得n・失敗0」が失敗0（新しい 10-Q・10-K・DEF 14A が無い銘柄は何も出ない）。commit に `common/filing_text/data/`・`docs/common/risk_marks/` が入るのは新しい提出があった銘柄だけ。② 翌日の System Health の `[T] FilingText`（決算の発表文〈保有の 8-K Exhibit 99.1〉の本数も出る）と `[U] RiskMarks` が ✅（**[U] は DEF 14A の分〈proxy。関連当事者・親族・議決権の集中。最新の委任状まで作ってあるか〉も同じ ✅ に含まれる**。detail に「銘柄:voting_control=controlled」などが並ぶ）（⚠️ の銘柄があれば `common/system_health.py` の詳細を読む。取り直しは次の SEC_Data_Update に任せる）。TAIL の SEC Items・SEC Ctrl は success で、ログに「開示の本文を取得」が出ない（保存から読む）。`docs/portfolio/tail/data/ctrl/` の差は新しい提出の銘柄だけ。確かめたら、この手順を履歴へ移す
+
+- **12-19 に公開したもの**: ⓪PARSER-LAYER3 段6（案A。年次の保持14年・年次BSの Layer3 化・年次の粗利・SPAC の年を規則に・MPWR 買戻し。理論株価・判定の変化0、moat_score の変化87銘柄で scope の外0。読み合い合格。`[[PARSER-LAYER3-SPAC-YEAR-1]]` は BACKLOG_DONE へ。次は段7 の STEP 0〈AVGO 2016・2017 の純資産の原本・RPO の8セル・`get_lt_debt_from_normalized` の FINDINGS〉→SEC-CHECK-LOGS-READER-1→RCC-CONDITIONAL-WARN-SPLIT-1）①`[[LAYER3-DA-PARTIAL-CONCEPT-MRVL-1]]`（Layer3 の D&A の規則4・5・範囲。範囲は登録の一覧でなく機械的な判定 `da_range_includes_accretion`。scope 10銘柄、理論株価は FICO +2.3%・CEG +0.7%、判定の変化0、BACKLOG_DONE へ）②消せるものの削除（スクリプト9本＋関数13か所＋同形の写し2種＝約2,000行。復元の手がかりは `docs/architecture/CLEANUP_CANDIDATES_2026-12-19.md` §8）③`02_market_rss.txt`・`RSS_LIST_FILE` の削除。削除の後に9本のワークフローを手で動かして成功を確認（HypeCore・SEC Data Update・SEC Audit・Macro Data・TAIL RSS・Adjusted EPS・Portfolio Snapshot・Market Data Daily・Stonks Silo・Market Pulse）。1銘柄で動かした回の一覧ファイルは全銘柄の件数が減っていないことを確認済み（`method_change` の印だけ次の実行で落ちる〈予定の動き〉）。終業の数は `PROJECT_STATUS.md`
+- **未公開のコードの置き場所**: 今、このチャットの未公開のコードは無い（12-18 の分はすべて kaihatsu に入れ、ブランチ `parser-layer3-stage3` は消した）。AVGO・ONDS の TAIL の提案（Grok）は仮のテーゼ（`provisional_note`）なので、テーゼを本決めしたら `kpi_proposer.py` で作り直す。kaihatsu に入っていないコミットが残るブランチ（`parser-layer3-*`・`pit-4`・`sec-*`・`tanuki-*`・`deficit-quality-adopt-1`・`dilution-unify-1`・`stonks-runway-ttm` の一部）は、中身を確かめていないので残した
+- 次の作業の順と注記は `PROJECT_STATUS.md` の「次の作業」が正（①PARSER-LAYER3 段4〈案B。`basis_mix.py` を年次に広げる STEP 0 から〉→ ②段5〜7 → ③`[[SEC-CHECK-LOGS-READER-1]]`〈rcc だけが読む検査ログ4種。検査が要るかを決めてから〉）
+- BACKLOG.md のアクティブは **25件**（`^### [` の機械カウント）。ゲート: pytest 3623件通過・失敗0・skip 4、audit 0、rcc NG 0・WARN 233（EXPECTATIONS の179行を直した後は 232 だったが、終業の回で bot のデータの分が1件増えた。原因は未調査）。二重の規則（CHECK-INV-3）は NG 0・WARN 0。コマンド: `env -u DISCORD_WEB_HOOK python -m pytest tests/ src/subport/day_trade/test_logic.py -q -p no:cacheprovider`（`PYTHONUTF8=1`。約6〜8分。長いので分けるときは`-k`で絞る）＋`common/sec_data/audit.py`＋`report_consistency_check.py --fail-on-ng`
+
+---
+
 ## 2026-12-17 済んだ手順
 
 - 2026-12-17: **手順69 ① 合格**。12-16 夜の回（Market_Pulse_Update run 49909444817、success）のログに「事後分析の材料: 2026-12-16: 起動しない（S&P500 +0.9σ・NASDAQ +0.8σ）」。`docs/market-monitor/market-pulse/data/materials/` は公開の commit（12-16）の後に増えていない。②（±2σの夜）は発火待ちのまま
