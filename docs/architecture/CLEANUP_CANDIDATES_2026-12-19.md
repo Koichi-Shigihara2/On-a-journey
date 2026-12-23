@@ -175,3 +175,11 @@ STEP 0 専用で消せる見込み: 114＋123＋478＝**715 行**（テスト無
 - HypeCore・SEC・市場データは、削除したコードを実行しない（呼び手が無いことを確認済み）ため、今回は走らせていない。
 - 数: Python 84,683行・206ファイル → 82,645行・197ファイル（`tools/count_close.py`、−2,038行・−9ファイル）。テスト 48,395行・254ファイルは変わらない。ゲート: pytest 3599 通過・skip 4、audit 0、rcc NG 0・WARN 233。
 - rcc の WARN 232→234 の1件（今回の削除の前）: CHECK-68（文書のパスが無い）が、EXPECTATIONS_INVESTING_STEP0.md の179行の `common/ai_reference/bear_story/{T}.json`（実際の置き場は `docs/common/ai_reference/bear_story/`）を拾った。`cc888fced4` の時点では出ておらず、同じ文書を直した `f5eb4f0f6d`・`19355b422b` が入った後に出るようになった（どの行の直しが原因かまでは調べていない）。D&A の公開とは関係がない。もう1件は洗い出しの文書（CLEANUP_CANDIDATES）のパス1つ（直した）。
+
+### 8-4. 消したデータ（2026-12-23、PARSER-LAYER3 段7d）
+
+e の SEC 層の検査ログ4種（412本）は段7d で、書き手が今は作らない古いファイル（四半期 1,752・年次 36）と一緒に消した（計 2,200 本・2.33 MB。経緯は `PARSER_LAYER3_STAGE7D_STEP0.md`）。
+
+- **最後にあった commit**: `a10dcbca46`（削除 commit の親。ここまでの履歴に全ファイルがある）。取り出し方: `git show a10dcbca46:common/sec_data/data/{T}/{ファイル名}`。
+- **一覧の再現**: `layer3_files.build_ticker(T)` が今作る年次・四半期の集合に無い `annual_*.json`・`quarterly_*.json`（銘柄ごとに作って、ディスクにあるものと差を取る）と、`data/{T}/` の `bs_identity_violations_log.json`・`fy_collision_log.json`・`fy_tag_mismatch_log.json`・`fye_boundary_collision_log.json`。
+- 検査ログの検査（CHECK-22・23・24）は 7c で廃止、CHECK-29 は `bs_identity.py` に移し済み。

@@ -929,6 +929,8 @@ SCOREが`BUY`と判定されているが、**これは測定されたモート�
 ---
 
 ## データフロー（上流→下流）
+
+> 【2026-12-23 段7d】下の parser の検査ログ4種（fy_collision_log・fy_tag_mismatch_log・fye_boundary_collision_log・bs_identity_violations_log）と CHECK-22・23・24 は廃止・削除済み（CHECK-29 は bs_identity.py）。以下の記述は当時の経緯。
 【SECデータ取得層】
 SEC EDGAR
 └─ common/sec_data/update.py

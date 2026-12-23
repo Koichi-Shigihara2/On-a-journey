@@ -188,7 +188,7 @@ def _write_violations_section(series_id: str, warnings: List[str], base_dir: str
                                fetch_status: str = "ok",
                                failure_reason: Optional[str] = None) -> None:
     """macro_data_violations_log.jsonの指定系列セクションのみを更新する。
-    0件でも毎回書き込む（fy_collision_log.json型の化石ファイル対策、
+    0件でも毎回書き込む（0件のファイルが古いまま残る化石ファイル対策、
     common/market_data/fetcher.py::_write_violations_sectionと同じ設計。
     ただしmarket_dataは銘柄ごとに別ファイルだが、macro_dataは単一の
     共有ログファイル内を系列IDキーでセクション分割する）。

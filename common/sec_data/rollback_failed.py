@@ -5,8 +5,7 @@ SEC_Data_Update.ymlでupdate.pyの後・Consistency Check Gateの前に実行す
 update.pyが書いた失敗の一覧（sec_update_result.json、リポジトリの外）を読み、失敗した銘柄ごとに
 次のパスを戻す（1銘柄が書き換えるファイルのすべて）:
   common/sec_data/data/{T}/                         company_facts.json・company_facts_legacy_*.json・
-                                                    submissions*.json・annual_*.json・quarterly_*.json・
-                                                    parserの検知ログ（fy_collision_log.json等）
+                                                    submissions*.json・annual_*.json・quarterly_*.json
   common/sec_data/normalized/{T}_quarterly_normalized.json
   common/sec_data/ttm/{T}_ttm_series.json
 - HEADにあるファイル（既存の銘柄）: git checkout HEAD -- で戻す

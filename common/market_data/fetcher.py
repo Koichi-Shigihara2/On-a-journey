@@ -16,8 +16,7 @@ backfill_daily_prices(symbols, period="1y") は一過性ツール（定期cron�
 
 いずれも保存前に恒等式検証（validate_price_record / validate_attributes_record）
 を行うが、検証失敗時も保存は拒否しない（_validation_warningsフィールドに
-記録した上で保存継続。common/sec_data/parser.py の fy_collision_log.json と
-同じ「検知のみ・自動修正なし」方針を踏襲、日次連続性に穴を作らないため）。
+記録した上で保存継続（検知のみ・自動修正なし。SEC 層の検査ログ〈段7d で削除〉と同じ方針だった）、日次連続性に穴を作らないため）。
 警告は各レコードの_validation_warningsと標準出力に出す（検証の結果を別に書いた
 {SYMBOL}/market_data_violations_log.jsonは読み手0件のため2026-10-22に削除、
 [[OUTPUT-INVENTORY-CHECK-1]]の市場データ層の段階2）。
