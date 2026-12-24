@@ -87,6 +87,51 @@
     .feat-label{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.1em}
     .feat-desc{font-size:12px;color:var(--mut);line-height:1.6}
 
+    /* 今日の結論の帯・この画面について（全画面共通の型） */
+    .sum-band{background:var(--sur);border:1px solid var(--bdr);border-left:3px solid var(--acc);padding:10px 18px;margin:0 0 40px}
+    .sum-band .sb-title{font-family:var(--mono);font-size:15px;font-weight:700;margin-bottom:2px}
+    .sb-row{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;font-size:13px;padding:6px 0;border-top:1px solid var(--bdr)}
+    .sb-row:first-of-type{border-top:none}
+    .sb-k{color:var(--mut);font-family:var(--mono);font-size:12px;min-width:70px}
+    .sb-k a{color:var(--mut);text-decoration:none;border-bottom:1px dotted var(--mut)}
+    .sb-v b{font-family:var(--mono)}
+    .sb-v{flex:1;min-width:240px}
+    .sb-go{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end}
+    .sb-go a{font-family:var(--mono);font-size:11px;padding:2px 8px;border:1px solid var(--bdr);border-radius:3px;color:var(--txt);text-decoration:none;white-space:nowrap;background:var(--sur2)}
+    .sb-go a:hover{border-color:var(--acc);color:var(--acc)}
+    .v-grn{color:#10b981} .v-amb{color:#f59e0b} .v-red{color:#f43f5e} .v-gray{color:var(--mut)}
+    .about{margin:40px 0 0;border:1px solid var(--bdr);background:var(--sur)}
+    .about summary{padding:10px 14px;cursor:pointer;font-weight:600;font-size:13px}
+    .about dl{margin:0;padding:4px 16px 12px;font-size:12px;line-height:1.8}
+    .about dt{color:var(--acc);font-family:var(--mono);font-size:11px;margin-top:6px}
+    .about dd{margin:0;color:var(--mut)}
+
+    /* 1画面に収める（スクロールせずに各画面へ移れるように。12-25 本人の要望） */
+    header{margin-bottom:16px;padding:10px 0}
+    .hero{padding:4px 0 16px;margin-bottom:18px;text-align:left;display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}
+    .hero::after{left:0;transform:none}
+    .hero-label{display:none}
+    .hero-title{font-size:22px;margin:0;line-height:1.2;white-space:nowrap}
+    .hero-sub{font-size:13px;margin:0;max-width:none;flex:1;min-width:260px}
+    .sum-band{margin:0 0 22px;padding:6px 16px}
+    .sb-row{padding:3px 0}
+    [data-site-cards]{display:grid;grid-template-rows:auto auto;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:0 10px}
+    [data-site-cards] .sec,[data-site-cards] .sec:first-child{margin:0 0 6px;font-size:11px;letter-spacing:.02em;line-height:1.4;align-items:flex-start}
+    [data-site-cards] .sec::after{display:none}
+    [data-site-cards] .cards{grid-template-columns:1fr;align-self:start}
+    [data-site-cards] .card{padding:8px 11px 6px;gap:3px}
+    [data-site-cards] .card-tag{display:none}
+    [data-site-cards] .card-title{font-size:14px}
+    [data-site-cards] .card-desc{font-size:11px;line-height:1.5}
+    [data-site-cards] .card-footer{padding-top:4px;border-top:none}
+    [data-site-cards] .card-status{font-size:8px}
+    .features{margin-top:32px}
+    @media (max-width:820px){
+      [data-site-cards]{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:none;grid-auto-flow:row;gap:4px 10px}
+      [data-site-cards] .sec{grid-column:1/-1;margin-top:8px}
+      [data-site-cards] .cards{grid-column:1/-1;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+    }
+
     /* Footer */
     footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--bdr);display:flex;align-items:center;justify-content:space-between}
     .ft-left{font-family:var(--mono);font-size:10px;color:var(--mut)}
@@ -104,9 +149,12 @@
   <!-- Hero -->
   <div class="hero">
     <div class="hero-label">Market Intelligence Suite</div>
-    <div class="hero-title">ON A<br><span>JOURNEY</span></div>
-    <div class="hero-sub">米国株市場の分析・監視ツール群。EPS品質、マクロ景気フェーズ、マーケットサマリーを統合管理。</div>
+    <div class="hero-title">ON A <span>JOURNEY</span></div>
+    <div class="hero-sub">米国株を、地合い → 景気 → 金利 → 候補 → 個別 → 保有 の6段で見る自分用の道具。下の帯で各段の今日の結論を見て、気になる段を開く。</div>
   </div>
+
+  <!-- 今日の結論（各画面のデータを写すだけ。新しい判定はしない） -->
+  <div id="home-band"></div>
 
   <!-- Tools（層の見出しとカードは common/site-nav.js の定義から描く） -->
   <div data-site-cards></div>
@@ -118,25 +166,35 @@
       <div class="feat">
         <div class="feat-icon">//</div>
         <div class="feat-label">AUTO UPDATE</div>
-        <div class="feat-desc">GitHub Actions による自動データ更新。毎日 JST 19:30 実行。</div>
+        <div class="feat-desc">GitHub Actions で自動更新。株価と MARKET PULSE は米国の引け後（日本時間の朝6時ごろから）、金利・経済指標は毎日19時、決算の数字は週1回（日曜21時）。</div>
       </div>
       <div class="feat">
         <div class="feat-icon">//</div>
         <div class="feat-label">SEC EDGAR</div>
-        <div class="feat-desc">XBRL データから直接取得。四半期・TTM の EPS を構造化。</div>
+        <div class="feat-desc">SEC EDGAR の XBRL から決算の数字を直接取得し、四半期・直近4四半期（TTM）にそろえる。</div>
       </div>
       <div class="feat">
         <div class="feat-icon">//</div>
         <div class="feat-label">FRED DATA</div>
-        <div class="feat-desc">連邦準備銀行の経済データを直接参照。リアルタイム指標更新。</div>
+        <div class="feat-desc">セントルイス連銀の FRED から、金利・物価・雇用などの経済指標を毎日取得。</div>
       </div>
       <div class="feat">
         <div class="feat-icon">//</div>
         <div class="feat-label">AI POWERED</div>
-        <div class="feat-desc">Grok API による調整項目の自動分類と品質評価。</div>
+        <div class="feat-desc">Grok API で、EPS の調整項目の分類や、決算ごとの投資テーゼのレビュー（TANUKI TAIL）などを行う。</div>
       </div>
     </div>
   </div>
+
+  <details class="about">
+    <summary>この画面について（何を、どう読むか）</summary>
+    <dl>
+      <dt>問い</dt><dd>今日はどの段から見ればよいか。</dd>
+      <dt>考え方</dt><dd>①地合い（今日の市場）②景気（後退が近いか）③金利（転換が近いか）で外の環境を見て、④候補 ⑤個別 で銘柄を選び、⑥保有 で持っているものを点検する。帯は各画面の結論を1行ずつ写したもので、ここで新しい判定はしない。</dd>
+      <dt>読み方</dt><dd>帯の色は全画面共通で、緑＝前向き・黄＝中立／様子見・赤＝慎重・灰＝判定しない。気になる行の見出しから、その画面へ進む。</dd>
+      <dt>この画面では分からないこと</dt><dd>個別の銘柄の結論（各銘柄のページで見る）と、保有の状態（パスワードの内側なので PORTFOLIO で見る）。</dd>
+    </dl>
+  </details>
 
   <footer>
     <div class="ft-left">Koichi-Shigihara2 / On-a-journey</div>
@@ -146,6 +204,10 @@
 </div>
   <script src="common/site-header.js"></script>
   <script src="common/site-nav.js"></script>
+  <script>
+    // カードの名前を1行に（2行目への改行を空白に。HOME の詰めた並びだけ）
+    document.querySelectorAll('[data-site-cards] .card-title br').forEach(b => b.replaceWith(' '));
+  </script>
   <script>
     fetch('value-monitor/hypecore/data/tickers.json')
       .then(r => r.ok ? r.json() : null)
@@ -159,6 +221,71 @@
         const el2 = document.getElementById('hypecore-status-count');
         if (el2) el2.textContent = '';
       });
+  </script>
+  <script>
+    // 今日の結論: 各画面のデータを写すだけ（判定の規則は各画面と同じ。新しい計算はしない）
+    (function () {
+      const B = '/On-a-journey';
+      const get = p => fetch(B + p + '?t=' + Date.now()).then(r => r.ok ? r.json() : null).catch(() => null);
+      const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      // MARKET PULSE の買いの判断（SCORE・PORTFOLIO などと同じ表し方）
+      function buyVerdict(bc, fg) {
+        if (!bc) return { text: '—', cls: 'v-gray' };
+        const f = bc.fg_score ?? fg;
+        if (!bc.triggered) return { text: `点検しない（F&G ${f != null ? Math.round(f) : '—'}。25以下で点検）`, cls: 'v-gray' };
+        return { text: `${bc.action}（確認3つのうち${bc.points}つ）`, cls: (bc.action || '').startsWith('BUY') ? 'v-grn' : 'v-amb' };
+      }
+      // MACRO PULSE の局面の段（macro-pulse/index.html の phaseLabel と同じ境目）
+      const phaseOf = s => s < 30 ? '拡張' : s < 52 ? '踊り場' : s < 70 ? '後退入口' : '後退';
+      const PH_CLS = { '拡張': 'v-grn', '踊り場': 'v-amb', '後退入口': 'v-red', '後退': 'v-red' };
+      // 金利画面の段（rates/index.html の STAGE と同じ名前）
+      const RT = { hold: ['現状維持', ''], sign: ['兆しあり', 'v-amb'], near: ['転換が近い', 'v-red'], unknown: ['判定しない', 'v-gray'] };
+      const way = d => d > 0 ? '利上げ' : '利下げ';
+      // 行の右に、その段の画面へのボタン（ナビと同じ定義 SiteNav.LAYERS から）
+      const L = (window.SiteNav && window.SiteNav.LAYERS) || [];
+      const go = i => (L[i] ? L[i].items : []).map(it => `<a href="${it.href}">${esc(it.label)}</a>`).join('');
+      const row = (i, href, k, v) => `<div class="sb-row"><span class="sb-k"><a href="${B}${href}">${k}</a></span><span class="sb-v">${v}</span><span class="sb-go">${go(i)}</span></div>`;
+      Promise.all([
+        get('/market-monitor/market-pulse/data/latest.json'),
+        get('/market-monitor/macro-pulse/data/05_score_history.json'),
+        get('/market-monitor/rates/data/rate_turn.json'),
+        get('/value-monitor/universe_screen/data/fear_regime.json')
+      ]).then(([mp, mac, rt, fr]) => {
+        const el = document.getElementById('home-band'); if (!el) return;
+        // ① 地合い
+        let v1 = '—';
+        if (mp) {
+          const bv = buyVerdict(mp.buy_checklist, mp.fear_greed?.score);
+          const w = mp.weather || {};
+          v1 = (w.label ? `<b>${esc(w.label)}</b>${w.reason ? '（' + esc(w.reason) + '）' : ''}　` : '') + `買いの判断: <span class="${bv.cls}">${esc(bv.text)}</span>`;
+        }
+        // ② 景気
+        let v2 = '—';
+        const sc = mac?.current?.score;
+        if (sc != null) { const ph = phaseOf(sc); v2 = `<span class="${PH_CLS[ph]}">${ph}</span>（景気後退リスクの点 ${Math.round(sc)}、${esc(mac.current.as_of || '')}）`; }
+        // ③ 金利
+        let v3 = '—';
+        if (rt && rt.stage) {
+          const [nm, cls] = RT[rt.stage] || RT.unknown, st = rt.stance || {};
+          v3 = `<span class="${cls}">${nm}</span>（${way(st.dir)}の姿勢${st.since ? '、' + esc(st.since) + ' から' : ''}）${rt.metrics?.words?.text ? '　' + esc(rt.metrics.words.text) : ''}`;
+        }
+        // ④ 候補
+        let v4 = '—';
+        if (fr && fr.state) {
+          const st = fr.state;
+          v4 = (st.on ? `<span class="v-red">恐怖の局面${st.strong ? '（強い）' : ''}</span>（${esc(st.since)} から、F&amp;G ${esc(st.fg)}）　候補: 深い段 <b>${fr.deep.length}</b>・浅い段 <b>${fr.shallow.length}</b>`
+                      : `<span class="v-gray">恐怖の局面ではない</span>（F&amp;G ${esc(st.fg)}。25以下が2日続くと候補を出す）`);
+        }
+        el.innerHTML = `<div class="sum-band"><div class="sb-title">今日の結論</div>` +
+          row(0, '/market-monitor/market-pulse/', '① 地合い', v1) +
+          row(1, '/market-monitor/macro-pulse/', '② 景気', v2) +
+          row(2, '/market-monitor/rates/', '③ 金利', v3) +
+          row(3, '/value-monitor/universe_screen/', '④ 候補', v4) +
+          row(4, '/value-monitor/tanuki_valuation/', '⑤ 個別', '<span class="v-gray">結論は銘柄ごと（各銘柄のページで見る）</span>') +
+          row(5, '/portfolio/', '⑥ 保有', '<span class="v-gray">PORTFOLIO で確認（パスワードが要る）</span>') +
+          `</div>`;
+      });
+    })();
   </script>
 </body>
 </html>
