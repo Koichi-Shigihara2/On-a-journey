@@ -10,7 +10,7 @@ TANUKI の分母（data_fetcher._determine_diluted_shares）・時価総額（mu
 DILUTION の share_count_change は加重平均の希薄化後株数の系列（同じ Layer3・shares_by_end）で、補正前の Wd を使う（CAGR の端点に表紙の補正を混ぜない）。
 
 種類株（2026-12-24の決定。TANUKI_SHARES_STEP0.md）: 経済的な持ち分のある株（交換できる B・C を含む）は全部分母に入れる。議決権だけの株は入れない。
-  加重平均が表紙のクラスの一部だけに合う銘柄（Up-C 型: 1株利益は Class A だけ。ASTS）は、加重平均が含まないクラスの株数（表紙）を足す。含まれないクラスが議決権だけの銘柄（BROS、config/share_class_economics.json に10-Kの根拠）は足さず印だけ
+  加重平均が表紙のクラスの一部だけに合う銘柄（Up-C 型: 1株利益は Class A だけ。ASTS）は、加重平均が含まないクラスの株数（表紙）を足す。含まれないクラスが議決権だけの銘柄（BROS）は、代わりに Class A と1対1で交換できる OpCo の持分単位の数（config/share_class_economics.json、10-Q・10-K の表の引用つき）を足す（shares_basis=weighted_plus_opco_units）
   （shares_basis=weighted_plus_other_classes）。加重平均が全クラスに合う銘柄（PLTR は A＋B に合い、議決権だけの F は入らない。SOUN は A＋B）は足さない。
   分母の株数にクラスを足す場合の前提: 分子（FCF等）は連結で、交換できるクラスの持ち分を含む。
 """
@@ -24,6 +24,8 @@ COVER_MAX_DAYS = 120            # 表紙の日付が期末から120日以内
 COVER_KEY = "EntityCommonStockSharesOutstanding"
 SOURCE_PLAIN = "weighted"       # 補正なし（Wd）
 SOURCE_ADJUSTED = "weighted_plus_issuance"
+SOURCE_OPCO_UNITS = "weighted_plus_opco_units"             # 加重平均に、Class A に交換できる OpCo の持分単位（議決権だけの B・C の代わり）を足した
+OPCO_UNITS_MAX_DAYS = 200                                    # 持分単位の数の日付が期末からこれより離れたら足さない
 SOURCE_OTHER_CLASSES = "weighted_plus_other_classes"     # 加重平均が一部のクラスだけの銘柄に、含まれないクラスを足した
 _FORMS = ("10-Q", "10-K", "10-K/A", "10-Q/A")
 
@@ -118,11 +120,11 @@ def wd_covers_part_of_classes(wd: Optional[float], classes: List[float]) -> bool
     return False
 
 
-def voting_only_tickers(path: str = ECONOMICS_PATH) -> Dict[str, Any]:
-    """加重平均が含まないクラスが議決権だけの株（経済的な権利が無い）の銘柄 → 根拠（config/share_class_economics.json）"""
+def exchangeable_units(path: str = ECONOMICS_PATH) -> Dict[str, Any]:
+    """含まれないクラスが議決権だけの銘柄（Up-C 型）の、Class A と1対1で交換できる OpCo の持分単位 → {units, as_of, source, evidence}（config/share_class_economics.json）"""
     try:
         with open(path, encoding="utf-8") as f:
-            return json.load(f).get("voting_only_omitted") or {}
+            return json.load(f).get("exchangeable_units") or {}
     except OSError:
         return {}
 
@@ -143,10 +145,10 @@ def omitted_classes_shares(wd: Optional[float], classes: List[float]) -> Optiona
 
 def base_shares(wd: Optional[float], period_end: Optional[str], wd_source: Optional[str],
                 cf: Optional[Dict[str, Any]], splits: Optional[List[dict]] = None,
-                omitted_voting_only: bool = False) -> Dict[str, Any]:
+                opco_units: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
     """分母にする株数と、その印。補正できない時は Wd のまま（shares_note に理由）。
 
-    戻り値: shares / shares_wd / shares_basis(weighted | weighted_plus_issuance | weighted_plus_other_classes) / shares_issued / shares_note /
+    戻り値: shares / shares_wd / shares_basis(weighted | weighted_plus_issuance | weighted_plus_other_classes | weighted_plus_opco_units) / shares_issued / shares_note /
             cover_shares・cover_date / outstanding_gap_pct（表紙÷採用の株数−1、%。TSLA型の差の印。表示だけ）"""
     out: Dict[str, Any] = {"shares": wd, "shares_wd": wd, "shares_basis": SOURCE_PLAIN, "shares_issued": 0.0,
                            "shares_note": None, "cover_shares": None, "cover_date": None, "outstanding_gap_pct": None}
@@ -164,8 +166,13 @@ def base_shares(wd: Optional[float], period_end: Optional[str], wd_source: Optio
         out["outstanding_gap_pct"] = gap_pct(ser[latest], wd)
     if cover_fresh:
         omitted = omitted_classes_shares(wd, cover_classes(cf).get(latest, []))
-        if omitted is not None and omitted_voting_only:               # 含まれないクラスは議決権だけ → 足さない（印だけ）
-            out["shares_note"] = "wd_covers_part_of_classes:voting_only"
+        if omitted is not None and opco_units:                        # 含まれないクラスは議決権だけ → 代わりに、交換できる OpCo の持分単位を足す
+            if abs((_d(opco_units["as_of"]) - _d(period_end)).days) > OPCO_UNITS_MAX_DAYS:
+                out["shares_note"] = "wd_covers_part_of_classes:opco_units_stale"
+                return out
+            out.update(shares=wd + float(opco_units["units"]), shares_basis=SOURCE_OPCO_UNITS)
+            out["outstanding_gap_pct"] = gap_pct(ser[latest], out["shares"])
+            out["shares_note"] = "wd_covers_part_of_classes:opco_units"
             return out
         if omitted is not None:                                       # 分母は一部のクラスだけ → 含まれないクラスを足す（発行の補正はしない）
             out.update(shares=wd + omitted, shares_basis=SOURCE_OTHER_CLASSES)

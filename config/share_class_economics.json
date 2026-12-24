@@ -1,9 +1,11 @@
 {
-  "_description": "種類株の分母（common/shares_base.py、TANUKI_SHARES_STEP0.md 末尾の2026-12-24の決定）。加重平均が含まないクラスが議決権だけの株（経済的な権利が無い）の銘柄。ここに載せた銘柄は、含まれないクラスを分母に足さず、shares_note に voting_only の印だけ付ける。載せる根拠は10-Kの原本の文を evidence に書く",
-  "voting_only_omitted": {
+  "_description": "種類株の分母（common/shares_base.py、TANUKI_SHARES_STEP0.md 末尾の決定。2026-12-25に言い直し）。経済的な持ち分は Class A に交換したときの株数に直して全部分母に入れる。加重平均が一部のクラスだけの銘柄（Up-C 型）で、含まれないクラスが議決権だけの株（B・C に経済的な権利が無い）のとき、経済的な持ち分は OpCo の持分単位。その数（Class A と1対1で交換できる、継続メンバーなど非支配持分の保有分）を10-Q・10-K の本文の表から取って units に書く（XBRL に構造化された値が無い）。as_of が期末から200日より離れると足さず印だけ（opco_units_stale）。更新は四半期ごとに手で（FINDINGS）",
+  "exchangeable_units": {
     "BROS": {
-      "classes": "Class B・Class C",
-      "evidence": "Dutch Bros Inc. 10-K（2026-02-13、0001866581-26-000006）: \"Our shares of Class B common stock have no economic rights\" / \"Our shares of Class C common stock have no economic rights\" / \"Holders of our Class B common stock and Class C common stock are not entitled to participate in any dividends\"。交換できるのは Class B・C の株ではなく Continuing Members の Dutch Bros OpCo Class A common units（Class A 株と交換）"
+      "units": 39818000,
+      "as_of": "2026-09-30",
+      "source": "Dutch Bros Inc. 10-Q（2026-11-05提出、0001866581-26-000180）の「ownership interest in Dutch Bros OpCo」の表",
+      "evidence": "\"Dutch Bros OpCo Class A common units held by non-controlling interest holders 39,818 (thousands) 22.4 %\" / \"Non-controlling interest ownership includes approximately 3.1 million Class A common units that were decoupled from Class B common stock; these units can be converted on a one-for-one basis to Class A common stock.\"。10-K（2026-02-13、0001866581-26-000006）: Class B・C は \"no economic rights\"、2025-12-31 の非支配持分の単位 50,481千（28.4%）、交換は \"redeem or exchange their Dutch Bros OpCo Class A common units for shares of Class A common stock or cash\""
     }
   }
 }

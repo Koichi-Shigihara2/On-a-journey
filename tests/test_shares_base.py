@@ -191,15 +191,17 @@ def test_base_shares_part_of_classes_adds_other_classes_and_gives_reason():
     assert abs(r["outstanding_gap_pct"] - (390 / 389 - 1) * 100) < 1e-9
 
 
-def test_base_shares_part_of_classes_voting_only_is_not_added():
+def test_base_shares_part_of_classes_adds_opco_units_instead_of_voting_only_classes():
     cf = _cf_classes([{"end": "2026-10-31", "val": 390, "accn": "a", "form": "10-Q", "filed": "2026-11-07",
                        "classes": [301, 11, 78]}])
     from common.shares_base import base_shares
-    r = base_shares(300.0, "2026-09-30", "quarterly_weighted", cf, omitted_voting_only=True)
-    assert r["shares"] == 300.0 and r["shares_basis"] == "weighted" and r["shares_note"] == "wd_covers_part_of_classes:voting_only"
+    r = base_shares(300.0, "2026-09-30", "quarterly_weighted", cf, opco_units={"units": 40.0, "as_of": "2026-09-30"})
+    assert r["shares"] == 340.0 and r["shares_basis"] == "weighted_plus_opco_units" and r["shares_note"] == "wd_covers_part_of_classes:opco_units"
+    old = base_shares(300.0, "2026-09-30", "quarterly_weighted", cf, opco_units={"units": 40.0, "as_of": "2025-09-30"})
+    assert old["shares"] == 300.0 and old["shares_note"] == "wd_covers_part_of_classes:opco_units_stale"   # 古い数は足さない
 
 
-def test_voting_only_config_names_bros_with_evidence():
-    from common.shares_base import voting_only_tickers
-    v = voting_only_tickers()
-    assert "BROS" in v and "no economic rights" in v["BROS"]["evidence"]
+def test_exchangeable_units_config_names_bros_with_quotation():
+    from common.shares_base import exchangeable_units
+    v = exchangeable_units()["BROS"]
+    assert v["units"] > 30e6 and "one-for-one" in v["evidence"] and "no economic rights" in v["evidence"]
