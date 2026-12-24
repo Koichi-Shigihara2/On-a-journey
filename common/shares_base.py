@@ -10,7 +10,7 @@ TANUKI の分母（data_fetcher._determine_diluted_shares）・時価総額（mu
 DILUTION の share_count_change は加重平均の希薄化後株数の系列（同じ Layer3・shares_by_end）で、補正前の Wd を使う（CAGR の端点に表紙の補正を混ぜない）。
 
 種類株（2026-12-24の決定。TANUKI_SHARES_STEP0.md）: 経済的な持ち分のある株（交換できる B・C を含む）は全部分母に入れる。議決権だけの株は入れない。
-  加重平均が表紙のクラスの一部だけに合う銘柄（Up-C 型: 1株利益は Class A だけ。ASTS）は、加重平均が含まないクラスの株数（表紙）を足す。含まれないクラスが議決権だけの銘柄（BROS）は、代わりに Class A と1対1で交換できる OpCo の持分単位の数（config/share_class_economics.json、10-Q・10-K の表の引用つき）を足す（shares_basis=weighted_plus_opco_units）
+  加重平均が表紙のクラスの一部だけに合う銘柄（Up-C 型: 1株利益は Class A だけ。ASTS）は、加重平均が含まないクラスの株数（表紙）を足す。含まれないクラスが議決権だけの銘柄（BROS）は、代わりに Class A と1対1で交換できる OpCo の持分単位の数（XBRL の CommonUnitOutstanding から機械的に。config/share_class_economics.json は議決権だけの印と原本の根拠）を足す（shares_basis=weighted_plus_opco_units）
   （shares_basis=weighted_plus_other_classes）。加重平均が全クラスに合う銘柄（PLTR は A＋B に合い、議決権だけの F は入らない。SOUN は A＋B）は足さない。
   分母の株数にクラスを足す場合の前提: 分子（FCF等）は連結で、交換できるクラスの持ち分を含む。
 """
@@ -120,13 +120,34 @@ def wd_covers_part_of_classes(wd: Optional[float], classes: List[float]) -> bool
     return False
 
 
-def exchangeable_units(path: str = ECONOMICS_PATH) -> Dict[str, Any]:
-    """含まれないクラスが議決権だけの銘柄（Up-C 型）の、Class A と1対1で交換できる OpCo の持分単位 → {units, as_of, source, evidence}（config/share_class_economics.json）"""
+def voting_only_tickers(path: str = ECONOMICS_PATH) -> Dict[str, Any]:
+    """加重平均が含まないクラスが議決権だけ（経済的な権利が無い）の銘柄（Up-C 型）→ 根拠（config/share_class_economics.json。数は持たない）"""
     try:
         with open(path, encoding="utf-8") as f:
-            return json.load(f).get("exchangeable_units") or {}
+            return json.load(f).get("voting_only_omitted") or {}
     except OSError:
         return {}
+
+
+def opco_units(cf: Dict[str, Any], wd: Optional[float]) -> Optional[Dict[str, Any]]:
+    """非支配持分の OpCo の持分単位（Class A と1対1で交換できる）。XBRL の us-gaap:CommonUnitOutstanding（次元 srt:OwnershipAxis）の行
+    （common/sec_data/instance_reader.py が cf に足す。member つき）の最新の日付から:
+    合計＝最大の値、親＝加重平均（Class A）に最も近い値、非支配持分＝合計−親。名前は見ない。足りなければ None"""
+    arr = (((cf or {}).get("facts") or {}).get("us-gaap") or {}).get("CommonUnitOutstanding", {}).get("units", {}).get("shares", [])
+    if not arr or not wd:
+        return None
+    end = max(x["end"] for x in arr)
+    best: Dict[str, Dict[str, Any]] = {}
+    for x in arr:
+        if x["end"] == end and (x.get("member") not in best or x.get("filed", "") >= best[x["member"]].get("filed", "")):
+            best[x["member"]] = x
+    vals = [float(x["val"]) for x in best.values()]
+    if len(vals) < 3:
+        return None
+    total = max(vals)
+    parent = min((v for v in vals if v != total), key=lambda v: abs(v / wd - 1))
+    nci = total - parent
+    return {"units": nci, "as_of": end, "parent": parent, "total": total} if nci > 0 else None
 
 
 def omitted_classes_shares(wd: Optional[float], classes: List[float]) -> Optional[float]:
@@ -145,7 +166,7 @@ def omitted_classes_shares(wd: Optional[float], classes: List[float]) -> Optiona
 
 def base_shares(wd: Optional[float], period_end: Optional[str], wd_source: Optional[str],
                 cf: Optional[Dict[str, Any]], splits: Optional[List[dict]] = None,
-                opco_units: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+                voting_only_omitted: bool = False) -> Dict[str, Any]:
     """分母にする株数と、その印。補正できない時は Wd のまま（shares_note に理由）。
 
     戻り値: shares / shares_wd / shares_basis(weighted | weighted_plus_issuance | weighted_plus_other_classes | weighted_plus_opco_units) / shares_issued / shares_note /
@@ -166,11 +187,15 @@ def base_shares(wd: Optional[float], period_end: Optional[str], wd_source: Optio
         out["outstanding_gap_pct"] = gap_pct(ser[latest], wd)
     if cover_fresh:
         omitted = omitted_classes_shares(wd, cover_classes(cf).get(latest, []))
-        if omitted is not None and opco_units:                        # 含まれないクラスは議決権だけ → 代わりに、交換できる OpCo の持分単位を足す
-            if abs((_d(opco_units["as_of"]) - _d(period_end)).days) > OPCO_UNITS_MAX_DAYS:
+        if omitted is not None and voting_only_omitted:               # 含まれないクラスは議決権だけ → 代わりに、交換できる OpCo の持分単位を足す
+            u = opco_units(cf or {}, wd)
+            if u is None:
+                out["shares_note"] = "wd_covers_part_of_classes:opco_units_missing"
+                return out
+            if abs((_d(u["as_of"]) - _d(period_end)).days) > OPCO_UNITS_MAX_DAYS:
                 out["shares_note"] = "wd_covers_part_of_classes:opco_units_stale"
                 return out
-            out.update(shares=wd + float(opco_units["units"]), shares_basis=SOURCE_OPCO_UNITS)
+            out.update(shares=wd + u["units"], shares_basis=SOURCE_OPCO_UNITS)
             out["outstanding_gap_pct"] = gap_pct(ser[latest], out["shares"])
             out["shares_note"] = "wd_covers_part_of_classes:opco_units"
             return out
