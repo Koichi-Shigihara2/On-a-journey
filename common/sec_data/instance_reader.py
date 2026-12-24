@@ -23,6 +23,7 @@ _NS_XBRLDI = "http://xbrl.org/2006/xbrldi"
 _FORMS = ("10-K", "10-K/A", "10-Q", "10-Q/A")
 _SKIP_SUFFIX = ("_cal.xml", "_def.xml", "_lab.xml", "_pre.xml")
 COVER_TAG = "EntityCommonStockSharesOutstanding"
+UNITS_TAG = "CommonUnitOutstanding"      # Up-C 型の OpCo の持分単位（次元 srt:OwnershipAxis つき。companyfacts には入らない）
 
 
 def _taxonomy(uri: str) -> Optional[str]:
@@ -157,7 +158,21 @@ def cover_by_class(inst: Dict[str, Any], cik: Any = None) -> Dict[str, Any]:
             classes[next(iter(dims.values()))] = v
     classes = _drop_combined(classes)
     total = sum(classes.values()) if classes else nodim
-    return {"date": date, "classes": classes, "nodim": nodim, "total": total}
+    units: Dict[str, float] = {}
+    units_date = None
+    for f in inst["facts"]:
+        if f["taxonomy"] != "us-gaap" or f["tag"] != UNITS_TAG:
+            continue
+        c = inst["contexts"][f["ctx"]]
+        v = _num(f["text"])
+        if v is None or (want and c["cik"] != want) or len(c["dims"]) != 1 or "OwnershipAxis" not in next(iter(c["dims"])):
+            continue
+        if c["instant"] and (units_date is None or c["instant"] >= units_date):
+            if c["instant"] != units_date:
+                units = {}
+            units_date = c["instant"]
+            units[next(iter(c["dims"].values()))] = v
+    return {"date": date, "classes": classes, "nodim": nodim, "total": total, "units": units, "units_date": units_date}
 
 
 def _drop_combined(classes: Dict[str, float]) -> Dict[str, float]:
@@ -288,6 +303,16 @@ def augment_company_facts(cik: Any, cf: Dict[str, Any], submissions_recent: Dict
         if m in gap_accns:
             side[a]["rows"] = entity_facts(inst, cik)
         fetched += 1
+    for c in cover_targets:                                  # 種類株の銘柄で、持分単位（UNITS_TAG）をまだ読んでいない控えは1回だけ読み直す（無ければ空で控える）
+        e = side.get(c["accn"])
+        if e and (e.get("cover") or {}).get("classes") and "units" not in e["cover"]:
+            try:
+                cv = cover_by_class(parse_instance(fetch(cik, c["accn"])), cik)
+            except Exception as ex:  # noqa: BLE001  一時的な失敗は控えず次の実行でまた試す
+                print(f"   [WARN] instance の読み直しに失敗（{c['accn']}）: {type(ex).__name__}: {ex}")
+                continue
+            e["cover"]["units"], e["cover"]["units_date"] = cv.get("units", {}), cv.get("units_date")
+            fetched += 1
     if fetched:
         os.makedirs(ticker_dir, exist_ok=True)
         with open(os.path.join(ticker_dir, SIDECAR), "w", encoding="utf-8") as f:
@@ -305,6 +330,16 @@ def augment_company_facts(cik: Any, cf: Dict[str, Any], submissions_recent: Dict
                  "filed": e["filed"], "source": "instance_classes",
                  "classes": [int(v) for v in c["classes"].values() if v]})
             out["cover"].append(a)
+    # 持分単位（Up-C 型）の行: 銘柄の最新の控えから、us-gaap の UNITS_TAG の行（member つき）として足す。読み手は common/shares_base.py
+    new_u = [(a, e, m, v) for a, e in side.items() for m, v in ((e.get("cover") or {}).get("units") or {}).items() if (e.get("cover") or {}).get("units_date")]
+    if new_u:
+        rows_u = cf.setdefault("facts", {}).setdefault("us-gaap", {}).setdefault(UNITS_TAG, {"units": {}}).setdefault("units", {}).setdefault("shares", [])
+        have_u = {(r.get("accn"), r.get("member")) for r in rows_u}
+        for a, e, member, v in new_u:
+            if (a, member) not in have_u:
+                rows_u.append({"end": e["cover"]["units_date"], "val": int(v), "accn": a, "form": e["form"], "filed": e["filed"], "member": member,
+                               "source": "instance_units"})
+                out.setdefault("units", []).append(a)
     return out
 
 

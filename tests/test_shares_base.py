@@ -191,17 +191,39 @@ def test_base_shares_part_of_classes_adds_other_classes_and_gives_reason():
     assert abs(r["outstanding_gap_pct"] - (390 / 389 - 1) * 100) < 1e-9
 
 
-def test_base_shares_part_of_classes_adds_opco_units_instead_of_voting_only_classes():
-    cf = _cf_classes([{"end": "2026-10-31", "val": 390, "accn": "a", "form": "10-Q", "filed": "2026-11-07",
-                       "classes": [301, 11, 78]}])
+def _cf_units(rows, classes_rows=None):
+    cf = _cf_classes(classes_rows or [{"end": "2026-10-31", "val": 390, "accn": "a", "form": "10-Q", "filed": "2026-11-07", "classes": [301, 11, 78]}])
+    cf["facts"]["us-gaap"] = {"CommonUnitOutstanding": {"units": {"shares": rows}}}
+    return cf
+
+
+def _u(member, val, end="2026-09-30"):
+    return {"end": end, "val": val, "accn": "a", "form": "10-Q", "filed": "2026-11-05", "member": member, "source": "instance_units"}
+
+
+def test_opco_units_is_total_minus_parent_by_numbers_only():
+    from common.shares_base import opco_units
+    cf = _cf_units([_u("p", 137951000), _u("n", 39818000), _u("t", 177769000)])
+    r = opco_units(cf, 138178000)
+    assert r["units"] == 39818000 and r["as_of"] == "2026-09-30"
+    assert opco_units(_cf_units([_u("p", 1), _u("t", 2)]), 1) is None            # 3つに足りない
+    assert opco_units({}, 1) is None
+
+
+def test_base_shares_voting_only_adds_opco_units_from_xbrl_rows():
     from common.shares_base import base_shares
-    r = base_shares(300.0, "2026-09-30", "quarterly_weighted", cf, opco_units={"units": 40.0, "as_of": "2026-09-30"})
+    cf = _cf_units([_u("p", 300), _u("n", 40), _u("t", 340)])
+    r = base_shares(300.0, "2026-09-30", "quarterly_weighted", cf, voting_only_omitted=True)
     assert r["shares"] == 340.0 and r["shares_basis"] == "weighted_plus_opco_units" and r["shares_note"] == "wd_covers_part_of_classes:opco_units"
-    old = base_shares(300.0, "2026-09-30", "quarterly_weighted", cf, opco_units={"units": 40.0, "as_of": "2025-09-30"})
-    assert old["shares"] == 300.0 and old["shares_note"] == "wd_covers_part_of_classes:opco_units_stale"   # 古い数は足さない
+    cf_old = _cf_units([_u("p", 300, "2026-01-31"), _u("n", 40, "2026-01-31"), _u("t", 340, "2026-01-31")])
+    old = base_shares(300.0, "2026-09-30", "quarterly_weighted", cf_old, voting_only_omitted=True)
+    assert old["shares"] == 300.0 and old["shares_note"] == "wd_covers_part_of_classes:opco_units_stale"      # 古い数は足さない
+    none = base_shares(300.0, "2026-09-30", "quarterly_weighted", _cf_classes(
+        [{"end": "2026-10-31", "val": 390, "accn": "a", "form": "10-Q", "filed": "2026-11-07", "classes": [301, 11, 78]}]), voting_only_omitted=True)
+    assert none["shares"] == 300.0 and none["shares_note"] == "wd_covers_part_of_classes:opco_units_missing"   # B・C の株数では代用しない
 
 
-def test_exchangeable_units_config_names_bros_with_quotation():
-    from common.shares_base import exchangeable_units
-    v = exchangeable_units()["BROS"]
-    assert v["units"] > 30e6 and "one-for-one" in v["evidence"] and "no economic rights" in v["evidence"]
+def test_voting_only_config_names_bros_with_quotation_and_no_numbers():
+    from common.shares_base import voting_only_tickers
+    v = voting_only_tickers()["BROS"]
+    assert "no economic rights" in v["evidence"] and "units" not in v

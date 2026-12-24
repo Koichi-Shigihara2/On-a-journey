@@ -408,6 +408,7 @@ SECの原本（ASTS・PLTR・SOUNの表紙・TSLAの10-Q本文・IONQ）は`SEC_
 **経済的な持ち分は、Class A に交換したときの株数に直して全部分母に入れる（交換できる OpCo の持分単位を含む）。議決権だけの株（B・C などの株そのもの）は入れない。**
 
 - BROS: 継続メンバーなどが持つ Dutch Bros OpCo の Class A 持分単位（Class A と1対1で交換できる）を足す。数は 10-Q（2026-09-30、2026-11-05提出、0001866581-26-000180）の表「Dutch Bros OpCo Class A common units held by non-controlling interest holders **39,818千**（22.4%）」。注記「these units can be converted on a one-for-one basis to Class A common stock」（decoupled な約3.1百万単位を含む）。10-K（2025-12-31）は 50,481千（28.4%）。表紙の B＋C（36.7M）は単位の数と一致しないので B・C の株数では代用しない。
-- 実装は `common/shares_base.py` の1か所（`base_shares` の `opco_units`）。数は `config/share_class_economics.json`（引用つき）。XBRL に構造化された値が無いため手で更新する。期末から200日より離れた数は足さず `opco_units_stale` の印（FINDINGS）。
+- 実装は `common/shares_base.py` の1か所（`opco_units`・`base_shares`）。数は **XBRL の instance の `us-gaap:CommonUnitOutstanding`（次元 `srt:OwnershipAxis`）から機械的に取る**（`common/sec_data/instance_reader.py` が SEC Data Update で company_facts に足す。companyfacts API には次元つきのこの値が入らない）。BROS 2026-09-30: 親 137,951,000・継続メンバー（非支配持分）39,818,000・合計 177,769,000（10-Q の表と一致）。非支配持分＝合計−親（親は加重平均に最も近い値。名前は見ない）。`config/share_class_economics.json` は「議決権だけ」の印と原本の根拠だけで、数は持たない。数が取れない／期末から200日より古いときは足さず `opco_units_missing`・`opco_units_stale` の印。
 - ASTS は B・C が Common Units と対で交換できるので表紙の B・C をそのまま足す（上の決定のまま）。
+- ASTS の instance には持分単位の数のタグが無く、非支配持分の割合（`MinorityInterestOwnershipPercentageByNoncontrollingOwners` 0.229）だけ。表紙の B・C をそのまま足す（上の決定）。
 - 機械の探索: 表紙にクラスがあり、加重平均が一部のクラスだけに合う銘柄は ASTS・BROS だけ（96銘柄余りの company_facts と今の multiples の印）。表紙が1クラスの Up-C 型はこの探索では見つからない（FINDINGS）。

@@ -44,6 +44,30 @@ def test_cover_by_class_sums_classes_and_drops_combined_member():
     assert c["date"] == "2026-10-31" and c["total"] == 320 and len(c["classes"]) == 2     # A＋B（合計の member は二重に数えない）
 
 
+_UNITS_XML = b"""<?xml version="1.0"?>
+<xbrl xmlns="http://www.xbrl.org/2003/instance" xmlns:xbrldi="http://xbrl.org/2006/xbrldi"
+ xmlns:us-gaap="http://fasb.org/us-gaap/2026" xmlns:dei="http://xbrl.sec.gov/dei/2026">
+ <context id="a"><entity><identifier scheme="s">0001866581</identifier><segment>
+   <xbrldi:explicitMember dimension="dei:ClassOfStockAxis">us-gaap:CommonClassAMember</xbrldi:explicitMember></segment></entity>
+   <period><instant>2026-11-01</instant></period></context>
+ <context id="u1"><entity><identifier scheme="s">0001866581</identifier><segment>
+   <xbrldi:explicitMember dimension="srt:OwnershipAxis">x:ParentMember</xbrldi:explicitMember></segment></entity>
+   <period><instant>2026-09-30</instant></period></context>
+ <context id="u2"><entity><identifier scheme="s">0001866581</identifier><segment>
+   <xbrldi:explicitMember dimension="srt:OwnershipAxis">x:ContinuingMembersMember</xbrldi:explicitMember></segment></entity>
+   <period><instant>2026-09-30</instant></period></context>
+ <dei:EntityCommonStockSharesOutstanding contextRef="a" unitRef="shares">300</dei:EntityCommonStockSharesOutstanding>
+ <us-gaap:CommonUnitOutstanding contextRef="u1" unitRef="shares">137951000</us-gaap:CommonUnitOutstanding>
+ <us-gaap:CommonUnitOutstanding contextRef="u2" unitRef="shares">39818000</us-gaap:CommonUnitOutstanding>
+</xbrl>"""
+
+
+def test_cover_by_class_reads_opco_units_by_ownership_axis():
+    c = ir.cover_by_class(ir.parse_instance(_UNITS_XML), 1866581)
+    assert c["units_date"] == "2026-09-30" and sorted(c["units"].values()) == [39818000, 137951000]
+    assert ir.cover_by_class(ir.parse_instance(_XML), 1868275)["units"] == {}                  # 持分単位の無い銘柄は空
+
+
 def test_instance_name_prefers_htm_xml():
     items = [{"name": "x_cal.xml"}, {"name": "x_htm.xml"}, {"name": "x.xsd"}]
     assert ir.instance_name(items) == "x_htm.xml"

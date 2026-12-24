@@ -189,8 +189,8 @@ class SECFetcher:
                     from common.sec_data import instance_reader
                     sub = self._get(f"https://data.sec.gov/submissions/CIK{cik}.json", timeout=30).json()["filings"]["recent"]
                     added = instance_reader.augment_company_facts(cik, data, sub, ticker_dir)
-                    if added["gap"] or added["cover"]:
-                        print(f"   [{ticker}] instance から追加: 入らない提出 {added['gap']}・種類株の表紙 {added['cover']}")
+                    if added["gap"] or added["cover"] or added.get("units"):
+                        print(f"   [{ticker}] instance から追加: 入らない提出 {added['gap']}・種類株の表紙 {added['cover']}・持分単位 {added.get('units', [])}")
                 except Exception as e:
                     print(f"   [{ticker}] instance の追加をスキップ: {e}")
 
