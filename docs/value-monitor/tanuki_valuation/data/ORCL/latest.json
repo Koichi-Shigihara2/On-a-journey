@@ -2,18 +2,18 @@
   "intrinsic_value_per_share": 0.14779730816501058,
   "intrinsic_value_beta": -14.75,
   "upside_percent_beta": -112.5,
-  "intrinsic_value_rf": 118.55,
-  "upside_percent_rf": 0.4,
+  "intrinsic_value_rf": 116.84,
+  "upside_percent_rf": -0.8,
   "reverse_growth": {
     "status": "ok",
-    "reverse_g": 0.9529954431540772,
+    "reverse_g": 0.9519507829518715,
     "reason": null,
     "consensus_growth": 0.4484,
     "consensus_growth_raw": 0.4484,
     "consensus_growth_clamped": false,
     "fcf_multiple": {
       "status": "ok",
-      "value": 2.390343568958997,
+      "value": 2.386595761481658,
       "reason": null
     },
     "years_needed": {
@@ -22,7 +22,7 @@
       "reason": null
     }
   },
-  "intrinsic_value_rf_rate": 0.050110001564025876,
+  "intrinsic_value_rf_rate": 0.050279998779296876,
   "v0": 64034758948.06291,
   "v0_note": "v0はβ込みCAPMベース（intrinsic_value_betaの参考値）。メインの理論株価計算根拠はdcf_components.v0_rm（market_return 10%固定・βなし）を参照すること。",
   "alpha": 0.8,
@@ -62,7 +62,7 @@
     }
   },
   "upside_percent": -99.9,
-  "calculation_date": "2026-12-24T00:24:37+09:00",
+  "calculation_date": "2026-12-24T06:48:05+09:00",
   "formula": "Koichi式 v8.2.0（動的WACC + two_stage DCF + FCFベース自動判定 + 成長オプション）",
   "dcf_type": "two_stage",
   "growth": {
@@ -221,7 +221,7 @@
       "total_transient_amount": 1688000000,
       "ai_assessment": {
         "assessment": "transient",
-        "reasoning": "すべての項目の理由が「一過性の事業再編費用」と明記されており、事業運営上の一時的な問題と判断される。"
+        "reasoning": "すべての項目の理由が『一過性の事業再編費用』と明記されており、事業運営上の一時的な問題と判断される。"
       }
     },
     "action": "excluded",
@@ -321,13 +321,13 @@
     "base": {
       "growth_rate": 0.176,
       "rice": 0.695,
-      "rice_per_ratio": 0.033,
+      "rice_per_ratio": 0.0331,
       "rice_adj": 1.596
     },
     "bull": {
       "growth_rate": 0.211,
       "rice": 0.833,
-      "rice_per_ratio": 0.0396,
+      "rice_per_ratio": 0.0397,
       "rice_adj": 1.913
     }
   },
@@ -354,7 +354,7 @@
     "roe_10yr_avg": 0.5529017784012702,
     "roe_years_used": 9,
     "roe_outlier_adj": true,
-    "current_price": 118.05999755859375,
+    "current_price": 117.81999969482422,
     "latest_revenue": 67357000000.0,
     "rpo": 638000000000,
     "beta": 1.813,
@@ -386,22 +386,22 @@
     "rpo_pv": 0.0,
     "growth_option_pv": 0,
     "alpha_uncapped": 2.3221874692853346,
-    "per_gaap_ttm_sec": 21.025539435525157,
+    "per_gaap_ttm_sec": 20.982797739324262,
     "per_forward_yf": 11.098714,
-    "market_cap_sec": 373056146204.5229,
+    "market_cap_sec": 372297780288.8304,
     "market_cap_source": "sec",
-    "market_cap_yf_gap": 0.01372885987158945,
+    "market_cap_yf_gap": 0.01579381286293957,
     "shares_wd": 3092000000.0,
     "shares_issued": 67447000.0,
     "shares_note": null,
     "shares_cover": 3139447000.0,
     "shares_cover_date": "2026-12-10",
     "outstanding_gap_pct": -0.6,
-    "per_adjusted_ttm": 15.03,
+    "per_adjusted_ttm": 14.99,
     "peg": 1.85,
-    "ps_ttm_sec": 4.7946347527153454,
+    "ps_ttm_sec": 4.784887995795113,
     "ev_ebitda": 13.535,
-    "ma200": 148.4076000213623,
+    "ma200": 148.249700050354,
     "forward_eps": 10.85351,
     "next_quarter_eps": 2.07,
     "analyst_target_median": 200.0,
@@ -450,8 +450,8 @@
     "overall": "PASS",
     "ai_comment": null
   },
-  "risk_free_rate_live": 0.050110001564025876,
-  "risk_free_rate_live_date": "2026-12-22",
+  "risk_free_rate_live": 0.050279998779296876,
+  "risk_free_rate_live_date": "2026-12-23",
   "risk_free_rate_live_source": "tnx",
   "tanuki_score": "WATCH",
   "funda_score": 60,
@@ -672,11 +672,11 @@
   },
   "upside_context": {
     "upside_percent_beta": -112.5,
-    "reverse_g": 0.9529954431540772,
+    "reverse_g": 0.9519507829518715,
     "tanuki_growth": 0.1759,
     "analyst_revenue_growth": 0.4484,
-    "gap_tanuki_pt": -77.7,
-    "gap_analyst_pt": -50.5,
+    "gap_tanuki_pt": -77.6,
+    "gap_analyst_pt": -50.4,
     "status": "ok",
     "reason": null,
     "consensus_growth": 0.4484,
@@ -684,7 +684,7 @@
     "consensus_growth_clamped": false,
     "fcf_multiple": {
       "status": "ok",
-      "value": 2.390343568958997,
+      "value": 2.386595761481658,
       "reason": null
     },
     "years_needed": {
