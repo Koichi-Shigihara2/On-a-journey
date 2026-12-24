@@ -1,7 +1,7 @@
 {
  "_schema_version": "1.0",
  "_description": "業種のマスター（common/sector_master.py が機械で作る。手で書かない）。主は yfinance の sector・industry、SIC・社名は控え。区分と写像は本モジュールの定数（業種の名前の規則）で決める。読み手は [[SECTOR-MASTER-ADOPT-1]] で寄せる",
- "generated_at": "2026-12-23T12:10:59+00:00",
+ "generated_at": "2026-12-24T22:00:21+00:00",
  "tickers": {
   "AAPL": {
    "sector": "Technology",
@@ -519,6 +519,23 @@
    "sic": 7372,
    "sic_description": "Services-Prepackaged Software",
    "entity_name": "Salesforce, Inc.",
+   "cyclical": false,
+   "mega_tech": false,
+   "financial": {
+    "value": false,
+    "basis": "sector+sic"
+   },
+   "unclassified": null,
+   "eps_category": "Technology",
+   "damodaran_industry": "Software (System & Application)",
+   "etf": "XLK"
+  },
+  "CRWD": {
+   "sector": "Technology",
+   "industry": "Software - Infrastructure",
+   "sic": 7372,
+   "sic_description": "Services-Prepackaged Software",
+   "entity_name": "CrowdStrike Holdings, Inc.",
    "cyclical": false,
    "mega_tech": false,
    "financial": {
@@ -1125,6 +1142,23 @@
    "damodaran_industry": "Software (System & Application)",
    "etf": "XLK"
   },
+  "MDB": {
+   "sector": "Technology",
+   "industry": "Software - Infrastructure",
+   "sic": 7372,
+   "sic_description": "Services-Prepackaged Software",
+   "entity_name": "MongoDB, Inc.",
+   "cyclical": false,
+   "mega_tech": false,
+   "financial": {
+    "value": false,
+    "basis": "sector+sic"
+   },
+   "unclassified": null,
+   "eps_category": "Technology",
+   "damodaran_industry": "Software (System & Application)",
+   "etf": "XLK"
+  },
   "META": {
    "sector": "Communication Services",
    "industry": "Internet Content & Information",
@@ -1346,6 +1380,23 @@
    "damodaran_industry": "Software (System & Application)",
    "etf": "XLK"
   },
+  "PANW": {
+   "sector": "Technology",
+   "industry": "Software - Infrastructure",
+   "sic": 3577,
+   "sic_description": "Computer Peripheral Equipment, NEC",
+   "entity_name": "Palo Alto Networks Inc",
+   "cyclical": false,
+   "mega_tech": false,
+   "financial": {
+    "value": false,
+    "basis": "sector+sic"
+   },
+   "unclassified": null,
+   "eps_category": "Technology",
+   "damodaran_industry": "Software (System & Application)",
+   "etf": "XLK"
+  },
   "PAYS": {
    "sector": "Technology",
    "industry": "Software - Infrastructure",
@@ -1550,6 +1601,23 @@
    "damodaran_industry": "Semiconductor",
    "etf": "XLK"
   },
+  "SNOW": {
+   "sector": "Technology",
+   "industry": "Software - Application",
+   "sic": 7372,
+   "sic_description": "Services-Prepackaged Software",
+   "entity_name": "Snowflake Inc.",
+   "cyclical": false,
+   "mega_tech": false,
+   "financial": {
+    "value": false,
+    "basis": "sector+sic"
+   },
+   "unclassified": null,
+   "eps_category": "Technology",
+   "damodaran_industry": "Software (System & Application)",
+   "etf": "XLK"
+  },
   "SNPS": {
    "sector": "Technology",
    "industry": "Software - Infrastructure",
@@ -1633,6 +1701,23 @@
    "unclassified": null,
    "eps_category": "Technology",
    "damodaran_industry": "Electronics (General)",
+   "etf": "XLK"
+  },
+  "TEAM": {
+   "sector": "Technology",
+   "industry": "Software - Application",
+   "sic": 7372,
+   "sic_description": "Services-Prepackaged Software",
+   "entity_name": "Atlassian Corp",
+   "cyclical": false,
+   "mega_tech": false,
+   "financial": {
+    "value": false,
+    "basis": "sector+sic"
+   },
+   "unclassified": null,
+   "eps_category": "Technology",
+   "damodaran_industry": "Software (System & Application)",
    "etf": "XLK"
   },
   "TER": {
@@ -1719,6 +1804,23 @@
    "eps_category": "通信・インフラ",
    "damodaran_industry": "Power",
    "etf": "XLU"
+  },
+  "WDAY": {
+   "sector": "Technology",
+   "industry": "Software - Application",
+   "sic": 7374,
+   "sic_description": "Services-Computer Processing & Data Preparation",
+   "entity_name": "Workday, Inc.",
+   "cyclical": false,
+   "mega_tech": false,
+   "financial": {
+    "value": false,
+    "basis": "sector+sic"
+   },
+   "unclassified": null,
+   "eps_category": "Technology",
+   "damodaran_industry": "Software (System & Application)",
+   "etf": "XLK"
   },
   "WDC": {
    "sector": "Technology",

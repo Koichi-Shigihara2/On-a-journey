@@ -1,0 +1,16 @@
+#!/bin/sh
+# pre-push: commit 漏れの検出（12-24 に common/shares_base.py の add 漏れで、公開版が壊れた）
+# common/ src/ tests/ config/ の下に、commit されていない変更・未追跡の .py/.json があれば push を止める。
+# 入れ方: git config core.hooksPath scripts/git_hooks   （CLAUDE_CODE_START.md 参照）
+# 意図して残す変更がある時だけ git push --no-verify。
+root=$(git rev-parse --show-toplevel) || exit 0
+cd "$root" || exit 0
+bad=$(git status --porcelain --untracked-files=all -- common src tests config \
+  | grep -E '\.(py|json)$' || true)
+if [ -n "$bad" ]; then
+  echo "pre-push: commit されていない変更・未追跡の .py/.json があります。push を止めました。" >&2
+  echo "$bad" >&2
+  echo "→ git add して commit するか、意図して残すなら git push --no-verify" >&2
+  exit 1
+fi
+exit 0
