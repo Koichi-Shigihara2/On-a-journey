@@ -251,7 +251,8 @@ def compute(ticker: str, store: Dict[str, Any], prices: List[dict], months: List
         if is_cur and se:
             # 今日の行の株数は common/shares_base.py の1か所（加重平均の希薄化後＋期末後の実際の発行・買い戻し）
             from common import shares_base
-            base = shares_base.base_shares(shares_d[se]["shares"], se, shares_d[se].get("source"), company_facts, splits)
+            base = shares_base.base_shares(shares_d[se]["shares"], se, shares_d[se].get("source"), company_facts, splits,
+                                           omitted_voting_only=ticker in shares_base.voting_only_tickers())
         use_shares = base["shares"] if base else (shares_d[se]["shares"] if se else None)
         mcap = px["close"] * use_shares if se else None
         debt = sum((_stock_at(ent(f), d) or (None, 0.0))[1] for f in ("short_term_debt", "long_term_debt"))

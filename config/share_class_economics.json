@@ -1,0 +1,9 @@
+{
+  "_description": "種類株の分母（common/shares_base.py、TANUKI_SHARES_STEP0.md 末尾の2026-12-24の決定）。加重平均が含まないクラスが議決権だけの株（経済的な権利が無い）の銘柄。ここに載せた銘柄は、含まれないクラスを分母に足さず、shares_note に voting_only の印だけ付ける。載せる根拠は10-Kの原本の文を evidence に書く",
+  "voting_only_omitted": {
+    "BROS": {
+      "classes": "Class B・Class C",
+      "evidence": "Dutch Bros Inc. 10-K（2026-02-13、0001866581-26-000006）: \"Our shares of Class B common stock have no economic rights\" / \"Our shares of Class C common stock have no economic rights\" / \"Holders of our Class B common stock and Class C common stock are not entitled to participate in any dividends\"。交換できるのは Class B・C の株ではなく Continuing Members の Dutch Bros OpCo Class A common units（Class A 株と交換）"
+    }
+  }
+}

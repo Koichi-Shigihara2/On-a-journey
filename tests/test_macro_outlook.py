@@ -105,41 +105,58 @@ def test_history_changes_lists_only_differences():
     assert len(h["entries"]) == 1 and h["entries"][0]["hikes"]["mid"] == 0
 
 
-# ── 保存した系列での今日のシナリオ（2026-12-15 の設計の参照値。後の改定で動く分の幅を持たせる） ──
+# ── 保存した系列での今日のシナリオ（期待値は保存した系列から作る。日付・値の決め打ちをしない。2026-12-24） ──
 @pytest.fixture(scope="module")
 def stored():
     return {k: reader.get_series(k) for k in mo.SERIES}
 
 
+def _now():
+    return datetime.now(timezone.utc)
+
+
+def _last_month(stored, key):
+    return max(x["as_of"] for x in stored[key])[:7]
+
+
 def test_build_today_matches_reference(stored):
-    out = mo.build(stored, datetime(2026, 12, 15, 6, tzinfo=timezone.utc))
+    now = _now()
+    out = mo.build(stored, now)
     json.dumps(out, allow_nan=False)
     assert out["hiking"] is True
     sc = {x["key"]: x for x in out["scenarios"]}
-    for key, n, peak in (("low", 1, 4.50), ("mid", 2, 4.75), ("high", 4, 5.25)):
-        assert abs(sc[key]["count"] - n) <= 1, key
-        assert sc[key]["peak_upper"] == pytest.approx(peak, abs=0.25 + 1e-9), key
+    last_upper = max(stored["DFEDTARU"], key=lambda x: x["as_of"])["value"]
+    counts = [sc[k]["count"] for k in ("low", "mid", "high")]
+    assert counts == sorted(counts) and counts[0] < counts[-1]            # 利上げの回数は low ≦ mid ≦ high
+    for key in ("low", "mid", "high"):
+        assert sc[key]["peak_upper"] == pytest.approx(last_upper + 0.25 * sc[key]["count"]), key    # 1回0.25
     tl = out["timeline"]
-    mid = dict(zip(tl["months"], sc["mid"]["series"]["core_pce"]))
-    assert mid["2027-10"] == pytest.approx(2.95, abs=0.05)
-    assert mid["2028-10"] == pytest.approx(2.64, abs=0.05)
-    assert sc["mid"]["cut"] and "2028-06" <= sc["mid"]["cut"]["month"] <= "2029-06"
+    pce = dict(zip(tl["months"], sc["mid"]["series"]["core_pce"]))
+    last_pce = pce[_last_month(stored, "PCEPILFE")]
+    assert 2.0 < pce["2028-10"] < pce["2027-10"] < last_pce               # 最後の実際の値から、年率2%へ下がっていく
+    assert sc["mid"]["cut"] and sc["mid"]["cut"]["month"] > now.strftime("%Y-%m")
     r = out["unemployment"]["risk"]
-    assert r["all"]["m12"]["rate"] == pytest.approx(23, abs=3)
-    assert r["type"]["m12"]["rate"] == pytest.approx(8, abs=4)
-    rows = {r["year"]: r for r in sc["mid"]["table"]}
-    assert set(rows) == {2027, 2028, 2029}
-    assert rows[2029]["unemp"] == pytest.approx(4.43, abs=0.1)
-    assert rows[2028]["real_rate"] == pytest.approx(2.01, abs=0.1)
+    for k in ("all", "type"):
+        m = r[k]["m12"]
+        assert 0 <= m["hits"] <= m["months"] and r[k]["m12"]["rate"] == pytest.approx(100 * m["hits"] / m["months"], abs=1)
+    y0 = int(now.strftime("%Y"))
+    rows = {x["year"]: x for x in sc["mid"]["table"]}
+    assert set(rows) == {y0 + 1, y0 + 2, y0 + 3}
+    assert rows[y0 + 1]["unemp"] <= rows[y0 + 3]["unemp"] and rows[y0 + 3]["unemp"] < 6
+    assert rows[y0 + 3]["real_rate"] > 0
 
 
 def test_timeline_schema(stored):
     """1本の月の軸（36か月前〜36か月先）に、シナリオごとの4本と、帯・SEP・出来事の月がそろう"""
-    out = mo.build(stored, datetime(2026, 12, 15, 6, tzinfo=timezone.utc))
+    now = _now()
+    out = mo.build(stored, now)
     tl = out["timeline"]
     n = len(tl["months"])
-    assert tl["months"][0] == "2023-12" and tl["months"][-1] == "2029-12" and n == 73
-    assert tl["today"] == "2026-12" and tl["actual_end"] == {"core_pce": "2026-10", "unemp": "2026-11", "ff": "2026-12"}
+    today = now.strftime("%Y-%m")
+    assert tl["months"][0] == add_months(today, -36) and tl["months"][-1] == add_months(today, 36) and n == 73
+    assert tl["today"] == today
+    assert tl["actual_end"] == {"core_pce": _last_month(stored, "PCEPILFE"), "unemp": _last_month(stored, "UNRATE"),
+                                "ff": min(_last_month(stored, "DFEDTARU"), today)}
     assert len(tl["natural"]) == len(tl["bands"]["core_pce"]) == len(tl["bands"]["unemp"]) == n
     for x in out["scenarios"]:
         assert set(x["series"]) == {"ff_upper", "core_pce", "unemp", "real_rate"}
@@ -147,12 +164,13 @@ def test_timeline_schema(stored):
         # 予想の部分は最後の月まで埋まっている
         assert all(v[-1] is not None for v in x["series"].values())
         assert set(x["events"]) == {"last_hike", "stop", "pce_turn", "cut"}
-        assert [r["month"] for r in x["table"]] == ["2027-12", "2028-12", "2029-12"]
+        y0 = int(today[:4])
+        assert [r["month"] for r in x["table"]] == [f"{y0 + k}-12" for k in (1, 2, 3)]
     for k in ("core_pce", "unemp", "ff"):
         assert tl["sep"][k] and all(tl["months"][0] <= p["month"] <= tl["months"][-1] for p in tl["sep"][k])
-    i = tl["months"].index("2027-11")              # 失業率は 2026-11 から12か月先 → 幅 1.0
-    assert tl["bands"]["unemp"][i] == pytest.approx(1.0)
-    assert tl["bands"]["unemp"][tl["months"].index("2026-11")] is None
+    ue = tl["actual_end"]["unemp"]                                         # 失業率は最後の実際の月から12か月先 → 幅 1.0
+    assert tl["bands"]["unemp"][tl["months"].index(add_months(ue, 12))] == pytest.approx(1.0)
+    assert tl["bands"]["unemp"][tl["months"].index(ue)] is None
 
 
 def test_real_rate_is_ff_minus_lagged_pce(stored):

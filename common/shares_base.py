@@ -10,13 +10,16 @@ TANUKI の分母（data_fetcher._determine_diluted_shares）・時価総額（mu
 DILUTION の share_count_change は加重平均の希薄化後株数の系列（同じ Layer3・shares_by_end）で、補正前の Wd を使う（CAGR の端点に表紙の補正を混ぜない）。
 
 種類株（2026-12-24の決定。TANUKI_SHARES_STEP0.md）: 経済的な持ち分のある株（交換できる B・C を含む）は全部分母に入れる。議決権だけの株は入れない。
-  加重平均が表紙のクラスの一部だけに合う銘柄（Up-C 型: 1株利益は Class A だけ。ASTS・BROS）は、加重平均が含まないクラスの株数（表紙）を足す
+  加重平均が表紙のクラスの一部だけに合う銘柄（Up-C 型: 1株利益は Class A だけ。ASTS）は、加重平均が含まないクラスの株数（表紙）を足す。含まれないクラスが議決権だけの銘柄（BROS、config/share_class_economics.json に10-Kの根拠）は足さず印だけ
   （shares_basis=weighted_plus_other_classes）。加重平均が全クラスに合う銘柄（PLTR は A＋B に合い、議決権だけの F は入らない。SOUN は A＋B）は足さない。
   分母の株数にクラスを足す場合の前提: 分子（FCF等）は連結で、交換できるクラスの持ち分を含む。
 """
 import datetime as dt
+import json
+import os
 from typing import Any, Dict, List, Optional, Tuple
 
+ECONOMICS_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "config", "share_class_economics.json")
 COVER_MAX_DAYS = 120            # 表紙の日付が期末から120日以内
 COVER_KEY = "EntityCommonStockSharesOutstanding"
 SOURCE_PLAIN = "weighted"       # 補正なし（Wd）
@@ -115,6 +118,15 @@ def wd_covers_part_of_classes(wd: Optional[float], classes: List[float]) -> bool
     return False
 
 
+def voting_only_tickers(path: str = ECONOMICS_PATH) -> Dict[str, Any]:
+    """加重平均が含まないクラスが議決権だけの株（経済的な権利が無い）の銘柄 → 根拠（config/share_class_economics.json）"""
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f).get("voting_only_omitted") or {}
+    except OSError:
+        return {}
+
+
 def omitted_classes_shares(wd: Optional[float], classes: List[float]) -> Optional[float]:
     """加重平均（wd）が含まないクラスの株数の和（wd_covers_part_of_classes が真のとき）。含むクラス = wd に最も近い和になる、空でない真部分集合。
     偽なら None"""
@@ -130,7 +142,8 @@ def omitted_classes_shares(wd: Optional[float], classes: List[float]) -> Optiona
 
 
 def base_shares(wd: Optional[float], period_end: Optional[str], wd_source: Optional[str],
-                cf: Optional[Dict[str, Any]], splits: Optional[List[dict]] = None) -> Dict[str, Any]:
+                cf: Optional[Dict[str, Any]], splits: Optional[List[dict]] = None,
+                omitted_voting_only: bool = False) -> Dict[str, Any]:
     """分母にする株数と、その印。補正できない時は Wd のまま（shares_note に理由）。
 
     戻り値: shares / shares_wd / shares_basis(weighted | weighted_plus_issuance | weighted_plus_other_classes) / shares_issued / shares_note /
@@ -151,6 +164,9 @@ def base_shares(wd: Optional[float], period_end: Optional[str], wd_source: Optio
         out["outstanding_gap_pct"] = gap_pct(ser[latest], wd)
     if cover_fresh:
         omitted = omitted_classes_shares(wd, cover_classes(cf).get(latest, []))
+        if omitted is not None and omitted_voting_only:               # 含まれないクラスは議決権だけ → 足さない（印だけ）
+            out["shares_note"] = "wd_covers_part_of_classes:voting_only"
+            return out
         if omitted is not None:                                       # 分母は一部のクラスだけ → 含まれないクラスを足す（発行の補正はしない）
             out.update(shares=wd + omitted, shares_basis=SOURCE_OTHER_CLASSES)
             out["outstanding_gap_pct"] = gap_pct(ser[latest], out["shares"])

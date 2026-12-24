@@ -189,3 +189,17 @@ def test_base_shares_part_of_classes_adds_other_classes_and_gives_reason():
     assert r["shares_note"] == "wd_covers_part_of_classes" and r["shares_basis"] == "weighted_plus_other_classes"
     assert r["shares"] == 300.0 + 11 + 78 and r["shares_wd"] == 300.0 and r["cover_shares"] == 390
     assert abs(r["outstanding_gap_pct"] - (390 / 389 - 1) * 100) < 1e-9
+
+
+def test_base_shares_part_of_classes_voting_only_is_not_added():
+    cf = _cf_classes([{"end": "2026-10-31", "val": 390, "accn": "a", "form": "10-Q", "filed": "2026-11-07",
+                       "classes": [301, 11, 78]}])
+    from common.shares_base import base_shares
+    r = base_shares(300.0, "2026-09-30", "quarterly_weighted", cf, omitted_voting_only=True)
+    assert r["shares"] == 300.0 and r["shares_basis"] == "weighted" and r["shares_note"] == "wd_covers_part_of_classes:voting_only"
+
+
+def test_voting_only_config_names_bros_with_evidence():
+    from common.shares_base import voting_only_tickers
+    v = voting_only_tickers()
+    assert "BROS" in v and "no economic rights" in v["BROS"]["evidence"]

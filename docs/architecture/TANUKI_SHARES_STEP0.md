@@ -384,13 +384,21 @@ SECの原本（ASTS・PLTR・SOUNの表紙・TSLAの10-Q本文・IONQ）は`SEC_
 
 **経済的な持ち分のある株（交換できる B・C を含む）は全部分母に入れる。議決権だけの株は入れない。**
 
-実装は `common/shares_base.py` の1か所（`omitted_classes_shares`・`base_shares`）。加重平均（Wd）が表紙のクラスの一部だけに合う銘柄（Up-C 型: 1株利益は Class A だけ）は、Wd が含まないクラスの株数（表紙）を足す（`shares_basis=weighted_plus_other_classes`、`shares_note=wd_covers_part_of_classes`は残す）。Wd が全クラス（経済的な持ち分のあるクラス）に合う銘柄は足さない。判定は数だけ（銘柄名は見ない）。分子の FCF は連結で、交換できるクラスの持ち分を含むので、分母に足すのが整合する。
+実装は `common/shares_base.py` の1か所（`omitted_classes_shares`・`base_shares`）。加重平均（Wd）が表紙のクラスの一部だけに合い（Up-C 型: 1株利益は Class A だけ）、含まれないクラスが経済的な持ち分に当たる銘柄（ASTS）は、Wd が含まないクラスの株数（表紙）を足す。含まれないクラスが議決権だけの銘柄（BROS）は足さず、`config/share_class_economics.json` に原本の根拠を置き、`shares_note=wd_covers_part_of_classes:voting_only` の印を付ける（`shares_basis=weighted_plus_other_classes`、`shares_note=wd_covers_part_of_classes`は残す）。Wd が全クラス（経済的な持ち分のあるクラス）に合う銘柄は足さない。判定は数だけ（銘柄名は見ない）。分子の FCF は連結で、交換できるクラスの持ち分を含むので、分母に足すのが整合する。
 
 | 銘柄 | クラス（表紙） | Wd | 今回の扱い |
 |---|---|---|---|
-| ASTS | A 300.7M・B 11.2M・C 78.2M | 300.1M（A だけ） | B・C は A に交換できる（非支配持分の按分22.9%と一致）→ **89.4M を足す＝389.5M** |
+| ASTS | A 300.7M・B 11.2M・C 78.2M | 300.1M（A だけ） | B・C は AST LLC の Common Units と対で A に1対1で交換できる（10-K: 「exchange AST LLC Common Units, together with related shares of the Class B Common Stock or Class C Common Stock, for shares of the Class A Common Stock on a one-for-one basis」。非支配持分の按分22.9%とも一致）→ **89.4M を足す＝389.5M** |
 | PLTR | A 2,306.7M・B 101.8M・F 1.0M | 2,573.9M（希薄化後、A＋B に合う） | 変えない。F（議決権だけ）は元から入っていない |
 | SOUN | A 455.9M・B 32.5M | A＋B に合う | 変えない（B も入っている） |
-| BROS | A 137.95M・B 35.18M・C 1.56M | 138.2M（A だけ） | 同じ規則で B・C を足す（**BROS の B・C が交換できるかは原本で未確認**。報告に書いた） |
+| BROS | A 137.95M・B 35.18M・C 1.56M | 138.2M（A だけ） | **足さない（議決権だけ）**。10-K の原本で確かめた（下） |
 
-限界: クラスの名前（議決権だけか）は company_facts に残らず値だけなので、「議決権だけの株を足さない」は Wd が合う部分集合から外れたクラスのうち**足す対象に議決権だけの株が混ざる銘柄では働かない**。今の対象（ASTS・BROS）は混ざらない前提（BROS は未確認）。
+限界: クラスの名前は company_facts に残らず値だけなので、「議決権だけの株を足さない」は銘柄ごとに原本で確かめて config に載せる（今は BROS だけ。新しい Up-C 型の銘柄は、原本の確認が済むまで株数が足される側になる）。
+
+### BROS の原本の確認（2026-12-24、Dutch Bros Inc. 10-K、2026-02-13提出、0001866581-26-000006）
+
+- 「Our shares of Class B common stock have no economic rights but each share entitles its holder to ten votes (or such lower number as required to prevent the holders of Class B common stock from holding, in the aggregate, 80% or more of the aggregate voting power ...)」
+- 「Our shares of Class C common stock have no economic rights. All of our Class C common stock are held by certain Continuing Members affiliated with our Sponsor.」
+- 「Holders of our Class B common stock and Class C common stock are not entitled to participate in any dividends.」
+- 交換できるのは B・C の株ではなく、Continuing Members が持つ **Dutch Bros OpCo の Class A 持分単位**（「redeem or exchange their Dutch Bros OpCo Class A common units for shares of Class A common stock or cash」）。B・C は議決権だけの株なので、決定の「議決権だけの株は入れない」に当たり、**分母に入れない**。印は `shares_note=wd_covers_part_of_classes:voting_only`、根拠は `config/share_class_economics.json`。
+- 注意: 経済的な持ち分は OpCo の持分単位で、10-K（2025-12-31）では Dutch Bros Inc. 127,054千（71.6%）・非支配持分 50,481千（28.4%）。表紙の B＋C（36.7M）は単位の数と一致しない（単位の約13百万は B・C と対でない。B は単位から切り離して消却された例もある）ので、B・C の株数で代用しない。連結の分子を A だけの株数で割る分、BROS の理論株価は高めに出る（単位を足せば約28%）。FINDINGS に記録。
