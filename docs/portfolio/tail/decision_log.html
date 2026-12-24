@@ -55,9 +55,30 @@
     .journal-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
     .journal-tag{font-size:9px;padding:1px 5px;border-radius:3px;background:rgba(255,255,255,.05);color:var(--mut);border:1px solid rgba(255,255,255,.08)}
 
+    /* 1件1行の表 */
+    .jnl-wrap{overflow-x:auto;border:1px solid var(--bdr)}
+    .jnl-tbl{width:100%;border-collapse:collapse;font-size:12px}
+    .jnl-tbl th{font-family:var(--mono);font-size:10px;color:var(--mut);font-weight:600;text-align:left;padding:7px 10px;border-bottom:1px solid var(--bdr);background:var(--sur);white-space:nowrap}
+    .jnl-tbl td{padding:6px 10px;border-bottom:1px solid rgba(30,40,64,.4);vertical-align:top}
+    .jnl-tbl td.n{font-family:var(--mono);white-space:nowrap;text-align:right}
+    .jnl-tbl td.d{font-family:var(--mono);white-space:nowrap;color:var(--mut)}
+    .jnl-tbl td.t{font-family:var(--mono);font-weight:600;white-space:nowrap}
+    .jnl-tbl tr.auto td{color:var(--mut)}
+    .jnl-kind{font-family:var(--mono);font-size:10px;padding:1px 6px;border-radius:3px;white-space:nowrap;border:1px solid var(--bdr)}
+    .k-entry{color:#10b981;border-color:#10b981} .k-exit{color:#f43f5e;border-color:#f43f5e}
+    .k-thesis_revision{color:#60a5fa;border-color:#60a5fa} .k-watchlist{color:#f59e0b;border-color:#f59e0b} .k-memo{color:var(--mut)}
+    .jnl-src{font-size:10px;color:var(--mut);white-space:nowrap}
+    .jnl-howto{font-size:12px;color:var(--mut);margin:6px 0 10px;line-height:1.7}
     .empty-msg{font-family:var(--mono);font-size:12px;color:var(--mut);padding:32px 0;text-align:center}
     .count-badge{font-family:var(--mono);font-size:10px;color:var(--mut);margin-left:4px}
-  </style>
+
+    /* この画面について（全画面共通の型） */
+    .about{margin:28px 0 0;border:1px solid var(--bdr);background:var(--sur)}
+    .about summary{padding:10px 14px;cursor:pointer;font-weight:600;font-size:13px}
+    .about dl{margin:0;padding:4px 16px 12px;font-size:12px;line-height:1.8}
+    .about dt{color:var(--acc);font-family:var(--mono);font-size:11px;margin-top:6px}
+    .about dd{margin:0;color:var(--mut)}
+</style>
 </head>
 <body data-tool="tail">
 
@@ -75,33 +96,43 @@
 
 <div id="main-content" style="display:none">
 <header>
-  <a class="logo" href="/On-a-journey/">
-    <span class="logo-dot"></span>DECISION LOG
-  </a>
+  <a class="logo" data-title="判断の記録" data-subtitle="DECISION LOG"></a>
   <nav data-site-nav></nav>
 </header>
 
 <div class="shell">
   <nav data-sub-nav><a href="index.html">← TANUKI TAIL</a><a href="decision_log.html" class="active">DECISION LOG</a></nav>
+  <p class="jnl-howto">売買やテーゼの修正を決めたら、<a href="index.html" style="color:var(--acc)">TANUKI TAIL の一覧</a>で銘柄の行の 📝 ボタンから、理由つきで記録する（GitHub のトークンが要る。反映まで数分）。ここはその記録を新しい順に1件1行で並べる。「自動」は価格の急変を仕組みが自分で記録したもの。</p>
   <div class="sec">DECISION LOG <span id="entry-count" class="count-badge"></span></div>
 
   <div class="journal-filter">
-    <span class="journal-filter-label">TICKER</span>
+    <span class="journal-filter-label">銘柄</span>
     <select id="jnl-filter-ticker" onchange="renderJournal()">
       <option value="">全銘柄</option>
     </select>
-    <span class="journal-filter-label" style="margin-left:8px">TYPE</span>
+    <span class="journal-filter-label" style="margin-left:8px">種類</span>
     <select id="jnl-filter-type" onchange="renderJournal()">
-      <option value="">全タイプ</option>
-      <option value="entry">🟢 entry</option>
-      <option value="exit">🔴 exit</option>
-      <option value="thesis_revision">🔵 thesis_revision</option>
-      <option value="watchlist">🟡 watchlist</option>
-      <option value="memo">⚪ memo</option>
+      <option value="">すべて</option>
+      <option value="entry">買い</option>
+      <option value="exit">売り</option>
+      <option value="thesis_revision">テーゼの修正</option>
+      <option value="watchlist">監視</option>
+      <option value="memo">メモ</option>
     </select>
+    <label class="journal-filter-label" style="margin-left:8px;display:flex;align-items:center;gap:4px;cursor:pointer"><input type="checkbox" id="jnl-filter-auto" onchange="renderJournal()">自動の記録も表示</label>
   </div>
 
   <div id="journal-list" style="min-height:80px"></div>
+
+  <details class="about">
+    <summary>この画面について（何を、どう読むか）</summary>
+    <dl>
+      <dt>問い</dt><dd>いつ、なぜ売買やテーゼの修正を決めたか。</dd>
+      <dt>考え方</dt><dd>買い・売り・テーゼの修正・監視・メモの判断を、理由つきで残す。記録は TANUKI TAIL の一覧の 📝 ボタンから行う。価格の急変アラートは仕組みが「自動」で記録する。</dd>
+      <dt>読み方</dt><dd>1件1行で新しい順。銘柄と種類で絞り込み、過去の判断とその理由を振り返る。「AIレビューの点」は記録した時点の TAIL のレビューの点。</dd>
+      <dt>この画面では分からないこと</dt><dd>判断のその後の結果（株価の動き）は、ここでは自動で並べない。</dd>
+    </dl>
+  </details>
 </div>
 </div>
 
@@ -170,9 +201,12 @@ function renderJournal() {
   if (!list) return;
   var fTicker = (document.getElementById('jnl-filter-ticker') || {}).value || '';
   var fType   = (document.getElementById('jnl-filter-type')   || {}).value || '';
+  var fAutoEl = document.getElementById('jnl-filter-auto');
+  var fAuto   = fAutoEl ? fAutoEl.checked : true;
   var entries = journalData.filter(function(e) {
     if (fTicker && e.ticker !== fTicker) return false;
     if (fType   && e.type   !== fType)   return false;
+    if (!fAuto && (/_alert$/.test(e.action || '') || /（自動記録）/.test(e.reason || ''))) return false;
     return true;
   });
 
@@ -183,32 +217,33 @@ function renderJournal() {
     list.innerHTML = '<div class="empty-msg">該当するログなし</div>';
     return;
   }
-  list.innerHTML = entries.map(function(e) {
-    var icon   = JOURNAL_ICONS[e.type] || '⚪';
-    var date   = (e.timestamp || '').slice(0, 10);
-    var detail = '';
-    if (e.price)  detail += '$' + Number(e.price).toFixed(2);
-    if (e.shares) detail += (detail ? ' × ' : '') + e.shares + '株';
-    if (e.health_score_at_action != null) detail += (detail ? ' | ' : '') + 'HS:' + e.health_score_at_action;
-    var tags = (e.tags || []).map(function(t){
-      return '<span class="journal-tag">' + esc(t) + '</span>';
-    }).join('');
-    return '<div class="journal-entry">' +
-      '<span class="journal-icon">' + icon + '</span>' +
-      '<div style="flex:1;min-width:0">' +
-        '<div class="journal-meta">' +
-          '<span class="journal-ticker">' + esc(e.ticker) + '</span>' +
-          '<span class="journal-type">'  + esc(e.type)   + '</span>' +
-          '<span class="journal-date">'  + esc(date)     + '</span>' +
-        '</div>' +
-        '<div class="journal-reason">' + esc(e.reason || '') + '</div>' +
-        (detail ? '<div class="journal-detail">' + esc(detail) + '</div>' : '') +
-        (tags   ? '<div class="journal-tags">'   + tags        + '</div>' : '') +
-      '</div>' +
-    '</div>';
+  var KIND = { entry:'買い', exit:'売り', thesis_revision:'テーゼの修正', watchlist:'監視', memo:'メモ' };
+  var rowsHtml = entries.map(function(e) {
+    var date = (e.timestamp || '').slice(0, 10);
+    var isAuto = /_alert$/.test(e.action || '') || /（自動記録）/.test(e.reason || '');
+    var reason = e.reason || '';
+    if (e.type === 'thesis_revision' && (e.revised_item || e.new_thesis)) {
+      reason += (reason ? ' ／ ' : '') + (e.revised_item ? e.revised_item + ': ' : '') + (e.old_thesis ? e.old_thesis + ' → ' : '') + (e.new_thesis || '');
+    }
+    var tags = (e.tags || []).map(function(t){ return '<span class="journal-tag">' + esc(t) + '</span>'; }).join(' ');
+    return '<tr' + (isAuto ? ' class="auto"' : '') + '>' +
+      '<td class="d">' + esc(date) + '</td>' +
+      '<td class="t">' + esc(e.ticker) + '</td>' +
+      '<td><span class="jnl-kind k-' + esc(e.type) + '">' + esc(KIND[e.type] || e.type || '') + '</span></td>' +
+      '<td class="jnl-src">' + (isAuto ? '自動' : '手入力') + '</td>' +
+      '<td>' + esc(reason) + '</td>' +
+      '<td class="n">' + (e.price != null ? '$' + Number(e.price).toFixed(2) : '') + '</td>' +
+      '<td class="n">' + (e.shares != null ? esc(e.shares) : '') + '</td>' +
+      '<td class="n">' + (e.health_score_at_action != null ? esc(e.health_score_at_action) : '') + '</td>' +
+      '<td>' + tags + '</td>' +
+    '</tr>';
   }).join('');
+  list.innerHTML = '<div class="jnl-wrap"><table class="jnl-tbl"><thead><tr>' +
+    '<th>日付</th><th>銘柄</th><th>種類</th><th>記録の元</th><th>理由</th><th>価格</th><th>株数</th><th title="記録した時点の TAIL の AI レビューの点">AIレビューの点</th><th>タグ</th>' +
+    '</tr></thead><tbody>' + rowsHtml + '</tbody></table></div>';
 }
 </script>
+<script src="../../common/site-header.js"></script>
 <script src="../../common/site-nav.js"></script>
 </body>
 </html>

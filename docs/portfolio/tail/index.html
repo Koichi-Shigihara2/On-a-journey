@@ -437,6 +437,13 @@
     .ut-exit-near { color:var(--red); font-weight:700; }
     .ut-dcf { font-size:11px; font-weight:700; font-family:var(--mono); }
     .ut-summary { color:var(--sub); font-size:11px; max-width:200px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+
+    /* この画面について（全画面共通の型） */
+    .about{margin:28px 0 0;border:1px solid var(--bdr);background:var(--sur)}
+    .about summary{padding:10px 14px;cursor:pointer;font-weight:600;font-size:13px}
+    .about dl{margin:0;padding:4px 16px 12px;font-size:12px;line-height:1.8}
+    .about dt{color:var(--acc);font-family:var(--mono);font-size:11px;margin-top:6px}
+    .about dd{margin:0;color:var(--mut)}
   </style>
 </head>
 <body data-tool="tail">
@@ -457,9 +464,7 @@
 <div id="main-content" style="display:none">
 
 <header>
-  <a class="logo" href="/On-a-journey/">
-    <span class="logo-dot"></span>TANUKI TAIL
-  </a>
+  <a class="logo"></a>
   <div class="nav-links"></div>
 </header>
 
@@ -473,7 +478,7 @@
         <tr>
           <th>TICKER</th>
           <th>TYPE</th>
-          <th>スコア</th>
+          <th title="決算ごとの AI レビューの点（TANUKI SCORE の判定とは別）">AIレビューの点</th>
           <th>サマリー</th>
           <th title="楽観バイアス: AIレビューが過度に楽観的な兆候を検出した場合●">BIAS</th>
           <th>乖離/損益</th>
@@ -756,8 +761,22 @@
   </div>
 </div>
 
+<div class="shell" id="tail-about">
+  <details class="about">
+    <summary>この画面について（何を、どう読むか）</summary>
+    <dl>
+      <dt>問い</dt><dd>保有している銘柄は、買った理由（投資テーゼ）どおりに進んでいるか。</dd>
+      <dt>考え方</dt><dd>銘柄ごとに投資テーゼ・入る理由・出る目安を登録し、決算ごとに AI（Grok）がテーゼと照らしてレビューする。「AIレビューの点」はそのレビューの点で、TANUKI SCORE の判定とは別のもの。</dd>
+      <dt>読み方</dt><dd>PORTFOLIO で全体と要注意の銘柄を見て、ここでその銘柄のテーゼとレビューを確かめ、判断したら判断の記録に残す。過去の予測の振り返りでは、実績が予測より上なら「予測が低すぎた」、下なら「予測が高すぎた」と出す。</dd>
+      <dt>この画面では分からないこと</dt><dd>AI のレビューは楽観に偏ることがある（楽観バイアスの印で警告）。株価は日次、決算の数字は週1回。</dd>
+      <dt>用語: 内部統制</dt><dd>SEC の 10-Q の Item 4（10-K の後は Item 9A）で会社が開示する、開示統制の有効性の評価。OK＝有効、NG＝無効、?＝判定不能。</dd>
+    </dl>
+  </details>
+</div>
 </div><!-- /main-content -->
 
+
+<script src="../../common/site-header.js"></script>
 <script src="../../common/site-nav.js"></script>
 <script src="../../common/info-tooltip.js"></script>
 <script>
@@ -1578,7 +1597,7 @@ function buildDashboard(ticker) {
     '<div class="db-summary-item"><div class="db-summary-label">乖離率</div><div class="db-summary-value">' + devHtml + '</div></div>' +
     '<div class="db-summary-item"><div class="db-summary-label">理論株価 IV</div><div class="db-summary-value">' + ivHtml + '</div></div>' +
     '<div class="db-summary-item"><div class="db-summary-label">現在株価</div><div class="db-summary-value">' + cpHtml + '</div></div>' +
-    '<div class="db-summary-item"><div class="db-summary-label">直近スコア</div><div class="db-summary-value">' + scoreHtml + '</div></div>' +
+    '<div class="db-summary-item"><div class="db-summary-label">直近のAIレビューの点</div><div class="db-summary-value">' + scoreHtml + '</div></div>' +
     '</div>';
 
   // ── ゾーンB: テーゼ要約 ──
@@ -1625,7 +1644,7 @@ function buildDashboard(ticker) {
         if (!showSetS[i]) return '';
         return '<text x="' + xS(i).toFixed(1) + '" y="' + (HS - 4) + '" text-anchor="middle" font-size="8" fill="var(--mut)">' + d.q + '</text>';
       }).join('');
-      sparkHtml = '<div style="margin-bottom:5px"><div class="db-col-title">スコア推移</div>' +
+      sparkHtml = '<div style="margin-bottom:5px"><div class="db-col-title">AIレビューの点の推移</div>' +
         '<svg viewBox="0 0 ' + WS + ' ' + HS + '" style="width:100%;display:block">' +
         '<polyline points="' + ptsS.join(' ') + '" fill="none" stroke="var(--acc)" stroke-width="1.5" stroke-linejoin="round"/>' +
         dotsS + xlblsS + '</svg></div>';
@@ -1823,7 +1842,7 @@ function _buildPredictionSection(ticker, currentQ) {
       var acc = p.accuracy;
       var devStr = dev !== null && dev !== undefined ? (dev >= 0 ? '+' : '') + dev.toFixed(1) + '%' : 'N/A';
       var devCls = acc === 'accurate' ? 'pred-ok' : acc === 'under_estimated' ? 'pred-up' : 'pred-dn';
-      var badge = acc === 'accurate' ? '' : acc === 'under_estimated' ? '過小評価' : '過大評価';
+      var badge = acc === 'accurate' ? '' : acc === 'under_estimated' ? '予測が低すぎた' : '予測が高すぎた';
       return '<tr>' +
         '<td>' + esc(kn) + '</td>' +
         '<td>' + esc(_fmtPredVal(p.predicted)) + '</td>' +

@@ -81,13 +81,29 @@
 
     /* Score badges */
     .cat-badge{font-family:var(--mono);font-size:11px;padding:3px 8px;border-radius:3px;white-space:nowrap}
-    .badge-BUY  {background:rgba(34,197,94,.12);  color:#22c55e}
-    .badge-WATCH{background:rgba(234,179,8,.12);  color:#eab308}
-    .badge-HOLD {background:rgba(59,130,246,.12); color:#3b82f6}
-    .badge-TRIM {background:rgba(249,115,22,.12); color:#f97316}
-    .badge-SELL {background:rgba(239,68,68,.10);  color:#ef4444}
-    .badge-PASS {background:rgba(71,85,105,.10);  color:#475569}
-    .badge-UNDETERMINED {background:rgba(148,163,184,.12); color:#94a3b8}
+    /* SCORE の判定の色（全画面共通の4色: 緑=前向き・黄=中立/様子見・赤=慎重・灰=判定しない。同じ色の中では 塗り=強い・枠線=弱い） */
+    .badge-BUY  {background:rgba(16,185,129,.22); color:#10b981; border:1px solid #10b981}
+    .badge-WATCH{background:rgba(245,158,11,.22); color:#f59e0b; border:1px solid #f59e0b}
+    .badge-HOLD {background:transparent;          color:#f59e0b; border:1px solid #f59e0b}
+    .badge-TRIM {background:transparent;          color:#f43f5e; border:1px solid #f43f5e}
+    .badge-SELL {background:rgba(244,63,94,.22);  color:#f43f5e; border:1px solid #f43f5e}
+    .badge-PASS {background:transparent;          color:#94a3b8; border:1px solid #94a3b8}
+    .badge-UNDETERMINED {background:transparent;  color:#94a3b8; border:1px dashed #94a3b8}
+    .cat-act{display:block;font-size:10px;color:var(--mut);margin-top:3px;white-space:nowrap}
+    /* 結論の帯・この画面について（全画面共通の型） */
+    .sum-band{background:var(--sur);border:1px solid var(--bdr);border-left:3px solid var(--orn);padding:10px 18px;margin:20px 0 0}
+    .sum-band .sb-title{font-family:var(--mono);font-size:15px;font-weight:700;margin-bottom:2px}
+    .sb-row{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;font-size:13px;padding:6px 0;border-top:1px solid var(--bdr)}
+    .sb-row:first-of-type{border-top:none}
+    .sb-k{color:var(--mut);font-family:var(--mono);font-size:12px;min-width:190px}
+    .sb-k a{color:var(--mut);text-decoration:none;border-bottom:1px dotted var(--mut)}
+    .sb-v b{font-family:var(--mono)}
+    .v-grn{color:#10b981} .v-amb{color:#f59e0b} .v-red{color:#f43f5e} .v-gray{color:var(--mut)}
+    .about{margin:28px 0 0;border:1px solid var(--bdr);background:var(--sur)}
+    .about summary{padding:10px 14px;cursor:pointer;font-weight:600;font-size:13px}
+    .about dl{margin:0;padding:4px 16px 12px;font-size:12px;line-height:1.8}
+    .about dt{color:var(--orn);font-family:var(--mono);font-size:11px;margin-top:6px}
+    .about dd{margin:0;color:var(--mut)}
 
     /* Phase distribution */
     .dist-bar{display:flex;flex-wrap:wrap;gap:16px;background:var(--sur);border:1px solid var(--bdr);padding:16px 20px;border-radius:8px;margin-bottom:24px}
@@ -152,21 +168,28 @@
 <div id="main-content" style="display:none">
 <div class="shell">
   <header>
-    <a href="../" class="logo">
-      <img src="../common/images/logo.png" alt="logo" style="height:28px;width:auto;object-fit:contain" onerror="this.style.display='none'">
-      <span class="logo-dot"></span>
-      PORTFOLIO
-    </a>
+    <a class="logo"></a>
     <nav class="nav-links"></nav>
   </header>
   <div class="last-updated" id="last-updated"></div>
 
+  <div id="pf-band"></div>
   <div id="summary-section"><div class="loading"><span class="spinner"></span>データ読み込み中...</div></div>
   <div id="broker-summary-section"></div>
   <div id="table-section"></div>
   <div id="hypemix-section"></div>
   <div id="dist-section"></div>
   <div id="chart-section"></div>
+
+  <details class="about">
+    <summary>この画面について（何を、どう読むか）</summary>
+    <dl>
+      <dt>問い</dt><dd>いま持っている株は、買った理由どおりに進んでいるか。全体の偏りは大きすぎないか。次に何を仕込めるか。</dd>
+      <dt>考え方</dt><dd>保有と現金を合計し、各銘柄に TANUKI VALUATION の理論株価・TANUKI SCORE の判定・HYPE CORE の期待の段階を付ける。段階の偏り（陶酔期・期待剥落期が多い）に注意を出し、「SCORE が BUY × 早期の段階 × 未保有」を仕込み候補として出す。</dd>
+      <dt>読み方</dt><dd>頭の帯で全体と要注意の銘柄を見て、明細で各銘柄を確かめ、TANUKI TAIL でその銘柄のテーゼとレビューを見る。判断したら判断の記録に残す。判定の言葉は保有中の言い方（例: TRIM →「一部利確を検討」）。色は全画面共通で、緑＝前向き・黄＝中立／様子見・赤＝慎重・灰＝判定しない（同じ色の中では塗り＝強い・枠線＝弱い）。</dd>
+      <dt>この画面では分からないこと</dt><dd>テーゼが崩れていないか（TANUKI TAIL）。株価は日次、決算の数字は週1回。</dd>
+    </dl>
+  </details>
 </div>
 </div><!-- /main-content -->
 
@@ -279,6 +302,31 @@ const CAT_META = {
   PASS: { badge:'badge-PASS',  label:'PASS'  },
   UNDETERMINED: { badge:'badge-UNDETERMINED', label:'判定不能' },
 };
+// 保有中の行動の言葉（TANUKI SCORE 画面で決めた保有中の言い方。12-13 了承）
+const HELD_ACT = { BUY:'買い増してよい', WATCH:'持ち続け、買い増しは待つ', HOLD:'持ち続ける', TRIM:'一部利確を検討', SELL:'売却を検討', PASS:'対象外（保有の理由を見直す）' };
+// 市場の地合いは MARKET PULSE の買いの判断（BUY チェックリスト）の結論を読む（SCORE と同じ表し方）
+function buyVerdict(bc, fg) {
+  if (!bc) return { text: '—', cls: 'v-gray' };
+  const f = bc.fg_score ?? fg;
+  if (!bc.triggered) return { text: `点検しない（F&G ${f != null ? Math.round(f) : '—'}。25以下で点検）`, cls: 'v-gray' };
+  return { text: `${bc.action}（確認3つのうち${bc.points}つ）`, cls: (bc.action || '').startsWith('BUY') ? 'v-grn' : 'v-amb' };
+}
+// 結論の帯: MARKET PULSE の結論／要注意の保有（SCORE が TRIM・SELL）／段階の偏り／仕込み候補。各区画の値を写すだけ（新しい計算はしない）
+async function renderBand(rows, mix, cands) {
+  const el = document.getElementById('pf-band'); if (!el) return;
+  let mkt = null;
+  try { const r = await fetch(BASE + '/market-monitor/market-pulse/data/latest.json' + TS); if (r.ok) mkt = await r.json(); } catch (_) {}
+  const bv = buyVerdict(mkt?.buy_checklist, mkt?.fear_greed?.score);
+  const warn = rows.filter(r => r.totalShares > 0 && (r.cat === 'TRIM' || r.cat === 'SELL'));
+  const mixCls = mix ? ({ '良好':'v-grn', '要注意':'v-amb', '危険':'v-red' }[mix.badgeTxt] || '') : '';
+  el.innerHTML = `<div class="sum-band">
+    <div class="sb-title">今日の結論</div>
+    <div class="sb-row"><span class="sb-k"><a href="../market-monitor/market-pulse/#buy">市場の買いの判断（MARKET PULSE）</a></span><span class="sb-v ${bv.cls}">${bv.text}</span></div>
+    <div class="sb-row"><span class="sb-k">要注意の保有（SCORE が TRIM・SELL）</span><span class="sb-v"><b>${warn.length}</b> 銘柄${warn.length ? '（' + warn.map(r => `<a class="tkr-a" href="../value-monitor/tanuki_valuation/stock.html?ticker=${r.ticker}">${r.ticker}</a>: ${HELD_ACT[r.cat]}`).join('・') + '）' : ''}</span></div>
+    <div class="sb-row"><span class="sb-k"><a href="#hypemix-section">期待の段階の偏り</a></span><span class="sb-v">${mix ? `<span class="${mixCls}">${mix.badgeTxt}</span>（陶酔期・期待剥落期が保有の ${mix.s3s4pct.toFixed(0)}%）` : '—'}</span></div>
+    <div class="sb-row"><span class="sb-k">仕込み候補（SCORE BUY × 早期の段階 × 未保有）</span><span class="sb-v"><b>${cands.length}</b> 銘柄${cands.length ? '（' + cands.map(c => `<a class="tkr-a" href="../value-monitor/tanuki_valuation/stock.html?ticker=${c.ticker}">${c.ticker}</a>`).join('・') + '）' : ''}</span></div>
+  </div>`;
+}
 
 // ── Main data loader ──
 async function loadData() {
@@ -436,7 +484,8 @@ async function loadData() {
   _renderTable();
 
   // HYPEMIX
-  renderHypemix(posAgg, hypeMap, tanukiMap, universeTickers);
+  const _mix = renderHypemix(posAgg, hypeMap, tanukiMap, universeTickers);
+  renderBand(rows, _mix, findHypemixCandidates(tanukiMap, hypeMap, posAgg, universeTickers));
 
   // ④ Phase distribution
   const distItems = Object.entries(phaseCount)
@@ -445,7 +494,7 @@ async function loadData() {
     .join('');
 
   document.getElementById('dist-section').innerHTML = `
-    <div class="sec">④ フェーズ分布</div>
+    <div class="sec">④ 期待の段階の分布（HYPE CORE）</div>
     <div class="dist-bar">${distItems || '<span style="color:var(--mut)">データなし</span>'}</div>`;
 
   // ⑤ History chart
@@ -519,7 +568,7 @@ function _renderTable() {
       <td class="mono" data-priority="low">${r.ivps != null ? fmtC(r.ivps) : '—'}</td>
       <td>${fmtPct(r.upside)}</td>
       <td style="font-size:12px">${r.stageLabel}${r.substageLabel?'<br><span style="font-size:10px;color:var(--mut)">'+r.substageLabel+'</span>':''}</td>
-      <td><span class="cat-badge ${m.badge}">${m.label}</span></td>
+      <td><span class="cat-badge ${m.badge}">${m.label}</span>${HELD_ACT[r.cat] ? `<span class="cat-act">${HELD_ACT[r.cat]}</span>` : ''}</td>
       <td data-priority="low" style="font-size:12px;color:var(--mut)">${r.memo ? `<span data-info-text="${r.memo.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')}">メモ</span>` : ''}</td>
     </tr>`;
   }).join('');
@@ -550,7 +599,7 @@ function _renderTable() {
           <th data-priority="low">現在株価</th>
           <th>時価残高</th><th>評価損益額</th><th>評価損益率</th>
           <th data-priority="low">理論株価</th>
-          <th>乖離率</th><th>フェーズ</th><th>スコア</th>
+          <th data-info-text="TANUKI VALUATION の理論株価と現在株価の差（乖離率）。プラス＝割安">理論株価との差（VALUATION）</th><th>期待の段階</th><th data-info-text="TANUKI SCORE の判定と、保有中の行動の言葉">SCORE の判定</th>
           <th data-priority="low">メモ</th>
         </tr></thead>
         <tbody>${tableRows}${totalRow}${cashRow}</tbody>
@@ -670,9 +719,9 @@ function renderHypemix(posAgg, hypeMap, tanukiMap, universeTickers) {
     <div class="hypemix-cand-empty">BUY判定×仕込みゾーンの新規候補銘柄は現在ありません。</div>`;
 
   const sec = document.getElementById('hypemix-section');
-  if (!sec) return;
+  if (!sec) return { badgeTxt, s3s4pct };
   sec.innerHTML = `
-    <div class="sec">HYPEMIX</div>
+    <div class="sec">HYPEMIX（期待の段階の偏り）</div>
     <div class="hypemix-wrap">
       <div class="hypemix-hdr">
         <span style="font-family:var(--mono);font-size:11px;color:var(--mut)">保有${total}銘柄のフェーズ分布</span>
@@ -692,6 +741,7 @@ function renderHypemix(posAgg, hypeMap, tanukiMap, universeTickers) {
       ${proposals.length ? `<div class="hypemix-proposal">${proposals.join('<br>')}</div>` : ''}
       ${candidatesHtml}
     </div>`;
+  const _ret = { badgeTxt, s3s4pct };
 
   const mkChart = (id, data, isActual) => {
     const el = document.getElementById(id);
@@ -741,6 +791,7 @@ function renderHypemix(posAgg, hypeMap, tanukiMap, universeTickers) {
 
   mkChart('hm-current', phaseData.map(d => d.count), true);
   mkChart('hm-target',  PHASE_CFG.map(p => p.target), false);
+  return _ret;
 }
 
 // ── History chart ──
@@ -850,6 +901,7 @@ function renderHistoryChart() {
 </script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
   <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" defer></script>
+  <script src="../common/site-header.js"></script>
   <script src="../common/site-nav.js"></script>
   <script src="../common/info-tooltip.js"></script>
 </body>
