@@ -6,6 +6,12 @@
 
 ---
 
+## 2026-12-24 終業で置き換えた分（12-23 終業の「今の状態」の行）
+
+- BACKLOG.md のアクティブは **24件**（`^### [` の機械カウント）。ゲート（12-24）: pytest **3499件通過**・失敗0・skip 4、audit 0、rcc NG 0・**WARN 210**（12-23 の 207 から +3: WYNN の WARN-40〈理論株価が負、台帳に確認済みで登録〉1件と、登録の一時の印2件〈WARN-INV-6 の `last_partial_run_at`・`method_change_prev_missing`。次の定時の SEC Data Update・HypeCore で消える〉）。二重の規則（CHECK-INV-3）は NG 0・WARN 0。コマンド: `env -u DISCORD_WEB_HOOK python -m pytest tests/ src/subport/day_trade/test_logic.py -q -p no:cacheprovider`（`PYTHONUTF8=1`。約6〜8分。長いので分けるときは`-k`で絞る）＋`common/sec_data/audit.py`＋`report_consistency_check.py --fail-on-ng`。**3種が通ってから push する**（事例51）
+- **12-24 にしたこと**: ①Grok の使用量の記録を、プロセスの終わりに1行の合計（label ごとの回数・入力と出力のトークン・費用）に変えた（`common/external_api.py::flush_grok_usage`、atexit と SIGTERM で書く。12-23 までの呼び出しごとの行はそのまま、`scripts/ai_usage_summary.py` は両方読む。1年の大きさの見込み 約 0.7MB〈前の形は約 30MB〉）②**景気指標を兼ねる ADP・LOW・WYNN を登録**（UNIVERSE-REBALANCE-2026Q4-1。既存101銘柄の理論株価・判定の変化0、保有0。STONKS は規則で対象外。ADP・WYNN のセグメントの成長率は暫定で Koichi の見直し待ち）③ASTS・HON は段7の後も直っていない（BACKLOG の同じ項目に残りを書いた）
+- **12-23 に公開したもの（PARSER-LAYER3 を閉じた）**: 段0〜7e が全部済み。段7c-2（Q4 の規則の縮小）・段7d（検査ログ4種・データ2,200ファイルの削除）・**段7e（`parser.py` 3,336行を削除。銘柄ごとの固定の表は `common/sec_data/ticker_overrides.py` に移し、GOOGL・HEI・LOAR の固定と CPRT の現金の固定を外した。原本と合うため。MSFT の D&A など10銘柄は四半期にも効くので残した）**。公開（ID `PARSER-LAYER3-SINGLE-SOURCE-1-9`）の差は CPRT 23.21→24.35（TRIM→HOLD）・LOAR +0.15% だけで、**本番の入口の試算と完全に一致**、保有は0変化。BACKLOG の PARSER-LAYER3-SINGLE-SOURCE-1・SEC-CHECK-LOGS-READER-1・ROIC-PERIOD-MIX-1 は BACKLOG_DONE へ。復元の手がかりは `CLEANUP_CANDIDATES_2026-12-19.md` §8-4・§8-5。**試算の決まり（事例49 の3回目）**: 試算は、公開するブランチのコードを本番と同じ入口（`update.py`・`process_ticker`・pipeline）から走らせて取る。手元の全セル置き換えのスクリプトの数は使わない（7e はこれで取り、公開と一致した）。**事例51**: ゲートが落ちたまま push しない（7e は3種が通ってから push した）。終業の数は `PROJECT_STATUS.md`
+
 ## 2026-12-23 手順72 合格（Grok の使用量の記録、7本のワークフロー）
 
 - **結果: 合格（2026-12-23）**。Grok を呼んだ回は、自分のファイルだけが commit され push が成功していた: TANUKI VALUATION（12-18〜23、2,428行・約 510KB）・Market_Pulse_Update（12-18・19・21・22の回に各2行、`Market Pulse 見出しの訳`・`AIの見解`）・MACRO_PULSE_Update（12-20）・TANUKI_TAIL_SEC_Items_Update（12-21）・Adjusted_EPS_Data_Update（181行）。
