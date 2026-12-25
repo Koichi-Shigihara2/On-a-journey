@@ -2307,6 +2307,8 @@ class TestXbrlSegmentGrowthTakesPriorityInExtraData:
             encoding="utf-8",
         )
         monkeypatch.setattr(pipeline, "get_xbrl_segment_status", lambda ticker, repo_root: None)
+        # [[SEGMENT-GROWTH-RULE-1]]: 規則・上書きの値が無い（None）とき、表示のセグメントの値は設定ファイルのまま。規則が効くときの値は test_segment_growth.py
+        monkeypatch.setattr("common.segment_growth.effective", lambda *a, **k: None)
 
         valuation = {"components": {"latest_revenue": 5_000_000_000}}
         result = pipe._load_extra_data("ADBE", valuation)
@@ -2337,6 +2339,7 @@ class TestXbrlSegmentGrowthTakesPriorityInExtraData:
             "result": stale_xbrl, "quarter": "2025Q4", "reference_quarter": "2026Q2",
             "lag_quarters": 2, "stale": True,
         })
+        monkeypatch.setattr("common.segment_growth.effective", lambda *a, **k: None)  # [[SEGMENT-GROWTH-RULE-1]]: 表示は設定ファイルのまま
         valuation = {"components": {"latest_revenue": 10_000_000_000}}
         result = pipe._load_extra_data("PLTR", valuation)
 

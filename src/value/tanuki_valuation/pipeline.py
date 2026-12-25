@@ -3512,7 +3512,8 @@ class TanukiValuationPipeline:
                     seg_list = []
                     # 成長率は規則か上書きで決めた値の周りに寄せた表示用（[[SEGMENT-GROWTH-RULE-1]]、segment_config.get_segment_growth）。
                     # TTMの注入（growth_override）の間は segments が無いので config の値のまま
-                    _sg_shown = (_seg_cfg.get_segment_growth(ticker) or {}).get("segments") or {}
+                    _sg_res = _seg_cfg.get_segment_growth(ticker) or {}
+                    _sg_shown = (_sg_res.get("segments") or {}) if _sg_res.get("source") in ("segment_rule", "segment_override") else {}
                     for name, info in segs.items():
                         w = info.get("weight", 0)
                         g = (_sg_shown.get(name) or info).get("growth") or 0
