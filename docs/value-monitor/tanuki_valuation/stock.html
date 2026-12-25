@@ -1220,6 +1220,7 @@ function render(d) {
           <span class="tag dcf">${dcfTag}</span>
           <span class="tag fcf">${fcfTag}</span>
           ${goCount > 0 ? `<span class="tag go">成長OPT ${goCount}件</span>` : ''}
+          ${d.basis_recast_pending ? `<span class="tag" style="background:#fff4e5;color:#8a5200;border:1px solid #e0b36a" title="${(d.basis_recast_pending.note || '').replace(/"/g, '&quot;')}">⏸ ${d.basis_recast_pending.label}</span>` : ''}
           ${segTag ? `<span class="tag seg">${segTag}</span>` : ''}
         </div>
       </div>

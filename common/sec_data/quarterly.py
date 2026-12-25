@@ -14,6 +14,7 @@ from datetime import date, datetime, timedelta
 from .tag_definitions import (
     TAG_CANDIDATES, NET_INCOME_CANDIDATES, with_derived_net_income,
 )
+from .ocf_basis import with_derived_ocf_basis
 from .utils import prior_year_by_end, quarters_in_trailing_window
 from .fact_selection import ASOF_KEY, asof_history, select_first_filed, select_latest_filed
 
@@ -228,6 +229,8 @@ def build_raw_table(ticker: str, company_facts: dict) -> dict:
     excluded = set(restrictions.get("exclude", []))
     # [[NET-INCOME-NCI-PARENT-ATTRIBUTION-1]]: NetIncome用の派生概念を追加
     company_facts = with_derived_net_income(company_facts)
+    # [[BASIS-GENERATION-TTM-1]]: 営業CFの基準をCapExにそろえる派生概念（common/sec_data/ocf_basis.py）
+    company_facts = with_derived_ocf_basis(company_facts)
 
     fields: dict[str, list] = {}
 

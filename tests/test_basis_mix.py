@@ -199,13 +199,26 @@ class TestTanuki:
         assert mixed["funda_score"] == 25         # 売上の伸び・Rule40・EPSの伸びを使わない
         assert mixed["score"] == "WATCH" and mixed["rounded_by_policy"] == "B"
         assert bm.NOTE in mixed["score_comment"]
+        assert "WATCH固定" in mixed["score_comment"]   # [[BASIS-GENERATION-TTM-1]]
+
+    def test_pending_masks_the_published_value(self):
+        """組み替えの世代がそろわない間は理論株価・上昇余地・シナリオを出さず、理由を付ける"""
+        from pipeline import mask_iv_for_pending
+        d = {"intrinsic_value_per_share": 25.2, "upside_percent": -89.0, "upside_percent_beta": 1.0,
+             "scenario_valuations": {"base": {"intrinsic_value_per_share": 30.0, "upside_percent": 2.0}},
+             "scenario_bear": 10.0}
+        out = mask_iv_for_pending(d, dict(_BM, recast_filed="2026-10-22", latest_end="2026-09-30"))
+        assert out["intrinsic_value_per_share"] is None and out["upside_percent"] is None
+        assert out["scenario_valuations"]["base"]["intrinsic_value_per_share"] is None and out["scenario_bear"] is None
+        assert out["basis_recast_pending"]["recast_filed"] == "2026-10-22"
 
     def test_report_line(self, tmp_path):
         pipe = _make_pipe(tmp_path)
         v = _minimal_valuation()
         v["basis_mix"] = _BM
         report = pipe._generate_report("BM", v, _minimal_score_data(), _minimal_extra())
-        assert f"DCF_Reliability: LOW ⚠️ ({bm.NOTE}, IV参考値)" in report
+        assert f"DCF_Reliability: LOW ⚠️ ({bm.NOTE}) — " in report
+        assert "理論株価を出さない" in report
         assert "10-Q（2026-10-22提出）が前年同期を組み替え" in report
 
     def test_report_restated_lines(self, tmp_path):

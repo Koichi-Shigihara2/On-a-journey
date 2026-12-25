@@ -41,6 +41,8 @@ NET_INCOME_ANNUAL_TAGS/NET_INCOME_QUARTERLY_TAGS（6タグ）をこのTAG_CANDID
   merge_all_tags の相互作用が複雑なため対象外
 """
 
+from .ocf_basis import DERIVED_TAG as OCF_DERIVED_TAG  # noqa: E402  [[BASIS-GENERATION-TTM-1]]
+
 TAG_CANDIDATES: dict[str, tuple[str, ...]] = {
     "CAPITAL_EXPENDITURE": (
         "PaymentsToAcquirePropertyPlantAndEquipment",
@@ -146,9 +148,13 @@ TAG_CANDIDATES: dict[str, tuple[str, ...]] = {
     "BUYBACK": (
         "PaymentsForRepurchaseOfCommonStock",
     ),
+    # 営業CFは基準をそろえた派生概念が先（[[BASIS-GENERATION-TTM-1]]、common/sec_data/ocf_basis.py: 投資CFに非継続事業の行が別にある期は
+    # 継続事業の値、それ以外は総額）。総額のタグは補い（派生は総額のファクトごとに作るので、通常は使われない）
     "OPERATING_CASH_FLOW": (
-        "NetCashProvidedByUsedInOperatingActivities",
+        OCF_DERIVED_TAG,
     ),
+    # 総額のタグを候補に残さない理由: 同じ申告・同じ期間に総額と継続の2つの値が並び、どちらが採られるか不定になる
+    # （派生は総額のファクトごとに作るので、総額のタグが無ければ派生も無い）
     # [[ROTCE-PTBV-1]]（2026-10-10）: 有形普通株主資本（TCE）の控除項目。
     # 時点値（instant）のBS項目で、ROTCE・P/TBVの参考表示にだけ使う（判定には使わない）
     "GOODWILL": (

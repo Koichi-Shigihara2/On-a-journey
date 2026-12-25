@@ -41,6 +41,8 @@ FIELDS = {
     "Revenue": "revenue",
     "OperatingIncome": "operating_income",
     "CapEx": "capital_expenditure",
+    # 営業CF（[[BASIS-GENERATION-TTM-1]]、2026-12-25）: 総額・継続事業の取り違え（ocf_basis.py）も組み替えの世代の判定に入れる
+    "OCF": "operating_cash_flow",
 }
 
 TTM_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "ttm")

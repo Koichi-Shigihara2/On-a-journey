@@ -68,6 +68,7 @@ from .ticker_overrides import TICKER_RESTRICTIONS
 from .fact_selection import select_latest_filed  # noqa: F401  (contract of _process_entries)
 from .fact_selection import ZERO_TERM, abs_entry, abs_term, derive, set_derived, strip_asof
 from .q4_implied import _SNAKE_TO_PASCAL, build_q4_implied_entries
+from .ocf_basis import basis_marks as ocf_basis_marks, with_derived_ocf_basis
 from .tag_definitions import NET_INCOME_CANDIDATES, TAG_CANDIDATES, with_derived_net_income, with_derived_intangibles
 from .share_unit_fix import with_share_unit_fix
 from .conditional_tags import conditional_candidate
@@ -249,7 +250,9 @@ def load_concept_definitions() -> dict:
     # （[[PARSER-LAYER3-SINGLE-SOURCE-1]] 段7b、2026-12-20。現金は parser にだけあった4番目のタグ
     #  CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents が Layer3 に無く SITM・NVT・GEV の現金が欠けていた。
     #  長期債務は同じタグ・同じ順だったところに LongTermNotesAndLoans を足した）
-    for _field, _key in (("long_term_debt", "LONG_TERM_DEBT"), ("cash_and_equivalents", "CASH_AND_EQUIVALENTS"), ("rpo", "RPO")):
+    # 営業CFの候補もJSONから廃止（[[BASIS-GENERATION-TTM-1]]、2026-12-25。基準をそろえた派生概念が先。common/sec_data/ocf_basis.py）
+    for _field, _key in (("long_term_debt", "LONG_TERM_DEBT"), ("cash_and_equivalents", "CASH_AND_EQUIVALENTS"), ("rpo", "RPO"),
+                         ("operating_cash_flow", "OPERATING_CASH_FLOW")):
         _d = defs.get("fields", {}).get(_field)
         if _d is not None:
             _d["candidates"] = list(TAG_CANDIDATES[_key])
@@ -1961,10 +1964,13 @@ def build_ticker_store(ticker: str) -> dict | None:
     company_facts = load_company_facts(ticker)
     if company_facts is None:
         return None
+    company_facts_raw = company_facts
     # [[NET-INCOME-NCI-PARENT-ATTRIBUTION-1]]: net_income用の派生概念を追加
     company_facts = with_derived_net_income(company_facts)
     # [[ROTCE-PTBV-1]]: intangible_assets_excl_goodwill用の派生概念を追加
     company_facts = with_derived_intangibles(company_facts)
+    # [[BASIS-GENERATION-TTM-1]]: 営業CFの基準（投資CFに非継続事業の行が別にある期は継続事業の値）をCapExにそろえる派生概念
+    company_facts = with_derived_ocf_basis(company_facts)
     # [[LAYER2-SHARES-UNIT-THOUSANDS-1]]: 株式数の千株単位の申告の誤り（同じ期間の1,000倍・100万倍の
     # 2値は大きい方）。parser.pyと同じ前処理（置き換えの記録のファイルは2026-10-20に削除）
     company_facts, _ = with_share_unit_fix(company_facts, ticker)
@@ -2134,6 +2140,11 @@ def build_ticker_store(ticker: str) -> dict | None:
     # val の守り(iii)（段1）: 隣の期から外れる val は値を変えず印だけ
     mark_suspect(fields_out)
     mark_known_errors(ticker, fields_out)       # (iv) 既知の誤り（台帳）。値は変えず印だけ
+
+    # 営業CFの基準の印（[[BASIS-GENERATION-TTM-1]]）: 継続事業の値を採った期・総額のままで印を付けた期の期末。無ければキーを書かない
+    _ocf_marks = ocf_basis_marks(company_facts_raw)
+    if _ocf_marks and "operating_cash_flow" in fields_out:
+        fields_out["operating_cash_flow"]["basis_marks"] = _ocf_marks
 
     # 申告の履歴（_asof）はQ4の逆算・補完のためのメモリの中だけのキー。読み手に渡す前に消す（[[LAYER3-FIRST-FILED-DATE-1]]）
     for f in fields_out.values():

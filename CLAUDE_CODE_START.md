@@ -32,6 +32,11 @@
 
 済んだ手順・日付つきの確認の記録は `docs/history/CLAUDE_CODE_START_HISTORY.md`。各項目は「日時｜期限｜確認の手順」。
 
+70. **営業CFの基準と組み替えの世代の規則の、公開後の確認**（`[[BASIS-GENERATION-TTM-1]]`、ブランチ `basis-generation-ttm-1`。実装・試算は済み、公開は Koichi の判断待ち）
+   - 日時: 公開（ブランチを kaihatsu へ統合して push）の後の、最初の TANUKI → HypeCore → TANUKI の連鎖
+   - 期限: その連鎖の回
+   - 確認の手順: ① HON の `latest.json` が `basis_recast_pending` を持ち、`intrinsic_value_per_share` が null・`tanuki_score` が WATCH（`stock.html` に ⏸ の帯）。② Discord の 🛠 が scope の3銘柄（AMD・HON・NVT）と一致し、AMD の理論株価が 179.3→167.0（−6.9%）、NVT が 59.6→59.4。③ 判定の変化は0、保有11銘柄の変化は0。④ 2回目の実行で 🛠 の印が付かない。⑤ 新しいベースの通期の10-K（HON は FY2026、2027-02 頃）が出たら HON の理論株価が戻る（その回に確認）
+
 69. **大きく動いた日の事後分析の材料の、夜の回での確認**（`[[MARKETPULSE-MOVE-POSTMORTEM-EPIC-1]]` ③④⑤、2026-12-16 公開。移設済み）
    - 日時: （①は12-17に合格、履歴へ）②発火待ち＝次に S&P500 か NASDAQ が ±2σ 動いた日の夜の回
    - 期限: ②起きた回

@@ -438,13 +438,27 @@ def calc_ttm_series(
     return series
 
 
+# 組み替えの世代がそろわない点で欠けにする項目（[[BASIS-GENERATION-TTM-1]]、2026-12-25の決定: 売上・営業利益・CapEx と、それに依存する
+# FCF。営業CFは総額・継続事業の基準の取り違えが組み替えの判定に入るので同じく欠けにする）
+RECAST_PENDING_FIELDS = ("revenue", "operating_income", "capital_expenditure", "operating_cash_flow")
+RECAST_PENDING_MARK = "basis_recast_pending"
+
+
 def mark_basis_mix(series: list[dict], basis_mix: dict | None) -> list[dict]:
     """ベースが混在（[[QUARTERLY-BASIS-MIX-1]]、common/sec_data/basis_mix.py）の期末の点に
-    "basis_mixed": true を付ける（混在していなければ何も付けない）。"""
+    "basis_mixed": true を付け、案A（[[BASIS-GENERATION-TTM-1]]）で組み替えの世代がそろわない点の値を欠けにする:
+    RECAST_PENDING_FIELDS と FCF の val を None にして印 basis_recast_pending を付ける（旧ベースの点に戻して偽の安全を出さない。
+    読み手はこの印の点で値を出さない）。混在していなければ何も付けない。"""
     ends = set((basis_mix or {}).get("mixed_ttm_ends") or [])
     for s in series:
         if s.get("ttm_end") in ends:
             s["basis_mixed"] = True
+            s[RECAST_PENDING_MARK] = True
+            flow = s.get("flow") or {}
+            for f in RECAST_PENDING_FIELDS:
+                if f in flow:
+                    flow[f] = {**flow[f], "val": None, RECAST_PENDING_MARK: True}
+            flow.pop("FCF", None)
     return series
 
 
