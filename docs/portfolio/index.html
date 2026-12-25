@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PORTFOLIO — On a Journey</title>
+  <title>Portfolio — On a Journey</title>
   <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="icon" href="/On-a-journey/favicon.ico">
   <style>
@@ -139,6 +139,7 @@
     .hypemix-dev-row{font-family:var(--mono);font-size:12px;display:flex;align-items:center;gap:8px}
     .hypemix-proposal{font-family:var(--mono);font-size:12px;line-height:1.9;background:var(--sur2);border:1px solid var(--bdr);border-radius:4px;padding:12px 16px;word-break:break-word}
     .hypemix-cand-hdr{font-family:var(--mono);font-size:10px;color:var(--mut);text-transform:uppercase;letter-spacing:.08em;margin:14px 0 8px}
+    .nm{text-transform:none}  /* 画面名は大文字にしない（TANUKI Score などの表記を保つ） */
     .hypemix-cand-list{display:flex;flex-direction:column;gap:6px}
     .hypemix-cand-chip{display:flex;align-items:center;gap:10px;background:var(--sur2);border:1px solid var(--bdr);border-radius:4px;padding:8px 12px;text-decoration:none;transition:border-color .15s}
     .hypemix-cand-chip:hover{border-color:#22c55e}
@@ -157,7 +158,7 @@
 <!-- ── Auth screen ── -->
 <div id="auth-screen">
   <div class="auth-box">
-    <div class="auth-title">💼 PORTFOLIO</div>
+    <div class="auth-title">💼 Portfolio</div>
     <div class="auth-sub">このページはパスワードで保護されています</div>
     <div class="auth-row">
       <input type="password" id="pw-input" class="auth-input" placeholder="Password" autocomplete="current-password">
@@ -188,9 +189,9 @@
     <summary>この画面について（何を、どう読むか）</summary>
     <dl>
       <dt>問い</dt><dd>いま持っている株は、買った理由どおりに進んでいるか。全体の偏りは大きすぎないか。次に何を仕込めるか。</dd>
-      <dt>考え方</dt><dd>保有と現金を合計し、各銘柄に TANUKI VALUATION の理論株価・TANUKI SCORE の判定・HYPE CORE の期待の段階を付ける。段階の偏り（陶酔期・期待剥落期が多い）に注意を出し、「SCORE が BUY × 早期の段階 × 未保有」を仕込み候補として出す。</dd>
-      <dt>読み方</dt><dd>頭の帯で全体と要注意の銘柄を見て、明細で各銘柄を確かめ、TANUKI TAIL でその銘柄のテーゼとレビューを見る。判断したら判断の記録に残す。判定の言葉は保有中の言い方（例: TRIM →「一部利確を検討」）。色は全画面共通で、緑＝前向き・黄＝中立／様子見・赤＝慎重・灰＝判定しない（同じ色の中では塗り＝強い・枠線＝弱い）。</dd>
-      <dt>この画面では分からないこと</dt><dd>テーゼが崩れていないか（TANUKI TAIL）。株価は日次、決算の数字は週1回。</dd>
+      <dt>考え方</dt><dd>保有と現金を合計し、各銘柄に TANUKI Valuation の理論株価・TANUKI Score の判定・HYPE Core の期待の段階を付ける。段階の偏り（陶酔期・期待剥落期が多い）に注意を出し、「SCORE が BUY × 早期の段階 × 未保有」を仕込み候補として出す。</dd>
+      <dt>読み方</dt><dd>頭の帯で全体と要注意の銘柄を見て、明細で各銘柄を確かめ、TANUKI Tail でその銘柄のテーゼとレビューを見る。判断したら DECISION Log に残す。判定の言葉は保有中の言い方（例: TRIM →「一部利確を検討」）。色は全画面共通で、緑＝前向き・黄＝中立／様子見・赤＝慎重・灰＝判定しない（同じ色の中では塗り＝強い・枠線＝弱い）。</dd>
+      <dt>この画面では分からないこと</dt><dd>テーゼが崩れていないか（TANUKI Tail）。株価は日次、決算の数字は週1回。</dd>
     </dl>
   </details>
 </div>
@@ -329,9 +330,9 @@ async function renderBand(rows, mix, cands) {
   const mixCls = mix ? ({ '良好':'v-grn', '要注意':'v-amb', '危険':'v-red' }[mix.badgeTxt] || '') : '';
   el.innerHTML = `<div class="sum-band">
     <div class="sb-title">今日の結論</div>
-    <div class="sb-row"><span class="sb-k"><a href="../market-monitor/market-pulse/#buy">市場の買いの判断（MARKET PULSE）</a></span><span class="sb-v ${bv.cls}">${bv.text}</span></div>
+    <div class="sb-row"><span class="sb-k"><a href="../market-monitor/market-pulse/#buy">市場の買いの判断（MARKET Pulse）</a></span><span class="sb-v ${bv.cls}">${bv.text}</span></div>
     <div class="sb-row"><span class="sb-k">要注意の保有（SCORE が TRIM・SELL）</span><span class="sb-v"><b>${warn.length}</b> 銘柄${warn.length ? '（' + warn.map(r => `<a class="tkr-a" href="../value-monitor/tanuki_valuation/stock.html?ticker=${r.ticker}">${r.ticker}</a>: ${HELD_ACT[r.cat]}`).join('・') + '）' : ''}</span></div>
-    <div class="sb-row"><span class="sb-k"><a href="../market-monitor/rates/#credit">信用の弱りが要注意の保有（金利画面のクレジット）</a></span><span class="sb-v">${credit ? `<b>${credit.length}</b> 銘柄${credit.length ? '（' + credit.map(c => `<a class="tkr-a" href="../value-monitor/tanuki_valuation/stock.html?ticker=${c.ticker}">${c.ticker}</a>: 倒産距離 ${c.dd != null ? c.dd.toFixed(2) : '—'}${(c.sec || []).some(m => m.severe) ? '・SEC の届出' : ''}`).join('・') + '）' : ''}` : '—'}</span></div>
+    <div class="sb-row"><span class="sb-k"><a href="../market-monitor/rates/#credit">信用の弱りが要注意の保有（RATE Pulse のクレジット）</a></span><span class="sb-v">${credit ? `<b>${credit.length}</b> 銘柄${credit.length ? '（' + credit.map(c => `<a class="tkr-a" href="../value-monitor/tanuki_valuation/stock.html?ticker=${c.ticker}">${c.ticker}</a>: 倒産距離 ${c.dd != null ? c.dd.toFixed(2) : '—'}${(c.sec || []).some(m => m.severe) ? '・SEC の届出' : ''}`).join('・') + '）' : ''}` : '—'}</span></div>
     <div class="sb-row"><span class="sb-k"><a href="#hypemix-section">期待の段階の偏り</a></span><span class="sb-v">${mix ? `<span class="${mixCls}">${mix.badgeTxt}</span>（陶酔期・期待剥落期が保有の ${mix.s3s4pct.toFixed(0)}%）` : '—'}</span></div>
     <div class="sb-row"><span class="sb-k">仕込み候補（SCORE BUY × 早期の段階 × 未保有）</span><span class="sb-v"><b>${cands.length}</b> 銘柄${cands.length ? '（' + cands.map(c => `<a class="tkr-a" href="../value-monitor/tanuki_valuation/stock.html?ticker=${c.ticker}">${c.ticker}</a>`).join('・') + '）' : ''}</span></div>
   </div>`;
@@ -504,7 +505,7 @@ async function loadData() {
     .join('');
 
   document.getElementById('dist-section').innerHTML = `
-    <div class="sec">④ 期待の段階の分布（HYPE CORE）</div>
+    <div class="sec">④ 期待の段階の分布（HYPE Core）</div>
     <div class="dist-bar">${distItems || '<span style="color:var(--mut)">データなし</span>'}</div>`;
 
   // ⑤ History chart
@@ -609,7 +610,7 @@ function _renderTable() {
           <th data-priority="low">現在株価</th>
           <th>時価残高</th><th>評価損益額</th><th>評価損益率</th>
           <th data-priority="low">理論株価</th>
-          <th data-info-text="TANUKI VALUATION の理論株価と現在株価の差（乖離率）。プラス＝割安">理論株価との差（VALUATION）</th><th>期待の段階</th><th data-info-text="TANUKI SCORE の判定と、保有中の行動の言葉">SCORE の判定</th>
+          <th data-info-text="TANUKI Valuation の理論株価と現在株価の差（乖離率）。プラス＝割安">理論株価との差（<span class="nm">TANUKI Valuation</span>）</th><th>期待の段階</th><th data-info-text="TANUKI Score の判定と、保有中の行動の言葉">SCORE の判定</th>
           <th data-priority="low">メモ</th>
         </tr></thead>
         <tbody>${tableRows}${totalRow}${cashRow}</tbody>
@@ -719,13 +720,13 @@ function renderHypemix(posAgg, hypeMap, tanukiMap, universeTickers) {
     proposals.push('フェーズ分布はバランス良好です。');
 
   const candidatesHtml = !showCandidates ? '' : buyCandidates.length > 0 ? `
-    <div class="hypemix-cand-hdr">仕込みゾーン候補（TANUKI SCORE BUY判定 × 早期フェーズ・未保有）</div>
+    <div class="hypemix-cand-hdr">仕込みゾーン候補（<span class="nm">TANUKI Score</span> BUY判定 × 早期フェーズ・未保有）</div>
     <div class="hypemix-cand-list">${buyCandidates.map(c => `
       <a class="hypemix-cand-chip" href="../value-monitor/tanuki_valuation/stock.html?ticker=${c.ticker}">
         <span class="cat-badge badge-BUY">${c.ticker}</span>
         <span class="hcc-meta">乖離${c.upside!=null?(c.upside>=0?'+':'')+c.upside.toFixed(0)+'%':'—'} · F:${c.funda} T:${c.timing} · ${c.stageLabel}</span>
       </a>`).join('')}</div>` : `
-    <div class="hypemix-cand-hdr">仕込みゾーン候補（TANUKI SCORE BUY判定 × 早期フェーズ・未保有）</div>
+    <div class="hypemix-cand-hdr">仕込みゾーン候補（<span class="nm">TANUKI Score</span> BUY判定 × 早期フェーズ・未保有）</div>
     <div class="hypemix-cand-empty">BUY判定×仕込みゾーンの新規候補銘柄は現在ありません。</div>`;
 
   const sec = document.getElementById('hypemix-section');

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Adjusted EPS Analyzer · 銘柄詳細</title>
+  <title>EPS Analyzer · 銘柄詳細</title>
   <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.0.0/dist/chartjs-plugin-datalabels.min.js"></script>
@@ -594,9 +594,9 @@
         <summary>この画面について（何を、どう読むか）</summary>
         <dl>
       <dt>問い</dt><dd>決算書の利益（GAAP EPS）は、その会社の稼ぐ力を正しく表しているか。調整後の利益との差は「実力が隠れている」サインか、「見せ方が甘い」サインか。</dd>
-      <dt>考え方</dt><dd>SEC の決算データから調整項目（株式報酬・買収の償却・一過性の費用など）を抜き出し、税の効果を引いて調整後EPSを出す（会社が公表する Non-GAAP EPS ではなく自前の計算）。差分比率＝（調整後−GAAP）÷｜GAAP｜。差分比率が50%超で理論株価より10%以上安い銘柄を「過小評価候補」、差分比率が−20%未満の銘柄を「過大評価注意」とする。「理論株価との差」は TANUKI VALUATION の値を借りている。</dd>
+      <dt>考え方</dt><dd>SEC の決算データから調整項目（株式報酬・買収の償却・一過性の費用など）を抜き出し、税の効果を引いて調整後EPSを出す（会社が公表する Non-GAAP EPS ではなく自前の計算）。差分比率＝（調整後−GAAP）÷｜GAAP｜。差分比率が50%超で理論株価より10%以上安い銘柄を「過小評価候補」、差分比率が−20%未満の銘柄を「過大評価注意」とする。「理論株価との差」は TANUKI Valuation の値を借りている。</dd>
       <dt>読み方</dt><dd>ダッシュボードで差の大きい銘柄を拾い、個別で調整の中身（何を足し戻したか、毎期続くか）、PER、経営者の実行力、ROTCE を見る。色は全画面共通で、緑＝前向き・黄＝中立／中身を確かめる・赤＝慎重・灰＝判定しない。</dd>
-      <dt>この画面では分からないこと</dt><dd>足し戻した費用が本当に一時的か（株式報酬は毎期出る実費）。GAAP がゼロに近いと差分比率が極端に大きくなる（例: 数万%）。決算データの更新は週1回で、決算の後にしか変わらない。割安かどうかの最終判断は TANUKI SCORE。</dd>
+      <dt>この画面では分からないこと</dt><dd>足し戻した費用が本当に一時的か（株式報酬は毎期出る実費）。GAAP がゼロに近いと差分比率が極端に大きくなる（例: 数万%）。決算データの更新は週1回で、決算の後にしか変わらない。割安かどうかの最終判断は TANUKI Score。</dd>
         </dl>
       </details>
 
@@ -981,7 +981,7 @@
       const filledNow = cur.filled_from_annual && cur.ptbv != null
         ? `直近値は、期末日に無い控除項目（${Object.keys(cur.filled_components || {}).map(c => ROTCE_COMPONENT_LABEL[c] || c).join('・')}）を年度末の値で補っています。` : '';
       document.getElementById('rotce-foot').innerHTML =
-        '参考表示です。TANUKI SCORE・TANUKI VALUATIONの判定や計算には使っていません。' + filledNow + '計算方法と目安の決め方は末尾の<a href="#terms" onclick="document.getElementById(\'terms\').open=true" style="color:var(--acc)">「用語と計算方法」</a>。';
+        '参考表示です。TANUKI Score・TANUKI Valuationの判定や計算には使っていません。' + filledNow + '計算方法と目安の決め方は末尾の<a href="#terms" onclick="document.getElementById(\'terms\').open=true" style="color:var(--acc)">「用語と計算方法」</a>。';
       document.getElementById('rotce-terms').innerHTML =
         'ROTCE＝その四半期の普通株主帰属純利益（希薄化後。タグが無い四半期は純利益）×4÷有形自己資本（前の四半期末と当四半期末の平均。前の四半期末が無い・マイナスなら当四半期末だけ）。'
         + '参考（TTM）＝直近4四半期の普通株主帰属純利益（同上）の合計÷有形自己資本（当四半期末と過去4つの四半期末、計5つの平均。取れない・マイナスの期末は除いて平均）。自社比の目安のROTCEはこの値で比べる（四半期の年率は一過性の四半期を4倍にするため）。'

@@ -753,7 +753,7 @@ def run_market_pulse_element_checks(page, results: list, cls, now: Optional[date
         _res(results, cls, "B-07 段階7 監視銘柄の表（#watchTable）", f"{len(exp)}行", f"{len(act or [])}行", act == exp, note="全セルを比較")
         lab = lambda r: "（計算日: —）" if not r else f"（計算日: {r[0] if r[0] == r[1] else r[0] + '〜' + r[1]}）"
         calc = wl.get("calculated") or {}
-        exp_h = [f"TANUKI SCORE{lab(calc.get('tanuki_score'))}", f"HypeCoreのPhase{lab(calc.get('hype_phase'))}"]
+        exp_h = [f"TANUKI Score{lab(calc.get('tanuki_score'))}", f"HYPE CoreのPhase{lab(calc.get('hype_phase'))}"]
         act_h = dom.get("watchHeaders") or []
         _res(results, cls, "B-07b 段階7 表の見出しの計算日（TANUKI SCORE・HypeCore）", exp_h, act_h[-2:], act_h[-2:] == exp_h,
              note="Market Pulseより前の夜の計算結果を使うため、計算日を見出しに表示する")

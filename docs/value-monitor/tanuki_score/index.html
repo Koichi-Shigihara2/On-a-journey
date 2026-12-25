@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <title>TANUKI SCORE — 統合投資判断</title>
+  <title>TANUKI Score — 統合投資判断</title>
   <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Mono:ital,wght@0,400;0,500&family=DM+Sans:wght@300;400;500;600&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="icon" href="/On-a-journey/favicon.ico">
   <style>
@@ -270,15 +270,15 @@
     <summary>この画面について（何を、どう読むか）</summary>
     <dl>
       <dt>問い</dt><dd>登録している銘柄のうち、今仕込んでよいもの・待つもの・持ち続けるもの・一部利確を考えるものはどれか。</dd>
-      <dt>考え方</dt><dd>2つの点数で分ける。事業の質（ファンダ。売上と EPS の伸び、Rule of 40、FCF を 0〜100点に）と、買う時期のよさ（タイミング。理論株価との差、期待の段階、市場の恐怖・強欲を 0〜100点に）。理論株価は TANUKI VALUATION、期待の段階は HYPE CORE から受け取る。区分の規則は「区分ごとの銘柄」の各カードに書いてある。</dd>
-      <dt>読み方</dt><dd>色は全画面共通で、緑＝前向き・黄＝中立／様子見・赤＝慎重・灰＝判定しない。同じ色の中では、塗り＝強い、枠線＝弱い（例: SELL は赤の塗り、TRIM は赤の枠線）。「保有」の印は PORTFOLIO の保有銘柄。末尾の「答え合わせ」で、過去の判定のその後を確かめられる。</dd>
-      <dt>この画面では分からないこと</dt><dd>理論株価の内訳（TANUKI VALUATION の個別ページ）、なぜその期待の段階なのか（HYPE CORE）、登録していない S&amp;P500 の銘柄（浅い段）。</dd>
+      <dt>考え方</dt><dd>2つの点数で分ける。事業の質（ファンダ。売上と EPS の伸び、Rule of 40、FCF を 0〜100点に）と、買う時期のよさ（タイミング。理論株価との差、期待の段階、市場の恐怖・強欲を 0〜100点に）。理論株価は TANUKI Valuation、期待の段階は HYPE Core から受け取る。区分の規則は「区分ごとの銘柄」の各カードに書いてある。</dd>
+      <dt>読み方</dt><dd>色は全画面共通で、緑＝前向き・黄＝中立／様子見・赤＝慎重・灰＝判定しない。同じ色の中では、塗り＝強い、枠線＝弱い（例: SELL は赤の塗り、TRIM は赤の枠線）。「保有」の印は Portfolio の保有銘柄。末尾の「答え合わせ」で、過去の判定のその後を確かめられる。</dd>
+      <dt>この画面では分からないこと</dt><dd>理論株価の内訳（TANUKI Valuation の個別ページ）、なぜその期待の段階なのか（HYPE Core）、登録していない S&amp;P500 の銘柄（WIDE Scan）。</dd>
     </dl>
   </details>
 
   <footer>
-    <p>TANUKI SCORE | Part of <a href="/On-a-journey/">ON A JOURNEY</a> Investment Suite</p>
-    <p style="margin-top:8px">データソース: SEC EDGAR + yfinance + Market Pulse</p>
+    <p>TANUKI Score | Part of <a href="/On-a-journey/">ON A JOURNEY</a> Investment Suite</p>
+    <p style="margin-top:8px">データソース: SEC EDGAR + yfinance + MARKET Pulse</p>
   </footer>
 </div>
 
@@ -344,7 +344,7 @@ function catDotHtml(cat) {
 }
 // 保有銘柄（PORTFOLIO の保有。MARKET PULSE の latest.json の watch_list.rows[].held を読む）
 let _held = new Set();
-function heldMark(t) { return _held.has(t) ? ' <span class="held-mk" title="PORTFOLIO の保有銘柄">保有</span>' : ''; }
+function heldMark(t) { return _held.has(t) ? ' <span class="held-mk" title="Portfolio の保有銘柄">保有</span>' : ''; }
 
 // ─── Sortable table state ─────────────────────────────────────
 let _stocks  = [];
@@ -588,7 +588,7 @@ function renderDetailTable() {
       maxEpsShares != null
         ? `分母の株式数: ${(maxEpsShares / 1e6).toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}百万株（${maxEpsFallback ? '今の完全希薄化後の株式数' : 'TTMの期間の加重平均'}）`
         : null,
-      maxEpsFallback ? 'EPS ANALYZERのTTMが無いため今の株式数で割っている' : null,
+      maxEpsFallback ? 'EPS AnalyzerのTTMが無いため今の株式数で割っている' : null,
     ].filter(Boolean).join('。');
     // GAAP PERは部品（SEC）の値だけ。予想PERは別の列（perFwd）で、混ぜない（MULTIPLES-ADOPT-1）
     const perGap     = (per != null && maxEpsPer != null) ? parseFloat((per - maxEpsPer).toFixed(1)) : null;
@@ -649,7 +649,7 @@ function renderDetailTable() {
       <div class="sb-title">今日の結論</div>
       <div class="sb-row"><span class="sb-k"><a href="#cat-board">区分ごとの件数</a></span>
         <span class="sb-v">${BAND_KEYS.map(k => `<span class="sb-cnt"><span class="cat-badge ${CAT_META[k].badge}">${CAT_META[k].label}</span><b>${cats[k].length}</b></span>`).join('')}</span></div>
-      <div class="sb-row"><span class="sb-k"><a href="../../market-monitor/market-pulse/#buy">市場の買いの判断（MARKET PULSE）</a></span>
+      <div class="sb-row"><span class="sb-k"><a href="../../market-monitor/market-pulse/#buy">市場の買いの判断（MARKET Pulse）</a></span>
         <span class="sb-v ${bv.cls}" id="mktBuyVerdict">${bv.text}</span>${mktNums}</div>
       <div class="sb-row"><span class="sb-k">保有中で TRIM・SELL</span>
         <span class="sb-v">${heldWarn.length ? heldWarn.map(s => `<a class="tkr-a" href="${T_BASE}stock.html?ticker=${s.ticker}">${s.ticker}</a>（${CAT_META[s.cat].label}: ${CAT_META[s.cat].act[1]}）`).join('・') : 'なし'}</span></div>
@@ -942,7 +942,7 @@ function renderScoreVerify(allEntries) {
     <div id="sv-body">
     <div class="sv-card">
       <div class="sv-subtitle">
-        TANUKI SCOREが BUY / WATCH / HOLD 等と判定した銘柄を、判定日から30日後・60日後・90日後に保有した場合のリターン実績。
+        TANUKI Scoreが BUY / WATCH / HOLD 等と判定した銘柄を、判定日から30日後・60日後・90日後に保有した場合のリターン実績。
         90日実績は2026-06-03以降の判定分から蓄積中のため、現時点では判定日が2026年6月前半のものに限られ母数が少ない（下表「補足」列を参照）。過去実績は将来を保証しない。
         <br><code style="font-size:11px">score_verifier.py</code>が<code style="font-size:11px">common.market_data.reader</code>経由で日次に自動更新する。
       </div>

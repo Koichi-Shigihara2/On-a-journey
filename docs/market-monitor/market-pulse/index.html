@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MARKET PULSE</title>
+  <title>MARKET Pulse</title>
   <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
   <link rel="icon" href="/On-a-journey/favicon.ico">
@@ -325,7 +325,7 @@
          style="height:28px;width:auto;vertical-align:middle"
          onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'\uD83E\uDD9D',style:'font-size:22px;line-height:1'}))">
     <span class="logo-dot"></span>
-    MARKET PULSE
+    MARKET Pulse
   </a>
   <div class="nav-links"></div>
   <div id="lastUpdated" style="font-family:var(--mono);font-size:11px;color:var(--mut);letter-spacing:.06em;white-space:nowrap"></div>
@@ -1126,8 +1126,8 @@ function renderStage7(){
   const w=allData[allData.length-1]?.watch_list;
   if(!w){el.innerHTML='<div class="stage-note">記録なし</div>';return}
   const flow=new Set(w.flowing||[]);
-  el.innerHTML=`<table class="mp-table" id="watchTable"><tr><th>銘柄</th><th>区分</th><th>セクター</th><th>週次の位置</th><th>TANUKI SCORE${calcLabel(w.calculated?.tanuki_score)}</th><th>HypeCoreのPhase${calcLabel(w.calculated?.hype_phase)}</th></tr>${(w.rows||[]).map(r=>`<tr class="${flow.has(r.ticker)?'flow':''}"><td>${escHtml(r.ticker)}</td><td>${[r.held?'保有':'',r.tail?'TAIL':''].filter(Boolean).join('・')}</td><td>${r.sector_etf?secSw(r.sector_etf)+escHtml(r.sector_etf+' '+(r.sector_name||'')):'—'}</td><td class="${r.quadrant?'q-'+r.quadrant:''}">${r.quadrant?escHtml(QJA[r.quadrant]||r.quadrant):'—'}</td><td>${escHtml(r.tanuki_score||'—')}</td><td>${escHtml(r.hype_phase||'—')}</td></tr>`).join('')}</table>
-  <div class="stage-note">監視銘柄＝ポートフォリオの保有銘柄＋TANUKI TAILの監視銘柄。RSP（均等加重）より相対的に強い業種（強い・強まりつつある）にいる銘柄を先に、所属セクターのRS-Momentumの高い順（同じセクター内はティッカー順）に並べる。並び順に銘柄の評価は使っていない。売買を勧めるものではない。</div>`;
+  el.innerHTML=`<table class="mp-table" id="watchTable"><tr><th>銘柄</th><th>区分</th><th>セクター</th><th>週次の位置</th><th>TANUKI Score${calcLabel(w.calculated?.tanuki_score)}</th><th>HYPE CoreのPhase${calcLabel(w.calculated?.hype_phase)}</th></tr>${(w.rows||[]).map(r=>`<tr class="${flow.has(r.ticker)?'flow':''}"><td>${escHtml(r.ticker)}</td><td>${[r.held?'保有':'',r.tail?'TAIL':''].filter(Boolean).join('・')}</td><td>${r.sector_etf?secSw(r.sector_etf)+escHtml(r.sector_etf+' '+(r.sector_name||'')):'—'}</td><td class="${r.quadrant?'q-'+r.quadrant:''}">${r.quadrant?escHtml(QJA[r.quadrant]||r.quadrant):'—'}</td><td>${escHtml(r.tanuki_score||'—')}</td><td>${escHtml(r.hype_phase||'—')}</td></tr>`).join('')}</table>
+  <div class="stage-note">監視銘柄＝ポートフォリオの保有銘柄＋TANUKI Tailの監視銘柄。RSP（均等加重）より相対的に強い業種（強い・強まりつつある）にいる銘柄を先に、所属セクターのRS-Momentumの高い順（同じセクター内はティッカー順）に並べる。並び順に銘柄の評価は使っていない。売買を勧めるものではない。</div>`;
 }
 
 // ── 実装C（指示書㉗）: 段階2のニュースの見出し、段階8の先物・予定 ──

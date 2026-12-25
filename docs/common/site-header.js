@@ -29,17 +29,18 @@
   // SYSTEM_MAP.md の「システム一覧と責任範囲」表と同一の文言を用いる
   var TOOL_META = {
     'home':         { title: 'ON A JOURNEY',     subtitle: 'PERSONAL INVESTMENT TOOLS' },
-    'tanuki':       { title: 'TANUKI VALUATION',  subtitle: 'DCF理論株価・RICE投資効率' },
-    'tanuki-score': { title: 'TANUKI SCORE',      subtitle: '多銘柄比較・最終投資判断' },
-    'eps':          { title: 'EPS ANALYZER',      subtitle: 'GAAP/Non-GAAP乖離・割安発掘' },
-    'stonks':       { title: 'STONKS SILO',       subtitle: '赤字企業の投資適合性評価' },
-    'hype':         { title: 'HYPE CORE',         subtitle: '期待プレミアム・フェーズ判定' },
-    'mp':           { title: 'MARKET PULSE',      subtitle: '市場センチメント・資金フロー' },
-    'macro':        { title: 'MACRO PULSE',       subtitle: 'マクロ環境・景気後退リスク' },
-    'rates':        { title: '金利',              subtitle: '利上げ・利下げの転換' },
-    'universe':     { title: '浅い段',            subtitle: 'S&P500のスクリーン' },
-    'portfolio':    { title: 'PORTFOLIO',         subtitle: '保有ポートフォリオ管理' },
-    'tail':         { title: 'TANUKI TAIL',       subtitle: '長期投資テーゼ管理' }
+    'tanuki':       { title: 'TANUKI Valuation',  subtitle: 'DCF理論株価・RICE投資効率' },
+    'tanuki-score': { title: 'TANUKI Score',      subtitle: '多銘柄比較・最終投資判断' },
+    'eps':          { title: 'EPS Analyzer',      subtitle: 'GAAP/Non-GAAP乖離・割安発掘' },
+    'stonks':       { title: 'STONKS Silo',       subtitle: '赤字企業の投資適合性評価' },
+    'hype':         { title: 'HYPE Core',         subtitle: '期待プレミアム・フェーズ判定' },
+    'mp':           { title: 'MARKET Pulse',      subtitle: '市場センチメント・資金フロー' },
+    'macro':        { title: 'MACRO Pulse',       subtitle: 'マクロ環境・景気後退リスク' },
+    'rates':        { title: 'RATE Pulse',        subtitle: '金利とクレジット' },
+    'regime':       { title: 'REGIME Pulse',      subtitle: '相場の局面' },
+    'universe':     { title: 'WIDE Scan',         subtitle: '浅い段・S&P500 から候補を探す' },
+    'portfolio':    { title: 'Portfolio',         subtitle: '保有ポートフォリオ管理' },
+    'tail':         { title: 'TANUKI Tail',       subtitle: '長期投資テーゼ管理' }
   };
 
   function build(tool, opts) {

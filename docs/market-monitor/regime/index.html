@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <title>相場の局面 — 今は何相場か</title>
+  <title>REGIME Pulse — 相場の局面</title>
   <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="icon" href="/On-a-journey/favicon.ico">
@@ -61,7 +61,7 @@
 <body data-tool="regime">
 <div class="shell">
   <header>
-    <a class="logo" data-title="相場の局面" data-subtitle="今は何相場か">相場の局面</a>
+    <a class="logo" data-title="REGIME Pulse" data-subtitle="相場の局面・今は何相場か">REGIME Pulse</a>
     <nav class="nav-links"></nav>
   </header>
   <div class="asof" id="asof">読み込み中…</div>
@@ -284,7 +284,7 @@
     try { main(d); } catch (e) { console.error('[regime] main', e); $('verdict').innerHTML = '<h1>表示の途中で失敗しました</h1>'; }
   }).catch(e => {
     console.error('[regime] load', e);
-    $('verdict').innerHTML = '<h1>相場の局面のデータを読み込めませんでした</h1>';
+    $('verdict').innerHTML = '<h1>REGIME Pulse のデータを読み込めませんでした</h1>';
   });
 })();
 </script>

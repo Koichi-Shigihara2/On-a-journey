@@ -20,42 +20,42 @@
 
   var LAYERS = [
     { name: '① 地合い', question: '今日の市場は強いか弱いか', items: [
-      { key: 'mp', label: 'Market Pulse', href: BASE + '/market-monitor/market-pulse/',
-        cls: 'card-mp', tag: 'market summary', title: ['MARKET', 'PULSE'], desc: '今日の市場の強弱と資金の動き' }
+      { key: 'mp', label: 'MARKET Pulse', href: BASE + '/market-monitor/market-pulse/',
+        cls: 'card-mp', tag: 'market summary', title: ['MARKET', 'Pulse'], desc: '今日の市場の強弱と資金の動き' }
     ] },
     { name: '② 景気', question: '景気後退が近づいているか', items: [
-      { key: 'macro', label: 'MACRO PULSE', href: BASE + '/market-monitor/macro-pulse/',
-        cls: 'card-macro', tag: 'macro analysis', title: ['MACRO', 'PULSE'], desc: '景気後退の兆し', status: 'LIVE · v6.0' }
+      { key: 'macro', label: 'MACRO Pulse', href: BASE + '/market-monitor/macro-pulse/',
+        cls: 'card-macro', tag: 'macro analysis', title: ['MACRO', 'Pulse'], desc: '景気後退の兆し', status: 'LIVE · v6.0' }
     ] },
     { name: '③ 金利', question: '次の利下げ・利上げはいつか', items: [
-      { key: 'rates', label: '金利', href: BASE + '/market-monitor/rates/',
-        cls: 'card-rates', tag: 'rate turn', title: ['金利', 'RATES'], desc: '利上げ・利下げの転換の近さ' }
+      { key: 'rates', label: 'RATE Pulse', href: BASE + '/market-monitor/rates/',
+        cls: 'card-rates', tag: 'rates & credit', title: ['RATE', 'Pulse'], desc: '金利とクレジット。利上げ・利下げの転換の近さ' }
     ] },
     { name: '④ 相場の局面', question: '今は何相場か', items: [
-      { key: 'regime', label: '相場の局面', href: BASE + '/market-monitor/regime/',
-        cls: 'card-regime', tag: 'market regime', title: ['相場の局面', 'REGIME'], desc: '今の型と急な下げの起きやすさ' }
+      { key: 'regime', label: 'REGIME Pulse', href: BASE + '/market-monitor/regime/',
+        cls: 'card-regime', tag: 'market regime', title: ['REGIME', 'Pulse'], desc: '相場の局面。今の型と急な下げの起きやすさ' }
     ] },
     { name: '⑤ 候補', question: 'どの銘柄を見るか', items: [
-      { key: 'universe', label: '浅い段', href: BASE + '/value-monitor/universe_screen/',
-        cls: 'card-universe', tag: 's&p500 screen', title: ['浅い段', 'S&P500'], desc: 'S&P500から深掘りする候補を探す' },
-      { key: 'stonks', label: 'STONKS SILO', href: BASE + '/value-monitor/stonks-silo/',
-        cls: 'card-stonks', tag: 'deficit growth', title: ['STONKS', 'SILO'], desc: '赤字の成長企業から候補を探す' },
+      { key: 'universe', label: 'WIDE Scan', href: BASE + '/value-monitor/universe_screen/',
+        cls: 'card-universe', tag: 's&p500 screen', title: ['WIDE', 'Scan'], desc: '浅い段。S&P500から深掘りする候補を探す' },
+      { key: 'stonks', label: 'STONKS Silo', href: BASE + '/value-monitor/stonks-silo/',
+        cls: 'card-stonks', tag: 'deficit growth', title: ['STONKS', 'Silo'], desc: '赤字の成長企業から候補を探す' },
       { key: 'eps', label: 'EPS Analyzer', href: BASE + '/value-monitor/adjusted_eps_analyzer/',
-        cls: 'card-vm', tag: 'equity analysis', title: ['EPS', 'ANALYZER'], desc: '調整後EPSから割安な銘柄を探す' },
-      { key: 'tanuki-score', label: 'TANUKI SCORE', href: BASE + '/value-monitor/tanuki_score/',
-        cls: 'card-score', tag: 'integrated signal', title: ['TANUKI', 'SCORE'], desc: '全銘柄から仕込み時の候補を探す' }
+        cls: 'card-vm', tag: 'equity analysis', title: ['EPS', 'Analyzer'], desc: '調整後EPSから割安な銘柄を探す' },
+      { key: 'tanuki-score', label: 'TANUKI Score', href: BASE + '/value-monitor/tanuki_score/',
+        cls: 'card-score', tag: 'integrated signal', title: ['TANUKI', 'Score'], desc: '全銘柄から仕込み時の候補を探す' }
     ] },
     { name: '⑥ 個別', question: 'この銘柄をどう見るか', items: [
-      { key: 'tanuki', label: 'Valuation', href: BASE + '/value-monitor/tanuki_valuation/',
-        cls: 'card-tanuki', tag: 'valuation engine', title: ['TANUKI', 'VALUATION'], desc: '銘柄の理論株価と割安度を見る' },
-      { key: 'hype', label: 'HYPE CORE', href: BASE + '/value-monitor/hypecore/',
-        cls: 'card-hypecore', tag: 'lifecycle analysis', title: ['HYPE', 'CORE'], desc: '銘柄の期待と実体のずれを見る', countId: 'hypecore-status-count' }
+      { key: 'tanuki', label: 'TANUKI Valuation', href: BASE + '/value-monitor/tanuki_valuation/',
+        cls: 'card-tanuki', tag: 'valuation engine', title: ['TANUKI', 'Valuation'], desc: '銘柄の理論株価と割安度を見る' },
+      { key: 'hype', label: 'HYPE Core', href: BASE + '/value-monitor/hypecore/',
+        cls: 'card-hypecore', tag: 'lifecycle analysis', title: ['HYPE', 'Core'], desc: '銘柄の期待と実体のずれを見る', countId: 'hypecore-status-count' }
     ] },
     { name: '⑦ 保有', question: '持っているものは大丈夫か', items: [
-      { key: 'portfolio', label: 'PORTFOLIO', href: BASE + '/portfolio/',
-        cls: 'card-portfolio', tag: 'portfolio tracker', title: ['PORT', 'FOLIO'], desc: '保有の評価損益と理論株価との差' },
-      { key: 'tail', label: 'TANUKI TAIL', href: BASE + '/portfolio/tail/',
-        cls: 'card-tail', tag: 'thesis tracker', title: ['TANUKI', 'TAIL'], desc: '保有の投資テーゼが崩れていないか' }
+      { key: 'portfolio', label: 'Portfolio', href: BASE + '/portfolio/',
+        cls: 'card-portfolio', tag: 'portfolio tracker', title: ['Portfolio', '\u00a0'], desc: '保有の評価損益と理論株価との差' },
+      { key: 'tail', label: 'TANUKI Tail', href: BASE + '/portfolio/tail/',
+        cls: 'card-tail', tag: 'thesis tracker', title: ['TANUKI', 'Tail'], desc: '保有の投資テーゼが崩れていないか' }
     ] }
   ];
 

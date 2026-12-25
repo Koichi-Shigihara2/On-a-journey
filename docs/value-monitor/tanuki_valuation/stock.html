@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TANUKI VALUATION - Stock Detail</title>
+  <title>TANUKI Valuation - Stock Detail</title>
   <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
   <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
   <link rel="icon" href="/On-a-journey/favicon.ico">
@@ -728,7 +728,7 @@ async function loadAndRenderSignalConsistency() {
 
   if (hasPiv) {
     html += '<div id="signal-consistency-chart" style="width:100%;height:260px"></div>';
-    html += '<div style="font-size:10px;color:var(--mut);margin-top:6px">表示期間: history記録開始以降（' + pivPoints[0].month + '〜' + pivPoints[pivPoints.length - 1].month + '、' + pivPoints.length + 'ヶ月分。poc.json自体は33ヶ月保持するがprice_iv_ratioはTANUKI VALUATIONのhistory記録が蓄積された期間のみ算出可能）</div>';
+    html += '<div style="font-size:10px;color:var(--mut);margin-top:6px">表示期間: history記録開始以降（' + pivPoints[0].month + '〜' + pivPoints[pivPoints.length - 1].month + '、' + pivPoints.length + 'ヶ月分。poc.json自体は33ヶ月保持するがprice_iv_ratioはTANUKI Valuationのhistory記録が蓄積された期間のみ算出可能）</div>';
   } else {
     html += '<div style="font-size:12px;color:var(--mut)">price_iv_ratioの時系列データがまだありません（history記録の蓄積待ち、またはpoc.json未生成）</div>';
   }
@@ -802,14 +802,14 @@ const STAGES = [
     ['#guidance-gap-row', '#eps-revision-row', '#upside-context-row', '#reverse-dcf-block', '#valMetricsRow', '#analyst-target', '#analyst-target-missing', '#insider-row']],
   ['stg5', '事業の質', '投資の効率（RICE）、財務の健全性、ROE の分解、FCF とキャッシュフローの推移。RICE の区画の「① 強い買い候補」などは、RICE と理論株価との差だけで見た位置で、判定ではない（判定は上の結論の帯）。',
     ['#rice-section', '#fh-block', '#dupont-block', '#fcf-bars-block', '#cf-waterfall-section']],
-  ['stg6', '期待の段階との整合', 'HYPE CORE の期待の段階と、ほかのシグナルが同じ向きか。MATRIX×HYPE の言葉は、RICE・割安さ・期待の段階の組み合わせで見た位置で、判定ではない。',
+  ['stg6', '期待の段階との整合', 'HYPE Core の期待の段階と、ほかのシグナルが同じ向きか。MATRIX×HYPE の言葉は、RICE・割安さ・期待の段階の組み合わせで見た位置で、判定ではない。',
     ['#hype-signal-row', '#signal-consistency-section', '#hype-history-section']],
   ['stg7', '理論株価の推移', '理論株価と株価のこれまで。',
     ['#history-chart-section']],
   ['stgRef', '参考: 全銘柄の中の位置', '登録している全銘柄の中で、この銘柄がどこにいるか（4つのマトリクス）。',
     ['#all-matrices-section', '#ai-report-row']],
 ];
-const SCORE_ACT = {   // [未保有, 保有中]（TANUKI SCORE の画面と同じ言葉）
+const SCORE_ACT = {   // [未保有, 保有中]（TANUKI Score の画面と同じ言葉）
   BUY: ['仕込んでよい', '買い増してよい'], WATCH: ['買い候補として見守る', '持ち続け、買い増しは待つ'],
   HOLD: ['新しくは買わない', '持ち続ける'], TRIM: ['割高。今は買わない', '一部利確を検討'],
   SELL: ['買わない', '売却を検討'], PASS: ['対象外', '対象外（保有の理由を見直す）'], UNDETERMINED: ['判定できない', '判定できない'],
@@ -825,11 +825,11 @@ function arrangeStages(d) {
   band.id = 'conclusion-band';
   const sc = d.tanuki_score;
   band.innerHTML = `<div class="sb-title">この銘柄の結論</div>
-    <div class="sb-row"><span class="sb-k"><a href="../tanuki_score/">判定（TANUKI SCORE）</a></span>
+    <div class="sb-row"><span class="sb-k"><a href="../tanuki_score/">判定（TANUKI Score）</a></span>
       <span class="sb-v">${sc ? `<span class="cat-badge badge-${sc}">${sc === 'UNDETERMINED' ? '判定不能' : sc}</span> <span id="band-act">${(SCORE_ACT[sc] || ['—'])[0]}</span><span id="band-held"></span>` : '—'}</span>
       <span class="sb-sub">${d.score_comment ? escHtmlS(d.score_comment) : ''}</span></div>
-    <div class="sb-row"><span class="sb-k"><a href="../../market-monitor/market-pulse/#buy">市場の買いの判断（MARKET PULSE）</a></span><span class="sb-v" id="band-market">—</span></div>
-    <div class="sb-row"><span class="sb-k"><a href="../hypecore/">期待の段階（HYPE CORE）</a></span><span class="sb-v" id="band-hype">—</span></div>
+    <div class="sb-row"><span class="sb-k"><a href="../../market-monitor/market-pulse/#buy">市場の買いの判断（MARKET Pulse）</a></span><span class="sb-v" id="band-market">—</span></div>
+    <div class="sb-row"><span class="sb-k"><a href="../hypecore/">期待の段階（HYPE Core）</a></span><span class="sb-v" id="band-hype">—</span></div>
     <div class="sb-row"><span class="sb-k">EPS 予想の改定</span><span class="sb-v">${d.eps_revision_mark ? (d.eps_revision_mark.marked ? '<span class="v-red">見通し悪化の印</span>' : '<span class="v-gray">印なし</span>') : '<span class="v-gray">確認できない</span>'}</span></div>`;
   const th = hero.querySelector('.ticker-header');
   if (th) th.after(band); else hero.prepend(band);
@@ -848,8 +848,8 @@ function arrangeStages(d) {
   about.innerHTML = `<summary>この画面について（何を、どう読むか）</summary><dl>
     <dt>問い</dt><dd>この銘柄の理論株価はいくらで、今の株価と比べて割安か割高か。その理論株価はどう組み立てたか。</dd>
     <dt>考え方</dt><dd>会社が将来生み出すお金（フリーキャッシュフロー）を SEC の実績から見積もり、今の価値に割り戻す（3段階 DCF）。割引率は10%に固定し、市場の気分（β）を入れない値をメインにする。そこに成長の見込み・未実現の事業（成長オプション）・手元の現金などを足す。</dd>
-    <dt>読み方</dt><dd>上から「結論 → 理論株価と今の株価 → 組み立て → 前提がずれたら → 市場の見方 → 事業の質 → 期待の段階 → 推移」の順。判定は結論の帯の TANUKI SCORE だけで、ほかの区画の言葉（「強い買い候補」「様子見」など）はその見方での位置。色は全画面共通（緑＝前向き・黄＝中立／様子見・赤＝慎重・灰＝判定しない。塗り＝強い、枠線＝弱い）。</dd>
-    <dt>この画面では分からないこと</dt><dd>判定の理由の全体（TANUKI SCORE）、期待の段階の理由（HYPE CORE）、調整後 EPS の質（EPS ANALYZER）。</dd></dl>`;
+    <dt>読み方</dt><dd>上から「結論 → 理論株価と今の株価 → 組み立て → 前提がずれたら → 市場の見方 → 事業の質 → 期待の段階 → 推移」の順。判定は結論の帯の TANUKI Score だけで、ほかの区画の言葉（「強い買い候補」「様子見」など）はその見方での位置。色は全画面共通（緑＝前向き・黄＝中立／様子見・赤＝慎重・灰＝判定しない。塗り＝強い、枠線＝弱い）。</dd>
+    <dt>この画面では分からないこと</dt><dd>判定の理由の全体（TANUKI Score）、期待の段階の理由（HYPE Core）、調整後 EPS の質（EPS Analyzer）。</dd></dl>`;
   footer.before(about);
   fillBandAsync(d);
 }
@@ -863,7 +863,7 @@ async function fillBandAsync(d) {
       const act = SCORE_ACT[d.tanuki_score];
       if (held && act) {
         const a = document.getElementById('band-act'); if (a) a.textContent = act[1];
-        const h = document.getElementById('band-held'); if (h) h.innerHTML = ' <span class="held-mk" title="PORTFOLIO の保有銘柄">保有</span>';
+        const h = document.getElementById('band-held'); if (h) h.innerHTML = ' <span class="held-mk" title="Portfolio の保有銘柄">保有</span>';
       }
       const bc = m.buy_checklist, el = document.getElementById('band-market');
       if (el && bc) {
@@ -1880,7 +1880,7 @@ function render(d) {
           <div class="calc-step-body">
             <div class="formula-box">
               <code>優先順位: segment_xbrl &gt; segment_weighted &gt; fcf_cagr &gt; default(25%)</code>
-              <p class="formula-desc">segment_xbrl（[[SEGMENT-KPI-NARRATIVE-EXTRACTION-FUTURE-IDEA-1]]案①）はXBRLセグメント別売上の直近最大4四半期平均の実績YoYを構成比で加重平均し、fcf_cagrと同じ15〜50%でクリップした決定論的な値（対応7銘柄のみ、AI不使用）。<br>未対応銘柄はセグメント別売上構成比×手動設定成長率で加重平均（segment_weighted）。未定義銘柄はFCF CAGR（15〜50%クリップ）。<br>セグメント未設定銘柄は推奨成長率（rev CAGR / 業界ベンチマーク / g_fundamentalの中央値 × HypeCoreフェーズ補正の平均）をDCFに自動適用。</p>
+              <p class="formula-desc">segment_xbrl（[[SEGMENT-KPI-NARRATIVE-EXTRACTION-FUTURE-IDEA-1]]案①）はXBRLセグメント別売上の直近最大4四半期平均の実績YoYを構成比で加重平均し、fcf_cagrと同じ15〜50%でクリップした決定論的な値（対応7銘柄のみ、AI不使用）。<br>未対応銘柄はセグメント別売上構成比×手動設定成長率で加重平均（segment_weighted）。未定義銘柄はFCF CAGR（15〜50%クリップ）。<br>セグメント未設定銘柄は推奨成長率（rev CAGR / 業界ベンチマーク / g_fundamentalの中央値 × HYPE Coreフェーズ補正の平均）をDCFに自動適用。</p>
               <div class="inputs-grid" style="margin-top:8px">
                 <div class="input-item"><span class="input-label">FCF CAGR 下限</span><span class="input-value">${fmtPct(d.components?.fcf_growth_floor || 0.15)}</span></div>
                 <div class="input-item"><span class="input-label">FCF CAGR 上限</span><span class="input-value">${fmtPct(d.components?.fcf_growth_cap || 0.50)}</span></div>

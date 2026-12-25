@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>STONKS SILO | On a Journey</title>
+  <title>STONKS Silo | On a Journey</title>
   <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="icon" href="/On-a-journey/favicon.ico">
   <style>
@@ -405,8 +405,8 @@
     <dl>
       <dt>問い</dt><dd>この赤字は将来の成長への投資か、ただの損失か。黒字になる前に資金が尽きないか。「次のPLTR $7を見つけ、次のSRGAを避ける」。</dd>
       <dt>考え方</dt><dd>3本柱の加重平均で0〜100点。①赤字の質（粗利率・研究開発費の比率・売上成長）②生存期間（現金÷毎月の資金流出）③黒字化への道（営業CFマージンの推移から黒字化の年を推定）。点数で4段階（急成長候補／バランス有望／条件付き観察／基準未達）に分ける。</dd>
-      <dt>読み方</dt><dd>段階と点数で候補を拾い、生存期間が12ヶ月未満（赤）と営業CFの悪化中を避ける。買い／回避シグナルの条件は「使い方」にあり、当てはまる銘柄の数は頭の帯に出る。銘柄名の横の小さな札は TANUKI SCORE の判定で、押すと VALUATION の個別ページへ。色は全画面共通で、緑＝前向き・黄＝中立／様子見・赤＝慎重・灰＝判定しない（同じ色の中では塗り＝強い・枠線＝弱い）。</dd>
-      <dt>この画面では分からないこと</dt><dd>黒字化の年は過去の傾きを伸ばした推定で、外れることがある。決算データの更新は週1回（株価は毎日）。割安かどうか（TANUKI VALUATION）と、最終的に買ってよいか（TANUKI SCORE）。</dd>
+      <dt>読み方</dt><dd>段階と点数で候補を拾い、生存期間が12ヶ月未満（赤）と営業CFの悪化中を避ける。買い／回避シグナルの条件は「使い方」にあり、当てはまる銘柄の数は頭の帯に出る。銘柄名の横の小さな札は TANUKI Score の判定で、押すと VALUATION の個別ページへ。色は全画面共通で、緑＝前向き・黄＝中立／様子見・赤＝慎重・灰＝判定しない（同じ色の中では塗り＝強い・枠線＝弱い）。</dd>
+      <dt>この画面では分からないこと</dt><dd>黒字化の年は過去の傾きを伸ばした推定で、外れることがある。決算データの更新は週1回（株価は毎日）。割安かどうか（TANUKI Valuation）と、最終的に買ってよいか（TANUKI Score）。</dd>
       <dt>用語: 生存期間の「CF黒字」</dt><dd>営業CFから設備投資を引いてもプラスで、現金が減っていない銘柄。資金が減らないので月数は出さない。</dd>
     </dl>
   </details>
@@ -502,7 +502,7 @@ async function renderSummary() {
   const lst = a => a.length ? `（${a.join('・')}）` : '';
   el.innerHTML = `<div class="sum-band">
     <div class="sb-title">今日の結論</div>
-    <div class="sb-row"><span class="sb-k"><a href="../../market-monitor/market-pulse/#buy">市場の買いの判断（MARKET PULSE）</a></span><span class="sb-v ${bv.cls}">${bv.text}</span></div>
+    <div class="sb-row"><span class="sb-k"><a href="../../market-monitor/market-pulse/#buy">市場の買いの判断（MARKET Pulse）</a></span><span class="sb-v ${bv.cls}">${bv.text}</span></div>
     <div class="sb-row"><span class="sb-k">段階ごとの件数</span><span class="sb-v">${V.map(([k, c, l]) => `<span class="badge ${c}" style="font-size:9px">${l}</span> <b>${ents.filter(([, d]) => d.overall_verdict === k).length}</b>`).join('　')}</span></div>
     <div class="sb-row"><span class="sb-k">シグナル（条件は「使い方」）</span><span class="sb-v"><span style="color:var(--grn)">▲ 買いシグナル</span> <b>${buy.length}</b>${lst(buy)}　<span style="color:var(--red)">▼ 回避シグナル</span> <b>${avoid.length}</b>${lst(avoid)}</span></div>
   </div>`;
@@ -526,7 +526,7 @@ async function loadTanukiBadges(tickers) {
       // TANUKI SCORE の判定（SCORE 画面と同じ言葉・色。TRIM＝赤枠線など）
       const und = score === 'UNDETERMINED';
       const cls = SCORE_COLOR[score] ? `sc-${score}` : 'sc-PASS';
-      el.innerHTML = `<span class="sc-chip ${cls}"${und ? ' style="border-style:dashed"' : ''} title="TANUKI SCORE の判定"><span class="sc-k">SCORE</span>${und ? '判定不能' : score}</span>`;
+      el.innerHTML = `<span class="sc-chip ${cls}"${und ? ' style="border-style:dashed"' : ''} title="TANUKI Score の判定"><span class="sc-k">SCORE</span>${und ? '判定不能' : score}</span>`;
     } catch(_) {}
   }));
 }

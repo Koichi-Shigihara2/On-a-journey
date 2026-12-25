@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="/On-a-journey/favicon.ico">
 <link rel="stylesheet" href="/On-a-journey/common/site-theme.css">
-<title>HypeCore — 銘柄一覧</title>
+<title>HYPE Core — 銘柄一覧</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Noto+Sans+JP:wght@400;500;700&display=swap');
 :root{
@@ -137,9 +137,9 @@ tbody td{padding:5px 10px;vertical-align:middle}
           <th data-col="lc" data-priority="low">ライフサイクル</th>
           <th data-col="stage" data-info="hype_stage_color" title="市場の期待が今どの段階にあるか（月に1回判定）。S0 失望/蓄積期 → S1 期待覚醒期 → S2 期待拡大期 → S3 陶酔期 → S4 期待剥落期">期待の段階</th>
           <th data-col="phase" title="同じ段階の中で、入口・中盤・出口のどこにいるか">段階の中の位置</th>
-          <th data-col="rec" title="期待の段階とその変わり目から出す売買の目安。割安・割高（理論株価）は見ていないので、TANUKI SCORE の判定と食い違うことがある">推奨</th>
+          <th data-col="rec" title="期待の段階とその変わり目から出す売買の目安。割安・割高（理論株価）は見ていないので、TANUKI Score の判定と食い違うことがある">推奨</th>
           <th data-col="price">株価</th>
-          <th data-col="piv" title="株価を理論株価（IV、TANUKI VALUATION）で割った倍率。1.0x で理論株価と同じ。各セルにポインタを合わせると VALUATION の乖離率（理論株価が株価より何%上か＝1÷倍率−1）が出る">株価÷IV</th>
+          <th data-col="piv" title="株価を理論株価（IV、TANUKI Valuation）で割った倍率。1.0x で理論株価と同じ。各セルにポインタを合わせると TANUKI Valuation の乖離率（理論株価が株価より何%上か＝1÷倍率−1）が出る">株価÷IV</th>
           <th data-col="revyoy">売上YoY</th>
           <th data-col="rule40" data-priority="low">Rule of 40</th>
           <th data-col="ma200">MA200乖離</th>
@@ -155,9 +155,9 @@ tbody td{padding:5px 10px;vertical-align:middle}
     <summary>この画面について（何を、どう読むか）</summary>
     <dl>
       <dt>問い</dt><dd>その銘柄に対する市場の期待は、いま盛り上がりの途中か、過熱か、しぼみ始めか。期待と実体（売上・利益）の関係性からハイプサイクル上の現在位置を判定する。</dd>
-      <dt>考え方（4つの軸）</dt><dd><b>ライフサイクル</b>: 売上の伸び率で、黎明期（0%以下）・成熟期（0〜15%）・拡大期（15〜40%）・成長期（40%超）に分ける。<br><b>期待の段階</b>: 株価の位置と勢い（200日線からの乖離・高値からの下落・3か月の値動き・RSI）を中心に、決算への反応・アナリストの評価・予想PERなども加えて、S0 失望/蓄積期 → S1 期待覚醒期 → S2 期待拡大期 → S3 陶酔期 → S4 期待剥落期 のどこかを月に1回判定する。<br><b>段階の中の位置</b>: 同じ段階の中で、入口・中盤・出口のどこにいるか。<br><b>推奨</b>: 期待の段階と、前の月からの変わり目で決める売買の目安。理論株価（割安・割高）は見ていない。そのため TANUKI SCORE の判定（理論株価を含めて決める）と食い違うことがある。</dd>
-      <dt>読み方</dt><dd>推奨の色は全画面共通で、緑＝前向き・黄＝中立／様子見・赤＝慎重。同じ色の中では、塗り＝強い、枠線＝弱い。「売り継続・底は近い」は、保有中なら「売りの流れが続く・底は近い」、未保有なら「まだ買わない・底は近い」と出す。「保有」の印は PORTFOLIO の保有銘柄。行を押すと個別の画面（段階の推移と月ごとの記録）に移る。</dd>
-      <dt>この画面では分からないこと</dt><dd>割安か割高か（TANUKI VALUATION）、最終的に買ってよいか（TANUKI SCORE）。段階の判定が当たったかの答え合わせはまだ無い（作業手順29、2027年11月ごろの予定）。</dd>
+      <dt>考え方（4つの軸）</dt><dd><b>ライフサイクル</b>: 売上の伸び率で、黎明期（0%以下）・成熟期（0〜15%）・拡大期（15〜40%）・成長期（40%超）に分ける。<br><b>期待の段階</b>: 株価の位置と勢い（200日線からの乖離・高値からの下落・3か月の値動き・RSI）を中心に、決算への反応・アナリストの評価・予想PERなども加えて、S0 失望/蓄積期 → S1 期待覚醒期 → S2 期待拡大期 → S3 陶酔期 → S4 期待剥落期 のどこかを月に1回判定する。<br><b>段階の中の位置</b>: 同じ段階の中で、入口・中盤・出口のどこにいるか。<br><b>推奨</b>: 期待の段階と、前の月からの変わり目で決める売買の目安。理論株価（割安・割高）は見ていない。そのため TANUKI Score の判定（理論株価を含めて決める）と食い違うことがある。</dd>
+      <dt>読み方</dt><dd>推奨の色は全画面共通で、緑＝前向き・黄＝中立／様子見・赤＝慎重。同じ色の中では、塗り＝強い、枠線＝弱い。「売り継続・底は近い」は、保有中なら「売りの流れが続く・底は近い」、未保有なら「まだ買わない・底は近い」と出す。「保有」の印は Portfolio の保有銘柄。行を押すと個別の画面（段階の推移と月ごとの記録）に移る。</dd>
+      <dt>この画面では分からないこと</dt><dd>割安か割高か（TANUKI Valuation）、最終的に買ってよいか（TANUKI Score）。段階の判定が当たったかの答え合わせはまだ無い（作業手順29、2027年11月ごろの予定）。</dd>
     </dl>
   </details>
 </div>
@@ -202,7 +202,7 @@ function recText(key,ticker){
   if(m.held) return _held.has(ticker)?m.held:m.notHeld;
   return m.t;
 }
-function heldMark(t){return _held.has(t)?'<span class="held-mk" title="PORTFOLIO の保有銘柄">保有</span>':'';}
+function heldMark(t){return _held.has(t)?'<span class="held-mk" title="Portfolio の保有銘柄">保有</span>':'';}
 
 function getRec(d,prev){
   const ma=d.ma200_dev_local??0,fp=d.from_peak??0,s=d.stage,ps=prev?.stage??s;
@@ -350,7 +350,7 @@ function renderTable(){
       <td><span class="phase-tag" title="${r.phase}${r.phaseLabel?' · '+r.phaseLabel:''}">${r.phase}${r.phaseLabel?' · '+r.phaseLabel:''}</span></td>
       <td class="rec-cell"><span class="rb ${REC_META[r.rec.key].rb}">${r.rec.text}</span></td>
       <td class="num-neu" style="font-family:var(--mono)">${r.price!=null?'$'+r.price.toFixed(2):'—'}</td>
-      <td class="num-neu ${pivColor}" style="font-family:var(--mono)"${r.piv!=null&&r.piv>0?` title="VALUATION の乖離率に直すと ${((1/r.piv-1)*100>=0?'+':'')+((1/r.piv-1)*100).toFixed(1)}%"`:''}>${r.piv!=null?r.piv.toFixed(2)+'x':'—'}</td>
+      <td class="num-neu ${pivColor}" style="font-family:var(--mono)"${r.piv!=null&&r.piv>0?` title="TANUKI Valuation の乖離率に直すと ${((1/r.piv-1)*100>=0?'+':'')+((1/r.piv-1)*100).toFixed(1)}%"`:''}>${r.piv!=null?r.piv.toFixed(2)+'x':'—'}</td>
       <td class="${numColor(r.revyoy)}" style="font-family:var(--mono)">${fmt(r.revyoy,1,true,'%')}</td>
       <td class="${numColor(r.rule40)}" data-priority="low" style="font-family:var(--mono)">${fmt(r.rule40,0,true,'%')}</td>
       <td class="${numColor(r.ma200)}" style="font-family:var(--mono)">${fmt(r.ma200,1,true,'%')}</td>

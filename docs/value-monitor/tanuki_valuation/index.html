@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <title>TANUKI VALUATION | Koichi式 v8.0</title>
+  <title>TANUKI Valuation | Koichi式 v8.0</title>
   <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="icon" href="/On-a-journey/favicon.ico">
   <style>
@@ -181,7 +181,7 @@
       <thead>
         <tr>
           <th data-col="ticker"  data-type="str"  style="text-align:left">TICKER</th>
-          <th data-col="score"   data-type="str"  style="text-align:left" title="TANUKI SCORE の判定（理論株価との差に、事業の質・買う時期のよさ・期待の段階を合わせたもの）">判定<br><span style="font-weight:400;opacity:.6">SCORE</span></th>
+          <th data-col="score"   data-type="str"  style="text-align:left" title="TANUKI Score の判定（理論株価との差に、事業の質・買う時期のよさ・期待の段階を合わせたもの）">判定<br><span style="font-weight:400;opacity:.6">SCORE</span></th>
           <th data-col="price"   data-type="num">現在株価</th>
           <th data-col="ivps"    data-type="num">理論株価<br><span style="font-weight:400;opacity:.6">BASE</span><span data-info="tvidx_ivps_base"></span></th>
           <th data-col="ivps_beta" data-type="num">理論株価<br><span style="font-weight:400;opacity:.6">β込み</span><span data-info="tvidx_ivps_beta"></span></th>
@@ -203,7 +203,7 @@
     </table>
   </div>
 
-  <p class="page-note">行を押すと個別ページへ。この画面は理論株価と割安・割高を見るところで、買う・売るの判定は <a href="../tanuki_score/">TANUKI SCORE</a>、市場の地合いは <a href="../../market-monitor/market-pulse/#buy">MARKET PULSE の買いの判断</a> を読みます。</p>
+  <p class="page-note">行を押すと個別ページへ。この画面は理論株価と割安・割高を見るところで、買う・売るの判定は <a href="../tanuki_score/">TANUKI Score</a>、市場の地合いは <a href="../../market-monitor/market-pulse/#buy">MARKET Pulse の買いの判断</a> を読みます。</p>
 
   <details class="terms about">
     <summary>この画面について（何を、どう読むか）</summary>
@@ -211,7 +211,7 @@
       <dt>問い</dt><dd>この銘柄の理論株価はいくらで、今の株価と比べて割安か割高か。その理論株価はどう組み立てたか。</dd>
       <dt>考え方</dt><dd>会社が将来生み出すお金（フリーキャッシュフロー）を SEC の実績から見積もり、今の価値に割り戻す（3段階 DCF）。割引率は10%に固定し、市場の気分（β）を入れない値をメインにする。そこに成長の見込み・未実現の事業（成長オプション）・手元の現金などを足す。</dd>
       <dt>読み方</dt><dd>乖離率がプラスなら割安、マイナスなら割高。β込みは参考値。RICE は、投資がどれだけ効率よく成長に変わっているかを銘柄どうしで比べる値。判定の色は全画面共通（緑＝前向き・黄＝中立／様子見・赤＝慎重・灰＝判定しない。同じ色の中は塗り＝強い、枠線＝弱い）。</dd>
-      <dt>この画面では分からないこと</dt><dd>今買うべきかの判定の理由（TANUKI SCORE）、市場の期待の段階（HYPE CORE）、調整後 EPS の質（EPS ANALYZER）。</dd>
+      <dt>この画面では分からないこと</dt><dd>今買うべきかの判定の理由（TANUKI Score）、市場の期待の段階（HYPE Core）、調整後 EPS の質（EPS Analyzer）。</dd>
     </dl></div>
   </details>
 
@@ -235,7 +235,7 @@
       </div>
       <div class="method-card">
         <h3>セグメント加重成長率 / 推奨成長率</h3>
-        <p>10-K開示のセグメント別売上構成比×成長率で企業固有のCAGRを算出。FCF CAGRより優先される。セグメント未設定銘柄は<strong>推奨成長率</strong>（rev CAGR / 業界ベンチマーク / g_fundamentalの中央値 × HypeCoreフェーズ重み付き平均の平均値）をDCFに自動適用。</p>
+        <p>10-K開示のセグメント別売上構成比×成長率で企業固有のCAGRを算出。FCF CAGRより優先される。セグメント未設定銘柄は<strong>推奨成長率</strong>（rev CAGR / 業界ベンチマーク / g_fundamentalの中央値 × HYPE Coreフェーズ重み付き平均の平均値）をDCFに自動適用。</p>
       </div>
       <div class="method-card">
         <h3>成長オプション（仮説セグメント）</h3>
@@ -278,7 +278,7 @@
 
         <div class="legend-item">
           <div class="legend-term">乖離率</div>
-          <div class="legend-desc">（理論株価BASE − 現在株価）÷ 現在株価。プラスなら割安、マイナスなら割高を示す。買う時期の判断はこの列だけでは決めない（銘柄は TANUKI SCORE の判定、市場の地合いは MARKET PULSE の買いの判断を見る）。</div>
+          <div class="legend-desc">（理論株価BASE − 現在株価）÷ 現在株価。プラスなら割安、マイナスなら割高を示す。買う時期の判断はこの列だけでは決めない（銘柄は TANUKI Score の判定、市場の地合いは MARKET Pulse の買いの判断を見る）。</div>
           <div class="legend-formula">乖離率 = (理論株価 − 現在株価) / 現在株価</div>
         </div>
 
@@ -291,7 +291,7 @@
 
         <div class="legend-item">
           <div class="legend-term">成長率 BASE <span class="tag tag-mut">G</span></div>
-          <div class="legend-desc">TANUKIが使用するBASEシナリオの高成長期成長率。セグメント加重成長率（segment_config.py設定値）が優先される。セグメント未設定銘柄は推奨成長率（中央値ベース × HypeCoreフェーズ補正の平均）を自動適用（列末尾に「推奨値・中央値を自動適用」と表示）。RICEのGとして使用される。</div>
+          <div class="legend-desc">TANUKIが使用するBASEシナリオの高成長期成長率。セグメント加重成長率（segment_config.py設定値）が優先される。セグメント未設定銘柄は推奨成長率（中央値ベース × HYPE Coreフェーズ補正の平均）を自動適用（列末尾に「推奨値・中央値を自動適用」と表示）。RICEのGとして使用される。</div>
           <div class="legend-note">Bull = BASE × 1.2 / Bear = BASE × 0.7</div>
         </div>
 
@@ -307,8 +307,8 @@
         </div>
 
         <div class="legend-item">
-          <div class="legend-term">判定（TANUKI SCORE）</div>
-          <div class="legend-desc">TANUKI SCORE の判定をそのまま出す（この画面では計算しない）。横の言葉は、未保有と保有中（PORTFOLIO の保有銘柄に「保有」の印）で出し分ける。区分の規則は TANUKI SCORE の「区分ごとの銘柄」に書いてある。</div>
+          <div class="legend-term">判定（TANUKI Score）</div>
+          <div class="legend-desc">TANUKI Score の判定をそのまま出す（この画面では計算しない）。横の言葉は、未保有と保有中（Portfolio の保有銘柄に「保有」の印）で出し分ける。区分の規則は TANUKI Score の「区分ごとの銘柄」に書いてある。</div>
         </div>
       </div>
 
@@ -364,7 +364,7 @@
 
         <div class="legend-item">
           <div class="legend-term"><span class="badge seg" style="font-size:11px;padding:2px 8px">SEG</span></div>
-          <div class="legend-desc">成長率にセグメント加重成長率を採用。10-K開示のセグメント別売上 × Koichi設定成長率の加重平均。FCF CAGRより企業の実態を反映するため最優先される。SEGバッジがない銘柄でも、推奨成長率（rev CAGR・業界ベンチマーク・g_fundamentalの中央値 × HypeCoreフェーズ補正）がDCFに自動適用される場合は「推奨値・中央値を自動適用」と表示される。</div>
+          <div class="legend-desc">成長率にセグメント加重成長率を採用。10-K開示のセグメント別売上 × Koichi設定成長率の加重平均。FCF CAGRより企業の実態を反映するため最優先される。SEGバッジがない銘柄でも、推奨成長率（rev CAGR・業界ベンチマーク・g_fundamentalの中央値 × HYPE Coreフェーズ補正）がDCFに自動適用される場合は「推奨値・中央値を自動適用」と表示される。</div>
           <div class="legend-note">segment_config.pyで銘柄ごとに設定。</div>
         </div>
 
@@ -387,7 +387,7 @@
         <div class="legend-item">
           <div class="legend-term">RICEは絶対値ではなく相対比較で使う</div>
           <div class="legend-desc">RICEは「投資効率の純粋な測定指標」として設計されている。単独では割高・割安を判定できず、銘柄間の相対比較（どの銘柄が効率よく成長を再生産しているか）に使用する。</div>
-          <div class="legend-note">割高・割安と事業の質を合わせた判定は <a href="../tanuki_score/" style="color:var(--acc)">TANUKI SCORE</a> で行う。</div>
+          <div class="legend-note">割高・割安と事業の質を合わせた判定は <a href="../tanuki_score/" style="color:var(--acc)">TANUKI Score</a> で行う。</div>
         </div>
 
         <div class="legend-item">
@@ -412,7 +412,7 @@
   </details>
 
   <footer>
-    <p>TANUKI VALUATION | Part of <a href="/On-a-journey/">ON A JOURNEY</a> Investment Suite</p>
+    <p>TANUKI Valuation | Part of <a href="/On-a-journey/">ON A JOURNEY</a> Investment Suite</p>
     <p style="margin-top:8px">データソース: SEC EDGAR + yfinance</p>
   </footer>
 </div>
@@ -432,11 +432,11 @@ const SCORE_META = {
   UNDETERMINED: ['判定不能', '判定できない', '判定できない'],
 };
 const SCORE_ORDER = { BUY: 'a', WATCH: 'b', HOLD: 'c', TRIM: 'd', SELL: 'e', PASS: 'f', UNDETERMINED: 'g' };
-let HELD = new Set();   // PORTFOLIO の保有銘柄（MARKET PULSE の latest.json の watch_list.rows[].held）
+let HELD = new Set();   // Portfolio の保有銘柄（MARKET Pulse の latest.json の watch_list.rows[].held）
 function scoreCell(r) {
   const m = SCORE_META[r.score];
   const held = HELD.has(r.ticker);
-  const mk = held ? '<span class="held-mk" title="PORTFOLIO の保有銘柄">保有</span>' : '';
+  const mk = held ? '<span class="held-mk" title="Portfolio の保有銘柄">保有</span>' : '';
   if (!m) return '<span class="muted">—</span>' + mk;
   return `<span class="cat-badge badge-${r.score}">${m[0]}</span>${mk}<span class="cat-act">${held ? m[2] : m[1]}</span>`;
 }

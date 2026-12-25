@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>浅い段のスクリーン — On a Journey</title>
+  <title>WIDE Scan — 浅い段のスクリーン</title>
   <style>
     :root{--bg:#0a0d14;--sur:#111520;--bdr:#1e2840;--txt:#e2e8f0;--mut:#64748b;--acc:#3b82f6;--mono:'Space Mono',monospace}
     *{box-sizing:border-box;margin:0;padding:0}
@@ -244,7 +244,7 @@ function drawSummary() {
   }
   el.innerHTML = `<div class="sum-band">
     <div class="sb-title">今日の結論</div>
-    <div class="sb-row"><span class="sb-k"><a href="../../market-monitor/market-pulse/#buy">市場の買いの判断（MARKET PULSE）</a></span><span class="sb-v ${bv.cls}">${bv.text}</span></div>
+    <div class="sb-row"><span class="sb-k"><a href="../../market-monitor/market-pulse/#buy">市場の買いの判断（MARKET Pulse）</a></span><span class="sb-v ${bv.cls}">${bv.text}</span></div>
     <div class="sb-row"><span class="sb-k"><a href="#fear">恐怖の局面</a></span><span class="sb-v">${fearTxt}</span></div>
     <div class="sb-row"><span class="sb-k">一覧</span><span class="sb-v">全 <b>${rows.length}</b> 銘柄（深い段に登録済みの ${DEEP.size || '—'} 銘柄は入らない）</span></div>
   </div>`;
