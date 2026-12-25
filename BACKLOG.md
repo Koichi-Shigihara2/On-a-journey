@@ -1,5 +1,7 @@
 # On-a-journey — 改善バックログ（全システム）
 
+最終更新: 2026-12-26（質の高い成長株の3回目〔UBER・DUOL・VEEV・PATH・GE〕を登録した記録。GE の基準の混在〔分社前後〕を新規登録: [[ANNUAL-BASIS-GENERATION-1]]〈高、MELI・FIG の登録より先〉・[[CHECK-41-YFINANCE-REVENUE-ROW-1]]。コード変更なし）
+
 最終更新: 2026-11-22（極端な相場で見つかった問題を登録: [[PORTFOLIO-PRICE-WEEKLY-STALE-1]]〈高〉・[[HYPECORE-MARKET-WIDE-DRAWDOWN-1]]・[[MACROPULSE-DATA-LAG-AND-REGIME-DRIFT-1]]。[[MARKETPULSE-REVIEW-EPIC-1]]の3-aに影響範囲を追記。コード変更なし）
 
 最終更新: 2026-11-22（[[MARKETPULSE-REVIEW-EPIC-1]]を新規登録〈MARKET PULSEの点検結果、優先度1〜3の子項目〉。コード変更なし）
@@ -1955,7 +1957,52 @@ Phase 2の説明も「取得時検証6項目の実装」から「複数ソース
 
 ---
 
+### [ANNUAL-BASIS-GENERATION-1] 年次の売上 CAGR と FCF の5点平均が、分社の前後の基準で混ざる（GE の理論株価 103.73 は低めに出る既知の問題）
+**型・処置:** 修正（method_change が要る）
+**優先度:** 高
+**分類:** TANUKI VALUATION（成長率・FCF の基準）。[[BASIS-GENERATION-TTM-1]] の考え方を年次の系列へ広げる
+**登録日:** 2026-12-26
+**着手条件:** **次の作業。[[UNIVERSE-REBALANCE-2026Q4-1]] の MELI・FIG の登録より先に行う**（Koichi 決定 2026-12-26）。STEP 0〔調査だけ〕は 2026-12-26 に始めた
+
+#### 内容
+- GE の理論株価 103.73 は、分社前の基準の年が成長率と FCF に混ざるため**低めに出ている。既知の問題として、直すまで残す**。判定〔HOLD〕と帯〔割高〕は、直した場合でも変わらない見込み〔2026-12-26 の GE の latest.json で確認〕。
+- **a. 分社前の基準の混在〔影響あり〕**: ①売上の年次の並び〔十億ドル〕2020 79.6・2021 74.2・2022 76.6〔分社前に提出〕・2023 35.3・2024 38.7・2025 45.9〔分社後〕。3年 CAGR −15.7%・5年 CAGR −10.4%。負は 0 に切り上げて平均に入り、TTM の伸び〔+19.6%〕の上限も 10% に下げる。推奨成長率 `recommended_g`〔逓減の終点〕は 5.2%。2022 年を組み替え後〔29,139M〕に置くと 3年 CAGR +16.3%・`recommended_g` 11.7%。②FCF の5点平均〔TTM の9月末〕は 7,992／6,656／6,700／6,864／**1,371**百万ドルで、最古の 1,371 は 2022-09-30 の TTM〔売上 61.6B、分社前の基準〕。外した4点の平均 7,053 は 5点平均 5,917 より 19% 高い。同じ5点でも `profitability.json` の FCF の点〔6,420／5,411／2,285 など〕と値が違う〔層によって基準の世代が違う〕。
+- **b. FY2025 の営業利益が取れない〔影響あり、値は推定〕**: GE は営業利益の XBRL タグが無く、再構成も妥当性ガードで不採用〔WARN-35〕。Moat Score から ROIC が除かれ〔n_present 2〕、粗利率と FCF マージンだけで 0.349、成長期間は 5年。ROIC が入ると 6〜7年になりうる〔ROIC 約25%で6年、約40%で7年。GE の実際の ROIC は営業利益が無く不明。25% は概算〕。`profitability.json` も TTM 営業利益 null・収益の段階「区分なし」。
+- **理論株価への影響の大きさ**〔DCF を再現して計算。現状の 103.73 は完全に再現〕: 現状 103.73／成長率だけそろえる〔終点 11.7%〕118.89〔+14.6%〕／FCF だけ 2022 の点を外す 125.60〔+21.1%〕／両方 143.68〔+38.5%〕。b は成長期間 6年で 109.57〔+5.6%〕・7年で 115.47〔+11.3%〕、a と合わせて 128.32〜138.02。現在株価 360.12 に対し最大でも upside 約 −60%で、帯は「割高」のまま。funda_score〔今 25〕は再計算しないと分からない。
+- **案1〔次の作業〕**: 年次の売上 CAGR と FCF の5点平均の基準をそろえる。各年を「最新の提出の値」で作る〔WARN-64 の「今」の値〕か、分社の前後を世代で分ける〔[[BASIS-GENERATION-TTM-1]] と同じ考え方〕。HON の分社後の基準の混在〔案A、12-25〕と同じ型。**同じずれのある銘柄の一覧と、直した場合の理論株価・判定の変化〔全銘柄の前後比較〕を先に出す**〔STEP 0。実装はその報告の後〕。method_change が要る〔ID は実装のときに足す〕。
+- **案3〔案1の後に検討〕**: 営業利益の代替〔税引前利益と支払利息から作る、または ROIC を別の指標で補う〕。b の影響を直す。案1の前後比較の結果を見てから決める。
+
+#### 投資判断への影響
+あり（GE の理論株価が低め。分社のある銘柄に同じずれがある可能性）
+
+#### 規模の見込み
+中
+
+---
+
+
 ## 優先度：中（こなれてきたら対応）
+
+### [CHECK-41-YFINANCE-REVENUE-ROW-1] CHECK-41（revenue の yfinance 突合）が全銘柄で実行されていない可能性（Yahoo の応答に `Total Revenue` の行が無い）
+**型・処置:** 調査・修正
+**優先度:** 中
+**分類:** 整合性チェック（common/sec_data/report_consistency_check.py の CHECK-41、登録の Step 7.5）
+**登録日:** 2026-12-26
+**着手条件:** [[ANNUAL-BASIS-GENERATION-1]] の後
+
+#### 内容
+- 2026-12-26 の登録の Step 7.5 で DUOL・PATH の「CHECK-41 の revenue 突合が実行されませんでした」が出た。再実行しても同じ。yfinance の `Ticker.income_stmt` の行に `Total Revenue` が無く〔`Operating Revenue`・`Cost Of Revenue` はある〕、HUBS でも同じ＝**取得元の項目名が変わった**とみられ、**全銘柄で CHECK-41 の revenue 突合が実行されていない可能性**がある〔日次・週次の CI でも〕。
+- 取得元の項目の見直しが要る〔`_get_yf_financial_value()` の `yf_row_label`、revenue→`"Total Revenue"`。`Operating Revenue` への切り替え、または両方を試す〕。見直す前に、`Operating Revenue` が SEC の年次の売上と同じ定義か〔DUOL +0.19%・+0.17%、PATH 0.00%〕を全銘柄で確かめる。
+- 実行されなかったときに、登録の昇格を止めない現在の設計〔⚠️の表示だけ〕のままでよいかも、あわせて決める。
+
+#### 投資判断への影響
+なし（検査の抜け）
+
+#### 規模の見込み
+小
+
+---
+
 
 ### [STONKS-DEFICIT-REALITY-EPIC-1] STONKS SILOの判定が赤字企業の実態とずれる（資金の持ちの流出が年次・黒字化の予測に現金を伴わない評価損益・開示本文を見ていない）。保有のSOUNで確認
 **①公開済み（2026-11-26、ID `STONKS-DEFICIT-REALITY-EPIC-1-1`、scope 17銘柄、`f7b9d04284`）:** 資金の持ちの流出を直近4四半期（TTM）に。理論株価・判定・funda・stageの変化0。SOUN 24.2→19.3か月・IONQ SAFE→WATCH（総合 PROMISING 70.7）・SOFIは対象外（金融）。①の確認は2026-11-28に合格（手順47、記録は`CLAUDE_CODE_START_HISTORY.md`）。**②公開済み（2026-11-28、ID `STONKS-DEFICIT-REALITY-EPIC-1-2`、scope 1銘柄〔SOUN〕、`3bc782822d`）:** 黒字化の予測から現金を伴わない評価損益・減損を除く。SOUN PREDICTED 2026→TOO_FAR 2030（総合 10x_CANDIDATE 78.2のまま）、理論株価・判定・funda・stageの変化0。確認は手順55（11-30朝）。③④は残す
@@ -2513,7 +2560,8 @@ Layer3の保持期間（[[LAYER3-RETENTION-PERIOD-1]]）・日足の履歴（[[M
 - BE が STONKS SILO の対象に入らない理由（2026-12-12 確認）: 対象は common/stonks_target.py の規則（TTM営業利益の符号を持続の条件に通した最後の状態が赤字、金融業種は除く）だけで決まる。BE は profitability.json の4か月末（2026-08〜11）がすべて黒字（TTM営業利益 +567百万ドル・率14.8%、ttm_end 2026-09-30）、業種は Industrials で金融ではない→規則どおり対象外。APLD・ONDS は4か月末とも赤字で対象。規則を変える話ではない
 - 2026-12-24 に登録した（景気指標を兼ねる）: ADP・LOW・WYNN（Step 8.5 の手順。20-F でなく10-K・米国。SIC は 7374・5211・7011）。ADP は報告セグメント2つ〈Employer Services 14,831.4／PEO Services 7,128.1百万ドル、FY2026〉・WYNN は4つ〈Wynn Palace・Wynn Macau・Las Vegas Operations・Encore Boston Harbor、FY2025〉を `segment_config.json` に暫定の成長率（直近の通期の実績の伸び。ADP 0.07／0.07、WYNN 0.04／−0.04／0.00／−0.01）で設定、LOW は1つ（Other の FBM・ADG は報告セグメントでない）で設定なし。3銘柄とも TTM 営業利益が黒字（4か月末すべて）なので、`common/stonks_target.py` の規則で STONKS の対象外。TAIL は保有でないので登録しない。理論株価は ADP 205.59・LOW 128.81・WYNN −7.82。既存101銘柄の理論株価・判定の変化0（前後の連鎖 TANUKI→HypeCore→TANUKI。保有11銘柄も0）。rcc は NG 0・WARN 207→210: 新しい銘柄の分は WYNN の WARN-40〔理論株価が負。純債務 9.2B が事業価値 約 82/株を上回る。台帳に登録〕1件、残り2件は登録の1銘柄の実行の印〔WARN-INV-6 の `last_partial_run_at`〈_freshness.json〉・`method_change_prev_missing`〈HypeCore の出力〉。次の定時の SEC Data Update・HypeCore で消える〕。セグメントの成長率は Koichi の見直し待ち
 - 2026-12-25 に登録した（質の高い成長株、1回目〔6銘柄〕）: CRWD・PANW・SNOW・MDB・WDAY・TEAM（Step 8.5 の手順。6銘柄とも10-K・米国〈TEAM は yfinance の country が Australia だが10-Kを提出する米国の登録会社〉。報告セグメントは6銘柄とも1つ〈10-K原文で確認、`segment_review.json` に引用〉のため `segment_config.json` の設定なし＝暫定の成長率なし・Koichi の見直し待ちに足すものなし）。種類株は12-24 の決定どおり: WDAY〈A 210M・B 47M〉・TEAM〈A 169.6M・B 94.1M〉の B 株は経済的な権利が A と同じ〈10-K: 配当・清算の権利は同一〉で、加重平均株数が両クラスを含むため追加なし〈shares_note なし〉。CRWD は B が A に自動転換済みで1クラス。既存の銘柄の理論株価・判定の変化0〈登録の前後に全銘柄をTANUKI→HypeCore→TANUKIで回して比較。104銘柄で理論株価0・判定0〉。rcc の WARN 211→221（+10、すべて新6銘柄）: WARN-51 STONKS対象 3〈CRWD・SNOW・MDB。赤字で対象、次の Stonks Silo Update で results.json に入る〉・WARN-64 年次の組み替え 5〈CRWD 4・WDAY 1。未確認〉・WARN-26 BS項目遷移 1〈CRWD short_term_investments。未確認〉・WARN-21 Revenue段差 1〈SNOW 2021→2022 592M→1,219M。未確認〉。確認済みの台帳には足していない）
-- 2026-12-25 に登録した（質の高い成長株、2回目〔5銘柄〕）: HUBS・TTD・NFLX・DASH・ABNB（Step 8.5 の手順。5銘柄とも10-K・米国・12月期。報告セグメントは5銘柄とも1つ〔10-K原文を `segment_review.json` に引用〕のため `segment_config.json` の設定なし。NFLX は10対1の分割〔8-K 2025-11-14、accn 0001065280-25-000450〕を `config/split_history.yaml` に追加〔Layer3 の四半期の EPS が2024Q1〜Q3 は分割前・2025Q1以降は分割後で混在していたため。EPS ANALYZER の四半期の株数は43.4〜44.0億株でそろった〕。既存の銘柄の理論株価・判定の変化0〔登録の前後に全110銘柄を TANUKI→HypeCore→TANUKI で回して比較。保有11銘柄も0〕。新5銘柄の理論株価・判定〔連鎖の試算〕: HUBS 793.72 BUY・TTD 50.57 HOLD・NFLX 62.07 HOLD・DASH 220.53 WATCH・ABNB 269.74 BUY。5銘柄ともセグメントは General の1つで、成長率は規則の値ではなく推奨成長率〔recommended_g〕で決まる。規則の値（参考）: HUBS 0.155〔実績 0.2012・予想 0.1087・32人〕・ABNB 0.1177〔0.111・0.1243・42人〕・TTD 0.20〔上限〕・NFLX 0.1575・DASH 0.20〔上限〕。TTD・NFLX・DASH は yfinance のアナリスト予想が取れておらず実績だけの値。rcc の WARN 220→230〔+10: 新銘柄の分 8 = HUBS WARN-64 年次の組み替え4・WARN-26 短期債務の遷移1、ABNB WARN-64 2・WARN-45 CapEx 段差1。ほか WARN-INV-6/6b の method_change_prev_missing・last_partial_run_at 2〜3件は既存の層の出力のキーで本件と無関係〕。STONKS SILO は4銘柄とも黒字のため対象外の見込み〔次の Stonks Silo Update で確認〕。MU の上書きの理由に FY2026 の10-K〔accn 0000723125-26-000023〕の原文の根拠を書いた。次の回: UBER・DUOL・VEEV・PATH と GE〔BASIS-GENERATION-TTM-1 の実装済み〕、その後に MELI・FIG）
+- 2026-12-25 に登録した（質の高い成長株、2回目〔5銘柄〕）: HUBS・TTD・NFLX・DASH・ABNB（Step 8.5 の手順。5銘柄とも10-K・米国・12月期。報告セグメントは5銘柄とも1つ〔10-K原文を `segment_review.json` に引用〕のため `segment_config.json` の設定なし。NFLX は10対1の分割〔8-K 2025-11-14、accn 0001065280-25-000450〕を `config/split_history.yaml` に追加〔Layer3 の四半期の EPS が2024Q1〜Q3 は分割前・2025Q1以降は分割後で混在していたため。EPS ANALYZER の四半期の株数は43.4〜44.0億株でそろった〕。既存の銘柄の理論株価・判定の変化0〔登録の前後に全110銘柄を TANUKI→HypeCore→TANUKI で回して比較。保有11銘柄も0〕。新5銘柄の理論株価・判定〔連鎖の試算〕: HUBS 793.72 BUY・TTD 50.57 HOLD・NFLX 62.07 HOLD・DASH 220.53 WATCH・ABNB 269.74 BUY。5銘柄ともセグメントは General の1つで、成長率は規則の値ではなく推奨成長率〔recommended_g〕で決まる。規則の値（参考）: HUBS 0.155〔実績 0.2012・予想 0.1087・32人〕・ABNB 0.1177〔0.111・0.1243・42人〕・TTD 0.20〔上限〕・NFLX 0.1575・DASH 0.20〔上限〕。TTD・NFLX・DASH は yfinance のアナリスト予想が取れておらず実績だけの値。rcc の WARN 220→230〔+10: 新銘柄の分 8 = HUBS WARN-64 年次の組み替え4・WARN-26 短期債務の遷移1、ABNB WARN-64 2・WARN-45 CapEx 段差1。ほか WARN-INV-6/6b の method_change_prev_missing・last_partial_run_at 2〜3件は既存の層の出力のキーで本件と無関係〕。STONKS SILO は4銘柄とも黒字のため対象外の見込み〔次の Stonks Silo Update で確認〕。MU の上書きの理由に FY2026 の10-K〔accn 0000723125-26-000023〕の原文の根拠を書いた。次の回は 2026-12-26 に登録済み〔下の行〕。残りは MELI・FIG だが、[[ANNUAL-BASIS-GENERATION-1]] の後）
+- 2026-12-26 に登録した（質の高い成長株と GE、3回目〔5銘柄〕）: UBER・DUOL・VEEV・PATH・GE（Step 8.5 の手順。commit 33fd7e8786、push 済み）。5銘柄とも米国〔yfinance の country〕・10-K。報告セグメント〔10-K 原文を `segment_review.json` に引用〕: DUOL・VEEV・PATH は1つで設定なし、UBER は3つ〔Mobility 29,670／Delivery 17,248／Freight 5,099百万ドル、FY2025〕、GE は2つ〔Commercial Engines & Services 33,314／Defense & Propulsion Technologies 10,554百万ドル〕を `segment_config.json` に設定〔growth は表示用で成長率は規則が決める〕。理論株価〔連鎖の試算〕: UBER 137.25・DUOL 594.73・VEEV 269.49・PATH 26.11・GE 103.73〔GE は HOLD・割高、funda 25〕。浅い段の要約から GE・UBER・VEEV を外した〔n 436→433〕。既存銘柄の出力ファイルに変更なし〔TANUKI→HypeCore→TANUKI の全銘柄の前後比較は今回は回していない。次の定時の連鎖で確認〕。ゲート: pytest 3617 通過・失敗0・skip 5、rcc NG 0・WARN 229→243、audit exit 0。**WARN の内訳〔+14、登録前の a9af95ee0e と今の同じ rcc の差、減0〕**: ①GE の WARN-64 年次の組み替え10件〔Revenue 2020〜2023・NetIncome 2021・2022・OCF 2020〜2023〕・WARN-35 営業利益取得不可〔FY2025〕・WARN-21 Revenue 段差〔2022 76,555M→2023 35,348M〕＝**分社の影響**〔2023-01 GE HealthCare・2024-04 GE Vernova。初回の提出と今の値で基準が違う〕。確かめた結果は下の [[ANNUAL-BASIS-GENERATION-1]]。②UBER の WARN-29 会計恒等式が4年度〔2019・2020・2022・2023〕で成立しない＝**原因は未確認**。③WARN-INV-6 `method_change_prev_missing`〔HypeCore〕1件＝登録の1銘柄の実行の印。この印を持つ `_poc.json` は5つで、UBER・DUOL・VEEV・PATH・GE と一致した〔前例どおり。**確認: 次の定時の HypeCore の後に、5ファイルから消えたか**〕。**CHECK-41 の revenue 突合**: 登録の Step 7.5 で DUOL・PATH は「実行されなかった」と出た。原因は取得元で、Yahoo の income_stmt に `Total Revenue` の行が無い〔`Operating Revenue` はある。HUBS でも同じ＝全銘柄で実行されていない可能性〕→ [[CHECK-41-YFINANCE-REVENUE-ROW-1]]。DUOL・PATH は 10-K の売上と手で突き合わせて一致〔DUOL 1,037,589／748,024、PATH 1,610,572／1,429,664千ドル。yfinance の Operating Revenue との差は +0.19%・+0.17%・0.00%・0.00%〕。
 - 2026-12-24 の確認〔データを直して残す2件。段7〈PARSER-LAYER3〉の後〕: **ASTS**（2026-12-24 に営業利益も株数も直した〈段7f・種類株の分母〉）: 営業利益は四半期の pretax 法（年次と同じ規則）を `layer3_builder` に足し、`docs/common/profitability.json` の TTM の期末が 2021-03-31 → 2026-09-30 になった（ASTS は申告が OperatingIncomeLoss を 2021Q1 でやめ、売上総利益の行が無い）。株数は2026-12-24に直した〈決定は TANUKI_SHARES_STEP0.md 末尾。以下は直す前の記録〉: 理論株価の分母 300.1M は Class A の加重平均だけで、表紙の合計 390.1M（A 300.7M・B 11.2M・C 78.2M）の B・C 計 89.4M（22.9%）が入らない。10-Q の純損失のうち非支配持分への按分が 39.4M/171.8M＝22.9% で B・C の割合と一致する（Up-C: B・C は同数の持分単位と対で A に交換できる）ので、会社全体の損益に対する理論株価を A だけで割ると約30%高く出る。`TANUKI_SHARES_STEP0.md` に「B・C をどう扱うかは別の判断」とあり決定が無いため直していない（決めるのは Koichi さん: B・C を分母に入れる〈全クラス〉か、A だけのまま印で出すか。入れる場合は PLTR〈A・B・F〉・SOUN〈A・B〉の扱いも同じ規則に）。**HON** は一部だけ。分割の比（2026-06-29 の 1:2、`split_price_ledger.json` は status mismatch）は台帳にある。残り: TTM の FCF が 2026-09-30 で 1,274M（前年同期 6,526M）と組み替えの前後で混在し（`basis_mixed: true`）、理論株価 25.21 の FCF の基準はこの混在した値。分社後の期間の基準の揃えは未実施
 - 登録しない: TSM・ASML・NVO・SPOT・NU・PONY・RZLV・GRRR・POET（20-F等）、EDIT（創薬）、SHEL（資源）、VWAV・ASPI・BLND
 
