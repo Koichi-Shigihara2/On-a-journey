@@ -222,9 +222,6 @@ function renderJournal() {
     var date = (e.timestamp || '').slice(0, 10);
     var isAuto = /_alert$/.test(e.action || '') || /（自動記録）/.test(e.reason || '');
     var reason = e.reason || '';
-    if (e.type === 'thesis_revision' && (e.revised_item || e.new_thesis)) {
-      reason += (reason ? ' ／ ' : '') + (e.revised_item ? e.revised_item + ': ' : '') + (e.old_thesis ? e.old_thesis + ' → ' : '') + (e.new_thesis || '');
-    }
     var tags = (e.tags || []).map(function(t){ return '<span class="journal-tag">' + esc(t) + '</span>'; }).join(' ');
     return '<tr' + (isAuto ? ' class="auto"' : '') + '>' +
       '<td class="d">' + esc(date) + '</td>' +
