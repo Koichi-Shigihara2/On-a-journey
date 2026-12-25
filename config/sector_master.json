@@ -1,7 +1,7 @@
 {
  "_schema_version": "1.0",
  "_description": "業種のマスター（common/sector_master.py が機械で作る。手で書かない）。主は yfinance の sector・industry、SIC・社名は控え。区分と写像は本モジュールの定数（業種の名前の規則）で決める。読み手は [[SECTOR-MASTER-ADOPT-1]] で寄せる",
- "generated_at": "2026-12-24T22:00:21+00:00",
+ "generated_at": "2026-12-25T04:26:44+00:00",
  "tickers": {
   "AAPL": {
    "sector": "Technology",
@@ -36,6 +36,23 @@
    "eps_category": "ヘルスケア / バイオ",
    "damodaran_industry": "Drugs (Pharmaceutical)",
    "etf": "XLV"
+  },
+  "ABNB": {
+   "sector": "Consumer Cyclical",
+   "industry": "Travel Services",
+   "sic": 7340,
+   "sic_description": "Services-To Dwellings & Other Buildings",
+   "entity_name": "Airbnb, Inc.",
+   "cyclical": false,
+   "mega_tech": false,
+   "financial": {
+    "value": false,
+    "basis": "sector+sic"
+   },
+   "unclassified": null,
+   "eps_category": "一般消費財 / 製造 / EV",
+   "damodaran_industry": "Hotel/Gaming",
+   "etf": "XLY"
   },
   "ADBE": {
    "sector": "Technology",
@@ -581,6 +598,23 @@
    "damodaran_industry": "Real Estate (Operations & Services)",
    "etf": "XLRE"
   },
+  "DASH": {
+   "sector": "Consumer Cyclical",
+   "industry": "Internet Retail",
+   "sic": 7389,
+   "sic_description": "Services-Business Services, NEC",
+   "entity_name": "DoorDash, Inc.",
+   "cyclical": false,
+   "mega_tech": false,
+   "financial": {
+    "value": false,
+    "basis": "sector+sic"
+   },
+   "unclassified": null,
+   "eps_category": "一般消費財 / 製造 / EV",
+   "damodaran_industry": "Retail (General)",
+   "etf": "XLY"
+  },
   "DDOG": {
    "sector": "Technology",
    "industry": "Software - Application",
@@ -886,6 +920,23 @@
    "eps_category": "ヘルスケア / バイオ",
    "damodaran_industry": "Heathcare Information and Technology",
    "etf": "XLV"
+  },
+  "HUBS": {
+   "sector": "Technology",
+   "industry": "Software - Application",
+   "sic": 7372,
+   "sic_description": "Services-Prepackaged Software",
+   "entity_name": "HUBSPOT INC",
+   "cyclical": false,
+   "mega_tech": false,
+   "financial": {
+    "value": false,
+    "basis": "sector+sic"
+   },
+   "unclassified": null,
+   "eps_category": "Technology",
+   "damodaran_industry": "Software (System & Application)",
+   "etf": "XLK"
   },
   "HWM": {
    "sector": "Industrials",
@@ -1294,6 +1345,23 @@
    "eps_category": "Technology",
    "damodaran_industry": "Software (System & Application)",
    "etf": "XLK"
+  },
+  "NFLX": {
+   "sector": "Communication Services",
+   "industry": "Entertainment",
+   "sic": 7841,
+   "sic_description": "Services-Video Tape Rental",
+   "entity_name": "NETFLIX INC",
+   "cyclical": false,
+   "mega_tech": false,
+   "financial": {
+    "value": false,
+    "basis": "sector+sic"
+   },
+   "unclassified": null,
+   "eps_category": "Technology",
+   "damodaran_industry": null,
+   "etf": "XLC"
   },
   "NOW": {
    "sector": "Technology",
@@ -1753,6 +1821,23 @@
    "eps_category": "一般消費財 / 製造 / EV",
    "damodaran_industry": "Auto & Truck",
    "etf": "XLY"
+  },
+  "TTD": {
+   "sector": "Communication Services",
+   "industry": "Advertising Agencies",
+   "sic": 7370,
+   "sic_description": "Services-Computer Programming, Data Processing, Etc.",
+   "entity_name": "Trade Desk, Inc.",
+   "cyclical": false,
+   "mega_tech": false,
+   "financial": {
+    "value": false,
+    "basis": "sector+sic"
+   },
+   "unclassified": null,
+   "eps_category": "Technology",
+   "damodaran_industry": "Advertising",
+   "etf": "XLC"
   },
   "V": {
    "sector": "Financial Services",
