@@ -206,7 +206,16 @@
   <script src="common/site-nav.js"></script>
   <script>
     // カードの名前を1行に（2行目への改行を空白に。HOME の詰めた並びだけ）
-    document.querySelectorAll('[data-site-cards] .card-title br').forEach(b => b.replaceWith(' '));
+    // site-nav.js は DOMContentLoaded でカードを描くので、その後に直す
+    // 名前が1語のもの（PORTFOLIO）は空白を入れずにつなぐ（ナビの名前と同じ綴りにそろえる）
+    const oneLine = () => {
+      const names = ((window.SiteNav && window.SiteNav.ITEMS) || []).map(it => String(it.label).toUpperCase());
+      document.querySelectorAll('[data-site-cards] .card-title br').forEach(b => {
+        const joined = ((b.previousSibling && b.previousSibling.textContent) || '') + ((b.nextSibling && b.nextSibling.textContent) || '');
+        b.replaceWith(names.includes(joined.toUpperCase()) ? '' : ' ');
+      });
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(oneLine, 0)); else oneLine();
   </script>
   <script>
     fetch('value-monitor/hypecore/data/tickers.json')
