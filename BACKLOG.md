@@ -5434,6 +5434,7 @@ APLD のように Q1・Q2 だけ組み替えられ、9か月累計・年度は�
 - `[[TANUKI-FIN-2]]`（FCFE）とは対象の判定・Ke・株式数を共通にでき、成長率が ROE を上回ると FCFE が計算不能になるため、残余利益に置き換える方向。
 - 段階: ①金融の Ke の枠 ②calculator/residual_income.py（参考表示）③JPM・GS 登録の回に判定へ入れるか決める。
 - 関連: `[[LENDING-MODEL-STRUCTURAL-DEFICIT-MISCLASS-1]]`・`[[TANUKI-FIN-2]]`・`[[BANK-ACL-MACRO-SIGNAL-1]]`。
+- **決定と実装（2026-12-25 決定・12-26 実装）**: 資本コストはメインと同じ Rm、メインは案R2・案R1 は参考、FCFE は置き換え（STEP 0 の §7）。ブランチ `residual-income-1` に実装済み（公開前）。試算は SOFI だけが UNDETERMINED→TRIM（理論株価 7.69、R1_low 20.61、R1_high 57.53）、ほかの変化 0。**公開は Koichi さんが SOFI の値を見てから**。公開のとき `sim.py scope --id RESIDUAL-INCOME-MODEL-1` で method_change の scope を作り、公開後の確認（SOFI だけが変わること）を済ませたら移設する。段階の①（金融の Ke の枠）は「メインと同じ Rm」で決まった。
 
 #### 規模の見込み
 大

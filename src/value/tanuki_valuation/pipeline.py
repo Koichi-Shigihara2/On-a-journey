@@ -28,8 +28,9 @@ from growth_sanity import check_growth_sanity, calc_fundamental_growth
 import iv_move as _iv_move  # 理論株価が大きく動いた印と内訳（参考表示。[[TANUKI-FCF-BASE-SWING-1]]）
 from growth_sanity import tapering_g_end as tapering_g_end_continuous  # GROWTH-SANITY-CONTINUITY-1
 import segment_config as _seg_cfg
-# [[TANUKI-FIN-2]]: 金融機関向けFCFEエクイティDCF（参考表示専用）
-from calculator.fcfe import is_financial_institution_ticker, calculate_fcfe_valuation
+# [[RESIDUAL-INCOME-MODEL-1]]: 金融（融資の会社）のメインの理論株価は残余利益モデル（[[TANUKI-FIN-2]] の FCFE を置き換えた）
+from calculator.residual_income import is_financial_institution_ticker, load_rotce_inputs, calculate_residual_income
+from calculator.adjustments import calculate_upside as _calculate_upside
 # [[SEGMENT-KPI-NARRATIVE-EXTRACTION-FUTURE-IDEA-1]]案①: report.txt/
 # stock.htmlのセグメント別売上構成表示を、実際のDCF成長率算出
 # （calculator/growth.py::get_segment_growth()）と同じXBRL決定論的
@@ -370,7 +371,7 @@ UPSIDE_GATES = {
 UNDETERMINED_REASONS = {
     "price_missing": "株価（有効な終値）が取れないため判定不能",
     "iv_nonpositive": "理論株価が0以下（FCF の基準では評価できない）ため判定なし",
-    "financial_fcf_na": "金融（融資の会社）: 営業CFが貸し出しの増減で赤字になり、FCFのDCFは当てはまらないため判定なし（理論株価は参考値。P/TBV÷ROTCE を見る）",
+    "financial_fcf_na": "金融（融資の会社）: FCFのDCFは当てはまらず、残余利益モデルの材料（有形株主資本・ROTCE）が取れないため判定なし",
 }
 
 
@@ -847,6 +848,44 @@ class TanukiValuationPipeline:
                 return "LOW"
         return "NORMAL"
 
+    def _apply_residual_income(self, ticker: str, valuation: dict) -> dict:
+        """金融（融資の会社）のメインの理論株価を残余利益モデルにする（[[RESIDUAL-INCOME-MODEL-1]]、2026-12-26）。
+        対象: components.financial が真で、残余利益の対象（is_financial_institution_ticker）の銘柄だけ。ほかは何も変えない。
+        算出できたとき: intrinsic_value_per_share・upside_percent を残余利益（R2）に差し替え、FCF の DCF の値は
+        fcf_dcf_reference に残す。算出できないとき（ROTCE・TCE が取れない等）は差し替えず、判定は UNDETERMINED（financial_fcf_na）"""
+        comps = valuation.get("components") or {}
+        if not comps.get("financial") or not is_financial_institution_ticker(ticker):
+            return valuation
+        inputs = load_rotce_inputs(ticker)
+        ke = (valuation.get("wacc") or {}).get("market_return")
+        if inputs is None:
+            res = {"available": False, "reason": "rotce_unavailable"}
+        else:
+            res = calculate_residual_income(
+                tce=inputs["tce"], shares=comps.get("diluted_shares"), ke=ke, rotce_now=inputs["rotce_ttm"],
+                target_low=inputs["target_low"], target_high=inputs["target_high"],
+            )
+            res.update({k: inputs[k] for k in ("tce_quarter_end", "target_source", "guidance_value", "guidance_period", "rotce_ttm_basis")})
+        valuation["residual_income"] = res
+        if not res.get("available"):
+            return valuation
+        price = comps.get("current_price")
+        valuation["fcf_dcf_reference"] = {
+            "intrinsic_value_per_share": valuation.get("intrinsic_value_per_share"),
+            "upside_percent": valuation.get("upside_percent"),
+            "note": "参考。融資の会社の営業CFは貸し出しの増減で赤字になり、FCFのDCFは当てはまらない（LENDING-MODEL-STRUCTURAL-DEFICIT-MISCLASS-1）",
+        }
+        iv = float(res["intrinsic_value_per_share"])
+        up = _calculate_upside(intrinsic_value_per_share=iv, current_price=price)
+        res["upside_percent"] = round(up, 1) if up is not None else None
+        for sc in (res.get("scenarios") or {}).values():
+            su = _calculate_upside(intrinsic_value_per_share=sc["intrinsic_value_per_share"], current_price=price)
+            sc["upside_percent"] = round(su, 1) if su is not None else None
+        valuation["intrinsic_value_per_share"] = iv
+        valuation["upside_percent"] = res["upside_percent"]
+        valuation["main_iv_method"] = "residual_income"
+        return valuation
+
     def _compute_tanuki_score(self, ticker: str, valuation: dict) -> dict:
         """TANUKI SCOREをパイプライン時に計算（JS classify/calcFundaのPython移植）"""
         upside   = valuation.get("upside_percent")
@@ -940,7 +979,8 @@ class TanukiValuationPipeline:
         )
         sell_reason = None
         _undet = undetermined_reason(price_missing, valuation.get("intrinsic_value_per_share"),
-                                     bool((valuation.get("components") or {}).get("financial")))
+                                     bool((valuation.get("components") or {}).get("financial")
+                                          and not (valuation.get("residual_income") or {}).get("available")))
         if _undet:
             score = Classification.UNDETERMINED
         elif funda < 25:
@@ -1005,6 +1045,7 @@ class TanukiValuationPipeline:
         # Policy A発火済みの場合はPolicy Aのメッセージ（実績FCF赤字）を優先し、
         # Policy Bで上書きしない（両者ともWATCH自体は同じ）。
         if (not _policy_a_fires and score not in (Classification.SELL, Classification.PASS, Classification.UNDETERMINED)
+                and valuation.get("main_iv_method") != "residual_income"   # 残余利益がメインの金融は FCF 外れ値の信頼性の丸めの対象外
                 and self._calc_dcf_reliability_policy_b(valuation) == "LOW"):
             score = Classification.WATCH
             _lpm = self._latest_period_missing_unsubstituted(valuation)
@@ -1230,6 +1271,9 @@ class TanukiValuationPipeline:
                 _logging.getLogger(__name__).warning(
                     f"[{ticker}] BEAR multiplier re-run failed: {_e}"
                 )
+
+        # 金融（融資の会社）は残余利益モデルをメインの理論株価にする（[[RESIDUAL-INCOME-MODEL-1]]。FCF の DCF は fcf_dcf_reference に参考で残す）
+        valuation = self._apply_residual_income(ticker, valuation)
 
         # auto-adjustment フラグを extra に追加（_generate_report に渡すため）
         extra["phase1_growth_original"] = _phase1_growth_original
@@ -2569,49 +2613,37 @@ class TanukiValuationPipeline:
         L.append("")
         L.append("")
 
-        # --- [3b. Equity_DCF] FCFEエクイティDCF（金融機関向け・参考情報） ---
-        # [[TANUKI-FIN-2]]: 業種のマスターの financial が true の銘柄（現状SOFIのみ。SECTOR-MASTER-ADOPT-1 段3）
-        # でのみ表示される。TANUKI SCORE・upside_percent・
-        # verdict等の判定ロジックはこのセクションの値を一切参照しない
-        # （latest.jsonのfcfe_valuationキーは参考表示専用として新設）。
-        _fcfe_val = (extra or {}).get("fcfe_valuation")
-        if _fcfe_val is not None:
-            L.append("[3b. Equity_DCF (FCFE方式、金融機関向け・参考情報)]")
-            L.append("注記: 本セクションはTANUKI SCORE・upside_percent・verdict等の")
-            L.append("判定には一切使用されない参考表示専用です。")
-            if _fcfe_val.get("available"):
-                _fcfe_ivps = _fcfe_val.get("intrinsic_value_per_share")
-                L.append(f"Intrinsic_Value_FCFE: ${_fcfe_ivps:,.2f}" if _fcfe_ivps else "Intrinsic_Value_FCFE: N/A")
-                if current_price and _fcfe_ivps:
-                    _fcfe_dev = (_fcfe_ivps / current_price - 1) * 100
-                    L.append(f"Deviation_FCFE: {_fcfe_dev:+.1f}%")
-                L.append(f"FCFE: ${_fcfe_val['fcfe']:,.0f}")
-                L.append(f"Net_Income_TTM: ${_fcfe_val['net_income']:,.0f}")
-                L.append(f"ROE: {_fcfe_val['roe']*100:.2f}%")
-                L.append(f"Growth_Rate: {_fcfe_val['growth_rate']*100:.1f}%")
-                L.append(f"Equity_Reinvestment_Rate: {_fcfe_val['equity_reinvestment_rate']*100:.1f}%")
-                L.append(f"Cost_of_Equity: {_fcfe_val['cost_of_equity']*100:.2f}%")
+        # --- [3b. Residual_Income] 残余利益モデル（金融〈融資の会社〉のメインの理論株価） ---
+        # [[RESIDUAL-INCOME-MODEL-1]]（2026-12-26）: [[TANUKI-FIN-2]] の FCFE を置き換えた。業種のマスターの financial が true の
+        # 銘柄だけ。算出できたときは、これが Intrinsic_Value（メイン）で、FCF の DCF は参考（FCF_DCF_Reference）。
+        _ri = (valuation or {}).get("residual_income")
+        if _ri is not None:
+            L.append("[3b. Residual_Income (残余利益モデル、金融〈融資の会社〉のメインの理論株価)]")
+            if _ri.get("available"):
+                _ri_ke = _ri["cost_of_equity"] * 100
+                L.append(f"Intrinsic_Value_RI: ${_ri['intrinsic_value_per_share']:,.2f}（メイン。シナリオ R2）")
+                if current_price:
+                    L.append(f"Deviation_RI: {(_ri['intrinsic_value_per_share'] / current_price - 1) * 100:+.1f}%")
+                L.append(f"TCE（有形株主資本）: ${_ri['tce']:,.0f}（{_ri.get('tce_quarter_end')}、1株 ${_ri['tce_per_share']:,.2f}）")
+                L.append(f"残余利益の現在価値: ${_ri['residual_income_pv_per_share']:+,.2f}/株")
+                L.append(f"ROTCE の道筋（R2）: 今のTTM {_ri['rotce_ttm'] * 100:.2f}% → {_ri['r2_years']}年で {_ri['r2_goal_rotce'] * 100:.2f}%"
+                         f"（今と会社の長期目標の下限の中間）、{_ri['r2_years']}年目で打ち切り（以降の残余利益は0）")
+                L.append(f"Cost_of_Equity: {_ri_ke:.2f}%（メインの理論株価と同じ Rm。割引率の規則は1つ）")
+                if _ri.get("target_low") is not None:
+                    L.append(f"会社の長期目標 ROTCE: {_ri['target_low'] * 100:.0f}〜{(_ri.get('target_high') or _ri['target_low']) * 100:.0f}%"
+                             f"（{_ri.get('target_source') or '出典不明'}）")
+                if _ri.get("guidance_value") is not None:
+                    L.append(f"会社のガイダンス: {_ri.get('guidance_period')} ROTCE {_ri['guidance_value'] * 100:.1f}%")
+                for _nm, _sc in (_ri.get("scenarios") or {}).items():
+                    _ivs = _sc["intrinsic_value_per_share"]
+                    _diff = (_ivs / _ri["intrinsic_value_per_share"] - 1) * 100
+                    L.append(f"参考のシナリオ {_nm}（ROTCE→{_sc['target_rotce'] * 100:.0f}%、10年保ち20年で Ke へ）: ${_ivs:,.2f}（メインとの差 {_diff:+.0f}%）")
+                _fr = (valuation or {}).get("fcf_dcf_reference") or {}
+                if _fr.get("intrinsic_value_per_share") is not None:
+                    L.append(f"FCF_DCF_Reference: ${_fr['intrinsic_value_per_share']:,.2f}（参考。融資の会社の営業CFは貸し出しの増減で赤字になり、FCFのDCFは当てはまらない）")
             else:
-                _fcfe_reason_map = {
-                    "roe_not_positive": "ROEがゼロ以下のため算出不可（自己資本コスト回収不能）",
-                    "negative_or_zero_fcfe": "成長率がROEを上回るためFCFEがマイナス（内部留保だけでは"
-                                             "高成長を賄えず継続的な増資が前提と解釈される）",
-                    "cost_of_equity_below_terminal_growth": "Cost of Equityが永続成長率以下のため算出不可",
-                    "diluted_shares_unavailable": "希薄化後株式数が取得できないため算出不可",
-                }
-                _fcfe_reason = _fcfe_reason_map.get(_fcfe_val.get("reason"), _fcfe_val.get("reason", "不明"))
-                L.append(f"Intrinsic_Value_FCFE: N/A（{_fcfe_reason}）")
-                if _fcfe_val.get("equity_reinvestment_rate") is not None:
-                    L.append(f"Equity_Reinvestment_Rate: {_fcfe_val['equity_reinvestment_rate']*100:.1f}%")
-                if _fcfe_val.get("roe") is not None:
-                    L.append(f"ROE: {_fcfe_val['roe']*100:.2f}%")
-                if _fcfe_val.get("growth_rate") is not None:
-                    L.append(f"Growth_Rate: {_fcfe_val['growth_rate']*100:.1f}%")
-            L.append("Definition:")
-            L.append("FCFE = Net Income x (1 - Equity Reinvestment Rate)")
-            L.append("Equity Reinvestment Rate = Growth Rate / ROE (Damodaran方式)")
-            L.append("金融機関（銀行持株会社等）はBS構造上FCFF企業DCFが適合しにくいため、")
-            L.append("業界標準のFCFEエクイティDCFを参考表示する。")
+                L.append(f"Intrinsic_Value_RI: N/A（{_ri.get('reason')}）")
+            L.append("Definition: 価値 = TCE + Σ (ROTCE_t − Ke) × TCE_(t-1) / (1+Ke)^t（TCE は全部残す仮定。docs/architecture/RESIDUAL_INCOME_STEP0.md）")
             L.append("")
             L.append("")
 
@@ -3339,34 +3371,6 @@ class TanukiValuationPipeline:
                     # ROE-DUPONT-2: Net Debt実装(net_debt_period)と同水準のトレーサビリティ
                     "dupont_bs_period": _du_period,
                 }
-
-                # [[TANUKI-FIN-2]]: 金融機関向けFCFEエクイティDCF（参考表示専用）。
-                # 業種のマスターの financial が true の銘柄のみ計算する
-                # （現状SOFIのみ）。TANUKI SCORE・upside_percent・verdict等の判定
-                # ロジックはこの結果を一切参照しない（latest.jsonへの新規トップレベル
-                # キー追加のみ、既存キーへの影響なし）。dupont（ROE）が計算できた
-                # 場合のみ実行（ROEが本FCFE計算の必須入力のため）。
-                if is_financial_institution_ticker(ticker):
-                    try:
-                        _fi_growth_rate = (valuation.get("growth") or {}).get("rate")
-                        _fi_phase1_years = (valuation.get("growth") or {}).get("phase1_years") or 5
-                        _fi_cost_of_equity = (valuation.get("wacc") or {}).get("value")
-                        _fi_diluted_shares = comps.get("diluted_shares")
-                        if (
-                            _fi_growth_rate is not None
-                            and _fi_cost_of_equity is not None
-                            and _fi_diluted_shares
-                        ):
-                            result["fcfe_valuation"] = calculate_fcfe_valuation(
-                                net_income=_ni_ttm_du,
-                                growth_rate=_fi_growth_rate,
-                                roe=result["dupont"]["roe_decomposed"],
-                                cost_of_equity=_fi_cost_of_equity,
-                                diluted_shares=_fi_diluted_shares,
-                                high_growth_years=_fi_phase1_years,
-                            )
-                    except Exception as _e_fcfe:
-                        print(f"   [{ticker}] FCFEエクイティDCF計算エラー: {_e_fcfe}")
 
                 # ROE-DUPONT-1: 単四半期NI集中チェック（一過性要因の検出・DCF_Reliability=LOWと同形式）
                 # TTM4四半期のうち最大1Qのnet_incomeがTTM合計の60%超を占める場合は信頼性LOWとする

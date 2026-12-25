@@ -1248,6 +1248,14 @@ function render(d) {
       <div id="eps-revision-row" style="margin-bottom:16px;padding:8px 16px;border:1px dashed rgba(148,163,184,0.35);border-radius:8px;font-size:12px;color:var(--text-dim,#94a3b8)">
         📉 EPS 予想の改定は確認できない（予想の記録が無い）
       </div>`) : ''}
+      ${d.residual_income && d.residual_income.available ? `
+      <div id="residual-income-banner" style="margin-bottom:16px;padding:12px 16px;background:rgba(56,189,248,0.08);border:1px solid rgba(56,189,248,0.4);border-radius:8px;font-size:13px;line-height:1.7">
+        🏦 <strong>金融（融資の会社）: 理論株価は残余利益モデル</strong>（FCFのDCFは当てはまらないため参考）<br>
+        <span style="font-size:12px">使った ROTCE の道筋（R2）: 今のTTM ${(d.residual_income.rotce_ttm * 100).toFixed(2)}% → ${d.residual_income.r2_years}年で ${(d.residual_income.r2_goal_rotce * 100).toFixed(2)}%（今と会社の長期目標の下限の中間）、${d.residual_income.r2_years}年目で打ち切り。
+        資本コスト ${(d.residual_income.cost_of_equity * 100).toFixed(1)}%（メインの理論株価と同じ Rm）。有形株主資本 1株 $${d.residual_income.tce_per_share.toFixed(2)} + 残余利益 $${d.residual_income.residual_income_pv_per_share.toFixed(2)}。</span><br>
+        <span style="font-size:12px">参考のシナリオ（会社の長期目標 ROTCE ${d.residual_income.target_low != null ? (d.residual_income.target_low * 100).toFixed(0) + '〜' + ((d.residual_income.target_high || d.residual_income.target_low) * 100).toFixed(0) + '%' : '—'}）: ${Object.entries(d.residual_income.scenarios || {}).map(([k, s]) => `${k} $${s.intrinsic_value_per_share.toFixed(2)}（メインとの差 ${((s.intrinsic_value_per_share / d.residual_income.intrinsic_value_per_share - 1) * 100).toFixed(0)}%）`).join(' ／ ')}。
+        FCFのDCF（参考）: ${d.fcf_dcf_reference && d.fcf_dcf_reference.intrinsic_value_per_share != null ? '$' + d.fcf_dcf_reference.intrinsic_value_per_share.toFixed(2) : '—'}</span>
+      </div>` : ''}
       ${d.handset_growth_age && (d.handset_growth_age.status === 'stale' || d.handset_growth_age.status === 'unknown') ? `
       <div id="handset-age-banner" style="margin-bottom:16px;padding:12px 16px;background:rgba(251,191,36,0.08);border:1px solid rgba(251,191,36,0.4);border-radius:8px;font-size:13px;color:var(--yellow);line-height:1.6">
         🕰 <strong>${d.handset_growth_age.label}</strong><br>

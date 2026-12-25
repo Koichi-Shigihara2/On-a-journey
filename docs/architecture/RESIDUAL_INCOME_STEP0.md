@@ -53,3 +53,17 @@
 3. 参考表示で数か月見て、銀行（JPM・GS）の登録の回に判定へ入れるか決める（試算の前後を全銘柄で確認）。
 
 JPM・GS・HOOD 等を登録するときは、company_reported_metrics.json に会社発表の ROTCE の目標を入れるのが前提。
+
+## 7. 決定（2026-12-25）と実装（2026-12-26、ブランチ residual-income-1・公開前）
+
+- **資本コスト = メインの理論株価と同じ Rm（10%、βなし）**。12-15 の逆算（reverse_g）と同じ理由で、割引率の規則を1つにする。§3 の Ke 17.3%（β 込み）・12% の列は参考のままで、使わない。
+- **メインは案R2、案R1 は参考のシナリオ**。実装では R2 の到達点を「今のTTM ROTCE と会社の長期目標の下限の中間」の式（固定の15%ではない。SOFI は 8.34% と 20% の中間 14.17%）にした。R1 は目標の下限（20%）と上限（30%）の2本。
+- **FCFE（TANUKI-FIN-2）は残余利益に置き換えた**。成長率が ROE を上回って計算不能になる場合も、残余利益は成長率を使わないので値が出る。対象の判定・株数・資本コストは `calculator/residual_income.py` の1か所（FCFE の fcfe.py は削除）。ROTCE・TCE は rotce.py の出力（docs/common/sec_data/rotce/{T}.json）を読むだけ。
+- **対象**: LENDING-MODEL 案1 で金融（業種のマスターの financial、保険を除く）と判定された銘柄（今は SOFI だけ）。残余利益がメインの理論株価になり、判定も出す。UNDETERMINED（financial_fcf_na）は、TCE・ROTCE・株数が取れないときだけ。FCF の DCF の値は `fcf_dcf_reference` に残す。β込み・Rf の理論株価とシナリオ（BULL/BEAR）は FCF の DCF のままの参考。
+- **試算（本番の入口、115銘柄、前 = ブランチの起点）**: SOFI だけが変わる（UNDETERMINED → TRIM、理論株価 −359.72 → **7.69**、乖離 −42.4%）。ほかの114銘柄・保有10銘柄は理論株価・判定とも変化 0。
+  - R2（メイン）7.69 ドル = 1株 TCE 7.09 + 残余利益 0.61。
+  - R1_low（ROTCE→20%）20.61 ドル（上昇余地 +54%、メインとの差 +168%）。
+  - R1_high（ROTCE→30%）57.53 ドル（+331%、メインとの差 +648%）。
+  - 株価 13.36 ドル。R2 だと割高（TRIM）、会社の目標が下限でも実現するなら割安で、判定は目標の信頼度に依存する。
+- 表示: stock.html（#residual-income-banner）と report.txt の [3b] に、使った ROTCE の道筋・資本コスト・参考シナリオとの差・FCF の DCF の参考値を出す。
+- 公開は Koichi さんが SOFI の値を見てから。公開のとき method_change の scope を `sim.py scope --id RESIDUAL-INCOME-MODEL-1` で作る。

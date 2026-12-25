@@ -43,3 +43,5 @@ BACKLOG: LENDING-MODEL-STRUCTURAL-DEFICIT-MISCLASS-1（本件）・STRUCTURAL-DE
 当面は**案1**: 金融は構造的な赤字の判定（印・売上×8%の下限・Policy A）から除き、FCF の DCF は参考値にとどめる。SOFI の判定は UNDETERMINED（理由 financial_fcf_na）で、理由を stock.html（undetermined_label）と report.txt（コメント）に出す。**本命は残余利益モデル**（RESIDUAL_INCOME_STEP0.md）。FCFE（TANUKI-FIN-2）は残余利益に置き換える方向。
 
 実装（`LENDING-MODEL-STRUCTURAL-DEFICIT-MISCLASS-1` 案1）: adjustments.py の is_structural_deficit・adjust_fcf に financial 引数、core_calculator が業種のマスターの financial を渡す、pipeline.py の undetermined_reason に financial_fcf_na を追加、score_watcher は iv_nonpositive と同じく通知する。試算（本番の入口、115銘柄）は SOFI だけが WATCH→UNDETERMINED、ほかの変化 0 を確かめた（結果は BACKLOG の該当項目）。
+
+追記（2026-12-26）: SOFI の判定は、残余利益モデル（RESIDUAL_INCOME_STEP0.md §7）をメインにして UNDETERMINED をやめる実装をブランチ residual-income-1 に置いた（公開前）。それまでは案1 のまま。
