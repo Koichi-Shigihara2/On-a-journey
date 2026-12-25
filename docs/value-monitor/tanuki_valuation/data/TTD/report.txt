@@ -1,17 +1,17 @@
 TTD INTEGRATED INVESTMENT REPORT
-Generated: 2026-12-25T13:38:21+09:00
+Generated: 2026-12-25T15:37:04+09:00
 Price: $15.33
 Validation_Status: PASS (品質ゲート: 全チェック通過)
 
 [1. TANUKI SCORE]
 Classification: HOLD
-Funda_Score: 25/100
+Funda_Score: 40/100
 Timing_Score (components):
   Deviation_Rate: +229.9%
   MA200_Deviation: -11.9%
-  HypeCore_Phase: N/A
+  HypeCore_Phase: Phase4 (期待剥落期)
   Analyst_Consensus: Hold | Target: $15 median ($8-$20) | 31 analysts | vs IV: -70.3%
-Comment: 割安圏(230%)で買い余地大、FCF黒字
+Comment: 割安圏(230%)で買い余地大、FCF黒字、売上安定成長
 Definition:
 
 Funda_Score: Composite score of financial health,
@@ -67,6 +67,8 @@ BASE: Growth=15.7%, IV=$50.57 （推奨値ベース）
 BULL: Growth=18.8%, IV=$54.91 （推奨値ベース）
 Return_Outlook(BASE): 1年後: $58.51 (+281.7%) / 3年後: $78.34 (+411.0%) / 5年後: $104.88 (+584.1%)
   5yr_Annualized_Return: +46.9%/yr
+TTM_YoY_Growth: 7.0%
+(DCF Base vs TTM actual: +8.7pt premium)
 Discount_Rate_Primary: 10.00% (DCF discount rate used)
 WACC_CAPM_Reference: 9.72%
   参考①β込みWACC_IV: $52.72 (Deviation: +243.9%)
@@ -97,6 +99,9 @@ Sensitivity_Matrix (WACC×成長期間 → IV/share):
   9.0%       $45.59  $59.24  $75.56
   10.0%       $39.39  $50.57  $63.57
   11.0%       $34.75  $44.09  $54.67
+一過性費用の定性評価（AI・参考情報、action判定には未使用）:
+  Assessment: 一時的な問題と判断（参考）
+  Reasoning: マクロ変動による貸倒引当金の異常変動と一過性リストラ費用はいずれも一時的要因によるもので、事業の構造的悪化を示す内容ではない。
 Financial_Health:
   Net_Debt: $-1.65B (negative=net cash)
   Total_Debt: $0.00B  Cash: $1.23B  ST_Invest: $0.42B
@@ -166,7 +171,7 @@ market-priced future potential.
 [4. 成長率根拠]
 Phase1成長率 : 15.7% (DCF適用値・推奨成長率)
 元成長率      : 15.0% (推奨適用前)
-成長モデル: 重み付き平均モデル（CAGR_max=28.2%のため候補の重み付き平均モデル適用）
+成長モデル: 重み付き平均モデル（CAGR_max=28.2%のため候補の重み付き平均モデル適用）  HypePhase=4
 推奨成長率内訳:
   重み付き平均:          15.7%
   最終推奨値:            15.7%
@@ -236,12 +241,15 @@ for unconfigured segments.
 
 
 [6. EPS ANALYZER]
-Latest_Adjusted_EPS: N/A
-Latest_GAAP_EPS: N/A
-Adjustment_Delta: N/A
-YoY_Growth: N/A%
+Latest_Adjusted_EPS: $0.3183 (直近四半期値)
+Latest_GAAP_EPS: $0.0809
+Adjustment_Delta: $0.2374 (sbc/loan_loss_provision_abnormal/restructuring)
+YoY_Growth: -19.0%
 Recent Surprises (Adjusted EPS):
-  N/A
+  2026 Q3: Actual=$0.3183 vs Est=N/A -> N/A%
+  2026 Q2: Actual=$0.2701 vs Est=N/A -> N/A%
+  2026 Q1: Actual=$0.2040 vs Est=N/A -> N/A%
+  2025 Q4: Actual=$0.5583 vs Est=N/A -> N/A%
 Definition:
 
 EPS_Source: SEC EDGAR XBRL (EPS Basic/Diluted tags). May differ from
@@ -256,7 +264,8 @@ Positive surprise historically correlates with
 short-term price appreciation (PEAD effect)
 PER_Comparison:
   Market_PER_GAAP: 22.0x
-  Adjusted_EPS_PER: N/A
+  Adjusted_EPS_PER: 11.3x (TTM調整後EPS: $1.3507)
+  Delta: -10.7x (cheaper on adjusted basis)
 Forward_Estimates:
   Next_Earnings_Date: 2027-02-26
   Next_Quarter_EPS: $0.41 (yfinance analyst estimate)
@@ -271,11 +280,16 @@ Compare with TANUKI G scenario for cross-validation
 
 
 [7. HYPECORE]
-Current_Phase: N/A
+Current_Phase: Phase4 (期待剥落期)
 Alpha_Premium: 0.62
-HYPE_Signal: N/A
+HYPE_Signal: 実体軟化・期待崩壊中 — 売上成長+7.0%はあるが、EPSが予想比-14.6%の大幅ミスで期待の修正が続いている。
 Phase_History (recent 6 months):
-N/A
+2026-07: Phase4 (期待剥落期)
+2026-08: Phase4 (期待剥落期)
+2026-09: Phase4 (期待剥落期)
+2026-10: Phase4 (期待剥落期)
+2026-11: Phase4 (期待剥落期)
+2026-12: Phase4 (期待剥落期)
 Valuation_Multiples (PER・PS: 倍率の部品〈SEC〉、PEG・EV_EBITDA・Forward PER: yfinance):
   PER: 22.0x
   PER_Forward_yf: 12.9x
@@ -326,13 +340,13 @@ Note: Uses ForwardEPS from yfinance (analyst consensus).
 
 [8. STONKS SILO]
 Short_Report_Target: no
-Short_Interest: N/A%
+Short_Interest: 18.9%
 Institutional_Ownership: N/A (not in data source)
 Analyst_Consensus: Hold | Target: $15 median ($8-$20) | 31 analysts | vs IV: -70.3%
 Insider_Activity: Sell優勢 | 買い0件 / 売り2件 | 直近90日
 Runway_Months: N/A (profitable or not in STONKS)
 Runway_Basis: 直近4四半期（営業CF−設備投資）・期末 2026-09-30
-Revenue_Growth_YoY: N/A%
+Revenue_Growth_YoY: 7.0%
 Next_Earnings_Date: 2027-02-26
 Breakeven_Estimate: 営業黒字：達成済み（TTM営業利益）
 Definition:

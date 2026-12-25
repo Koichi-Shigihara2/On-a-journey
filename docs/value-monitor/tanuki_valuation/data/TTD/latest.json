@@ -62,7 +62,7 @@
     }
   },
   "upside_percent": 229.9,
-  "calculation_date": "2026-12-25T13:38:21+09:00",
+  "calculation_date": "2026-12-25T15:37:04+09:00",
   "formula": "Koichi式 v8.2.0（動的WACC + two_stage DCF + FCFベース自動判定 + 成長オプション）",
   "dcf_type": "two_stage",
   "growth": {
@@ -214,14 +214,48 @@
     "threshold_pct": 0.2,
     "deviation_pct": 35.21621490451115,
     "transient_evidence": {
-      "found": false,
-      "source": null,
-      "items": [],
-      "total_transient_amount": 0.0,
-      "ai_assessment": null
+      "found": true,
+      "source": "adjusted_eps_analyzer",
+      "items": [
+        {
+          "category": "金融関連",
+          "item_name": "貸倒引当金繰入（異常変動分）",
+          "amount": 1935000,
+          "reason": "マクロ変動による一時的影響"
+        },
+        {
+          "category": "リストラ・事業再編関連",
+          "item_name": "リストラ費用",
+          "amount": 44258000,
+          "reason": "一過性の事業再編費用"
+        },
+        {
+          "category": "金融関連",
+          "item_name": "貸倒引当金繰入（異常変動分）",
+          "amount": 264000.0,
+          "reason": "マクロ変動による一時的影響"
+        },
+        {
+          "category": "金融関連",
+          "item_name": "貸倒引当金繰入（異常変動分）",
+          "amount": 4026000,
+          "reason": "マクロ変動による一時的影響"
+        },
+        {
+          "category": "金融関連",
+          "item_name": "貸倒引当金繰入（異常変動分）",
+          "amount": -11000,
+          "reason": "マクロ変動による一時的影響"
+        }
+      ],
+      "total_transient_amount": 50483000.0,
+      "ai_assessment": {
+        "assessment": "transient",
+        "reasoning": "マクロ変動による貸倒引当金の異常変動と一過性リストラ費用はいずれも一時的要因によるもので、事業の構造的悪化を示す内容ではない。"
+      }
     },
     "action": "flagged",
-    "note": "TTM 2026-09-30 FCF($847M)が5年平均($626M)から35%乖離。一過性費用はEPSアナライザーの同じ期の調整に無い。要確認。"
+    "note": "TTM 2026-09-30 FCF($847M)が5年平均($626M)から35%乖離。一過性費用$50Mはあるが、上方乖離のため一過性費用では除外しない。要確認。"
   },
   "fcf_estimation": {
     "period_label": "TTM 2026-09-30",
@@ -390,7 +424,7 @@
     "shares_cover": 472887810.0,
     "shares_cover_date": "2026-10-31",
     "outstanding_gap_pct": -0.1,
-    "per_adjusted_ttm": null,
+    "per_adjusted_ttm": 11.35,
     "peg": 5.68,
     "ps_ttm_sec": 2.4289073774013414,
     "ev_ebitda": 9.178,
@@ -412,12 +446,12 @@
     "revenue_ttm": 2986670000,
     "revenue_ttm_end": "2026-09-30",
     "analyst_vs_iv": -70.3,
-    "max_eps": 1.596,
-    "per_max_eps_ttm": 9.6,
+    "max_eps": 1.5812,
+    "per_max_eps_ttm": 9.7,
     "max_eps_reliability": "HIGH",
     "max_eps_ttm_end": "2026-09-30",
-    "max_eps_shares": 473212317,
-    "max_eps_shares_basis": "current_diluted_fallback"
+    "max_eps_shares": 477644750.0,
+    "max_eps_shares_basis": "ttm_weighted_avg"
   },
   "validation": {
     "model": "basic_checks_only",
@@ -447,8 +481,8 @@
   "risk_free_rate_live_date": "2026-12-24",
   "risk_free_rate_live_source": "tnx",
   "tanuki_score": "HOLD",
-  "funda_score": 25,
-  "score_comment": "割安圏(230%)で買い余地大、FCF黒字",
+  "funda_score": 40,
+  "score_comment": "割安圏(230%)で買い余地大、FCF黒字、売上安定成長",
   "timing_score": 50,
   "upside_band": {
     "key": "strong",
@@ -668,7 +702,7 @@
     "ttm_rev_yoy": 0.07029731177690057,
     "growth_model": "median",
     "growth_model_reason": "CAGR_max=28.2%のため候補の重み付き平均モデル適用",
-    "hype_phase_used": null,
+    "hype_phase_used": 4,
     "signals": [
       "業界平均(Advertising)はマイナス成長。個別銘柄の独自評価が必要 ℹ️",
       "過去実績(3yr:22.4% / 5yr:28.2%)と整合 ✅",
