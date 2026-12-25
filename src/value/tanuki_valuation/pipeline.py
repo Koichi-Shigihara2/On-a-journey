@@ -373,6 +373,31 @@ UNDETERMINED_REASONS = {
 }
 
 
+# 組み替えの世代がそろわない間（TTM の4四半期が組み替えの前後で混ざる）は理論株価を出さない（[[BASIS-GENERATION-TTM-1]]）。
+# 理論株価・上昇余地・シナリオの値は latest.json・history・report.txt に出さず、この理由を出す
+BASIS_RECAST_PENDING_LABEL = "理論株価を出さない（組み替えの後の4四半期がそろうまで。新しいベースの通期の10-Kが出れば戻る）"
+_PENDING_IV_KEYS = ("intrinsic_value_per_share", "intrinsic_value_beta", "upside_percent", "upside_percent_beta", "upside_percent_rf")
+
+
+def mask_iv_for_pending(d: dict, bm: dict) -> dict:
+    """出力の dict（latest.json・history・サマリ）から理論株価・上昇余地・シナリオの理論株価を消して理由を付ける（dict を直接書き換える）"""
+    for k in _PENDING_IV_KEYS:
+        if k in d:
+            d[k] = None
+    for k in ("scenario_valuations",):
+        for sc in (d.get(k) or {}).values():
+            if isinstance(sc, dict):
+                for kk in ("intrinsic_value_per_share", "upside_percent"):
+                    if kk in sc:
+                        sc[kk] = None
+    for k in ("scenario_bear", "scenario_bull"):
+        if k in d:
+            d[k] = None
+    d["basis_recast_pending"] = {"label": BASIS_RECAST_PENDING_LABEL, "recast_filed": bm.get("recast_filed"),
+                                  "latest_end": bm.get("latest_end"), "note": bm.get("note")}
+    return d
+
+
 def undetermined_reason(price_missing, intrinsic_value):
     """判定不能の理由の符号（無ければ None）。株価の欠け→理論株価が0以下の順"""
     if price_missing:
@@ -712,7 +737,7 @@ class TanukiValuationPipeline:
     def _basis_mix_restated_lines(bm: dict, limit: int = 3) -> list:
         """ベースが混在の注記の「組み替えた期・項目・前の申告の値 → 組み替えた値（変化率）」の行。変化の大きい順にlimit件まで。
         期は期末の月からの暦の四半期（common.sec_data.utils.quarter_labelと同じ）。"""
-        labels = {"Revenue": "売上", "OperatingIncome": "営業利益", "CapEx": "CapEx"}
+        labels = {"Revenue": "売上", "OperatingIncome": "営業利益", "CapEx": "CapEx", "OCF": "営業CF"}
         rows = sorted(bm.get("restated") or [], key=lambda r: -abs(r.get("change_pct") or 0))
         lines = []
         for r in rows[:limit]:
@@ -982,6 +1007,14 @@ class TanukiValuationPipeline:
             comment = (f"DCF信頼性LOW({_lpm['note']})のためupside依存判定を抑制→WATCH" if _lpm
                        else f"DCF信頼性LOW({BASIS_MIX_NOTE})のためupside依存判定を抑制→WATCH" if _bm
                        else "DCF信頼性LOW(FCF外れ値未解消)のためupside依存判定を抑制→WATCH")
+            sell_reason = None
+            _rounded_by_policy = "B"
+
+        # 組み替えの世代がそろわない間は理論株価を出さず、判定は WATCH 固定（[[BASIS-GENERATION-TTM-1]]、2026-12-25の決定の案A）。
+        # SELL・PASS も旧ベースの部品で決まるので、ここでは WATCH にする（株価が取れない UNDETERMINED は変えない）
+        if self._basis_mixed(valuation) and score != Classification.UNDETERMINED:
+            score = Classification.WATCH
+            comment = f"{BASIS_RECAST_PENDING_LABEL}（{BASIS_MIX_NOTE}）→WATCH固定"
             sell_reason = None
             _rounded_by_policy = "B"
 
@@ -1281,6 +1314,10 @@ class TanukiValuationPipeline:
         # 計算方法の変更を含むかを前回と比べるので、method_change の後に作る
         latest_data[_iv_move.KEY] = _iv_move.build(
             _mc_prev, latest_data, valuation.get("calculation_date", datetime.now().strftime("%Y-%m-%d")))
+        _pending_bm = self._basis_mixed(valuation)
+        if _pending_bm:
+            mask_iv_for_pending(latest_data, _pending_bm)
+            latest_data["upside_band"] = None
         with open(latest_path, "w", encoding="utf-8") as f:
             json.dump(latest_data, f, ensure_ascii=False, indent=2)
 
@@ -1288,7 +1325,8 @@ class TanukiValuationPipeline:
         filename_safe = date_str.replace(":", "-")
         history_path = os.path.join(history_dir, f"{filename_safe}.json")
         with open(history_path, "w", encoding="utf-8") as f:
-            json.dump(valuation, f, ensure_ascii=False, indent=2)
+            json.dump(mask_iv_for_pending(json.loads(json.dumps(valuation)), _pending_bm) if _pending_bm else valuation,
+                      f, ensure_ascii=False, indent=2)
 
         # history.json（時系列チャート用・軽量サマリ）に追記
         history_summary_path = os.path.join(ticker_dir, "history.json")
@@ -1313,6 +1351,8 @@ class TanukiValuationPipeline:
             "scenario_bear": (valuation.get("scenario_valuations") or {}).get("bear", {}).get("intrinsic_value_per_share"),
             "scenario_bull": (valuation.get("scenario_valuations") or {}).get("bull", {}).get("intrinsic_value_per_share"),
         }
+        if _pending_bm:
+            mask_iv_for_pending(entry, _pending_bm)
         _method_change.apply(entry, _mc_ids, _mc_applied)
         # 同日エントリを上書き
         history_summary = [e for e in history_summary if e.get("date") != date_str]
@@ -1424,10 +1464,14 @@ class TanukiValuationPipeline:
             _shares_basis_me,
         ))
 
+        if _pending_bm:
+            mask_iv_for_pending(latest_data, _pending_bm)
+            latest_data["upside_band"] = None
         with open(latest_path, "w", encoding="utf-8") as f:
             json.dump(latest_data, f, ensure_ascii=False, indent=2)
 
-        report_text = self._generate_report(ticker, valuation, score_data, extra,
+        _val_for_report = mask_iv_for_pending(json.loads(json.dumps(valuation, default=str)), _pending_bm) if _pending_bm else valuation
+        report_text = self._generate_report(ticker, _val_for_report, score_data, extra,
                                              growth_sanity=_growth_sanity)
         self._save_report(ticker, report_text)
 
@@ -2097,15 +2141,16 @@ class TanukiValuationPipeline:
             L.append("   FCF実績がマイナスのためIVはrevenue_floorベース推定値。IV絶対値より方向感参考用。]")
         else:
             _reliability_b_raw = self._calc_dcf_reliability_policy_b(valuation)
-            _lpm_r = self._latest_period_missing_unsubstituted(valuation)
+            # 組み替えの世代がそろわない点は営業CF・設備投資を欠けにするので（[[BASIS-GENERATION-TTM-1]]）、「最新期が未取得」でなく理由を出す
+            _lpm_r = None if self._basis_mixed(valuation) else self._latest_period_missing_unsubstituted(valuation)
             if _lpm_r:
                 L.append(f"DCF_Reliability: LOW ⚠️ ({_lpm_r['note']}, IV参考値)")
                 L.append("  [Policy B: LOW時はBUY/TRIM/HOLD/WATCHをWATCHへ丸め。SELL/PASSは維持。")
                 L.append("   TTMの最新の点で営業CF・設備投資の4四半期がそろわず、古い点のFCFで評価しているため。]")
             elif self._basis_mixed(valuation):
                 _bm_r = self._basis_mixed(valuation)
-                L.append(f"DCF_Reliability: LOW ⚠️ ({BASIS_MIX_NOTE}, IV参考値)")
-                L.append("  [Policy B: LOW時はBUY/TRIM/HOLD/WATCHをWATCHへ丸め。SELL/PASSは維持。")
+                L.append(f"DCF_Reliability: LOW ⚠️ ({BASIS_MIX_NOTE}) — {BASIS_RECAST_PENDING_LABEL}")
+                L.append("  [組み替えの世代がそろうまで理論株価を出さず、判定は WATCH 固定（[[BASIS-GENERATION-TTM-1]]）。")
                 L.append(f"   {_bm_r.get('note', '')}。")
                 for _rs in self._basis_mix_restated_lines(_bm_r):
                     L.append(f"   {_rs}")

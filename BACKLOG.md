@@ -5398,3 +5398,8 @@ APLD のように Q1・Q2 だけ組み替えられ、9か月累計・年度は�
 
 #### 規模の見込み
 中
+
+#### 実装の状況（2026-12-25、ブランチ `basis-generation-ttm-1`。公開は報告を見て Koichi が決める）
+- 営業CF: `common/sec_data/ocf_basis.py`（判定は1か所。同じ申告・同じ期間に投資CFの非継続事業の行が別にあれば継続事業の値、無ければ総額。派生概念 `OperatingCashFlowBasisAlignedDerived`、Layer3・normalized とも）。測定: 継続事業のタグを持つ41銘柄のうち値が変わるのは AMD・APLD・HON・NVT（TDY・TER・COHR は2021年より前の期だけ）。10-K・10-Q（累計）とも同じ申告に継続のタグがそろう。原本（10-K）の CF 計算書と一致: HON FY2025 6,075〈総額 6,408〉・AMD 6,493〈7,709〉・NVT 649.0〈465.2〉
+- 世代: `basis_mix.FIELDS` に営業CF、`ttm_calculator.mark_basis_mix` が混在の点の売上・営業利益・CapEx・営業CF・FCF を欠けにして印 `basis_recast_pending`。TANUKI は混在の間 `intrinsic_value_per_share`・上昇余地・シナリオを出さず（`mask_iv_for_pending`）、判定は WATCH 固定、`stock.html` に ⏸ の帯、report.txt に理由
+- 試算（本番の入口、別 worktree、全110銘柄）: 理論株価 AMD 179.29→166.95（−6.9%）・NVT 59.57→59.37・HON 25.21→なし。判定の変化0・保有の変化0。確認は CLAUDE_CODE_START 手順70
