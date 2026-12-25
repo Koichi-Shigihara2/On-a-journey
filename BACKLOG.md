@@ -5419,25 +5419,3 @@ APLD のように Q1・Q2 だけ組み替えられ、9か月累計・年度は�
 小〜中
 
 ---
-
-### [LENDING-MODEL-STRUCTURAL-DEFICIT-MISCLASS-1] 融資型の SOFI が構造的赤字（cash_loss 型）に入り、判定が WATCH に固定されている
-**型・処置:** 設計（STEP 0 から）
-**優先度:** 中
-**分類:** TANUKI VALUATION・金融機関の扱い
-**登録日:** 2026-12-25
-**発見:** 2026-12-25 JOBY・SOFI の確認（`is_structural_deficit` が真の10銘柄の調べ）
-**着手条件:** 次の依頼（実装は許可が出てから）。銀行の登録（`[[BANK-ACL-MACRO-SIGNAL-1]]`）の前に必要
-
-#### 内容
-- SOFI が `is_structural_deficit` の cash_loss 型に入っている。条件に当たったのは営業CF（5年平均 FCF −61.4億ドル、2年平均 −68.6億ドル、TTM の営業CF −102億ドル）。営業利益は TTM +17.6億ドルで純利益も黒字。融資型の業態（販売目的で保有する貸付金の増減など）による見かけの赤字と見られる（**内訳の行は未確認**）。
-- 効き方: 売上 8% の下限（基準 2.89億ドル）で理論株価 30.03 を出し、Policy A が発火して、丸める前は BUY だった判定が WATCH に固定される（funda 100）。STONKS には入らず、TAIL は読まない。
-- 収益の段階（`common/profitability.py`）は業種のマスター（`config/sector_master.json`）で金融・資産の重い業種を「区分なし」として除けており、構造的赤字の判定はそれと食い違う。
-- 注: `[[TANUKI-FIN-2]]`（SOFI 向けの株主資本 DCF、参考表示専用）は 2026-09-16 に完了している（`BACKLOG_DONE.md`）。融資・預金型の金融は TANUKI の判定を参考外とする、という扱いの根拠は `[[BANK-ACL-MACRO-SIGNAL-1]]` の記述（融資・預金型の金融は参考外）にある。
-- 直す案: 構造的赤字の判定から融資・預金型の業種を除く（profitability と同じ業種のマスターを使う）。除いた銘柄は「融資型のため参考外」と明示する。
-- 着手時に: 営業CFの内訳（販売目的の貸付金の増減の行）を原本で確かめる／同じ型の銘柄が登録銘柄にほかにあるか全銘柄で調べる（銀行の登録の前に必要）。
-- 影響範囲: SOFI の判定（保有のコア銘柄）、TANUKI SCORE、score_history、Market Pulse の監視銘柄の表。
-- 関連: `[[TANUKI-FIN-2]]`・`[[BANK-ACL-MACRO-SIGNAL-1]]`・`[[STRUCTURAL-DEFICIT-NOTE-DISPLAY-1]]`・`[[RESIDUAL-INCOME-MODEL-1]]`。
-- **決定（2026-12-25）と実装**: 当面は案1（金融は構造的赤字の判定・下限・Policy A から除き、FCF の DCF は参考値、判定は UNDETERMINED・理由 financial_fcf_na を stock.html の undetermined_label と report.txt のコメントに出す）。本命は残余利益モデル（`[[RESIDUAL-INCOME-MODEL-1]]`）。STEP 0 は `docs/architecture/LENDING_MODEL_STEP0.md`。実装済み（adjustments.py の financial 引数・core_calculator・pipeline の undetermined_reason・score_watcher）。本番の入口の試算（115銘柄）: SOFI だけが WATCH→UNDETERMINED（理論株価 30.03→−359.72 の参考値）、ほかの変化 0・保有10銘柄 0。公開後の確認（次の HypeCore→TANUKI の連鎖で SOFI だけが変わること、Discord の🛠）を済ませたら移設する。
-
-#### 規模の見込み
-中
