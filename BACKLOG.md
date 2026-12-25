@@ -5381,3 +5381,20 @@ APLD のように Q1・Q2 だけ組み替えられ、9か月累計・年度は�
 
 #### 規模の見込み
 中
+
+### [BASIS-GENERATION-TTM-1] 組み替えの世代がそろうまで TTM と理論株価を出さない（HON の分社・GE の登録の前提）
+**型・処置:** 実装
+**優先度:** 中
+**分類:** SEC層（Layer3・TTM）・TANUKI VALUATION
+**登録日:** 2026-12-25
+**発見:** 2026-12-25 `docs/architecture/POINT_IN_TIME_STEP0.md` 追補（HON の分社の後、TTM の売上・FCF が組み替えの前後で混ざる。公開の理論株価 25.21 も混在の値）
+**着手条件:** 次の依頼（実装は許可が出てから）。GE の登録は本件の実装の後
+
+#### 内容
+決定（2026-12-25、`POINT_IN_TIME_STEP0.md` 末尾の「決定」）: (1) 案A: 組み替えの日（`basis_mix.detect` の①〜③）より前の申告と後の申告を「世代」とし、TTM・as-of の履歴の各月は4四半期が同じ世代のときだけ値を出す。混在する点は売上・営業利益・CapEx・FCF を欠けにして印 `basis_recast_pending`、TANUKI は理論株価を出さず判定は WATCH 固定、理由を画面に出す。新ベースの値は当期欄・比較欄・同じ申告の累計の差だけ（旧ベースの比率換算はしない）。回復は4四半期が新世代になった点か、新ベースの通期の 10-K が出た年（HON は FY2026 の 10-K＝2027-02 頃） (2) 営業 CF は CapEx と同じ基準（継続事業）にそろえる規則を全銘柄に当てる（先に全銘柄で総額と継続事業の差を測る） (3) GE は本件の後に登録する。
+- 試算の結果（STEP 0 追補）: HON の理論株価 25.21→なし・判定 WATCH のまま・ほかの銘柄は変化 0。履歴は WDC 7・APP 8・APLD 4・RCAT 3・HON 5 の TTM の点が欠けになる（as-of の数え方で前後する）
+- 読み手: `common/sec_data/basis_mix.py`・`ttm_calculator.py`・`layer3_builder.py`・`multiples.py`・`profitability.py`・TANUKI の `pipeline.py`・`core_calculator.py`・HypeCore・rcc CHECK-66
+- method_change が要る（HON の理論株価が変わる）。関連: [[QUARTERLY-BASIS-MIX-1]]・[[POINT-IN-TIME-HISTORY-INTEGRITY-1]]・[[Q4-IMPLIED-BASIS-MIX-1]]・[[UNIVERSE-REBALANCE-2026Q4-1]]
+
+#### 規模の見込み
+中
