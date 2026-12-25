@@ -62,7 +62,7 @@
     }
   },
   "upside_percent": null,
-  "calculation_date": "2026-12-25T10:25:52+09:00",
+  "calculation_date": "2026-12-25T10:44:16+09:00",
   "formula": "Koichi式 v8.2.0（動的WACC + tapering DCF + FCFベース自動判定 + 成長オプション）",
   "dcf_type": "tapering",
   "growth": {
@@ -522,7 +522,6 @@
     "qx": false,
     "qy": false
   },
-  "method_change": "BASIS-GENERATION-TTM-1",
   "method_change_applied": [
     "FCF-DEFINITION-SINGLE-SOURCE-1",
     "FCF-DEFINITION-SINGLE-SOURCE-1-2",
@@ -570,28 +569,7 @@
     "SHARES-OPCO-UNITS-1",
     "BASIS-GENERATION-TTM-1"
   ],
-  "iv_move": {
-    "date": "2026-12-25T10:25:52+09:00",
-    "before": 25.214436926381936,
-    "after": 187.42137567406596,
-    "ratio": 6.433097801123866,
-    "parts": [
-      {
-        "key": "base",
-        "label": "FCFの基準",
-        "value": 163.28769053793772,
-        "detail": "1.27B→4.87B"
-      },
-      {
-        "key": "growth",
-        "label": "成長率",
-        "value": -1.0807517902537143,
-        "detail": "2.6%→2.6%"
-      }
-    ],
-    "other": 2.842170943040401e-14,
-    "method_changed": true
-  },
+  "iv_move": null,
   "basis_recast_pending": {
     "label": "理論株価を出さない（組み替えの後の4四半期がそろうまで。新しいベースの通期の10-Kが出れば戻る）",
     "recast_filed": "2026-10-22",
