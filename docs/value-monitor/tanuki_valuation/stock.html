@@ -1248,6 +1248,14 @@ function render(d) {
       <div id="eps-revision-row" style="margin-bottom:16px;padding:8px 16px;border:1px dashed rgba(148,163,184,0.35);border-radius:8px;font-size:12px;color:var(--text-dim,#94a3b8)">
         📉 EPS 予想の改定は確認できない（予想の記録が無い）
       </div>`) : ''}
+      ${d.rotce_valuation && d.rotce_valuation.available ? `
+      <div id="rotce-valuation-panel" style="margin-bottom:16px;padding:12px 16px;background:rgba(56,189,248,0.08);border:1px solid rgba(56,189,248,0.4);border-radius:8px;font-size:13px;line-height:1.7">
+        🏦 <strong>ROTCE ベースの評価（併記）</strong>: <span style="font-family:var(--mono)">$${d.rotce_valuation.intrinsic_value_per_share.toFixed(2)}</span>${d.rotce_valuation.deviation_percent != null ? `（株価との差 ${d.rotce_valuation.deviation_percent >= 0 ? '+' : ''}${d.rotce_valuation.deviation_percent.toFixed(1)}%）` : ''}<br>
+        <span style="font-size:12px">DCF の数字とは別の見方です。判定・TANUKI SCORE・メインの理論株価には使いません（融資の会社は営業CFが貸し出しの増減で赤字になり、FCFのDCFが当てはまらないため併記）。 <a id="rotce-scatter-link" href="../tanuki_score/index.html#rotce-panel" style="color:var(--accent,#38bdf8)">→ TANUKI SCORE ⑥-2 ROTCE × P/TBV 散布図</a></span><br>
+        <span style="font-size:12px">ROTCE の道筋（R2）: 今のTTM ${(d.rotce_valuation.rotce_ttm * 100).toFixed(2)}% → ${d.rotce_valuation.r2_years}年で ${(d.rotce_valuation.r2_goal_rotce * 100).toFixed(2)}%（今と会社の長期目標の下限の中間）、${d.rotce_valuation.r2_years}年目で打ち切り。
+        資本コスト ${(d.rotce_valuation.cost_of_equity * 100).toFixed(1)}%（メインと同じ Rm）。有形株主資本 1株 $${d.rotce_valuation.tce_per_share.toFixed(2)} + 残余利益 $${d.rotce_valuation.residual_income_pv_per_share.toFixed(2)}。</span><br>
+        <span style="font-size:12px">参考の R1（会社の長期目標 ROTCE ${d.rotce_valuation.target_low != null ? (d.rotce_valuation.target_low * 100).toFixed(0) + '〜' + ((d.rotce_valuation.target_high || d.rotce_valuation.target_low) * 100).toFixed(0) + '%' : '—'}、10年保って20年で資本コストへ）: ${Object.entries(d.rotce_valuation.scenarios || {}).map(([k, s]) => `${k} $${s.intrinsic_value_per_share.toFixed(2)}（R2 との差 ${((s.intrinsic_value_per_share / d.rotce_valuation.intrinsic_value_per_share - 1) * 100).toFixed(0)}%）`).join(' ／ ')}</span>
+      </div>` : ''}
       ${d.handset_growth_age && (d.handset_growth_age.status === 'stale' || d.handset_growth_age.status === 'unknown') ? `
       <div id="handset-age-banner" style="margin-bottom:16px;padding:12px 16px;background:rgba(251,191,36,0.08);border:1px solid rgba(251,191,36,0.4);border-radius:8px;font-size:13px;color:var(--yellow);line-height:1.6">
         🕰 <strong>${d.handset_growth_age.label}</strong><br>

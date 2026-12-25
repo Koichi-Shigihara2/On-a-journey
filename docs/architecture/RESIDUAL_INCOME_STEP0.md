@@ -53,3 +53,14 @@
 3. 参考表示で数か月見て、銀行（JPM・GS）の登録の回に判定へ入れるか決める（試算の前後を全銘柄で確認）。
 
 JPM・GS・HOOD 等を登録するときは、company_reported_metrics.json に会社発表の ROTCE の目標を入れるのが前提。
+
+## 7. 決定（2026-12-25）: 併記。メインの理論株価と判定は DCF のまま（実装 2026-12-26）
+
+方針（Koichi、2026-12-25）: TANUKI VALUATION は DCF の数字を比べる画面。銀行など ROTCE で比べたほうがよい業態には、ROTCE ベースの評価を**併記**する。メインの理論株価・上昇余地・判定は DCF のまま。最初に作った「残余利益をメインの理論株価にする」形（ブランチの 837c9a7fdb）は取り消した。
+
+- **メイン・判定**: SOFI は今の公開のとおり UNDETERMINED（理由 financial_fcf_na、LENDING_MODEL_STEP0.md §7）。TANUKI SCORE・判定・Discord の通知（score_watcher）は ROTCE ベースの評価を読まない（tests/test_residual_income.py の TestJudgementDoesNotReadRotceValuation で固定）。
+- **併記の置き場所**: latest.json の `rotce_valuation`（R2 の値・株価との差〈判定は付けない〉・TCE・ROTCE の道筋・資本コスト・参考の R1_low／R1_high）。stock.html の「ROTCE ベースの評価（併記）」の欄（#rotce-valuation-panel）と report.txt の [3b. ROTCE_Valuation]。
+- **資本コスト = メインの理論株価と同じ Rm（10%、βなし）**（12-15 の逆算と同じ理由で、割引率の規則を1つにする）。§3 の 17.3%・12% の列は参考のまま。
+- **値**: R2 = 7.69 ドル（1株 TCE 7.09 + 残余利益 0.61、ROTCE 今 8.34% → 5年で 14.17%〈今と目標下限 20% の中間の式〉、5年目で打ち切り）。参考の R1: R1_low（ROTCE→20%）20.61 ドル（R2 との差 +168%）、R1_high（→30%）57.53 ドル（+648%）。株価 13.36 ドル。
+- **FCFE（TANUKI-FIN-2）は残余利益に置き換えた**。参考の評価は残余利益の1つ（成長率が ROE を上回って計算不能になる場合も値が出る）。対象の判定・株数・資本コストは `calculator/residual_income.py` の1か所（fcfe.py は削除）。stock.html に FCFE を読む欄は残っていない。
+- **試算（本番の入口、115銘柄、前 = 公開のとおり）**: 理論株価・判定の変化 0（SOFI も UNDETERMINED のまま）。変わるのは SOFI の併記の欄だけ。
