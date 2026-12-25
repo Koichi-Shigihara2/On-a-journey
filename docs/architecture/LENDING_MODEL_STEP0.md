@@ -37,3 +37,9 @@ hook: 金融は `is_structural_deficit` を False にする（下限なし・印
 ## 6. 関連
 
 BACKLOG: LENDING-MODEL-STRUCTURAL-DEFICIT-MISCLASS-1（本件）・STRUCTURAL-DEFICIT-NOTE-DISPLAY-1・TANUKI-FIN-2（BACKLOG_DONE）。実装は Koichi さんの指示を待つ。
+
+## 7. 決定（2026-12-25）
+
+当面は**案1**: 金融は構造的な赤字の判定（印・売上×8%の下限・Policy A）から除き、FCF の DCF は参考値にとどめる。SOFI の判定は UNDETERMINED（理由 financial_fcf_na）で、理由を stock.html（undetermined_label）と report.txt（コメント）に出す。**本命は残余利益モデル**（RESIDUAL_INCOME_STEP0.md）。FCFE（TANUKI-FIN-2）は残余利益に置き換える方向。
+
+実装（`LENDING-MODEL-STRUCTURAL-DEFICIT-MISCLASS-1` 案1）: adjustments.py の is_structural_deficit・adjust_fcf に financial 引数、core_calculator が業種のマスターの financial を渡す、pipeline.py の undetermined_reason に financial_fcf_na を追加、score_watcher は iv_nonpositive と同じく通知する。試算（本番の入口、115銘柄）は SOFI だけが WATCH→UNDETERMINED、ほかの変化 0 を確かめた（結果は BACKLOG の該当項目）。

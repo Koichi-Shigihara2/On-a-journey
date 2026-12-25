@@ -12,6 +12,8 @@
 自体とは無関係な話題であることに留意）**
 
 **【本線】2026-11-28 から: `[[DUPLICATE-RULES-ZERO-EPIC-1]]`（二重実装の規則を0にする。0になったら機能の追加に入る）。段0＝11-29〜30 の手順55a・b・c の確認、段1＝12-01 の段2a の公開、段2＝段2a の確認の後に古い経路とデッドコードを消す、段3＝小さい種（6・5・3 は11-28 に済、二重 14→11）、段4〜6＝計算方法を変える段（段2a の公開・確認の後。MAC-11・MAC-20 は手順55c の後）。この EPIC の間は、新しい機能・改善・ゲートや手順の改善を行わない（事故を除く）。詳細は BACKLOG と `docs/architecture/DUPLICATE_RULES_AND_OLD_PATHS_2026-11-28.md`。下の番号の作業は、この本線に重ならない範囲で進める**
+**2026-12-25 の追記（融資型の扱い）**: LENDING-MODEL は当面案1（金融は構造的赤字の判定から除き、FCF の DCF は参考値、SOFI は UNDETERMINED）を実装、本命の残余利益モデルは RESIDUAL-INCOME-MODEL-1（STEP 0 は docs/architecture/RESIDUAL_INCOME_STEP0.md）。
+
 **2026-12-25 の追記（2回目）**: 質の高い成長株の2回目の5銘柄（HUBS・TTD・NFLX・DASH・ABNB）を登録（次の回: UBER・DUOL・VEEV・PATH と GE、最後に MELI・FIG）。5銘柄とも報告セグメントは1つ。NFLX は10対1の分割を split_history.yaml に追加。既存110銘柄の理論株価・判定の変化0。MU の上書きの理由に10-K の根拠を追記。
 
 **2026-12-25 の追記**: 質の高い成長株の1回目の6銘柄（CRWD・PANW・SNOW・MDB・WDAY・TEAM）を登録（残り11銘柄: HUBS・TTD・NFLX・UBER・DASH・ABNB・DUOL・MELI・VEEV・FIG・PATH）。6銘柄とも報告セグメントは1つで、Koichi の見直し待ちは増えていない（ORCL・MU・PWR・ADP・WYNN のまま）。既存104銘柄の理論株価・判定の変化0、rcc WARN 211→221（新6銘柄の分10件、内訳は BACKLOG の UNIVERSE-REBALANCE-2026Q4-1）。commit 漏れの再発防止として pre-push フック（`scripts/git_hooks/pre-push`、入れ方は START）を足した。12-24 の22:05〜22:40（JST）に壊れた版で走ったワークフローは無く、公開版が壊れていた間〈21:14〜22:16 JST〉の実行も全 success。
