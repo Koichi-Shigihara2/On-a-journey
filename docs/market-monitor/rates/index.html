@@ -70,6 +70,7 @@
     tr.sel td{background:var(--sur2);font-weight:600}
     .bad-line{--c:var(--red)}
     #crRules td:nth-child(2),#crRules th:nth-child(2){text-align:left;white-space:normal}
+    #csWarn td:last-child,#csWarn th:last-child,#csSec td:nth-child(2),#csSec th:nth-child(2){text-align:left;white-space:normal}
     .crbadge{display:inline-block;font-size:13px;font-weight:700;padding:1px 10px;border:2px solid var(--c);margin-right:8px;vertical-align:2px}
     .crbadge.bad{background:color-mix(in oklab,var(--red) 70%,transparent);color:#fff}
     .crbadge.mid{background:color-mix(in oklab,var(--amb) 25%,transparent)}
@@ -168,9 +169,16 @@
     <h3>段の決まりと、過去の当たり方</h3>
     <div class="scroll" id="crRules"></div>
     <ul class="plain" id="crNotes" style="margin-top:8px"></ul>
+    <h3>個別企業の信用の弱り（倒産距離）</h3>
+    <p class="small">株価と決算の数字から、会社の価値が借金の返済の点までどれだけ離れているか（倒産距離）を出します。小さいほど危ない。CDS の代わりの目安です。</p>
+    <div class="verdict na" id="csVerdict" style="margin:8px 0 6px"><h1 style="font-size:17px">読み込み中…</h1></div>
+    <div class="scroll" id="csWarn"></div>
+    <h3>SEC の届出の印（直近1年）</h3>
+    <div class="scroll" id="csSec"></div>
+    <ul class="plain" id="csNotes" style="margin-top:8px"></ul>
     <h3>分からないこと</h3>
     <ul class="plain">
-      <li>個別の企業の信用の悪化は、この枠では分かりません（市場全体の値です）。</li>
+      <li>倒産距離は株価から作るので、株価が急に崩れる事故（コロナの時のクルーズ会社など）は当日まで分かりません。弱っていく型（借金の多い会社の業績の悪化）は数か月前に低くなりました。</li>
       <li>格付けごとの値は、無料で取れるのが直近3年分だけです。2026年12月から毎日保存して履歴をためています。「低い格付けから広がる」の添え書きが効くかは、まだ確かめられていません。</li>
       <li>有料の CDS（信用保険の値段）は使っていません。当日の動きは、ハイイールド社債の ETF（HYG）の値動きで見ています。</li>
     </ul>
@@ -594,6 +602,35 @@
   }).catch(e => {
     console.error('[rates] credit load', e);
     $('crVerdict').innerHTML = '<h1 style="font-size:18px">クレジットのデータを読み込めませんでした</h1>';
+  });
+  // ── 個別企業（data/credit_single.json、src/market/rates/credit_single.py） ──
+  function csMain(d) {
+    const cs = d.companies || [], r = d.rules, n = d.counts;
+    const warn = cs.filter(x => x.status === 'warn');
+    const el = $('csVerdict');
+    el.className = 'verdict ' + (warn.length ? 'bad' : 'good');
+    el.innerHTML = `<h1 style="font-size:17px">${warn.length ? `要注意は ${warn.length}社` : '要注意の会社はありません'}</h1>` +
+      `<p class="small">深い段の ${cs.length}社を見ています（判定しない ${n.gray}社）。${esc(String(d.generated_at || '').slice(0, 10))} 作成。</p>`;
+    const link = t => `<a href="../../value-monitor/tanuki_valuation/stock.html?ticker=${encodeURIComponent(t)}">${esc(t)}</a>`;
+    $('csWarn').innerHTML = warn.length ? table(['銘柄', '倒産距離', '26週の変化', '借金 ÷ 時価総額', '理由'],
+      warn.map(x => [link(x.ticker), num(x.dd), has(x.chg26) ? sgn(x.chg26) : '—', num(x.lev), esc((x.reasons || []).concat((x.sec || []).filter(m => m.severe).map(m => m.label)).join('・'))])) : '';
+    const sec = cs.filter(x => (x.sec || []).length);
+    $('csSec').innerHTML = sec.length ? table(['銘柄', '届出', '提出日', '倒産距離'],
+      sec.flatMap(x => x.sec.map(m => [link(x.ticker), m.url ? `<a href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.label)}</a>` : esc(m.label), ymd(m.date), num(x.dd)])))
+      : '<p class="small">事業継続の疑義・破産・上場基準の不適合・決算の訂正・提出の遅れの届出はありません。</p>';
+    const gray = cs.filter(x => x.status === 'gray');
+    $('csNotes').innerHTML = [
+      `要注意の決まり: 借金 ÷ 時価総額が ${r.leverage} 以上で、倒産距離が ${r.dd} 未満、または ${r.drop_weeks}週で ${r.drop} 以上下がって ${r.drop_level} 未満。事業継続の疑義・破産（8-K 1.03）の届出も要注意にします。ほかの届出は並べるだけです。`,
+      '検証: 信用が大きく傷んだ14社のうち11社で、前もって倒産距離が 1.5 未満でした。健全な大型株27社で 1.5 未満だった週は約1.5%。',
+      '借金の小さい成長株は、株の振れが大きいだけで倒産距離が低く出るので、借金 ÷ 時価総額 0.5 未満は要注意にしません（この線は推測）。そうした会社の危うさは事業継続の疑義の届出で見ます。',
+      gray.length ? `判定しない: ${gray.map(x => `${esc(x.ticker)}（${esc(x.why)}）`).join('、')}` : ''
+    ].filter(Boolean).map(x => `<li>${x}</li>`).join('');
+  }
+  fetch('data/credit_single.json?t=' + Date.now()).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(d => {
+    try { csMain(d); } catch (e) { console.error('[rates] csMain', e); }
+  }).catch(e => {
+    console.error('[rates] credit_single load', e);
+    $('csVerdict').innerHTML = '<h1 style="font-size:17px">個別企業のデータを読み込めませんでした</h1>';
   });
   const histBox = $('histBox');
   if (histBox) histBox.addEventListener('toggle', () => { if (histBox.open) charts.forEach(c => c.resize()); });

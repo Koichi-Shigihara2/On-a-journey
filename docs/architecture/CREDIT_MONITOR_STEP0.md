@@ -31,7 +31,18 @@
 
 - `docs/market-monitor/rates/data/credit.json`（Macro_Data_Update の「Build rates credit data」が毎日作る）。画面は `docs/market-monitor/rates/index.html` の `#credit`。
 
+## 個別企業（src/market/rates/credit_single.py）
+
+- 対象: 決算の normalized がある深い段の全社（いま112社）。保有の有無はファイルに書かない（金利画面は鍵なしで見える）。
+- 倒産距離（Bharath-Shumway の単純版）: E＝終値×株数（SharesBasic、無ければ SharesDiluted）、F＝流動負債＋0.5×固定負債（負債＝総資産−純資産）、σE＝252営業日の年率の振れ、σD＝0.05＋0.25σE、μ＝1年の株価の変化（−90%〜+100%）。週ごと（金曜の週の最後の終値）。
+- 要注意: F÷E ≥ 0.5 で、倒産距離 < 1.5、または 26週で 2 以上下がって 2.5 未満。事業継続の疑義（docs/common/risk_marks の latest.going_concern = doubt）と 8-K 1.03（docs/common/event_marks）も要注意。3.01・4.02・NT 10-K/10-Q は届出の印として並べるだけ。
+- F÷E ≥ 0.5 の線は推測: 検証で事前に点いた事例は F/E 1.4 以上。深い段は振れの大きい成長株が多く、線が無いと借金の小さい会社（例: SOUN F/E 0.34 で倒産距離 0.76）が点く。
+- 判定しない: 金融（config/sector_master.json の financial）、決算の数字・株価（252営業日）が足りない、株数の提出が400日より古い、株数の最後の提出の後に株式分割（config/split_history.yaml）。26週の中に分割があれば26週の変化は使わない。
+- 検証: 14社で11社が事前に 1.5 未満、健全な大型27社で 1.5 未満の週は約1.5%（credit-backtest/results_single_name.txt。株価は Yahoo、負債は SEC companyfacts で計算。本番は保存済みの normalized と daily で計算するので、値は少し違う）。弱っていく型（BA 10週前・OXY 18週前）は先行、急な事故（コロナのクルーズ・INTC）は当日。
+- 出力: `docs/market-monitor/rates/data/credit_single.json`（Macro_Data_Update の「Build rates single-name credit data」が毎日作る）。画面は `#credit` の「個別企業の信用の弱り」。
+
 ## これから
 
-- 個別企業の信用悪化（倒産距離＝簡易 Merton、SEC 8-K 2.04・1.03 と継続企業の注記）。検証は 14 社で 11 社が事前に低い値、健全な 27 社の点灯週は約 1.5%（credit-backtest/results_single_name.txt）。
+- 8-K 2.04（債務の期限の前倒し）を出来事の印（common/event_marks.py の ITEM_LABELS）に足すか（別の仕組みの変更。本人に確認）。
+- PORTFOLIO の帯に、保有のうち要注意の数を出す（PORTFOLIO 側で credit_single.json と保有を突き合わせる）。
 - MACRO PULSE の HY の表示をこの区画へ寄せる（MACRO PULSE 側の変更）。

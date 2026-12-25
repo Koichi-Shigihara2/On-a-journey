@@ -80,6 +80,10 @@ jobs:
       - name: Build rates credit data
         run: python src/market/rates/credit_monitor.py
 
+      # 同じ区画の下の段: 個別企業の倒産距離と SEC の届出の印（保存済みの株価・決算・印を読むだけ）
+      - name: Build rates single-name credit data
+        run: python src/market/rates/credit_single.py
+
       - name: Commit and push rates page data
         run: |
           git add docs/market-monitor/rates/data/

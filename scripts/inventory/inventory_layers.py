@@ -1103,6 +1103,9 @@ _RATES.update(
         "docs/market-monitor/rates/data/credit.json":
             "金利画面の区画「クレジット」のデータ（HY スプレッドの段〈平常・注意・警戒・危機〉と当たった条件・格付けごとの上乗せ金利と CCC−BB の差・HYG の前日比・週次の推移・過去の当たり方）。"
             "Macro_Data_Update が macro_outlook.py の後に credit_monitor.py で毎日作り直す（docs/architecture/CREDIT_MONITOR_STEP0.md）",
+        "docs/market-monitor/rates/data/credit_single.json":
+            "金利画面の区画「クレジット」の下の段（深い段の各社の倒産距離〈簡易 Merton〉・26週の変化・借金÷時価総額・要注意の理由・SEC の届出の印〈risk_marks・event_marks を読む〉）。"
+            "Macro_Data_Update が credit_monitor.py の後に credit_single.py で毎日作り直す。保有の有無は書かない",
         "docs/market-monitor/rates/data/macro_outlook.json":
             "金利画面の⑥ 物価と雇用の見通し（コアPCE・失業率の回帰の道筋・利上げの残りの回数と利下げ条件の月の3シナリオ・失業率が上がる危険と見張り）。"
             "Macro_Data_Update が rate_turn.py の後に macro_outlook.py で毎日作り直す。市場の予想は使わない（[[MACRO-OUTLOOK-1]]）",
