@@ -1,7 +1,7 @@
 {
  "_schema_version": "1.0",
  "_description": "業種のマスター（common/sector_master.py が機械で作る。手で書かない）。主は yfinance の sector・industry、SIC・社名は控え。区分と写像は本モジュールの定数（業種の名前の規則）で決める。読み手は [[SECTOR-MASTER-ADOPT-1]] で寄せる",
- "generated_at": "2026-12-25T04:26:44+00:00",
+ "generated_at": "2026-12-25T14:40:52+00:00",
  "tickers": {
   "AAPL": {
    "sector": "Technology",
@@ -666,6 +666,23 @@
    "damodaran_industry": "Software (System & Application)",
    "etf": "XLK"
   },
+  "DUOL": {
+   "sector": "Technology",
+   "industry": "Software - Application",
+   "sic": 7372,
+   "sic_description": "Services-Prepackaged Software",
+   "entity_name": "Duolingo, Inc.",
+   "cyclical": false,
+   "mega_tech": false,
+   "financial": {
+    "value": false,
+    "basis": "sector+sic"
+   },
+   "unclassified": null,
+   "eps_category": "Technology",
+   "damodaran_industry": "Software (System & Application)",
+   "etf": "XLK"
+  },
   "ELF": {
    "sector": "Consumer Defensive",
    "industry": "Household & Personal Products",
@@ -818,6 +835,23 @@
    "eps_category": "Technology",
    "damodaran_industry": "Software (System & Application)",
    "etf": "XLK"
+  },
+  "GE": {
+   "sector": "Industrials",
+   "industry": "Aerospace & Defense",
+   "sic": 3600,
+   "sic_description": "Electronic & Other Electrical Equipment (No Computer Equip)",
+   "entity_name": "GENERAL ELECTRIC CO",
+   "cyclical": false,
+   "mega_tech": false,
+   "financial": {
+    "value": false,
+    "basis": "sector+sic"
+   },
+   "unclassified": null,
+   "eps_category": "宇宙・航空",
+   "damodaran_industry": "Aerospace/Defense",
+   "etf": "XLI"
   },
   "GEV": {
    "sector": "Industrials",
@@ -1465,6 +1499,23 @@
    "damodaran_industry": "Software (System & Application)",
    "etf": "XLK"
   },
+  "PATH": {
+   "sector": "Technology",
+   "industry": "Software - Infrastructure",
+   "sic": 7372,
+   "sic_description": "Services-Prepackaged Software",
+   "entity_name": "UiPath, Inc.",
+   "cyclical": false,
+   "mega_tech": false,
+   "financial": {
+    "value": false,
+    "basis": "sector+sic"
+   },
+   "unclassified": null,
+   "eps_category": "Technology",
+   "damodaran_industry": "Software (System & Application)",
+   "etf": "XLK"
+  },
   "PAYS": {
    "sector": "Technology",
    "industry": "Software - Infrastructure",
@@ -1839,6 +1890,23 @@
    "damodaran_industry": "Advertising",
    "etf": "XLC"
   },
+  "UBER": {
+   "sector": "Technology",
+   "industry": "Software - Application",
+   "sic": 7389,
+   "sic_description": "Services-Business Services, NEC",
+   "entity_name": "Uber Technologies, Inc",
+   "cyclical": false,
+   "mega_tech": false,
+   "financial": {
+    "value": false,
+    "basis": "sector+sic"
+   },
+   "unclassified": null,
+   "eps_category": "Technology",
+   "damodaran_industry": "Software (System & Application)",
+   "etf": "XLK"
+  },
   "V": {
    "sector": "Financial Services",
    "industry": "Credit Services",
@@ -1855,6 +1923,23 @@
    "eps_category": "Technology",
    "damodaran_industry": "Financial Svcs. (Non-bank & Insurance)",
    "etf": "XLF"
+  },
+  "VEEV": {
+   "sector": "Healthcare",
+   "industry": "Health Information Services",
+   "sic": 7372,
+   "sic_description": "Services-Prepackaged Software",
+   "entity_name": "VEEVA SYSTEMS INC",
+   "cyclical": false,
+   "mega_tech": false,
+   "financial": {
+    "value": false,
+    "basis": "sector+sic"
+   },
+   "unclassified": null,
+   "eps_category": "ヘルスケア / バイオ",
+   "damodaran_industry": "Heathcare Information and Technology",
+   "etf": "XLV"
   },
   "VRT": {
    "sector": "Industrials",

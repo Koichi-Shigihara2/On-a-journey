@@ -1,0 +1,953 @@
+{
+  "ticker": "DUOL",
+  "last_updated": "2026-12-25T23:47:08.472278",
+  "quarters": [
+    {
+      "gaap_eps": 0.5440616863609052,
+      "adjusted_eps": 1.3155410658398012,
+      "gaap_net_income": 27165000.0,
+      "adjusted_net_income": 65684965.41738128,
+      "diluted_shares_used": 49930000.0,
+      "adjustments": [
+        {
+          "item_id": "sbc",
+          "item_name": "株式報酬費用",
+          "amount": 47477000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "非現金費用",
+          "extracted_from": "us-gaap:ShareBasedCompensation",
+          "category": "株式報酬関連",
+          "net_amount": 36261498.15840526,
+          "tax_rate_applied": 0.23623021340006187
+        },
+        {
+          "item_id": "amortization_intangibles",
+          "item_name": "無形資産償却費",
+          "amount": 2957000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "買収関連無形資産の償却",
+          "extracted_from": "us-gaap:AmortizationOfIntangibleAssets",
+          "category": "買収・統合関連",
+          "net_amount": 2258467.258976017,
+          "tax_rate_applied": 0.23623021340006187
+        }
+      ],
+      "net_adjustment_total": 38519965.41738128,
+      "filing_date": "2026-09-30",
+      "form": "10-Q",
+      "sector": "Technology",
+      "revenue": 309007000.0,
+      "diluted_shares": 49930000.0,
+      "period_end": "2026-09-30",
+      "fiscal_year": 2026,
+      "quarter": 3,
+      "tax_expense": 8402000.0,
+      "pretax_income": 35567000.0,
+      "ai_analysis": {
+        "health": "過大調整",
+        "comment": "調整項目はSBC（恒常的人材関連非現金コスト）と無形資産償却（買収後定期的に発生）の2つで、Adjusted EPSがGAAPの約2.4倍に跳ね上がる大きな調整となっている。これらは一過性ではなく毎期発生する性質のため、市場がGAAP EPSで判断する場合に企業の実力（特に非現金項目を除いた運用効率）が過小評価される可能性がある。ただしSBCは株主希薄化の実質コストであるため、調整依存の評価は過大評価リスクを伴う。投資家は調整の持続可能性とキャッシュフローへの影響を慎重に検証する必要がある。",
+        "sources": [
+          {
+            "item": "sbc",
+            "snippet": "株式報酬費用は非現金費用としてadd_backされているが、テック企業では毎期継続的に発生する恒常的コストであり一過性ではない",
+            "confidence": 0.2
+          },
+          {
+            "item": "amortization_intangibles",
+            "snippet": "買収関連無形資産の償却は定期的に発生する非現金費用であり、買収・統合関連カテゴリでも恒常的な調整項目に該当する",
+            "confidence": 0.2
+          }
+        ]
+      }
+    },
+    {
+      "gaap_eps": 0.6627490955607523,
+      "adjusted_eps": 1.2631034155816736,
+      "gaap_net_income": 33158000.0,
+      "adjusted_net_income": 63194326.98496671,
+      "diluted_shares_used": 50031000.0,
+      "adjustments": [
+        {
+          "item_id": "sbc",
+          "item_name": "株式報酬費用",
+          "amount": 38210000.0,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "非現金費用",
+          "extracted_from": "us-gaap:ShareBasedCompensation",
+          "category": "株式報酬関連",
+          "net_amount": 27927681.082749195,
+          "tax_rate_applied": 0.2691002072036327
+        },
+        {
+          "item_id": "amortization_intangibles",
+          "item_name": "無形資産償却費",
+          "amount": 2885000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "買収関連無形資産の償却",
+          "extracted_from": "us-gaap:AmortizationOfIntangibleAssets",
+          "category": "買収・統合関連",
+          "net_amount": 2108645.9022175195,
+          "tax_rate_applied": 0.2691002072036327
+        }
+      ],
+      "net_adjustment_total": 30036326.984966714,
+      "filing_date": "2026-06-30",
+      "form": "10-Q",
+      "sector": "Technology",
+      "revenue": 298454000.0,
+      "diluted_shares": 50031000.0,
+      "period_end": "2026-06-30",
+      "fiscal_year": 2026,
+      "quarter": 2,
+      "tax_expense": 12208000.0,
+      "pretax_income": 45366000.0
+    },
+    {
+      "gaap_eps": 0.8871741482434116,
+      "adjusted_eps": 1.4404921694521793,
+      "gaap_net_income": 43460000.0,
+      "adjusted_net_income": 70565389.90495391,
+      "diluted_shares_used": 48987000.0,
+      "adjustments": [
+        {
+          "item_id": "sbc",
+          "item_name": "株式報酬費用",
+          "amount": 34647000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "非現金費用",
+          "extracted_from": "us-gaap:ShareBasedCompensation",
+          "category": "株式報酬関連",
+          "net_amount": 27105389.904953916,
+          "tax_rate_applied": 0.21766993087557604
+        }
+      ],
+      "net_adjustment_total": 27105389.904953916,
+      "filing_date": "2026-03-31",
+      "form": "10-Q",
+      "sector": "Technology",
+      "revenue": 291967000.0,
+      "diluted_shares": 48987000.0,
+      "period_end": "2026-03-31",
+      "fiscal_year": 2026,
+      "quarter": 1,
+      "tax_expense": 12092000.0,
+      "pretax_income": 55552000.0
+    },
+    {
+      "gaap_eps": 0.8684689906433717,
+      "adjusted_eps": -3.9305705059203446,
+      "gaap_net_income": 41954000.0,
+      "adjusted_net_income": -189878000.0,
+      "diluted_shares_used": 48308000.0,
+      "adjustments": [
+        {
+          "item_id": "sbc",
+          "item_name": "株式報酬費用",
+          "amount": 36262000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "非現金費用",
+          "extracted_from": "us-gaap:ShareBasedCompensation",
+          "category": "株式報酬関連",
+          "net_amount": 28646980.0,
+          "tax_rate_applied": 0.21
+        },
+        {
+          "item_id": "tax_one_time_dta",
+          "item_name": "DTA認識（繰延税金資産）除外",
+          "amount": -231832000.0,
+          "net_amount": -231832000.0,
+          "note": "tax_expense=-231,655,000, median_normal_tax=177,000"
+        }
+      ],
+      "net_adjustment_total": -231832000.0,
+      "filing_date": "2025-12-31",
+      "form": "10-K",
+      "sector": "Technology",
+      "revenue": 282868000.0,
+      "diluted_shares": 48308000.0,
+      "period_end": "2025-12-31",
+      "fiscal_year": 2025,
+      "quarter": 4,
+      "tax_expense": -231655000.0,
+      "pretax_income": -189701000.0
+    },
+    {
+      "gaap_eps": 5.945690216506593,
+      "adjusted_eps": 0.9415594986163113,
+      "gaap_net_income": 292195000.0,
+      "adjusted_net_income": 46272000.0,
+      "diluted_shares_used": 49144000.0,
+      "adjustments": [
+        {
+          "item_id": "sbc",
+          "item_name": "株式報酬費用",
+          "amount": 35565000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "非現金費用",
+          "extracted_from": "us-gaap:ShareBasedCompensation",
+          "category": "株式報酬関連",
+          "net_amount": 28096350.0,
+          "tax_rate_applied": 0.21
+        },
+        {
+          "item_id": "amortization_intangibles",
+          "item_name": "無形資産償却費",
+          "amount": 2280000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "買収関連無形資産の償却",
+          "extracted_from": "us-gaap:AmortizationOfIntangibleAssets",
+          "category": "買収・統合関連",
+          "net_amount": 1801200.0,
+          "tax_rate_applied": 0.21
+        },
+        {
+          "item_id": "tax_one_time_dta",
+          "item_name": "DTA認識（繰延税金資産）除外",
+          "amount": -245923000.0,
+          "net_amount": -245923000.0,
+          "note": "tax_expense=-245,746,000, median_normal_tax=177,000"
+        }
+      ],
+      "net_adjustment_total": -245923000.0,
+      "filing_date": "2025-09-30",
+      "form": "10-Q",
+      "sector": "Technology",
+      "revenue": 271713000.0,
+      "diluted_shares": 49144000.0,
+      "period_end": "2025-09-30",
+      "fiscal_year": 2025,
+      "quarter": 3,
+      "tax_expense": -245746000.0,
+      "pretax_income": 46449000.0
+    },
+    {
+      "gaap_eps": 0.9138979591836734,
+      "adjusted_eps": 1.635828159750445,
+      "gaap_net_income": 44781000.0,
+      "adjusted_net_income": 80155579.8277718,
+      "diluted_shares_used": 49000000.0,
+      "adjustments": [
+        {
+          "item_id": "sbc",
+          "item_name": "株式報酬費用",
+          "amount": 34592000.0,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "非現金費用",
+          "extracted_from": "us-gaap:ShareBasedCompensation",
+          "category": "株式報酬関連",
+          "net_amount": 33349071.087190527,
+          "tax_rate_applied": 0.035931108719052744
+        },
+        {
+          "item_id": "amortization_intangibles",
+          "item_name": "無形資産償却費",
+          "amount": 2101000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "買収関連無形資産の償却",
+          "extracted_from": "us-gaap:AmortizationOfIntangibleAssets",
+          "category": "買収・統合関連",
+          "net_amount": 2025508.7405812703,
+          "tax_rate_applied": 0.035931108719052744
+        }
+      ],
+      "net_adjustment_total": 35374579.8277718,
+      "filing_date": "2025-06-30",
+      "form": "10-Q",
+      "sector": "Technology",
+      "revenue": 252265000.0,
+      "diluted_shares": 49000000.0,
+      "period_end": "2025-06-30",
+      "fiscal_year": 2025,
+      "quarter": 2,
+      "tax_expense": 1669000.0,
+      "pretax_income": 46450000.0
+    },
+    {
+      "gaap_eps": 0.7244778027506856,
+      "adjusted_eps": 1.3617801734241557,
+      "gaap_net_income": 35135000.0,
+      "adjusted_net_income": 66042253.070551276,
+      "diluted_shares_used": 48497000.0,
+      "adjustments": [
+        {
+          "item_id": "sbc",
+          "item_name": "株式報酬費用",
+          "amount": 31018000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "非現金費用",
+          "extracted_from": "us-gaap:ShareBasedCompensation",
+          "category": "株式報酬関連",
+          "net_amount": 30907253.070551272,
+          "tax_rate_applied": 0.003570408454727221
+        }
+      ],
+      "net_adjustment_total": 30907253.070551272,
+      "filing_date": "2025-03-31",
+      "form": "10-Q",
+      "sector": "Technology",
+      "revenue": 230743000.0,
+      "diluted_shares": 48497000.0,
+      "period_end": "2025-03-31",
+      "fiscal_year": 2025,
+      "quarter": 1,
+      "tax_expense": -125000.0,
+      "pretax_income": 35010000.0
+    },
+    {
+      "gaap_eps": 0.29525912401010596,
+      "adjusted_eps": 0.6134646859656406,
+      "gaap_net_income": 13907000.0,
+      "adjusted_net_income": 28894800.17366764,
+      "diluted_shares_used": 47101000.0,
+      "adjustments": [
+        {
+          "item_id": "sbc",
+          "item_name": "株式報酬費用",
+          "amount": 29787000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "非現金費用",
+          "extracted_from": "us-gaap:ShareBasedCompensation",
+          "category": "株式報酬関連",
+          "net_amount": 14987800.173667641,
+          "tax_rate_applied": 0.49683418358117154
+        }
+      ],
+      "net_adjustment_total": 14987800.173667641,
+      "filing_date": "2024-12-31",
+      "form": "10-K",
+      "sector": "Technology",
+      "revenue": 209550000.0,
+      "diluted_shares": 47101000.0,
+      "period_end": "2024-12-31",
+      "fiscal_year": 2024,
+      "quarter": 4,
+      "tax_expense": 13732000.0,
+      "pretax_income": 27639000.0
+    },
+    {
+      "gaap_eps": 0.48698117534240865,
+      "adjusted_eps": 1.0424377847693578,
+      "gaap_net_income": 23360000.0,
+      "adjusted_net_income": 50004698.097601324,
+      "diluted_shares_used": 47969000.0,
+      "adjustments": [
+        {
+          "item_id": "sbc",
+          "item_name": "株式報酬費用",
+          "amount": 28959000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "非現金費用",
+          "extracted_from": "us-gaap:ShareBasedCompensation",
+          "category": "株式報酬関連",
+          "net_amount": 26644698.097601324,
+          "tax_rate_applied": 0.07991649927133798
+        }
+      ],
+      "net_adjustment_total": 26644698.097601324,
+      "filing_date": "2024-09-30",
+      "form": "10-Q",
+      "sector": "Technology",
+      "revenue": 192594000.0,
+      "diluted_shares": 47969000.0,
+      "period_end": "2024-09-30",
+      "fiscal_year": 2024,
+      "quarter": 3,
+      "tax_expense": 2029000.0,
+      "pretax_income": 25389000.0
+    },
+    {
+      "gaap_eps": 0.5097550764077873,
+      "adjusted_eps": 0.9845725617321127,
+      "gaap_net_income": 24351000.0,
+      "adjusted_net_income": 47033031.27394302,
+      "diluted_shares_used": 47770000.0,
+      "adjustments": [
+        {
+          "item_id": "sbc",
+          "item_name": "株式報酬費用",
+          "amount": 26746000.0,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "非現金費用",
+          "extracted_from": "us-gaap:ShareBasedCompensation",
+          "category": "株式報酬関連",
+          "net_amount": 22682031.273943026,
+          "tax_rate_applied": 0.15194678554015462
+        }
+      ],
+      "net_adjustment_total": 22682031.273943026,
+      "filing_date": "2024-06-30",
+      "form": "10-Q",
+      "sector": "Technology",
+      "revenue": 178327000.0,
+      "diluted_shares": 47770000.0,
+      "period_end": "2024-06-30",
+      "fiscal_year": 2024,
+      "quarter": 2,
+      "tax_expense": 4363000.0,
+      "pretax_income": 28714000.0
+    },
+    {
+      "gaap_eps": 0.569256435706291,
+      "adjusted_eps": 1.074335673276621,
+      "gaap_net_income": 26956000.0,
+      "adjusted_net_income": 50873017.13666783,
+      "diluted_shares_used": 47353000.0,
+      "adjustments": [
+        {
+          "item_id": "sbc",
+          "item_name": "株式報酬費用",
+          "amount": 24985000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "非現金費用",
+          "extracted_from": "us-gaap:ShareBasedCompensation",
+          "category": "株式報酬関連",
+          "net_amount": 23917017.13666783,
+          "tax_rate_applied": 0.04274496151019303
+        }
+      ],
+      "net_adjustment_total": 23917017.13666783,
+      "filing_date": "2024-03-31",
+      "form": "10-Q",
+      "sector": "Technology",
+      "revenue": 167553000.0,
+      "diluted_shares": 47353000.0,
+      "period_end": "2024-03-31",
+      "fiscal_year": 2024,
+      "quarter": 1,
+      "tax_expense": -1105000.0,
+      "pretax_income": 25851000.0
+    },
+    {
+      "gaap_eps": 0.2604574179957869,
+      "adjusted_eps": 0.731416871581573,
+      "gaap_net_income": 12117000.0,
+      "adjusted_net_income": 34026975.69971794,
+      "diluted_shares_used": 46522000.0,
+      "adjustments": [
+        {
+          "item_id": "sbc",
+          "item_name": "株式報酬費用",
+          "amount": 25002000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "非現金費用",
+          "extracted_from": "us-gaap:ShareBasedCompensation",
+          "category": "株式報酬関連",
+          "net_amount": 21909975.699717943,
+          "tax_rate_applied": 0.12367107832501627
+        }
+      ],
+      "net_adjustment_total": 21909975.699717943,
+      "filing_date": "2023-12-31",
+      "form": "10-K",
+      "sector": "Technology",
+      "revenue": 150985000.0,
+      "diluted_shares": 46522000.0,
+      "period_end": "2023-12-31",
+      "fiscal_year": 2023,
+      "quarter": 4,
+      "tax_expense": 1710000.0,
+      "pretax_income": 13827000.0
+    },
+    {
+      "gaap_eps": 0.059792101563498484,
+      "adjusted_eps": 0.5784253645112795,
+      "gaap_net_income": 2807000.0,
+      "adjusted_net_income": 27154757.162346523,
+      "diluted_shares_used": 46946000.0,
+      "adjustments": [
+        {
+          "item_id": "sbc",
+          "item_name": "株式報酬費用",
+          "amount": 25432000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "非現金費用",
+          "extracted_from": "us-gaap:ShareBasedCompensation",
+          "category": "株式報酬関連",
+          "net_amount": 24347757.162346523,
+          "tax_rate_applied": 0.04263301500682128
+        }
+      ],
+      "net_adjustment_total": 24347757.162346523,
+      "filing_date": "2023-09-30",
+      "form": "10-Q",
+      "sector": "Technology",
+      "revenue": 137624000.0,
+      "diluted_shares": 46946000.0,
+      "period_end": "2023-09-30",
+      "fiscal_year": 2023,
+      "quarter": 3,
+      "tax_expense": 125000.0,
+      "pretax_income": 2932000.0
+    },
+    {
+      "gaap_eps": 0.07947175285884964,
+      "adjusted_eps": 0.4791572793992149,
+      "gaap_net_income": 3725000.0,
+      "adjusted_net_income": 22459060.0,
+      "diluted_shares_used": 46872000.0,
+      "adjustments": [
+        {
+          "item_id": "sbc",
+          "item_name": "株式報酬費用",
+          "amount": 23714000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "非現金費用",
+          "extracted_from": "us-gaap:ShareBasedCompensation",
+          "category": "株式報酬関連",
+          "net_amount": 18734060.0,
+          "tax_rate_applied": 0.21
+        }
+      ],
+      "net_adjustment_total": 18734060.0,
+      "filing_date": "2023-06-30",
+      "form": "10-Q",
+      "sector": "Technology",
+      "revenue": 126839000.0,
+      "diluted_shares": 46872000.0,
+      "period_end": "2023-06-30",
+      "fiscal_year": 2023,
+      "quarter": 2,
+      "tax_expense": -1315000.0,
+      "pretax_income": 2410000.0
+    },
+    {
+      "gaap_eps": -0.06356787631099513,
+      "adjusted_eps": 0.43293540667699604,
+      "gaap_net_income": -2582000.0,
+      "adjusted_net_income": 17584970.348406225,
+      "diluted_shares_used": 40618000.0,
+      "adjustments": [
+        {
+          "item_id": "sbc",
+          "item_name": "株式報酬費用",
+          "amount": 21073000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "非現金費用",
+          "extracted_from": "us-gaap:ShareBasedCompensation",
+          "category": "株式報酬関連",
+          "net_amount": 20166970.348406225,
+          "tax_rate_applied": 0.042994810971089696
+        }
+      ],
+      "net_adjustment_total": 20166970.348406225,
+      "filing_date": "2023-03-31",
+      "form": "10-Q",
+      "sector": "Technology",
+      "revenue": 115661000.0,
+      "diluted_shares": 40618000.0,
+      "period_end": "2023-03-31",
+      "fiscal_year": 2023,
+      "quarter": 1,
+      "tax_expense": -116000.0,
+      "pretax_income": -2698000.0
+    },
+    {
+      "gaap_eps": -0.3529262731188244,
+      "adjusted_eps": 0.1320599232939902,
+      "gaap_net_income": -13930000.0,
+      "adjusted_net_income": 5212405.172413792,
+      "diluted_shares_used": 39470000.0,
+      "adjustments": [
+        {
+          "item_id": "sbc",
+          "item_name": "株式報酬費用",
+          "amount": 20632000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "非現金費用",
+          "extracted_from": "us-gaap:ShareBasedCompensation",
+          "category": "株式報酬関連",
+          "net_amount": 19142405.172413792,
+          "tax_rate_applied": 0.07219827586206896
+        }
+      ],
+      "net_adjustment_total": 19142405.172413792,
+      "filing_date": "2022-12-31",
+      "form": "10-K",
+      "sector": "Technology",
+      "revenue": 103824000.0,
+      "diluted_shares": 39470000.0,
+      "period_end": "2022-12-31",
+      "fiscal_year": 2022,
+      "quarter": 4,
+      "tax_expense": 938000.0,
+      "pretax_income": -12992000.0
+    },
+    {
+      "gaap_eps": -0.46399013910899806,
+      "adjusted_eps": 0.04990717637916958,
+      "gaap_net_income": -18445000.0,
+      "adjusted_net_income": 1983959.9826011285,
+      "diluted_shares_used": 39753000.0,
+      "adjustments": [
+        {
+          "item_id": "sbc",
+          "item_name": "株式報酬費用",
+          "amount": 20488000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "非現金費用",
+          "extracted_from": "us-gaap:ShareBasedCompensation",
+          "category": "株式報酬関連",
+          "net_amount": 20428959.98260113,
+          "tax_rate_applied": 0.0028816876903001304
+        }
+      ],
+      "net_adjustment_total": 20428959.98260113,
+      "filing_date": "2022-09-30",
+      "form": "10-Q",
+      "sector": "Technology",
+      "revenue": 96065000.0,
+      "diluted_shares": 39753000.0,
+      "period_end": "2022-09-30",
+      "fiscal_year": 2022,
+      "quarter": 3,
+      "tax_expense": 53000.0,
+      "pretax_income": -18392000.0
+    },
+    {
+      "gaap_eps": -0.38307786321739573,
+      "adjusted_eps": 0.0737798961784406,
+      "gaap_net_income": -15045000.0,
+      "adjusted_net_income": 2897631.6425120756,
+      "diluted_shares_used": 39274000.0,
+      "adjustments": [
+        {
+          "item_id": "sbc",
+          "item_name": "株式報酬費用",
+          "amount": 18114000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "非現金費用",
+          "extracted_from": "us-gaap:ShareBasedCompensation",
+          "category": "株式報酬関連",
+          "net_amount": 17942631.642512076,
+          "tax_rate_applied": 0.009460547504025765
+        }
+      ],
+      "net_adjustment_total": 17942631.642512076,
+      "filing_date": "2022-06-30",
+      "form": "10-Q",
+      "sector": "Technology",
+      "revenue": 88386000.0,
+      "diluted_shares": 39274000.0,
+      "period_end": "2022-06-30",
+      "fiscal_year": 2022,
+      "quarter": 2,
+      "tax_expense": 141000.0,
+      "pretax_income": -14904000.0
+    },
+    {
+      "gaap_eps": -0.31495206011920185,
+      "adjusted_eps": 0.06214873396581298,
+      "gaap_net_income": -12154000.0,
+      "adjusted_net_income": 2398319.643740723,
+      "diluted_shares_used": 38590000.0,
+      "adjustments": [
+        {
+          "item_id": "sbc",
+          "item_name": "株式報酬費用",
+          "amount": 14586000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "非現金費用",
+          "extracted_from": "us-gaap:ShareBasedCompensation",
+          "category": "株式報酬関連",
+          "net_amount": 14552319.643740723,
+          "tax_rate_applied": 0.002309087910275441
+        }
+      ],
+      "net_adjustment_total": 14552319.643740723,
+      "filing_date": "2022-03-31",
+      "form": "10-Q",
+      "sector": "Technology",
+      "revenue": 81220000.0,
+      "diluted_shares": 38590000.0,
+      "period_end": "2022-03-31",
+      "fiscal_year": 2022,
+      "quarter": 1,
+      "tax_expense": 28000.0,
+      "pretax_income": -12126000.0
+    },
+    {
+      "gaap_eps": -1.3149404685699655,
+      "adjusted_eps": -0.6919232302498933,
+      "gaap_net_income": -30813000.0,
+      "adjusted_net_income": -16213837.05444575,
+      "diluted_shares_used": 23433000.0,
+      "adjustments": [
+        {
+          "item_id": "sbc",
+          "item_name": "株式報酬費用",
+          "amount": 14684000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "非現金費用",
+          "extracted_from": "us-gaap:ShareBasedCompensation",
+          "category": "株式報酬関連",
+          "net_amount": 14599162.94555425,
+          "tax_rate_applied": 0.0057775166470818646
+        }
+      ],
+      "net_adjustment_total": 14599162.94555425,
+      "filing_date": "2021-12-31",
+      "form": "10-K",
+      "sector": "Technology",
+      "revenue": 73014000.0,
+      "diluted_shares": 23433000.0,
+      "period_end": "2021-12-31",
+      "fiscal_year": 2021,
+      "quarter": 4,
+      "tax_expense": 177000.0,
+      "pretax_income": -30636000.0
+    },
+    {
+      "gaap_eps": -0.9810030137821273,
+      "adjusted_eps": -0.28256538542215603,
+      "gaap_net_income": -28970000.0,
+      "adjusted_net_income": -8344438.3969016895,
+      "diluted_shares_used": 29531000.0,
+      "adjustments": [
+        {
+          "item_id": "sbc",
+          "item_name": "株式報酬費用",
+          "amount": 20662000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "非現金費用",
+          "extracted_from": "us-gaap:ShareBasedCompensation",
+          "category": "株式報酬関連",
+          "net_amount": 20625561.60309831,
+          "tax_rate_applied": 0.0017635464573463812
+        }
+      ],
+      "net_adjustment_total": 20625561.60309831,
+      "filing_date": "2021-09-30",
+      "form": "10-Q",
+      "sector": "Technology",
+      "revenue": 63595000.0,
+      "diluted_shares": 29531000.0,
+      "period_end": "2021-09-30",
+      "fiscal_year": 2021,
+      "quarter": 3,
+      "tax_expense": 51000.0,
+      "pretax_income": -28919000.0
+    },
+    {
+      "gaap_eps": -0.013361676283024598,
+      "adjusted_eps": 0.20607262157823955,
+      "gaap_net_income": -176000.0,
+      "adjusted_net_income": 2714388.5714285714,
+      "diluted_shares_used": 13172000.0,
+      "adjustments": [
+        {
+          "item_id": "sbc",
+          "item_name": "株式報酬費用",
+          "amount": 2907000.0,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "非現金費用",
+          "extracted_from": "us-gaap:ShareBasedCompensation",
+          "category": "株式報酬関連",
+          "net_amount": 2890388.5714285714,
+          "tax_rate_applied": 0.005714285714285714
+        }
+      ],
+      "net_adjustment_total": 2890388.5714285714,
+      "filing_date": "2021-06-30",
+      "form": "10-Q",
+      "sector": "Technology",
+      "revenue": 58803000.0,
+      "diluted_shares": 13172000.0,
+      "period_end": "2021-06-30",
+      "fiscal_year": 2021,
+      "quarter": 2,
+      "tax_expense": 1000.0,
+      "pretax_income": -175000.0
+    },
+    {
+      "gaap_eps": -0.01362650975534221,
+      "adjusted_eps": 0.16276336112782935,
+      "gaap_net_income": -176000.0,
+      "adjusted_net_income": 2102251.572327044,
+      "diluted_shares_used": 12916000.0,
+      "adjustments": [
+        {
+          "item_id": "sbc",
+          "item_name": "株式報酬費用",
+          "amount": 2551000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "非現金費用",
+          "extracted_from": "us-gaap:ShareBasedCompensation",
+          "category": "株式報酬関連",
+          "net_amount": 2278251.572327044,
+          "tax_rate_applied": 0.1069182389937107
+        }
+      ],
+      "net_adjustment_total": 2278251.572327044,
+      "filing_date": "2021-03-31",
+      "form": "10-Q",
+      "sector": "Technology",
+      "revenue": 55360000.0,
+      "diluted_shares": 12916000.0,
+      "period_end": "2021-03-31",
+      "fiscal_year": 2021,
+      "quarter": 1,
+      "tax_expense": 17000.0,
+      "pretax_income": -159000.0,
+      "val_suspect": "neighbor_outlier"
+    },
+    {
+      "gaap_eps": -0.25347166799680765,
+      "adjusted_eps": -0.12021305542878505,
+      "gaap_net_income": -3176000.0,
+      "adjusted_net_income": -1506269.5845226767,
+      "diluted_shares_used": 12530000.0,
+      "adjustments": [
+        {
+          "item_id": "sbc",
+          "item_name": "株式報酬費用",
+          "amount": 1682000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "非現金費用",
+          "extracted_from": "us-gaap:AllocatedShareBasedCompensationExpense",
+          "category": "株式報酬関連",
+          "net_amount": 1669730.4154773233,
+          "tax_rate_applied": 0.007294640025372661
+        }
+      ],
+      "net_adjustment_total": 1669730.4154773233,
+      "filing_date": "2020-09-30",
+      "form": "10-Q",
+      "sector": "Technology",
+      "revenue": 45305000.0,
+      "diluted_shares": 12530000.0,
+      "period_end": "2020-09-30",
+      "fiscal_year": 2020,
+      "quarter": 3,
+      "tax_expense": 23000.0,
+      "pretax_income": -3153000.0
+    },
+    {
+      "gaap_eps": 0.0024686786397580696,
+      "adjusted_eps": 0.08383826282472502,
+      "gaap_net_income": 40000.0,
+      "adjusted_net_income": 1358431.3725490195,
+      "diluted_shares_used": 16203000.0,
+      "adjustments": [
+        {
+          "item_id": "sbc",
+          "item_name": "株式報酬費用",
+          "amount": 1681000,
+          "unit": "USD",
+          "direction": "add_back",
+          "pre_tax": true,
+          "reason": "非現金費用",
+          "extracted_from": "us-gaap:AllocatedShareBasedCompensationExpense",
+          "category": "株式報酬関連",
+          "net_amount": 1318431.3725490195,
+          "tax_rate_applied": 0.21568627450980393
+        }
+      ],
+      "net_adjustment_total": 1318431.3725490195,
+      "filing_date": "2020-06-30",
+      "form": "10-Q",
+      "sector": "Technology",
+      "revenue": 40011000.0,
+      "diluted_shares": 16203000.0,
+      "period_end": "2020-06-30",
+      "fiscal_year": 2020,
+      "quarter": 2,
+      "tax_expense": 11000.0,
+      "pretax_income": 51000.0
+    }
+  ],
+  "execution_metrics": {
+    "revenue_growth_acceleration": {
+      "value": -0.1637196587206242,
+      "reason": "ok",
+      "method": "avg4q_yoy_diff",
+      "recent_4q_avg_yoy": 0.2338923752026332,
+      "prior_4q_avg_yoy": 0.3976120339232574
+    },
+    "roic_trend": {
+      "years": [
+        {
+          "year": 2025,
+          "roic_wacc_ratio": 3.4479857831348575,
+          "reason": "ok"
+        },
+        {
+          "year": 2024,
+          "roic_wacc_ratio": 12.758339998451973,
+          "reason": "ok"
+        },
+        {
+          "year": 2023,
+          "roic_wacc_ratio": null,
+          "reason": "reported_negative_oi"
+        },
+        {
+          "year": 2022,
+          "roic_wacc_ratio": null,
+          "reason": "reported_negative_oi"
+        }
+      ],
+      "reason": "insufficient_data"
+    },
+    "sbc_ratio": {
+      "value": 0.15364376858776663,
+      "reason": "ok",
+      "period_end": "2026-09-30"
+    }
+  }
+}
