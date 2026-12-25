@@ -1,18 +1,17 @@
 SOFI INTEGRATED INVESTMENT REPORT
-Generated: 2026-12-25T15:27:36+09:00
+Generated: 2026-12-25T15:54:00+09:00
 Price: $13.36
-Validation_Status: PASS (品質ゲート: 全チェック通過)
+Validation_Status: FAIL ⚠️ (要注意チェック: anomaly_detection)
 
 [1. TANUKI SCORE]
-Classification: WATCH
-Classification_Pre_Rounding: BUY
-Funda_Score: 100/100
+Classification: UNDETERMINED
+Funda_Score: 75/100
 Timing_Score (components):
-  Deviation_Rate: +124.8%
+  Deviation_Rate: -2792.5%
   MA200_Deviation: -18.6%
   HypeCore_Phase: Phase4 (期待剥落期)
-  Analyst_Consensus: Buy | Target: $19 median ($12-$30) | 22 analysts | vs IV: -35.4%
-Comment: DCF信頼性LOW(実績FCF赤字)のためupside依存判定を抑制→WATCH
+  Analyst_Consensus: Buy | Target: $19 median ($12-$30) | 22 analysts | vs IV: +105.4%
+Comment: 金融（融資の会社）: 営業CFが貸し出しの増減で赤字になり、FCFのDCFは当てはまらないため判定なし（理論株価は参考値。P/TBV÷ROTCE を見る）
 Definition:
 
 Funda_Score: Composite score of financial health,
@@ -30,10 +29,10 @@ PASS: Funda<25, excluded from consideration
 
 [2. MATRIX POSITION]
 Matrix: ②収益性系
-Quadrant: 右下
-Label: 割安×低ROE
+Quadrant: 左下
+Label: 割高×低ROE
 Key_Metric_Y: ROE_avg (6yr) = -15.1% (outlier-adjusted)
-Deviation_Rate: +124.8%
+Deviation_Rate: -2792.5%
 Thresholds:
   RICE_Threshold: 3.0/1.0/0 (>=3.0=high, 1.0-3.0=medium, 0-1.0=low, <0=undefined OCF-negative)
   ROE_Threshold: 15% (above=high profitability)
@@ -58,53 +57,49 @@ Positive deviation = undervalued (intrinsic > current)
 
 [3. TANUKI VALUATION]
 Current_Price: $13.36
-Intrinsic_Value_BASE: $30.03
-Deviation_BASE: +124.8%
+Intrinsic_Value_BASE: $-359.72
+Deviation_BASE: -2792.5%
 Scenarios:
-BEAR: Growth=30.6%, IV=$20.21, Deviation=+51.3%
-BASE: Growth=43.8%, IV=$30.03, Deviation=+124.8%
-BULL: Growth=52.5%, IV=$35.24, Deviation=+163.8%
-Return_Outlook(BASE): 1年後: $43.18 (+223.2%) / 3年後: $89.26 (+568.1%) / 5年後: $184.51 (+1281.1%)
-  5yr_Annualized_Return: +69.1%/yr
+BEAR: Growth=30.6%, IV=$-228.58, Deviation=-1810.9%
+BASE: Growth=43.8%, IV=$-359.72, Deviation=-2792.5%
+BULL: Growth=52.5%, IV=$-429.35, Deviation=-3313.7%
+Return_Outlook(BASE): 1年後: $-517.20 (-3971.3%) / 3年後: $-1,069.18 (-8102.8%) / 5年後: $-2,210.24 (-16643.7%)
+  5yr_Annualized_Return: +124.7+163.3j%/yr
 Growth_Rate_Rec: 39.1% (recommended)
 Growth_Rate_Parallel: 採用値 43.8%（segment_xbrl） / 参考 39.1%（実績CAGR等ベース）
 TTM_YoY_Growth: 42.3%
 (DCF Base vs TTM actual: +1.5pt premium)
 Discount_Rate_Primary: 10.00% (DCF discount rate used)
 WACC_CAPM_Reference: 17.31%
-  参考①β込みWACC_IV: $14.21 (Deviation: +6.4%)
-  参考②Rf理論上限_IV（Rf 5.03%、^TNX 2026-12-24）: $108.88 (Deviation: +715.0%)
+  参考①β込みWACC_IV: $-148.39 (Deviation: -1210.7%)
+  参考②Rf理論上限_IV（Rf 5.03%、^TNX 2026-12-24）: $-1,413.21 (Deviation: -10677.9%)
 Terminal_Growth_Rate: 3.0%
 Beta: 2.283
 FCF_TTM_End: 2026-09-30 (FCF/RICE算出に用いたTTM期末日)
-⚠️ 構造的赤字銘柄: 5年・2年平均とも実績FCFが負です。
-   [会計処理上の問題ではなく実際にキャッシュを消費している状態のため、
-    以下のDCF/IVは参考値程度に留めてください。STONKS SILOの赤字銘柄
-    評価枠組み（赤字品質スコア・損益分岐予測等）を参照することを推奨します。]
-FCF_Base: $447.91M (5yr平均 + R&D補正) [実績avg: $-6,143.3M]
+FCF_Base: $-5,984.46M (5yr平均 + R&D補正) [ボトムアップ: OCF-CapEx]
 FCF_Breakdown（TTM 2026-09-30）: OCF=$-10,209M / CapEx=$337M / SBC(非現金)=$288M / D&A=$285M
   [SBCは非現金項目としてOCFに既に加算済みのため、FCF計算には別途
    加減算していません（参考表示のみ）。ΔNWCの汎用開示は既存データからの
    直接算出が困難なため見送り、OCF自体の年次推移で代替してください。]
-DCF_Reliability: LOW ⚠️ (FCF実績マイナス: revenue_floor適用, IV参考値)
-  [Policy A: LOW時はBUY/TRIM/HOLD/WATCHをWATCHへ丸め。SELL/PASSは維持。
-   FCF実績がマイナスのためIVはrevenue_floorベース推定値。IV絶対値より方向感参考用。]
+DCF_Reliability: LOW ⚠️ (FCF外れ値未解消, IV参考値)
+  [Policy B: LOW時はBUY/TRIM/HOLD/WATCHをWATCHへ丸め。SELL/PASSは維持。
+   fcf_outlier未解消（一過性費用で説明不可）のため、IVは参考値扱い。]
 Guidance_Gap: 成長率 43.8% − アナリストの売上予想の伸び（次の会計年度・20人）27.0% = +16.8pt／EPS予想の改定（次の会計年度・30日）引き上げ7・引き下げ0
-Upside_Context: β込みWACCの上昇余地 +6%／逆算した成長率 19.2%・TANUKI 43.8%との差 +24.6pt・アナリストの売上予想 27.0%との差 +7.8pt／コンセンサスの売上成長 27.0% なら: 利益の水準が今の 0.71 倍／4 年続く
-DCF_FCF_PV: $7.21B (6yr discounted FCF sum, pre-alpha, Rm=10%)
-DCF_TV_PV:  $29.79B (terminal value present value, pre-alpha, Rm=10%)
-DCF_v0:     $37.00B (= FCF_PV + TV_PV, Rm=10% enterprise value)
+Upside_Context: β込みWACCの上昇余地 -1211%／逆算した成長率は空欄（株価が成長率200%の理論株価より高い（解が範囲の外））／コンセンサスの売上成長 27.0% なら: 利益の水準は空欄（基準のFCFが0以下（倍率が意味を持たない））／年数は空欄（成長が40年続いても届かない（最大でも株価の-462%））
+DCF_FCF_PV: $-96.32B (6yr discounted FCF sum, pre-alpha, Rm=10%)
+DCF_TV_PV:  $-398.05B (terminal value present value, pre-alpha, Rm=10%)
+DCF_v0:     $-494.38B (= FCF_PV + TV_PV, Rm=10% enterprise value)
 Alpha_Premium: 0.0000 (HypeCore expectation premium; Rm basis)
 RPO_PV: $0
 Growth_Option_PV: $0
-Equity_Value: $40.94B (= v0 + RPO_PV + GO_PV + Net_Cash $3.94B)
+Equity_Value: $-490.44B (= v0 + RPO_PV + GO_PV + Net_Cash $3.94B)
 Shares_Used: 1363.4M (source: sec_weighted_plus_issuance)
-→ Intrinsic_Value: $30.03 (= Equity_Value ÷ Shares_Used)
+→ Intrinsic_Value: $-359.72 (= Equity_Value ÷ Shares_Used)
 Sensitivity_Matrix (WACC×成長期間 → IV/share):
   WACC\Years  3yr  6yr  9yr
-  9.0%       $16.93  $35.31  $75.56
-  10.0%       $14.85  $30.03  $62.37
-  11.0%       $13.29  $26.09  $52.63
+  9.0%       $-184.65  $-430.33  $-967.98
+  10.0%       $-156.87  $-359.72  $-791.77
+  11.0%       $-136.05  $-307.10  $-661.75
 Financial_Health:
   Net_Debt: $-3.94B (negative=net cash)
   Total_Debt: $3.86B  Cash: $2.81B  ST_Invest: $4.99B
@@ -358,7 +353,7 @@ Note: Uses ForwardEPS from yfinance (analyst consensus).
 Short_Report_Target: no
 Short_Interest: 17.9%
 Institutional_Ownership: N/A (not in data source)
-Analyst_Consensus: Buy | Target: $19 median ($12-$30) | 22 analysts | vs IV: -35.4%
+Analyst_Consensus: Buy | Target: $19 median ($12-$30) | 22 analysts | vs IV: +105.4%
 Insider_Activity: Sell優勢 | 買い0件 / 売り2件 | 直近90日
 Runway_Months: N/A (profitable or not in STONKS)
 Runway_Basis: 金融は資金の持ちの対象外
