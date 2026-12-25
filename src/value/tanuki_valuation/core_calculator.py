@@ -225,7 +225,8 @@ class KoichiValuationCalculator:
         print(f"   [{ticker}] 成長率: {high_growth_rate:.1%} (source: {growth_result.source})")
 
         # ── STEP 3: FCF補正（マイナスFCF対応） ──
-        fcf_adjustment = adjust_fcf(fcf_avg=fcf_avg, latest_revenue=latest_revenue, fcf_2yr_avg=fcf_2yr_avg)
+        fcf_adjustment = adjust_fcf(fcf_avg=fcf_avg, latest_revenue=latest_revenue, fcf_2yr_avg=fcf_2yr_avg,
+                                    financial=bool(_is_financial_ticker(ticker, financials.get("sector"), financials.get("industry"))))
         adjusted_fcf_5yr = fcf_adjustment.adjusted_fcf
         if fcf_adjustment.method != "none":
             print(f"   [{ticker}] FCF補正: ${fcf_adjustment.original_fcf:,.0f} → ${adjusted_fcf_5yr:,.0f}")
@@ -919,7 +920,8 @@ class KoichiValuationCalculator:
                 # 枠組みを参照するよう促す注記のみ追加する（保守的スコープ、
                 # 5yr平均のみ負・2yr平均のみ負〈S型、改善途上〉は対象外）。
                 # 条件は売上×8%の下限が効く条件と同じ1つ（is_structural_deficit、段1b 2026-11-02）
-                "structural_deficit": is_structural_deficit(financials.get("fcf_5yr_avg"), fcf_2yr_avg),
+                "structural_deficit": is_structural_deficit(financials.get("fcf_5yr_avg"), fcf_2yr_avg,
+                                                            bool(_is_financial_ticker(ticker, sector, industry))),
                 "fcf_base_used": base_fcf,
                 "fcf_base_method": fcf_base_result.method,
                 "fcf_outlier_excl_avg": _fcf_outlier_excl_avg,

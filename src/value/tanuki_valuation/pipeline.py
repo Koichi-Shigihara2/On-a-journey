@@ -370,6 +370,7 @@ UPSIDE_GATES = {
 UNDETERMINED_REASONS = {
     "price_missing": "株価（有効な終値）が取れないため判定不能",
     "iv_nonpositive": "理論株価が0以下（FCF の基準では評価できない）ため判定なし",
+    "financial_fcf_na": "金融（融資の会社）: 営業CFが貸し出しの増減で赤字になり、FCFのDCFは当てはまらないため判定なし（理論株価は参考値。P/TBV÷ROTCE を見る）",
 }
 
 
@@ -398,10 +399,13 @@ def mask_iv_for_pending(d: dict, bm: dict) -> dict:
     return d
 
 
-def undetermined_reason(price_missing, intrinsic_value):
-    """判定不能の理由の符号（無ければ None）。株価の欠け→理論株価が0以下の順"""
+def undetermined_reason(price_missing, intrinsic_value, financial=False):
+    """判定不能の理由の符号（無ければ None）。株価の欠け→金融→理論株価が0以下の順
+    （金融は LENDING-MODEL-STRUCTURAL-DEFICIT-MISCLASS-1 案1、2026-12-25の決定: FCFのDCFを判定に使わない）"""
     if price_missing:
         return "price_missing"
+    if financial:
+        return "financial_fcf_na"
     if isinstance(intrinsic_value, (int, float)) and intrinsic_value <= UPSIDE_GATES["iv_min"]:
         return "iv_nonpositive"
     return None
@@ -935,7 +939,8 @@ class TanukiValuationPipeline:
             and funda < 50
         )
         sell_reason = None
-        _undet = undetermined_reason(price_missing, valuation.get("intrinsic_value_per_share"))
+        _undet = undetermined_reason(price_missing, valuation.get("intrinsic_value_per_share"),
+                                     bool((valuation.get("components") or {}).get("financial")))
         if _undet:
             score = Classification.UNDETERMINED
         elif funda < 25:

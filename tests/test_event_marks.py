@@ -175,5 +175,6 @@ def test_event_marks_are_not_read_by_judgement_code():
         "docs/portfolio/tail/index.html",
         "docs/portfolio/tail/detail.html",
         "docs/value-monitor/tanuki_valuation/stock.html",
+        "src/market/rates/credit_single.py",          # 金利画面の個別企業の信用の弱り（表示用。確定の印を読むだけで、判定・理論株価には入れない。CREDIT_MONITOR_STEP0）
     }
     assert set(out) - {p for p in out if p.startswith("scripts/inventory/")} <= allowed, out

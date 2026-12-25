@@ -116,6 +116,25 @@ class TestStructuralDeficitFloor:
         assert r.method == "none" and r.floor_applied == 0 and r.adjusted_fcf == -26e6
 
 
+class TestFinancialExcludedFromStructuralDeficit:
+    """LENDING-MODEL-STRUCTURAL-DEFICIT-MISCLASS-1 案1（2026-12-25の決定）: 金融は構造的赤字の判定・下限・Policy A から除く"""
+
+    def test_financial_is_never_structural_deficit(self):
+        assert not is_structural_deficit(-6.1e9, -6.9e9, True)
+        assert is_structural_deficit(-6.1e9, -6.9e9, False)
+
+    def test_financial_gets_no_revenue_floor(self):
+        r = adjust_fcf(fcf_avg=-6.1e9, latest_revenue=3.6e9, fcf_2yr_avg=-6.9e9, financial=True)
+        assert r.method == "none" and r.floor_applied == 0 and r.adjusted_fcf == -6.1e9
+
+    def test_undetermined_reason_for_financial(self):
+        import pipeline as P
+        assert P.undetermined_reason(False, 30.0, True) == "financial_fcf_na"
+        assert P.undetermined_reason(True, 30.0, True) == "price_missing"
+        assert P.undetermined_reason(False, 30.0, False) is None
+        assert P.UNDETERMINED_REASONS["financial_fcf_na"]
+
+
 class TestPolicyAUsesFloorInBase:
     def test_policy_a_does_not_fire_without_floor_in_base(self, tmp_path):
         sys.path.insert(0, os.path.dirname(__file__))

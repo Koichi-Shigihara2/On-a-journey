@@ -334,10 +334,16 @@ def determine_fcf_base(
 # 既存関数（変更なし）
 # ========================================
 
-def is_structural_deficit(fcf_5yr_avg: Optional[float], fcf_2yr_avg: Optional[float]) -> bool:
+def is_structural_deficit(fcf_5yr_avg: Optional[float], fcf_2yr_avg: Optional[float], financial: bool = False) -> bool:
     """構造的赤字（5年・2年平均とも実績FCFが0以下）。売上×8%の下限が効く条件と、report.txt・画面の
     「構造的赤字銘柄」の印（components.structural_deficit）の1つの条件
-    （[[FCF-CONVRATE-LOWER-DIVERGENCE-1]] STEP6 決定3〈2026-09-17〉の定義、[[FCF-DEFINITION-SINGLE-SOURCE-1]] 段1b〈2026-11-02〉で共通化）"""
+    （[[FCF-CONVRATE-LOWER-DIVERGENCE-1]] STEP6 決定3〈2026-09-17〉の定義、[[FCF-DEFINITION-SINGLE-SOURCE-1]] 段1b〈2026-11-02〉で共通化）
+
+    金融（業種のマスターの financial）は常に False（[[LENDING-MODEL-STRUCTURAL-DEFICIT-MISCLASS-1]] 案1、2026-12-25の決定）。
+    融資の会社の営業CFは貸し出しの増減で赤字になり（SOFI: 売却目的保有の貸出債権の増加）、売上×8%の下限が売上の大きさで
+    理論株価を作ってしまう。金融のFCFのDCFは参考値で、判定は UNDETERMINED（pipeline.py UNDETERMINED_REASONS financial_fcf_na）"""
+    if financial:
+        return False
     return (fcf_5yr_avg or 0) <= 0 and (fcf_2yr_avg or 0) <= 0
 
 
@@ -345,7 +351,8 @@ def adjust_fcf(
     fcf_avg: float,
     latest_revenue: float,
     fcf_2yr_avg: Optional[float],
-    revenue_floor_ratio: float = 0.08
+    revenue_floor_ratio: float = 0.08,
+    financial: bool = False,
 ) -> FCFAdjustmentResult:
     """FCF補正（マイナスFCF対応）: 構造的赤字（5年・2年平均とも0以下）のときだけ、5年平均の下限を売上×8%にする。
 
@@ -353,7 +360,7 @@ def adjust_fcf(
     2年平均が正の銘柄（BROS・COHR・RCAT・S）にも下限が付き（DCFの基準は2年平均で、下限の値は使われない）、
     Policy A（DCF信頼性LOW→WATCH）だけが効いていた。構造的赤字のIVは参考値（決定3、注記）のまま。
     """
-    if not is_structural_deficit(fcf_avg, fcf_2yr_avg):
+    if not is_structural_deficit(fcf_avg, fcf_2yr_avg, financial):
         return FCFAdjustmentResult(
             adjusted_fcf=fcf_avg,
             original_fcf=fcf_avg,
