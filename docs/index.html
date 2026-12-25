@@ -69,6 +69,8 @@
     .card-portfolio .card-title{color:#f97316}
     .card-rates{--acc-c:var(--tool-home)}
     .card-rates .card-title{color:var(--tool-home)}
+    .card-regime{--acc-c:var(--tool-home)}
+    .card-regime .card-title{color:var(--tool-home)}
     .card-universe{--acc-c:var(--tool-discover)}
     .card-universe .card-title{color:var(--tool-discover)}
     [data-site-cards] .sec{margin-top:32px}
@@ -150,7 +152,7 @@
   <div class="hero">
     <div class="hero-label">Market Intelligence Suite</div>
     <div class="hero-title">ON A <span>JOURNEY</span></div>
-    <div class="hero-sub">米国株を、地合い → 景気 → 金利 → 候補 → 個別 → 保有 の6段で見る自分用の道具。下の帯で各段の今日の結論を見て、気になる段を開く。</div>
+    <div class="hero-sub">米国株を、地合い → 景気 → 金利 → 相場の局面 → 候補 → 個別 → 保有 の7段で見る自分用の道具。下の帯で各段の今日の結論を見て、気になる段を開く。</div>
   </div>
 
   <!-- 今日の結論（各画面のデータを写すだけ。新しい判定はしない） -->
@@ -190,7 +192,7 @@
     <summary>この画面について（何を、どう読むか）</summary>
     <dl>
       <dt>問い</dt><dd>今日はどの段から見ればよいか。</dd>
-      <dt>考え方</dt><dd>①地合い（今日の市場）②景気（後退が近いか）③金利（転換が近いか）で外の環境を見て、④候補 ⑤個別 で銘柄を選び、⑥保有 で持っているものを点検する。帯は各画面の結論を1行ずつ写したもので、ここで新しい判定はしない。</dd>
+      <dt>考え方</dt><dd>①地合い（今日の市場）②景気（後退が近いか）③金利（転換が近いか）④相場の局面（今は何相場か・急な下げが起きやすいか）で外の環境を見て、⑤候補 ⑥個別 で銘柄を選び、⑦保有 で持っているものを点検する。帯は各画面の結論を1行ずつ写したもので、ここで新しい判定はしない。</dd>
       <dt>読み方</dt><dd>帯の色は全画面共通で、緑＝前向き・黄＝中立／様子見・赤＝慎重・灰＝判定しない。気になる行の見出しから、その画面へ進む。</dd>
       <dt>この画面では分からないこと</dt><dd>個別の銘柄の結論（各銘柄のページで見る）と、保有の状態（パスワードの内側なので PORTFOLIO で見る）。</dd>
     </dl>
@@ -258,8 +260,9 @@
         get('/market-monitor/market-pulse/data/latest.json'),
         get('/market-monitor/macro-pulse/data/05_score_history.json'),
         get('/market-monitor/rates/data/rate_turn.json'),
-        get('/value-monitor/universe_screen/data/fear_regime.json')
-      ]).then(([mp, mac, rt, fr]) => {
+        get('/value-monitor/universe_screen/data/fear_regime.json'),
+        get('/market-monitor/regime/data/regime.json')
+      ]).then(([mp, mac, rt, fr, rg]) => {
         const el = document.getElementById('home-band'); if (!el) return;
         // ① 地合い
         let v1 = '—';
@@ -278,7 +281,15 @@
           const [nm, cls] = RT[rt.stage] || RT.unknown, st = rt.stance || {};
           v3 = `<span class="${cls}">${nm}</span>（${way(st.dir)}の姿勢${st.since ? '、' + esc(st.since) + ' から' : ''}）${rt.metrics?.words?.text ? '　' + esc(rt.metrics.words.text) : ''}`;
         }
-        // ④ 候補
+        // ④ 相場の局面（regime/index.html の結論の帯と同じ言葉。型の色: 金融・業績=緑、逆金融=黄、逆業績=赤）
+        let vR = '—';
+        if (rg && rg.type) {
+          const t = rg.type, rk = rg.risk || {};
+          const tc = { good: 'v-grn', mid: 'v-amb', bad: 'v-red' }[t.cls] || 'v-gray';
+          const rw = rk.level === 'high' ? '<span class="v-amb">急な下げが起きやすい</span>' : rk.level === 'normal' ? '急な下げの起きやすさは平常' : '<span class="v-gray">急な下げは判定しない</span>';
+          vR = `<span class="${tc}">${esc(t.name)}${t.subtype ? '・' + esc(t.subtype.name) : ''}</span>（${esc(t.since)} から）　${rw}（12本のうち ${rk.lit ?? '—'}本）`;
+        }
+        // ⑤ 候補
         let v4 = '—';
         if (fr && fr.state) {
           const st = fr.state;
@@ -289,9 +300,10 @@
           row(0, '/market-monitor/market-pulse/', '① 地合い', v1) +
           row(1, '/market-monitor/macro-pulse/', '② 景気', v2) +
           row(2, '/market-monitor/rates/', '③ 金利', v3) +
-          row(3, '/value-monitor/universe_screen/', '④ 候補', v4) +
-          row(4, '/value-monitor/tanuki_valuation/', '⑤ 個別', '<span class="v-gray">結論は銘柄ごと（各銘柄のページで見る）</span>') +
-          row(5, '/portfolio/', '⑥ 保有', '<span class="v-gray">PORTFOLIO で確認（パスワードが要る）</span>') +
+          row(3, '/market-monitor/regime/', '④ 相場の局面', vR) +
+          row(4, '/value-monitor/universe_screen/', '⑤ 候補', v4) +
+          row(5, '/value-monitor/tanuki_valuation/', '⑥ 個別', '<span class="v-gray">結論は銘柄ごと（各銘柄のページで見る）</span>') +
+          row(6, '/portfolio/', '⑦ 保有', '<span class="v-gray">PORTFOLIO で確認（パスワードが要る）</span>') +
           `</div>`;
       });
     })();
