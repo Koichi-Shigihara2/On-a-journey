@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <title>相場の局面 — 今は何相場か</title>
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="/On-a-journey/favicon.ico">
+  <link rel="stylesheet" href="../../common/site-theme.css">
+  <style>
+    :root{--c:var(--mut);--t-kinyu:#3987e5;--t-gyoseki:#199e70;--t-gyaku_kinyu:#d9a426;--t-gyaku_gyoseki:#d9534f}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{min-height:100vh;overflow-x:hidden;line-height:1.7}
+    .shell{max-width:980px;margin:0 auto;padding:0 20px 48px}
+    header{border-bottom:1px solid var(--bdr);padding:16px 0;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+    .asof{font-size:12px;color:var(--mut);margin-bottom:12px}
+    details.about,.card{border:1px solid var(--bdr);background:var(--sur);margin-bottom:14px}
+    details.about>summary{cursor:pointer;padding:10px 16px;font-weight:600;font-size:14px}
+    details.about dl{padding:0 16px 14px;display:grid;grid-template-columns:110px 1fr;gap:8px 14px;font-size:13px}
+    details.about dt{color:var(--mut)}
+    .good{--c:var(--grn)} .mid{--c:var(--amb)} .bad{--c:var(--red)} .bad-line{--c:var(--red)} .na{--c:var(--mut)}
+    .verdict{border:1px solid var(--bdr);border-left:4px solid var(--c);background:var(--sur);padding:16px 20px;margin-bottom:14px}
+    .verdict h1{font-size:21px;line-height:1.45;font-weight:700;margin-bottom:4px}
+    .verdict p{font-size:14px}
+    .verdict p+p{margin-top:4px}
+    .card{padding:16px 20px}
+    .card h2{font-size:16px;margin-bottom:2px}
+    .card h2 span{color:var(--acc);margin-right:6px}
+    .card h3{font-size:13px;margin:16px 0 6px}
+    .lead{font-size:13px;color:var(--mut);margin-bottom:10px}
+    .chart{width:100%}
+    .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+    .tile{border:1px solid var(--bdr);background:var(--sur2);padding:10px 14px}
+    .tile .k{font-size:12px;color:var(--mut)} .tile .v{font-size:20px;font-weight:700;line-height:1.4} .tile .n{font-size:12px;color:var(--mut)}
+    .scroll{overflow-x:auto}
+    table{border-collapse:collapse;width:100%;font-size:13px}
+    th,td{padding:6px 10px;border-bottom:1px solid var(--bdr);text-align:right;white-space:nowrap}
+    th:first-child,td:first-child{text-align:left}
+    th{color:var(--mut);font-weight:500;font-size:12px}
+    td.l,th.l{text-align:left;white-space:normal;min-width:10em}
+    tr.sel td{background:var(--sur2);font-weight:600}
+    tr.off td{color:var(--mut)}
+    .btns{display:flex;gap:6px;margin-bottom:8px}
+    .btns button{font:inherit;font-size:12px;padding:3px 12px;border:1px solid var(--bdr);background:var(--sur2);color:var(--mut);cursor:pointer}
+    .btns button[aria-pressed=true]{color:var(--txt);border-color:var(--acc)}
+    .pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;border:1px solid var(--c);padding:1px 9px;border-radius:10px;white-space:nowrap}
+    .pill::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--c)}
+    .tbadge{display:inline-block;font-size:13px;font-weight:700;padding:1px 10px;border:2px solid var(--tc);margin-right:8px;vertical-align:2px}
+    .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--mut);margin:4px 0 8px}
+    .legend i{display:inline-block;width:12px;height:12px;margin-right:5px;vertical-align:-1px;opacity:.55}
+    .small{font-size:12px;color:var(--mut)}
+    .small+.small{margin-top:4px}
+    ul.plain{padding-left:18px;font-size:13px} ul.plain li{margin-bottom:6px}
+    details.tbl{margin-top:10px;font-size:13px} details.tbl summary{cursor:pointer;color:var(--mut)}
+    .terms dt{font-weight:600;font-size:13px;margin-top:8px} .terms dd{font-size:13px;color:var(--mut)}
+    @media(max-width:640px){.shell{padding:0 12px 40px}.card{padding:14px 12px}details.about dl{grid-template-columns:1fr;gap:2px}details.about dd{margin-bottom:8px}.verdict h1{font-size:18px}table{font-size:12px}th,td{padding:4px 6px}}
+  </style>
+</head>
+<body data-tool="regime">
+<div class="shell">
+  <header>
+    <a class="logo" data-title="相場の局面" data-subtitle="今は何相場か">相場の局面</a>
+    <nav class="nav-links"></nav>
+  </header>
+  <div class="asof" id="asof">読み込み中…</div>
+
+  <details class="about">
+    <summary>この画面について</summary>
+    <dl>
+      <dt>問い</dt><dd>今は金融相場・業績相場・逆金融相場・逆業績相場のどれか。急な下げが起きやすい時期に入っているか。</dd>
+      <dt>考え方</dt><dd>株価が10か月平均より上か下か、業績（鉱工業生産の前年比）が強いか弱いか、金利（2年債）が上がっているかの3つで型を決めます。2か月続いたら型を切り替えます。急な下げの起きやすさは、過去の検証で選んだ12本の計器のうち何本が点いているかで見ます。</dd>
+      <dt>読み方</dt><dd>型の色は、緑＝上げ相場（金融相場・業績相場）、黄＝下落・停滞（逆金融相場）、赤＝下落（逆業績相場）。急な下げの起きやすさは、12本の3.5割以上が点いたら黄で「起きやすい」とします。</dd>
+      <dt>分からないこと</dt><dd>型が変わる日や天井の日付は分かりません。型の判定は、天井から3〜4か月遅れて変わるのがふつうです。53本の候補を調べても、天井を1〜3か月前に当てるものはありませんでした（下の「検証」）。</dd>
+    </dl>
+  </details>
+
+  <div class="verdict na" id="verdict"><h1>読み込み中…</h1></div>
+
+  <section class="card">
+    <h2><span>①</span>今の型：何相場か、なぜそう判定したか</h2>
+    <p class="lead" id="typeLead"></p>
+    <div class="tiles" id="axes"></div>
+    <h3>4つの型</h3>
+    <div class="scroll" id="typeTable"></div>
+  </section>
+
+  <section class="card">
+    <h2><span>②</span>型の移り変わり（1988年〜）</h2>
+    <p class="lead">背景の色が型、線は S&amp;P500（対数目盛り）です。下の段は、急な下げの12本のうち点いていた割合です（点線＝3.5割）。</p>
+    <div class="legend" id="legend"></div>
+    <div class="btns" id="rangeBtns"></div>
+    <div class="chart" id="histChart" style="height:440px"></div>
+    <p class="small" id="histNote"></p>
+  </section>
+
+  <section class="card">
+    <h2><span>③</span>急な下げの起きやすさ：12本の計器</h2>
+    <p class="lead" id="riskLead"></p>
+    <div class="scroll" id="riskTable"></div>
+    <h3>点灯の割合と、その後6か月の下げ</h3>
+    <div class="scroll" id="riskBands"></div>
+    <p class="small">前半（1988〜2007年）で候補を選び、後半（2008〜2026年）で確かめました。前半の数字は選んだ期間のものなので、割り引いて読んでください。中央値は下がらないので、売りの合図ではなく「振れが大きくなりやすい」印です。</p>
+  </section>
+
+  <section class="card">
+    <h2><span>④</span>重なる印：過熱・危機・底の参考</h2>
+    <div id="marks"></div>
+  </section>
+
+  <section class="card">
+    <h2><span>⑤</span>検証：型ごとの値動きと、細分の差</h2>
+    <h3>判定した月の翌月の値動き（年率、2000〜2026年）</h3>
+    <div class="scroll" id="btTypes"></div>
+    <h3>細分：広がり型と集中型（6か月内に −10% の下げが来た割合）</h3>
+    <div class="scroll" id="btSub"></div>
+    <details class="tbl"><summary>計算の決まりごとと、検証の限り</summary><ul class="plain" id="notes" style="margin-top:8px"></ul></details>
+  </section>
+
+  <section class="card terms">
+    <h2>用語</h2>
+    <dl>
+      <dt>金融相場</dt><dd>不況から回復の初めにかけて、金利の低下を追い風に株価が大きく上がる相場。主役はグロース株・ハイテク株。</dd>
+      <dt>業績相場</dt><dd>景気の回復から拡大にかけて、企業の利益の伸びで株価が上がり続ける相場。主役は景気敏感株。</dd>
+      <dt>逆金融相場</dt><dd>好況の後半に、利上げや金利の上昇で株価が下がるか伸び悩む相場。ディフェンシブ株が相対的に強い。</dd>
+      <dt>逆業績相場</dt><dd>景気後退で企業の利益が減り、株価が下がる相場。現金や債券が有利。</dd>
+      <dt>広がり型・集中型</dt><dd>均等加重の S&amp;P500（RSP）が、時価総額加重（SPY）より6か月で強ければ広がり型、弱ければ一部の大型株だけが引っ張る集中型。</dd>
+      <dt>10か月平均</dt><dd>S&amp;P500 の月末の値の、直近10か月の平均。上にあるか下にあるかで、上げ相場か下げ相場かを分けます。</dd>
+      <dt>鉱工業生産</dt><dd>米国の工場・鉱山・電力の生産量の指数（FRB）。ここでは企業の業績の代わりに使います。製造業に寄っているので、サービス主導の時期は外れます。</dd>
+    </dl>
+  </section>
+</div>
+
+<script src="../../common/site-header.js"></script>
+<script src="../../common/site-nav.js"></script>
+<script>
+(function () {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const has = v => v !== null && v !== undefined && !Number.isNaN(v);
+  const num = (v, n = 1) => has(v) ? Number(v).toFixed(n) : '—';
+  const sgn = (v, n = 1) => has(v) ? (v > 0 ? '+' : v < 0 ? '−' : '±') + Math.abs(v).toFixed(n) : '—';
+  const ym = m => m ? m.slice(0, 4) + '年' + Number(m.slice(5, 7)) + '月' : '—';
+  const C = {txt: '#e8edf5', mut: '#94a3b8', line: '#1f2a44'};
+  const FONT = "'DM Sans','Noto Sans JP',sans-serif";
+  const TC = {kinyu: '#3987e5', gyoseki: '#199e70', gyaku_kinyu: '#d9a426', gyaku_gyoseki: '#d9534f'};
+  const table = (head, rows, cls) => '<table><thead><tr>' + head.map(h => `<th>${h}</th>`).join('') + '</tr></thead><tbody>' +
+    rows.map((r, i) => `<tr class="${cls ? cls(i) : ''}">` + r.map(c => `<td${/^<span class="l">/.test(String(c)) ? ' class="l"' : ''}>${c}</td>`).join('') + '</tr>').join('') + '</tbody></table>';
+  const pill = (cls, text) => `<span class="pill ${cls}">${text}</span>`;
+  const badge = (key, types) => `<span class="tbadge" style="--tc:${TC[key]}">${esc(types[key].name)}</span>`;
+  let chart = null;
+
+  function main(d) {
+    const T = d.types, t = d.type, rk = d.risk, mk = d.marks, ax = t.axes;
+    $('asof').textContent = `${ym(d.as_of_month)}${d.in_progress ? '（月の途中。S&P500 は ' + esc(d.last_close || '') + ' の終値）' : ''}の判定・${esc(String(d.generated_at || '').slice(0, 10))} 作成`;
+
+    // 結論の帯
+    const sub = t.subtype ? `・${esc(t.subtype.name)}` : '';
+    const riskWord = rk.level === 'high' ? '急な下げが起きやすい時期' : rk.level === 'normal' ? '急な下げの起きやすさは平常' : '急な下げの起きやすさは判定しない（データ不足）';
+    const v = $('verdict');
+    v.className = 'verdict ' + T[t.key].cls;
+    v.innerHTML = `<h1>今は${esc(t.name)}${sub}。${riskWord}</h1>` +
+      `<p>${ym(t.since)}から${esc(t.name)}（${esc(t.phase)}・株価は${esc(t.price)}・主役は${esc(t.lead)}）。` +
+      `急な下げの計器は12本のうち ${rk.lit}本が点灯（${has(rk.share) ? Math.round(rk.share * 100) + '%' : '—'}。3.5割以上で「起きやすい」）。</p>` +
+      (t.pending ? `<p class="small">${ym(d.as_of_month)}は${d.in_progress ? '途中の値で' : ''}${esc(t.pending_name)}の形です。来月も続けば${esc(t.pending_name)}に切り替えます（2か月続いたら切り替え）。</p>` : '') +
+      (mk.crisis.on ? `<p class="small">危機の印が点いています: ${esc(mk.crisis.reading)}。</p>` : '');
+
+    // ① 今の型
+    $('typeLead').innerHTML = `3つの軸の今の値です。型は「株価の向き」で上げ相場か下げ相場かを分け、上げなら業績の強さ、下げなら金利と業績の崩れで分けます。`;
+    const tile = (k, val, note, cls) => `<div class="tile"><div class="k">${k}</div><div class="v">${val} ${cls ? pill(cls[0], cls[1]) : ''}</div><div class="n">${note}</div></div>`;
+    $('axes').innerHTML =
+      tile('株価の向き（S&P500 と10か月平均）', `${num(ax.spx, 0)} / ${num(ax.ma10, 0)}`, `10か月平均より${ax.price_up ? '上＝上げ相場' : '下＝下げ相場'}`, ax.price_up ? ['good', '上'] : ['bad-line', '下']) +
+      tile(`業績の強さ（鉱工業生産の前年比、${ym(ax.ip_month)}分）`, `${sgn(ax.ip_yoy)}%`, `1%未満なら弱い。6か月で ${sgn(ax.ip_acc6)} ポイント`, ax.ip_weak ? ['mid', '弱い'] : ['good', '強い']) +
+      tile('金利の向き（2年債の6か月変化）', `${sgn(ax.dgs2_chg6, 2)}`, `+0.3 より大きければ利上げ側`, ax.rate_up ? ['mid', '利上げ側'] : ['good', 'それ以外']) +
+      tile('細分（均等加重 − 時価総額加重、6か月）', t.subtype ? `${sgn(t.subtype.value)}%` : '—', t.subtype ? (t.subtype.key === 'narrow' ? '集中型: 急な下げの率が1.5〜3倍' : '広がり型: 全体に広がった上げ') : '金融相場・業績相場のときだけ分ける', t.subtype ? (t.subtype.key === 'narrow' ? ['mid', '集中型'] : ['good', '広がり型']) : null);
+    const order = ['kinyu', 'gyoseki', 'gyaku_kinyu', 'gyaku_gyoseki'];
+    const how = {kinyu: '上げ × 業績が弱い', gyoseki: '上げ × 業績が強い', gyaku_kinyu: '下げ × （金利が上がる か 業績が強いまま）', gyaku_gyoseki: '下げ × 業績が崩れる'};
+    $('typeTable').innerHTML = table(['型', '景気', '株価', '主役', '判定の決まり'],
+      order.map(k => [badge(k, T), esc(T[k].phase), esc(T[k].price), `<span class="l">${esc(T[k].lead)}</span>`, `<span class="l">${how[k]}</span>`]),
+      i => order[i] === t.key ? 'sel' : '');
+
+    // ② 推移
+    $('legend').innerHTML = order.map(k => `<span><i style="background:${TC[k]}"></i>${esc(T[k].name)}</span>`).join('');
+    drawHist(d, 'all');
+    const ranges = [['all', '全期間'], ['10', '10年'], ['5', '5年']];
+    $('rangeBtns').innerHTML = ranges.map(([k, l]) => `<button data-r="${k}" aria-pressed="${k === 'all'}">${l}</button>`).join('');
+    $('rangeBtns').querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+      $('rangeBtns').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+      drawHist(d, b.dataset.r);
+    }));
+    const live = d.history.source.indexOf('live');
+    $('histNote').textContent = live > 0 ? `${ym(d.history.months[0])}〜${ym(d.history.months[live - 1])}は検証のときの計算（Yahoo の日足の月末の値）、${ym(d.history.months[live])}からは毎日の更新で計算した値です。今月は途中の値です。` : '';
+
+    // ③ 12本
+    $('riskLead').innerHTML = `いま ${rk.available}本のうち ${rk.lit}本が点灯（${has(rk.share) ? Math.round(rk.share * 100) + '%' : '—'}）。` +
+      `「後半でも効いた」の5本は、確かめる期間（2008〜2026年）でも6か月内の −10% の割合が平時の1.5倍以上でした。残りの7本は後半で効きが落ちましたが、前もって決めた12本のまま数えます。`;
+    const fmtV = it => {
+      if (!has(it.value)) return '—';
+      if (it.key === 'payems') return sgn(it.value / 10, 1) + '万人';
+      if (it.key === 'awhman') return sgn(it.value, 1) + '時間';
+      if (it.key === 'sloos') return num(it.value, 1) + '%';
+      if (it.key === 'stlfsi') return sgn(it.value, 2);
+      if (it.key === 'esf') return sgn(it.value, 2) + '%';
+      return sgn(it.value, 1) + '%';
+    };
+    const inds = rk.indicators.slice().sort((a, b) => (b.on === true) - (a.on === true) || (b.survived - a.survived));
+    $('riskTable').innerHTML = table(['計器', '分類', '今の値', '点灯の基準', '点灯', '前半', '後半', '後半でも効いた'],
+      inds.map(it => [esc(it.name), esc(it.group), fmtV(it), `<span class="l">${esc(it.rule)}</span>`,
+        it.on === null ? pill('na', 'データなし') : it.on ? pill('mid', '点灯') : pill('good', 'なし'),
+        num(it.lift_first, 1) + '倍', num(it.lift_second, 1) + '倍', it.survived ? '○' : '—']),
+      i => inds[i].on ? 'sel' : '');
+    const B = d.backtest.risk;
+    const cur = !has(rk.share) ? -1 : rk.share === 0 ? 0 : rk.share < 0.2 ? 1 : rk.share < 0.35 ? 2 : 3;
+    $('riskBands').innerHTML = table(['点灯の割合', '前半: −10% が来た割合', '後半: −10% が来た割合', '後半: 6か月先の中央値'],
+      B.bands.map(b => [esc(b.band), b.first + '%', b.second + '%', sgn(b.median6_second) + '%']).concat([['平時（全部の月）', B.base_first + '%', B.base_second + '%', '']]),
+      i => i === cur ? 'sel' : '');
+
+    // ④ 印
+    const hot = mk.hot, cr = mk.crisis, br = d.bottom_ref;
+    $('marks').innerHTML = '<ul class="plain">' +
+      `<li><b>過熱</b>（12か月で+25%超、か10か月平均より12%上）: ${hot.on ? '点灯' : 'なし'}（12か月 ${sgn(hot.y12)}%・10か月平均から ${sgn(hot.vs_ma10)}%）。検証では、過熱の後の値動きは平時と変わらなかったので、色を付けず表示だけにしています。</li>` +
+      `<li><b>危機</b>（VIX が30超、か Baa社債−10年債が3か月で+0.5超）: ${cr.on ? pill('bad-line', '点灯') : pill('good', 'なし')}（VIX ${num(cr.vix, 1)}・3か月 ${sgn(cr.baa_chg3, 2)}）。点いたときの意味は型で逆です。業績相場なら急な下げが増え（6か月内に −10% が18%。業績相場の全体は11%）、逆業績相場なら底の近く（6か月先の中央値 +18.8%）。いまの型では: ${esc(cr.reading)}。</li>` +
+      `<li><b>底の参考</b>（S&amp;P500 が12か月の高値から −10% 以下で、VIX が40を超えた後に下がり始めた）: ${br.on ? pill('good', '点灯') : 'なし'}（高値から ${sgn(br.dd12)}%）。点いたのは過去に計5か月だけで、確かな合図とは言えません。参考として出します。</li>` +
+      '</ul>';
+
+    // ⑤ 検証
+    const bt = d.backtest.type_next_month;
+    $('btTypes').innerHTML = table(['型', '月数', 'S&P500', 'ハイテク − S&P', 'グロース − バリュー', 'ディフェンシブ − S&P', '中期国債 − S&P', '表と合うか'],
+      bt.rows.map(r => [badge(r.type, T), r.months, sgn(r.spx, 0) + '%', sgn(r.tech, 0) + '%', sgn(r.growth, 0) + '%', sgn(r.defensive, 0) + '%', sgn(r.bond, 0) + '%', `<span class="l">${esc(r.fit)}</span>`]));
+    $('btSub').innerHTML = table(['型', '広がり型', '集中型'], d.backtest.subtype.map(r => [badge(r.type, T), r.broad + '%', r.narrow + '%']));
+    const R = t.rules;
+    $('notes').innerHTML = [
+      `型の決まり: S&P500 の月末の値が${R.ma_months}か月平均より上なら上げ、下なら下げ。業績は鉱工業生産の前年比（1か月前の分）が ${R.ip_weak}% 未満なら弱い。2年債の6か月変化が +${R.rate_up} より大きければ利上げ側。下げのときは、利上げ側か、業績が強いまま（前年比の6か月変化が ${R.acc_break} より上）なら逆金融相場、そうでなければ逆業績相場。${R.confirm}か月続いたら切り替えます。`,
+      'この決まりの数字（10か月・1%・+0.3）は検証で1回で決めた値です。ずらして答えが変わらないかは、まだ確かめていません。',
+      '業績の代わりの鉱工業生産は製造業に寄っています。2023〜2025年初めは製造業の弱さで金融相場と出ましたが、実際は AI の大型株が引っ張る業績相場に近い時期でした。',
+      '型の判定は、天井から中央値で3〜4か月遅れて変わりました。この画面は型が変わる日を予告しません。',
+      '検証の数字は、日足の月末の値で計算し直したものです（2026-12-25。最初の研究は週足を使っていて、月の区切りが数日ずれていました）。',
+      `急な下げの計器は${B.tried}本を調べ、前半で選んだ${B.selected}本を数えます（後半でも効いたのは${B.survived}本）。点灯の基準は先行研究や慣例の値で先に決め、結果を見て調整していません。`,
+      '近い先の金利差は、1年債と2年債から1年先の1年金利を出し、3か月物の短期証券を引いたものです（Engstrom・Sharpe の近い先の金利差に近い形）。銀行の貸出態度は四半期の調査で、2か月遅れで分かったとして次の調査まで同じ値を使います。',
+      'データ: FRED（鉱工業生産・2年債・1年債・3か月物・Baa−10年債・金融ストレス指数・貸出態度・継続受給者・派遣雇用・週労働時間・雇用者数・求人数・設備投資の受注）と、Yahoo の日足（S&P500・VIX・RSP・SPY・半導体指数・XLY・XLP・銅と金の先物）。'
+    ].map(x => `<li>${x}</li>`).join('');
+  }
+
+  function drawHist(d, range) {
+    if (!window.echarts) { $('histChart').innerHTML = '<p class="small">グラフの部品を読み込めませんでした。</p>'; return; }
+    const h = d.history;
+    let i0 = 0;
+    if (range !== 'all') {
+      const last = h.months[h.months.length - 1];
+      const from = (Number(last.slice(0, 4)) - Number(range)) + last.slice(4);
+      i0 = Math.max(0, h.months.findIndex(m => m >= from));
+    }
+    const M = h.months.slice(i0), TY = h.type.slice(i0), SP = h.spx.slice(i0), RK = h.risk.slice(i0);
+    const areas = [];
+    let s = 0;
+    for (let i = 1; i <= M.length; i++) {
+      if (i === M.length || TY[i] !== TY[s]) {
+        areas.push([{xAxis: M[s], itemStyle: {color: TC[TY[s]], opacity: 0.22}}, {xAxis: M[Math.min(i, M.length - 1)]}]);
+        s = i;
+      }
+    }
+    if (!chart) { chart = echarts.init($('histChart')); window.addEventListener('resize', () => chart.resize()); }
+    chart.setOption({
+      textStyle: {fontFamily: FONT}, animation: false,
+      grid: [{left: 56, right: 16, top: 16, height: '58%'}, {left: 56, right: 16, top: '76%', height: '16%'}],
+      tooltip: {trigger: 'axis', backgroundColor: '#161c2d', borderColor: C.line, textStyle: {color: C.txt, fontSize: 12},
+        formatter: ps => { const j = ps[0].dataIndex; return `${ym(M[j])}<br>${esc(d.types[TY[j]].name)}<br>S&P500 ${num(SP[j], 0)}<br>急な下げの点灯 ${has(RK[j]) ? Math.round(RK[j] * 100) + '%' : '—'}`; }},
+      axisPointer: {link: [{xAxisIndex: 'all'}]},
+      xAxis: [{type: 'category', data: M, gridIndex: 0, axisLabel: {show: false}, axisLine: {lineStyle: {color: C.line}}},
+              {type: 'category', data: M, gridIndex: 1, axisLabel: {color: C.mut, formatter: m => m.slice(0, 4)}, axisLine: {lineStyle: {color: C.line}}}],
+      yAxis: [{type: 'log', gridIndex: 0, scale: true, axisLabel: {color: C.mut}, splitLine: {lineStyle: {color: C.line}}},
+              {type: 'value', gridIndex: 1, min: 0, max: 1, interval: 0.5, axisLabel: {color: C.mut, formatter: v => Math.round(v * 100) + '%'}, splitLine: {lineStyle: {color: C.line}}}],
+      series: [
+        {type: 'line', data: SP, xAxisIndex: 0, yAxisIndex: 0, showSymbol: false, lineStyle: {color: C.txt, width: 1.4}, markArea: {silent: true, data: areas}},
+        {type: 'bar', data: RK, xAxisIndex: 1, yAxisIndex: 1, barWidth: '90%', itemStyle: {color: p => (p.value >= d.risk.threshold ? '#d9a426' : '#4b5a78')},
+          markLine: {silent: true, symbol: 'none', data: [{yAxis: d.risk.threshold}], lineStyle: {color: '#d9a426', type: 'dashed'}, label: {show: false}}}
+      ]
+    }, true);
+  }
+
+  fetch('data/regime.json?t=' + Date.now()).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(d => {
+    try { main(d); } catch (e) { console.error('[regime] main', e); $('verdict').innerHTML = '<h1>表示の途中で失敗しました</h1>'; }
+  }).catch(e => {
+    console.error('[regime] load', e);
+    $('verdict').innerHTML = '<h1>相場の局面のデータを読み込めませんでした</h1>';
+  });
+})();
+</script>
+</body>
+</html>

@@ -31,7 +31,10 @@ DOCS = os.path.join(REPO, "docs")
 BASE = "/On-a-journey"
 
 # 意図的にどこからもリンクしないページ（docs/ からの相対パス → 理由）。今は無し
-ORPHAN_ALLOWED: Dict[str, str] = {}
+ORPHAN_ALLOWED: Dict[str, str] = {
+    # 相場の局面（新しい画面、2026-12-25）。ナビと HOME へは UI 共通化の回で8層の並びとして足す（UI_STORY_DESIGN.md §8）
+    "market-monitor/regime/index.html": "相場の局面（新）。ナビと HOME への追加は UI 共通化の回",
+}
 
 _ATTR_RE = re.compile(r"""\b(?:href|src)\s*=\s*(["'])(.*?)\1""", re.S)
 _JS_BASE_RE = re.compile(r"""\bBASE\s*\+\s*'([^']*)'""")

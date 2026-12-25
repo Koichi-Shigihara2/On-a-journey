@@ -102,6 +102,8 @@ INDEX_ETF_COMMODITY_SYMBOLS: List[str] = [
     # Market Pulse 実装C（指示書㉗）: 段階8の先物の日足（S&P500先物・NASDAQ100先物・日経平均CME先物〈円建て〉）。
     # 表示用の最新値は取得時刻つきで別に取る（src/market/market_pulse/futures_snapshot.py）
     "ES=F", "NQ=F", "NIY=F",
+    # 相場の局面（src/market/regime/regime.py、2026-12-25）: 急な下げの計器「銅 ÷ 金」の銅（3か月の変化だけを使う）
+    "HG=F",
 ]
 
 

@@ -94,6 +94,21 @@ jobs:
             bash .github/scripts/push_with_retry.sh kaihatsu
           fi
 
+      # 相場の局面（今の型と急な下げの起きやすさ）。保存済みの系列と日足を読むだけ。金利画面の commit の後に置く
+      # （ここが失敗しても金利画面のデータは公開され、失敗はジョブの失敗として見える）。docs/market-monitor/regime/
+      - name: Build regime page data
+        run: python src/market/regime/regime.py
+
+      - name: Commit and push regime page data
+        run: |
+          git add docs/market-monitor/regime/data/
+          if git diff --staged --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "Update Regime Page Data - $(date +'%Y-%m-%d')"
+            bash .github/scripts/push_with_retry.sh kaihatsu
+          fi
+
       - name: Summary
         run: |
           echo "## Macro Data Update Complete" >> $GITHUB_STEP_SUMMARY
