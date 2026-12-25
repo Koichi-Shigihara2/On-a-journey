@@ -5420,27 +5420,6 @@ APLD のように Q1・Q2 だけ組み替えられ、9か月累計・年度は�
 
 ---
 
-### [RESIDUAL-INCOME-MODEL-1] 金融（融資・銀行）の残余利益モデル（FCFE の置き換え）
-**型・処置:** 設計（STEP 0 済み、実装は許可が出てから）
-**優先度:** 中
-**分類:** TANUKI VALUATION・金融機関の扱い
-**登録日:** 2026-12-25
-**発見:** 2026-12-25 `[[LENDING-MODEL-STRUCTURAL-DEFICIT-MISCLASS-1]]` の決定（本命）
-**着手条件:** 金融の資本コスト（Ke）の枠を決めてから。銀行（JPM・GS）の登録（`[[BANK-ACL-MACRO-SIGNAL-1]]`）の前に参考表示まで
-
-#### 内容
-- 価値 = 有形株主資本 + Σ（ROTCE − Ke）× 期首の有形株主資本の現在価値。ROTCE・TCE は `common/sec_data/rotce.py` の値を使う（新しい計算を作らない）。
-- SOFI の試算（`docs/architecture/RESIDUAL_INCOME_STEP0.md`）: Ke 17.3% で案R1 8.10 ドル・案R2 5.72 ドル（株価 13.36）。Ke 12% で 15.89・7.21。Ke の選び方で結論が割れる。会社の長期目標 ROTCE 20〜30% に対し直近 7.1〜9.9%、案R1 は楽観寄り。
-- `[[TANUKI-FIN-2]]`（FCFE）とは対象の判定・Ke・株式数を共通にでき、成長率が ROE を上回ると FCFE が計算不能になるため、残余利益に置き換える方向。
-- 段階: ①金融の Ke の枠 ②calculator/residual_income.py（参考表示）③JPM・GS 登録の回に判定へ入れるか決める。
-- 関連: `[[LENDING-MODEL-STRUCTURAL-DEFICIT-MISCLASS-1]]`・`[[TANUKI-FIN-2]]`・`[[BANK-ACL-MACRO-SIGNAL-1]]`。
-- **決定と実装（2026-12-25 決定・12-26 実装）**: 併記。TANUKI VALUATION は DCF の数字を比べる画面で、ROTCE で比べたほうがよい業態には ROTCE ベースの評価を併記する（メインの理論株価・判定は DCF のまま、判定・SCORE・通知は読まない〈テストで固定〉）。結果は latest.json の `rotce_valuation`、stock.html の「ROTCE ベースの評価（併記）」の欄と report.txt の [3b]。資本コストはメインと同じ Rm、R2 がメイン・R1 は参考、FCFE は置き換え済み。試算は全銘柄の理論株価・判定の変化 0（SOFI は UNDETERMINED のまま）。公開後の確認（読み合いで変化 0・SOFI に rotce_valuation）を済ませたら移設する。段階③（JPM・GS の登録の回に判定へ入れるか）は、方針が併記なので入れない前提に変わった（変える場合は別の決定）。
-
-#### 規模の見込み
-大
-
----
-
 ### [LENDING-MODEL-STRUCTURAL-DEFICIT-MISCLASS-1] 融資型の SOFI が構造的赤字（cash_loss 型）に入り、判定が WATCH に固定されている
 **型・処置:** 設計（STEP 0 から）
 **優先度:** 中

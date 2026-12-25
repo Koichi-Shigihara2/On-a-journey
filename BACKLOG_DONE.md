@@ -4,6 +4,28 @@
 
 ## 2026-12-25（完了）
 
+### [RESIDUAL-INCOME-MODEL-1] 金融（融資・銀行）の残余利益モデル（FCFE の置き換え）
+**完了（2026-12-25 公開・確認）:** 併記の形で `3bc0fb0170` により kaihatsu へ（HypeCore run 51755418675 → TANUKI run 51755708076）。公開の読み合い: 115銘柄で理論株価・判定の変化 0、SOFI は UNDETERMINED（financial_fcf_na）のまま、公開の latest.json に rotce_valuation あり。判定・SCORE・Discord は読まない（テストで固定）。
+**型・処置:** 設計（STEP 0 済み、実装は許可が出てから）
+**優先度:** 中
+**分類:** TANUKI VALUATION・金融機関の扱い
+**登録日:** 2026-12-25
+**発見:** 2026-12-25 `[[LENDING-MODEL-STRUCTURAL-DEFICIT-MISCLASS-1]]` の決定（本命）
+**着手条件:** 金融の資本コスト（Ke）の枠を決めてから。銀行（JPM・GS）の登録（`[[BANK-ACL-MACRO-SIGNAL-1]]`）の前に参考表示まで
+
+#### 内容
+- 価値 = 有形株主資本 + Σ（ROTCE − Ke）× 期首の有形株主資本の現在価値。ROTCE・TCE は `common/sec_data/rotce.py` の値を使う（新しい計算を作らない）。
+- SOFI の試算（`docs/architecture/RESIDUAL_INCOME_STEP0.md`）: Ke 17.3% で案R1 8.10 ドル・案R2 5.72 ドル（株価 13.36）。Ke 12% で 15.89・7.21。Ke の選び方で結論が割れる。会社の長期目標 ROTCE 20〜30% に対し直近 7.1〜9.9%、案R1 は楽観寄り。
+- `[[TANUKI-FIN-2]]`（FCFE）とは対象の判定・Ke・株式数を共通にでき、成長率が ROE を上回ると FCFE が計算不能になるため、残余利益に置き換える方向。
+- 段階: ①金融の Ke の枠 ②calculator/residual_income.py（参考表示）③JPM・GS 登録の回に判定へ入れるか決める。
+- 関連: `[[LENDING-MODEL-STRUCTURAL-DEFICIT-MISCLASS-1]]`・`[[TANUKI-FIN-2]]`・`[[BANK-ACL-MACRO-SIGNAL-1]]`。
+- **決定と実装（2026-12-25 決定・12-26 実装）**: 併記。TANUKI VALUATION は DCF の数字を比べる画面で、ROTCE で比べたほうがよい業態には ROTCE ベースの評価を併記する（メインの理論株価・判定は DCF のまま、判定・SCORE・通知は読まない〈テストで固定〉）。結果は latest.json の `rotce_valuation`、stock.html の「ROTCE ベースの評価（併記）」の欄と report.txt の [3b]。資本コストはメインと同じ Rm、R2 がメイン・R1 は参考、FCFE は置き換え済み。試算は全銘柄の理論株価・判定の変化 0（SOFI は UNDETERMINED のまま）。公開後の確認（読み合いで変化 0・SOFI に rotce_valuation）を済ませたら移設する。段階③（JPM・GS の登録の回に判定へ入れるか）は、方針が併記なので入れない前提に変わった（変える場合は別の決定）。
+
+#### 規模の見込み
+大
+
+---
+
 ### [SEGMENT-GROWTH-RULE-1] セグメントの成長率を規則（実績とアナリスト予想の平均）で決め、人の判断は理由つきの台帳に
 **完了（2026-12-25 公開・確認）:** `b92a7de3c5` で kaihatsu へ（HypeCore run 51714581949 → TANUKI 自動）。試算と一致: 理論株価の変化は29銘柄（試算の27＋ENTG・TER の上書きの丸めによる0.01%以下）、判定（tanuki_score）の変化は AMAT TRIM→HOLD・WYNN UNDETERMINED→SELL だけ、保有は ADBE 527.83→431.11（−18.3%）・CELH 33.42→27.34（−18.2%、HOLD のまま）・ほか変化0。上書きの台帳14件（MU・CEG・見直し済み10銘柄・原本で値を取った CELH 0.076・AVAV 0.1256・JOBY 0.15）。規則の側の直しは `[[SEGMENT-GROWTH-EXTRAPOLATION-GUARD-1]]`、STEP 0 の試算の丸め方の訂正は `SEGMENT_GROWTH_RULE_STEP0.md` 末尾。
 **型・処置:** 実装
