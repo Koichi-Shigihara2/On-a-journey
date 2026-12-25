@@ -169,6 +169,17 @@ def load_weekly(symbol: str, daily_dir: str = DAILY_DIR) -> Dict[Week, Tuple[str
     return weekly_closes(payload.get("records") or [])
 
 
+def drop_before_listing(weekly: Dict[str, Dict[Week, Tuple[str, float]]], listed: Dict[str, str]) -> Dict[str, Dict[Week, Tuple[str, float]]]:
+    """台帳の listed（SPAC との合併で上場した日）より前の週を外す。合併前の空き箱（約10ドルでほぼ動かない）の値段を
+    会社の値動きとして数えないため（2026-12-25: LUNR・OKLO・RGTI・PL などで、2021〜2024年の移り変わりがずれていた）。"""
+    out = dict(weekly)
+    for t, d in listed.items():
+        if t.startswith("_") or t not in out:
+            continue
+        out[t] = {k: v for k, v in out[t].items() if v[0] >= d}
+    return out
+
+
 def _corr(a: List[float], b: List[float]) -> Optional[float]:
     ma, mb = statistics.fmean(a), statistics.fmean(b)
     va = sum((x - ma) ** 2 for x in a)
@@ -551,6 +562,7 @@ def _r(x: Optional[float], n: int = 3) -> Optional[float]:
 def build(ledger: Dict[str, Any], weekly: Dict[str, Dict[Week, Tuple[str, float]]], industries: Dict[str, List[str]],
           revenue: Dict[str, Any], mentions: Dict[str, Any], log: Dict[str, Any], now: datetime) -> Tuple[Dict[str, Any], Dict[str, Any]]:
     bench = weekly[BENCH]
+    weekly = drop_before_listing(weekly, ledger.get("listed") or {})
     weeks = sorted(bench)
     n = len(weeks)
     week_end = [bench[w][0] for w in weeks]

@@ -1,5 +1,6 @@
 {
   "_about": "THEME Pulse（docs/market-monitor/theme/）のテーマの台帳。手で直す正本（src/market/theme/theme_pulse.py が読む）。2026-12-25 の下書きは Claude が作ったもので、Koichi さんが直す前提。仲間（tickers）はテーマの需要で直接お金を受け取る会社。terms は SEC の決算書類の全文検索で数える言葉（最初の1つで広がりを判定する）。events は画面の年表に出す出来事（date・text・source）。仲間を足したら、日足が取れるよう common/market_data/fetcher.py の日足の対象に自動で入る（get_theme_tickers）。",
+  "listed": {"_about": "SPAC との合併で上場した仲間の、合併後の最初の取引日。日足はこの銘柄名で合併前の空き箱（約10ドル）の値段も入っているので、theme_pulse.py はこの日より前の週を使わない。仲間を足すときは、SPAC 上場なら書き足す。", "ASTS": "2021-04-07", "RKLB": "2021-08-25", "RDW": "2021-09-03", "IONQ": "2021-10-01", "PL": "2021-12-08", "RGTI": "2022-03-02", "SMR": "2022-05-03", "QBTS": "2022-08-08", "LUNR": "2023-02-14", "OKLO": "2024-05-10"},
   "themes": [
     {"id": "ai_semis", "name": "AI半導体", "demand": "データセンターの AI 向けの計算", "tickers": ["NVDA", "AMD", "AVGO", "MRVL", "ALAB", "ARM", "SMCI"], "terms": ["\"generative AI\"", "\"large language model\""], "events": []},
     {"id": "ai_power", "name": "AIの電力・設備", "demand": "データセンターの電力と電源・冷却の設備", "tickers": ["VRT", "ETN", "PWR", "CEG", "VST", "TLN", "GEV"], "terms": ["\"data center\" \"power demand\""], "events": []},

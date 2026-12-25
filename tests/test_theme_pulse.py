@@ -128,6 +128,10 @@ def test_ledger_is_valid_and_fetcher_adds_theme_tickers_to_daily_only():
         for e in t.get("events", []):
             date.fromisoformat(e["date"])
             assert e["source"].startswith("https://")
+    for t, d in led["listed"].items():
+        if not t.startswith("_"):
+            date.fromisoformat(d)
+            assert any(t in th_["tickers"] for th_ in led["themes"]), t
     from common.market_data import fetcher
     th = fetcher.get_theme_tickers()
     assert "RGTI" in th and "OKLO" in th
@@ -148,3 +152,12 @@ def test_published_json_shape():
     assert d["themes"] and "candidates" in d and d["timeline"]["rows"]
     for t in d["themes"]:
         assert t["state"]["key"] in ("fit", "late", "bud", "faded", "none", "na")
+
+
+def test_drop_before_listing_removes_spac_shell_weeks():
+    wk = {"A": {(2022, 1): ("2022-01-07", 10.0), (2022, 2): ("2022-01-14", 10.0), (2022, 3): ("2022-01-21", 14.0)},
+          "B": {(2022, 1): ("2022-01-07", 5.0)}}
+    out = tp.drop_before_listing(wk, {"_about": "x", "A": "2022-01-12", "Z": "2022-01-01"})
+    assert list(out["A"]) == [(2022, 2), (2022, 3)]
+    assert out["B"] == wk["B"] and "Z" not in out
+    assert list(wk["A"]) == [(2022, 1), (2022, 2), (2022, 3)]   # 元は変えない
