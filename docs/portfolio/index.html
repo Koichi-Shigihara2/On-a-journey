@@ -39,7 +39,7 @@
     nav.nav-links a:hover{color:var(--acc);border-bottom-color:var(--acc)}
 
     .last-updated{font-family:var(--mono);font-size:11px;color:var(--mut);text-align:right;padding:4px 16px;letter-spacing:.05em;border-bottom:1px solid var(--bdr)}
-    .last-updated::before{content:"最終更新: "}
+    .last-updated::before{content:"保有の内容（株数・取得単価・現金）の更新日: "}
 
     /* Summary cards */
     .summary-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:24px 0}
@@ -95,7 +95,10 @@
     .sum-band .sb-title{font-family:var(--mono);font-size:15px;font-weight:700;margin-bottom:2px}
     .sb-row{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;font-size:13px;padding:6px 0;border-top:1px solid var(--bdr)}
     .sb-row:first-of-type{border-top:none}
-    .sb-k{color:var(--mut);font-family:var(--mono);font-size:12px;min-width:190px}
+    .sb-row{flex-wrap:nowrap}
+    .sb-k{color:var(--mut);font-family:var(--mono);font-size:12px;flex:0 0 370px}
+    .sb-v{flex:1;min-width:0}
+    @media (max-width:720px){ .sb-row{flex-wrap:wrap} .sb-k{flex-basis:100%} }
     .sb-k a{color:var(--mut);text-decoration:none;border-bottom:1px dotted var(--mut)}
     .sb-v b{font-family:var(--mono)}
     .v-grn{color:#10b981} .v-amb{color:#f59e0b} .v-red{color:#f43f5e} .v-gray{color:var(--mut)}
@@ -358,7 +361,8 @@ async function loadData() {
   }
 
   const lu = document.getElementById('last-updated');
-  if (lu && pf.last_updated) lu.textContent = toJST(pf.last_updated + 'T00:00:00+09:00');
+  // portfolio.json の last_updated は保有の内容を手で直した日（株価の日付ではない。株価・ドル円の日付は帯の下に出す）
+  if (lu && pf.last_updated) lu.textContent = pf.last_updated;
 
   // Brokers
   const brokers = pf.brokers ?? {};
