@@ -1072,13 +1072,16 @@ segment_config.json の設定要否は **ASC 280 の formal operating segment �
 | 判定 | 条件 | 設定 | 例 |
 |------|------|------|-----|
 | LLY型（設定不要） | formal segment が1つ | General 100%のまま | LLY/MRVL/BSY/ALAB/ELF |
-| LMT型（設定対象） | formal segment が2つ以上 | 比率・成長率を設定 | LMT/AMAT/VRT/COHR/LITE |
+| LMT型（設定対象） | formal segment が2つ以上 | セグメント名・比率を設定（成長率は書かない） | LMT/AMAT/VRT/COHR/LITE |
 
 設定する際の注意:
 - セグメントの名称・比率は 10-K の **"Segment Information"（ASC 280）** セクションの数値を使う
 - 製品別や顧客別の disaggregated revenue（ASC 606）は使わない（VST/CEGで架空セグメントを埋めた失敗参照）
-- **growth rate の設定根拠を segment_config.json の comment フィールドに記録する**
-  （例: "FY2024 YoY +13%、中期ガイダンス考慮で10%設定"）
+- **成長率は手で決めない（[[SEGMENT-GROWTH-RULE-1]]、2026-12-25）**。重み付き成長率は `common/segment_growth.py` の規則
+  （実績の伸びとアナリスト予想の平均、下限 −0.10・上限 0.20）が決める。「暫定値」「Koichi の見直し待ち」は作らない。
+  segment_config.json の `growth` は書かなくてよい（書いてあっても表示用で、規則の値の周りに寄せて使う）。
+  人が決めたい銘柄（景気循環・一過性の歪み・成熟した消費財等）だけ `config/segment_growth_overrides.json` に
+  `{ticker, growth, reason, by, date, review_by}` で足す。**理由が空なら受け付けない**（rcc NG-69）、`review_by` を過ぎたら WARN-69
 - weighted_growth が recommended_g より大幅に高い場合はIV上昇（LMT +12%型）、
   低い場合はIV下落（COHR -57%型）。どちらも「正しい是正」だが before/after を記録すること
 - COHR/LITEのような光通信デバイス・M&A統合後の銘柄は rec_g が急成長TTMを引いて過大になりやすい。

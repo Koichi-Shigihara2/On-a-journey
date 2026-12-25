@@ -3319,6 +3319,16 @@ def run_checks(args=None) -> tuple[int, int]:
         total_ng += len(inv_ng)
         total_warn += len(inv_warn)
 
+    # CHECK-69: セグメントの成長率の上書きの台帳（config/segment_growth_overrides.json、[[SEGMENT-GROWTH-RULE-1]]、2026-12-25）。
+    # 理由が空・成長率が数でない・日付が無い・銘柄の重複はNG（理由の無い上書きは受け付けない）。review_by を過ぎたらWARN。
+    # 判定は common/segment_growth.py の1か所。--tickerフィルタの有無に関わらず常時実行する
+    from common import segment_growth as _seg_growth
+    sgo_ng, sgo_warn = _seg_growth.validate_overrides(_seg_growth.load_overrides())
+    if sgo_ng or sgo_warn:
+        flagged.append(("[GLOBAL]", sgo_ng, sgo_warn))
+        total_ng += len(sgo_ng)
+        total_warn += len(sgo_warn)
+
     # CHECK-34: ティッカー非依存の単発チェック（config/設定ファイル読み込み
     # の横断解決チェック、_CONFIG_LOADER_REGISTRY駆動）。
     # CHECK-32と同様、--tickerフィルタの有無に関わらず常時実行する。

@@ -162,20 +162,41 @@ def get_segment_growth(ticker: str) -> Optional[Dict[str, Any]]:
     if not segments:
         return None
 
-    weighted_growth = sum(
-        seg.get("weight", 0) * seg.get("growth", 0)
-        for seg in segments.values()
-    )
     total_weight = sum(seg.get("weight", 0) for seg in segments.values())
     if not (0.95 <= total_weight <= 1.05):
         print(f"[WARN] {ticker} segment weights sum to {total_weight:.2f}, expected ~1.0")
+
+    # 重み付き成長率は規則（実績とアナリスト予想の平均）か人の上書きで決める（[[SEGMENT-GROWTH-RULE-1]]、common/segment_growth.py の1か所）。
+    # config の segments の growth は判断の値でなく、規則の値の周りに寄せた表示用（セグメントごとの高低の形だけを残す）。
+    # 規則の材料（売上が2年分）も上書きも無い銘柄だけ、config の値の加重平均（従来）にする
+    from common import segment_growth as _sg
+    eff = _sg.effective(ticker)
+    cfg_growth = {n: s.get("growth") for n, s in segments.items() if s.get("growth") is not None}
+    w_cfg = sum(segments[n].get("weight", 0) * g for n, g in cfg_growth.items())
+    sw_cfg = sum(segments[n].get("weight", 0) for n in cfg_growth)
+    if eff is None:
+        weighted_growth = w_cfg
+        shown = segments
+        source = "segment_config"
+        detail = None
+    else:
+        weighted_growth = eff["value"]
+        shift = weighted_growth - (w_cfg / sw_cfg if sw_cfg else weighted_growth)
+        shown = {}
+        for n, s in segments.items():
+            g = s.get("growth")
+            gv = weighted_growth if g is None else max(_sg.FLOOR, min(_sg.CAP, g + shift))
+            shown[n] = {**s, "growth": round(gv, 4)}
+        source = "segment_override" if eff["source"] == "override" else "segment_rule"
+        detail = eff
 
     return {
         "enabled": True,
         "weighted_growth": weighted_growth,
         "fiscal_year": config.get("fiscal_year"),
-        "segments": segments,
-        "source": "segment_config"
+        "segments": shown,
+        "source": source,
+        "growth_rule": detail,
     }
 
 

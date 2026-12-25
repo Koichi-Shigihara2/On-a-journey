@@ -239,7 +239,10 @@ def step3_5_segment_config_gate(ticker: str) -> None:
     いずれかを行った上でこのファイルを書き込む:
     - LLY型（formal segmentが1つ）: 設定不要と判断し、その旨を記録するのみ
     - LMT型（formal segmentが2つ以上）: config/segment_config.jsonに
-      比率・成長率・根拠コメントを書き込んだ上で、その旨を記録する
+      セグメント名・比率・根拠コメントを書き込んだ上で、その旨を記録する。
+      **成長率（growth）は書かない・決めない**（[[SEGMENT-GROWTH-RULE-1]]、2026-12-25）。重み付き成長率は規則
+      （common/segment_growth.py: 実績の伸びとアナリスト予想の平均）が決める。暫定値・「見直し待ち」は作らない。
+      人が決めたい銘柄だけ config/segment_growth_overrides.json に理由つきで足す（理由が空なら受け付けない・期限を過ぎたらWARN）
     """
     path = _segment_review_path(ticker)
     if os.path.exists(path):
@@ -269,8 +272,9 @@ def step3_5_segment_config_gate(ticker: str) -> None:
             "result": "no_segment_config_needed", "note": "<引用・根拠>"}}
 
         - formal segmentが2つ以上（LMT型・要設定）:
-          config/segment_config.json に比率・成長率・根拠コメントを
-          設定した上で、
+          config/segment_config.json にセグメント名・比率・根拠コメントを
+          設定した上で（成長率は書かない。規則が決める。人が決めるなら
+          config/segment_growth_overrides.json に理由つきで足す）、
           {{"reviewed": true, "formal_segments": <N>,
             "result": "segment_config_written", "note": "<引用・根拠>"}}
     """))

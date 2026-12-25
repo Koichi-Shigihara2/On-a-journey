@@ -3510,9 +3510,12 @@ class TanukiValuationPipeline:
                 elif segs and latest_revenue:
                     is_general_fallback = (len(segs) == 1 and "General" in segs)
                     seg_list = []
+                    # 成長率は規則か上書きで決めた値の周りに寄せた表示用（[[SEGMENT-GROWTH-RULE-1]]、segment_config.get_segment_growth）。
+                    # TTMの注入（growth_override）の間は segments が無いので config の値のまま
+                    _sg_shown = (_seg_cfg.get_segment_growth(ticker) or {}).get("segments") or {}
                     for name, info in segs.items():
                         w = info.get("weight", 0)
-                        g = info.get("growth", 0)
+                        g = (_sg_shown.get(name) or info).get("growth") or 0
                         # General fallback: TTMオーバーライドが注入されていれば表示用growthも合わせる
                         if is_general_fallback and name == "General":
                             ttm_override = _seg_cfg._GROWTH_OVERRIDES.get(ticker)
