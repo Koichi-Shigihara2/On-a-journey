@@ -1,7 +1,9 @@
 """
-TANUKI VALUATION - 残余利益モデル（金融〈融資の会社〉のメインの理論株価）
+TANUKI VALUATION - 残余利益モデル（金融〈融資の会社〉の ROTCE ベースの評価。併記。判定には使わない）
 
-[[RESIDUAL-INCOME-MODEL-1]]（2026-12-26の実装、決定は docs/architecture/RESIDUAL_INCOME_STEP0.md「決定（2026-12-25）」）。
+[[RESIDUAL-INCOME-MODEL-1]]（2026-12-26の実装、決定は docs/architecture/RESIDUAL_INCOME_STEP0.md「決定」）。
+TANUKI VALUATION は DCF の数字を比べる画面で、ROTCE で比べたほうがよい業態には ROTCE ベースの評価を併記する（2026-12-25 Koichi）。
+メインの理論株価・判定・SCORE・通知はこの値を読まない（tests/test_residual_income.py で固定）。
 [[TANUKI-FIN-2]]（FCFE の株主資本の DCF）を置き換える。FCFE は成長率が ROE を上回ると計算不能になる（SOFI）ため廃止した。
 
   価値 = 有形株主資本（TCE） + Σ_t (ROTCE_t − Ke) × TCE_{t−1} / (1+Ke)^t

@@ -371,7 +371,7 @@ UPSIDE_GATES = {
 UNDETERMINED_REASONS = {
     "price_missing": "株価（有効な終値）が取れないため判定不能",
     "iv_nonpositive": "理論株価が0以下（FCF の基準では評価できない）ため判定なし",
-    "financial_fcf_na": "金融（融資の会社）: FCFのDCFは当てはまらず、残余利益モデルの材料（有形株主資本・ROTCE）が取れないため判定なし",
+    "financial_fcf_na": "金融（融資の会社）: 営業CFが貸し出しの増減で赤字になり、FCFのDCFは当てはまらないため判定なし（理論株価は参考値。ROTCEベースの評価を併記）",
 }
 
 
@@ -848,11 +848,11 @@ class TanukiValuationPipeline:
                 return "LOW"
         return "NORMAL"
 
-    def _apply_residual_income(self, ticker: str, valuation: dict) -> dict:
-        """金融（融資の会社）のメインの理論株価を残余利益モデルにする（[[RESIDUAL-INCOME-MODEL-1]]、2026-12-26）。
-        対象: components.financial が真で、残余利益の対象（is_financial_institution_ticker）の銘柄だけ。ほかは何も変えない。
-        算出できたとき: intrinsic_value_per_share・upside_percent を残余利益（R2）に差し替え、FCF の DCF の値は
-        fcf_dcf_reference に残す。算出できないとき（ROTCE・TCE が取れない等）は差し替えず、判定は UNDETERMINED（financial_fcf_na）"""
+    def _attach_rotce_valuation(self, ticker: str, valuation: dict) -> dict:
+        """金融（融資の会社）に、ROTCE ベースの評価（残余利益モデル）を併記する（[[RESIDUAL-INCOME-MODEL-1]]、2026-12-25 Koichi の方針）。
+        TANUKI VALUATION は DCF の数字を比べる画面。ROTCE で比べたほうがよい業態には ROTCE ベースの評価を併記するだけで、
+        メインの理論株価・上昇余地・判定・TANUKI SCORE・Discord の通知は DCF のまま（この値を読まない。tests/test_residual_income.py で固定）。
+        対象: components.financial が真で、is_financial_institution_ticker の銘柄だけ。結果は valuation["rotce_valuation"] に置く"""
         comps = valuation.get("components") or {}
         if not comps.get("financial") or not is_financial_institution_ticker(ticker):
             return valuation
@@ -866,24 +866,14 @@ class TanukiValuationPipeline:
                 target_low=inputs["target_low"], target_high=inputs["target_high"],
             )
             res.update({k: inputs[k] for k in ("tce_quarter_end", "target_source", "guidance_value", "guidance_period", "rotce_ttm_basis")})
-        valuation["residual_income"] = res
-        if not res.get("available"):
-            return valuation
-        price = comps.get("current_price")
-        valuation["fcf_dcf_reference"] = {
-            "intrinsic_value_per_share": valuation.get("intrinsic_value_per_share"),
-            "upside_percent": valuation.get("upside_percent"),
-            "note": "参考。融資の会社の営業CFは貸し出しの増減で赤字になり、FCFのDCFは当てはまらない（LENDING-MODEL-STRUCTURAL-DEFICIT-MISCLASS-1）",
-        }
-        iv = float(res["intrinsic_value_per_share"])
-        up = _calculate_upside(intrinsic_value_per_share=iv, current_price=price)
-        res["upside_percent"] = round(up, 1) if up is not None else None
-        for sc in (res.get("scenarios") or {}).values():
-            su = _calculate_upside(intrinsic_value_per_share=sc["intrinsic_value_per_share"], current_price=price)
-            sc["upside_percent"] = round(su, 1) if su is not None else None
-        valuation["intrinsic_value_per_share"] = iv
-        valuation["upside_percent"] = res["upside_percent"]
-        valuation["main_iv_method"] = "residual_income"
+        if res.get("available"):
+            price = comps.get("current_price")
+            up = _calculate_upside(intrinsic_value_per_share=res["intrinsic_value_per_share"], current_price=price)
+            res["deviation_percent"] = round(up, 1) if up is not None else None   # 株価との差（参考。判定は付けない）
+            for sc in (res.get("scenarios") or {}).values():
+                su = _calculate_upside(intrinsic_value_per_share=sc["intrinsic_value_per_share"], current_price=price)
+                sc["deviation_percent"] = round(su, 1) if su is not None else None
+        valuation["rotce_valuation"] = res
         return valuation
 
     def _compute_tanuki_score(self, ticker: str, valuation: dict) -> dict:
@@ -979,8 +969,7 @@ class TanukiValuationPipeline:
         )
         sell_reason = None
         _undet = undetermined_reason(price_missing, valuation.get("intrinsic_value_per_share"),
-                                     bool((valuation.get("components") or {}).get("financial")
-                                          and not (valuation.get("residual_income") or {}).get("available")))
+                                     bool((valuation.get("components") or {}).get("financial")))
         if _undet:
             score = Classification.UNDETERMINED
         elif funda < 25:
@@ -1045,7 +1034,6 @@ class TanukiValuationPipeline:
         # Policy A発火済みの場合はPolicy Aのメッセージ（実績FCF赤字）を優先し、
         # Policy Bで上書きしない（両者ともWATCH自体は同じ）。
         if (not _policy_a_fires and score not in (Classification.SELL, Classification.PASS, Classification.UNDETERMINED)
-                and valuation.get("main_iv_method") != "residual_income"   # 残余利益がメインの金融は FCF 外れ値の信頼性の丸めの対象外
                 and self._calc_dcf_reliability_policy_b(valuation) == "LOW"):
             score = Classification.WATCH
             _lpm = self._latest_period_missing_unsubstituted(valuation)
@@ -1272,8 +1260,8 @@ class TanukiValuationPipeline:
                     f"[{ticker}] BEAR multiplier re-run failed: {_e}"
                 )
 
-        # 金融（融資の会社）は残余利益モデルをメインの理論株価にする（[[RESIDUAL-INCOME-MODEL-1]]。FCF の DCF は fcf_dcf_reference に参考で残す）
-        valuation = self._apply_residual_income(ticker, valuation)
+        # 金融（融資の会社）には ROTCE ベースの評価（残余利益モデル）を併記する（[[RESIDUAL-INCOME-MODEL-1]]。メインの理論株価・判定は DCF のまま）
+        valuation = self._attach_rotce_valuation(ticker, valuation)
 
         # auto-adjustment フラグを extra に追加（_generate_report に渡すため）
         extra["phase1_growth_original"] = _phase1_growth_original
@@ -2613,36 +2601,30 @@ class TanukiValuationPipeline:
         L.append("")
         L.append("")
 
-        # --- [3b. Residual_Income] 残余利益モデル（金融〈融資の会社〉のメインの理論株価） ---
-        # [[RESIDUAL-INCOME-MODEL-1]]（2026-12-26）: [[TANUKI-FIN-2]] の FCFE を置き換えた。業種のマスターの financial が true の
-        # 銘柄だけ。算出できたときは、これが Intrinsic_Value（メイン）で、FCF の DCF は参考（FCF_DCF_Reference）。
-        _ri = (valuation or {}).get("residual_income")
-        if _ri is not None:
-            L.append("[3b. Residual_Income (残余利益モデル、金融〈融資の会社〉のメインの理論株価)]")
-            if _ri.get("available"):
-                _ri_ke = _ri["cost_of_equity"] * 100
-                L.append(f"Intrinsic_Value_RI: ${_ri['intrinsic_value_per_share']:,.2f}（メイン。シナリオ R2）")
-                if current_price:
-                    L.append(f"Deviation_RI: {(_ri['intrinsic_value_per_share'] / current_price - 1) * 100:+.1f}%")
-                L.append(f"TCE（有形株主資本）: ${_ri['tce']:,.0f}（{_ri.get('tce_quarter_end')}、1株 ${_ri['tce_per_share']:,.2f}）")
-                L.append(f"残余利益の現在価値: ${_ri['residual_income_pv_per_share']:+,.2f}/株")
-                L.append(f"ROTCE の道筋（R2）: 今のTTM {_ri['rotce_ttm'] * 100:.2f}% → {_ri['r2_years']}年で {_ri['r2_goal_rotce'] * 100:.2f}%"
-                         f"（今と会社の長期目標の下限の中間）、{_ri['r2_years']}年目で打ち切り（以降の残余利益は0）")
-                L.append(f"Cost_of_Equity: {_ri_ke:.2f}%（メインの理論株価と同じ Rm。割引率の規則は1つ）")
-                if _ri.get("target_low") is not None:
-                    L.append(f"会社の長期目標 ROTCE: {_ri['target_low'] * 100:.0f}〜{(_ri.get('target_high') or _ri['target_low']) * 100:.0f}%"
-                             f"（{_ri.get('target_source') or '出典不明'}）")
-                if _ri.get("guidance_value") is not None:
-                    L.append(f"会社のガイダンス: {_ri.get('guidance_period')} ROTCE {_ri['guidance_value'] * 100:.1f}%")
-                for _nm, _sc in (_ri.get("scenarios") or {}).items():
+        # --- [3b. ROTCE_Valuation] ROTCEベースの評価（併記。金融〈融資の会社〉） ---
+        # [[RESIDUAL-INCOME-MODEL-1]]（2026-12-25 Koichi の方針）: DCF の数字を比べる画面に、ROTCE で比べたほうがよい業態の評価を併記する。
+        # メインの理論株価・上昇余地・判定・TANUKI SCORE はこの値を読まない（判定は付けない）。[[TANUKI-FIN-2]] の FCFE を置き換えた。
+        _rv = (valuation or {}).get("rotce_valuation")
+        if _rv is not None:
+            L.append("[3b. ROTCE_Valuation (ROTCEベースの評価・併記、残余利益モデル。判定には使わない)]")
+            if _rv.get("available"):
+                L.append(f"ROTCE_Valuation_R2: ${_rv['intrinsic_value_per_share']:,.2f}（併記の値。株価との差 {_rv.get('deviation_percent'):+.1f}%）"
+                         if _rv.get("deviation_percent") is not None else f"ROTCE_Valuation_R2: ${_rv['intrinsic_value_per_share']:,.2f}（併記の値）")
+                L.append(f"TCE（有形株主資本）: ${_rv['tce']:,.0f}（{_rv.get('tce_quarter_end')}、1株 ${_rv['tce_per_share']:,.2f}）+ 残余利益の現在価値 ${_rv['residual_income_pv_per_share']:+,.2f}/株")
+                L.append(f"ROTCE の道筋（R2）: 今のTTM {_rv['rotce_ttm'] * 100:.2f}% → {_rv['r2_years']}年で {_rv['r2_goal_rotce'] * 100:.2f}%"
+                         f"（今と会社の長期目標の下限の中間）、{_rv['r2_years']}年目で打ち切り（以降の残余利益は0）")
+                L.append(f"Cost_of_Equity: {_rv['cost_of_equity'] * 100:.2f}%（メインの理論株価と同じ Rm）")
+                if _rv.get("target_low") is not None:
+                    L.append(f"会社の長期目標 ROTCE: {_rv['target_low'] * 100:.0f}〜{(_rv.get('target_high') or _rv['target_low']) * 100:.0f}%"
+                             f"（{_rv.get('target_source') or '出典不明'}）")
+                if _rv.get("guidance_value") is not None:
+                    L.append(f"会社のガイダンス: {_rv.get('guidance_period')} ROTCE {_rv['guidance_value'] * 100:.1f}%")
+                for _nm, _sc in (_rv.get("scenarios") or {}).items():
                     _ivs = _sc["intrinsic_value_per_share"]
-                    _diff = (_ivs / _ri["intrinsic_value_per_share"] - 1) * 100
-                    L.append(f"参考のシナリオ {_nm}（ROTCE→{_sc['target_rotce'] * 100:.0f}%、10年保ち20年で Ke へ）: ${_ivs:,.2f}（メインとの差 {_diff:+.0f}%）")
-                _fr = (valuation or {}).get("fcf_dcf_reference") or {}
-                if _fr.get("intrinsic_value_per_share") is not None:
-                    L.append(f"FCF_DCF_Reference: ${_fr['intrinsic_value_per_share']:,.2f}（参考。融資の会社の営業CFは貸し出しの増減で赤字になり、FCFのDCFは当てはまらない）")
+                    _diff = (_ivs / _rv["intrinsic_value_per_share"] - 1) * 100
+                    L.append(f"参考の R1（{_nm}: ROTCE→{_sc['target_rotce'] * 100:.0f}%、10年保ち20年で Ke へ）: ${_ivs:,.2f}（R2 との差 {_diff:+.0f}%）")
             else:
-                L.append(f"Intrinsic_Value_RI: N/A（{_ri.get('reason')}）")
+                L.append(f"ROTCE_Valuation_R2: N/A（{_rv.get('reason')}）")
             L.append("Definition: 価値 = TCE + Σ (ROTCE_t − Ke) × TCE_(t-1) / (1+Ke)^t（TCE は全部残す仮定。docs/architecture/RESIDUAL_INCOME_STEP0.md）")
             L.append("")
             L.append("")

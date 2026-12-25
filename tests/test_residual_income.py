@@ -124,35 +124,63 @@ class TestLoadRotceInputs:
         assert ri.load_rotce_inputs("ZZ", rotce_dir=str(tmp_path)) is None
 
 
-class TestApplyToValuation:
+class TestAttachToValuation:
+    """併記の形（2026-12-25 Koichi）: メインの理論株価・上昇余地・判定は DCF のまま。結果は rotce_valuation だけに置く"""
+
     def _pipeline_module(self):
         import pipeline as P
         return P
 
-    def test_main_iv_replaced_and_fcf_dcf_kept_as_reference(self, monkeypatch):
+    def _inputs(self):
+        return {"tce": 9.66e9, "rotce_ttm": 0.0834, "target_low": 0.2, "target_high": 0.3, "tce_quarter_end": "2026-09-30",
+                "target_source": "s", "guidance_value": 0.08, "guidance_period": "FY2026", "rotce_ttm_basis": "avg5"}
+
+    def test_rotce_valuation_attached_main_values_untouched(self, monkeypatch):
         P = self._pipeline_module()
         monkeypatch.setattr(P, "is_financial_institution_ticker", lambda t: True)
-        monkeypatch.setattr(P, "load_rotce_inputs", lambda t: {
-            "tce": 9.66e9, "rotce_ttm": 0.0834, "target_low": 0.2, "target_high": 0.3, "tce_quarter_end": "2026-09-30",
-            "target_source": "s", "guidance_value": 0.08, "guidance_period": "FY2026", "rotce_ttm_basis": "avg5"})
+        monkeypatch.setattr(P, "load_rotce_inputs", lambda t: self._inputs())
         val = {"components": {"financial": True, "diluted_shares": 1.358e9, "current_price": 13.36},
                "wacc": {"market_return": 0.10}, "intrinsic_value_per_share": 30.03, "upside_percent": 124.8}
-        out = P.TanukiValuationPipeline._apply_residual_income(object(), "SOFI", val)
-        assert out["main_iv_method"] == "residual_income"
-        assert out["fcf_dcf_reference"]["intrinsic_value_per_share"] == 30.03
-        assert out["intrinsic_value_per_share"] == pytest.approx(out["residual_income"]["intrinsic_value_per_share"])
-        assert out["upside_percent"] == pytest.approx((out["intrinsic_value_per_share"] / 13.36 - 1) * 100, abs=0.1)
+        out = P.TanukiValuationPipeline._attach_rotce_valuation(object(), "SOFI", val)
+        assert out["intrinsic_value_per_share"] == 30.03 and out["upside_percent"] == 124.8
+        assert "main_iv_method" not in out and "fcf_dcf_reference" not in out and "residual_income" not in out
+        rv = out["rotce_valuation"]
+        assert rv["available"] and rv["deviation_percent"] == pytest.approx((rv["intrinsic_value_per_share"] / 13.36 - 1) * 100, abs=0.1)
+        assert set(rv["scenarios"]) == {"R1_low", "R1_high"}
 
     def test_non_financial_is_untouched(self):
         P = self._pipeline_module()
         val = {"components": {"financial": False}, "intrinsic_value_per_share": 5.0}
-        assert P.TanukiValuationPipeline._apply_residual_income(object(), "AAPL", dict(val)) == val
+        assert P.TanukiValuationPipeline._attach_rotce_valuation(object(), "AAPL", dict(val)) == val
 
-    def test_unavailable_inputs_leave_iv_and_mark_undetermined(self, monkeypatch):
+    def test_unavailable_inputs_are_recorded_without_touching_main(self, monkeypatch):
         P = self._pipeline_module()
         monkeypatch.setattr(P, "is_financial_institution_ticker", lambda t: True)
         monkeypatch.setattr(P, "load_rotce_inputs", lambda t: None)
         val = {"components": {"financial": True}, "wacc": {"market_return": 0.1}, "intrinsic_value_per_share": 30.03}
-        out = P.TanukiValuationPipeline._apply_residual_income(object(), "SOFI", val)
-        assert out["intrinsic_value_per_share"] == 30.03 and "main_iv_method" not in out
-        assert P.undetermined_reason(False, 30.03, bool(out["components"]["financial"] and not out["residual_income"].get("available"))) == "financial_fcf_na"
+        out = P.TanukiValuationPipeline._attach_rotce_valuation(object(), "SOFI", val)
+        assert out["intrinsic_value_per_share"] == 30.03 and out["rotce_valuation"] == {"available": False, "reason": "rotce_unavailable"}
+
+
+class TestJudgementDoesNotReadRotceValuation:
+    """判定・SCORE・Discord の通知は ROTCE ベースの評価（rotce_valuation）を読まない"""
+
+    def test_financial_stays_undetermined_regardless_of_rotce_valuation(self):
+        import pipeline as P
+        assert P.undetermined_reason(False, 30.03, True) == "financial_fcf_na"
+
+    def test_score_source_does_not_mention_rotce_valuation(self):
+        import inspect
+        import pipeline as P
+        import score_watcher
+        assert "rotce_valuation" not in inspect.getsource(P.TanukiValuationPipeline._compute_tanuki_score)
+        assert "rotce_valuation" not in inspect.getsource(P.undetermined_reason)
+        assert "rotce_valuation" not in inspect.getsource(score_watcher)
+
+    def test_compute_score_ignores_rotce_valuation(self):
+        """valuation に rotce_valuation があってもなくても、スコアの計算結果は同じ（読んでいない）"""
+        import copy
+        import inspect
+        import pipeline as P
+        src = inspect.getsource(P.TanukiValuationPipeline._compute_tanuki_score)
+        assert "residual_income" not in src and "fcf_dcf_reference" not in src

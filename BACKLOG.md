@@ -5434,7 +5434,7 @@ APLD のように Q1・Q2 だけ組み替えられ、9か月累計・年度は�
 - `[[TANUKI-FIN-2]]`（FCFE）とは対象の判定・Ke・株式数を共通にでき、成長率が ROE を上回ると FCFE が計算不能になるため、残余利益に置き換える方向。
 - 段階: ①金融の Ke の枠 ②calculator/residual_income.py（参考表示）③JPM・GS 登録の回に判定へ入れるか決める。
 - 関連: `[[LENDING-MODEL-STRUCTURAL-DEFICIT-MISCLASS-1]]`・`[[TANUKI-FIN-2]]`・`[[BANK-ACL-MACRO-SIGNAL-1]]`。
-- **決定と実装（2026-12-25 決定・12-26 実装）**: 資本コストはメインと同じ Rm、メインは案R2・案R1 は参考、FCFE は置き換え（STEP 0 の §7）。ブランチ `residual-income-1` に実装済み（公開前）。試算は SOFI だけが UNDETERMINED→TRIM（理論株価 7.69、R1_low 20.61、R1_high 57.53）、ほかの変化 0。**公開は Koichi さんが SOFI の値を見てから**。公開のとき `sim.py scope --id RESIDUAL-INCOME-MODEL-1` で method_change の scope を作り、公開後の確認（SOFI だけが変わること）を済ませたら移設する。段階の①（金融の Ke の枠）は「メインと同じ Rm」で決まった。
+- **決定と実装（2026-12-25 決定・12-26 実装）**: 併記。TANUKI VALUATION は DCF の数字を比べる画面で、ROTCE で比べたほうがよい業態には ROTCE ベースの評価を併記する（メインの理論株価・判定は DCF のまま、判定・SCORE・通知は読まない〈テストで固定〉）。結果は latest.json の `rotce_valuation`、stock.html の「ROTCE ベースの評価（併記）」の欄と report.txt の [3b]。資本コストはメインと同じ Rm、R2 がメイン・R1 は参考、FCFE は置き換え済み。試算は全銘柄の理論株価・判定の変化 0（SOFI は UNDETERMINED のまま）。公開後の確認（読み合いで変化 0・SOFI に rotce_valuation）を済ませたら移設する。段階③（JPM・GS の登録の回に判定へ入れるか）は、方針が併記なので入れない前提に変わった（変える場合は別の決定）。
 
 #### 規模の見込み
 大
