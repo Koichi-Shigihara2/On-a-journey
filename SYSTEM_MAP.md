@@ -1884,7 +1884,7 @@ check_dependency_map.py`に整備した（詳細は同ディレクトリのREADM
 | MAC-13 | LAST UPDATE `#tk-last`・`#tk-src` | フロント（各指標の最後の行の最大日付） | `ev.release_date`・`data_source` |
 | MAC-14 | M2カード（値・前月比・方向・水準・解釈・日付）（`renderLiquidityCards()` 2468） | `update_liquidity_csv()`（保存）＋フロント（`liqPrevVal`・`pctRank`・`liqVector`） | `liq.m2` ← FRED `M2SL` |
 | MAC-15 | NET LIQUIDITYカード | `update_liquidity_csv()`（(WALCL−TGA−RRP×1000)/10^6）＋フロント | `liq.net_liquidity` ← `WALCL`・`WTREGEN`（無ければ`WDTGAL`）・`RRPONTSYD` |
-| MAC-16 | HYスプレッドカード | 同上 | `liq.hy_spread` ← FRED `BAMLH0A0HYM2`【共有】 |
+| MAC-16 | HYスプレッドカード | 同上 | `liq.hy_spread` ← FRED `BAMLH0A0HYM2`【共有】。解釈の1行は金利画面 `docs/market-monitor/rates/data/credit.json` の `stage.key`（2026-12-25 から。水準のバーは外した） |
 | MAC-17 | FRBバランスシートカード | 同上 | `liq.fed_balance` ← FRED `WALCL` |
 | MAC-18 | Hollow Rallyバッジ（2630-2654、関数化されていない） | フロント（S&Pの6行前比>+1% かつ NET流動性の直前行比<−0.5%） | `liq.sp500`・`liq.net_liquidity` |
 | MAC-19 | ステルス判定バッジ・LAYER 2（`renderStealthCard()` 2680） | `update_liquidity_csv()`（直前行とのRRP・TGA・準備預金の増減） | `liq.stealth_signal` |

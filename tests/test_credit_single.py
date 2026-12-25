@@ -90,10 +90,11 @@ def test_sec_marks_severe_only_for_going_concern_and_bankruptcy(tmp_path):
         {"date": "2026-12-01", "form": "8-K", "code": "4.02", "label": "過去の決算は信頼できない"},
         {"date": "2026-12-02", "form": "8-K", "code": "1.03", "label": "破産・管財"},
         {"date": "2026-12-03", "form": "8-K", "code": "5.02", "label": "役員"},
+        {"date": "2026-12-04", "form": "8-K", "code": "2.04", "label": "債務の期限の前倒し"},
         {"date": "2025-01-01", "form": "8-K", "code": "1.03", "label": "古い"}]}), encoding="utf-8")
     marks = cs.sec_marks("X", date(2026, 12, 25), str(rk), str(ev))
-    assert [m["label"] for m in marks] == ["事業継続の疑義", "過去の決算は信頼できない", "破産・管財"]
-    assert [m["severe"] for m in marks] == [True, False, True]
+    assert [m["label"] for m in marks] == ["事業継続の疑義", "過去の決算は信頼できない", "破産・管財", "債務の期限の前倒し"]
+    assert [m["severe"] for m in marks] == [True, False, True, True]
     r = cs.company("X", _store(1000e6, 900e6, 50e6, 10e6), _prices(vol=0.01), False, [], marks[1:2])
     assert r["status"] == "ok"
     r = cs.company("X", _store(1000e6, 900e6, 50e6, 10e6), _prices(vol=0.01), False, [], marks)

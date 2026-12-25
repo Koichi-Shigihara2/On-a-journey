@@ -2516,7 +2516,6 @@ function renderLiquidityCards(rows) {
   // 過去90日の最大・最小で水準判定
   const nlHistory   = rows.map(r => r.net_liquidity !== '' ? parseFloat(r.net_liquidity) : null).filter(v => v !== null);
   const fedHistory  = rows.map(r => r.fed_balance   !== '' ? parseFloat(r.fed_balance)   : null).filter(v => v !== null);
-  const hyHistory   = rows.map(r => r.hy_spread     !== '' ? parseFloat(r.hy_spread)     : null).filter(v => v !== null);
 
   function pctRank(history, val) {
     if (!history.length || val === null) return null;
@@ -2531,7 +2530,6 @@ function renderLiquidityCards(rows) {
   const m2Rank   = latest.m2_yoy_pctile !== undefined && latest.m2_yoy_pctile !== '' ? parseInt(latest.m2_yoy_pctile) : null;
   const nlRank  = pctRank(nlHistory,  netLiq);
   const fedRank = pctRank(fedHistory, fed);
-  const hyRank  = pctRank(hyHistory,  parseFloat(latest.hy_spread || 0));
   const hyVal   = latest.hy_spread !== '' ? parseFloat(latest.hy_spread) : null;
   const hyPrev  = liqPrevVal(rows, 'hy_spread', 7);
 
@@ -2560,14 +2558,6 @@ function renderLiquidityCards(rows) {
     if (rank <= 30 && vec && vec.cls === 'dn')   return 'FRB資金が枯渇気味・減少 → リスクオフ';
     if (rank <= 30)                               return 'FRB資金が枯渇気味 → 注意';
     return 'FRB資金は中程度';
-  }
-  function hyComment(val, vec) {
-    if (val === null) return '';
-    if (val < 3.0 && vec && vec.cls === 'dn')    return 'スプレッド低位・縮小 → 信用市場良好';
-    if (val < 3.0)                                return 'スプレッド低位 → 信用リスク低い';
-    if (val > 4.5 && vec && vec.cls === 'up')    return 'スプレッド拡大中 → 信用不安サイン';
-    if (val > 4.5)                                return 'スプレッド高め → 信用リスク注意';
-    return 'スプレッドは普通水準';
   }
   function fedComment(rank, vec) {
     if (rank === null) return '';
@@ -2625,9 +2615,11 @@ function renderLiquidityCards(rows) {
       chg:   chgHtml(hyVal, hyPrev, d => d.toFixed(3) + '%', true),
       chgLabel: '前週比',
       date:  latest.date,
-      levelBar: levelBar(hyRank, true),
+      // 水準の解釈と段は金利画面のクレジット区画1か所にまとめた（2026-12-25、docs/architecture/CREDIT_MONITOR_STEP0.md）。
+      // ここは値と変化だけを出し、解釈はその区画の段を1行で写す（loadCreditStage が埋める）
+      levelBar: '',
       vec:   hyVec ? { ...hyVec, cls: hyVec.cls === 'up' ? 'dn' : hyVec.cls === 'dn' ? 'up' : 'flat' } : null,
-      comment: hyComment(hyVal, hyVec),
+      comment: '<a id="liq-hy-credit" href="../rates/#credit">金利画面のクレジットの段: 読み込み中</a>',
     },
     {
       label: 'FRB バランスシート',
@@ -2690,6 +2682,17 @@ function renderLiquidityCards(rows) {
       <div class="liq-card-date">更新 ${c.date}</div>
     </div>
   `;}).join('') + renderStealthCard(rows, latest);
+  loadCreditStage();
+}
+
+// 金利画面のクレジット区画の段（docs/market-monitor/rates/data/credit.json、src/market/rates/credit_monitor.py）を HY カードに1行で写す
+const CREDIT_STAGE_JA = {normal: '平常', caution: '注意', alert: '警戒', crisis: '危機'};
+function loadCreditStage() {
+  const a = document.getElementById('liq-hy-credit'); if (!a) return;
+  fetch('../rates/data/credit.json?t=' + Date.now()).then(r => r.ok ? r.json() : null).then(d => {
+    const k = d && d.stage && d.stage.key;
+    a.textContent = '金利画面のクレジットの段: ' + (CREDIT_STAGE_JA[k] || '—') + '（詳しくは金利画面）';
+  }).catch(() => { a.textContent = '金利画面のクレジットの段: 読み込めませんでした'; });
 }
 
 function renderStealthCard(rows, latest) {

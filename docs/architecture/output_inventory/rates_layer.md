@@ -11,7 +11,7 @@
 
 **画面の項目**: 画面が読むキー 164（この段階の書き手あり 162・ほかの書き手あり 2・画面の中で作る値 0・**書き手なし 0**）／書き手があるのに誰も読まないキー **29**（今の書き手のコードに無いキー 5 は数えない）
 
-**止める条件**（1割）: 書き手が外にもある・書き手のパスを決めきれない 0＋0件（0.0%）、読み方を決めきれない読み込み 0件＋ファイル名で当たった行 0件／解決できた読み込み 1件＋ファイル名で当たった行 10件（0.0%）→ 当たらない
+**止める条件**（1割）: 書き手が外にもある・書き手のパスを決めきれない 0＋0件（0.0%）、読み方を決めきれない読み込み 0件＋ファイル名で当たった行 0件／解決できた読み込み 2件＋ファイル名で当たった行 13件（0.0%）→ 当たらない
 
 読み手の照合（2026-10-21から）: ファイル名で当たった行は、その行のパスを組み立て（os.path.join・f文字列・Path の /・モジュールの定数・JS の + と定数・ワークフローの代入）までたどって解決し、出力のパスの型と全体で照合する。同じ名前の別のフォルダのファイルを読む行・ファイル名を比べるだけの行は読み手にしない。ワークフローの cp・rsync で写したファイルを読む行は、元の出力の読み手とする
 
@@ -20,8 +20,8 @@
 | 区分 | 出力（パスの型） | 何か | 書き手 | 読み手の数（その場で計算） | 画面 | 投資判断 | 定義 | 残す／消す |
 |---|---|---|---|---|---|---|---|---|
 | 1件 | `docs/market-monitor/rates/data/macro_outlook_history.json`<br>（1ファイル） | ⑥の毎日の判定（利上げの残りの回数・利下げ条件の月）の記録。macro_outlook.py が積み、macro_outlook.json の changes（判定の変化）を作るのに読む | `macro_outlook.py:main` | 1 | — | — | — | 残す（2026-12-14） |
-| 2件以上 | `docs/market-monitor/rates/data/credit.json`<br>（1ファイル） | 金利画面の区画「クレジット」のデータ（HY スプレッドの段〈平常・注意・警戒・危機〉と当たった条件・格付けごとの上乗せ金利と CCC−BB の差・HYG の前日比・週次の推移・過去の当たり方）。Macro_Data_Update が macro_outlook.py の後に credit_monitor.py で毎日作り直す（docs/architecture/CREDIT_MONITOR_STEP0.md） | `credit_monitor.py:main` | 2 | market-monitor/rates/index.html（直接） | 効く: 金利画面 | — | 残す（2026-12-14） |
-| 2件以上 | `docs/market-monitor/rates/data/credit_single.json`<br>（1ファイル） | 金利画面の区画「クレジット」の下の段（深い段の各社の倒産距離〈簡易 Merton〉・26週の変化・借金÷時価総額・要注意の理由・SEC の届出の印〈risk_marks・event_marks を読む〉）。Macro_Data_Update が credit_monitor.py の後に credit_single.py で毎日作り直す。保有の有無は書かない | `credit_single.py:main` | 2 | market-monitor/rates/index.html（直接） | 効く: 金利画面 | — | 残す（2026-12-14） |
+| 2件以上 | `docs/market-monitor/rates/data/credit.json`<br>（1ファイル） | 金利画面の区画「クレジット」のデータ（HY スプレッドの段〈平常・注意・警戒・危機〉と当たった条件・格付けごとの上乗せ金利と CCC−BB の差・HYG の前日比・週次の推移・過去の当たり方）。Macro_Data_Update が macro_outlook.py の後に credit_monitor.py で毎日作り直す（docs/architecture/CREDIT_MONITOR_STEP0.md） | `credit_monitor.py:main` | 4 | market-monitor/macro-pulse/index.html（直接）<br>market-monitor/rates/index.html（直接） | 効く: 金利画面 | — | 残す（2026-12-14） |
+| 2件以上 | `docs/market-monitor/rates/data/credit_single.json`<br>（1ファイル） | 金利画面の区画「クレジット」の下の段（深い段の各社の倒産距離〈簡易 Merton〉・26週の変化・借金÷時価総額・要注意の理由・SEC の届出の印〈risk_marks・event_marks を読む〉）。Macro_Data_Update が credit_monitor.py の後に credit_single.py で毎日作り直す。保有の有無は書かない | `credit_single.py:main` | 3 | market-monitor/rates/index.html（直接）<br>portfolio/index.html（直接） | 効く: 金利画面 | — | 残す（2026-12-14） |
 | 2件以上 | `docs/market-monitor/rates/data/macro_outlook.json`<br>（1ファイル） | 金利画面の⑥ 物価と雇用の見通し（コアPCE・失業率の回帰の道筋・利上げの残りの回数と利下げ条件の月の3シナリオ・失業率が上がる危険と見張り）。Macro_Data_Update が rate_turn.py の後に macro_outlook.py で毎日作り直す。市場の予想は使わない（[[MACRO-OUTLOOK-1]]） | `macro_outlook.py:main` | 2 | market-monitor/rates/index.html（直接） | 効く: 金利画面 | — | 残す（2026-12-14） |
 | 2件以上 | `docs/market-monitor/rates/data/rate_turn.json`<br>（1ファイル） | 金利画面のデータ（判断月の値・3計器の点灯と段階・SEP の中央値・声明の台帳と最新値の距離・道筋と履歴・過去の転換での成績）。Macro_Data_Update が系列の取得の後に rate_turn.py で毎日作り直す。FRED は呼ばず、保存した系列だけから作る | `rate_turn.py:main` | 3 | index.html（直接）<br>market-monitor/rates/index.html（直接） | 効く: 金利画面 | — | 残す（2026-12-14） |
 
@@ -39,15 +39,18 @@
 
 ### `docs/market-monitor/rates/data/credit.json`（2件以上）
 - 起動元: .github/workflows/Macro_Data_Update.yml
-- 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `as_of`(2)・`backtest`(2)・`easing`(2)・`etf`(2)・`gap`(2)・`generated_at`(2)・`history`(2)・`hits`(2)・`hy`(2)・`long`(2)・`low_quality_led`(2)・`ratings`(2)・`rules`(2)・`stage`(2)
+- 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `as_of`(3)・`backtest`(2)・`easing`(2)・`etf`(2)・`gap`(2)・`generated_at`(4)・`history`(4)・`hits`(2)・`hy`(4)・`long`(2)・`low_quality_led`(2)・`ratings`(2)・`rules`(2)・`stage`(4)
+- Python・保存済みファイル: `browser_checks/check_macro_pulse.py` 行 779
 - Python・保存済みファイル: `src/market/rates/credit_monitor.py` 行 38
+- JS・HTML・保存済みファイル: `docs/market-monitor/macro-pulse/index.html` 行 2692
 - JS・HTML・保存済みファイル: `docs/market-monitor/rates/index.html` 行 600
 
 ### `docs/market-monitor/rates/data/credit_single.json`（2件以上）
 - 起動元: .github/workflows/Macro_Data_Update.yml
-- 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `companies`(2)・`counts`(2)・`generated_at`(2)・`rules`(2)
+- 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `companies`(3)・`counts`(2)・`generated_at`(2)・`rules`(2)
 - Python・保存済みファイル: `src/market/rates/credit_single.py` 行 47
 - JS・HTML・保存済みファイル: `docs/market-monitor/rates/index.html` 行 629
+- JS・HTML・保存済みファイル: `docs/portfolio/index.html` 行 322
 
 ### `docs/market-monitor/rates/data/macro_outlook.json`（2件以上）
 - 起動元: .github/workflows/Macro_Data_Update.yml
@@ -149,9 +152,9 @@
 | — | `dir` | この段階の書き手あり<br>`docs/market-monitor/rates/data/macro_outlook.json`<br>`docs/market-monitor/rates/data/macro_outlook_history.json` | 271・346 | 残す（2026-12-14） |
 | 判定しない | `distance` | この段階の書き手あり<br>`docs/market-monitor/rates/data/macro_outlook.json`<br>`docs/market-monitor/rates/data/macro_outlook_history.json` | 401・401 | 残す（2026-12-14） |
 | コアPCE前年比の変化 | `dp` | この段階の書き手あり<br>`docs/market-monitor/rates/data/macro_outlook.json`<br>`docs/market-monitor/rates/data/macro_outlook_history.json` | 361・368 | 残す（2026-12-14） |
-| 事業継続の疑義・破産・上場基準の不適合・決算の訂正・提出の遅れの届出はありません | `drop` | この段階の書き手あり<br>`docs/market-monitor/rates/data/credit_single.json` | 623 | 残す（2026-12-14） |
-| 事業継続の疑義・破産・上場基準の不適合・決算の訂正・提出の遅れの届出はありません | `drop_level` | この段階の書き手あり<br>`docs/market-monitor/rates/data/credit_single.json` | 623 | 残す（2026-12-14） |
-| 事業継続の疑義・破産・上場基準の不適合・決算の訂正・提出の遅れの届出はありません | `drop_weeks` | この段階の書き手あり<br>`docs/market-monitor/rates/data/credit_single.json` | 623 | 残す（2026-12-14） |
+| 事業継続の疑義・破産・債務の期限の前倒し・上場基準の不適合・決算の訂正・提出の遅 | `drop` | この段階の書き手あり<br>`docs/market-monitor/rates/data/credit_single.json` | 623 | 残す（2026-12-14） |
+| 事業継続の疑義・破産・債務の期限の前倒し・上場基準の不適合・決算の訂正・提出の遅 | `drop_level` | この段階の書き手あり<br>`docs/market-monitor/rates/data/credit_single.json` | 623 | 残す（2026-12-14） |
+| 事業継続の疑義・破産・債務の期限の前倒し・上場基準の不適合・決算の訂正・提出の遅 | `drop_weeks` | この段階の書き手あり<br>`docs/market-monitor/rates/data/credit_single.json` | 623 | 残す（2026-12-14） |
 | 失業率（3か月平均）の変化 | `du` | この段階の書き手あり<br>`docs/market-monitor/rates/data/macro_outlook.json`<br>`docs/market-monitor/rates/data/macro_outlook_history.json` | 362・368 | 残す（2026-12-14） |
 | — | `early` | この段階の書き手あり<br>`docs/market-monitor/rates/data/credit.json` | 561・561 | 残す（2026-12-14） |
 | — | `ease` | この段階の書き手あり<br>`docs/market-monitor/rates/data/credit.json` | 562・562・562・562 | 残す（2026-12-14） |
@@ -191,7 +194,7 @@
 | 以下 | `ledger` | この段階の書き手あり<br>`docs/market-monitor/rates/data/credit.json`<br>`docs/market-monitor/rates/data/credit_single.json` | 394 | 残す（2026-12-14） |
 | ・ | `lev` | この段階の書き手あり<br>`docs/market-monitor/rates/data/credit_single.json` | 616 | 残す（2026-12-14） |
 | 水準 % 超 | `level_alert` | この段階の書き手あり<br>`docs/market-monitor/rates/data/credit.json` | 554・583 | 残す（2026-12-14） |
-| 事業継続の疑義・破産・上場基準の不適合・決算の訂正・提出の遅れの届出はありません | `leverage` | この段階の書き手あり<br>`docs/market-monitor/rates/data/credit_single.json` | 623 | 残す（2026-12-14） |
+| 事業継続の疑義・破産・債務の期限の前倒し・上場基準の不適合・決算の訂正・提出の遅 | `leverage` | この段階の書き手あり<br>`docs/market-monitor/rates/data/credit_single.json` | 623 | 残す（2026-12-14） |
 | いまは利上げの局面ではありません。 | `lights` | この段階の書き手あり<br>`docs/market-monitor/rates/data/macro_outlook.json`<br>`docs/market-monitor/rates/data/macro_outlook_history.json` | 460 | 残す（2026-12-14） |
 | 失業率が直近の最低から % 上がり、サーム則の目安（%）を超えています。 | `lit` | この段階の書き手あり<br>`docs/market-monitor/rates/data/macro_outlook.json`<br>`docs/market-monitor/rates/data/macro_outlook_history.json` | 281・412・412・460 | 残す（2026-12-14） |
 | への転換 | `lit_count` | この段階の書き手あり<br>`docs/market-monitor/rates/data/macro_outlook.json`<br>`docs/market-monitor/rates/data/macro_outlook_history.json` | 279・408 | 残す（2026-12-14） |
@@ -329,7 +332,7 @@ HTMLの`<!-- 見出し -->`の行で区切った区画ごとに、画面が読�
 |---|---|---|---|---|---|
 | `json_io.py` | 54 | — | `src/market/macro_pulse/05_main.py`<br>`src/market/rates/credit_monitor.py`<br>`src/market/rates/credit_single.py`<br>`src/market/rates/macro_outlook.py`<br>ほか4 | `common/ai_reference/bear_story_build.py`<br>`common/event_marks.py`<br>`common/health_history.py`<br>`common/macro_data/fetcher.py`<br>ほか4 | 1件 |
 | `credit_monitor.py` | 258 | `.github/workflows/Macro_Data_Update.yml` | — | — | 1件 |
-| `credit_single.py` | 288 | `.github/workflows/Macro_Data_Update.yml` | — | — | 1件 |
+| `credit_single.py` | 288 | `.github/workflows/Macro_Data_Update.yml` | `common/event_marks.py` | — | 3件 |
 | `macro_outlook.py` | 471 | `.github/workflows/Macro_Data_Update.yml` | — | — | 1件 |
 | `rate_turn.py` | 368 | `.github/workflows/Macro_Data_Update.yml` | — | `src/market/rates/macro_outlook.py` | 2件 |
 
