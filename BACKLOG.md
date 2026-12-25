@@ -5384,22 +5384,6 @@ APLD のように Q1・Q2 だけ組み替えられ、9か月累計・年度は�
 
 ---
 
-### [SEGMENT-GROWTH-RULE-1] セグメントの成長率を規則（実績とアナリスト予想の平均）で決め、人の判断は理由つきの台帳に
-**型・処置:** 実装
-**優先度:** 中
-**分類:** TANUKI VALUATION・設定
-**登録日:** 2026-12-25
-**発見:** `docs/architecture/SEGMENT_GROWTH_RULE_STEP0.md`（決定 2026-12-25 案2）
-**着手条件:** ブランチ `segment-growth-rule-1`（push 済みではない。公開は報告を見て Koichi が決める）
-
-#### 内容
-規則は `common/segment_growth.py` の1か所（実績の伸び＝直近2年の平均〈極端なら3年CAGR〉と、アナリストの次の会計年度の売上の伸び〈5人以上〉の平均。下限 −0.10・上限 0.20 を重み付き平均 V にだけ掛ける）。上書きは `config/segment_growth_overrides.json`（理由が空なら受け付けない＝rcc NG-69、`review_by` を過ぎたら WARN-69）。最初の上書き: MU・CEG、見直し済みの10銘柄、原本で値を取った CELH・AVAV・JOBY（計14件）。`segment_config.get_segment_growth` が規則か上書きを読む（XBRL の7銘柄は従来どおり先）。登録の手順は成長率を手で決めない形（Step 3.5・Step 8.5 の説明）。method_change が要る（23〜28銘柄の理論株価が変わる）。
-
-#### 規模の見込み
-中
-
----
-
 ### [SEGMENT-GROWTH-EXTRAPOLATION-GUARD-1] セグメント成長率の規則が「買収で増えた実績」「売上の基数が極小」を外挿しないようにする（規則の側で直す）
 **型・処置:** 設計（STEP 0 から）
 **優先度:** 低
@@ -5410,6 +5394,48 @@ APLD のように Q1・Q2 だけ組み替えられ、9か月累計・年度は�
 
 #### 内容
 買収の大きさ（取得の支払額・プロフォーマの売上など XBRL で取れるもの）や売上の基数の小ささを機械的に検出し、規則の「実績の伸び」を外挿しない（買収を除いた伸び・会社の見通し・アナリストの値に寄せる、または規則の対象外にする）。**今回の3銘柄（CELH・AVAV・JOBY）を例に、検出に使えるタグが Layer3 にあるかの確認から始める**（`PaymentsToAcquireBusinessesNetOfCashAcquired`・`BusinessAcquisitionProFormaRevenue`・`BusinessCombinationRecognizedIdentifiableAssetsAcquiredAndLiabilitiesAssumedNet` 等、`growth_sanity.GROWTH_BASE_REVENUE_FULL` の基数の判定との重なり）。台帳の個別対応は3銘柄までとし、ほかの銘柄で同じ型が出たらこの件で直す。実装は許可が出てから。
+
+#### 規模の見込み
+中
+
+---
+
+### [STRUCTURAL-DEFICIT-NOTE-DISPLAY-1] 構造的赤字の「参考値」の注記が report.txt にしか出ていない（一覧・個別の stock.html・SCORE 画面に出す）
+**型・処置:** 実装
+**優先度:** 中
+**分類:** TANUKI VALUATION（画面）・TANUKI SCORE
+**登録日:** 2026-12-25
+**発見:** 2026-12-25 JOBY の確認（セグメントの成長率の規則 `[[SEGMENT-GROWTH-RULE-1]]` の読み合いの後）
+**着手条件:** 次の依頼（実装は許可が出てから）
+
+#### 内容
+- 2026-09-17 の決定（構造的赤字は理論株価を参考値にし、注記する。`BACKLOG_DONE.md`〈FCF-CONVRATE-LOWER-DIVERGENCE-1 STEP6 決定3〉・`docs/architecture/DEFICIT_QUALITY_STEP0.md` 71行）に対し、注記は report.txt（`pipeline.py` 2095〜2110行）にしか出ていない。一覧・個別の `stock.html` には `structural_deficit` を読むコードが無く、TANUKI SCORE 画面（`docs/value-monitor/tanuki_score/index.html`）は「✗」の印と「5年・2年平均FCFとも赤字」のマウスオーバーだけで「参考値」の文言が無い。
+- 対象は `is_structural_deficit` が真の銘柄（2026-12-25 時点で cash_loss 型10: APLD・ASTS・AVAV・CRWV・IONQ・JOBY・ONDS・RCAT・SOFI・SOUN、ほか capex_profit 型の AMZN・COHR・ORCL・SMCI）。例: JOBY の理論株価 5.37 は売上 8% の下限（4.27百万ドル）から出た値で、注記なしで並んでいる。
+- 直す: 構造的赤字の判定（`calculator/adjustments.py`）の結果を画面が読み、一覧・個別・SCORE 画面に report.txt と同じ文言の注記を出す（文言は1か所で定義）。
+- 関連: `[[UI-STORY-REDESIGN-1]]`（画面のストーリー化、完了済み）の作り直し・`[[LENDING-MODEL-STRUCTURAL-DEFICIT-MISCLASS-1]]`（SOFI の件）。
+
+#### 規模の見込み
+小〜中
+
+---
+
+### [LENDING-MODEL-STRUCTURAL-DEFICIT-MISCLASS-1] 融資型の SOFI が構造的赤字（cash_loss 型）に入り、判定が WATCH に固定されている
+**型・処置:** 設計（STEP 0 から）
+**優先度:** 中
+**分類:** TANUKI VALUATION・金融機関の扱い
+**登録日:** 2026-12-25
+**発見:** 2026-12-25 JOBY・SOFI の確認（`is_structural_deficit` が真の10銘柄の調べ）
+**着手条件:** 次の依頼（実装は許可が出てから）。銀行の登録（`[[BANK-ACL-MACRO-SIGNAL-1]]`）の前に必要
+
+#### 内容
+- SOFI が `is_structural_deficit` の cash_loss 型に入っている。条件に当たったのは営業CF（5年平均 FCF −61.4億ドル、2年平均 −68.6億ドル、TTM の営業CF −102億ドル）。営業利益は TTM +17.6億ドルで純利益も黒字。融資型の業態（販売目的で保有する貸付金の増減など）による見かけの赤字と見られる（**内訳の行は未確認**）。
+- 効き方: 売上 8% の下限（基準 2.89億ドル）で理論株価 30.03 を出し、Policy A が発火して、丸める前は BUY だった判定が WATCH に固定される（funda 100）。STONKS には入らず、TAIL は読まない。
+- 収益の段階（`common/profitability.py`）は業種のマスター（`config/sector_master.json`）で金融・資産の重い業種を「区分なし」として除けており、構造的赤字の判定はそれと食い違う。
+- 注: `[[TANUKI-FIN-2]]`（SOFI 向けの株主資本 DCF、参考表示専用）は 2026-09-16 に完了している（`BACKLOG_DONE.md`）。融資・預金型の金融は TANUKI の判定を参考外とする、という扱いの根拠は `[[BANK-ACL-MACRO-SIGNAL-1]]` の記述（融資・預金型の金融は参考外）にある。
+- 直す案: 構造的赤字の判定から融資・預金型の業種を除く（profitability と同じ業種のマスターを使う）。除いた銘柄は「融資型のため参考外」と明示する。
+- 着手時に: 営業CFの内訳（販売目的の貸付金の増減の行）を原本で確かめる／同じ型の銘柄が登録銘柄にほかにあるか全銘柄で調べる（銀行の登録の前に必要）。
+- 影響範囲: SOFI の判定（保有のコア銘柄）、TANUKI SCORE、score_history、Market Pulse の監視銘柄の表。
+- 関連: `[[TANUKI-FIN-2]]`・`[[BANK-ACL-MACRO-SIGNAL-1]]`・`[[STRUCTURAL-DEFICIT-NOTE-DISPLAY-1]]`。
 
 #### 規模の見込み
 中

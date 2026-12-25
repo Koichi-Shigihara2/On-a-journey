@@ -4,6 +4,23 @@
 
 ## 2026-12-25（完了）
 
+### [SEGMENT-GROWTH-RULE-1] セグメントの成長率を規則（実績とアナリスト予想の平均）で決め、人の判断は理由つきの台帳に
+**完了（2026-12-25 公開・確認）:** `b92a7de3c5` で kaihatsu へ（HypeCore run 51714581949 → TANUKI 自動）。試算と一致: 理論株価の変化は29銘柄（試算の27＋ENTG・TER の上書きの丸めによる0.01%以下）、判定（tanuki_score）の変化は AMAT TRIM→HOLD・WYNN UNDETERMINED→SELL だけ、保有は ADBE 527.83→431.11（−18.3%）・CELH 33.42→27.34（−18.2%、HOLD のまま）・ほか変化0。上書きの台帳14件（MU・CEG・見直し済み10銘柄・原本で値を取った CELH 0.076・AVAV 0.1256・JOBY 0.15）。規則の側の直しは `[[SEGMENT-GROWTH-EXTRAPOLATION-GUARD-1]]`、STEP 0 の試算の丸め方の訂正は `SEGMENT_GROWTH_RULE_STEP0.md` 末尾。
+**型・処置:** 実装
+**優先度:** 中
+**分類:** TANUKI VALUATION・設定
+**登録日:** 2026-12-25
+**発見:** `docs/architecture/SEGMENT_GROWTH_RULE_STEP0.md`（決定 2026-12-25 案2）
+**着手条件:** ブランチ `segment-growth-rule-1`（push 済みではない。公開は報告を見て Koichi が決める）
+
+#### 内容
+規則は `common/segment_growth.py` の1か所（実績の伸び＝直近2年の平均〈極端なら3年CAGR〉と、アナリストの次の会計年度の売上の伸び〈5人以上〉の平均。下限 −0.10・上限 0.20 を重み付き平均 V にだけ掛ける）。上書きは `config/segment_growth_overrides.json`（理由が空なら受け付けない＝rcc NG-69、`review_by` を過ぎたら WARN-69）。最初の上書き: MU・CEG、見直し済みの10銘柄、原本で値を取った CELH・AVAV・JOBY（計14件）。`segment_config.get_segment_growth` が規則か上書きを読む（XBRL の7銘柄は従来どおり先）。登録の手順は成長率を手で決めない形（Step 3.5・Step 8.5 の説明）。method_change が要る（23〜28銘柄の理論株価が変わる）。
+
+#### 規模の見込み
+中
+
+---
+
 ### [BASIS-GENERATION-TTM-1] 組み替えの世代がそろうまで TTM と理論株価を出さない（HON の分社・GE の登録の前提）
 **完了（2026-12-25 公開・確認）:** `3a8b9f2cdd` で kaihatsu へ。SEC Data Update（run 51698738078）→ HypeCore（run 51701076707）→ TANUKI（自動）の後、試算と一致: HON は理論株価なし・tanuki_score WATCH・`basis_recast_pending` あり、AMD 179.29→166.95・NVT 59.57→59.37、理論株価が変わるのはこの3銘柄だけ。判定（tanuki_score）の変化は CRWD・LLY・MDB・MSFT・PANW・TEAM・WDAY の7銘柄だがいずれも理論株価は変わらず、株価の動きと新規登録の銘柄の初回の判定で、保有銘柄は変化0。
 **型・処置:** 実装
