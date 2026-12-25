@@ -62,7 +62,7 @@
     }
   },
   "upside_percent": 57.6,
-  "calculation_date": "2026-12-25T06:57:51+09:00",
+  "calculation_date": "2026-12-25T10:31:49+09:00",
   "formula": "Koichi式 v8.2.0（動的WACC + two_stage DCF + FCFベース自動判定 + 成長オプション）",
   "dcf_type": "two_stage",
   "growth": {
@@ -202,14 +202,30 @@
     "threshold_pct": 0.2,
     "deviation_pct": 42.300078400907516,
     "transient_evidence": {
-      "found": false,
-      "source": null,
-      "items": [],
-      "total_transient_amount": 0.0,
-      "ai_assessment": null
+      "found": true,
+      "source": "adjusted_eps_analyzer",
+      "items": [
+        {
+          "category": "リストラ・事業再編関連",
+          "item_name": "リストラ費用",
+          "amount": 51000000,
+          "reason": "一過性の事業再編費用"
+        },
+        {
+          "category": "リストラ・事業再編関連",
+          "item_name": "リストラ費用",
+          "amount": 131000000,
+          "reason": "一過性の事業再編費用"
+        }
+      ],
+      "total_transient_amount": 182000000,
+      "ai_assessment": {
+        "assessment": "transient",
+        "reasoning": "理由欄に『一過性の事業再編費用』と明記されており、事業運営上の一時的な費用と判断されるため。"
+      }
     },
     "action": "flagged",
-    "note": "TTM 2026-10-31 FCF($2985M)が5年平均($2098M)から42%乖離。一過性費用はEPSアナライザーの同じ期の調整に無い。要確認。"
+    "note": "TTM 2026-10-31 FCF($2985M)が5年平均($2098M)から42%乖離。一過性費用$182Mはあるが、上方乖離のため一過性費用では除外しない。要確認。"
   },
   "fcf_estimation": {
     "period_label": "TTM 2026-10-31",
@@ -378,7 +394,7 @@
     "shares_cover": 238000000.0,
     "shares_cover_date": "2026-11-20",
     "outstanding_gap_pct": -2.2,
-    "per_adjusted_ttm": null,
+    "per_adjusted_ttm": 15.62,
     "peg": 0.28,
     "ps_ttm_sec": 3.8990636872840057,
     "ev_ebitda": 23.021,
@@ -400,12 +416,12 @@
     "revenue_ttm": 10428000000,
     "revenue_ttm_end": "2026-10-31",
     "analyst_vs_iv": -22.7,
-    "max_eps": 12.0578,
-    "per_max_eps_ttm": 13.9,
+    "max_eps": 11.57,
+    "per_max_eps_ttm": 14.4,
     "max_eps_reliability": "HIGH",
     "max_eps_ttm_end": "2026-10-31",
-    "max_eps_shares": 243411385,
-    "max_eps_shares_basis": "current_diluted_fallback"
+    "max_eps_shares": 253673750.0,
+    "max_eps_shares_basis": "ttm_weighted_avg"
   },
   "validation": {
     "model": "basic_checks_only",
@@ -434,9 +450,9 @@
   "risk_free_rate_live": 0.050279998779296876,
   "risk_free_rate_live_date": "2026-12-24",
   "risk_free_rate_live_source": "tnx",
-  "tanuki_score": "HOLD",
-  "funda_score": 25,
-  "score_comment": "割安圏(58%)で買い余地大、FCF黒字",
+  "tanuki_score": "BUY",
+  "funda_score": 70,
+  "score_comment": "割安圏(58%)で買い余地大、FCF黒字、売上安定成長",
   "timing_score": 50,
   "upside_band": {
     "key": "strong",
@@ -501,9 +517,9 @@
     "PARSER-LAYER3-SINGLE-SOURCE-1-8",
     "PARSER-LAYER3-SINGLE-SOURCE-1-9",
     "SHARES-OTHER-CLASSES-1",
-    "SHARES-OPCO-UNITS-1"
+    "SHARES-OPCO-UNITS-1",
+    "BASIS-GENERATION-TTM-1"
   ],
-  "method_change_prev_missing": true,
   "iv_move": null,
   "fcf_history": [
     {
@@ -655,7 +671,7 @@
     "ttm_rev_yoy": 0.12967175820604493,
     "growth_model": "median",
     "growth_model_reason": "CAGR_max=25.1%のため候補の重み付き平均モデル適用",
-    "hype_phase_used": null,
+    "hype_phase_used": 4,
     "signals": [
       "業界平均Software (System & Application)(21.6%)の0.8倍以内 ✅",
       "過去実績(3yr:15.4% / 5yr:17.2%)と整合 ✅"

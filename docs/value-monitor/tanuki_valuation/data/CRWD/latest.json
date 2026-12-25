@@ -62,7 +62,7 @@
     }
   },
   "upside_percent": -66.7,
-  "calculation_date": "2026-12-25T06:37:35+09:00",
+  "calculation_date": "2026-12-25T10:31:08+09:00",
   "formula": "Koichi式 v8.2.0（動的WACC + two_stage DCF + FCFベース自動判定 + 成長オプション）",
   "dcf_type": "two_stage",
   "growth": {
@@ -210,7 +210,14 @@
     "transient_evidence": {
       "found": false,
       "source": null,
-      "items": [],
+      "items": [
+        {
+          "category": "リストラ・事業再編関連",
+          "item_name": "リストラ費用",
+          "amount": -694000,
+          "reason": "一過性の事業再編費用"
+        }
+      ],
       "total_transient_amount": 0.0,
       "ai_assessment": null
     },
@@ -382,7 +389,7 @@
     "shares_cover": 1030596521.0,
     "shares_cover_date": "2026-11-19",
     "outstanding_gap_pct": -2.5,
-    "per_adjusted_ttm": null,
+    "per_adjusted_ttm": 115.52,
     "peg": null,
     "ps_ttm_sec": 47.771011348758044,
     "ev_ebitda": 1357.448,
@@ -404,12 +411,12 @@
     "revenue_ttm": 5745320000,
     "revenue_ttm_end": "2026-10-31",
     "analyst_vs_iv": 200.7,
-    "max_eps": 1.3395,
-    "per_max_eps_ttm": 193.8,
+    "max_eps": 2.1741,
+    "per_max_eps_ttm": 119.4,
     "max_eps_reliability": "HIGH",
     "max_eps_ttm_end": "2026-10-31",
-    "max_eps_shares": 1057077998,
-    "max_eps_shares_basis": "current_diluted_fallback"
+    "max_eps_shares": 651278750.0,
+    "max_eps_shares_basis": "ttm_weighted_avg"
   },
   "validation": {
     "model": "basic_checks_only",
@@ -438,10 +445,10 @@
   "risk_free_rate_live": 0.050279998779296876,
   "risk_free_rate_live_date": "2026-12-24",
   "risk_free_rate_live_source": "tnx",
-  "tanuki_score": "HOLD",
-  "funda_score": 25,
-  "score_comment": "割高(-67%超)、FCF黒字",
-  "timing_score": 10,
+  "tanuki_score": "TRIM",
+  "funda_score": 80,
+  "score_comment": "割高(-67%超)、FCF黒字、売上成長加速",
+  "timing_score": 15,
   "upside_band": {
     "key": "rich",
     "label": "割高",
@@ -505,9 +512,9 @@
     "PARSER-LAYER3-SINGLE-SOURCE-1-8",
     "PARSER-LAYER3-SINGLE-SOURCE-1-9",
     "SHARES-OTHER-CLASSES-1",
-    "SHARES-OPCO-UNITS-1"
+    "SHARES-OPCO-UNITS-1",
+    "BASIS-GENERATION-TTM-1"
   ],
-  "method_change_prev_missing": true,
   "iv_move": null,
   "fcf_history": [
     {
@@ -663,7 +670,7 @@
     "ttm_rev_yoy": 0.2585122825709809,
     "growth_model": "median",
     "growth_model_reason": "CAGR_max=40.6%のため候補の重み付き平均モデル適用",
-    "hype_phase_used": null,
+    "hype_phase_used": 3,
     "signals": [
       "業界平均Software (System & Application)(21.6%)の1.4倍以内 ✅",
       "過去実績(3yr:29.0% / 5yr:40.6%)と整合 ✅"

@@ -62,7 +62,7 @@
     }
   },
   "upside_percent": -61.1,
-  "calculation_date": "2026-12-25T06:47:16+09:00",
+  "calculation_date": "2026-12-25T10:31:14+09:00",
   "formula": "Koichi式 v8.2.0（動的WACC + two_stage DCF + FCFベース自動判定 + 成長オプション）",
   "dcf_type": "two_stage",
   "growth": {
@@ -338,7 +338,7 @@
       2434700000.0
     ],
     "diluted_shares": 840046398,
-    "roe_10yr_avg": -0.14120557719444607,
+    "roe_10yr_avg": -0.1412055771944461,
     "roe_years_used": 10,
     "roe_outlier_adj": true,
     "current_price": 500.95001220703125,
@@ -363,7 +363,7 @@
     "moat_phase1_years_uncapped": 6,
     "pv_high": 37028456232.54242,
     "pv_terminal": 136972146440.6694,
-    "roe_used": -0.14120557719444607,
+    "roe_used": -0.1412055771944461,
     "fcf_floor_applied": 0.0,
     "fcf_floor_used_in_base": false,
     "fcf_growth_floor": 0.15,
@@ -384,7 +384,7 @@
     "shares_cover": 821000000.0,
     "shares_cover_date": "2026-11-11",
     "outstanding_gap_pct": -2.3,
-    "per_adjusted_ttm": null,
+    "per_adjusted_ttm": 243.85,
     "peg": 16.52,
     "ps_ttm_sec": 33.7981891700117,
     "ev_ebitda": 250.687,
@@ -406,12 +406,12 @@
     "revenue_ttm": 12451000000,
     "revenue_ttm_end": "2026-10-31",
     "analyst_vs_iv": 122.6,
-    "max_eps": 2.9225,
-    "per_max_eps_ttm": 171.4,
+    "max_eps": 3.1535,
+    "per_max_eps_ttm": 158.9,
     "max_eps_reliability": "HIGH",
     "max_eps_ttm_end": "2026-10-31",
-    "max_eps_shares": 840046398,
-    "max_eps_shares_basis": "current_diluted_fallback"
+    "max_eps_shares": 778500000.0,
+    "max_eps_shares_basis": "ttm_weighted_avg"
   },
   "validation": {
     "model": "basic_checks_only",
@@ -440,10 +440,10 @@
   "risk_free_rate_live": 0.050279998779296876,
   "risk_free_rate_live_date": "2026-12-24",
   "risk_free_rate_live_source": "tnx",
-  "tanuki_score": "PASS",
-  "funda_score": 8,
-  "score_comment": "割高(-61%超)、FCF黒字",
-  "timing_score": 10,
+  "tanuki_score": "TRIM",
+  "funda_score": 58,
+  "score_comment": "割高(-61%超)、FCF黒字、売上成長加速",
+  "timing_score": 15,
   "upside_band": {
     "key": "rich",
     "label": "割高",
@@ -507,9 +507,9 @@
     "PARSER-LAYER3-SINGLE-SOURCE-1-8",
     "PARSER-LAYER3-SINGLE-SOURCE-1-9",
     "SHARES-OTHER-CLASSES-1",
-    "SHARES-OPCO-UNITS-1"
+    "SHARES-OPCO-UNITS-1",
+    "BASIS-GENERATION-TTM-1"
   ],
-  "method_change_prev_missing": true,
   "iv_move": null,
   "fcf_history": [
     {
@@ -662,7 +662,7 @@
     "ttm_rev_yoy": 0.3029101221183932,
     "growth_model": "median",
     "growth_model_reason": "CAGR_max=22.0%のため候補の重み付き平均モデル適用",
-    "hype_phase_used": null,
+    "hype_phase_used": 3,
     "signals": [
       "業界平均Software (System & Application)(21.6%)の1.1倍以内 ✅",
       "過去実績(3yr:18.5% / 5yr:22.0%)と整合 ✅"

@@ -62,7 +62,7 @@
     }
   },
   "upside_percent": -8.7,
-  "calculation_date": "2026-12-25T06:50:41+09:00",
+  "calculation_date": "2026-12-25T10:31:21+09:00",
   "formula": "Koichi式 v8.2.0（動的WACC + tapering DCF + FCFベース自動判定 + 成長オプション）",
   "dcf_type": "tapering",
   "growth": {
@@ -370,7 +370,7 @@
     "shares_cover": 356200000.0,
     "shares_cover_date": "2026-11-20",
     "outstanding_gap_pct": 0.0,
-    "per_adjusted_ttm": null,
+    "per_adjusted_ttm": 138.33,
     "peg": null,
     "ps_ttm_sec": 17.845539332247775,
     "ev_ebitda": null,
@@ -392,12 +392,12 @@
     "revenue_ttm": 5957113000,
     "revenue_ttm_end": "2026-10-31",
     "analyst_vs_iv": 59.7,
-    "max_eps": 1.8058,
-    "per_max_eps_ttm": 165.3,
+    "max_eps": 1.8569,
+    "per_max_eps_ttm": 160.7,
     "max_eps_reliability": "HIGH",
     "max_eps_ttm_end": "2026-10-31",
-    "max_eps_shares": 356200000,
-    "max_eps_shares_basis": "current_diluted_fallback"
+    "max_eps_shares": 346402000.0,
+    "max_eps_shares_basis": "ttm_weighted_avg"
   },
   "validation": {
     "model": "basic_checks_only",
@@ -427,8 +427,8 @@
   "risk_free_rate_live_date": "2026-12-24",
   "risk_free_rate_live_source": "tnx",
   "tanuki_score": "HOLD",
-  "funda_score": 25,
-  "score_comment": "フェアバリュー近辺、FCF黒字",
+  "funda_score": 90,
+  "score_comment": "フェアバリュー近辺、FCF黒字、売上成長加速",
   "timing_score": 10,
   "upside_band": {
     "key": "fair",
@@ -493,9 +493,9 @@
     "PARSER-LAYER3-SINGLE-SOURCE-1-8",
     "PARSER-LAYER3-SINGLE-SOURCE-1-9",
     "SHARES-OTHER-CLASSES-1",
-    "SHARES-OPCO-UNITS-1"
+    "SHARES-OPCO-UNITS-1",
+    "BASIS-GENERATION-TTM-1"
   ],
-  "method_change_prev_missing": true,
   "iv_move": null,
   "fcf_history": [
     {
@@ -647,7 +647,7 @@
     "ttm_rev_yoy": 0.3579873536549616,
     "growth_model": "median",
     "growth_model_reason": "CAGR_max=51.2%のため候補の重み付き平均モデル適用（逓減モデルとの混合 s=0.01）",
-    "hype_phase_used": null,
+    "hype_phase_used": 4,
     "signals": [
       "業界平均Software (System & Application)(21.6%)の1.6倍 ℹ️",
       "過去実績(3yr:31.4% / 5yr:51.2%)と整合 ✅"
