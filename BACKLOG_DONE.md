@@ -2,6 +2,33 @@
 
 ---
 
+## 2026-12-25（完了）
+
+### [BASIS-GENERATION-TTM-1] 組み替えの世代がそろうまで TTM と理論株価を出さない（HON の分社・GE の登録の前提）
+**完了（2026-12-25 公開・確認）:** `3a8b9f2cdd` で kaihatsu へ。SEC Data Update（run 51698738078）→ HypeCore（run 51701076707）→ TANUKI（自動）の後、試算と一致: HON は理論株価なし・tanuki_score WATCH・`basis_recast_pending` あり、AMD 179.29→166.95・NVT 59.57→59.37、理論株価が変わるのはこの3銘柄だけ。判定（tanuki_score）の変化は CRWD・LLY・MDB・MSFT・PANW・TEAM・WDAY の7銘柄だがいずれも理論株価は変わらず、株価の動きと新規登録の銘柄の初回の判定で、保有銘柄は変化0。
+**型・処置:** 実装
+**優先度:** 中
+**分類:** SEC層（Layer3・TTM）・TANUKI VALUATION
+**登録日:** 2026-12-25
+**発見:** 2026-12-25 `docs/architecture/POINT_IN_TIME_STEP0.md` 追補（HON の分社の後、TTM の売上・FCF が組み替えの前後で混ざる。公開の理論株価 25.21 も混在の値）
+**着手条件:** 次の依頼（実装は許可が出てから）。GE の登録は本件の実装の後
+
+#### 内容
+決定（2026-12-25、`POINT_IN_TIME_STEP0.md` 末尾の「決定」）: (1) 案A: 組み替えの日（`basis_mix.detect` の①〜③）より前の申告と後の申告を「世代」とし、TTM・as-of の履歴の各月は4四半期が同じ世代のときだけ値を出す。混在する点は売上・営業利益・CapEx・FCF を欠けにして印 `basis_recast_pending`、TANUKI は理論株価を出さず判定は WATCH 固定、理由を画面に出す。新ベースの値は当期欄・比較欄・同じ申告の累計の差だけ（旧ベースの比率換算はしない）。回復は4四半期が新世代になった点か、新ベースの通期の 10-K が出た年（HON は FY2026 の 10-K＝2027-02 頃） (2) 営業 CF は CapEx と同じ基準（継続事業）にそろえる規則を全銘柄に当てる（先に全銘柄で総額と継続事業の差を測る） (3) GE は本件の後に登録する。
+- 試算の結果（STEP 0 追補）: HON の理論株価 25.21→なし・判定 WATCH のまま・ほかの銘柄は変化 0。履歴は WDC 7・APP 8・APLD 4・RCAT 3・HON 5 の TTM の点が欠けになる（as-of の数え方で前後する）
+- 読み手: `common/sec_data/basis_mix.py`・`ttm_calculator.py`・`layer3_builder.py`・`multiples.py`・`profitability.py`・TANUKI の `pipeline.py`・`core_calculator.py`・HypeCore・rcc CHECK-66
+- method_change が要る（HON の理論株価が変わる）。関連: [[QUARTERLY-BASIS-MIX-1]]・[[POINT-IN-TIME-HISTORY-INTEGRITY-1]]・[[Q4-IMPLIED-BASIS-MIX-1]]・[[UNIVERSE-REBALANCE-2026Q4-1]]
+
+#### 規模の見込み
+中
+
+#### 実装の状況（2026-12-25、ブランチ `basis-generation-ttm-1`。公開は報告を見て Koichi が決める）
+- 営業CF: `common/sec_data/ocf_basis.py`（判定は1か所。同じ申告・同じ期間に投資CFの非継続事業の行が別にあれば継続事業の値、無ければ総額。派生概念 `OperatingCashFlowBasisAlignedDerived`、Layer3・normalized とも）。測定: 継続事業のタグを持つ41銘柄のうち値が変わるのは AMD・APLD・HON・NVT（TDY・TER・COHR は2021年より前の期だけ）。10-K・10-Q（累計）とも同じ申告に継続のタグがそろう。原本（10-K）の CF 計算書と一致: HON FY2025 6,075〈総額 6,408〉・AMD 6,493〈7,709〉・NVT 649.0〈465.2〉
+- 世代: `basis_mix.FIELDS` に営業CF、`ttm_calculator.mark_basis_mix` が混在の点の売上・営業利益・CapEx・営業CF・FCF を欠けにして印 `basis_recast_pending`。TANUKI は混在の間 `intrinsic_value_per_share`・上昇余地・シナリオを出さず（`mask_iv_for_pending`）、判定は WATCH 固定、`stock.html` に ⏸ の帯、report.txt に理由
+- 試算（本番の入口、別 worktree、全110銘柄）: 理論株価 AMD 179.29→166.95（−6.9%）・NVT 59.57→59.37・HON 25.21→なし。判定の変化0・保有の変化0。確認は CLAUDE_CODE_START 手順70
+
+---
+
 ## 2026-12-23（完了）
 
 ### [ROIC-PERIOD-MIX-1] roic.py が年次の長期債務が無いと最新四半期の債務で代用し、投下資本の期が混ざる（GEV は FY2025 に 2026Q3 の 2,795M を使い、ROIC が 21% に出ていた〈正しくは 41%〉）
