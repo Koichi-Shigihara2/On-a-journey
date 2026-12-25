@@ -62,7 +62,7 @@
     }
   },
   "upside_percent": 49.2,
-  "calculation_date": "2026-12-25T10:48:36+09:00",
+  "calculation_date": "2026-12-25T12:24:04+09:00",
   "formula": "Koichi式 v8.2.0（動的WACC + two_stage DCF + FCFベース自動判定 + 成長オプション）",
   "dcf_type": "two_stage",
   "growth": {
@@ -117,7 +117,7 @@
       "enabled": true,
       "weighted_growth": 0.2,
       "fiscal_year": "FY2025",
-      "source": "segment_config"
+      "source": "segment_rule"
     }
   },
   "scenario_valuations": {
@@ -245,7 +245,7 @@
       "total_transient_amount": 7294000.0,
       "ai_assessment": {
         "assessment": "transient",
-        "reasoning": "すべての項目がマクロ変動による一時的影響と明記されており、事業運営上の構造的悪化ではなく一過性の貸倒引当金繰入である。"
+        "reasoning": "全ての項目がマクロ変動による一時的影響と明記されており、事業運営上の構造的悪化ではなく一過性の財務調整と判断される。"
       }
     },
     "action": "flagged",
@@ -541,7 +541,8 @@
     "PARSER-LAYER3-SINGLE-SOURCE-1-9",
     "SHARES-OTHER-CLASSES-1",
     "SHARES-OPCO-UNITS-1",
-    "BASIS-GENERATION-TTM-1"
+    "BASIS-GENERATION-TTM-1",
+    "SEGMENT-GROWTH-RULE-1"
   ],
   "iv_move": null,
   "fcf_history": [

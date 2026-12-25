@@ -62,7 +62,7 @@
     }
   },
   "upside_percent": -69.9,
-  "calculation_date": "2026-12-25T10:42:06+09:00",
+  "calculation_date": "2026-12-25T12:17:40+09:00",
   "formula": "Koichi式 v8.2.0（動的WACC + tapering DCF + FCFベース自動判定 + 成長オプション）",
   "dcf_type": "tapering",
   "growth": {
@@ -117,7 +117,7 @@
       "enabled": true,
       "weighted_growth": 0.3,
       "fiscal_year": "FY2025",
-      "source": "segment_config"
+      "source": "segment_override"
     }
   },
   "scenario_valuations": {
@@ -219,7 +219,7 @@
       "total_transient_amount": 140400000,
       "ai_assessment": {
         "assessment": "transient",
-        "reasoning": "市場金利変動によるローン公正価値の評価損益は、事業運営とは無関係な純粋な金融評価項目であり、一過性で構造的悪化を示さない。"
+        "reasoning": "市場金利変動によるローン公正価値の会計調整で、事業運営や収益力とは無関係の一時的評価損益のため。"
       }
     },
     "action": "excluded",
@@ -532,7 +532,8 @@
     "PARSER-LAYER3-SINGLE-SOURCE-1-9",
     "SHARES-OTHER-CLASSES-1",
     "SHARES-OPCO-UNITS-1",
-    "BASIS-GENERATION-TTM-1"
+    "BASIS-GENERATION-TTM-1",
+    "SEGMENT-GROWTH-RULE-1"
   ],
   "iv_move": null,
   "fcf_history": [
@@ -627,13 +628,13 @@
     {
       "name": "OAS",
       "weight": 0.98,
-      "growth": 0.3,
+      "growth": 0.2,
       "estimated_revenue": 49716380.0
     },
     {
       "name": "Ondas Networks",
       "weight": 0.02,
-      "growth": 0.3,
+      "growth": 0.2,
       "estimated_revenue": 1014620.0
     }
   ],

@@ -62,7 +62,7 @@
     }
   },
   "upside_percent": -72.3,
-  "calculation_date": "2026-12-25T10:40:32+09:00",
+  "calculation_date": "2026-12-25T12:16:06+09:00",
   "formula": "Koichi式 v8.2.0（動的WACC + two_stage DCF + FCFベース自動判定 + 成長オプション）",
   "dcf_type": "two_stage",
   "growth": {
@@ -110,14 +110,14 @@
   },
   "growth_scenarios": {
     "primary": {
-      "rate": 0.046900000000000004,
+      "rate": 0.0469,
       "source": "segment_weighted"
     },
     "segment": {
       "enabled": true,
-      "weighted_growth": 0.046900000000000004,
+      "weighted_growth": 0.0469,
       "fiscal_year": "FY2025",
-      "source": "segment_config"
+      "source": "segment_override"
     }
   },
   "scenario_valuations": {
@@ -333,7 +333,7 @@
     },
     "_shares_source": "sec_weighted_plus_issuance",
     "_beta_source": "beta_config()",
-    "high_growth_rate_used": 0.046900000000000004,
+    "high_growth_rate_used": 0.0469,
     "high_growth_years": 6,
     "terminal_growth_used": 0.025,
     "moat_score": 0.4252,
@@ -487,7 +487,8 @@
     "PARSER-LAYER3-SINGLE-SOURCE-1-9",
     "SHARES-OTHER-CLASSES-1",
     "SHARES-OPCO-UNITS-1",
-    "BASIS-GENERATION-TTM-1"
+    "BASIS-GENERATION-TTM-1",
+    "SEGMENT-GROWTH-RULE-1"
   ],
   "iv_move": null,
   "fcf_history": [

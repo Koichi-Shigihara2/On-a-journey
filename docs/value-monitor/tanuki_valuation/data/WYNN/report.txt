@@ -1,17 +1,17 @@
 WYNN INTEGRATED INVESTMENT REPORT
-Generated: 2026-12-25T10:50:21+09:00
+Generated: 2026-12-25T12:25:38+09:00
 Price: $80.87
-Validation_Status: FAIL ⚠️ (要注意チェック: anomaly_detection)
+Validation_Status: PASS (品質ゲート: 全チェック通過)
 
 [1. TANUKI SCORE]
-Classification: UNDETERMINED
+Classification: SELL
 Funda_Score: 40/100
 Timing_Score (components):
-  Deviation_Rate: -109.7%
+  Deviation_Rate: -93.2%
   MA200_Deviation: -13.2%
   HypeCore_Phase: Phase4 (期待剥落期)
-  Analyst_Consensus: Strong Buy | Target: $111 median ($93-$132) | 20 analysts | vs IV: +1519.0%
-Comment: 理論株価が0以下（FCF の基準では評価できない）ため判定なし
+  Analyst_Consensus: Strong Buy | Target: $111 median ($93-$132) | 20 analysts | vs IV: +1915.0%
+Comment: 割高(-93%超)、FCF黒字、売上安定成長
 Definition:
 
 Funda_Score: Composite score of financial health,
@@ -32,7 +32,7 @@ Matrix: ②収益性系
 Quadrant: 左上
 Label: 割高×高ROE
 Key_Metric_Y: ROE_avg (4yr) = 48.5% (outlier-adjusted)
-Deviation_Rate: -109.7%
+Deviation_Rate: -93.2%
 Thresholds:
   RICE_Threshold: 3.0/1.0/0 (>=3.0=high, 1.0-3.0=medium, 0-1.0=low, <0=undefined OCF-negative)
   ROE_Threshold: 15% (above=high profitability)
@@ -57,24 +57,30 @@ Positive deviation = undervalued (intrinsic > current)
 
 [3. TANUKI VALUATION]
 Current_Price: $80.87
-Intrinsic_Value_BASE: $-7.82
-Deviation_BASE: -109.7%
+Intrinsic_Value_BASE: $5.51
+Deviation_BASE: -93.2%
 Scenarios:
-BEAR: Growth=0.2%, IV=$-8.31, Deviation=-110.3%
-BASE: Growth=0.4%, IV=$-7.82, Deviation=-109.7%
-BULL: Growth=0.5%, IV=$-7.60, Deviation=-109.4%
-Return_Outlook(BASE): 1年後: $-7.85 (-109.7%) / 3年後: $-7.91 (-109.8%) / 5年後: $-8.18 (-110.1%)
-  5yr_Annualized_Return: -48.8+37.2j%/yr
+BEAR: Growth=2.6%, IV=$-1.02, Deviation=-101.3%
+BASE: Growth=4.6%, IV=$5.51, Deviation=-93.2%
+BULL: Growth=5.6%, IV=$8.63, Deviation=-89.3%
+Return_Outlook(BASE): 1年後: $5.77 (-92.9%) / 3年後: $6.31 (-92.2%) / 5年後: $6.80 (-91.6%)
+  5yr_Annualized_Return: -39.1%/yr
 Growth_Rate_Rec: 17.4% (recommended)
 FCF_Margin_Bear_Adj: FCFマージン悪化(12.0%→9.7%) BEAR補正係数=0.806
 TTM_YoY_Growth: 2.2%
-(DCF Base vs TTM actual: -1.8pt discount)
+(DCF Base vs TTM actual: +2.4pt premium)
 Discount_Rate_Primary: 10.00% (DCF discount rate used)
 WACC_CAPM_Reference: 9.30%
-  参考①β込みWACC_IV: $1.23 (Deviation: -98.5%)
-  参考②Rf理論上限_IV（Rf 5.03%、^TNX 2026-12-24）: $191.53 (Deviation: +136.8%)
+  参考①β込みWACC_IV: $16.18 (Deviation: -80.0%)
+  参考②Rf理論上限_IV（Rf 5.03%、^TNX 2026-12-24）: $240.70 (Deviation: +197.6%)
 Terminal_Growth_Rate: 3.0%
 Beta: 0.877
+Valuation_Gap_Analysis:
+  DCF_IV:           $6 (保守的FCFベース・現在実力値)
+  Market_Price:     $81
+  Gap:              -93% (市場が将来成長を先取り)
+  Current_FCF:      $0.63B
+  Implied_Growth:   22%/yr (理論株価と同じ式で、今の株価に合う phase1 の成長率)
 FCF_TTM_End: 2026-09-30 (FCF/RICE算出に用いたTTM期末日)
 FCF_Base: $626.26M (直近2yr平均) [ボトムアップ: OCF-CapEx]
 FCF_Breakdown（TTM 2026-09-30）: OCF=$1,220M / CapEx=$705M / SBC(非現金)=$84M / D&A=$652M
@@ -83,21 +89,21 @@ FCF_Breakdown（TTM 2026-09-30）: OCF=$1,220M / CapEx=$705M / SBC(非現金)=$8
    直接算出が困難なため見送り、OCF自体の年次推移で代替してください。]
 DCF_Reliability: NORMAL  (通常判定適用)
 Guidance_Gap: 空欄（アナリストの売上予想（次の会計年度）が取れていない）
-Upside_Context: β込みWACCの上昇余地 -98%／逆算した成長率 22.5%・TANUKI 0.4%との差 -22.1pt／コンセンサスの売上成長: 利益の水準は空欄（コンセンサスの売上成長が取れない）／年数は空欄（コンセンサスの売上成長が取れない）
-DCF_FCF_PV: $2.00B (4yr discounted FCF sum, pre-alpha, Rm=10%)
-DCF_TV_PV:  $6.39B (terminal value present value, pre-alpha, Rm=10%)
-DCF_v0:     $8.39B (= FCF_PV + TV_PV, Rm=10% enterprise value)
+Upside_Context: β込みWACCの上昇余地 -80%／逆算した成長率 22.5%・TANUKI 4.6%との差 -17.8pt／コンセンサスの売上成長: 利益の水準は空欄（コンセンサスの売上成長が取れない）／年数は空欄（コンセンサスの売上成長が取れない）
+DCF_FCF_PV: $2.21B (4yr discounted FCF sum, pre-alpha, Rm=10%)
+DCF_TV_PV:  $7.54B (terminal value present value, pre-alpha, Rm=10%)
+DCF_v0:     $9.76B (= FCF_PV + TV_PV, Rm=10% enterprise value)
 Alpha_Premium: 0.6000 (HypeCore expectation premium; Rm basis) [CAPPED: セクター別上限到達]
 RPO_PV: $0
 Growth_Option_PV: $0
-Equity_Value: $-0.80B (= v0 + RPO_PV + GO_PV + Net_Cash $-9.19B)
+Equity_Value: $0.56B (= v0 + RPO_PV + GO_PV + Net_Cash $-9.19B)
 Shares_Used: 102.3M (source: sec_weighted)
-→ Intrinsic_Value: $-7.82 (= Equity_Value ÷ Shares_Used)
+→ Intrinsic_Value: $5.51 (= Equity_Value ÷ Shares_Used)
 Sensitivity_Matrix (WACC×成長期間 → IV/share):
   WACC\Years  2yr  4yr  6yr
-  9.0%       $10.09  $5.74  $2.04
-  10.0%       $-4.17  $-7.82  $-10.86
-  11.0%       $-14.87  $-17.99  $-20.55
+  9.0%       $18.49  $21.49  $24.26
+  10.0%       $2.99  $5.51  $7.79
+  11.0%       $-8.63  $-6.48  $-4.56
 Financial_Health:
   Net_Debt: $+9.19B (negative=net cash)
   Total_Debt: $10.84B  Cash: $1.64B
@@ -115,11 +121,11 @@ FCF_History:
   2024: $1.01B (FCF_Margin: 14.1%)
   2025: $0.69B (FCF_Margin: 9.7%)
 Segment_Breakdown:
-  Wynn Palace: $2.3B (32%, YoY 4%)
-  Wynn Macau: $1.4B (20%, YoY -4%)
-  Las Vegas Operations: $2.6B (36%, YoY 0%)
-  Encore Boston Harbor: $0.8B (12%, YoY -1%)
-  Segment_Weighted_Growth: 0.4%
+  Wynn Palace: $2.3B (32%, YoY 8%)
+  Wynn Macau: $1.4B (20%, YoY 0%)
+  Las Vegas Operations: $2.6B (36%, YoY 4%)
+  Encore Boston Harbor: $0.8B (12%, YoY 3%)
+  Segment_Weighted_Growth: 4.6%
   (= basis for TANUKI forward growth rate G)
 Definition:
 
@@ -170,16 +176,16 @@ market-priced future potential.
 
 
 [4. 成長率根拠]
-Phase1成長率 : 0.4%
+Phase1成長率 : 4.6%
 成長モデル: セグメント加重モデル（Layer 1）  HypePhase=4
-DCF適用値:  0.4%（セグメント加重平均 → DCF G として直接使用）
+DCF適用値:  4.6%（セグメント加重平均 → DCF G として直接使用）
 推奨成長率: 17.4%（Layer 2 参考値・DCF未適用）
 推奨成長率の候補: 今の伸び(TTM売上の前年比) 2.2%
 判定         : PLAUSIBLE
 業界ベンチマーク: N/A
 signals:
   - 過去実績(3yr:23.9% / 5yr:27.8%)と整合 ✅
-  - RR×ROIC上限(0.5%)以内 ✅
+  - RR×ROIC(0.5%)：再投資より還元重視型、または期待値先行 ℹ️
 Definition:
 
 Growth Rate Methodology:
@@ -336,7 +342,7 @@ Note: Uses ForwardEPS from yfinance (analyst consensus).
 Short_Report_Target: no
 Short_Interest: 13.7%
 Institutional_Ownership: N/A (not in data source)
-Analyst_Consensus: Strong Buy | Target: $111 median ($93-$132) | 20 analysts | vs IV: +1519.0%
+Analyst_Consensus: Strong Buy | Target: $111 median ($93-$132) | 20 analysts | vs IV: +1915.0%
 Insider_Activity: 中立 | 買い0件 / 売り0件 | 直近90日
 Runway_Months: N/A (profitable or not in STONKS)
 Runway_Basis: 直近4四半期（営業CF−設備投資）・期末 2026-09-30
