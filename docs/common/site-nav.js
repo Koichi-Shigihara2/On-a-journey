@@ -2,7 +2,7 @@
  * On a Journey · 統一ナビゲーション挿入
  * 各ページの <header> 内の `.nav-links` または `[data-site-nav]`
  * を見つけて、共通ナビに置き換える。
- * ナビ項目と HOME のカードの正本は LAYERS（7層の並び）だけ（他のファイルに項目を書かない）。
+ * ナビ項目と HOME のカードの正本は LAYERS（8層の並び）だけ（他のファイルに項目を書かない）。
  * HOME のカードは `[data-site-cards]` の中に描く。
  * ツール内のサブページへのリンクは `[data-sub-nav]`（置換の対象外）に置く。
  *
@@ -14,7 +14,7 @@
 (function () {
   var BASE = '/On-a-journey';
 
-  // 7層の並び（docs/architecture/UI_STORY_DESIGN.md §8 の6層に、2026-12-25 ④相場の局面を足した。UI-STORY-REDESIGN-1 段階①）。
+  // 8層の並び（docs/architecture/UI_STORY_DESIGN.md §8 の6層に、2026-12-25 ④相場の局面・⑤テーマを足した。UI-STORY-REDESIGN-1 段階①）。
   // ナビと HOME のカードはこの定義だけから作る。tag・title・desc・cls・status は HOME のカード用
   var HOME = { key: 'home', label: 'HOME', href: BASE + '/' };
 
@@ -35,7 +35,11 @@
       { key: 'regime', label: 'REGIME Pulse', href: BASE + '/market-monitor/regime/',
         cls: 'card-regime', tag: 'market regime', title: ['REGIME', 'Pulse'], desc: '相場の局面。今の型と急な下げの起きやすさ' }
     ] },
-    { name: '⑤ 候補', question: 'どの銘柄を見るか', items: [
+    { name: '⑤ テーマ', question: '今とらえるテーマはどれか', items: [
+      { key: 'theme', label: 'THEME Pulse', href: BASE + '/market-monitor/theme/',
+        cls: 'card-theme', tag: 'market themes', title: ['THEME', 'Pulse'], desc: 'テーマの規模・永続性・時期と、始まりかけの候補' }
+    ] },
+    { name: '⑥ 候補', question: 'どの銘柄を見るか', items: [
       { key: 'universe', label: 'WIDE Scan', href: BASE + '/value-monitor/universe_screen/',
         cls: 'card-universe', tag: 's&p500 screen', title: ['WIDE', 'Scan'], desc: '浅い段。S&P500から深掘りする候補を探す' },
       { key: 'stonks', label: 'STONKS Silo', href: BASE + '/value-monitor/stonks-silo/',
@@ -45,13 +49,13 @@
       { key: 'tanuki-score', label: 'TANUKI Score', href: BASE + '/value-monitor/tanuki_score/',
         cls: 'card-score', tag: 'integrated signal', title: ['TANUKI', 'Score'], desc: '全銘柄から仕込み時の候補を探す' }
     ] },
-    { name: '⑥ 個別', question: 'この銘柄をどう見るか', items: [
+    { name: '⑦ 個別', question: 'この銘柄をどう見るか', items: [
       { key: 'tanuki', label: 'TANUKI Valuation', href: BASE + '/value-monitor/tanuki_valuation/',
         cls: 'card-tanuki', tag: 'valuation engine', title: ['TANUKI', 'Valuation'], desc: '銘柄の理論株価と割安度を見る' },
       { key: 'hype', label: 'HYPE Core', href: BASE + '/value-monitor/hypecore/',
         cls: 'card-hypecore', tag: 'lifecycle analysis', title: ['HYPE', 'Core'], desc: '銘柄の期待と実体のずれを見る', countId: 'hypecore-status-count' }
     ] },
-    { name: '⑦ 保有', question: '持っているものは大丈夫か', items: [
+    { name: '⑧ 保有', question: '持っているものは大丈夫か', items: [
       { key: 'portfolio', label: 'Portfolio', href: BASE + '/portfolio/',
         cls: 'card-portfolio', tag: 'portfolio tracker', title: ['Portfolio', '\u00a0'], desc: '保有の評価損益と理論株価との差' },
       { key: 'tail', label: 'TANUKI Tail', href: BASE + '/portfolio/tail/',

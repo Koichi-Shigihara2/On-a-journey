@@ -38,6 +38,7 @@
     'macro':        { title: 'MACRO Pulse',       subtitle: 'マクロ環境・景気後退リスク' },
     'rates':        { title: 'RATE Pulse',        subtitle: '金利とクレジット' },
     'regime':       { title: 'REGIME Pulse',      subtitle: '相場の局面' },
+    'theme':        { title: 'THEME Pulse',       subtitle: 'テーマ' },
     'universe':     { title: 'WIDE Scan',         subtitle: '浅い段・S&P500 から候補を探す' },
     'portfolio':    { title: 'Portfolio',         subtitle: '保有ポートフォリオ管理' },
     'tail':         { title: 'TANUKI Tail',       subtitle: '長期投資テーゼ管理' }

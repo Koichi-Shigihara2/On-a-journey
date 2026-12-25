@@ -1,0 +1,29 @@
+{
+  "_about": "THEME Pulse（docs/market-monitor/theme/）のテーマの台帳。手で直す正本（src/market/theme/theme_pulse.py が読む）。2026-12-25 の下書きは Claude が作ったもので、Koichi さんが直す前提。仲間（tickers）はテーマの需要で直接お金を受け取る会社。terms は SEC の決算書類の全文検索で数える言葉（最初の1つで広がりを判定する）。events は画面の年表に出す出来事（date・text・source）。仲間を足したら、日足が取れるよう common/market_data/fetcher.py の日足の対象に自動で入る（get_theme_tickers）。",
+  "themes": [
+    {"id": "ai_semis", "name": "AI半導体", "demand": "データセンターの AI 向けの計算", "tickers": ["NVDA", "AMD", "AVGO", "MRVL", "ALAB", "ARM", "SMCI"], "terms": ["\"generative AI\"", "\"large language model\""], "events": []},
+    {"id": "ai_power", "name": "AIの電力・設備", "demand": "データセンターの電力と電源・冷却の設備", "tickers": ["VRT", "ETN", "PWR", "CEG", "VST", "TLN", "GEV"], "terms": ["\"data center\" \"power demand\""], "events": []},
+    {"id": "nuclear", "name": "原子力", "demand": "電力会社・データセンターの長期の電力契約と政府の支援", "tickers": ["CCJ", "OKLO", "SMR", "BWXT", "LEU", "NNE"], "terms": ["\"small modular reactor\""], "events": []},
+    {"id": "quantum", "name": "量子コンピューター", "demand": "政府・研究機関・大企業の研究と調達", "tickers": ["IONQ", "RGTI", "QBTS", "QUBT"], "terms": ["\"quantum computing\""], "events": [
+      {"date": "2026-12-03", "text": "NSA の暗号の警告で量子株も上がる（IonQ 約+20%、Rigetti +16%、D-Wave +13%）", "source": "https://www.bloomberg.com/news/articles/2026-12-03/cyber-stocks-soar-as-encryption-fears-sink-crypto-bank-shares"},
+      {"date": "2026-12-18", "text": "量子株が続伸（D-Wave +8%）。ただし D-Wave は年初来 −61%", "source": "https://247wallst.com/investing/2026/12/18/d-wave-quantum-jumps-8-as-quantum-stocks-rally-for-another-session-but-qbts-stock-is-still-down-61-in-2026/"}
+    ]},
+    {"id": "glp1", "name": "肥満症の薬（GLP-1）", "demand": "肥満症・糖尿病の薬の処方", "tickers": ["LLY", "NVO", "VKTX"], "terms": ["\"GLP-1\""], "events": []},
+    {"id": "space", "name": "宇宙", "demand": "衛星の打ち上げ・通信と政府の宇宙の予算", "tickers": ["RKLB", "ASTS", "LUNR", "PL", "RDW"], "terms": ["\"low earth orbit\""], "events": []},
+    {"id": "cyber", "name": "サイバーセキュリティ", "demand": "企業・政府のセキュリティの支出", "tickers": ["CRWD", "PANW", "ZS", "NET", "FTNT", "OKTA", "S"], "terms": ["\"zero trust\"", "\"post-quantum\""], "events": [
+      {"date": "2026-11-19", "text": "Palo Alto Networks が決算で見通しを引き上げ（新しい年間契約額 +58%）", "source": "https://www.btcc.com/en-US/academy/strategy-analysis/fundamental-analysis/global-financial-markets-weekly-report-nov-30-dec-7-2026"},
+      {"date": "2026-11-23", "text": "CrowdStrike が Zscaler を約439億ドルで買収することで合意", "source": "https://www.btcc.com/en-US/academy/strategy-analysis/fundamental-analysis/global-financial-markets-weekly-report-nov-30-dec-7-2026"},
+      {"date": "2026-12-03", "text": "NSA が耐量子暗号への移行を急ぐよう警告。サイバー株が急騰（PANW +14%、CRWD +13%、FTNT +11%）", "source": "https://www.bloomberg.com/news/articles/2026-12-03/cyber-stocks-soar-as-encryption-fears-sink-crypto-bank-shares"},
+      {"date": "2026-12-18", "text": "AI によるセキュリティの支出への期待で一斉高（PANW は最高値）", "source": "https://www.roic.ai/news/cybersecurity-stocks-surge-as-investors-bet-on-ai-driven-security-spending-12-18-2026"}
+    ]},
+    {"id": "defense", "name": "防衛", "demand": "米国と同盟国の国防の予算", "tickers": ["LMT", "RTX", "NOC", "GD", "LHX"], "terms": ["\"defense spending\""], "events": [
+      {"date": "2026-12-05", "text": "大統領が1.5兆ドルの国防予算を求め続けると報道", "source": "https://247wallst.com/investing/2026/12/05/trump-keeps-pushing-a-1-5-trillion-defense-budget-here-are-the-defense-stocks-to-watch/"},
+      {"date": "2026-12-21", "text": "国防の法案が通らなかったと報道", "source": "https://www.trefis.com/stock/lmt/articles/636969/the-defense-bill-failed-after-65-years-when-congress-really-cut-lockheed-returned-92-in-a/2026-12-21"}
+    ]},
+    {"id": "ai_software", "name": "AIソフト", "demand": "企業の AI の導入とデータの基盤", "tickers": ["PLTR", "NOW", "SNOW", "DDOG", "MDB"], "terms": ["\"AI agents\""], "events": []},
+    {"id": "virtual_game", "name": "仮想空間・ゲーム", "demand": "ゲームの利用者と、AI によるゲーム作り", "tickers": ["RBLX", "U", "META"], "terms": ["\"metaverse\""], "events": [
+      {"date": "2026-10-01", "text": "Unity が Meta の VR の対応で2日続けて上昇", "source": "https://247wallst.com/investing/2026/10/01/unity-software-rallies-5-as-meta-vr-support-extends-into-a-second-session-roblox-inches-higher-take-two-slides-3/"},
+      {"date": "2026-12-09", "text": "Roblox の上昇（AI のゲーム作りと年末の利用の強さ）", "source": "https://www.trefis.com/stock/rblx/articles/632562/what-explains-the-move-in-roblox-stock/2026-12-09"}
+    ]}
+  ]
+}

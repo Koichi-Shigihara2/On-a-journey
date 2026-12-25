@@ -1615,9 +1615,30 @@ def repair_default_symbols(base_dir: Optional[str] = None) -> List[str]:
     今の取得の対象（get_default_symbol_universe）に入っている銘柄だけ。構成銘柄から外れて取得されなくなった
     銘柄は毎回Yahooに取りに行って失敗するため含めない（FINDINGS 2026-12-04）。"""
     base = _resolve_base_dir(base_dir)
-    universe = set(get_default_symbol_universe(base_dir))
+    universe = set(get_default_symbol_universe(base_dir)) | set(get_theme_tickers())   # 日足の取得の対象（get_daily_symbol_universe と同じ）
     return sorted(os.path.splitext(n)[0] for n in os.listdir(os.path.join(base, "daily"))
                   if n.endswith(".json") and os.path.splitext(n)[0] in universe)
+
+
+_THEME_LEDGER_JSON = os.path.join(_repo_str, "config", "theme_ledger.json")
+
+
+def get_theme_tickers(config_path: Optional[str] = None) -> List[str]:
+    """config/theme_ledger.json（THEME Pulse のテーマの台帳）の仲間の銘柄。日足だけを取る（属性・アナリストは取らない。
+    浅い段・深い段・業種のマスターに入れないため）。無い・壊れているときは空（2026-12-25）。"""
+    path = config_path or _THEME_LEDGER_JSON
+    try:
+        with open(path, "r", encoding="utf-8") as f:
+            data = json.load(f)
+        return _dedupe_symbols([t for th in data.get("themes", []) for t in th.get("tickers", [])])
+    except Exception as e:
+        print(f"   [WARN] theme_ledger.json 読み込み失敗: {e}")
+        return []
+
+
+def get_daily_symbol_universe(base_dir: Optional[str] = None) -> List[str]:
+    """日足の取得の対象: get_default_symbol_universe ＋ テーマの台帳の仲間（get_theme_tickers）。"""
+    return _dedupe_symbols(get_default_symbol_universe(base_dir) + get_theme_tickers())
 
 
 def get_default_symbol_universe(base_dir: Optional[str] = None) -> List[str]:
@@ -1701,7 +1722,8 @@ if __name__ == "__main__":
         backfill_daily_prices(symbols_arg, period=args.period, start=args.start)
     else:
         if args.layer in ("daily", "all"):
-            daily_status = fetch_daily_prices(symbols_arg)
+            # 日足だけはテーマの台帳の仲間も取る（銘柄を指定しないとき）
+            daily_status = fetch_daily_prices(symbols_arg if args.symbols else get_daily_symbol_universe())
             print(f"日次取得の結果: {json.dumps(daily_status, ensure_ascii=False)}")
             if args.status_file:
                 with open(args.status_file, "w", encoding="utf-8") as f:

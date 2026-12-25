@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <title>THEME Pulse — テーマ</title>
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="/On-a-journey/favicon.ico">
+  <link rel="stylesheet" href="../../common/site-theme.css">
+  <style>
+    :root{--c:var(--mut)}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{min-height:100vh;overflow-x:hidden;line-height:1.7}
+    .shell{max-width:1080px;margin:0 auto;padding:0 20px 48px}
+    header{border-bottom:1px solid var(--bdr);padding:16px 0;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+    .asof{font-size:12px;color:var(--mut);margin-bottom:12px}
+    details.about,.card{border:1px solid var(--bdr);background:var(--sur);margin-bottom:14px}
+    details.about>summary{cursor:pointer;padding:10px 16px;font-weight:600;font-size:14px}
+    details.about dl{padding:0 16px 14px;display:grid;grid-template-columns:110px 1fr;gap:8px 14px;font-size:13px}
+    details.about dt{color:var(--mut)}
+    .good{--c:var(--grn)} .mid{--c:var(--amb)} .bad{--c:var(--red)} .na{--c:var(--mut)}
+    .verdict{border:1px solid var(--bdr);border-left:4px solid var(--c);background:var(--sur);padding:16px 20px;margin-bottom:14px}
+    .verdict h1{font-size:21px;line-height:1.45;font-weight:700;margin-bottom:4px}
+    .verdict p{font-size:14px} .verdict p+p{margin-top:4px}
+    .card{padding:16px 20px}
+    .card h2{font-size:16px;margin-bottom:2px}
+    .card h2 span{color:var(--acc);margin-right:6px}
+    .card h3{font-size:13px;margin:16px 0 6px}
+    .lead{font-size:13px;color:var(--mut);margin-bottom:10px}
+    .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+    .col{border:1px solid var(--bdr);border-top:3px solid var(--c);background:var(--sur2);padding:10px 14px}
+    .col h3{margin:0 0 4px;font-size:14px}
+    .col .q{font-size:12px;color:var(--mut);margin-bottom:6px}
+    .col ul{list-style:none;font-size:13px} .col li{margin-bottom:6px} .col li b{font-size:14px}
+    .col .none{font-size:13px;color:var(--mut)}
+    .scroll{overflow-x:auto}
+    table{border-collapse:collapse;width:100%;font-size:13px}
+    th,td{padding:6px 10px;border-bottom:1px solid var(--bdr);text-align:right;white-space:nowrap;vertical-align:top}
+    th:first-child,td:first-child{text-align:left}
+    th{color:var(--mut);font-weight:500;font-size:12px}
+    td.l,th.l{text-align:left;white-space:normal;min-width:9em}
+    td .sub{display:block;font-size:11px;color:var(--mut);white-space:normal}
+    tr.row{cursor:pointer} tr.row:hover td{background:var(--sur2)}
+    tr.more td{background:var(--sur2);text-align:left;white-space:normal;font-size:12px;color:var(--txt)}
+    tr.more ul{padding-left:18px} tr.more li{margin-bottom:4px}
+    .pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;border:1px solid var(--c);padding:1px 9px;border-radius:10px;white-space:nowrap}
+    .pill::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--c)}
+    .pill.fill{background:color-mix(in srgb,var(--c) 22%,transparent)}
+    .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--mut);margin:4px 0 8px}
+    .legend i{display:inline-block;width:12px;height:12px;margin-right:5px;vertical-align:-1px}
+    .small{font-size:12px;color:var(--mut)} .small+.small{margin-top:4px}
+    .note{border:1px dashed var(--amb);padding:8px 12px;font-size:13px;margin-bottom:10px}
+    ul.plain{padding-left:18px;font-size:13px} ul.plain li{margin-bottom:6px}
+    details.tbl{margin-top:10px;font-size:13px} details.tbl summary{cursor:pointer;color:var(--mut)}
+    .tl{list-style:none;font-size:13px} .tl li{display:grid;grid-template-columns:92px 150px 1fr;gap:10px;padding:5px 0;border-bottom:1px solid var(--bdr)}
+    .tl .d{color:var(--mut);font-family:'Space Mono',monospace;font-size:12px} .tl .auto{color:var(--mut)}
+    .tl a{color:var(--acc)}
+    .btns{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+    .btns button{font:inherit;font-size:12px;padding:3px 12px;border:1px solid var(--bdr);background:var(--sur2);color:var(--mut);cursor:pointer}
+    .btns button[aria-pressed=true]{color:var(--txt);border-color:var(--acc)}
+    .terms dt{font-weight:600;font-size:13px;margin-top:8px} .terms dd{font-size:13px;color:var(--mut)}
+    @media(max-width:760px){.cols{grid-template-columns:1fr}.tl li{grid-template-columns:80px 1fr}.tl li .t{grid-column:1/-1}}
+    @media(max-width:640px){.shell{padding:0 12px 40px}.card{padding:14px 12px}details.about dl{grid-template-columns:1fr;gap:2px}details.about dd{margin-bottom:8px}.verdict h1{font-size:18px}table{font-size:12px}th,td{padding:4px 6px}}
+  </style>
+</head>
+<body data-tool="theme">
+<div class="shell">
+  <header>
+    <a class="logo" data-title="THEME Pulse" data-subtitle="テーマの規模・永続性・時期">THEME Pulse</a>
+    <nav class="nav-links"></nav>
+  </header>
+  <div class="asof" id="asof">読み込み中…</div>
+
+  <details class="about">
+    <summary>この画面について</summary>
+    <dl>
+      <dt>問い</dt><dd>市場のテーマはどれくらい大きく（規模）、長く続きそうで（永続性）、今とらえるのに適切な時期か（時期）。テーマはどう移り変わり、次に始まりかけているのはどれか。</dd>
+      <dt>考え方</dt><dd>テーマは「共通の需要で結びついた銘柄の箱」です。仲間がそろって動き（26週の相関の平均が0.25以上）、半年で市場より強く仲間の6割以上が市場に勝つ状態が13週続いたら「テーマになった」とします。規模は仲間の売上、永続性は仲間以外の会社が決算書類でその話を始めたか（広がり）と売上の伸びが続いたか、時期はテーマになってからの週数と市場との差で見ます。</dd>
+      <dt>読み方</dt><dd>緑＝今とらえる時期（テーマになって26週以内で、半年の上げが+50%未満）、黄＝上がった後（26週を超えたか、半年で+50%以上）、緑の枠＝始まりかけ（芽）、灰＝テーマではない・崩れた。</dd>
+      <dt>分からないこと</dt><dd>次に来るテーマを半年前に当てることはできません。過去の検証で、いちばん効いた手がかりでも「半年以内に始まる率が平時の約2倍（2〜4割）」まででした。続く本物と一時の流行も、始まった時点では見分けられませんでした。「上がった後」は売りの合図ではありません（過熱の後の値動きは平時と変わりませんでした）。</dd>
+    </dl>
+  </details>
+
+  <div class="verdict na" id="verdict"><h1>読み込み中…</h1></div>
+
+  <section class="card">
+    <h2><span>①</span>今日の結論：テーマを3つに分ける</h2>
+    <p class="lead">テーマの台帳（手で決めた10のテーマ）を、今の状態で分けました。理由の数字は②の表にあります。</p>
+    <div class="cols" id="concl"></div>
+  </section>
+
+  <section class="card">
+    <h2><span>②</span>テーマの表：規模・永続性・時期</h2>
+    <p class="lead">行を押すと、仲間・需要の元・根拠の内訳が開きます。市場との差は S&amp;P500（SPY）との差です。</p>
+    <div class="scroll" id="themeTable"></div>
+  </section>
+
+  <section class="card">
+    <h2><span>③</span>移り変わり（2021年7月〜）</h2>
+    <p class="lead">週ごとの状態です。下の線は、選んだテーマの市場との差の累積（2021年7月＝1）です。</p>
+    <div class="legend"><span><i style="background:#199e70"></i>今とらえる時期</span><span><i style="background:#d9a426"></i>上がった後</span><span><i style="background:#1d5b47"></i>始まりかけ（芽）</span><span><i style="background:#1a2236"></i>テーマではない</span></div>
+    <div id="tlChart" style="width:100%;height:340px"></div>
+    <div class="btns" id="relBtns"></div>
+    <div id="relChart" style="width:100%;height:220px"></div>
+  </section>
+
+  <section class="card">
+    <h2><span>④</span>新しいテーマの候補：始まりかけの箱</h2>
+    <div class="note">候補は買いの合図ではありません。早めに調べ始めるための一覧です。過去の検証では、候補が当たってテーマになっても、その後26週の市場との差の中央はほぼ0%でした。</div>
+    <p class="lead" id="candLead"></p>
+    <div class="scroll" id="candTable"></div>
+    <h3>候補の当たり外れ</h3>
+    <div class="scroll" id="candCheck"></div>
+    <details class="tbl"><summary>S&amp;P500 の全業種の状態</summary><div class="scroll" id="indTable" style="margin-top:8px"></div></details>
+  </section>
+
+  <section class="card">
+    <h2><span>⑤</span>出来事の年表</h2>
+    <p class="lead">台帳に手で書いた出来事（出典つき）と、計算で決まった「テーマになった」日です（すべては新しい20件。テーマを選ぶと強い状態が途切れた日も出ます）。</p>
+    <div class="btns" id="evBtns"></div>
+    <ul class="tl" id="events"></ul>
+  </section>
+
+  <section class="card">
+    <h2><span>⑥</span>検証：定義と予想の手がかりの効き目</h2>
+    <div class="scroll" id="btTable"></div>
+    <details class="tbl"><summary>計算の決まりごとと、検証の限り</summary><ul class="plain" id="notes" style="margin-top:8px"></ul></details>
+  </section>
+
+  <section class="card terms">
+    <h2>用語</h2>
+    <dl>
+      <dt>テーマの台帳</dt><dd>テーマの名前・需要の元・仲間の銘柄・決算書類で数える言葉・出来事を手で書いた一覧（config/theme_ledger.json）。</dd>
+      <dt>そろって動く（共振）</dt><dd>仲間の銘柄の「週ごとの S&amp;P500 との差」の、26週の相関の平均。0.25以上でそろって動くとします。</dd>
+      <dt>強さが続く（持続）</dt><dd>26週で市場より強く、仲間の6割以上が市場に勝っている状態。13週続くと「テーマになった」。</dd>
+      <dt>広がり</dt><dd>SEC の決算書類（10-K・10-Q・8-K）の全文検索で、テーマの言葉が出た件数。済んだ四半期で、2四半期続けて前年の同じ四半期の1.5倍以上（20件以上）なら「広がりあり」。過去に続いたテーマを見分けた唯一の条件です。</dd>
+      <dt>始まりかけ（芽）</dt><dd>まだテーマになっていない箱のうち、13週で市場より+10%強く、仲間の6割が市場に勝っているもの。</dd>
+    </dl>
+  </section>
+</div>
+
+<script src="../../common/site-header.js"></script>
+<script src="../../common/site-nav.js"></script>
+<script>
+(function () {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const has = v => v !== null && v !== undefined && !Number.isNaN(v);
+  const pct = (v, n = 0) => has(v) ? (v > 0 ? '+' : v < 0 ? '−' : '±') + Math.abs(v * 100).toFixed(n) + '%' : '—';
+  const num = (v, n = 2) => has(v) ? Number(v).toFixed(n) : '—';
+  const ymd = s => s ? `${Number(s.slice(0, 4))}年${Number(s.slice(5, 7))}月${Number(s.slice(8, 10))}日` : '—';
+  const ym = s => s ? `${Number(s.slice(0, 4))}年${Number(s.slice(5, 7))}月` : '—';
+  const usd = v => has(v) ? (v / 1e8 >= 10000 ? (v / 1e12).toFixed(2) + '兆ドル' : Math.round(v / 1e8).toLocaleString() + '億ドル') : '—';
+  const C = {txt: '#e8edf5', mut: '#94a3b8', line: '#1f2a44'};
+  const FONT = "'DM Sans','Noto Sans JP',sans-serif";
+  const CLS = {fit: 'good', late: 'mid', bud: 'good', faded: 'na', none: 'na', na: 'na'};
+  const pill = (key, text) => `<span class="pill ${CLS[key] || 'na'}${key === 'fit' || key === 'late' ? ' fill' : ''}">${esc(text)}</span>`;
+  const table = (head, rows) => '<table><thead><tr>' + head.map(h => `<th${h.l ? ' class="l"' : ''}>${typeof h === 'object' ? h.t : h}</th>`).join('') + '</tr></thead><tbody>' + rows.join('') + '</tbody></table>';
+  const charts = [];
+
+  function main(d) {
+    $('asof').textContent = `${ymd(d.as_of)}の週末の終値まで・${esc(String(d.generated_at || '').slice(0, 10))} 作成（毎週日曜に更新）`;
+    const T = d.themes;
+    const by = k => T.filter(t => t.state.key === k);
+    const fit = by('fit'), late = by('late'), bud = by('bud');
+    const names = a => a.length ? a.map(t => esc(t.name)).join('・') : 'なし';
+
+    // 結論の帯
+    const v = $('verdict');
+    v.className = 'verdict ' + (fit.length ? 'good' : late.length ? 'mid' : 'na');
+    v.innerHTML = `<h1>${fit.length ? '今とらえる時期のテーマは' + names(fit) : '今とらえる時期のテーマはありません'}。${late.length ? '上がった後は' + names(late) + '。' : ''}${bud.length ? '始まりかけは' + names(bud) + '。' : ''}</h1>` +
+      `<p>台帳の10テーマのうち、テーマになっているのは${fit.length + late.length}つ、始まりかけは${bud.length}つです。S&amp;P500 の業種では${d.candidates.filter(c => c.kind === 'industry').length}業種が始まりかけです（④）。</p>` +
+      `<p class="small">始まりかけの候補は買いの合図ではありません。半年以内にテーマになる率が平時の約2倍（2〜4割）、という意味です。「上がった後」も売りの合図ではありません。</p>`;
+
+    // ① 結論
+    const reason = t => {
+      const tm = t.timing, s = t.state;
+      if (s.key === 'fit' || s.key === 'late') return `${ym(s.start)}から強い状態が${s.weeks}週。半年で市場${pct(tm.ex26)}`;
+      if (s.key === 'bud') return `強い状態が${s.weeks}週${s.weeks < 13 ? `（あと${13 - s.weeks}週続けば成立）` : ''}。13週で市場${pct(tm.ex13)}`;
+      return '';
+    };
+    const col = (cls, title, q, arr) => `<div class="col ${cls}"><h3>${title}</h3><div class="q">${q}</div>` +
+      (arr.length ? '<ul>' + arr.map(t => `<li><b>${esc(t.name)}</b><br><span class="small">${reason(t)}</span></li>`).join('') + '</ul>' : '<div class="none">なし</div>') + '</div>';
+    $('concl').innerHTML =
+      col('good', '今とらえる時期', 'テーマになって26週以内・半年の上げが+50%未満', fit) +
+      col('mid', '上がった後（遅い）', '26週を超えたか、半年で+50%以上。売りの合図ではない', late) +
+      col('good', '始まりかけ（芽）', '13週で市場+10%・仲間の6割が勝ち。まだテーマではない', bud);
+
+    // ② 表
+    const rows = T.map((t, i) => {
+      const s = t.state, tm = t.timing || {}, sc = t.scale || {}, du = t.durability || {};
+      if (s.key === 'na') return `<tr><td>${esc(t.name)}</td><td colspan="5" class="l">${esc(s.name)}</td></tr>`;
+      const sp = du.spread || {};
+      const spText = sp.on === true ? pill('fit', '広がりあり') : sp.on === false ? pill('none', 'まだ') : pill('na', '判定しない');
+      const ratio = has(sp.ratio) ? `直近の四半期は前年の${num(sp.ratio, 1)}倍` : '';
+      const time = s.key === 'fit' || s.key === 'late' ? `${s.weeks}週目（${ym(s.start)}〜）` : s.key === 'bud' ? `強い状態${s.weeks}週` : s.key === 'faded' ? `${ym(s.ended)}に崩れた` : '—';
+      const main = `<tr class="row" data-i="${i}"><td><b>${esc(t.name)}</b><span class="sub">${esc(t.used.join('・'))}${t.short_history && t.short_history.length ? `<br>直近26週の日足が足りない: ${esc(t.short_history.join('・'))}` : ''}</span></td>` +
+        `<td>${pill(s.key, s.name)}<span class="sub">${time}</span></td>` +
+        `<td>${pct(tm.ex26)}<span class="sub">13週 ${pct(tm.ex13)}・4週 ${pct(tm.ex4)}</span></td>` +
+        `<td>${usd(sc.revenue_ttm)}<span class="sub">前年比 ${pct(sc.revenue_growth)}</span></td>` +
+        `<td>${spText}<span class="sub">${esc(ratio)}</span></td>` +
+        `<td>${du.fast_quarters ?? '—'}四半期<span class="sub">売上の前年比+20%以上</span></td>` +
+        `<td>${num(tm.corr)}<span class="sub">勝ち ${has(tm.share26) ? Math.round(tm.share26 * 100) + '%' : '—'}</span></td></tr>`;
+      const rh = (du.revenue_history || []).slice().reverse().map(h => `${h.q} ${pct(h.yoy)}`).join('・');
+      const mh = (sp.history || []).map(h => `${h.q} ${h.n}`).join('・');
+      const ot = (du.other_terms || []).map(o => `${esc(o.term)}: ${(o.history || []).slice(-4).map(h => `${h.q} ${h.n}`).join('・')}${o.on ? '（広がりあり）' : ''}`).join(' / ');
+      const eps = (t.episodes || []).map(e => `${ym(e.start)}〜${e.end ? ym(e.end) : '今'}`).join('、') || 'なし';
+      const more = `<tr class="more" id="more${i}" hidden><td colspan="7"><ul>` +
+        `<li>需要の元: ${esc(t.demand)}。仲間: ${esc(t.tickers.join('・'))}${t.used.length < t.tickers.length ? '（日足が足りず計算に入らない銘柄あり）' : ''}</li>` +
+        `<li>規模（売上）: 各社の直近4四半期の合計。${sc.missing && sc.missing.length ? 'SEC の米国基準の売上が無い・足りない: ' + esc(sc.missing.join('・')) + '（外国企業など）' : '全社の売上を数えています'}</li>` +
+        `<li>売上の四半期ごとの前年比: ${rh || '—'}</li>` +
+        `<li>広がり（決算書類の「${esc(sp.term || '')}」の件数）: ${mh || '—'}${has(sp.partial) ? `・今の四半期の途中 ${sp.partial}` : ''}</li>` +
+        (ot ? `<li>ほかの言葉: ${ot}</li>` : '') +
+        `<li>テーマになっていた期間（2021年〜）: ${eps}</li></ul></td></tr>`;
+      return main + more;
+    });
+    $('themeTable').innerHTML = table([{t: 'テーマ'}, {t: '時期：状態'}, {t: '時期：半年の市場との差'}, {t: '規模：売上（直近1年）'}, {t: '永続性：広がり'}, {t: '永続性：売上の速い伸び'}, {t: 'そろって動く'}], rows);
+    $('themeTable').querySelectorAll('tr.row').forEach(r => r.addEventListener('click', () => {
+      const m = $('more' + r.dataset.i); m.hidden = !m.hidden;
+    }));
+
+    // ③ 移り変わり
+    drawTimeline(d.timeline);
+
+    // ④ 候補
+    const B = d.backtest.early_signal;
+    $('candLead').innerHTML = `「13週で市場より+10%強く、仲間の6割が市場に勝つ」箱です。過去の検証で、これが点いた箱が26週以内にテーマになった率は、テーマの箱で${B.themes.rate}%（平時${B.themes.base}%）、S&amp;P500 の業種で${B.industries.rate}%（平時${B.industries.base}%）でした。先回りできるのは数週〜3か月です。`;
+    const sigOther = c => c.signals.filter(s => s !== '13週で市場+10%・仲間の6割が勝ち').join('・') || '—';
+    const head = [{t: '箱'}, {t: '種類'}, {t: '強い状態'}, {t: '13週の市場との差'}, {t: '半年の市場との差'}, {t: 'そろって動く'}, {t: 'ほかの手がかり', l: 1}];
+    const shown = d.candidates.filter(c => c.kind === 'theme').concat(d.candidates.filter(c => c.kind === 'industry').slice(0, 8));
+    const rest = d.candidates.filter(c => shown.indexOf(c) < 0);
+    const candRow = c => `<tr><td><b>${esc(c.name)}</b>${c.members ? `<span class="sub">${esc(c.members.join('・'))}</span>` : ''}</td><td>${c.kind === 'theme' ? '台帳のテーマ' : 'S&amp;P500 の業種'}</td>` +
+        `<td>${c.weeks}週${c.weeks < 13 && c.weeks > 0 ? `<span class="sub">あと${13 - c.weeks}週続けば成立</span>` : c.weeks >= 13 ? '<span class="sub">そろって動かず未成立</span>' : ''}</td><td>${pct(c.ex13)}</td><td>${pct(c.ex26)}</td><td>${num(c.corr)}</td><td class="l">${esc(sigOther(c))}</td></tr>`;
+    $('candTable').innerHTML = table(head, shown.map(candRow)) +
+      (rest.length ? `<details class="tbl"><summary>ほかの業種の候補（${rest.length}）</summary>${table(head, rest.map(candRow))}</details>` : '');
+    const cc = d.candidate_check, lg = cc.logged, pa = cc.past;
+    const rate = (h, n) => n ? Math.round(h / n * 100) + '%' : '—';
+    $('candCheck').innerHTML = table([{t: '', l: 1}, {t: '候補の数'}, {t: '26週以内にテーマになった'}, {t: '26週後の市場との差（中央）'}], [
+      `<tr><td class="l">この画面の記録（毎週の候補を積み、26週たったら確かめる）</td><td>${lg.done}（確かめ待ち ${lg.pending}）</td><td>${lg.done ? lg.hit + '（' + rate(lg.hit, lg.done) + '）' : 'まだ無し'}</td><td>${pct(lg.fwd26_median, 1)}</td></tr>`,
+      `<tr><td class="l">同じ決まりで2021年からに出た候補：台帳のテーマ</td><td>${pa.theme.n}</td><td>${pa.theme.hit}（${rate(pa.theme.hit, pa.theme.n)}）</td><td>${pct(pa.theme.fwd26_median, 1)}</td></tr>`,
+      `<tr><td class="l">同じ決まりで2021年からに出た候補：S&amp;P500 の業種</td><td>${pa.industry.n}</td><td>${pa.industry.hit}（${rate(pa.industry.hit, pa.industry.n)}）</td><td>${pct(pa.industry.fwd26_median, 1)}</td></tr>`]) +
+      '<p class="small" style="margin-top:6px">2021年からの数字は、今の台帳と今の S&amp;P500 の銘柄で後から数えたものです（当時の台帳ではないので、甘めに出ます）。この画面の記録は 2026年12月から始めました。</p>';
+    $('indTable').innerHTML = table([{t: '業種'}, {t: '銘柄数'}, {t: '状態'}, {t: '強い状態'}, {t: '13週'}, {t: '半年'}, {t: 'そろって動く'}],
+      d.industries.map(x => `<tr><td>${esc(x.name)}</td><td>${x.n}</td><td>${pill(x.state, x.state_name)}</td><td>${x.weeks}週</td><td>${pct(x.ex13)}</td><td>${pct(x.ex26)}</td><td>${num(x.corr)}</td></tr>`));
+
+    // ⑤ 年表
+    const ev = [];
+    T.forEach(t => {
+      (t.events || []).forEach(e => ev.push({date: e.date, id: t.id, theme: t.name, text: e.text, src: e.source, auto: false}));
+      (t.episodes || []).forEach(e => {
+        ev.push({date: e.formed, id: t.id, theme: t.name, text: `テーマになった（強い状態が13週続いた。始まりは${ymd(e.start)}の週）`, auto: true});
+        if (e.end) ev.push({date: e.end, id: t.id, theme: t.name, text: '強い状態が途切れた', auto: true, minor: true});
+      });
+    });
+    ev.sort((a, b) => b.date.localeCompare(a.date));
+    // 「すべて」は手で書いた出来事とテーマになった日だけ、新しい順に20件。テーマを選ぶと途切れた日も含めて全部
+    const drawEv = id => {
+      $('events').innerHTML = ev.filter(e => id === 'all' ? !e.minor : e.id === id).slice(0, id === 'all' ? 20 : 200).map(e => `<li><span class="d">${esc(e.date)}</span><span>${esc(e.theme)}</span>` +
+        `<span class="t${e.auto ? ' auto' : ''}">${esc(e.text)}${e.src ? ` <a href="${esc(e.src)}" target="_blank" rel="noopener">出典</a>` : ''}</span></li>`).join('');
+    };
+    const evIds = [['all', 'すべて']].concat(T.map(t => [t.id, t.name]));
+    $('evBtns').innerHTML = evIds.map(([k, l]) => `<button data-k="${k}" aria-pressed="${k === 'all'}">${esc(l)}</button>`).join('');
+    $('evBtns').querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+      $('evBtns').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); drawEv(b.dataset.k);
+    }));
+    drawEv('all');
+
+    // ⑥ 検証
+    const D = d.backtest.definition;
+    $('btTable').innerHTML = table([{t: '調べたこと', l: 1}, {t: '結果', l: 1}], [
+      `<tr><td class="l">テーマになった後の26週（17の箱：続いた本物9・流行8）</td><td class="l">市場との差の中央は 本物 ${pct(D.pos_fwd26 / 100)}・流行 ${pct(D.neg_fwd26 / 100)}。52週では ${pct(D.pos_fwd52 / 100)}・${pct(D.neg_fwd52 / 100)}。成立の時点では見分けられない</td></tr>`,
+      `<tr><td class="l">広がり（決算書類の言及が2四半期続けて前年の1.5倍）</td><td class="l">出た${D.spread_n}回のうち${D.spread_hits}回が続いた本物。ただし時期（買う時）は教えない</td></tr>`,
+      `<tr><td class="l">13週で市場+10%・仲間の6割が勝ち（候補の決まり）</td><td class="l">26週以内に始まる率 テーマ${B.themes.rate}%（平時${B.themes.base}%）・業種${B.industries.rate}%（平時${B.industries.base}%）。${esc(B.halves)}。始まりの${B.coverage}%で先に点いた</td></tr>`
+    ].concat(d.backtest.others.map(o => `<tr><td class="l">${esc(o.name)}</td><td class="l">${o.lift}倍。${esc(o.note)}</td></tr>`)));
+    const R = d.rules;
+    $('notes').innerHTML = [
+      `そろって動く: 仲間の週ごとの S&P500 との差の、${R.win}週の相関の平均が ${R.corr_min} 以上（3銘柄以上で計算）。強さが続く: ${R.win}週で市場より強く、仲間の${Math.round(R.share_min * 100)}%以上が市場に勝つ。これが${R.form_weeks}週続き、${R.form_weeks}週目にそろって動いていればテーマになった。8週以内の再開は同じ回。`,
+      `時期: テーマになって${R.late_weeks}週を超えたか、半年で市場+${Math.round(R.late_ex26 * 100)}%以上なら「上がった後」。この線は Claude の案で、検証で決めた値ではありません。`,
+      '市場との差は終値（配当を含まない）で計算します。S&P500 の配当の分（半年で約0.6%）だけ、配当を含めた検証の数字より市場との差が少し大きく出ます（例: サイバーセキュリティの半年は、この画面で+78%、配当込みの検証で+77%）。',
+      `規模: SEC の companyconcept の米国基準の売上（四半期。第4四半期は1年から引いて作る）。外国企業（20-F・40-F）は入りません。`,
+      `広がり: SEC の全文検索（10-K・10-Q・8-K）の件数。言葉の選び方で答えが変わります。台帳の最初の言葉で判定し、ほかの言葉は参考に出します。`,
+      `業種の箱: S&P500 の銘柄を yfinance の業種で分け、${R.industry_min}銘柄以上の業種だけ。検証は SEC の業種コードで行いました。`,
+      '検証の限り: 17の箱は後から選んだテーマで、本物か流行かのラベルも後から付けました。業種の箱は今の S&P500 の銘柄なので、残った会社に偏ります。日足は2021年からです。',
+      '政策（法案の委員会の通過など）は、手がかりとしては1.5倍程度でした。この画面では自動で取らず、年表に手で書きます。'
+    ].map(s => `<li>${esc(s)}</li>`).join('');
+  }
+
+  function drawTimeline(tl) {
+    if (!window.echarts || !tl || !tl.rows.length) return;
+    const COL = ['#1a2236', '#1d5b47', '#199e70', '#d9a426'];
+    const W = tl.weeks, rows = tl.rows.slice().reverse();
+    const data = [];
+    rows.forEach((r, y) => r.codes.forEach((c, x) => data.push([x, y, c])));
+    const ch = echarts.init($('tlChart'));
+    const names = ['テーマではない', '始まりかけ（芽）', '今とらえる時期', '上がった後'];
+    ch.setOption({
+      textStyle: {fontFamily: FONT, color: C.txt}, animation: false,
+      grid: {left: 130, right: 16, top: 6, bottom: 40},
+      tooltip: {formatter: p => `${esc(rows[p.data[1]].name)}<br>${W[p.data[0]]} の週: ${names[p.data[2]]}`},
+      xAxis: {type: 'category', data: W, axisLabel: {color: C.mut, formatter: v => v.slice(5, 7) === '01' || W.indexOf(v) === 0 ? v.slice(0, 7) : '', interval: 0, hideOverlap: true}, axisTick: {show: false}, axisLine: {lineStyle: {color: C.line}}},
+      yAxis: {type: 'category', data: rows.map(r => r.name), axisLabel: {color: C.txt}, axisLine: {show: false}, axisTick: {show: false}},
+      visualMap: {show: false, type: 'piecewise', dimension: 2, pieces: COL.map((c, i) => ({value: i, color: c}))},
+      series: [{type: 'heatmap', data, itemStyle: {borderColor: '#0b1020', borderWidth: 0}, progressive: 0}]
+    });
+    charts.push(ch);
+    const rc = echarts.init($('relChart'));
+    charts.push(rc);
+    const draw = id => {
+      const r = tl.rows.find(x => x.id === id);
+      rc.setOption({
+        textStyle: {fontFamily: FONT, color: C.txt}, animation: false,
+        grid: {left: 130, right: 16, top: 10, bottom: 30},
+        tooltip: {trigger: 'axis', valueFormatter: v => Number(v).toFixed(2)},
+        xAxis: {type: 'category', data: W, axisLabel: {color: C.mut, formatter: v => v.slice(5, 7) === '01' ? v.slice(0, 4) : '', interval: 0, hideOverlap: true}, axisLine: {lineStyle: {color: C.line}}},
+        yAxis: {type: 'log', axisLabel: {color: C.mut}, splitLine: {lineStyle: {color: C.line}}},
+        series: [{type: 'line', name: r.name, data: r.rel, showSymbol: false, lineStyle: {width: 1.6, color: '#3987e5'},
+          markLine: {silent: true, symbol: 'none', data: [{yAxis: 1}], lineStyle: {color: C.mut, type: 'dashed'}, label: {show: false}}}]
+      }, true);
+    };
+    $('relBtns').innerHTML = tl.rows.map((r, i) => `<button data-k="${r.id}" aria-pressed="${i === 0}">${esc(r.name)}</button>`).join('');
+    $('relBtns').querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+      $('relBtns').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); draw(b.dataset.k);
+    }));
+    draw(tl.rows[0].id);
+  }
+
+  window.addEventListener('resize', () => charts.forEach(c => c.resize()));
+  fetch('data/theme.json?_=' + Date.now()).then(r => r.json()).then(main).catch(e => {
+    $('verdict').innerHTML = '<h1>データを読み込めませんでした</h1><p class="small">' + esc(e) + '</p>';
+  });
+})();
+</script>
+</body>
+</html>

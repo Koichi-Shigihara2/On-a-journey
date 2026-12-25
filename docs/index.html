@@ -71,6 +71,8 @@
     .card-rates .card-title{color:var(--tool-home)}
     .card-regime{--acc-c:var(--tool-home)}
     .card-regime .card-title{color:var(--tool-home)}
+    .card-theme{--acc-c:var(--tool-home)}
+    .card-theme .card-title{color:var(--tool-home)}
     .card-universe{--acc-c:var(--tool-discover)}
     .card-universe .card-title{color:var(--tool-discover)}
     [data-site-cards] .sec{margin-top:32px}
@@ -152,7 +154,7 @@
   <div class="hero">
     <div class="hero-label">Market Intelligence Suite</div>
     <div class="hero-title">ON A <span>JOURNEY</span></div>
-    <div class="hero-sub">米国株を、地合い → 景気 → 金利 → 相場の局面 → 候補 → 個別 → 保有 の7段で見る自分用の道具。下の帯で各段の今日の結論を見て、気になる段を開く。</div>
+    <div class="hero-sub">米国株を、地合い → 景気 → 金利 → 相場の局面 → テーマ → 候補 → 個別 → 保有 の8段で見る自分用の道具。下の帯で各段の今日の結論を見て、気になる段を開く。</div>
   </div>
 
   <!-- 今日の結論（各画面のデータを写すだけ。新しい判定はしない） -->
@@ -261,8 +263,9 @@
         get('/market-monitor/macro-pulse/data/05_score_history.json'),
         get('/market-monitor/rates/data/rate_turn.json'),
         get('/value-monitor/universe_screen/data/fear_regime.json'),
-        get('/market-monitor/regime/data/regime.json')
-      ]).then(([mp, mac, rt, fr, rg]) => {
+        get('/market-monitor/regime/data/regime.json'),
+        get('/market-monitor/theme/data/theme.json')
+      ]).then(([mp, mac, rt, fr, rg, th]) => {
         const el = document.getElementById('home-band'); if (!el) return;
         // ① 地合い
         let v1 = '—';
@@ -289,7 +292,14 @@
           const rw = rk.level === 'high' ? '<span class="v-amb">急な下げが起きやすい</span>' : rk.level === 'normal' ? '急な下げの起きやすさは平常' : '<span class="v-gray">急な下げは判定しない</span>';
           vR = `<span class="${tc}">${esc(t.name)}${t.subtype ? '・' + esc(t.subtype.name) : ''}</span>（${esc(t.since)} から）　${rw}（12本のうち ${rk.lit ?? '—'}本）`;
         }
-        // ⑤ 候補
+        // ⑤ テーマ（theme/index.html の結論の帯と同じ分け方。今とらえる時期=緑、上がった後=黄、始まりかけ=緑の文字）
+        let vT = '—';
+        if (th && th.themes) {
+          const nm = k => th.themes.filter(t => t.state && t.state.key === k).map(t => esc(t.name)).join('・');
+          const f = nm('fit'), l = nm('late'), b = nm('bud');
+          vT = `今とらえる時期: <span class="${f ? 'v-grn' : 'v-gray'}">${f || 'なし'}</span>　上がった後: <span class="${l ? 'v-amb' : 'v-gray'}">${l || 'なし'}</span>　始まりかけ: ${b || 'なし'}`;
+        }
+        // ⑥ 候補
         let v4 = '—';
         if (fr && fr.state) {
           const st = fr.state;
@@ -301,9 +311,10 @@
           row(1, '/market-monitor/macro-pulse/', '② 景気', v2) +
           row(2, '/market-monitor/rates/', '③ 金利', v3) +
           row(3, '/market-monitor/regime/', '④ 相場の局面', vR) +
-          row(4, '/value-monitor/universe_screen/', '⑤ 候補', v4) +
-          row(5, '/value-monitor/tanuki_valuation/', '⑥ 個別', '<span class="v-gray">結論は銘柄ごと（各銘柄のページで見る）</span>') +
-          row(6, '/portfolio/', '⑦ 保有', '<span class="v-gray">Portfolio で確認（パスワードが要る）</span>') +
+          row(4, '/market-monitor/theme/', '⑤ テーマ', vT) +
+          row(5, '/value-monitor/universe_screen/', '⑥ 候補', v4) +
+          row(6, '/value-monitor/tanuki_valuation/', '⑦ 個別', '<span class="v-gray">結論は銘柄ごと（各銘柄のページで見る）</span>') +
+          row(7, '/portfolio/', '⑧ 保有', '<span class="v-gray">Portfolio で確認（パスワードが要る）</span>') +
           `</div>`;
       });
     })();
