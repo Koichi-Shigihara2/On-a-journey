@@ -68,6 +68,12 @@
     table.tight th,table.tight td{padding:5px 8px}
     table.wrap td{white-space:normal;vertical-align:top}
     tr.sel td{background:var(--sur2);font-weight:600}
+    .bad-line{--c:var(--red)}
+    #crRules td:nth-child(2),#crRules th:nth-child(2){text-align:left;white-space:normal}
+    .crbadge{display:inline-block;font-size:13px;font-weight:700;padding:1px 10px;border:2px solid var(--c);margin-right:8px;vertical-align:2px}
+    .crbadge.bad{background:color-mix(in oklab,var(--red) 70%,transparent);color:#fff}
+    .crbadge.mid{background:color-mix(in oklab,var(--amb) 25%,transparent)}
+    .crbadge.good{background:color-mix(in oklab,var(--grn) 20%,transparent)}
     @media(max-width:640px){.shell{padding:0 12px 40px}.card{padding:14px 12px}details.about dl{grid-template-columns:1fr;gap:2px}details.about dd{margin-bottom:8px}.verdict h1{font-size:18px}table.tight{font-size:12px}table.tight th,table.tight td{padding:4px 5px}}
   </style>
 </head>
@@ -144,6 +150,32 @@
     <ul class="plain" id="limits"></ul>
   </section>
 
+  <section class="card" id="credit">
+    <h2><span>クレジット</span>社債の上乗せ金利：株の下げの危険は高まっているか</h2>
+    <p class="lead">社債の利回りが国債よりどれだけ高いか（スプレッド）を見ます。広がる速さで4段に分けます。先回りの合図ではなく、下げの危険がいま高まっているかを確かめる計器です。</p>
+    <div class="verdict na" id="crVerdict" style="margin:10px 0 6px"><h1 style="font-size:19px">読み込み中…</h1></div>
+    <h3>いまの段の理由</h3>
+    <ul class="plain" id="crHits"></ul>
+    <h3>格付けごとの上乗せ金利</h3>
+    <div class="scroll" id="crRatings"></div>
+    <p class="small" id="crGap"></p>
+    <h3>ハイイールド社債の上乗せ金利の推移</h3>
+    <div class="btns" id="crRange"></div>
+    <div class="chart" id="crChart" style="height:300px"></div>
+    <h3>格付けごとの推移（直近3年）</h3>
+    <div class="chart" id="crRatingChart" style="height:280px"></div>
+    <p class="small" id="crRatingNote"></p>
+    <h3>段の決まりと、過去の当たり方</h3>
+    <div class="scroll" id="crRules"></div>
+    <ul class="plain" id="crNotes" style="margin-top:8px"></ul>
+    <h3>分からないこと</h3>
+    <ul class="plain">
+      <li>個別の企業の信用の悪化は、この枠では分かりません（市場全体の値です）。</li>
+      <li>格付けごとの値は、無料で取れるのが直近3年分だけです。2026年12月から毎日保存して履歴をためています。「低い格付けから広がる」の添え書きが効くかは、まだ確かめられていません。</li>
+      <li>有料の CDS（信用保険の値段）は使っていません。当日の動きは、ハイイールド社債の ETF（HYG）の値動きで見ています。</li>
+    </ul>
+  </section>
+
   <section class="card">
     <details id="histBox"><summary style="cursor:pointer;font-size:17px;font-weight:700"><span style="color:#3987e5">参考</span> 履歴：物価・失業率・政策金利（開いて見る）</summary>
     <p class="lead">縦の線は、政策金利の向きが変わった月です（▲＝利上げへ、▼＝利下げへ）。</p>
@@ -165,13 +197,16 @@
       <dt>実質金利</dt><dd>実効FF金利 − 公表済みのコアPCE前年比。過去の利上げは、これが中立の水準を超え、物価の伸びが上向きでなくなった会合で止まりました。</dd>
       <dt>中立の実質金利</dt><dd>景気を温めも冷やしもしない実質金利。SEP の「長期」の政策金利の中央値から目標の2%を引いて出します。</dd>
       <dt>目標回帰</dt><dd>コアPCEが2%からどれだけ離れているかで、その先の戻り方を過去（1986年〜）の平均の速さで見込む方法。失業率は自然失業率への戻り方で同じように見込みます。</dd>
+      <dt>社債の上乗せ金利（スプレッド）</dt><dd>社債の利回りから、同じ長さの国債の利回りを引いたもの。会社が返せなくなる危険が高いと見られるほど広がります。ここでは ICE BofA の OAS（FRED）を使います。</dd>
+      <dt>ハイイールド社債（HY）</dt><dd>格付けが BB 以下の、投資適格に届かない会社の社債。上から BB・B・CCC 以下の順に危険が高くなります。</dd>
+      <dt>投資適格</dt><dd>格付けが BBB 以上の社債。BBB はその下の端です。</dd>
     </dl>
   </section>
 
   <details class="about">
     <summary>この画面について</summary>
     <dl>
-      <dt>問い</dt><dd>次の利上げ・利下げはいつか。FRB の姿勢はそろそろ逆向きに変わりそうか。</dd>
+      <dt>問い</dt><dd>次の利上げ・利下げはいつか。FRB の姿勢はそろそろ逆向きに変わりそうか。下の「クレジット」の枠は別の問いで、社債の上乗せ金利から株の下げの危険が高まっているかを見ます。</dd>
       <dt>考え方</dt><dd>FRB には物価の安定（2%）と雇用の最大化という2つの目標があります。物価と失業率がどちらへ動いているか、市場が何を予想しているか、当局自身が何を見込んでいるかの3つを見て、いまの姿勢と逆向きの兆しがいくつ出ているかを数えます。</dd>
       <dt>読み方</dt><dd>兆しが0なら「現状維持」、1つなら「兆しあり」、2つ以上なら「転換が近い」。色は、緑＝いまの姿勢が続きそう、黄＝兆しがある、赤＝転換に備える、灰＝判定しない。株価に良い・悪いという意味ではありません。</dd>
       <dt>分からないこと</dt><dd>転換の日付は分かりません。兆しが出てから実際に動くまでの長さは、過去に数か月から3年とばらつきました。当たり外れの成績は「確かめ」に載せています。</dd>
@@ -460,6 +495,105 @@
   }).catch(e => {
     console.error('[rates] outlook load', e);
     $('olVerdict').innerHTML = '<h1 style="font-size:18px">見通しのデータを読み込めませんでした</h1>';
+  });
+  // ── クレジット（data/credit.json、src/market/rates/credit_monitor.py） ──
+  const CR_STAGE = {normal: '平常', caution: '注意', alert: '警戒', crisis: '危機'};
+  const CR_CLS = {normal: 'good', caution: 'mid', alert: 'bad-line', crisis: 'bad'};
+  const CR_SAY = {
+    normal: '社債の上乗せ金利は落ち着いている。下げの危険は平常並み',
+    caution: '社債の上乗せ金利が広がり始めている。下げの危険はやや高い',
+    alert: '社債の上乗せ金利が速く広がった。下げの危険は高まっている',
+    crisis: '社債の上乗せ金利が危機の水準にある。下げの最中か、その後'
+  };
+  const crBadge = k => `<span class="crbadge ${CR_CLS[k] || 'na'}">${CR_STAGE[k] || '—'}</span>`;
+  function crMain(d) {
+    const st = d.stage, hy = d.hy, bt = d.backtest;
+    const row = (bt.rows || []).find(r => r.stage === st.key);
+    const el = $('crVerdict');
+    el.className = 'verdict ' + (st.cls === 'bad-line' ? 'bad' : st.cls);
+    const extra = [];
+    if (st.holding) extra.push(`${CR_STAGE[st.key]}の条件はもう外れていますが、段を下げるのは外れて${d.rules.hold_weeks}週続いてからです。`);
+    if (d.low_quality_led) extra.push('広がりは低い格付けに偏っています（CCC以下の広がりが BB の3倍以上）。');
+    if (d.easing) extra.push('高い水準から25%以上縮み、落ち着き始めています（参考）。');
+    el.innerHTML = `<h1 style="font-size:19px">${crBadge(st.key)}${CR_SAY[st.key] || ''}</h1>` +
+      (row ? `<p>過去にこの段にいた週のうち、13週以内に S&amp;P500 が10%以上下げたのは ${row.hit}%（平常の週は ${bt.rows.find(r => r.stage === 'normal').hit}%、全体では ${bt.base}%）。下げの合図ではなく、振れが大きくなる合図です。</p>` : '') +
+      (extra.length ? `<p class="small" style="margin-top:6px">${extra.join(' ')}</p>` : '') +
+      `<div class="chips"><span class="chip">ハイイールドの上乗せ金利<b>${pct(hy.value)}</b>（${ymd(d.as_of)}）</span>
+      <span class="chip">13週の変化<b>${sgn(hy.d13)}</b></span>
+      <span class="chip">52週の最低から<b>${sgn(hy.value - hy.lo52)}</b>（${ymd(hy.lo52_at)}に ${pct(hy.lo52)}）</span>
+      <span class="chip">${CR_STAGE[st.key]}の段<b>${ymd(st.since)}</b>から</span>` +
+      (d.etf ? `<span class="chip">HYG（ETF）の前日比<b>${sgn(d.etf.chg1d)}%</b>（${ymd(d.etf.date)}、4週 ${sgn(d.etf.chg4w)}%）</span>` : '') + '</div>';
+    $('crHits').innerHTML = (d.hits.length ? d.hits.map(h => `<li>${crBadge(h.stage)}${esc(h.rule)}（いま ${num(h.value)}）</li>`).join('')
+      : '<li>どの条件にも当たっていません。</li>') +
+      `<li class="small">1997年以降の中での位置: 低い方から ${num(hy.pct, 0)}%目（いまより低かった週の割合）。</li>`;
+    const rs = d.ratings.filter(r => r.value !== null && r.value !== undefined);
+    $('crRatings').innerHTML = rs.length ? table(['区分', 'いま', '13週の変化', '保存した期間の中での位置'],
+      rs.map(r => [esc(r.name), pct(r.value), sgn(r.d13), `低い方から ${num(r.pct, 0)}%目（${ym(r.since)}〜）`]).concat(
+      (d.long || []).map(r => [esc(r.name) + '（Moody\'s）', pct(r.value), sgn(r.d13), `低い方から ${num(r.pct, 0)}%目（${ym(r.since)}〜）`])))
+      : '<p class="small">格付けごとの値は、毎日の保存が始まったばかりで、まだありません。</p>' +
+        ((d.long || []).length ? table(['区分', 'いま', '13週の変化', '保存した期間の中での位置'], d.long.map(r => [esc(r.name) + '（Moody\'s）', pct(r.value), sgn(r.d13), `低い方から ${num(r.pct, 0)}%目（${ym(r.since)}〜）`])) : '');
+    const g = d.gap;
+    $('crGap').innerHTML = has(g.value) ? `CCC以下と BB の差: ${num(g.value)}（13週で ${sgn(g.d13)}。CCC以下 ${sgn(g.d13_ccc)}・BB ${sgn(g.d13_bb)}）。保存した期間（${ym(g.since)}〜）の最小は ${num(g.min)}（${ymd(g.min_at)}）、最大は ${num(g.max)}（${ymd(g.max_at)}）。差が広がるときは、弱い会社から先に資金が引いています。` : '';
+    crChart(d, '10y');
+    $('crRange').innerHTML = [['3y', '3年'], ['10y', '10年'], ['all', '1997年から']].map(([k, t]) =>
+      `<button type="button" data-k="${k}" aria-pressed="${k === '10y'}">${t}</button>`).join('');
+    $('crRange').querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+      $('crRange').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      crChart(d, b.dataset.k);
+    }));
+    crRatingChart(d);
+    $('crRules').innerHTML = table(['段', '条件（どれか1つ）', 'その段にいた週の割合', '13週以内に -10%'],
+      [['crisis', `水準 ${d.rules.crisis}% 超`], ['alert', `13週で +${d.rules.d13_alert} 以上、または 水準 ${d.rules.level_alert}% 超`],
+       ['caution', `4週で +${d.rules.d4_caution} 以上、または 52週の最低から +${d.rules.from_low_caution} 以上`], ['normal', '上のどれにも当たらない']]
+        .map(([k, rule]) => { const r = bt.rows.find(x => x.stage === k) || {}; return [crBadge(k), rule, has(r.share) ? r.share + '%' : '—', has(r.hit) ? r.hit + '%' : '—']; }));
+    $('crNotes').innerHTML = [
+      `数えた期間は ${bt.period}。段を下げるのは、条件が外れて${d.rules.hold_weeks}週続いてから。全部の週では、13週以内に -10% は ${bt.base}%。`,
+      '危機の段は、初めて8%を超えた時点からでは、その後13週以内の -10% は0%でした（5回）。超えた時は、たいてい下げの後です。',
+      `${esc(bt.first_fire.rule)}: ${bt.first_fire.count}回のうち ${bt.first_fire.hit}% で、その後13週以内に -10%。`,
+      `株が高値圏のうちに上乗せ金利だけが広がり始めた時点（HY が52週の最低から +0.4）は、${bt.early.count}回で当たり ${bt.early.hit}%。クレジットは株の下げを前もって知らせませんでした（前もって点いたのは2007年だけ）。`,
+      `落ち着き始め（${esc(bt.ease.rule)}）: ${bt.ease.count}回のうち ${bt.ease.up26}回は半年後に株が上がっていた。外れは ${esc(bt.ease.miss)}。底入れの合図には使っていません。`
+    ].map(x => `<li>${x}</li>`).join('');
+  }
+  function crChart(d, range) {
+    const c = d._crChart || (d._crChart = chart('crChart'));
+    if (!c) return;
+    const h = d.history, n = h.weeks.length;
+    const from = range === '3y' ? n - 157 : range === '10y' ? n - 522 : 0;
+    const w = h.weeks.slice(Math.max(0, from)), v = h.hy.slice(Math.max(0, from)), sg = h.stage.slice(Math.max(0, from));
+    const areas = []; let s0 = null;
+    sg.forEach((k, i) => {
+      const on = k === 'alert' || k === 'crisis';
+      if (on && s0 === null) s0 = i;
+      if ((!on || i === sg.length - 1) && s0 !== null) { areas.push([{xAxis: w[s0]}, {xAxis: w[on ? i : i - 1]}]); s0 = null; }
+    });
+    c.setOption({textStyle: {fontFamily: FONT, color: C.mut}, grid: {left: 40, right: 18, top: 24, bottom: 28}, tooltip: Object.assign({trigger: 'axis', valueFormatter: x => pct(x)}, tip),
+      xAxis: {type: 'category', data: w, boundaryGap: false, axisLabel: {color: C.mut, interval: (i, x) => i > 0 && x.slice(0, 4) !== w[i - 1].slice(0, 4) && (range !== 'all' || +x.slice(0, 4) % 5 === 0), formatter: x => x.slice(0, 4) + '年'}, axisLine: {lineStyle: {color: C.line}}},
+      yAxis: {type: 'value', axisLabel: {color: C.mut, formatter: '{value}%'}, splitLine: {lineStyle: {color: C.line}}},
+      series: [{name: 'ハイイールド', type: 'line', data: v, showSymbol: false, lineStyle: {width: 1.6, color: C.s2}, itemStyle: {color: C.s2},
+        markArea: {silent: true, itemStyle: {color: 'rgba(224,106,106,0.13)'}, data: areas},
+        markLine: {symbol: 'none', silent: true, lineStyle: {color: '#e06a6a', type: 'dashed'}, label: {color: '#e06a6a', fontSize: 11, position: 'insideStartTop', formatter: p => p.value === d.rules.crisis ? '危機 ' + p.value + '%' : '警戒 ' + p.value + '%'},
+          data: [{yAxis: d.rules.level_alert}, {yAxis: d.rules.crisis}]}}]}, true);
+    $('crChart').title = '';
+  }
+  function crRatingChart(d) {
+    const g = d.gap;
+    if (!g || !g.history) { $('crRatingChart').style.display = 'none'; $('crRatingNote').textContent = '格付けごとの値は、毎日の保存が始まったばかりで、まだ線を引けません。'; return; }
+    const c = chart('crRatingChart'); if (!c) return;
+    const cols = ['#199e70', '#3987e5', '#e8b923', '#d95926', '#e06a6a'];
+    const ser = d.ratings.map((r, i) => ({name: r.name, type: 'line', showSymbol: false, data: g.history[r.id], yAxisIndex: r.id === 'BAMLH0A3HYC' ? 1 : 0, lineStyle: {width: 1.5, color: cols[i]}, itemStyle: {color: cols[i]}}));
+    c.setOption({textStyle: {fontFamily: FONT, color: C.mut}, legend: {top: 0, textStyle: {color: C.txt, fontSize: 12}}, grid: {left: 40, right: 44, top: 40, bottom: 28},
+      tooltip: Object.assign({trigger: 'axis', valueFormatter: x => pct(x)}, tip),
+      xAxis: {type: 'category', data: g.history.weeks, boundaryGap: false, axisLabel: {color: C.mut, formatter: x => x.slice(0, 7)}, axisLine: {lineStyle: {color: C.line}}},
+      yAxis: [{type: 'value', axisLabel: {color: C.mut, formatter: '{value}%'}, splitLine: {lineStyle: {color: C.line}}},
+              {type: 'value', axisLabel: {color: '#e06a6a', formatter: '{value}%'}, splitLine: {show: false}}],
+      series: ser});
+    $('crRatingNote').textContent = 'CCC以下だけ右の目盛り。';
+  }
+  fetch('data/credit.json?t=' + Date.now()).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(d => {
+    try { crMain(d); } catch (e) { console.error('[rates] crMain', e); }
+  }).catch(e => {
+    console.error('[rates] credit load', e);
+    $('crVerdict').innerHTML = '<h1 style="font-size:18px">クレジットのデータを読み込めませんでした</h1>';
   });
   const histBox = $('histBox');
   if (histBox) histBox.addEventListener('toggle', () => { if (histBox.open) charts.forEach(c => c.resize()); });

@@ -76,6 +76,10 @@ jobs:
       - name: Build rates outlook data
         run: python src/market/rates/macro_outlook.py
 
+      # 金利画面の区画「金利とクレジット」（社債の上乗せ金利の段）。docs/architecture/CREDIT_MONITOR_STEP0.md
+      - name: Build rates credit data
+        run: python src/market/rates/credit_monitor.py
+
       - name: Commit and push rates page data
         run: |
           git add docs/market-monitor/rates/data/
