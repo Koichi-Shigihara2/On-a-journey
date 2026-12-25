@@ -5403,3 +5403,35 @@ APLD のように Q1・Q2 だけ組み替えられ、9か月累計・年度は�
 - 営業CF: `common/sec_data/ocf_basis.py`（判定は1か所。同じ申告・同じ期間に投資CFの非継続事業の行が別にあれば継続事業の値、無ければ総額。派生概念 `OperatingCashFlowBasisAlignedDerived`、Layer3・normalized とも）。測定: 継続事業のタグを持つ41銘柄のうち値が変わるのは AMD・APLD・HON・NVT（TDY・TER・COHR は2021年より前の期だけ）。10-K・10-Q（累計）とも同じ申告に継続のタグがそろう。原本（10-K）の CF 計算書と一致: HON FY2025 6,075〈総額 6,408〉・AMD 6,493〈7,709〉・NVT 649.0〈465.2〉
 - 世代: `basis_mix.FIELDS` に営業CF、`ttm_calculator.mark_basis_mix` が混在の点の売上・営業利益・CapEx・営業CF・FCF を欠けにして印 `basis_recast_pending`。TANUKI は混在の間 `intrinsic_value_per_share`・上昇余地・シナリオを出さず（`mask_iv_for_pending`）、判定は WATCH 固定、`stock.html` に ⏸ の帯、report.txt に理由
 - 試算（本番の入口、別 worktree、全110銘柄）: 理論株価 AMD 179.29→166.95（−6.9%）・NVT 59.57→59.37・HON 25.21→なし。判定の変化0・保有の変化0。確認は CLAUDE_CODE_START 手順70
+
+---
+
+### [SEGMENT-GROWTH-RULE-1] セグメントの成長率を規則（実績とアナリスト予想の平均）で決め、人の判断は理由つきの台帳に
+**型・処置:** 実装
+**優先度:** 中
+**分類:** TANUKI VALUATION・設定
+**登録日:** 2026-12-25
+**発見:** `docs/architecture/SEGMENT_GROWTH_RULE_STEP0.md`（決定 2026-12-25 案2）
+**着手条件:** ブランチ `segment-growth-rule-1`（push 済みではない。公開は報告を見て Koichi が決める）
+
+#### 内容
+規則は `common/segment_growth.py` の1か所（実績の伸び＝直近2年の平均〈極端なら3年CAGR〉と、アナリストの次の会計年度の売上の伸び〈5人以上〉の平均。下限 −0.10・上限 0.20 を重み付き平均 V にだけ掛ける）。上書きは `config/segment_growth_overrides.json`（理由が空なら受け付けない＝rcc NG-69、`review_by` を過ぎたら WARN-69）。最初の上書き: MU・CEG、見直し済みの10銘柄、原本で値を取った CELH・AVAV・JOBY（計14件）。`segment_config.get_segment_growth` が規則か上書きを読む（XBRL の7銘柄は従来どおり先）。登録の手順は成長率を手で決めない形（Step 3.5・Step 8.5 の説明）。method_change が要る（23〜28銘柄の理論株価が変わる）。
+
+#### 規模の見込み
+中
+
+---
+
+### [SEGMENT-GROWTH-EXTRAPOLATION-GUARD-1] セグメント成長率の規則が「買収で増えた実績」「売上の基数が極小」を外挿しないようにする（規則の側で直す）
+**型・処置:** 設計（STEP 0 から）
+**優先度:** 低
+**分類:** TANUKI VALUATION・SEC層（Layer3）
+**登録日:** 2026-12-25
+**発見:** `[[SEGMENT-GROWTH-RULE-1]]` の試算（CELH の実績 +85% は Alani Nu・Rockstar の買収、AVAV の +141% は BlueHalo の買収、JOBY の +39,000% は売上の基数が極小）
+**着手条件:** `[[SEGMENT-GROWTH-RULE-1]]` の公開の後
+
+#### 内容
+買収の大きさ（取得の支払額・プロフォーマの売上など XBRL で取れるもの）や売上の基数の小ささを機械的に検出し、規則の「実績の伸び」を外挿しない（買収を除いた伸び・会社の見通し・アナリストの値に寄せる、または規則の対象外にする）。**今回の3銘柄（CELH・AVAV・JOBY）を例に、検出に使えるタグが Layer3 にあるかの確認から始める**（`PaymentsToAcquireBusinessesNetOfCashAcquired`・`BusinessAcquisitionProFormaRevenue`・`BusinessCombinationRecognizedIdentifiableAssetsAcquiredAndLiabilitiesAssumedNet` 等、`growth_sanity.GROWTH_BASE_REVENUE_FULL` の基数の判定との重なり）。台帳の個別対応は3銘柄までとし、ほかの銘柄で同じ型が出たらこの件で直す。実装は許可が出てから。
+
+#### 規模の見込み
+中
