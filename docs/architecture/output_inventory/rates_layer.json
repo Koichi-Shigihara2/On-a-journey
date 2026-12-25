@@ -66,7 +66,7 @@
    "top_keys": [
     {
      "key": "as_of",
-     "reader_files": 2
+     "reader_files": 3
     },
     {
      "key": "backtest",
@@ -86,11 +86,11 @@
     },
     {
      "key": "generated_at",
-     "reader_files": 2
+     "reader_files": 4
     },
     {
      "key": "history",
-     "reader_files": 2
+     "reader_files": 4
     },
     {
      "key": "hits",
@@ -98,7 +98,7 @@
     },
     {
      "key": "hy",
-     "reader_files": 2
+     "reader_files": 4
     },
     {
      "key": "long",
@@ -118,10 +118,26 @@
     },
     {
      "key": "stage",
-     "reader_files": 2
+     "reader_files": 4
     }
    ],
    "readers": [
+    {
+     "file": "browser_checks/check_macro_pulse.py",
+     "line": 779,
+     "func": "compare.hyc",
+     "how": "保存済みファイル",
+     "via": "AST",
+     "type": "Python"
+    },
+    {
+     "file": "docs/market-monitor/macro-pulse/index.html",
+     "line": 2692,
+     "func": "",
+     "how": "保存済みファイル",
+     "via": "grep",
+     "type": "JS・HTML"
+    },
     {
      "file": "docs/market-monitor/rates/index.html",
      "line": 600,
@@ -143,6 +159,10 @@
    "producers": [],
    "screens": [
     {
+     "page": "docs/market-monitor/macro-pulse/index.html",
+     "how": "直接"
+    },
+    {
      "page": "docs/market-monitor/rates/index.html",
      "how": "直接"
     }
@@ -151,7 +171,7 @@
    "decision_effect": [
     "金利画面"
    ],
-   "reader_count": 2,
+   "reader_count": 4,
    "reader_count_test": 0,
    "reader_count_compute": 0,
    "group": "2件以上",
@@ -177,7 +197,7 @@
    "top_keys": [
     {
      "key": "companies",
-     "reader_files": 2
+     "reader_files": 3
     },
     {
      "key": "counts",
@@ -202,6 +222,14 @@
      "type": "JS・HTML"
     },
     {
+     "file": "docs/portfolio/index.html",
+     "line": 322,
+     "func": "",
+     "how": "保存済みファイル",
+     "via": "grep",
+     "type": "JS・HTML"
+    },
+    {
      "file": "src/market/rates/credit_single.py",
      "line": 47,
      "func": "<module>",
@@ -216,13 +244,17 @@
     {
      "page": "docs/market-monitor/rates/index.html",
      "how": "直接"
+    },
+    {
+     "page": "docs/portfolio/index.html",
+     "how": "直接"
     }
    ],
    "definitions": [],
    "decision_effect": [
     "金利画面"
    ],
-   "reader_count": 2,
+   "reader_count": 3,
    "reader_count_test": 0,
    "reader_count_compute": 0,
    "group": "2件以上",
@@ -884,10 +916,14 @@
    "workflows": [
     ".github/workflows/Macro_Data_Update.yml"
    ],
-   "code": [],
+   "code": [
+    "common/event_marks.py"
+   ],
    "same_dir": [],
    "tests": [
-    "tests/test_credit_single.py"
+    "tests/test_credit_single.py",
+    "tests/test_event_marks.py",
+    "tests/test_risk_marks.py"
    ]
   },
   {
@@ -979,9 +1015,9 @@
   "outputs": 5,
   "outputs_with_writer_outside_layer": [],
   "unresolved_write_sites": [],
-  "python_read_sites_into_layer_resolved": 1,
+  "python_read_sites_into_layer_resolved": 2,
   "python_read_sites_unresolved_in_files_mentioning_sec_data": [],
-  "name_hit_sites_resolved": 10,
+  "name_hit_sites_resolved": 13,
   "name_hit_sites_undetermined": [],
   "ratio_writer": 0.0,
   "ratio_reader": 0.0,
@@ -1580,7 +1616,7 @@
     "sources": [
      "docs/market-monitor/rates/data/credit_single.json"
     ],
-    "label": "事業継続の疑義・破産・上場基準の不適合・決算の訂正・提出の遅れの届出はありません",
+    "label": "事業継続の疑義・破産・債務の期限の前倒し・上場基準の不適合・決算の訂正・提出の遅",
     "lines": [
      623
     ],
@@ -1594,7 +1630,7 @@
     "sources": [
      "docs/market-monitor/rates/data/credit_single.json"
     ],
-    "label": "事業継続の疑義・破産・上場基準の不適合・決算の訂正・提出の遅れの届出はありません",
+    "label": "事業継続の疑義・破産・債務の期限の前倒し・上場基準の不適合・決算の訂正・提出の遅",
     "lines": [
      623
     ],
@@ -1608,7 +1644,7 @@
     "sources": [
      "docs/market-monitor/rates/data/credit_single.json"
     ],
-    "label": "事業継続の疑義・破産・上場基準の不適合・決算の訂正・提出の遅れの届出はありません",
+    "label": "事業継続の疑義・破産・債務の期限の前倒し・上場基準の不適合・決算の訂正・提出の遅",
     "lines": [
      623
     ],
@@ -2280,7 +2316,7 @@
     "sources": [
      "docs/market-monitor/rates/data/credit_single.json"
     ],
-    "label": "事業継続の疑義・破産・上場基準の不適合・決算の訂正・提出の遅れの届出はありません",
+    "label": "事業継続の疑義・破産・債務の期限の前倒し・上場基準の不適合・決算の訂正・提出の遅",
     "lines": [
      623
     ],

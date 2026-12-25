@@ -107,6 +107,7 @@ def test_risk_marks_are_not_read_by_judgement_code():
         "common/system_health.py",             # 本番の読み手 [U]
         "common/ai_reference/bear_story_build.py",   # 弱気の筋書きの材料（AI の参考表示。判定には入れない。tests/test_bear_story.py）
         "src/tail/sec_ctrl_fetcher.py",        # TAIL の ctrl が内部統制の判定 assess_controls を呼ぶ（TAIL の表示用。判定・理論株価には入れない）
+        "src/market/rates/credit_single.py",   # 金利画面のクレジット区画の個別企業（事業継続の疑義を参考表示の要注意に。判定・理論株価には入れない）
     }
     assert set(out) - {p for p in out if p.startswith("scripts/inventory/")} <= allowed, out
     with open(f"{REPO}/common/risk_marks.py", encoding="utf-8") as f:

@@ -755,7 +755,8 @@ def compare(m: Model, dom: dict, extra: dict) -> list[Result]:
     m2r = int(latest["m2_yoy_pctile"]) if latest.get("m2_yoy_pctile", "") != "" else None
     m2yoy = parse_float(latest["m2_yoy_pct"]) if latest.get("m2_yoy_pct", "") != "" else None
     nlr, fedr = rank(hist("net_liquidity"), nl), rank(hist("fed_balance"), fedb)
-    hyr = rank(hist("hy_spread"), parse_float(latest.get("hy_spread") or 0))
+    # HY の水準の解釈は金利画面のクレジット区画へ寄せた（2026-12-25）。カードは値・変化と、その区画の段の1行だけ
+    hyr = None
 
     def m2c(rk, v):
         if rk is None: return ""
@@ -774,12 +775,13 @@ def compare(m: Model, dom: dict, extra: dict) -> list[Result]:
         return "FRB資金は中程度"
 
     def hyc(val, v):
-        if val is None: return ""
-        if val < 3.0 and v and v[2] == "dn": return "スプレッド低位・縮小 → 信用市場良好"
-        if val < 3.0: return "スプレッド低位 → 信用リスク低い"
-        if val > 4.5 and v and v[2] == "up": return "スプレッド拡大中 → 信用不安サイン"
-        if val > 4.5: return "スプレッド高め → 信用リスク注意"
-        return "スプレッドは普通水準"
+        try:
+            with open(os.path.join(DOCS_DIR, "market-monitor", "rates", "data", "credit.json"), encoding="utf-8") as f:
+                k = (json.load(f).get("stage") or {}).get("key")
+        except (OSError, ValueError):
+            k = None
+        name = {"normal": "平常", "caution": "注意", "alert": "警戒", "crisis": "危機"}.get(k, "—")
+        return f"金利画面のクレジットの段: {name}（詳しくは金利画面）"
 
     def fdc(rk, v):
         if rk is None: return ""

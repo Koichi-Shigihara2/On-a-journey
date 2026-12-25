@@ -26,13 +26,13 @@ def test_marked_events_and_ignored_items():
     recent = _recent(
         _r("NT 10-Q", "2026-12-04"),
         _r("8-K", "2026-12-01", "4.01,9.01"),
-        _r("8-K", "2026-11-01", "4.02,2.05,1.03,3.01"),
+        _r("8-K", "2026-11-01", "4.02,2.04,2.05,1.03,3.01"),
         _r("8-K", "2026-10-01", "2.02,9.01"),      # 印にしない項目は一覧にも出さない
         _r("10-Q", "2026-09-01"),
         _r("NT 10-K", "2025-12-01"),               # 1年より前
     )
     events = em.events_from_recent(recent, "1045810", TODAY)
-    assert sorted(e["code"] for e in events) == ["1.03", "2.05", "3.01", "4.01", "4.02", "NT 10-Q"]
+    assert sorted(e["code"] for e in events) == ["1.03", "2.04", "2.05", "3.01", "4.01", "4.02", "NT 10-Q"]
     assert all(e["marked"] for e in events)
     assert events[0]["code"] == "NT 10-Q"
     assert events[0]["url"] == "https://www.sec.gov/Archives/edgar/data/1045810/000126" + "20261204/d.htm"
@@ -175,5 +175,6 @@ def test_event_marks_are_not_read_by_judgement_code():
         "docs/portfolio/tail/index.html",
         "docs/portfolio/tail/detail.html",
         "docs/value-monitor/tanuki_valuation/stock.html",
+        "src/market/rates/credit_single.py",           # 金利画面のクレジット区画の個別企業（1.03・2.04 等を参考表示の要注意に。判定には入れない）
     }
     assert set(out) - {p for p in out if p.startswith("scripts/inventory/")} <= allowed, out

@@ -311,18 +311,24 @@ function buyVerdict(bc, fg) {
   if (!bc.triggered) return { text: `点検しない（F&G ${f != null ? Math.round(f) : '—'}。25以下で点検）`, cls: 'v-gray' };
   return { text: `${bc.action}（確認3つのうち${bc.points}つ）`, cls: (bc.action || '').startsWith('BUY') ? 'v-grn' : 'v-amb' };
 }
-// 結論の帯: MARKET PULSE の結論／要注意の保有（SCORE が TRIM・SELL）／段階の偏り／仕込み候補。各区画の値を写すだけ（新しい計算はしない）
+// 結論の帯: MARKET PULSE の結論／要注意の保有（SCORE が TRIM・SELL）／信用の弱りが要注意の保有／段階の偏り／仕込み候補。各区画の値を写すだけ（新しい計算はしない）
 async function renderBand(rows, mix, cands) {
   const el = document.getElementById('pf-band'); if (!el) return;
   let mkt = null;
   try { const r = await fetch(BASE + '/market-monitor/market-pulse/data/latest.json' + TS); if (r.ok) mkt = await r.json(); } catch (_) {}
   const bv = buyVerdict(mkt?.buy_checklist, mkt?.fear_greed?.score);
+  // 信用の弱り: 金利画面のクレジット区画（credit_single.json）の要注意と保有を突き合わせる（保有はこの画面の中だけで扱う）
+  let cs = null;
+  try { const r = await fetch(BASE + '/market-monitor/rates/data/credit_single.json' + TS); if (r.ok) cs = await r.json(); } catch (_) {}
+  const held = new Set(rows.filter(r => r.totalShares > 0).map(r => r.ticker));
+  const credit = cs ? (cs.companies || []).filter(c => c.status === 'warn' && held.has(c.ticker)) : null;
   const warn = rows.filter(r => r.totalShares > 0 && (r.cat === 'TRIM' || r.cat === 'SELL'));
   const mixCls = mix ? ({ '良好':'v-grn', '要注意':'v-amb', '危険':'v-red' }[mix.badgeTxt] || '') : '';
   el.innerHTML = `<div class="sum-band">
     <div class="sb-title">今日の結論</div>
     <div class="sb-row"><span class="sb-k"><a href="../market-monitor/market-pulse/#buy">市場の買いの判断（MARKET PULSE）</a></span><span class="sb-v ${bv.cls}">${bv.text}</span></div>
     <div class="sb-row"><span class="sb-k">要注意の保有（SCORE が TRIM・SELL）</span><span class="sb-v"><b>${warn.length}</b> 銘柄${warn.length ? '（' + warn.map(r => `<a class="tkr-a" href="../value-monitor/tanuki_valuation/stock.html?ticker=${r.ticker}">${r.ticker}</a>: ${HELD_ACT[r.cat]}`).join('・') + '）' : ''}</span></div>
+    <div class="sb-row"><span class="sb-k"><a href="../market-monitor/rates/#credit">信用の弱りが要注意の保有（金利画面のクレジット）</a></span><span class="sb-v">${credit ? `<b>${credit.length}</b> 銘柄${credit.length ? '（' + credit.map(c => `<a class="tkr-a" href="../value-monitor/tanuki_valuation/stock.html?ticker=${c.ticker}">${c.ticker}</a>: 倒産距離 ${c.dd != null ? c.dd.toFixed(2) : '—'}${(c.sec || []).some(m => m.severe) ? '・SEC の届出' : ''}`).join('・') + '）' : ''}` : '—'}</span></div>
     <div class="sb-row"><span class="sb-k"><a href="#hypemix-section">期待の段階の偏り</a></span><span class="sb-v">${mix ? `<span class="${mixCls}">${mix.badgeTxt}</span>（陶酔期・期待剥落期が保有の ${mix.s3s4pct.toFixed(0)}%）` : '—'}</span></div>
     <div class="sb-row"><span class="sb-k">仕込み候補（SCORE BUY × 早期の段階 × 未保有）</span><span class="sb-v"><b>${cands.length}</b> 銘柄${cands.length ? '（' + cands.map(c => `<a class="tkr-a" href="../value-monitor/tanuki_valuation/stock.html?ticker=${c.ticker}">${c.ticker}</a>`).join('・') + '）' : ''}</span></div>
   </div>`;

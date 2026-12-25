@@ -617,10 +617,10 @@
     const sec = cs.filter(x => (x.sec || []).length);
     $('csSec').innerHTML = sec.length ? table(['銘柄', '届出', '提出日', '倒産距離'],
       sec.flatMap(x => x.sec.map(m => [link(x.ticker), m.url ? `<a href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.label)}</a>` : esc(m.label), ymd(m.date), num(x.dd)])))
-      : '<p class="small">事業継続の疑義・破産・上場基準の不適合・決算の訂正・提出の遅れの届出はありません。</p>';
+      : '<p class="small">事業継続の疑義・破産・債務の期限の前倒し・上場基準の不適合・決算の訂正・提出の遅れの届出はありません。</p>';
     const gray = cs.filter(x => x.status === 'gray');
     $('csNotes').innerHTML = [
-      `要注意の決まり: 借金 ÷ 時価総額が ${r.leverage} 以上で、倒産距離が ${r.dd} 未満、または ${r.drop_weeks}週で ${r.drop} 以上下がって ${r.drop_level} 未満。事業継続の疑義・破産（8-K 1.03）の届出も要注意にします。ほかの届出は並べるだけです。`,
+      `要注意の決まり: 借金 ÷ 時価総額が ${r.leverage} 以上で、倒産距離が ${r.dd} 未満、または ${r.drop_weeks}週で ${r.drop} 以上下がって ${r.drop_level} 未満。事業継続の疑義・破産（8-K 1.03）・債務の期限の前倒し（8-K 2.04）の届出も要注意にします。ほかの届出は並べるだけです。`,
       '検証: 信用が大きく傷んだ14社のうち11社で、前もって倒産距離が 1.5 未満でした。健全な大型株27社で 1.5 未満だった週は約1.5%。',
       '借金の小さい成長株は、株の振れが大きいだけで倒産距離が低く出るので、借金 ÷ 時価総額 0.5 未満は要注意にしません（この線は推測）。そうした会社の危うさは事業継続の疑義の届出で見ます。',
       gray.length ? `判定しない: ${gray.map(x => `${esc(x.ticker)}（${esc(x.why)}）`).join('、')}` : ''
