@@ -1,5 +1,5 @@
 SOFI INTEGRATED INVESTMENT REPORT
-Generated: 2026-12-25T15:54:00+09:00
+Generated: 2026-12-25T17:38:48+09:00
 Price: $13.36
 Validation_Status: FAIL ⚠️ (要注意チェック: anomaly_detection)
 
@@ -11,7 +11,7 @@ Timing_Score (components):
   MA200_Deviation: -18.6%
   HypeCore_Phase: Phase4 (期待剥落期)
   Analyst_Consensus: Buy | Target: $19 median ($12-$30) | 22 analysts | vs IV: +105.4%
-Comment: 金融（融資の会社）: 営業CFが貸し出しの増減で赤字になり、FCFのDCFは当てはまらないため判定なし（理論株価は参考値。P/TBV÷ROTCE を見る）
+Comment: 金融（融資の会社）: 営業CFが貸し出しの増減で赤字になり、FCFのDCFは当てはまらないため判定なし（理論株価は参考値。ROTCEベースの評価を併記）
 Definition:
 
 Funda_Score: Composite score of financial health,
@@ -172,18 +172,16 @@ Useful for growth stocks where DCF underestimates
 market-priced future potential.
 
 
-[3b. Equity_DCF (FCFE方式、金融機関向け・参考情報)]
-注記: 本セクションはTANUKI SCORE・upside_percent・verdict等の
-判定には一切使用されない参考表示専用です。
-Intrinsic_Value_FCFE: N/A（成長率がROEを上回るためFCFEがマイナス（内部留保だけでは高成長を賄えず継続的な増資が前提と解釈される））
-Equity_Reinvestment_Rate: 670.4%
-ROE: 6.53%
-Growth_Rate: 43.8%
-Definition:
-FCFE = Net Income x (1 - Equity Reinvestment Rate)
-Equity Reinvestment Rate = Growth Rate / ROE (Damodaran方式)
-金融機関（銀行持株会社等）はBS構造上FCFF企業DCFが適合しにくいため、
-業界標準のFCFEエクイティDCFを参考表示する。
+[3b. ROTCE_Valuation (ROTCEベースの評価・併記、残余利益モデル。判定には使わない)]
+ROTCE_Valuation_R2: $7.69（併記の値。株価との差 -42.4%）
+TCE（有形株主資本）: $9,661,885,000（2026-09-30、1株 $7.09）+ 残余利益の現在価値 $+0.61/株
+ROTCE の道筋（R2）: 今のTTM 8.34% → 5年で 14.17%（今と会社の長期目標の下限の中間）、5年目で打ち切り（以降の残余利益は0）
+Cost_of_Equity: 10.00%（メインの理論株価と同じ Rm）
+会社の長期目標 ROTCE: 20〜30%（SoFi Technologies 2026-Q3 Investor Presentation）
+会社のガイダンス: FY2026 ROTCE 8.0%
+参考の R1（R1_low: ROTCE→20%、10年保ち20年で Ke へ）: $20.61（R2 との差 +168%）
+参考の R1（R1_high: ROTCE→30%、10年保ち20年で Ke へ）: $57.53（R2 との差 +648%）
+Definition: 価値 = TCE + Σ (ROTCE_t − Ke) × TCE_(t-1) / (1+Ke)^t（TCE は全部残す仮定。docs/architecture/RESIDUAL_INCOME_STEP0.md）
 
 
 [4. 成長率根拠]

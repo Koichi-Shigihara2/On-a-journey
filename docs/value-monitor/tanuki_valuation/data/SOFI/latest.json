@@ -62,7 +62,7 @@
     }
   },
   "upside_percent": -2792.5,
-  "calculation_date": "2026-12-25T15:54:00+09:00",
+  "calculation_date": "2026-12-25T17:38:48+09:00",
   "formula": "Koichi式 v8.2.0（動的WACC + tapering DCF + FCFベース自動判定 + 成長オプション）",
   "dcf_type": "tapering",
   "growth": {
@@ -434,12 +434,50 @@
     "overall": "FAIL",
     "ai_comment": null
   },
+  "rotce_valuation": {
+    "available": true,
+    "method": "residual_income_R2",
+    "intrinsic_value_total": 10490100559.82639,
+    "intrinsic_value_per_share": 7.6941978942343985,
+    "tce_per_share": 7.086724745617238,
+    "residual_income_pv_per_share": 0.6074731486171604,
+    "r2_goal_rotce": 0.14168911980361712,
+    "r2_years": 5,
+    "scenarios": {
+      "R1_low": {
+        "target_rotce": 0.2,
+        "intrinsic_value_total": 28100974297.386307,
+        "intrinsic_value_per_share": 20.611285471648806,
+        "residual_income_pv_per_share": 13.524560726031568,
+        "deviation_percent": 54.3
+      },
+      "R1_high": {
+        "target_rotce": 0.3,
+        "intrinsic_value_total": 78429964945.37587,
+        "intrinsic_value_per_share": 57.52620460461781,
+        "residual_income_pv_per_share": 50.43947985900057,
+        "deviation_percent": 330.6
+      }
+    },
+    "tce": 9661885000.0,
+    "shares": 1363378055,
+    "cost_of_equity": 0.1,
+    "rotce_ttm": 0.08337823960723424,
+    "target_low": 0.2,
+    "target_high": 0.3,
+    "tce_quarter_end": "2026-09-30",
+    "target_source": "SoFi Technologies 2026-Q3 Investor Presentation",
+    "guidance_value": 0.08,
+    "guidance_period": "FY2026",
+    "rotce_ttm_basis": "avg5",
+    "deviation_percent": -42.4
+  },
   "risk_free_rate_live": 0.050279998779296876,
   "risk_free_rate_live_date": "2026-12-24",
   "risk_free_rate_live_source": "tnx",
   "tanuki_score": "UNDETERMINED",
   "funda_score": 75,
-  "score_comment": "金融（融資の会社）: 営業CFが貸し出しの増減で赤字になり、FCFのDCFは当てはまらないため判定なし（理論株価は参考値。P/TBV÷ROTCE を見る）",
+  "score_comment": "金融（融資の会社）: 営業CFが貸し出しの増減で赤字になり、FCFのDCFは当てはまらないため判定なし（理論株価は参考値。ROTCEベースの評価を併記）",
   "timing_score": 10,
   "upside_band": {
     "key": "rich",
@@ -451,7 +489,7 @@
   "pre_rounding_comment": null,
   "rounded_by_policy": null,
   "undetermined_reason": "financial_fcf_na",
-  "undetermined_label": "金融（融資の会社）: 営業CFが貸し出しの増減で赤字になり、FCFのDCFは当てはまらないため判定なし（理論株価は参考値。P/TBV÷ROTCE を見る）",
+  "undetermined_label": "金融（融資の会社）: 営業CFが貸し出しの増減で赤字になり、FCFのDCFは当てはまらないため判定なし（理論株価は参考値。ROTCEベースの評価を併記）",
   "matrix": {
     "matrix": "②収益性系",
     "quadrant": "左下",
@@ -460,7 +498,6 @@
     "qx": false,
     "qy": false
   },
-  "method_change": "LENDING-MODEL-STRUCTURAL-DEFICIT-MISCLASS-1",
   "method_change_applied": [
     "FCF-DEFINITION-SINGLE-SOURCE-1",
     "FCF-DEFINITION-SINGLE-SOURCE-1-2",
@@ -593,16 +630,6 @@
     "financial_leverage": 5.9996,
     "roe_decomposed": 0.0653,
     "dupont_bs_period": "2026Q3"
-  },
-  "fcfe_valuation": {
-    "available": false,
-    "reason": "negative_or_zero_fcfe",
-    "net_income": 737861000,
-    "growth_rate": 0.4378,
-    "roe": 0.0653,
-    "cost_of_equity": 0.17313100000000003,
-    "equity_reinvestment_rate": 6.704441041347627,
-    "fcfe": -4209084571.209801
   },
   "next_earnings_date": "2027-01-29",
   "earnings_pending": {
