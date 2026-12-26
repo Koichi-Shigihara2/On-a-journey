@@ -37,6 +37,7 @@ from common.sec_data.audit import (
 from common.sec_data import tickers as _tickers_mod
 # 取得の失敗の重大度の表（[L]・[M]のFETCH_FAILED・[O]の欠け。[[CHECK-REFERENCE-DEFINITION-1]]、2026-11-03）
 from common import fetch_failure as _ff
+from common.iv_withheld import withheld_reason
 # [[QUALITY-GATES-EPIC-1]]ゲート4（旧TICKER-AUDIT-1想定機能⑤）: P4-CIKOrphan
 # チェック・monitor_tickers.yaml読み込みロジックを再利用する（2026-09-05）。
 # 独立に再実装せず、既存の唯一の実装を再利用することでロジックの重複・
@@ -142,8 +143,11 @@ def check_c_latest(tickers: list[str]) -> tuple[str, bool, str]:
             broken.append(t)
             continue
         price = (d.get("components") or {}).get("current_price")
+        # 意図して理論株価を出していない銘柄（basis_recast_pending の印あり: HON・APP）は、上昇余地が None でも欠損に数えない。
+        # 判定・株価が無い、印なしで上昇余地が無い、は今までどおり欠損
+        upside_missing = d.get("upside_percent") is None and not withheld_reason(d)
         if (d.get("tanuki_score") is None
-                or d.get("upside_percent") is None
+                or upside_missing
                 or price is None):
             broken.append(t)
 

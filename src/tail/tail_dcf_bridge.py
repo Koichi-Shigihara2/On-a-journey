@@ -38,6 +38,7 @@ if _REPO_ROOT not in sys.path:
 from future_values import calculate_future_values          # noqa: E402
 from common.sec_data import tickers as _tickers_mod         # noqa: E402
 from src.tail import review_status                          # noqa: E402
+from common.iv_withheld import withheld_reason             # noqa: E402
 # [フェーズD Step2-3対応、2026-08-07] SEC EDGAR Layer3
 # （common/sec_data/layer3_builder.py、company_facts.json由来の統合
 # スキーマ）経由でnormalized/参照を廃止した。本ファイル内の
@@ -235,7 +236,10 @@ def generate_scenario_files(ticker: str) -> bool:
         return False
 
     quarter         = review.get("quarter", "unknown")
-    current_iv      = float(valuation.get("intrinsic_value_per_share") or 0)
+    # 理論株価が None（意図して出していない・欠け）のときは 0 に置き換えない。起点が無いので将来理論価格は計算せず、理由を書く
+    _iv_raw         = valuation.get("intrinsic_value_per_share")
+    current_iv      = float(_iv_raw) if _iv_raw is not None else None
+    iv_reason       = None if current_iv is not None else (withheld_reason(valuation) or "理由は記録なし（データの欠け）")
     current_price   = float((valuation.get("components") or {}).get("current_price") or 0)
     latest_revenue  = float((valuation.get("components") or {}).get("latest_revenue") or 0)
     fcf_adj         = _fcf_margin(valuation)
@@ -260,13 +264,16 @@ def generate_scenario_files(ticker: str) -> bool:
         wg       = _weighted_growth(y1, y2, y3)
         kpi_forecasts = sc.get("kpi_forecasts") or {}
 
-        future_vals = calculate_future_values(
-            current_value     = current_iv,
-            high_growth_rate  = wg,
-            high_growth_years = 3,      # Y1-Y3をPhase1として扱う
-            terminal_growth   = terminal,
-            projection_years  = 5,
-        )
+        if current_iv is None:
+            future_vals = {}
+        else:
+            future_vals = calculate_future_values(
+                current_value     = current_iv,
+                high_growth_rate  = wg,
+                high_growth_years = 3,      # Y1-Y3をPhase1として扱う
+                terminal_growth   = terminal,
+                projection_years  = 5,
+            )
 
         output = {
             "ticker":  ticker,
@@ -282,7 +289,8 @@ def generate_scenario_files(ticker: str) -> bool:
                 "fcf_adjustment":   round(fcf_adj, 4),
                 "base_revenue":     latest_revenue,
             },
-            "base_intrinsic_value": round(current_iv, 2),
+            "base_intrinsic_value": round(current_iv, 2) if current_iv is not None else None,
+            "intrinsic_value_withheld": iv_reason,
             "current_price":        round(current_price, 2),
             "future_values":        future_vals,
             "kpi_forecasts":        kpi_forecasts,

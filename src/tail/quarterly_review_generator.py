@@ -43,6 +43,7 @@ if repo_root not in sys.path:
 # 完全に別概念のため、SEC側を指す場合は必ず「SEC EDGAR Layer3」と
 # 明示して区別する。
 from common.external_api import ExternalApiError, grok_messages, grok_text  # noqa: E402
+from common.iv_withheld import withheld_reason  # noqa: E402
 from common.sec_data.layer3_builder import (  # noqa: E402
     build_ticker_store, get_field_entries, get_quarterly_series, get_latest_quarterly,
     CURRENT_VALUE_MAX_LAG_DAYS, WEIGHTED_AVG_DILUTED_SHARES_TAG,
@@ -132,6 +133,18 @@ def load_layer3_kpi(ticker: str) -> Optional[Dict[str, Any]]:
         return json.load(f)
 
 
+def valuation_iv_lines(valuation: Dict[str, Any]) -> str:
+    """プロンプトの「理論株価」「乖離率」の2行。理論株価が無いときは 0 を入れず、無いことと理由を書く"""
+    iv = valuation.get("intrinsic_value")
+    if iv is None:
+        reason = valuation.get("iv_withheld_reason") or "理由は記録なし（データの欠け）"
+        return (f"理論株価（WACC Rm=10%）: なし（{reason}）\n"
+                f"乖離率（upside）: なし（理論株価がないため。理論株価との比較には触れないこと）\n")
+    dev = valuation.get("deviation_rate")
+    dev_s = f"{dev}%" if dev is not None else "なし"
+    return f"理論株価（WACC Rm=10%）: ${iv}\n乖離率（upside）: {dev_s}\n"
+
+
 def load_tanuki_valuation(ticker: str) -> Optional[Dict[str, Any]]:
     path = os.path.join(TANUKI_DATA_DIR, ticker, "latest.json")
     if not os.path.exists(path):
@@ -140,11 +153,14 @@ def load_tanuki_valuation(ticker: str) -> Optional[Dict[str, Any]]:
     with open(path, encoding="utf-8") as f:
         data = json.load(f)
     comp = data.get("components", {})
+    iv, up = data.get("intrinsic_value_per_share"), data.get("upside_percent")
+    # 理論株価が None のときは 0 に置き換えない（「理論株価 $0.0・乖離 0.0%」と読めてしまう）。意図して出していなければ理由を添える
     return {
-        "intrinsic_value": round(data.get("intrinsic_value_per_share") or 0, 2),
+        "intrinsic_value": round(iv, 2) if iv is not None else None,
         "current_price":   round(comp.get("current_price") or 0, 2),
-        "deviation_rate":  round(data.get("upside_percent") or 0, 1),
+        "deviation_rate":  round(up, 1) if up is not None else None,
         "tanuki_score":    data.get("tanuki_score", "N/A"),
+        "iv_withheld_reason": withheld_reason(data),
     }
 
 
@@ -1078,8 +1094,7 @@ def build_stage1_prompt(
         val_section = (
             f"\n## 理論株価との乖離\n"
             f"現在価格: ${valuation['current_price']}\n"
-            f"理論株価（WACC Rm=10%）: ${valuation['intrinsic_value']}\n"
-            f"乖離率（upside）: {valuation['deviation_rate']}%\n"
+            f"{valuation_iv_lines(valuation)}"
             f"TANUKI判定: {valuation['tanuki_score']}\n"
         )
         if entry_price is not None:

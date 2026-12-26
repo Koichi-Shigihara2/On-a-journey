@@ -590,6 +590,12 @@ class TanukiDataFetcher:
             print(f"   [INFO] beta_config.json: {len(self._beta_overrides)}銘柄のβオーバーライドを読み込みました")
     
     @staticmethod
+    def _withhold_note_text(recast_filed: str, ttm_points: int, annual_points: int) -> str:
+        """理論株価を出さない理由の注。点の数は新しい基準でそろう実際の数（TTMの点は古い点を外した後・年次は新基準の年だけ）"""
+        return (f"組み替え（{recast_filed}の申告から）の後の基準でそろうFCFの点が"
+                f"TTMの点で{ttm_points}点・年次で{annual_points}点しかなく、どちらも3点に足りない")
+
+    @staticmethod
     def _basis_generation_summary(generation, note, ttm_reader, fcf_dates) -> dict | None:
         """組み替えの世代をそろえて FCF の点を外したときの要約（latest.json の basis_generation の FCF 側）。外していなければ None"""
         if not generation or not ttm_reader.dropped_fcf_ends:
@@ -597,7 +603,8 @@ class TanukiDataFetcher:
         return {"recast_filed": generation["recast_filed"],
                 "fcf_basis": (note or {}).get("fcf_basis", "ttm"),
                 "fcf_points_dropped": list(ttm_reader.dropped_fcf_ends),
-                "fcf_points_used": (note["fcf_points"] if note and note.get("fcf_basis") == "withheld" else len(fcf_dates or []))}
+                "fcf_points_used": (max(note["fcf_points"], note.get("ttm_points_current") or 0)
+                                    if note and note.get("fcf_basis") == "withheld" else len(fcf_dates or []))}
 
     def get_financials(self, ticker: str) -> Dict[str, Any]:
         """財務データ取得メイン関数"""
@@ -695,14 +702,15 @@ class TanukiDataFetcher:
         if generation and ttm_reader.dropped_fcf_ends and len(fcf_series or []) < FCF_MIN_POINTS:
             # TTM の点が3点に足りない: 新しい基準でそろう年次の FCF だけを使う。それでも足りなければ理論株価を出さない
             from common.sec_data.basis_generation import annual_fcf_current
+            _ttm_current = len(fcf_series or [])     # 新しい基準でそろうTTMの点（古い点を外した後の数。年次に切り替える前に数える）
             cur = annual_fcf_current(generation, list(annual_fcf_dates or []))[:5]
             if len(cur) >= FCF_MIN_POINTS:
                 sel_annual_list, sel_annual_dates = [v for _y, v in cur], [y for y, _v in cur]
                 fcf_series, ttm_fcf_dates = None, None     # 年次の新基準の一覧を採る
-                generation_note = {"fcf_basis": "annual_current", "fcf_points": len(cur)}
+                generation_note = {"fcf_basis": "annual_current", "fcf_points": len(cur), "ttm_points_current": _ttm_current}
             else:
                 fcf_series, ttm_fcf_dates = None, None
-                generation_note = {"fcf_basis": "withheld", "fcf_points": len(cur)}
+                generation_note = {"fcf_basis": "withheld", "fcf_points": len(cur), "ttm_points_current": _ttm_current}
         elif generation and ttm_reader.dropped_fcf_ends:
             generation_note = {"fcf_basis": "ttm", "fcf_points": len(fcf_series or [])}
         fcf_list, _use_ttm_fcf = _select_fcf_source(sel_annual_list, fcf_series)
@@ -759,8 +767,7 @@ class TanukiDataFetcher:
                 "mixed": True, "fcf_only": True, "pending_label": WITHHOLD_LABEL, "recast_filed": generation["recast_filed"],
                 "latest_end": (ttm_reader.get_ttm_end() or None), "restated": [],
                 "fcf_points_dropped": list(ttm_reader.dropped_fcf_ends),
-                "note": (f"組み替え（{generation['recast_filed']}の申告から）の後の基準でそろうFCFの点が"
-                         f"{generation_note['fcf_points']}点（TTMの点 {len(fcf_series or [])}点＋年次）で3点に足りない"),
+                "note": self._withhold_note_text(generation["recast_filed"], generation_note["ttm_points_current"], generation_note["fcf_points"]),
                 "detail": ("組み替えの前の申告から来るFCFの点・年次の値は旧ベースなので使わず、組み替えの後の基準でそろう点が"
                            "3点に足りません。理論株価は出さず、判定はWATCHに固定しています。新しい四半期の申告で点が増えれば戻ります。"),
             }
