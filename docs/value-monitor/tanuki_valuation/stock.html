@@ -1297,6 +1297,11 @@ function render(d) {
         ${(d.basis_generation.revenue_years_dropped || []).length ? `年次の売上: 組み替えの前の申告の年（${d.basis_generation.revenue_years_dropped.join('・')}）を成長率の計算から外し、残りは組み替えの後の値に置き換え<br>` : ''}
         ${(d.basis_generation.fcf_points_dropped || []).length ? `FCFの点: 組み替えの前の申告から来る点（${d.basis_generation.fcf_points_dropped.join('・')}）を外し、${d.basis_generation.fcf_points_used}点で平均${d.basis_generation.fcf_basis === 'annual_current' ? '（TTMの点が足りないため、組み替えの後の基準でそろう年次のFCF）' : ''}` : ''}
       </div>` : ''}
+      ${d.premise_marks && d.premise_marks.length ? `
+      <div style="margin-bottom:16px;padding:10px 16px;background:rgba(251,191,36,0.08);border:1px solid rgba(251,191,36,0.4);border-radius:8px;font-size:12px;color:var(--yellow);line-height:1.6">
+        ⚠️ <strong>前提を確かめてから使ってください</strong>（誤りとは限りません。値は変えていません）<br>
+        ${d.premise_marks.map(m => `・${m.text}`).join('<br>')}
+      </div>` : ''}
       ${d.ocf_includes_discontinued ? `
       <div style="margin-bottom:16px;padding:10px 16px;background:rgba(251,191,36,0.08);border:1px solid rgba(251,191,36,0.4);border-radius:8px;font-size:12px;color:var(--yellow);line-height:1.6">
         ⚠️ <strong>営業CFに売却・分社した事業が含まれる点があります</strong>（売上は継続事業だけ）<br>

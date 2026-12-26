@@ -1331,6 +1331,17 @@ class TanukiValuationPipeline:
         _comps_ttm["revenue_ttm"] = _ttm_rev["val"] if _ttm_rev else None
         _comps_ttm["revenue_ttm_end"] = _ttm_rev["ttm_end"] if _ttm_rev else None
 
+        # 前提を確かめてから使う値の注意の印（common/sec_data/premise_marks.py。表示だけで値は変えない）。印があるときだけキーを置く
+        valuation.pop("premise_marks", None)
+        if not self._basis_mixed(valuation):
+            try:
+                from common.sec_data.premise_marks import build as _build_premise_marks
+                _pm = _build_premise_marks(ticker, valuation, extra.get("fcf_history", []))
+                if _pm:
+                    valuation["premise_marks"] = _pm
+            except Exception as _pm_e:
+                print(f"   [{ticker}] 注意の印の判定エラー: {_pm_e}")
+
         latest_data = {k: v for k, v in valuation.items() if k != "calculation_steps"}
         latest_data["tanuki_score"]  = score_data.get("score")
         latest_data["funda_score"]   = score_data.get("funda_score")
@@ -2183,6 +2194,10 @@ class TanukiValuationPipeline:
             L.append(f"Layer3の値の守り ⚠️ {_vm['field']} {_vm['end']}（{_vm['kind']}）: {val_guard_rule_text(_vm['rule'])}"
                      f"（使用 {_vm['val']:,} / 別の値 {_vm['other']:,}）" if _vm.get("val") is not None and _vm.get("other") is not None
                      else f"Layer3の値の守り ⚠️ {_vm['field']} {_vm['end']}（{_vm['kind']}）: {val_guard_rule_text(_vm['rule'])}")
+
+        for _pmk in (valuation.get("premise_marks") or []):
+            # 前提を確かめてから使う値（common/sec_data/premise_marks.py。表示だけ。値は変えていない）
+            L.append(f"確認 ⚠️ {_pmk['text']}")
 
         _dc = valuation.get("ocf_includes_discontinued")
         if _dc:
