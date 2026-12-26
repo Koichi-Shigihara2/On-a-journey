@@ -34,6 +34,7 @@ BASIS_CONTINUING = "continuing"
 BASIS_TOTAL = "total"
 BASIS_TOTAL_UNALIGNED = "total_unaligned"
 BASIS_CONTINUING_MISSING = "continuing_missing"
+BASIS_CONTINUING_ONLY = "continuing_only"       # 総額のタグが無く、継続事業のタグだけある期
 
 
 def _key(f: dict) -> tuple:
@@ -76,6 +77,15 @@ def aligned_facts(us_gaap: dict) -> tuple[list, list]:
         out.append(g)
         if basis != BASIS_TOTAL:
             marks.append((f.get("accn"), f["start"], f["end"], basis))
+    # 総額のタグが無く、継続事業のタグだけを持つ期（RCAT の FY2024 以降）。継続事業の値で派生を足す
+    # （足さないと営業CFが空欄になり、TTM・年次のFCFが欠ける。2026-12-26）
+    have = {_key(f) for f in totals}
+    for f in _facts(us_gaap, CONTINUING_TAG):
+        if _key(f) not in have:
+            g = dict(f)
+            g["ocf_basis"] = BASIS_CONTINUING_ONLY
+            out.append(g)
+            marks.append((f.get("accn"), f["start"], f["end"], BASIS_CONTINUING_ONLY))
     return out, marks
 
 
@@ -86,7 +96,7 @@ def with_derived_ocf_basis(company_facts: dict) -> dict:
         return company_facts
     facts = company_facts.get("facts") or {}
     us_gaap = facts.get("us-gaap") or {}
-    if TOTAL_TAG not in us_gaap:
+    if TOTAL_TAG not in us_gaap and CONTINUING_TAG not in us_gaap:
         return company_facts
     derived, _ = aligned_facts(us_gaap)
     new_us_gaap = dict(us_gaap)
@@ -100,7 +110,7 @@ def with_derived_ocf_basis(company_facts: dict) -> dict:
 def basis_marks(company_facts: dict) -> dict:
     """印の要約 {basis: [期末の昇順]}（continuing・total_unaligned・continuing_missing の期末。無ければ空）。Layer3 の出力に載せる"""
     us_gaap = ((company_facts or {}).get("facts") or {}).get("us-gaap") or {}
-    if TOTAL_TAG not in us_gaap:
+    if TOTAL_TAG not in us_gaap and CONTINUING_TAG not in us_gaap:
         return {}
     _, marks = aligned_facts(us_gaap)
     out: dict = {}

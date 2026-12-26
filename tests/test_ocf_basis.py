@@ -86,3 +86,25 @@ class TestRecastPending:
         assert s[1]["flow"]["revenue"]["val"] == 1.0 and "basis_mixed" not in s[1]
         t = mark_basis_mix(self._series(), None)
         assert t[0]["flow"]["revenue"]["val"] == 1.0 and "basis_mixed" not in t[0]
+
+
+class TestContinuingOnlyPeriods:
+    """総額のタグが無く継続事業のタグだけを持つ期（RCAT の FY2024 以降）は、継続事業の値で派生を足す（2026-12-26）。
+    足さないと営業CFが空欄になり、年次・TTM のFCFが欠ける"""
+
+    def test_continuing_only_period_gets_a_derived_value(self):
+        cf = {"facts": {"us-gaap": {ob.CONTINUING_TAG: {"units": {"USD": [_f("A1", "2025-01-01", "2025-12-31", -95781000, "10-K")]}}}}}
+        out = ob.with_derived_ocf_basis(cf)
+        d = out["facts"]["us-gaap"][ob.DERIVED_TAG]["units"]["USD"]
+        assert len(d) == 1 and d[0]["val"] == -95781000 and d[0]["ocf_basis"] == ob.BASIS_CONTINUING_ONLY
+        assert ob.basis_marks(cf) == {ob.BASIS_CONTINUING_ONLY: ["2025-12-31"]}
+
+    def test_period_with_a_total_fact_is_not_duplicated(self):
+        a = ("A1", "2025-01-01", "2025-12-31")
+        cf = _facts(total=[_f(*a, 6408, "10-K")], con=[_f(*a, 6075, "10-K")])
+        d = ob.with_derived_ocf_basis(cf)["facts"]["us-gaap"][ob.DERIVED_TAG]["units"]["USD"]
+        assert len(d) == 1 and d[0]["val"] == 6408
+
+    def test_neither_tag_means_no_derived(self):
+        none = {"facts": {"us-gaap": {}}}
+        assert ob.with_derived_ocf_basis(none) is none and ob.basis_marks(none) == {}
