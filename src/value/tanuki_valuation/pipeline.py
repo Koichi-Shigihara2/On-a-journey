@@ -2184,6 +2184,15 @@ class TanukiValuationPipeline:
                      f"（使用 {_vm['val']:,} / 別の値 {_vm['other']:,}）" if _vm.get("val") is not None and _vm.get("other") is not None
                      else f"Layer3の値の守り ⚠️ {_vm['field']} {_vm['end']}（{_vm['kind']}）: {val_guard_rule_text(_vm['rule'])}")
 
+        _dc = valuation.get("ocf_includes_discontinued")
+        if _dc:
+            # 営業CFに売却・分社した事業を含む点（[[ANNUAL-BASIS-GENERATION-1]] 案B。表示だけ。値は変えていない）
+            for _p in _dc.get("points", []):
+                _per = "・".join(f"{x['start']}〜{x['active_end']}" for x in _p.get("periods", []))
+                _how = "非継続事業の売上の割合" if _p.get("basis") == "revenue" else "非継続事業の純損益÷営業CF"
+                L.append(f"営業CFに非継続事業を含む ⚠️ FCFの点 {_p['date']}（{_how} 約{_p['share']*100:.0f}%、含む期: {_per}）")
+            L.append(f"  [売上は継続事業だけ・営業CFは売却・分社した事業を含みます。大きさは目安（日数で按分）、{_dc.get('threshold', 0.05)*100:.0f}%以上の点だけ表示。値は変えていません。]")
+
         if _floor_applied > 0:
             L.append("DCF_Reliability: LOW ⚠️ (FCF実績マイナス: revenue_floor適用, IV参考値)")
             L.append("  [Policy A: LOW時はBUY/TRIM/HOLD/WATCHをWATCHへ丸め。SELL/PASSは維持。")

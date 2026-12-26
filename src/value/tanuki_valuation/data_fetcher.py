@@ -716,6 +716,14 @@ class TanukiDataFetcher:
         fcf_list, _use_ttm_fcf = _select_fcf_source(sel_annual_list, fcf_series)
         fcf_dates = _select_fcf_dates(_use_ttm_fcf, sel_annual_dates, ttm_fcf_dates)
         fcf_avg = float(mean(fcf_list)) if fcf_list else 0.0     # 採用した系列の平均（年次でもTTMでも同じ1本）
+        # 営業CFに売却・分社した事業を含む点の印（[[ANNUAL-BASIS-GENERATION-1]] 案B、common/sec_data/disc_ops_ocf.py。表示だけで値は変えない）
+        ocf_includes_discontinued = None
+        if HAS_SEC and fcf_dates:
+            try:
+                from common.sec_data.disc_ops_ocf import load as _load_disc_ocf
+                ocf_includes_discontinued = _load_disc_ocf(ticker, list(fcf_dates))
+            except Exception as e:
+                print(f"   [{ticker}] 営業CFの非継続事業の印の判定エラー: {e}")
 
         if _use_ttm_fcf:
             fcf_source = "ttm_series"
@@ -1130,6 +1138,7 @@ class TanukiDataFetcher:
             "latest_period_missing": latest_period_missing,
             "basis_mix": basis_mix,
             "basis_generation": self._basis_generation_summary(generation, generation_note, ttm_reader, fcf_dates),
+            "ocf_includes_discontinued": ocf_includes_discontinued,
             "val_guard_marks": val_guard_marks,
             "rice_annual_data": rice_annual_data,
             "rice_data_source": rice_data_source,

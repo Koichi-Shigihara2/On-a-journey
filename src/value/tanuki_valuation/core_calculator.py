@@ -1006,6 +1006,9 @@ class KoichiValuationCalculator:
         # 組み替えの世代をそろえた要約（[[ANNUAL-BASIS-GENERATION-1]]）。FCF の点を外したときだけキーを置く
         if financials.get("basis_generation"):
             result["basis_generation"] = financials["basis_generation"]
+        # 営業CFに売却・分社した事業を含む点の印（[[ANNUAL-BASIS-GENERATION-1]] 案B）。印があるときだけキーを置く。表示だけ
+        if financials.get("ocf_includes_discontinued"):
+            result["ocf_includes_discontinued"] = financials["ocf_includes_discontinued"]
         # Layer3 の値の守りの印（[[PARSER-LAYER3-SINGLE-SOURCE-1]] 段1）。印があるときだけキーを置く
         if financials.get("val_guard_marks"):
             result["val_guard_marks"] = financials["val_guard_marks"]

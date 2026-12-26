@@ -1297,6 +1297,12 @@ function render(d) {
         ${(d.basis_generation.revenue_years_dropped || []).length ? `年次の売上: 組み替えの前の申告の年（${d.basis_generation.revenue_years_dropped.join('・')}）を成長率の計算から外し、残りは組み替えの後の値に置き換え<br>` : ''}
         ${(d.basis_generation.fcf_points_dropped || []).length ? `FCFの点: 組み替えの前の申告から来る点（${d.basis_generation.fcf_points_dropped.join('・')}）を外し、${d.basis_generation.fcf_points_used}点で平均${d.basis_generation.fcf_basis === 'annual_current' ? '（TTMの点が足りないため、組み替えの後の基準でそろう年次のFCF）' : ''}` : ''}
       </div>` : ''}
+      ${d.ocf_includes_discontinued ? `
+      <div style="margin-bottom:16px;padding:10px 16px;background:rgba(251,191,36,0.08);border:1px solid rgba(251,191,36,0.4);border-radius:8px;font-size:12px;color:var(--yellow);line-height:1.6">
+        ⚠️ <strong>営業CFに売却・分社した事業が含まれる点があります</strong>（売上は継続事業だけ）<br>
+        ${d.ocf_includes_discontinued.points.map(p => `FCFの点 ${p.date}: ${p.basis === 'revenue' ? '非継続事業の売上の割合' : '非継続事業の純損益÷営業CF'} 約${Math.round(p.share * 100)}%（含む期: ${p.periods.map(x => x.start + '〜' + x.active_end).join('・')}）`).join('<br>')}<br>
+        <span style="color:var(--mut)">含む分の営業CFは開示されないため、値は変えていません。大きさは日数で按分した目安で、${Math.round(d.ocf_includes_discontinued.threshold * 100)}%以上の点だけ表示しています。</span>
+      </div>` : ''}
       ${d.fcf_estimation && d.fcf_estimation.capex_note ? `
       <div style="margin-bottom:16px;padding:10px 16px;background:rgba(148,163,184,0.08);border:1px solid rgba(148,163,184,0.3);border-radius:8px;font-size:12px;color:var(--mut);line-height:1.6">
         ℹ️ CapEx（設備投資）: ${d.fcf_estimation.capex_note}。FCF・理論株価は0として計算しています。
