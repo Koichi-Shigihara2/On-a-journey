@@ -1288,8 +1288,14 @@ function render(d) {
       </div>` : ''}
       ${d.basis_mix && d.basis_mix.mixed ? `
       <div style="margin-bottom:16px;padding:12px 16px;background:rgba(251,191,36,0.08);border:1px solid rgba(251,191,36,0.4);border-radius:8px;font-size:13px;color:var(--yellow);line-height:1.6">
-        ⚠️ <strong>ベースが混在（事業の分離・売却等による組み替え）</strong><br>
-        <span style="font-size:12px">${d.basis_mix.note || ''}。直近の4四半期が組み替えの前後のベースで混ざるため、DCF信頼性をLOWにして判定をWATCHに丸め、Funda_Scoreの売上の伸び・Rule40・EPSの伸びは使っていません。</span>
+        ⚠️ <strong>${d.basis_mix.fcf_only ? '組み替えの基準でそろうFCFの点が足りません' : 'ベースが混在（事業の分離・売却等による組み替え）'}</strong><br>
+        <span style="font-size:12px">${d.basis_mix.note || ''}。${d.basis_mix.detail || '直近の4四半期が組み替えの前後のベースで混ざるため、DCF信頼性をLOWにして判定をWATCHに丸め、Funda_Scoreの売上の伸び・Rule40・EPSの伸びは使っていません。'}</span>
+      </div>` : ''}
+      ${d.basis_generation ? `
+      <div style="margin-bottom:16px;padding:10px 16px;background:rgba(148,163,184,0.08);border:1px solid rgba(148,163,184,0.3);border-radius:8px;font-size:12px;color:var(--mut);line-height:1.6">
+        ℹ️ <strong>組み替えの基準をそろえて計算しています</strong>（組み替えの日 ${d.basis_generation.recast_filed}）<br>
+        ${(d.basis_generation.revenue_years_dropped || []).length ? `年次の売上: 組み替えの前の申告の年（${d.basis_generation.revenue_years_dropped.join('・')}）を成長率の計算から外し、残りは組み替えの後の値に置き換え<br>` : ''}
+        ${(d.basis_generation.fcf_points_dropped || []).length ? `FCFの点: 組み替えの前の申告から来る点（${d.basis_generation.fcf_points_dropped.join('・')}）を外し、${d.basis_generation.fcf_points_used}点で平均${d.basis_generation.fcf_basis === 'annual_current' ? '（TTMの点が足りないため、組み替えの後の基準でそろう年次のFCF）' : ''}` : ''}
       </div>` : ''}
       ${d.fcf_estimation && d.fcf_estimation.capex_note ? `
       <div style="margin-bottom:16px;padding:10px 16px;background:rgba(148,163,184,0.08);border:1px solid rgba(148,163,184,0.3);border-radius:8px;font-size:12px;color:var(--mut);line-height:1.6">

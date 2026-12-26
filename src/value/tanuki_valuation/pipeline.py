@@ -45,6 +45,7 @@ if _REPO_ROOT_FOR_IMPORT not in sys.path:
 from common.sec_data.contracts import Classification  # GATE2-PHASE3B-1③-b
 from common.sec_data.val_guard import rule_text as val_guard_rule_text  # [[PARSER-LAYER3-SINGLE-SOURCE-1]] 段1
 from common.sec_data.basis_mix import NOTE as BASIS_MIX_NOTE  # [[QUARTERLY-BASIS-MIX-1]] ベースが混在の注記
+from common.sec_data.basis_generation import NOTE as GENERATION_NOTE, annual_revenue_series  # [[ANNUAL-BASIS-GENERATION-1]] 年次の売上・FCFの点の世代
 from common import method_change as _method_change  # 計算方法の変更の印（[[LAYER3-RETENTION-PERIOD-1]]・[[METHOD-CHANGE-PUBLISH-TIMING-1]]）
 from common.sec_data.layer3_builder import (  # フェーズD Step2-1
     build_ticker_store,
@@ -395,7 +396,7 @@ def mask_iv_for_pending(d: dict, bm: dict) -> dict:
     for k in ("scenario_bear", "scenario_bull"):
         if k in d:
             d[k] = None
-    d["basis_recast_pending"] = {"label": BASIS_RECAST_PENDING_LABEL, "recast_filed": bm.get("recast_filed"),
+    d["basis_recast_pending"] = {"label": bm.get("pending_label") or BASIS_RECAST_PENDING_LABEL, "recast_filed": bm.get("recast_filed"),
                                   "latest_end": bm.get("latest_end"), "note": bm.get("note")}
     return d
 
@@ -739,6 +740,11 @@ class TanukiValuationPipeline:
         return bm if bm.get("mixed") else None
 
     @staticmethod
+    def _basis_mix_reason(bm: dict) -> str:
+        """理論株価を出さない理由の短い名前。TTM の4四半期の混在か、組み替えの基準でそろう FCF の点の不足（fcf_only）"""
+        return "組み替えの基準でそろうFCFの点が不足" if bm.get("fcf_only") else BASIS_MIX_NOTE
+
+    @staticmethod
     def _basis_mix_restated_lines(bm: dict, limit: int = 3) -> list:
         """ベースが混在の注記の「組み替えた期・項目・前の申告の値 → 組み替えた値（変化率）」の行。変化の大きい順にlimit件まで。
         期は期末の月からの暦の四半期（common.sec_data.utils.quarter_labelと同じ）。"""
@@ -910,8 +916,9 @@ class TanukiValuationPipeline:
         if yoy_dec is not None:
             eps_yoy = yoy_dec * 100
 
-        # ベースが混在（[[QUARTERLY-BASIS-MIX-1]]）の間は、前年と比べる部品（売上の伸び・Rule40・EPSの伸び）を使わない
-        if self._basis_mixed(valuation):
+        # ベースが混在（[[QUARTERLY-BASIS-MIX-1]]）の間は、前年と比べる部品（売上の伸び・Rule40・EPSの伸び）を使わない。
+        # 「FCF の点が足りない」だけで理論株価を出さない銘柄（fcf_only。[[ANNUAL-BASIS-GENERATION-1]]）は TTM の4四半期は混ざらないので使う
+        if self._basis_mixed(valuation) and not self._basis_mixed(valuation).get("fcf_only"):
             rev_yoy = rule40_yoy_netmargin = eps_yoy = None
 
         # calcFunda (JS移植)
@@ -1048,7 +1055,8 @@ class TanukiValuationPipeline:
         # SELL・PASS も旧ベースの部品で決まるので、ここでは WATCH にする（株価が取れない UNDETERMINED は変えない）
         if self._basis_mixed(valuation) and score != Classification.UNDETERMINED:
             score = Classification.WATCH
-            comment = f"{BASIS_RECAST_PENDING_LABEL}（{BASIS_MIX_NOTE}）→WATCH固定"
+            comment = (f"{self._basis_mixed(valuation).get('pending_label') or BASIS_RECAST_PENDING_LABEL}"
+                       f"（{self._basis_mix_reason(self._basis_mixed(valuation))}）→WATCH固定")
             sell_reason = None
             _rounded_by_policy = "B"
 
@@ -1267,6 +1275,10 @@ class TanukiValuationPipeline:
         extra["phase1_growth_original"] = _phase1_growth_original
         extra["phase1_growth_auto_adjusted"] = _phase1_auto_adjusted
         extra["recommended_g"] = _recommended_g
+        # 組み替えの世代をそろえた要約（[[ANNUAL-BASIS-GENERATION-1]]）。年次の売上の年か FCF の点を外したときだけキーを置く
+        _gen_sum = self._merge_basis_generation(ticker, valuation.get("basis_generation"))
+        if _gen_sum:
+            extra["basis_generation"] = _gen_sum
         extra["fcf_margin_bear_mult_applied"] = _bear_mult_applied
         extra["fcf_margin_note"] = _fcf_margin_note
         # TANUKIの成長率とアナリストの予想の差（[[TANUKI-GUIDANCE-REVISION-BLIND-1]] 案1。表示だけ。計算は common/guidance_gap.py の1か所）
@@ -2186,13 +2198,16 @@ class TanukiValuationPipeline:
                 L.append("   TTMの最新の点で営業CF・設備投資の4四半期がそろわず、古い点のFCFで評価しているため。]")
             elif self._basis_mixed(valuation):
                 _bm_r = self._basis_mixed(valuation)
-                L.append(f"DCF_Reliability: LOW ⚠️ ({BASIS_MIX_NOTE}) — {BASIS_RECAST_PENDING_LABEL}")
+                L.append(f"DCF_Reliability: LOW ⚠️ ({self._basis_mix_reason(_bm_r)}) — {_bm_r.get('pending_label') or BASIS_RECAST_PENDING_LABEL}")
                 L.append("  [組み替えの世代がそろうまで理論株価を出さず、判定は WATCH 固定（[[BASIS-GENERATION-TTM-1]]）。")
                 L.append(f"   {_bm_r.get('note', '')}。")
                 for _rs in self._basis_mix_restated_lines(_bm_r):
                     L.append(f"   {_rs}")
-                L.append("   直近の4四半期が組み替えの前後のベースで混ざるため、TTMのFCF・売上の伸び・Rule40・EPSの伸びは比べられない"
-                         "（Funda_Scoreの3部品は対象外）。]")
+                if _bm_r.get("fcf_only"):
+                    L.append(f"   {_bm_r.get('detail', '')}（Funda_Scoreは通常どおり）]")
+                else:
+                    L.append("   直近の4四半期が組み替えの前後のベースで混ざるため、TTMのFCF・売上の伸び・Rule40・EPSの伸びは比べられない"
+                             "（Funda_Scoreの3部品は対象外）。]")
             elif _reliability_b_raw == "LOW":
                 L.append("DCF_Reliability: LOW ⚠️ (FCF外れ値未解消, IV参考値)")
                 L.append("  [Policy B: LOW時はBUY/TRIM/HOLD/WATCHをWATCHへ丸め。SELL/PASSは維持。")
@@ -3557,7 +3572,8 @@ class TanukiValuationPipeline:
         return result
 
     def _load_annual_revenues(self, ticker: str) -> list:
-        """SEC年次データから売上高リストを古い順で返す"""
+        """SEC年次データから売上高リストを古い順で返す。組み替えがあった銘柄は基準の世代をそろえる
+        （[[ANNUAL-BASIS-GENERATION-1]]: 組み替えの後の申告の値に置き換え、組み替えの前の申告の年は外す）"""
         sec_dir = os.path.join(self.repo_root, "common", "sec_data", "data", ticker)
         if not os.path.exists(sec_dir):
             return []
@@ -3565,17 +3581,43 @@ class TanukiValuationPipeline:
             int(fn[7:11]) for fn in os.listdir(sec_dir)
             if fn.startswith("annual_") and fn.endswith(".json") and fn[7:11].isdigit()
         ])
-        revs = []
+        year_vals = []
         for yr in years:
             try:
                 with open(os.path.join(sec_dir, f"annual_{yr}.json"), encoding="utf-8") as f:
                     ann = json.load(f)
                 rev = ann.get("pl", {}).get("revenue")
                 if rev and rev > 0:
-                    revs.append(float(rev))
+                    year_vals.append((yr, float(rev)))
             except Exception:
                 pass
+        generation = None
+        try:
+            from common.sec_data.basis_generation import load as _load_generation
+            generation = _load_generation(ticker)
+        except Exception as e:
+            print(f"   [{ticker}] 組み替えの世代の判定エラー: {e}")
+        revs, dropped, kept = annual_revenue_series(generation, year_vals)
+        self.__dict__.setdefault("_gen_revenue", {})[ticker] = (
+            {"recast_filed": generation["recast_filed"], "revenue_years_dropped": dropped, "revenue_years_kept": kept}
+            if generation and dropped else None)
+        if generation and dropped:
+            print(f"   [{ticker}] 年次の売上: 組み替え（{generation['recast_filed']}）の前の申告の年 {dropped} を外した（残り {kept}）")
         return revs
+
+    def _merge_basis_generation(self, ticker: str, fcf_part: dict | None) -> dict | None:
+        """latest.json の basis_generation（年次の売上と FCF の点の両方）。どちらも外していなければ None"""
+        rev = (self.__dict__.get("_gen_revenue") or {}).get(ticker)
+        if not fcf_part and not rev:
+            return None
+        out = {"recast_filed": (fcf_part or rev)["recast_filed"],
+               "revenue_years_dropped": (rev or {}).get("revenue_years_dropped", []),
+               "revenue_years_kept": (rev or {}).get("revenue_years_kept", []),
+               "fcf_basis": (fcf_part or {}).get("fcf_basis"),
+               "fcf_points_dropped": (fcf_part or {}).get("fcf_points_dropped", []),
+               "fcf_points_used": (fcf_part or {}).get("fcf_points_used"),
+               "note": GENERATION_NOTE}
+        return out
 
     def _load_ttm_revenue_yoy(self, ticker: str) -> tuple[float | None, float | None]:
         """TTM系列（ttm/{T}_ttm_series.json）から (TTMの売上の前年比, 基準の売上)。無い・読めないなら (None, None)"""

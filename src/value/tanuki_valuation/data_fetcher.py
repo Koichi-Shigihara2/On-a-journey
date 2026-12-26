@@ -28,6 +28,8 @@ ContractViolation = None
 # [[LAYER3-RETENTION-PERIOD-1]]: FCFの平均等に使うTTMの点数（common/sec_data/ttm_calculator.py::FCF_AVG_POINTS）。
 # import前・import失敗時も同じ値で動くよう既定値を置く
 FCF_AVG_POINTS = 5
+# FCF の点の最小（core_calculator.min_fcf_years と同じ）。組み替えの世代をそろえた後の点がこれに足りなければ年次の新基準→理論株価なし
+FCF_MIN_POINTS = 3
 
 try:
     current_dir = os.path.dirname(os.path.abspath(__file__))
@@ -245,9 +247,13 @@ def _freshest_end(series: list[dict]) -> str | None:
 class TTMReader:
     """TTM系列ファイル（{ticker}_ttm_series.json）の読み込み"""
 
-    def __init__(self, ticker: str, repo_root_path: str | None):
+    def __init__(self, ticker: str, repo_root_path: str | None, generation: dict | None = None):
         self.ticker = ticker.upper()
         self._series: list[dict] | None = None
+        # [[ANNUAL-BASIS-GENERATION-1]]: 組み替えの世代の情報（common/sec_data/basis_generation.py）。
+        # あれば FCF の点のうち組み替えの前の申告から来る点を外す。外した期末は dropped_fcf_ends に残す
+        self.generation = generation
+        self.dropped_fcf_ends: list[str] = []
         if repo_root_path:
             self._path: str | None = os.path.join(
                 repo_root_path, "common", "sec_data", "ttm",
@@ -300,6 +306,10 @@ class TTMReader:
         # [[LAYER3-RETENTION-PERIOD-1]]（2026-10-14）: 4四半期がそろう点のうち直近の
         # FCF_AVG_POINTS（5）点だけを使う（6点目は平均・方式・外れ値・CAGRに入れない）
         filtered = filtered[:FCF_AVG_POINTS]
+        if self.generation:
+            from common.sec_data.basis_generation import ttm_point_is_old
+            self.dropped_fcf_ends = [s["ttm_end"] for s in filtered if ttm_point_is_old(self.generation, s["ttm_end"])]
+            filtered = [s for s in filtered if s["ttm_end"] not in self.dropped_fcf_ends]
         if len(filtered) < 2:
             return None, None
         vals = [s["flow"]["FCF"]["val"] for s in filtered]
@@ -579,6 +589,16 @@ class TanukiDataFetcher:
         if self._beta_overrides:
             print(f"   [INFO] beta_config.json: {len(self._beta_overrides)}銘柄のβオーバーライドを読み込みました")
     
+    @staticmethod
+    def _basis_generation_summary(generation, note, ttm_reader, fcf_dates) -> dict | None:
+        """組み替えの世代をそろえて FCF の点を外したときの要約（latest.json の basis_generation の FCF 側）。外していなければ None"""
+        if not generation or not ttm_reader.dropped_fcf_ends:
+            return None
+        return {"recast_filed": generation["recast_filed"],
+                "fcf_basis": (note or {}).get("fcf_basis", "ttm"),
+                "fcf_points_dropped": list(ttm_reader.dropped_fcf_ends),
+                "fcf_points_used": (note["fcf_points"] if note and note.get("fcf_basis") == "withheld" else len(fcf_dates or []))}
+
     def get_financials(self, ticker: str) -> Dict[str, Any]:
         """財務データ取得メイン関数"""
         print(f"\n   [{ticker}] データ取得開始")
@@ -659,11 +679,34 @@ class TanukiDataFetcher:
         # ========================================
         # TTM系列: FCFソース切り替え（年次→TTM）
         # ========================================
-        ttm_reader = TTMReader(ticker, repo_root)
+        # 組み替えの世代（[[ANNUAL-BASIS-GENERATION-1]]、common/sec_data/basis_generation.py。組み替えが無ければ None）
+        generation = None
+        if HAS_SEC:
+            try:
+                from common.sec_data.basis_generation import load as _load_generation
+                generation = _load_generation(ticker)
+            except Exception as e:
+                print(f"   [{ticker}] 組み替えの世代の判定エラー: {e}")
+        ttm_reader = TTMReader(ticker, repo_root, generation=generation)
         fcf_series = ttm_reader.get_fcf_series()
         ttm_fcf_dates = ttm_reader.get_fcf_dates()
-        fcf_list, _use_ttm_fcf = _select_fcf_source(fcf_list, fcf_series)
-        fcf_dates = _select_fcf_dates(_use_ttm_fcf, annual_fcf_dates, ttm_fcf_dates)
+        sel_annual_list, sel_annual_dates = fcf_list, annual_fcf_dates
+        generation_note = None
+        if generation and ttm_reader.dropped_fcf_ends and len(fcf_series or []) < FCF_MIN_POINTS:
+            # TTM の点が3点に足りない: 新しい基準でそろう年次の FCF だけを使う。それでも足りなければ理論株価を出さない
+            from common.sec_data.basis_generation import annual_fcf_current
+            cur = annual_fcf_current(generation, list(annual_fcf_dates or []))[:5]
+            if len(cur) >= FCF_MIN_POINTS:
+                sel_annual_list, sel_annual_dates = [v for _y, v in cur], [y for y, _v in cur]
+                fcf_series, ttm_fcf_dates = None, None     # 年次の新基準の一覧を採る
+                generation_note = {"fcf_basis": "annual_current", "fcf_points": len(cur)}
+            else:
+                fcf_series, ttm_fcf_dates = None, None
+                generation_note = {"fcf_basis": "withheld", "fcf_points": len(cur)}
+        elif generation and ttm_reader.dropped_fcf_ends:
+            generation_note = {"fcf_basis": "ttm", "fcf_points": len(fcf_series or [])}
+        fcf_list, _use_ttm_fcf = _select_fcf_source(sel_annual_list, fcf_series)
+        fcf_dates = _select_fcf_dates(_use_ttm_fcf, sel_annual_dates, ttm_fcf_dates)
         fcf_avg = float(mean(fcf_list)) if fcf_list else 0.0     # 採用した系列の平均（年次でもTTMでも同じ1本）
 
         if _use_ttm_fcf:
@@ -708,6 +751,19 @@ class TanukiDataFetcher:
             except Exception as e:
                 print(f"   [{ticker}] ベースの混在の判定エラー: {e}")
         if basis_mix:
+            print(f"   [{ticker}] ⚠️ {basis_mix['note']}")
+        elif generation_note and generation_note["fcf_basis"] == "withheld":
+            # 組み替えの後の基準でそろう FCF の点が3点に足りない: HON と同じ扱い（理論株価を出さない・WATCH 固定）。理由を画面に出す
+            from common.sec_data.basis_generation import WITHHOLD_LABEL
+            basis_mix = {
+                "mixed": True, "fcf_only": True, "pending_label": WITHHOLD_LABEL, "recast_filed": generation["recast_filed"],
+                "latest_end": (ttm_reader.get_ttm_end() or None), "restated": [],
+                "fcf_points_dropped": list(ttm_reader.dropped_fcf_ends),
+                "note": (f"組み替え（{generation['recast_filed']}の申告から）の後の基準でそろうFCFの点が"
+                         f"{generation_note['fcf_points']}点（TTMの点 {len(fcf_series or [])}点＋年次）で3点に足りない"),
+                "detail": ("組み替えの前の申告から来るFCFの点・年次の値は旧ベースなので使わず、組み替えの後の基準でそろう点が"
+                           "3点に足りません。理論株価は出さず、判定はWATCHに固定しています。新しい四半期の申告で点が増えれば戻ります。"),
+            }
             print(f"   [{ticker}] ⚠️ {basis_mix['note']}")
 
         # Layer3 の値の守りの印（[[PARSER-LAYER3-SINGLE-SOURCE-1]] 段1、common/sec_data/val_guard.py。直近3年の期だけ。無ければ空）
@@ -1066,6 +1122,7 @@ class TanukiDataFetcher:
             "fcf_ttm_periods": fcf_ttm_periods,
             "latest_period_missing": latest_period_missing,
             "basis_mix": basis_mix,
+            "basis_generation": self._basis_generation_summary(generation, generation_note, ttm_reader, fcf_dates),
             "val_guard_marks": val_guard_marks,
             "rice_annual_data": rice_annual_data,
             "rice_data_source": rice_data_source,
