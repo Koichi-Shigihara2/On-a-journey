@@ -1,6 +1,6 @@
 # On-a-journey — 改善バックログ（全システム）
 
-最終更新: 2026-12-26（ANNUAL-BASIS-GENERATION-1 の案1を実装して commit〔未 push、WDC・NVT・APP の確認待ち〕。質の高い成長株の3回目〔UBER・DUOL・VEEV・PATH・GE〕を登録した記録。GE の基準の混在〔分社前後〕を新規登録: [[ANNUAL-BASIS-GENERATION-1]]〈高、MELI・FIG の登録より先〉・[[CHECK-41-YFINANCE-REVENUE-ROW-1]]。コード変更なし）
+最終更新: 2026-12-26（ANNUAL-BASIS-GENERATION-1 の案1を実装して push〔`7b25863ce9`、WDC・NVT・APP は確認済み。本番の TANUKI の確認待ち〕。質の高い成長株の3回目〔UBER・DUOL・VEEV・PATH・GE〕を登録した記録。GE の基準の混在〔分社前後〕を新規登録: [[ANNUAL-BASIS-GENERATION-1]]〈高、MELI・FIG の登録より先〉・[[CHECK-41-YFINANCE-REVENUE-ROW-1]]。コード変更なし）
 
 最終更新: 2026-11-22（極端な相場で見つかった問題を登録: [[PORTFOLIO-PRICE-WEEKLY-STALE-1]]〈高〉・[[HYPECORE-MARKET-WIDE-DRAWDOWN-1]]・[[MACROPULSE-DATA-LAG-AND-REGIME-DRIFT-1]]。[[MARKETPULSE-REVIEW-EPIC-1]]の3-aに影響範囲を追記。コード変更なし）
 
