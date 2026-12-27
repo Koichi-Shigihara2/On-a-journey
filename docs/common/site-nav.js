@@ -25,7 +25,7 @@
     ] },
     { name: '② 景気', question: '景気後退が近づいているか', items: [
       { key: 'macro', label: 'MACRO Pulse', href: BASE + '/market-monitor/macro-pulse/',
-        cls: 'card-macro', tag: 'macro analysis', title: ['MACRO', 'Pulse'], desc: '景気後退の兆し', status: 'LIVE · v6.0' }
+        cls: 'card-macro', tag: 'macro analysis', title: ['MACRO', 'Pulse'], desc: '景気後退の兆し' }
     ] },
     { name: '③ 金利', question: '次の利下げ・利上げはいつか', items: [
       { key: 'rates', label: 'RATE Pulse', href: BASE + '/market-monitor/rates/',
