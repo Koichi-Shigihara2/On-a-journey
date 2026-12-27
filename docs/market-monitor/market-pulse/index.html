@@ -315,6 +315,66 @@
     .tl-dot.unknown{background:transparent;border:1px solid var(--mut)}.tl-judgment.unknown{color:var(--mut)}
     .detail-phase-badge.unknown{border-color:var(--bdr);color:var(--mut)}
     .pill-unknown{border-color:var(--bdr);color:var(--mut)}.pill-unknown .dot{background:transparent;border:1px solid var(--mut)}
+    /* 横に長い表は、画面ごと広げずに表の中だけ横に動かす（UI-MP-MOBILE-1） */
+    .tbl-scroll{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}
+    .mp-layout>main{min-width:0}
+    @media(max-width:1000px){.mp-layout{grid-template-columns:minmax(0,1fr)}.conclusion-panel{max-height:none;overflow:visible}}
+    @media(max-width:768px){
+      .main-layout{grid-template-columns:minmax(0,1fr)}
+      #timeline{max-height:340px;overflow-y:auto}
+      .detail-card{order:-1}   /* 日付を選んだ結果を、一覧のすぐ下に出す */
+    }
+    @media(max-width:640px){
+      .shell{padding:14px 12px 48px}
+      .conclusion-panel{padding:14px 14px 12px}
+      .cp-line{margin-left:0;font-size:14px}
+      .cp-reason,.stage-note,.group-note,.af-desc{font-size:13px}
+      .stage-line{font-size:14px;line-height:1.7}
+      .unified-card,.af-card{padding:14px 12px}
+      .unified-card[id$="ChecklistCard"]{padding:14px 12px!important}
+      /* 小さすぎる字を読める大きさに */
+      .metric-date,.metric-prov,.calc-date,.cp-old,.cp-date,.hl-orig,.stale-mark{font-size:11.5px}
+      .af-axis-label,.af-flow-judge span{font-size:12px!important}
+      #subScores span,#breadthSummary span{font-size:12px!important}
+      #breadthSummary .breadth-val{font-size:13px!important}
+      .sub-row{grid-template-columns:104px 1fr 62px}
+      .sub-val{white-space:nowrap}
+      /* 押しやすい大きさのボタン */
+      .period-btn,.osc-period-btn,.metric-btn,.quad-pick button{min-height:34px;padding:4px 10px;font-size:13px}
+      .hl-fold summary{padding:8px 0;font-size:13px}
+      /* 資産フロー: 8列を画面の幅に収める */
+      .af-unified-grid{grid-template-columns:38px repeat(7,minmax(0,1fr))}
+      .af-u-tile{padding:10px 1px}
+      .af-cell-label{font-size:11px;line-height:1.35;min-height:3em;overflow-wrap:anywhere}
+      .af-cell-ticker{font-size:9.5px;letter-spacing:-.04em;white-space:nowrap}
+      .af-cell-pct{font-size:11px;letter-spacing:-.05em;white-space:nowrap}
+      .af-arrow{font-size:11px;text-align:center}
+      .af-u-cell{padding:7px 0;letter-spacing:-.05em}
+      .af-u-date{font-size:10.5px;padding:4px 0;letter-spacing:-.05em}
+      /* 表: 1列目を左に残して横に動かす */
+      .mp-table{font-size:13px}
+      .tbl-scroll>.mp-table tr>:first-child{position:sticky;left:0;z-index:1;background:var(--sur);box-shadow:1px 0 0 var(--bdr)}
+      .tbl-scroll>.mp-table tr.flow>:first-child{background:linear-gradient(rgba(16,185,129,.06),rgba(16,185,129,.06)),var(--sur)}
+      #pastOutcomesTable tr>:first-child{white-space:normal;min-width:104px;max-width:104px}
+      #futuresTableInner tr>:first-child,#breakdownTable tr>:first-child{white-space:normal;min-width:116px;max-width:116px}
+      #dqTable tr>:first-child{white-space:normal;overflow-wrap:anywhere;min-width:130px;max-width:150px}
+      #calendarTableInner td:last-child{min-width:180px}
+      /* 見出しの表は「時刻・出典」の下に見出しを置く縦の並びにする */
+      .hl-table,.hl-table tbody{display:block}
+      .hl-table tr{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px;padding:9px 10px;border-bottom:1px solid rgba(30,40,64,.6)}
+      .hl-table tr:first-child{display:none}
+      .hl-table td{border:0;padding:0;font-size:12px;color:var(--mut)}
+      .hl-table td:first-child::after{content:" JST"}
+      .hl-table td:nth-child(2){order:3;flex:1 1 100%;font-size:14px;line-height:1.6;color:var(--txt)}
+      .hl-table td:nth-child(3){text-align:right;white-space:normal}
+      .tp-gauge-center{padding:0 3px}.tp-gauge-lbl{font-size:12px;letter-spacing:0}
+      .quad-wrap{height:400px;padding:6px}
+      .modal-overlay{padding:10px}
+      .modal-box{padding:20px 14px}
+      .modal-body{font-size:13px;overflow-wrap:anywhere}
+      .modal-body table{font-size:12px}
+      .modal-body th,.modal-body td{padding:4px 5px;font-size:12px}
+    }
   </style>
   <link rel="stylesheet" href="../../common/site-theme.css">
 </head>
@@ -338,7 +398,7 @@
   <main>
     <section class="stage" id="buy">
       <div class="stage-h">今日は買い場か</div>
-      <div class="group-note">買いの判断は CNN の Fear &amp; Greed と3つの確認で決める。右の「今日の結論」の「買いの判断」の中身。</div>
+      <div class="group-note">買いの判断は CNN の Fear &amp; Greed と3つの確認で決める。「今日の結論」の「買いの判断」の中身。</div>
       <div class="sub-h" id="buyChecklistSec">買いの判断（主）: BUY チェックリスト</div>
       <div class="stage-note" id="buyRuleText" style="margin:0 0 6px">買いの判断の主はこのチェックリストです。自前の指数と Tech Pulse のシグナルは下の「参考」に置きます。</div>
       <div class="unified-card" id="buyChecklistCard" style="padding:18px 20px">
@@ -350,7 +410,7 @@
   </div>
     </section>
     <div class="group-h">天気の理由</div>
-    <div class="group-note">右の「今日の結論」の天気（晴れ・曇り・嵐）は、下の「動きは本物か」と「お金はどこへ動いたか」の結果からルールで決める。</div>
+    <div class="group-note">「今日の結論」の天気（晴れ・曇り・嵐）は、下の「動きは本物か」と「お金はどこへ動いたか」の結果からルールで決める。</div>
     <section class="stage" id="stage1">
       <div class="stage-h">何が起きたか</div>
       <div class="stage-line" id="stageLine1">—</div>
@@ -581,7 +641,7 @@
         <div class="chart-legend" id="chartLegend"></div>
       </div>
       <div class="detail-card">
-        <div id="detailInner"><div class="placeholder-msg">← 日付を選択</div></div>
+        <div id="detailInner"><div class="placeholder-msg">日付を選択</div></div>
       </div>
     </div>
   </div>
@@ -831,13 +891,13 @@ function creditHTML(d){
     const creditTxt=credit==='リスクオフ'?'社債: HYG/LQD比が下がった → リスクオフ':credit==='リスクオン'?'社債: HYG/LQD比が下がっていない → リスクオン':`社債: ${credit}`;
     return`<div class="credit-row"><span class="credit-badge ${stock==='リスクオン'?'risk-on':'risk-off'}" title="その日のS&P500の前日比が−1%を下回ったらリスクオフ（その日の測定。傾向ではない）">${stockTxt}</span><span class="credit-badge ${bondCls}">${bondTxt}</span><span class="credit-badge ${credit==='リスクオン'?'risk-on':'risk-off'}" title="その日のHYG対LQD比が前営業日より下がったらリスクオフ（その日の測定。スプレッドの水準ではない）">${creditTxt}</span><span style="font-family:var(--mono);margin-left:8px;display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap"><span style="font-size:12px;font-weight:700;color:${riskOffColor}">${riskOffLabel}</span><span style="font-size:11px;color:var(--mut)">リスクオフの度合い</span><span style="font-size:14px;font-weight:700;color:${riskOffColor}">${riskOffScore}</span><span style="font-size:11px;color:var(--mut)">/ 100</span><span style="font-size:10px;color:var(--mut);border:1px solid var(--bdr);padding:1px 5px">確信度 ${confLabel} ${conf}%</span></span></div>`;
   } else if(d.credit){
-    return`<div class="credit-row"><span class="credit-badge risk-neutral">株 —</span><span class="credit-badge risk-neutral">債券 —</span><span class="credit-badge risk-neutral">クレジット —</span><span style="font-family:var(--mono);margin-left:8px;font-size:12px;color:var(--mut)">Risk-Off Score: —</span></div>`;
+    return`<div class="credit-row"><span class="credit-badge risk-neutral">株 —</span><span class="credit-badge risk-neutral">債券 —</span><span class="credit-badge risk-neutral">クレジット —</span><span style="font-family:var(--mono);margin-left:8px;font-size:12px;color:var(--mut)">リスクオフの度合い: —</span></div>`;
   }
   return'';
 }
 function conclusionsListHTML(d){
   const sc=d.stage_conclusions||{};
-  const rows=STAGE_KEYS.filter(k=>sc[k]?.line).map(k=>`<div style="font-size:13px;margin:2px 0"><span style="font-family:var(--mono);color:var(--mut);margin-right:6px">${k} ${STAGE_TITLES[k]}</span>${escHtml(sc[k].line)}</div>`).join('');
+  const rows=STAGE_KEYS.filter(k=>sc[k]?.line).map(k=>`<div style="font-size:13px;margin:2px 0"><span style="font-family:var(--mono);color:var(--mut);margin-right:6px">${k} ${STAGE_TITLES[k]}</span>${escHtml(lineJa(sc[k].line))}</div>`).join('');
   return rows?`<div style="margin-bottom:10px">${rows}</div>`:'';
 }
 function renderDetail(){
@@ -897,7 +957,7 @@ function renderGauge(){
     distribution:{desc:'S&P500の出来高÷前営業日の出来高と、前日比',detail:'出来高比>1.1かつ−0.3%未満→0（売り圧力）、出来高比>1.1かつ+0.3%超→100、それ以外→50',rawFmt(r){return r!=null&&typeof r==='object'?`出来高比 = ${(r.vol_ratio||0).toFixed(2)}倍　変化率 = ${r.chg_pct!=null?(r.chg_pct>=0?'+':'')+r.chg_pct.toFixed(2)+'%':'—'}`:r!=null?`実値 = ${r}`:null}},
     rsp_spy_divergence:{desc:'RSP(均等加重)−SPY(時価総額加重)騰落率差の20日平均',detail:'−1.0pt以下→0、+1.0pt以上→100の直線。プラス=広範な銘柄が上昇に参加　マイナス=一部の大型株のみが押し上げ',rawFmt(r){return r!=null?`RSP−SPY 20日平均 = ${r>=0?'+':''}${Number(r).toFixed(3)}pt`:null}},
   };
-  document.getElementById("subScores").innerHTML='<div style="font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--mut);margin-bottom:4px"><span data-info="mp_subscore_bar_color">スコア構成指標</span> <span style="font-size:10px">（バーにカーソルで詳細表示）</span></div>'+Object.entries(subs).map(([k,v])=>{const sc=v.score,c=sentimentColor(sc),w=v.weight!=null?Math.round(v.weight*100):null;const fi=FTIPS[k];const rs=fi?fi.rawFmt(v.raw):null;const tip=fi?`<div class="sub-tip"><div style="color:var(--acc);font-weight:700;margin-bottom:5px">${SUB_SCORE_NAMES[k]||k}<span style="color:var(--mut);font-weight:400;margin-left:8px">重み${w}%　スコア${sc.toFixed(0)}</span></div><div style="color:var(--txt)">${fi.desc}</div><div style="color:var(--mut);font-size:10px;margin-top:2px">${fi.detail}</div>${rs?`<div style="color:var(--grn);font-size:10px;margin-top:6px;border-top:1px solid var(--bdr);padding-top:5px">${rs}</div>`:''}</div>`:'';return`<div class="sub-row"><div class="sub-name">${SUB_SCORE_NAMES[k]||k}</div><div class="sub-bar-bg"><div class="sub-bar-fill" style="width:${sc}%;background:${c}"></div></div><div class="sub-val">${sc.toFixed(0)}${w!=null?`<span style="font-size:10px;color:var(--mut);margin-left:2px">(${w}%)</span>`:''}</div>${tip}</div>`}).join("");
+  document.getElementById("subScores").innerHTML='<div style="font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--mut);margin-bottom:4px"><span data-info="mp_subscore_bar_color">スコア構成指標</span> <span style="font-size:10px">（バーを選ぶと詳しい説明）</span></div>'+Object.entries(subs).map(([k,v])=>{const sc=v.score,c=sentimentColor(sc),w=v.weight!=null?Math.round(v.weight*100):null;const fi=FTIPS[k];const rs=fi?fi.rawFmt(v.raw):null;const tip=fi?`<div class="sub-tip"><div style="color:var(--acc);font-weight:700;margin-bottom:5px">${SUB_SCORE_NAMES[k]||k}<span style="color:var(--mut);font-weight:400;margin-left:8px">重み${w}%　スコア${sc.toFixed(0)}</span></div><div style="color:var(--txt)">${fi.desc}</div><div style="color:var(--mut);font-size:10px;margin-top:2px">${fi.detail}</div>${rs?`<div style="color:var(--grn);font-size:10px;margin-top:6px;border-top:1px solid var(--bdr);padding-top:5px">${rs}</div>`:''}</div>`:'';return`<div class="sub-row"><div class="sub-name">${SUB_SCORE_NAMES[k]||k}</div><div class="sub-bar-bg"><div class="sub-bar-fill" style="width:${sc}%;background:${c}"></div></div><div class="sub-val">${sc.toFixed(0)}${w!=null?`<span style="font-size:10px;color:var(--mut);margin-left:2px">(${w}%)</span>`:''}</div>${tip}</div>`}).join("");
   // VIX9D表示
   const vix9dRatio=latest?.indicators?.["VIX9D対VIX比"];
   const vix9dData=latest?.indicators?.["VIX9D（短期VIX）"];
@@ -1056,7 +1116,7 @@ function renderStage8(){
       rows+=`<tr><td>${NAMES[key]}</td><td>${escHtml(sg.signal||"—")}</td><td>${HZ[o.horizon]||o.horizon}</td><td class="num">${o.n}</td><td class="num">${enough?Number(o.up_pct).toFixed(1)+"%":"—"}</td><td class="num">${o.base_up_pct!=null?Number(o.base_up_pct).toFixed(1)+"%":"—"}</td><td class="num">${enough?pctS(o.diff_pt,1)+"pt":"—"}</td><td>${escHtml(o.label)}</td><td>${enough?escHtml(o.guide)+"（z="+pctS(o.z,2)+"）":"—"}</td><td class="num">${enough?pctS(o.mean_pct,3)+"%":"—"}</td><td class="num">${enough&&o.p10_pct!=null?pctS(o.p10_pct,2)+"%":"—"}</td><td class="num">${o.n_indep!=null&&o.horizon>1?o.n_indep:"—"}</td></tr>`;
     }
   }
-  el.innerHTML=`<div style="overflow-x:auto"><table class="mp-table" id="pastOutcomesTable"><tr><th>シグナル</th><th>今日の区分</th><th>期間</th><th>件数</th><th>上昇割合</th><th>基準率</th><th>差</th><th>判定</th><th>目安</th><th>平均リターン</th><th title="結果の悪い方から10%目のリターン（下振れの目安）">下位10%</th><th title="期間が重ならない件数の目安。5・20営業日後は連続した日の窓が重なるため、件数ほどの独立な情報はない">重ならない件数</th></tr>${rows}</table></div><div class="stage-note">予測ではない。${escHtml(s8.history_from||"")}〜${escHtml(s8.as_of||"")}のS&amp;P500で、同じ区分の日が過去に何回あり、その後どうだったかを、条件のない全日の上昇割合（基準率）と比べる。差が偶然のばらつき（標準誤差）の2倍以上（|z|≥2）のときだけ「平常時より上昇が多い／少ない」とし、それ以外は「差なし」。重ならない件数20未満は件数不足。5・20営業日後は連続した日の窓が重なるので、zは「重ならない件数」で計算している（件数nのまま計算すると過大に出る）。見出しの結論は、有意になる割合が高い「段階1の区分のみ」の5営業日後。</div>`;
+  el.innerHTML=`<div class="tbl-scroll"><table class="mp-table" id="pastOutcomesTable"><tr><th>シグナル</th><th>今日の区分</th><th>期間</th><th>件数</th><th>上昇割合</th><th>基準率</th><th>差</th><th>判定</th><th>目安</th><th>平均リターン</th><th title="結果の悪い方から10%目のリターン（下振れの目安）">下位10%</th><th title="期間が重ならない件数の目安。5・20営業日後は連続した日の窓が重なるため、件数ほどの独立な情報はない">重ならない件数</th></tr>${rows}</table></div><div class="stage-note">予測ではない。${escHtml(s8.history_from||"")}〜${escHtml(s8.as_of||"")}のS&amp;P500で、同じ区分の日が過去に何回あり、その後どうだったかを、条件のない全日の上昇割合（基準率）と比べる。差が偶然のばらつき（標準誤差）の2倍以上（|z|≥2）のときだけ「平常時より上昇が多い／少ない」とし、それ以外は「差なし」。重ならない件数20未満は件数不足。5・20営業日後は連続した日の窓が重なるので、zは「重ならない件数」で計算している（件数nのまま計算すると過大に出る）。見出しの結論は、有意になる割合が高い「段階1の区分のみ」の5営業日後。</div>`;
 }
 
 // ── 段階8: センチメントのシグナル（MP-05、日付で直近20営業日。表示期間によらない） ──
@@ -1092,14 +1152,14 @@ function renderSectors(){
   const r=allData[allData.length-1]?.sector_rotation;
   if(!r){tb.innerHTML='<div class="stage-note">記録なし</div>';if(quadChartInst){quadChartInst.destroy();quadChartInst=null}return}
   const secs=Object.entries(r.sectors||{}).sort((a,b)=>b[1].momentum-a[1].momentum);
-  tb.innerHTML=`<table class="mp-table" id="sectorTableInner"><tr><th>セクター</th><th>週次の位置</th><th>RS-Ratio</th><th>RS-Momentum</th><th>1日の騰落（前営業日比）</th><th>5日の騰落</th></tr>${secs.map(([s,v])=>`<tr><td>${secSw(s)}${s} ${escHtml(v.name)}</td><td class="q-${v.quadrant}">${QJA[v.quadrant]||escHtml(v.quadrant)}</td><td class="num">${Number(v.ratio).toFixed(2)}</td><td class="num">${Number(v.momentum).toFixed(2)}</td><td class="num ${v.change_pct>0?'up':v.change_pct<0?'down':'flat'}">${v.change_pct==null?'—':pctS(v.change_pct,2)+'%'}</td><td class="num ${v.change_5d_pct>0?'up':v.change_5d_pct<0?'down':'flat'}">${v.change_5d_pct==null?'—':pctS(v.change_5d_pct,2)+'%'}</td></tr>`).join('')}</table><div class="stage-note">位置（強い・弱い など）は ${escHtml(r.benchmark||"SPY")} と比べた相対の強さで、絶対の騰落ではありません。全体が下げる日でも、${escHtml(r.benchmark||"SPY")} より下げが小さい業種は「強い」になります。右の2列が実際の騰落です。</div>${(r.excluded||[]).length?`<div class="stage-note">当日の終値が無く象限から外したセクター: ${escHtml(r.excluded.join('・'))}</div>`:''}<div class="stage-note">RS＝セクターETF÷${escHtml(r.benchmark||"SPY")}。RS-Ratio＝RS÷13週平均×100（100超＝平均より強い）、RS-Momentum＝RS-Ratio÷4週前×100（100超＝強さが増している）。週次の位置は「いまどこに資金が向いているか」の整理で、先行きの指標ではない（${escHtml(r.as_of)}時点）。</div>`;
+  tb.innerHTML=`<div class="tbl-scroll"><table class="mp-table" id="sectorTableInner"><tr><th>セクター</th><th>週次の位置</th><th>RS-Ratio</th><th>RS-Momentum</th><th>1日の騰落（前営業日比）</th><th>5日の騰落</th></tr>${secs.map(([s,v])=>`<tr><td>${secSw(s)}${s} ${escHtml(v.name)}</td><td class="q-${v.quadrant}">${QJA[v.quadrant]||escHtml(v.quadrant)}</td><td class="num">${Number(v.ratio).toFixed(2)}</td><td class="num">${Number(v.momentum).toFixed(2)}</td><td class="num ${v.change_pct>0?'up':v.change_pct<0?'down':'flat'}">${v.change_pct==null?'—':pctS(v.change_pct,2)+'%'}</td><td class="num ${v.change_5d_pct>0?'up':v.change_5d_pct<0?'down':'flat'}">${v.change_5d_pct==null?'—':pctS(v.change_5d_pct,2)+'%'}</td></tr>`).join('')}</table></div><div class="stage-note">位置（強い・弱い など）は ${escHtml(r.benchmark||"SPY")} と比べた相対の強さで、絶対の騰落ではありません。全体が下げる日でも、${escHtml(r.benchmark||"SPY")} より下げが小さい業種は「強い」になります。右の2列が実際の騰落です。</div>${(r.excluded||[]).length?`<div class="stage-note">当日の終値が無く象限から外したセクター: ${escHtml(r.excluded.join('・'))}</div>`:''}<div class="stage-note">RS＝セクターETF÷${escHtml(r.benchmark||"SPY")}。RS-Ratio＝RS÷13週平均×100（100超＝平均より強い）、RS-Momentum＝RS-Ratio÷4週前×100（100超＝強さが増している）。週次の位置は「いまどこに資金が向いているか」の整理で、先行きの指標ではない（${escHtml(r.as_of)}時点）。</div>`;
   {const sd=allData.find(d=>d.basis?.sector_benchmark)?.date;tb.insertAdjacentHTML("beforeend",`<div class="stage-note" id="sectorBasisNote">象限の基準: ${escHtml(r.benchmark||"SPY")}${r.benchmark==="RSP"?"（均等加重）":""}。${sd?escHtml(String(sd).slice(0,10))+"より前の記録はSPY基準（履歴は作り直していない）":""}</div>`)}
   const pk=document.getElementById("quadPick");
   if(pk)pk.innerHTML=`<span class="stage-note" style="margin:0">図に出すセクター:</span><button onclick="toggleQuad('__all')">すべて</button><button onclick="toggleQuad('__none')">なし</button>`+secs.map(([s,v])=>`<button class="${quadHidden.has(s)?'':'on'}" onclick="toggleQuad('${s}')" title="${escHtml(v.name)}">${secSw(s)}${s}</button>`).join('');
   const ds=secs.map(([s,v])=>({label:s,hidden:quadHidden.has(s),data:v.trail.map(p=>({x:p.ratio,y:p.momentum})),showLine:true,borderColor:secColor(s),backgroundColor:secColor(s),pointRadius:v.trail.map((_,j)=>j===v.trail.length-1?5:1.5),borderWidth:1.2,tension:.2}));
   if(quadChartInst)quadChartInst.destroy();
   quadChartInst=new Chart(cv,{type:"scatter",data:{datasets:ds},options:{responsive:true,maintainAspectRatio:false,animation:false,
-    plugins:{legend:{position:"right",labels:{color:"#94a3b8",font:{family:"Space Mono",size:11},boxWidth:10}},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: Ratio ${c.parsed.x.toFixed(2)} / Momentum ${c.parsed.y.toFixed(2)}`}}},
+    plugins:{legend:{position:window.innerWidth<=640?"bottom":"right",labels:{color:"#94a3b8",font:{family:"Space Mono",size:11},boxWidth:10}},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: Ratio ${c.parsed.x.toFixed(2)} / Momentum ${c.parsed.y.toFixed(2)}`}}},
     scales:{x:{title:{display:true,text:"RS-Ratio",color:"#64748b"},ticks:{color:"#64748b"},grid:{color:"rgba(30,40,64,.5)"}},y:{title:{display:true,text:"RS-Momentum",color:"#64748b"},ticks:{color:"#64748b"},grid:{color:"rgba(30,40,64,.5)"}}}},
     plugins:[{id:"quadLines",beforeDraw(ch){const{ctx,chartArea:a,scales:{x,y}}=ch;ctx.save();ctx.strokeStyle="rgba(148,163,184,.5)";ctx.setLineDash([4,4]);const px=x.getPixelForValue(100),py=y.getPixelForValue(100);if(px>a.left&&px<a.right){ctx.beginPath();ctx.moveTo(px,a.top);ctx.lineTo(px,a.bottom);ctx.stroke()}if(py>a.top&&py<a.bottom){ctx.beginPath();ctx.moveTo(a.left,py);ctx.lineTo(a.right,py);ctx.stroke()}ctx.setLineDash([]);ctx.fillStyle="rgba(148,163,184,.7)";ctx.font="11px Space Mono";ctx.font="11px Noto Sans JP, sans-serif";ctx.textAlign="right";ctx.fillText("強い",a.right-6,a.top+14);ctx.fillText("弱まりつつある",a.right-6,a.bottom-6);ctx.textAlign="left";ctx.fillText("強まりつつある",a.left+6,a.top+14);ctx.fillText("弱い",a.left+6,a.bottom-6);ctx.restore()}}]});
 }
@@ -1111,11 +1171,11 @@ function renderStage6(){
   if(!s){el.innerHTML='<div class="stage-note">記録なし</div>';return}
   const f=v=>v==null?"—":pctS(v,2);
   const mem=s.m7_members?Object.entries(s.m7_members).map(([t,v])=>`<tr><td>${t}</td><td class="num ${v>0?'up':v<0?'down':'flat'}">${f(v)}%</td></tr>`).join(''):'';
-  el.innerHTML=`<table class="mp-table" id="semisTable" style="max-width:560px"><tr><th></th><th>前日比</th><th>S&amp;P500との差</th></tr><tr><td>半導体（SOX）</td><td class="num">${f(s.sox_pct)}%</td><td class="num">${f(s.sox_vs_sp500_pt)}pt</td></tr><tr><td>M7（均等加重）</td><td class="num">${f(s.m7_pct)}%</td><td class="num">${f(s.m7_vs_sp500_pt)}pt</td></tr><tr><td>S&amp;P500</td><td class="num">${f(s.sp500_pct)}%</td><td></td></tr></table>
+  el.innerHTML=`<div class="tbl-scroll"><table class="mp-table" id="semisTable" style="max-width:560px"><tr><th></th><th>前日比</th><th>S&amp;P500との差</th></tr><tr><td>半導体（SOX）</td><td class="num">${f(s.sox_pct)}%</td><td class="num">${f(s.sox_vs_sp500_pt)}pt</td></tr><tr><td>M7（均等加重）</td><td class="num">${f(s.m7_pct)}%</td><td class="num">${f(s.m7_vs_sp500_pt)}pt</td></tr><tr><td>S&amp;P500</td><td class="num">${f(s.sp500_pct)}%</td><td></td></tr></table></div>
   <div class="stage-note">判定: SOXはS&amp;P500との差±1.0pt、M7は±0.5ptで「けん引／重し」。M7均等加重は7銘柄（${escHtml((s.m7_members?Object.keys(s.m7_members):[]).join('・'))}）の前日比の単純平均。${s.m7_missing?'M7の一部の終値が無く計算できない: '+escHtml(s.m7_missing.join('・')):''}</div>
   ${mem?`<div class="sub-h">M7の内訳</div><table class="mp-table" id="m7Table" style="max-width:300px">${mem}</table>`:''}
   <div class="sub-h">商品・為替の内訳（結論には使わない）</div>
-  <table class="mp-table" id="breakdownTable" style="max-width:560px"><tr><th></th><th>値</th><th>前日比</th><th>基準日</th></tr>${(bd||[]).map(r=>`<tr><td>${escHtml(r.name)}（${escHtml(r.symbol)}）</td><td class="num">${r.value==null?'—':Number(r.value).toLocaleString("ja-JP",{maximumFractionDigits:2})}</td><td class="num ${r.change_pct>0?'up':r.change_pct<0?'down':'flat'}">${r.change_pct==null?'—':f(r.change_pct)+'%'}</td><td>${escHtml(r.date||'—')}${provMark(r)}</td></tr>`).join('')}</table>`;
+  <div class="tbl-scroll"><table class="mp-table" id="breakdownTable" style="max-width:560px"><tr><th></th><th>値</th><th>前日比</th><th>基準日</th></tr>${(bd||[]).map(r=>`<tr><td>${escHtml(r.name)}（${escHtml(r.symbol)}）</td><td class="num">${r.value==null?'—':Number(r.value).toLocaleString("ja-JP",{maximumFractionDigits:2})}</td><td class="num ${r.change_pct>0?'up':r.change_pct<0?'down':'flat'}">${r.change_pct==null?'—':f(r.change_pct)+'%'}</td><td>${escHtml(r.date||'—')}${provMark(r)}</td></tr>`).join('')}</table></div>`;
 }
 
 // ── 段階7: RSP（均等加重）より相対的に強いセクターにいる監視銘柄（実装B） ──
@@ -1126,7 +1186,7 @@ function renderStage7(){
   const w=allData[allData.length-1]?.watch_list;
   if(!w){el.innerHTML='<div class="stage-note">記録なし</div>';return}
   const flow=new Set(w.flowing||[]);
-  el.innerHTML=`<table class="mp-table" id="watchTable"><tr><th>銘柄</th><th>区分</th><th>セクター</th><th>週次の位置</th><th>TANUKI Score${calcLabel(w.calculated?.tanuki_score)}</th><th>HYPE CoreのPhase${calcLabel(w.calculated?.hype_phase)}</th></tr>${(w.rows||[]).map(r=>`<tr class="${flow.has(r.ticker)?'flow':''}"><td>${escHtml(r.ticker)}</td><td>${[r.held?'保有':'',r.tail?'TAIL':''].filter(Boolean).join('・')}</td><td>${r.sector_etf?secSw(r.sector_etf)+escHtml(r.sector_etf+' '+(r.sector_name||'')):'—'}</td><td class="${r.quadrant?'q-'+r.quadrant:''}">${r.quadrant?escHtml(QJA[r.quadrant]||r.quadrant):'—'}</td><td>${escHtml(r.tanuki_score||'—')}</td><td>${escHtml(r.hype_phase||'—')}</td></tr>`).join('')}</table>
+  el.innerHTML=`<div class="tbl-scroll"><table class="mp-table" id="watchTable"><tr><th>銘柄</th><th>区分</th><th>セクター</th><th>週次の位置</th><th>TANUKI Score${calcLabel(w.calculated?.tanuki_score)}</th><th>HYPE CoreのPhase${calcLabel(w.calculated?.hype_phase)}</th></tr>${(w.rows||[]).map(r=>`<tr class="${flow.has(r.ticker)?'flow':''}"><td>${escHtml(r.ticker)}</td><td>${[r.held?'保有':'',r.tail?'TAIL':''].filter(Boolean).join('・')}</td><td>${r.sector_etf?secSw(r.sector_etf)+escHtml(r.sector_etf+' '+(r.sector_name||'')):'—'}</td><td class="${r.quadrant?'q-'+r.quadrant:''}">${r.quadrant?escHtml(QJA[r.quadrant]||r.quadrant):'—'}</td><td>${escHtml(r.tanuki_score||'—')}</td><td>${escHtml(r.hype_phase||'—')}</td></tr>`).join('')}</table></div>
   <div class="stage-note">監視銘柄＝ポートフォリオの保有銘柄＋TANUKI Tailの監視銘柄。RSP（均等加重）より相対的に強い業種（強い・強まりつつある）にいる銘柄を先に、所属セクターのRS-Momentumの高い順（同じセクター内はティッカー順）に並べる。並び順に銘柄の評価は使っていない。売買を勧めるものではない。</div>`;
 }
 
@@ -1146,8 +1206,8 @@ function renderHeadlines(){
   if(!main.length){el.innerHTML=`<div class="stage-note" id="headlinesStatus">取得できず（取得時刻から${HEADLINES_MAX_AGE_HOURS}時間以内の見出しが無い）</div>`+failedNote(h,'見出し');return}
   const rows=xs=>xs.map(x=>`<tr><td>${fmtJst(x.published_utc)}</td><td style="white-space:normal">${headlineCell(x)}</td><td>${escHtml(x.source)}${x.publisher?`<div class="hl-orig">${escHtml(x.publisher)}</div>`:''}</td></tr>`).join('');
   const head='<tr><th>時刻（JST）</th><th>見出し</th><th>出典</th></tr>';
-  const fold=folded.length?`<details class="hl-fold" id="headlinesFolded"><summary id="headlinesFoldedSummary">関係の薄い見出し ${folded.length}件（表示する）</summary><table class="mp-table" id="headlinesFoldedTable">${head}${rows(folded)}</table></details>`:'';
-  el.innerHTML=`<table class="mp-table" id="headlinesTable">${head}${rows(main)}</table>${fold}${failedNote(h,'見出し')}<div class="stage-note">取得: ${fmtJst(h.fetched_at)}。同じ時間帯に配信された見出しを並べるだけで、値動きとの因果は判定しない。${h.items.some(x=>x.title_ja)?'日本語の見出しはAI（Grok）による訳で、下の小さな文字が原文。訳は表示だけに使い、判定やAIの見解には使わない。':''}${folded.length?'「関係の薄い見出し」はAI（Grok）が市況と関係が薄いと判定したもので、表示の絞り込みにだけ使う。':''}</div>`;
+  const fold=folded.length?`<details class="hl-fold" id="headlinesFolded"><summary id="headlinesFoldedSummary">関係の薄い見出し ${folded.length}件（表示する）</summary><table class="mp-table hl-table" id="headlinesFoldedTable">${head}${rows(folded)}</table></details>`:'';
+  el.innerHTML=`<table class="mp-table hl-table" id="headlinesTable">${head}${rows(main)}</table>${fold}${failedNote(h,'見出し')}<div class="stage-note">取得: ${fmtJst(h.fetched_at)}。同じ時間帯に配信された見出しを並べるだけで、値動きとの因果は判定しない。${h.items.some(x=>x.title_ja)?'日本語の見出しはAI（Grok）による訳で、下の小さな文字が原文。訳は表示だけに使い、判定やAIの見解には使わない。':''}${folded.length?'「関係の薄い見出し」はAI（Grok）が市況と関係が薄いと判定したもので、表示の絞り込みにだけ使う。':''}</div>`;
 }
 // 見出しの出し分け（MARKETPULSE-HEADLINES-RELEVANCE-1、news_headlines.split_for_display()と同じ規則）:
 // relevance.statusがokなら、market=falseを折りたたみ、残りを新しい順に最大HEADLINES_MAX件。ok以外（判定なし・全件false・古いエントリ）は新しい順に最大HEADLINES_MAX件
@@ -1165,7 +1225,7 @@ function renderFutures(){
   const el=document.getElementById("futuresTable");if(!el)return;
   const f=allData[allData.length-1]?.futures;
   if(!f){el.innerHTML='<div class="stage-note">記録なし</div>';return}
-  el.innerHTML=`<table class="mp-table" id="futuresTableInner"><tr><th></th><th>最新値</th><th>前日比</th><th>足の時刻（JST）</th><th>限月</th></tr>${(f.items||[]).map(x=>x.status!=="ok"?`<tr><td>${escHtml(x.region)} ${escHtml(x.name)}</td><td colspan="4" style="color:var(--amb)">取得できず</td></tr>`:`<tr><td>${escHtml(x.region)} ${escHtml(x.name)}</td><td class="num">${Number(x.value).toLocaleString("ja-JP",{maximumFractionDigits:3})}${provMark(x)}</td><td class="num ${x.change_pct>0?'up':x.change_pct<0?'down':'flat'}">${x.change_pct==null?'—':pctS(x.change_pct,2)+'%'}</td><td>${fmtJst(x.bar_time_utc)}</td><td>${escHtml(x.contract||'—')}</td></tr>`).join('')}</table><div class="stage-note">取得: ${fmtJst(f.fetched_at)}（15分足の最新の足。前日比はYahooの前日終値〈先物は清算値〉との比）。</div>`;
+  el.innerHTML=`<div class="tbl-scroll"><table class="mp-table" id="futuresTableInner"><tr><th></th><th>最新値</th><th>前日比</th><th>足の時刻（JST）</th><th>限月</th></tr>${(f.items||[]).map(x=>x.status!=="ok"?`<tr><td>${escHtml(x.region)} ${escHtml(x.name)}</td><td colspan="4" style="color:var(--amb)">取得できず</td></tr>`:`<tr><td>${escHtml(x.region)} ${escHtml(x.name)}</td><td class="num">${Number(x.value).toLocaleString("ja-JP",{maximumFractionDigits:3})}${provMark(x)}</td><td class="num ${x.change_pct>0?'up':x.change_pct<0?'down':'flat'}">${x.change_pct==null?'—':pctS(x.change_pct,2)+'%'}</td><td>${fmtJst(x.bar_time_utc)}</td><td>${escHtml(x.contract||'—')}</td></tr>`).join('')}</table></div><div class="stage-note">取得: ${fmtJst(f.fetched_at)}（15分足の最新の足。前日比はYahooの前日終値〈先物は清算値〉との比）。</div>`;
 }
 function renderCalendar(){
   const el=document.getElementById("calendarTable");if(!el)return;
@@ -1173,7 +1233,7 @@ function renderCalendar(){
   if(!c){el.innerHTML='<div class="stage-note">記録なし</div>';return}
   const ev=c.events||[];
   const rows=ev.length?ev.map(e=>`<tr><td>${escHtml(e.date_et||e.date_local||'—')}</td><td>${escHtml(e.time_et?e.time_et+' ET':'—')}</td><td>${escHtml(e.time_jst?e.time_jst.slice(5)+' JST':'—')}</td><td>${escHtml(e.region||'米国')}</td><td>${escHtml(e.kind)}</td><td style="white-space:normal">${escHtml(e.title)}</td></tr>`).join(''):'<tr><td colspan="6">該当なし</td></tr>';
-  el.innerHTML=`<table class="mp-table" id="calendarTableInner"><tr><th>日付</th><th>時刻（ET）</th><th>時刻（JST）</th><th>地域</th><th>種別</th><th>予定</th></tr>${rows}</table>${failedNote(c,'予定')}<div class="stage-note">${escHtml(c.start_et||'')}〜${escHtml(c.end_et||'')}。経済指標（FRED）は公表時刻が無いため日付のみ。決算は保有銘柄・TAILの監視銘柄・M7に限る。取得: ${fmtJst(c.fetched_at)}。</div>`;
+  el.innerHTML=`<div class="tbl-scroll"><table class="mp-table" id="calendarTableInner"><tr><th>日付</th><th>時刻（ET）</th><th>時刻（JST）</th><th>地域</th><th>種別</th><th>予定</th></tr>${rows}</table></div>${failedNote(c,'予定')}<div class="stage-note">${escHtml(c.start_et||'')}〜${escHtml(c.end_et||'')}。経済指標（FRED）は公表時刻が無いため日付のみ。決算は保有銘柄・TAILの監視銘柄・M7に限る。取得: ${fmtJst(c.fetched_at)}。</div>`;
 }
 
 // ── 今日の結論パネル・段階ごとの結論1行 ──
@@ -1183,15 +1243,22 @@ function buyVerdict(L){
   const isBuy=(bc.action||"").startsWith("BUY");
   return{text:`${escHtml(bc.action||"—")}（確認3つのうち${bc.points}つ）`,cls:isBuy?"cp-grn":"cp-amb"};
 }
+// 結論の1行の表示（UI-MP-MOBILE-1）: 記録の文に残る英語の区分名・記号を、表と同じ日本語に置き換える。数字・判定・記録そのものは変えない
+function lineJa(t){
+  if(!t)return t;
+  const secs=allData[allData.length-1]?.sector_rotation?.sectors||{};
+  return String(t).replace("（Strong・Improving）","（強い・強まりつつある）").replace("（Strong）","").replace("／Strong: ","／強い業種: ")
+    .replace("IVW−IVE","グロース−バリュー").replace(/\bXL[A-Z]{1,2}\b/g,s=>secs[s]?.name?`${secs[s].name}（${s}）`:s);
+}
 function renderConclusions(){
   const el=document.getElementById("cpMain");if(!el)return;
   const L=allData[allData.length-1];if(!L){el.innerHTML='';return}
   const sc=L.stage_conclusions||{};const dq=L.data_quality||{};const old=dq.old_stages||[];
   const w=weatherOf(L);const reason=L.weather?.reason||"";
   const bv=buyVerdict(L);
-  const items=PANEL_ORDER.map(k=>`<li><a href="#stage${k}">${STAGE_TITLES[k]}</a><div class="cp-line" id="cpLine${k}">${escHtml(sc[k]?.line||"—")}${old.includes(k)?'<span class="cp-old">一部前営業日</span>':''}</div></li>`).join('');
-  el.innerHTML=`<div class="cp-title">今日の結論<span class="cp-date">${escHtml(dq.expected_close_date||"")}${dq.expected_close_date?"の米国終値":""}</span></div><div class="cp-weather ${phaseClass(w)}" id="cpWeather">${phaseLabel(w)}</div><div class="cp-reason">${escHtml(reason)}${L.weather?.rule?`（「動きは本物か」と「お金はどこへ動いたか」からルールで判定）`:""}</div><div class="cp-row"><a href="#buy">買いの判断</a><span class="v ${bv.cls}" id="cpBuy">${bv.text}</span></div><div class="cp-row"><a href="#stage8">似た日のその後</a><span class="v" id="cpSimilar">${escHtml(sc[8]?.line||"—")}</span></div><div class="cp-sub">理由を上から順に</div><ol class="cp-lines">${items}</ol>`;
-  STAGE_KEYS.forEach(k=>{const e=document.getElementById("stageLine"+k);if(e)e.innerHTML=escHtml(sc[k]?.line||"—")+(old.includes(k)?'<span class="cp-old">一部前営業日</span>':'')});
+  const items=PANEL_ORDER.map(k=>`<li><a href="#stage${k}">${STAGE_TITLES[k]}</a><div class="cp-line" id="cpLine${k}">${escHtml(lineJa(sc[k]?.line)||"—")}${old.includes(k)?'<span class="cp-old">一部前営業日</span>':''}</div></li>`).join('');
+  el.innerHTML=`<div class="cp-title">今日の結論<span class="cp-date">${escHtml(dq.expected_close_date||"")}${dq.expected_close_date?"の米国終値":""}</span></div><div class="cp-weather ${phaseClass(w)}" id="cpWeather">${phaseLabel(w)}</div><div class="cp-reason">${escHtml(reason)}${L.weather?.rule?`（「動きは本物か」と「お金はどこへ動いたか」からルールで判定）`:""}</div><div class="cp-row"><a href="#buy">買いの判断</a><span class="v ${bv.cls}" id="cpBuy">${bv.text}</span></div><div class="cp-row"><a href="#stage8">似た日のその後</a><span class="v" id="cpSimilar">${escHtml(lineJa(sc[8]?.line)||"—")}</span></div><div class="cp-sub">理由を上から順に</div><ol class="cp-lines">${items}</ol>`;
+  STAGE_KEYS.forEach(k=>{const e=document.getElementById("stageLine"+k);if(e)e.innerHTML=escHtml(lineJa(sc[k]?.line)||"—")+(old.includes(k)?'<span class="cp-old">一部前営業日</span>':'')});
 }
 function renderDqBanner(){
   const el=document.getElementById("dqBanner");if(!el)return;
@@ -1208,7 +1275,7 @@ function renderStage0(){
   const expProv=dq.expected_provisional_elements||{};
   const rows=Object.entries(dq.as_of||{}).map(([k,v])=>{const isProv=(dq.provisional_elements||[]).includes(k);const isOld=(dq.old_elements||[]).includes(k);return`<tr class="${isOld?'old':''}"><td>${escHtml(k)}</td><td>${escHtml(v||"—")}</td><td>${isProv?"暫定":isOld?("古い"+((dq.freshness||{})[k]?.expected?`（期待 ${escHtml(dq.freshness[k].expected)}）`:"")):expProv[k]?`暫定（${escHtml(expProv[k])}）`:"最新"}</td></tr>`}).join('');
   const fr=L.data_freshness;
-  el.innerHTML=`<div class="stage-note">期待する終値日（実行時点で取引が終わった直近のNYSE取引日）: <b>${escHtml(dq.expected_close_date||"—")}</b>　判定: <b id="dqStatus">${escHtml(dq.status)}</b>（${ST[dq.status]||""}）${fr?.checked_at?`　実行: ${escHtml(fr.checked_at)}`:""}</div><details${dq.status!=="complete"?" open":""}><summary class="stage-note" style="cursor:pointer">要素ごとの基準日（${Object.keys(dq.as_of||{}).length}項目）</summary><div style="overflow-x:auto"><table class="mp-table" id="dqTable"><tr><th>要素</th><th>基準日</th><th></th></tr>${rows}</table></div><div class="stage-note">FREDの系列（短期国債DGS3MO・VXN・HYスプレッド）は公表ラグがあるため判定から外す。先物の清算前の値・為替とドル指数の日の区切り前の値は、夜の実行の時点では必ず暫定になるため判定から外す（表では「暫定（清算前）」「暫定（日中）」）。</div></details>`;
+  el.innerHTML=`<div class="stage-note">期待する終値日（実行時点で取引が終わった直近のNYSE取引日）: <b>${escHtml(dq.expected_close_date||"—")}</b>　判定: <b id="dqStatus">${escHtml(dq.status)}</b>（${ST[dq.status]||""}）${fr?.checked_at?`　実行: ${escHtml(fr.checked_at)}`:""}</div><details${dq.status!=="complete"?" open":""}><summary class="stage-note" style="cursor:pointer">要素ごとの基準日（${Object.keys(dq.as_of||{}).length}項目）</summary><div class="tbl-scroll"><table class="mp-table" id="dqTable"><tr><th>要素</th><th>基準日</th><th></th></tr>${rows}</table></div><div class="stage-note">FREDの系列（短期国債DGS3MO・VXN・HYスプレッド）は公表ラグがあるため判定から外す。先物の清算前の値・為替とドル指数の日の区切り前の値は、夜の実行の時点では必ず暫定になるため判定から外す（表では「暫定（清算前）」「暫定（日中）」）。</div></details>`;
 }
 function renderStage1Tags(){
   const el=document.getElementById("stage1Tags");if(!el)return;
@@ -1229,7 +1296,7 @@ function renderStage5(){
   const ind=allData[allData.length-1]?.indicators||{};
   const g=ind["S&P500グロース(IVW)"],v=ind["S&P500バリュー(IVE)"],gv=ind["グロース対バリュー比"];
   const f=x=>x?.change_percent!=null?pctS(x.change_percent,2)+"%":"—";
-  el.innerHTML=`<table class="mp-table" id="stage5Table" style="max-width:520px"><tr><th>指標</th><th>前営業日比</th><th>基準日</th></tr><tr><td>S&amp;P500グロース（IVW）</td><td class="num">${f(g)}</td><td>${escHtml(g?.date||"—")}</td></tr><tr><td>S&amp;P500バリュー（IVE）</td><td class="num">${f(v)}</td><td>${escHtml(v?.date||"—")}</td></tr><tr><td>差（IVW−IVE）</td><td class="num">${gv?.diff_percent!=null?pctS(gv.diff_percent,2)+"pt":"—"}</td><td></td></tr></table><div class="stage-note">差が+0.5pt以上で「グロース優勢」、−0.5pt以下で「バリュー優勢」、それ以外は「拮抗」。</div>`;
+  el.innerHTML=`<div class="tbl-scroll"><table class="mp-table" id="stage5Table" style="max-width:520px"><tr><th>指標</th><th>前営業日比</th><th>基準日</th></tr><tr><td>S&amp;P500グロース（IVW）</td><td class="num">${f(g)}</td><td>${escHtml(g?.date||"—")}</td></tr><tr><td>S&amp;P500バリュー（IVE）</td><td class="num">${f(v)}</td><td>${escHtml(v?.date||"—")}</td></tr><tr><td>差（IVW−IVE）</td><td class="num">${gv?.diff_percent!=null?pctS(gv.diff_percent,2)+"pt":"—"}</td><td></td></tr></table></div><div class="stage-note">差が+0.5pt以上で「グロース優勢」、−0.5pt以下で「バリュー優勢」、それ以外は「拮抗」。</div>`;
 }
 
 // ── SELECT / RENDER ALL ──

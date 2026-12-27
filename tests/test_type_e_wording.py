@@ -147,3 +147,19 @@ def test_screen_wording():
     assert "資金が向かっているセクター" not in html and "RSP（均等加重）より相対的に強いセクター" in html
     assert "縮小に転じているか" not in html and "0.30%以上低いか" in html
     assert "5日の騰落" in html and "絶対の騰落ではありません" in html
+
+
+def test_conclusion_lines_have_no_english_quadrant_names_on_screen():
+    """UI-MP-MOBILE-1: 結論の1行に残る英語の区分名・記号は、画面で日本語に置き換える（記録の文・数字は変えない）。
+    画面（lineJa）と実ブラウザの確認（line_ja）が同じ置き換えを持ち、結論の1行を出すすべての所を通ること"""
+    mpe = _load("mpe_line_ja_test", "browser_checks/market_pulse_elements.py")
+    L = {"sector_rotation": {"sectors": {"XLC": {"name": "通信"}, "XLI": {"name": "資本財"}}}}
+    assert mpe.line_ja("拮抗（IVW−IVE +0.05pt）／RSP（均等加重）より相対的に強い（Strong）: XLC・XLI／業種の実際の騰落: 1日 平均+0.84%", L) \
+        == "拮抗（グロース−バリュー +0.05pt）／RSP（均等加重）より相対的に強い: 通信（XLC）・資本財（XLI）／業種の実際の騰落: 1日 平均+0.84%"
+    assert mpe.line_ja("バリュー優勢（IVW−IVE -2.66pt）／Strong: なし", L) == "バリュー優勢（グロース−バリュー -2.66pt）／強い業種: なし"
+    assert "（強い・強まりつつある）" in mpe.line_ja("RSP（均等加重）より相対的に強いセクター（Strong・Improving）にいる監視銘柄：AAA", L)
+    assert mpe.line_ja(None, L) is None
+    html = (ROOT / "docs/market-monitor/market-pulse/index.html").read_text(encoding="utf-8")
+    for a, b in (("（Strong・Improving）", "（強い・強まりつつある）"), ("（Strong）", ""), ("／Strong: ", "／強い業種: "), ("IVW−IVE", "グロース−バリュー")):
+        assert f'.replace("{a}","{b}")' in html
+    assert "escHtml(sc[" not in html

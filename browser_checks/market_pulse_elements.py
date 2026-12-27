@@ -249,6 +249,19 @@ def expected_asset_flow_judge(entries: list) -> tuple:
     return j, risk, safe, len(rec)
 
 
+def line_ja(line: Optional[str], latest: dict) -> Optional[str]:
+    """結論の1行の表示（index.htmlのlineJa）: 記録の文に残る英語の区分名・記号だけを日本語に置き換える（数字・判定は同じ）"""
+    if not line:
+        return line
+    secs = (latest.get("sector_rotation") or {}).get("sectors") or {}
+    for a, b in (("（Strong・Improving）", "（強い・強まりつつある）"), ("（Strong）", ""), ("／Strong: ", "／強い業種: "),
+                 ("IVW−IVE", "グロース−バリュー")):
+        line = line.replace(a, b, 1)
+    return re.sub(r"\bXL[A-Z]{1,2}\b",
+                  lambda m: f"{secs[m.group(0)]['name']}（{m.group(0)}）" if (secs.get(m.group(0)) or {}).get("name") else m.group(0),
+                  line, flags=re.ASCII)
+
+
 def pct_text(p: Optional[float]) -> str:
     return "—" if p is None else ("+" if p >= 0 else "") + js_fixed(p, 2) + "%"
 
@@ -641,7 +654,7 @@ def run_market_pulse_element_checks(page, results: list, cls, now: Optional[date
     sc = L.get("stage_conclusions") or {}
     dq = L.get("data_quality") or {}
     old = set(str(x) for x in dq.get("old_stages") or [])
-    exp_lines = {k: ((sc.get(k) or {}).get("line") or "—") + ("一部前営業日" if k in old else "") for k in STAGE_KEYS}
+    exp_lines = {k: (line_ja((sc.get(k) or {}).get("line"), L) or "—") + ("一部前営業日" if k in old else "") for k in STAGE_KEYS}
     act_lines = {k: (v or "").replace("\n", "") for k, v in dom["cpLines"].items()}
     _res(results, cls, "S-panel 今日の結論パネルの結論1行（段階0・1・2・3・4・5・8）", exp_lines, act_lines, act_lines == exp_lines)
     act_stage = {k: (v or "").replace("\n", "") for k, v in dom["stageLines"].items()}
