@@ -62,7 +62,7 @@
     }
   },
   "upside_percent": 122.6,
-  "calculation_date": "2026-12-25T23:43:25+09:00",
+  "calculation_date": "2026-12-28T02:58:51+09:00",
   "formula": "Koichi式 v8.2.0（動的WACC + two_stage DCF + FCFベース自動判定 + 成長オプション）",
   "dcf_type": "two_stage",
   "growth": {
@@ -381,7 +381,7 @@
     "shares_cover": 2041898070.0,
     "shares_cover_date": "2026-10-30",
     "outstanding_gap_pct": -0.4,
-    "per_adjusted_ttm": null,
+    "per_adjusted_ttm": 313.33,
     "peg": 0.73,
     "ps_ttm_sec": 2.2369082780622125,
     "ev_ebitda": 17.226,
@@ -403,12 +403,12 @@
     "revenue_ttm": 56526000000,
     "revenue_ttm_end": "2026-09-30",
     "analyst_vs_iv": -30.8,
-    "max_eps": 2.6971,
-    "per_max_eps_ttm": 22.9,
+    "max_eps": 2.6678,
+    "per_max_eps_ttm": 23.1,
     "max_eps_reliability": "HIGH",
     "max_eps_ttm_end": "2026-09-30",
-    "max_eps_shares": 2050324000,
-    "max_eps_shares_basis": "current_diluted_fallback"
+    "max_eps_shares": 2072907250.0,
+    "max_eps_shares_basis": "ttm_weighted_avg"
   },
   "validation": {
     "model": "basic_checks_only",
@@ -437,8 +437,8 @@
   "risk_free_rate_live_date": "2026-12-24",
   "risk_free_rate_live_source": "tnx",
   "tanuki_score": "HOLD",
-  "funda_score": 25,
-  "score_comment": "割安圏(123%)で買い余地大、FCF黒字",
+  "funda_score": 40,
+  "score_comment": "割安圏(123%)で買い余地大、FCF黒字、売上安定成長",
   "timing_score": 50,
   "upside_band": {
     "key": "strong",
@@ -506,7 +506,8 @@
     "SHARES-OPCO-UNITS-1",
     "BASIS-GENERATION-TTM-1",
     "SEGMENT-GROWTH-RULE-1",
-    "LENDING-MODEL-STRUCTURAL-DEFICIT-MISCLASS-1"
+    "LENDING-MODEL-STRUCTURAL-DEFICIT-MISCLASS-1",
+    "ANNUAL-BASIS-GENERATION-1"
   ],
   "iv_move": null,
   "fcf_history": [
@@ -664,7 +665,7 @@
   "handset_growth_age": {
     "status": "fresh",
     "updated": "2026-12-25",
-    "age_days": 0,
+    "age_days": 3,
     "label": null
   },
   "growth_sanity": {
@@ -685,7 +686,7 @@
     "ttm_rev_yoy": 0.1394073775448499,
     "growth_model": "median",
     "growth_model_reason": "CAGR_max=36.1%のため候補の重み付き平均モデル適用",
-    "hype_phase_used": null,
+    "hype_phase_used": 4,
     "signals": [
       "業界平均Software (System & Application)(21.6%)の0.8倍以内 ✅",
       "過去実績(3yr:17.7% / 5yr:36.1%)と整合 ✅"

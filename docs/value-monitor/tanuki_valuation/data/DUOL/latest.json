@@ -62,7 +62,7 @@
     }
   },
   "upside_percent": 251.9,
-  "calculation_date": "2026-12-25T23:46:42+09:00",
+  "calculation_date": "2026-12-28T02:58:54+09:00",
   "formula": "Koichi式 v8.2.0（動的WACC + two_stage DCF + FCFベース自動判定 + 成長オプション）",
   "dcf_type": "two_stage",
   "growth": {
@@ -390,7 +390,7 @@
     "shares_cover": 47178260.0,
     "shares_cover_date": "2026-11-03",
     "outstanding_gap_pct": -5.5,
-    "per_adjusted_ttm": null,
+    "per_adjusted_ttm": 1908.18,
     "peg": 0.24,
     "ps_ttm_sec": 7.137104413784703,
     "ev_ebitda": 40.14,
@@ -406,18 +406,18 @@
     "dividend_yield": 0.0,
     "payout_ratio": 0.0,
     "insider_buy_count": 0,
-    "insider_sell_count": 26,
+    "insider_sell_count": 23,
     "insider_net_direction": "Sell優勢",
     "insider_latest_date": "2026-12-16",
     "revenue_ttm": 1182296000,
     "revenue_ttm_end": "2026-09-30",
     "analyst_vs_iv": -73.9,
-    "max_eps": 6.0551,
-    "per_max_eps_ttm": 27.9,
+    "max_eps": 6.1308,
+    "per_max_eps_ttm": 27.6,
     "max_eps_reliability": "HIGH",
     "max_eps_ttm_end": "2026-09-30",
-    "max_eps_shares": 49930000,
-    "max_eps_shares_basis": "current_diluted_fallback"
+    "max_eps_shares": 49314000.0,
+    "max_eps_shares_basis": "ttm_weighted_avg"
   },
   "validation": {
     "model": "basic_checks_only",
@@ -446,9 +446,19 @@
   "risk_free_rate_live": 0.050279998779296876,
   "risk_free_rate_live_date": "2026-12-24",
   "risk_free_rate_live_source": "tnx",
-  "tanuki_score": "HOLD",
-  "funda_score": 25,
-  "score_comment": "割安圏(252%)で買い余地大、FCF黒字",
+  "premise_marks": [
+    {
+      "kind": "iv_multiple",
+      "threshold": 3.0,
+      "multiple": 3.52,
+      "iv": 594.7259839428491,
+      "price": 169.0,
+      "text": "理論株価 $594.73 は株価 $169.00 の 3.5倍です（条件 3倍以上）。誤りではありませんが、前提（成長率・FCFの基準・割引率）を確かめてから使ってください。値は変えていません。"
+    }
+  ],
+  "tanuki_score": "BUY",
+  "funda_score": 90,
+  "score_comment": "割安圏(252%)で買い余地大、FCF黒字、売上成長加速",
   "timing_score": 50,
   "upside_band": {
     "key": "strong",
@@ -516,7 +526,8 @@
     "SHARES-OPCO-UNITS-1",
     "BASIS-GENERATION-TTM-1",
     "SEGMENT-GROWTH-RULE-1",
-    "LENDING-MODEL-STRUCTURAL-DEFICIT-MISCLASS-1"
+    "LENDING-MODEL-STRUCTURAL-DEFICIT-MISCLASS-1",
+    "ANNUAL-BASIS-GENERATION-1"
   ],
   "iv_move": null,
   "fcf_history": [
@@ -668,7 +679,7 @@
     "ttm_rev_yoy": 0.22610345017116562,
     "growth_model": "median",
     "growth_model_reason": "CAGR_max=50.0%のため候補の重み付き平均モデル適用",
-    "hype_phase_used": null,
+    "hype_phase_used": 4,
     "signals": [
       "業界平均Software (System & Application)(21.6%)の1.3倍以内 ✅",
       "過去実績(3yr:41.1% / 5yr:45.0%)と整合 ✅",

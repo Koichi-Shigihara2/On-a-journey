@@ -62,7 +62,7 @@
     }
   },
   "upside_percent": 229.9,
-  "calculation_date": "2026-12-25T17:47:58+09:00",
+  "calculation_date": "2026-12-28T02:58:33+09:00",
   "formula": "Koichi式 v8.2.0（動的WACC + two_stage DCF + FCFベース自動判定 + 成長オプション）",
   "dcf_type": "two_stage",
   "growth": {
@@ -251,7 +251,7 @@
       "total_transient_amount": 50483000.0,
       "ai_assessment": {
         "assessment": "transient",
-        "reasoning": "マクロ変動による一時的影響と一過性のリストラ費用のみで、事業の構造的悪化を示す記述はない。"
+        "reasoning": "マクロ変動による一時的影響および一過性のリストラ費用と明記されており、事業の構造的悪化を示す内容ではない。"
       }
     },
     "action": "flagged",
@@ -480,6 +480,16 @@
   "risk_free_rate_live": 0.050279998779296876,
   "risk_free_rate_live_date": "2026-12-24",
   "risk_free_rate_live_source": "tnx",
+  "premise_marks": [
+    {
+      "kind": "iv_multiple",
+      "threshold": 3.0,
+      "multiple": 3.3,
+      "iv": 50.566057589584375,
+      "price": 15.329999923706055,
+      "text": "理論株価 $50.57 は株価 $15.33 の 3.3倍です（条件 3倍以上）。誤りではありませんが、前提（成長率・FCFの基準・割引率）を確かめてから使ってください。値は変えていません。"
+    }
+  ],
   "tanuki_score": "HOLD",
   "funda_score": 40,
   "score_comment": "割安圏(230%)で買い余地大、FCF黒字、売上安定成長",
@@ -550,7 +560,8 @@
     "SHARES-OPCO-UNITS-1",
     "BASIS-GENERATION-TTM-1",
     "SEGMENT-GROWTH-RULE-1",
-    "LENDING-MODEL-STRUCTURAL-DEFICIT-MISCLASS-1"
+    "LENDING-MODEL-STRUCTURAL-DEFICIT-MISCLASS-1",
+    "ANNUAL-BASIS-GENERATION-1"
   ],
   "iv_move": null,
   "fcf_history": [

@@ -62,7 +62,7 @@
     }
   },
   "upside_percent": 181.4,
-  "calculation_date": "2026-12-25T23:53:28+09:00",
+  "calculation_date": "2026-12-28T02:59:16+09:00",
   "formula": "Koichi式 v8.2.0（動的WACC + two_stage DCF + FCFベース自動判定 + 成長オプション）",
   "dcf_type": "two_stage",
   "growth": {
@@ -110,12 +110,12 @@
   },
   "growth_scenarios": {
     "primary": {
-      "rate": 0.17900821377474904,
+      "rate": 0.17900821377474901,
       "source": "segment_weighted"
     },
     "segment": {
       "enabled": true,
-      "weighted_growth": 0.17900821377474904,
+      "weighted_growth": 0.17900821377474901,
       "fiscal_year": null,
       "source": "growth_override"
     }
@@ -208,14 +208,24 @@
     "threshold_pct": 0.6,
     "deviation_pct": 72.02767811563695,
     "transient_evidence": {
-      "found": false,
-      "source": null,
-      "items": [],
-      "total_transient_amount": 0.0,
-      "ai_assessment": null
+      "found": true,
+      "source": "adjusted_eps_analyzer",
+      "items": [
+        {
+          "category": "金融関連",
+          "item_name": "貸倒引当金繰入（異常変動分）",
+          "amount": 1144000,
+          "reason": "マクロ変動による一時的影響"
+        }
+      ],
+      "total_transient_amount": 1144000,
+      "ai_assessment": {
+        "assessment": "transient",
+        "reasoning": "マクロ変動による一時的影響と明記された貸倒引当金繰入であり、事業運営上の構造的問題を示すものではない。"
+      }
     },
     "action": "flagged",
-    "note": "TTM 2026-10-31 FCF($381M)が5年平均($222M)から72%乖離。一過性費用はEPSアナライザーの同じ期の調整に無い。要確認。"
+    "note": "TTM 2026-10-31 FCF($381M)が5年平均($222M)から72%乖離。一過性費用$1Mはあるが、上方乖離のため一過性費用では除外しない。要確認。"
   },
   "fcf_estimation": {
     "period_label": "TTM 2026-10-31",
@@ -353,7 +363,7 @@
     },
     "_shares_source": "sec_weighted_plus_issuance",
     "_beta_source": "beta_config()",
-    "high_growth_rate_used": 0.17900821377474904,
+    "high_growth_rate_used": 0.17900821377474901,
     "high_growth_years": 6,
     "terminal_growth_used": 0.035,
     "moat_score": 0.48,
@@ -384,7 +394,7 @@
     "shares_cover": 524400888.0,
     "shares_cover_date": "2026-12-04",
     "outstanding_gap_pct": -1.5,
-    "per_adjusted_ttm": null,
+    "per_adjusted_ttm": 24.31,
     "peg": 1.14,
     "ps_ttm_sec": 2.7904380191302907,
     "ev_ebitda": 15.016,
@@ -406,12 +416,12 @@
     "revenue_ttm": 1771191000,
     "revenue_ttm_end": "2026-10-31",
     "analyst_vs_iv": -54.0,
-    "max_eps": 0.8949,
-    "per_max_eps_ttm": 10.4,
+    "max_eps": 0.8968,
+    "per_max_eps_ttm": 10.3,
     "max_eps_reliability": "HIGH",
     "max_eps_ttm_end": "2026-10-31",
-    "max_eps_shares": 532586082,
-    "max_eps_shares_basis": "current_diluted_fallback"
+    "max_eps_shares": 531480500.0,
+    "max_eps_shares_basis": "ttm_weighted_avg"
   },
   "validation": {
     "model": "basic_checks_only",
@@ -436,13 +446,13 @@
     "overall": "PASS",
     "ai_comment": null
   },
-  "phase1_growth": 0.17900821377474904,
+  "phase1_growth": 0.17900821377474901,
   "risk_free_rate_live": 0.050279998779296876,
   "risk_free_rate_live_date": "2026-12-24",
   "risk_free_rate_live_source": "tnx",
-  "tanuki_score": "HOLD",
-  "funda_score": 25,
-  "score_comment": "割安圏(181%)で買い余地大、FCF黒字",
+  "tanuki_score": "BUY",
+  "funda_score": 80,
+  "score_comment": "割安圏(181%)で買い余地大、FCF黒字、売上安定成長",
   "timing_score": 50,
   "upside_band": {
     "key": "strong",
@@ -510,7 +520,8 @@
     "SHARES-OPCO-UNITS-1",
     "BASIS-GENERATION-TTM-1",
     "SEGMENT-GROWTH-RULE-1",
-    "LENDING-MODEL-STRUCTURAL-DEFICIT-MISCLASS-1"
+    "LENDING-MODEL-STRUCTURAL-DEFICIT-MISCLASS-1",
+    "ANNUAL-BASIS-GENERATION-1"
   ],
   "iv_move": null,
   "fcf_history": [
@@ -602,7 +613,7 @@
   "segment_configured": false,
   "phase1_growth_original": 0.1643,
   "phase1_growth_auto_adjusted": true,
-  "recommended_g": 0.17900821377474904,
+  "recommended_g": 0.17900821377474901,
   "fcf_margin_bear_mult_applied": false,
   "fcf_margin_note": null,
   "guidance_gap": {
@@ -648,22 +659,22 @@
   "growth_sanity": {
     "verdict": "PLAUSIBLE",
     "floor_hit": false,
-    "phase1_growth": 0.17900821377474904,
+    "phase1_growth": 0.17900821377474901,
     "industry_benchmark": 0.21630769255217946,
     "damodaran_industry": "Software (System & Application)",
     "damodaran_year": 2025,
     "rev_cagr_3yr": 0.15014346616969476,
     "rev_cagr_5yr": 0.21525195684732834,
     "g_fundamental": 0.0017161536366112774,
-    "recommended_g_median": 0.17900821377474904,
-    "recommended_g": 0.17900821377474904,
+    "recommended_g_median": 0.17900821377474901,
+    "recommended_g": 0.17900821377474901,
     "growth_blend_s": 0.0,
-    "rec_evidence_weight": 4.034323072732225,
+    "rec_evidence_weight": 4.034323072732226,
     "rev_cagr_2yr": null,
     "ttm_rev_yoy": 0.14041494780476094,
     "growth_model": "median",
     "growth_model_reason": "CAGR_max=21.5%のため候補の重み付き平均モデル適用",
-    "hype_phase_used": null,
+    "hype_phase_used": 4,
     "signals": [
       "業界平均Software (System & Application)(21.6%)の0.8倍以内 ✅",
       "過去実績(3yr:15.0% / 5yr:21.5%)と整合 ✅",

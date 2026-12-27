@@ -62,7 +62,7 @@
     }
   },
   "upside_percent": -61.8,
-  "calculation_date": "2026-12-25T17:42:23+09:00",
+  "calculation_date": "2026-12-28T02:53:33+09:00",
   "formula": "Koichi式 v8.2.0（動的WACC + two_stage DCF + FCFベース自動判定 + 成長オプション）",
   "dcf_type": "two_stage",
   "growth": {
@@ -419,6 +419,70 @@
     "max_eps_shares": 2440825000.0,
     "max_eps_shares_basis": "ttm_weighted_avg"
   },
+  "ocf_includes_discontinued": {
+    "threshold": 0.05,
+    "flagged_points": [
+      "2023-10-01",
+      "2022-10-02"
+    ],
+    "points": [
+      {
+        "date": "2023-10-01",
+        "share": 0.1411,
+        "basis": "revenue",
+        "periods": [
+          {
+            "start": "2022-01-03",
+            "end": "2023-01-01",
+            "active_end": "2023-01-01",
+            "weight": 0.253,
+            "revenue": 14953000000,
+            "revenue_source": "XBRL DisposalGroupIncludingDiscontinuedOperationRevenue",
+            "net_income": 1571000000,
+            "gain_removed": true
+          },
+          {
+            "start": "2023-01-02",
+            "end": "2023-12-31",
+            "active_end": "2023-10-01",
+            "weight": 1.0,
+            "revenue": 10036000000,
+            "revenue_source": "XBRL DisposalGroupIncludingDiscontinuedOperationRevenue",
+            "net_income": 21827000000,
+            "gain_removed": true
+          }
+        ]
+      },
+      {
+        "date": "2022-10-02",
+        "share": 0.1582,
+        "basis": "revenue",
+        "periods": [
+          {
+            "start": "2021-01-04",
+            "end": "2022-01-02",
+            "active_end": "2022-01-02",
+            "weight": 0.253,
+            "revenue": 15035000000,
+            "revenue_source": "XBRL DisposalGroupIncludingDiscontinuedOperationRevenue",
+            "net_income": 3077000000,
+            "gain_removed": true
+          },
+          {
+            "start": "2022-01-03",
+            "end": "2023-01-01",
+            "active_end": "2023-01-01",
+            "weight": 0.75,
+            "revenue": 14953000000,
+            "revenue_source": "XBRL DisposalGroupIncludingDiscontinuedOperationRevenue",
+            "net_income": 1571000000,
+            "gain_removed": true
+          }
+        ]
+      }
+    ],
+    "note": "営業CFに売却・分社した事業が含まれる点があります（売上は継続事業だけ）。含む分の営業CFは開示されないため、値は変えていません。大きさは、非継続事業の売上の割合（売上が無ければ純損益÷営業CF）を日数で按分した目安です。"
+  },
   "validation": {
     "model": "basic_checks_only",
     "checks": {
@@ -516,7 +580,8 @@
     "SHARES-OPCO-UNITS-1",
     "BASIS-GENERATION-TTM-1",
     "SEGMENT-GROWTH-RULE-1",
-    "LENDING-MODEL-STRUCTURAL-DEFICIT-MISCLASS-1"
+    "LENDING-MODEL-STRUCTURAL-DEFICIT-MISCLASS-1",
+    "ANNUAL-BASIS-GENERATION-1"
   ],
   "iv_move": null,
   "fcf_history": [

@@ -1,5 +1,5 @@
 APLD INTEGRATED INVESTMENT REPORT
-Generated: 2026-12-25T17:45:44+09:00
+Generated: 2026-12-28T02:56:34+09:00
 Price: $11.76
 Validation_Status: FAIL ⚠️ (要注意チェック: anomaly_detection)
 
@@ -7,10 +7,10 @@ Validation_Status: FAIL ⚠️ (要注意チェック: anomaly_detection)
 Classification: UNDETERMINED
 Funda_Score: 20/100
 Timing_Score (components):
-  Deviation_Rate: -166.3%
+  Deviation_Rate: -162.1%
   MA200_Deviation: -57.6%
   HypeCore_Phase: Phase2 (期待拡大期)
-  Analyst_Consensus: Strong Buy | Target: $50 median ($18-$93) | 17 analysts | vs IV: +740.9%
+  Analyst_Consensus: Strong Buy | Target: $50 median ($18-$93) | 17 analysts | vs IV: +784.4%
 Comment: 理論株価が0以下（FCF の基準では評価できない）ため判定なし
 Definition:
 
@@ -32,7 +32,7 @@ Matrix: ④キャッシュ創出力系
 Quadrant: 左下
 Label: 割高×低FCF
 Key_Metric_Y: FCF_Margin = -454.1%
-Deviation_Rate: -166.3%
+Deviation_Rate: -162.1%
 Thresholds:
   RICE_Threshold: 3.0/1.0/0 (>=3.0=high, 1.0-3.0=medium, 0-1.0=low, <0=undefined OCF-negative)
   ROE_Threshold: 15% (above=high profitability)
@@ -57,30 +57,29 @@ Positive deviation = undervalued (intrinsic > current)
 
 [3. TANUKI VALUATION]
 Current_Price: $11.76
-Intrinsic_Value_BASE: $-7.80
-Deviation_BASE: -166.3%
+Intrinsic_Value_BASE: $-7.31
+Deviation_BASE: -162.2%
 Scenarios:
-BEAR: Growth=14.0%, IV=$-8.15, Deviation=-169.3%
-BASE: Growth=20.0%, IV=$-7.80, Deviation=-166.3%
-BULL: Growth=24.0%, IV=$-7.56, Deviation=-164.3%
-Return_Outlook(BASE): 1年後: $-9.36 (-179.6%) / 3年後: $-13.48 (-214.6%) / 5年後: $-16.66 (-241.7%)
-  5yr_Annualized_Return: -13.3+63.0j%/yr
-Growth_Rate_Rec: 55.9% (recommended)
+BEAR: Growth=14.0%, IV=$-8.03, Deviation=-168.3%
+BASE: Growth=20.0%, IV=$-7.31, Deviation=-162.2%
+BULL: Growth=24.0%, IV=$-6.76, Deviation=-157.5%
+Return_Outlook(BASE): 1年後: $-8.77 (-174.6%) / 3年後: $-12.63 (-207.4%) / 5年後: $-15.61 (-232.7%)
+  5yr_Annualized_Return: -14.4+62.2j%/yr
+Growth_Rate_Rec: 50.0% (recommended)
 TTM_YoY_Growth: 167.5%
 (DCF Base vs TTM actual: -147.5pt discount)
 Discount_Rate_Primary: 10.00% (DCF discount rate used)
 WACC_CAPM_Reference: 18.55%
-  参考①β込みWACC_IV: $-9.88 (Deviation: -184.0%)
-  参考②Rf理論上限_IV（Rf 5.03%、^TNX 2026-12-24）: $1.51 (Deviation: -87.1%)
+  参考①β込みWACC_IV: $-9.69 (Deviation: -182.4%)
+  参考②Rf理論上限_IV（Rf 5.03%、^TNX 2026-12-24）: $3.43 (Deviation: -70.9%)
 Terminal_Growth_Rate: 3.0%
 Beta: 2.5
-FCF_TTM_End: 2026-08-31 (FCF/RICE算出に用いたTTM期末日)
 ⚠️ 構造的赤字銘柄: 5年・2年平均とも実績FCFが負です。
    [会計処理上の問題ではなく実際にキャッシュを消費している状態のため、
     以下のDCF/IVは参考値程度に留めてください。STONKS SILOの赤字銘柄
     評価枠組み（赤字品質スコア・損益分岐予測等）を参照することを推奨します。]
-FCF_Base: $48.90M (5yr平均) [実績avg: $-1,162.9M]
-FCF_Breakdown（TTM 2026-08-31）: OCF=$235M / CapEx=$4,691M / SBC(非現金)=$271M / D&A=$105M
+FCF_Base: $48.90M (3yr平均) [実績avg: $-1,233.7M]
+FCF_Breakdown（FY2026）: OCF=$90M / CapEx=$2,866M / SBC(非現金)=$220M / D&A=$67M
   [SBCは非現金項目としてOCFに既に加算済みのため、FCF計算には別途
    加減算していません（参考表示のみ）。ΔNWCの汎用開示は既存データからの
    直接算出が困難なため見送り、OCF自体の年次推移で代替してください。]
@@ -89,21 +88,21 @@ DCF_Reliability: LOW ⚠️ (FCF実績マイナス: revenue_floor適用, IV参�
   [Policy A: LOW時はBUY/TRIM/HOLD/WATCHをWATCHへ丸め。SELL/PASSは維持。
    FCF実績がマイナスのためIVはrevenue_floorベース推定値。IV絶対値より方向感参考用。]
 Guidance_Gap: 成長率 20.0% − アナリストの売上予想の伸び（次の会計年度・9人）94.7% = -74.7pt／EPS予想の改定（次の会計年度・30日）引き上げ1・引き下げ0
-Upside_Context: β込みWACCの上昇余地 -184%／逆算した成長率 181.7%・TANUKI 20.0%との差 -161.7pt・アナリストの売上予想 94.7%との差 -87.0pt／コンセンサスの売上成長 60.0% なら: 利益の水準が今の 3.52 倍／10 年続く
-DCF_FCF_PV: $0.23B (4yr discounted FCF sum, pre-alpha, Rm=10%)
-DCF_TV_PV:  $0.88B (terminal value present value, pre-alpha, Rm=10%)
-DCF_v0:     $1.11B (= FCF_PV + TV_PV, Rm=10% enterprise value)
+Upside_Context: β込みWACCの上昇余地 -182%／逆算した成長率 88.0%・TANUKI 20.0%との差 -68.0pt・アナリストの売上予想 94.7%との差 +6.7pt／コンセンサスの売上成長 60.0% なら: 利益の水準が今の 1.87 倍／6 年続く
+DCF_FCF_PV: $0.24B (4yr discounted FCF sum, pre-alpha, Rm=10%)
+DCF_TV_PV:  $1.02B (terminal value present value, pre-alpha, Rm=10%)
+DCF_v0:     $1.26B (= FCF_PV + TV_PV, Rm=10% enterprise value)
 Alpha_Premium: 0.0000 (HypeCore expectation premium; Rm basis)
 RPO_PV: $0
 Growth_Option_PV: $0
-Equity_Value: $-2.36B (= v0 + RPO_PV + GO_PV + Net_Cash $-3.47B)
+Equity_Value: $-2.21B (= v0 + RPO_PV + GO_PV + Net_Cash $-3.47B)
 Shares_Used: 302.4M (source: sec_weighted_plus_issuance)
-→ Intrinsic_Value: $-7.80 (= Equity_Value ÷ Shares_Used)
+→ Intrinsic_Value: $-7.31 (= Equity_Value ÷ Shares_Used)
 Sensitivity_Matrix (WACC×成長期間 → IV/share):
   WACC\Years  2yr  4yr  6yr
-  9.0%       $-7.99  $-7.17  $-6.23
-  10.0%       $-8.49  $-7.80  $-7.03
-  11.0%       $-8.87  $-8.28  $-7.62
+  9.0%       $-7.74  $-6.58  $-5.16
+  10.0%       $-8.28  $-7.31  $-6.14
+  11.0%       $-8.69  $-7.85  $-6.87
 Financial_Health:
   Net_Debt: $+3.47B (negative=net cash)
   Total_Debt: $6.42B  Cash: $2.95B
@@ -177,13 +176,13 @@ market-priced future potential.
 Phase1成長率 : 20.0%
 成長モデル: セグメント加重モデル（Layer 1）  HypePhase=2
 DCF適用値:  20.0%（セグメント加重平均 → DCF G として直接使用）
-推奨成長率: 55.9%（Layer 2 参考値・DCF未適用）
-推奨成長率の候補: 今の伸び(TTM売上の前年比) 294.5%
-判定         : PLAUSIBLE
+推奨成長率: 50.0%（Layer 2 参考値・DCF未適用）
+推奨成長率の候補: 今の伸び(TTM売上の前年比) 294.5% / 2年CAGR 92.1%
+判定         : FLOOR_HIT_REVIEW
 業界ベンチマーク: Computer Services / 11.7% (Damodaran 2025)
 signals:
   - 業界平均Computer Services(11.7%)の1.7倍 ℹ️
-  - 過去実績(3yr:122.6% / 5yr:N/A)と整合 ✅
+  - 実測データ不足のためテンプレートのデフォルト成長率（15%）が未検証のまま使用中 ⚠️
 Definition:
 
 Growth Rate Methodology:
@@ -338,7 +337,7 @@ Note: Uses ForwardEPS from yfinance (analyst consensus).
 Short_Report_Target: yes
 Short_Interest: 26.3%
 Institutional_Ownership: N/A (not in data source)
-Analyst_Consensus: Strong Buy | Target: $50 median ($18-$93) | 17 analysts | vs IV: +740.9%
+Analyst_Consensus: Strong Buy | Target: $50 median ($18-$93) | 17 analysts | vs IV: +784.4%
 Insider_Activity: Buy優勢 | 買い4件 / 売り2件 | 直近90日
 Runway_Months: 7.9
 Runway_Basis: 直近4四半期（営業CF−設備投資）・期末 2026-08-31

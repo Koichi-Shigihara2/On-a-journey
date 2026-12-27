@@ -62,7 +62,7 @@
     }
   },
   "upside_percent": 49.1,
-  "calculation_date": "2026-12-25T17:36:37+09:00",
+  "calculation_date": "2026-12-28T02:48:14+09:00",
   "formula": "Koichi式 v8.2.0（動的WACC + two_stage DCF + FCFベース自動判定 + 成長オプション）",
   "dcf_type": "two_stage",
   "growth": {
@@ -412,6 +412,18 @@
   "risk_free_rate_live": 0.050279998779296876,
   "risk_free_rate_live_date": "2026-12-24",
   "risk_free_rate_live_source": "tnx",
+  "premise_marks": [
+    {
+      "kind": "rd_capitalization",
+      "threshold": 0.5,
+      "share": 0.9792,
+      "rd_adjustment": 200939000.0,
+      "fcf_base": 205213000.0,
+      "rd_current": 581101000.0,
+      "rd_revenue_ratio": 10.8769,
+      "text": "R&D資本化の足し戻し $201M が FCFの基準 $205M の 98% を占めています（基準の条件 50%以上）。営業CFは株式報酬を足し戻した値で、資本化する R&D にも株式報酬が含まれるため、二重に足している可能性があります。値は変えていません。"
+    }
+  ],
   "tanuki_score": "WATCH",
   "funda_score": 100,
   "score_comment": "DCF信頼性LOW(実績FCF赤字)のためupside依存判定を抑制→WATCH",
@@ -482,7 +494,8 @@
     "SHARES-OPCO-UNITS-1",
     "BASIS-GENERATION-TTM-1",
     "SEGMENT-GROWTH-RULE-1",
-    "LENDING-MODEL-STRUCTURAL-DEFICIT-MISCLASS-1"
+    "LENDING-MODEL-STRUCTURAL-DEFICIT-MISCLASS-1",
+    "ANNUAL-BASIS-GENERATION-1"
   ],
   "iv_move": null,
   "fcf_history": [

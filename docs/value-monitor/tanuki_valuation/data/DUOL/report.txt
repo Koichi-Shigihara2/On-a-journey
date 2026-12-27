@@ -1,17 +1,17 @@
 DUOL INTEGRATED INVESTMENT REPORT
-Generated: 2026-12-25T23:46:42+09:00
+Generated: 2026-12-28T02:58:54+09:00
 Price: $169.00
 Validation_Status: PASS (品質ゲート: 全チェック通過)
 
 [1. TANUKI SCORE]
-Classification: HOLD
-Funda_Score: 25/100
+Classification: BUY
+Funda_Score: 90/100
 Timing_Score (components):
   Deviation_Rate: +251.9%
   MA200_Deviation: +28.8%
-  HypeCore_Phase: N/A
+  HypeCore_Phase: Phase4 (期待剥落期)
   Analyst_Consensus: Hold | Target: $155 median ($108-$210) | 18 analysts | vs IV: -73.9%
-Comment: 割安圏(252%)で買い余地大、FCF黒字
+Comment: 割安圏(252%)で買い余地大、FCF黒字、売上成長加速
 Definition:
 
 Funda_Score: Composite score of financial health,
@@ -67,6 +67,8 @@ BASE: Growth=27.7%, IV=$594.73 （推奨値ベース）
 BULL: Growth=33.2%, IV=$682.40 （推奨値ベース）
 Return_Outlook(BASE): 1年後: $759.30 (+349.3%) / 3年後: $1,237.67 (+632.3%) / 5年後: $2,017.40 (+1093.7%)
   5yr_Annualized_Return: +64.2%/yr
+TTM_YoY_Growth: 22.6%
+(DCF Base vs TTM actual: +5.1pt premium)
 Discount_Rate_Primary: 10.00% (DCF discount rate used)
 WACC_CAPM_Reference: 9.78%
   参考①β込みWACC_IV: $617.93 (Deviation: +265.6%)
@@ -79,6 +81,7 @@ FCF_Breakdown（TTM 2026-09-30）: OCF=$436M / CapEx=$40M / SBC(非現金)=$157M
   [SBCは非現金項目としてOCFに既に加算済みのため、FCF計算には別途
    加減算していません（参考表示のみ）。ΔNWCの汎用開示は既存データからの
    直接算出が困難なため見送り、OCF自体の年次推移で代替してください。]
+確認 ⚠️ 理論株価 $594.73 は株価 $169.00 の 3.5倍です（条件 3倍以上）。誤りではありませんが、前提（成長率・FCFの基準・割引率）を確かめてから使ってください。値は変えていません。
 DCF_Reliability: NORMAL  (通常判定適用)
 Guidance_Gap: 空欄（アナリストの売上予想（次の会計年度）が取れていない）
 Upside_Context: β込みWACCの上昇余地 +266%／逆算した成長率 2.0%・TANUKI 27.7%との差 +25.7pt／コンセンサスの売上成長: 利益の水準は空欄（コンセンサスの売上成長が取れない）／年数は空欄（コンセンサスの売上成長が取れない）
@@ -166,7 +169,7 @@ market-priced future potential.
 [4. 成長率根拠]
 Phase1成長率 : 27.7% (DCF適用値・推奨成長率)
 元成長率      : 50.0% (推奨適用前)
-成長モデル: 重み付き平均モデル（CAGR_max=50.0%のため候補の重み付き平均モデル適用）
+成長モデル: 重み付き平均モデル（CAGR_max=50.0%のため候補の重み付き平均モデル適用）  HypePhase=4
 推奨成長率内訳:
   重み付き平均:          27.7%
   最終推奨値:            27.7%
@@ -236,12 +239,15 @@ for unconfigured segments.
 
 
 [6. EPS ANALYZER]
-Latest_Adjusted_EPS: N/A
-Latest_GAAP_EPS: N/A
-Adjustment_Delta: N/A
-YoY_Growth: N/A%
+Latest_Adjusted_EPS: $1.3155 (直近四半期値)
+Latest_GAAP_EPS: $0.5441
+Adjustment_Delta: $0.7715 (sbc/amortization_intangibles)
+YoY_Growth: 39.7%
 Recent Surprises (Adjusted EPS):
-  N/A
+  2026 Q3: Actual=$1.3155 vs Est=N/A -> N/A%
+  2026 Q2: Actual=$1.2631 vs Est=N/A -> N/A%
+  2026 Q1: Actual=$1.4405 vs Est=N/A -> N/A%
+  2025 Q4: Actual=$-3.9306 vs Est=N/A -> N/A%
 Definition:
 
 EPS_Source: SEC EDGAR XBRL (EPS Basic/Diluted tags). May differ from
@@ -256,7 +262,8 @@ Positive surprise historically correlates with
 short-term price appreciation (PEAD effect)
 PER_Comparison:
   Market_PER_GAAP: 57.9x
-  Adjusted_EPS_PER: N/A
+  Adjusted_EPS_PER: 1908.2x (TTM調整後EPS: $0.0886)
+  Delta: +1850.3x (more expensive on adjusted basis)
 Forward_Estimates:
   Next_Earnings_Date: 2027-02-26
   Next_Quarter_EPS: $1.69 (yfinance analyst estimate)
@@ -271,11 +278,16 @@ Compare with TANUKI G scenario for cross-validation
 
 
 [7. HYPECORE]
-Current_Phase: N/A
+Current_Phase: Phase4 (期待剥落期)
 Alpha_Premium: 0.18
-HYPE_Signal: N/A
+HYPE_Signal: 実体軟化・期待崩壊中 — 売上成長+22.6%はあるが、EPSが予想比-90.9%の大幅ミスで期待の修正が続いている。
 Phase_History (recent 6 months):
-N/A
+2026-07: Phase4 (期待剥落期)
+2026-08: Phase4 (期待剥落期)
+2026-09: Phase4 (期待剥落期)
+2026-10: Phase4 (期待剥落期)
+2026-11: Phase4 (期待剥落期)
+2026-12: Phase4 (期待剥落期)
 Valuation_Multiples (PER・PS: 倍率の部品〈SEC〉、PEG・EV_EBITDA・Forward PER: yfinance):
   PER: 57.9x
   PER_Forward_yf: 22.0x
@@ -326,13 +338,13 @@ Note: Uses ForwardEPS from yfinance (analyst consensus).
 
 [8. STONKS SILO]
 Short_Report_Target: no
-Short_Interest: N/A%
+Short_Interest: 16.7%
 Institutional_Ownership: N/A (not in data source)
 Analyst_Consensus: Hold | Target: $155 median ($108-$210) | 18 analysts | vs IV: -73.9%
-Insider_Activity: Sell優勢 | 買い0件 / 売り26件 | 直近90日
+Insider_Activity: Sell優勢 | 買い0件 / 売り23件 | 直近90日
 Runway_Months: N/A (profitable or not in STONKS)
 Runway_Basis: 直近4四半期（営業CF−設備投資）・期末 2026-09-30
-Revenue_Growth_YoY: N/A%
+Revenue_Growth_YoY: 22.6%
 Next_Earnings_Date: 2027-02-26
 Breakeven_Estimate: 営業黒字：達成済み（TTM営業利益）
 Definition:

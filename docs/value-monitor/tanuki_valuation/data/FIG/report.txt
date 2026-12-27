@@ -1,17 +1,17 @@
 FIG INTEGRATED INVESTMENT REPORT
-Generated: 2026-12-26T21:40:55+09:00
+Generated: 2026-12-28T02:59:28+09:00
 Price: $14.13
 Validation_Status: PASS (品質ゲート: 全チェック通過)
 
 [1. TANUKI SCORE]
-Classification: PASS
-Funda_Score: 10/100
+Classification: BUY
+Funda_Score: 75/100
 Timing_Score (components):
   Deviation_Rate: +841.8%
   MA200_Deviation: -33.6%
-  HypeCore_Phase: N/A
+  HypeCore_Phase: Phase4 (期待剥落期)
   Analyst_Consensus: Hold | Target: $24 median ($13-$34) | 12 analysts | vs IV: -82.3%
-Comment: 割安圏(842%)で買い余地大、FCF黒字
+Comment: 割安圏(842%)で買い余地大、FCF黒字、売上成長加速
 Definition:
 
 Funda_Score: Composite score of financial health,
@@ -68,6 +68,8 @@ BULL: Growth=42.4%, IV=$157.77 （推奨値ベース）
 Return_Outlook(BASE): 1年後: $180.08 (+1174.5%) / 3年後: $329.73 (+2233.5%) / 5年後: $603.73 (+4172.7%)
   5yr_Annualized_Return: +111.9%/yr
 FCF_Margin_Bear_Adj: FCFマージン悪化(73.4%→23.0%) BEAR補正係数=0.400
+TTM_YoY_Growth: 44.4%
+(DCF Base vs TTM actual: -9.1pt discount)
 Discount_Rate_Primary: 10.00% (DCF discount rate used)
 WACC_CAPM_Reference: 11.14%
   参考①β込みWACC_IV: $110.26 (Deviation: +680.4%)
@@ -79,6 +81,8 @@ FCF_Breakdown（FY2025）: OCF=$251M / CapEx=$8M / SBC(非現金)=$1,364M / D&A=
   [SBCは非現金項目としてOCFに既に加算済みのため、FCF計算には別途
    加減算していません（参考表示のみ）。ΔNWCの汎用開示は既存データからの
    直接算出が困難なため見送り、OCF自体の年次推移で代替してください。]
+確認 ⚠️ R&D資本化の足し戻し $572M が FCFの基準 $814M の 70% を占めています（基準の条件 50%以上）。営業CFは株式報酬を足し戻した値で、資本化する R&D にも株式報酬が含まれるため、二重に足している可能性があります。値は変えていません。
+確認 ⚠️ 理論株価 $133.08 は株価 $14.13 の 9.4倍です（条件 3倍以上）。誤りではありませんが、前提（成長率・FCFの基準・割引率）を確かめてから使ってください。値は変えていません。
 DCF_Reliability: NORMAL  (通常判定適用)
 Guidance_Gap: 空欄（アナリストの売上予想（次の会計年度）が取れていない）
 Upside_Context: β込みWACCの上昇余地 +680%／逆算した成長率 -10.3%・TANUKI 35.3%との差 +45.6pt／コンセンサスの売上成長: 利益の水準は空欄（コンセンサスの売上成長が取れない）／年数は空欄（コンセンサスの売上成長が取れない）
@@ -162,7 +166,7 @@ market-priced future potential.
 [4. 成長率根拠]
 Phase1成長率 : 35.3% (DCF適用値・推奨成長率)
 元成長率      : 15.0% (推奨適用前)
-成長モデル: 重み付き平均モデル（CAGR_max=15.0%のため候補の重み付き平均モデル適用）
+成長モデル: 重み付き平均モデル（CAGR_max=15.0%のため候補の重み付き平均モデル適用）  HypePhase=4
 推奨成長率内訳:
   重み付き平均:          35.3%
   最終推奨値:            35.3%
@@ -227,12 +231,15 @@ for unconfigured segments.
 
 
 [6. EPS ANALYZER]
-Latest_Adjusted_EPS: N/A
-Latest_GAAP_EPS: N/A
-Adjustment_Delta: N/A
-YoY_Growth: N/A%
+Latest_Adjusted_EPS: $0.1058 (直近四半期値)
+Latest_GAAP_EPS: $-0.1528
+Adjustment_Delta: $0.2586 (sbc)
+YoY_Growth: 39.6%
 Recent Surprises (Adjusted EPS):
-  N/A
+  2026 Q3: Actual=$0.1058 vs Est=N/A -> N/A%
+  2026 Q2: Actual=$0.0608 vs Est=N/A -> N/A%
+  2026 Q1: Actual=$0.0493 vs Est=N/A -> N/A%
+  2025 Q4: Actual=$-0.1042 vs Est=N/A -> N/A%
 Definition:
 
 EPS_Source: SEC EDGAR XBRL (EPS Basic/Diluted tags). May differ from
@@ -247,7 +254,7 @@ Positive surprise historically correlates with
 short-term price appreciation (PEAD effect)
 PER_Comparison:
   Market_PER_GAAP: N/A
-  Adjusted_EPS_PER: N/A
+  Adjusted_EPS_PER: 126.5x (TTM調整後EPS: $0.1117)
 Forward_Estimates:
   Next_Earnings_Date: 2027-02-18
   Next_Quarter_EPS: $0.06 (yfinance analyst estimate)
@@ -262,11 +269,16 @@ Compare with TANUKI G scenario for cross-validation
 
 
 [7. HYPECORE]
-Current_Phase: N/A
+Current_Phase: Phase4 (期待剥落期)
 Alpha_Premium: 0.0
-HYPE_Signal: N/A
+HYPE_Signal: 長期調整・実体強 — S4が7ヶ月継続。売上+44.4%・純利益-92.6%と実体は強い。バリュエーション訂正が長引く典型的な長期調整局面。
 Phase_History (recent 6 months):
-N/A
+2026-07: Phase4 (期待剥落期)
+2026-08: Phase4 (期待剥落期)
+2026-09: Phase4 (期待剥落期)
+2026-10: Phase4 (期待剥落期)
+2026-11: Phase4 (期待剥落期)
+2026-12: Phase4 (期待剥落期)
 Valuation_Multiples (PER・PS: 倍率の部品〈SEC〉、PEG・EV_EBITDA・Forward PER: yfinance):
   PER: N/A
   PER_Forward_yf: 35.3x
@@ -316,13 +328,13 @@ Note: Uses ForwardEPS from yfinance (analyst consensus).
 
 [8. STONKS SILO]
 Short_Report_Target: no
-Short_Interest: N/A%
+Short_Interest: 17.9%
 Institutional_Ownership: N/A (not in data source)
 Analyst_Consensus: Hold | Target: $24 median ($13-$34) | 12 analysts | vs IV: -82.3%
 Insider_Activity: Sell優勢 | 買い0件 / 売り22件 | 直近90日
 Runway_Months: N/A (profitable or not in STONKS)
 Runway_Basis: 直近4四半期（営業CF−設備投資）・期末 2026-09-30
-Revenue_Growth_YoY: N/A%
+Revenue_Growth_YoY: 44.4%
 Next_Earnings_Date: 2027-02-18
 Breakeven_Estimate: 見込み不明（営業利益率が直線に乗らない）
 Definition:

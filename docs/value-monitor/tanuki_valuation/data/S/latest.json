@@ -62,7 +62,7 @@
     }
   },
   "upside_percent": -39.0,
-  "calculation_date": "2026-12-25T17:38:37+09:00",
+  "calculation_date": "2026-12-28T02:50:08+09:00",
   "formula": "Koichi式 v8.2.0（動的WACC + tapering DCF + FCFベース自動判定 + 成長オプション）",
   "dcf_type": "tapering",
   "growth": {
@@ -238,7 +238,7 @@
       "total_transient_amount": 24523000,
       "ai_assessment": {
         "assessment": "transient",
-        "reasoning": "すべての項目が「一過性の事業再編費用」と明記されたリストラ費用であり、事業運営上の一時的な再編コストと判断されるため。"
+        "reasoning": "すべての項目が一過性の事業再編費用と明記されており、事業運営上の一時的な問題を示す内容である。"
       }
     },
     "action": "flagged",
@@ -447,6 +447,18 @@
   "risk_free_rate_live": 0.050279998779296876,
   "risk_free_rate_live_date": "2026-12-24",
   "risk_free_rate_live_source": "tnx",
+  "premise_marks": [
+    {
+      "kind": "rd_capitalization",
+      "threshold": 0.5,
+      "share": 0.6783,
+      "rd_adjustment": 93124333.33333334,
+      "fcf_base": 137297833.33333334,
+      "rd_current": 323853000.0,
+      "rd_revenue_ratio": 0.3234,
+      "text": "R&D資本化の足し戻し $93M が FCFの基準 $137M の 68% を占めています（基準の条件 50%以上）。営業CFは株式報酬を足し戻した値で、資本化する R&D にも株式報酬が含まれるため、二重に足している可能性があります。値は変えていません。"
+    }
+  ],
   "tanuki_score": "TRIM",
   "funda_score": 65,
   "score_comment": "割高(-39%超)、FCF黒字、売上成長加速",
@@ -517,7 +529,8 @@
     "SHARES-OPCO-UNITS-1",
     "BASIS-GENERATION-TTM-1",
     "SEGMENT-GROWTH-RULE-1",
-    "LENDING-MODEL-STRUCTURAL-DEFICIT-MISCLASS-1"
+    "LENDING-MODEL-STRUCTURAL-DEFICIT-MISCLASS-1",
+    "ANNUAL-BASIS-GENERATION-1"
   ],
   "iv_move": null,
   "fcf_history": [

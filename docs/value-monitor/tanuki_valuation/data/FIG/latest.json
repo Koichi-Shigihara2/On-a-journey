@@ -62,7 +62,7 @@
     }
   },
   "upside_percent": 841.8,
-  "calculation_date": "2026-12-26T21:40:55+09:00",
+  "calculation_date": "2026-12-28T02:59:28+09:00",
   "formula": "Koichi式 v8.2.0（動的WACC + two_stage DCF + FCFベース自動判定 + 成長オプション）",
   "dcf_type": "two_stage",
   "growth": {
@@ -368,7 +368,7 @@
     "shares_cover": 535634348.0,
     "shares_cover_date": "2026-10-30",
     "outstanding_gap_pct": 0.1,
-    "per_adjusted_ttm": null,
+    "per_adjusted_ttm": 126.51,
     "peg": null,
     "ps_ttm_sec": 5.405066077001242,
     "ev_ebitda": null,
@@ -390,12 +390,12 @@
     "revenue_ttm": 1398713000,
     "revenue_ttm_end": "2026-09-30",
     "analyst_vs_iv": -82.3,
-    "max_eps": 0.2448,
-    "per_max_eps_ttm": 57.7,
+    "max_eps": 0.2728,
+    "per_max_eps_ttm": 51.8,
     "max_eps_reliability": "HIGH",
     "max_eps_ttm_end": "2026-09-30",
-    "max_eps_shares": 535041481,
-    "max_eps_shares_basis": "current_diluted_fallback"
+    "max_eps_shares": 480101500.0,
+    "max_eps_shares_basis": "ttm_weighted_avg"
   },
   "validation": {
     "model": "basic_checks_only",
@@ -424,9 +424,29 @@
   "risk_free_rate_live": 0.050279998779296876,
   "risk_free_rate_live_date": "2026-12-24",
   "risk_free_rate_live_source": "tnx",
-  "tanuki_score": "PASS",
-  "funda_score": 10,
-  "score_comment": "割安圏(842%)で買い余地大、FCF黒字",
+  "premise_marks": [
+    {
+      "kind": "rd_capitalization",
+      "threshold": 0.5,
+      "share": 0.702,
+      "rd_adjustment": 571753000.0,
+      "fcf_base": 814437000.0,
+      "rd_current": 1029700000.0,
+      "rd_revenue_ratio": 0.9753,
+      "text": "R&D資本化の足し戻し $572M が FCFの基準 $814M の 70% を占めています（基準の条件 50%以上）。営業CFは株式報酬を足し戻した値で、資本化する R&D にも株式報酬が含まれるため、二重に足している可能性があります。値は変えていません。"
+    },
+    {
+      "kind": "iv_multiple",
+      "threshold": 3.0,
+      "multiple": 9.42,
+      "iv": 133.0789369166416,
+      "price": 14.130000114440918,
+      "text": "理論株価 $133.08 は株価 $14.13 の 9.4倍です（条件 3倍以上）。誤りではありませんが、前提（成長率・FCFの基準・割引率）を確かめてから使ってください。値は変えていません。"
+    }
+  ],
+  "tanuki_score": "BUY",
+  "funda_score": 75,
+  "score_comment": "割安圏(842%)で買い余地大、FCF黒字、売上成長加速",
   "timing_score": 50,
   "upside_band": {
     "key": "strong",
@@ -637,7 +657,7 @@
     "ttm_rev_yoy": 0.4435243256408694,
     "growth_model": "median",
     "growth_model_reason": "CAGR_max=15.0%のため候補の重み付き平均モデル適用",
-    "hype_phase_used": null,
+    "hype_phase_used": 4,
     "signals": [
       "業界平均Software (System & Application)(21.6%)の1.6倍 ℹ️"
     ],

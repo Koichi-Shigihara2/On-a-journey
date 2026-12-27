@@ -62,7 +62,7 @@
     }
   },
   "upside_percent": 332.8,
-  "calculation_date": "2026-12-25T17:39:59+09:00",
+  "calculation_date": "2026-12-28T02:51:21+09:00",
   "formula": "Koichi式 v8.2.0（動的WACC + two_stage DCF + FCFベース自動判定 + 成長オプション）",
   "dcf_type": "two_stage",
   "growth": {
@@ -446,6 +446,16 @@
   "risk_free_rate_live": 0.050279998779296876,
   "risk_free_rate_live_date": "2026-12-24",
   "risk_free_rate_live_source": "tnx",
+  "premise_marks": [
+    {
+      "kind": "iv_multiple",
+      "threshold": 3.0,
+      "multiple": 4.33,
+      "iv": 67.60117333409332,
+      "price": 15.619999885559082,
+      "text": "理論株価 $67.60 は株価 $15.62 の 4.3倍です（条件 3倍以上）。誤りではありませんが、前提（成長率・FCFの基準・割引率）を確かめてから使ってください。値は変えていません。"
+    }
+  ],
   "tanuki_score": "BUY",
   "funda_score": 100,
   "score_comment": "割安圏(333%)で買い余地大、FCF黒字、売上成長加速",
@@ -516,7 +526,8 @@
     "SHARES-OPCO-UNITS-1",
     "BASIS-GENERATION-TTM-1",
     "SEGMENT-GROWTH-RULE-1",
-    "LENDING-MODEL-STRUCTURAL-DEFICIT-MISCLASS-1"
+    "LENDING-MODEL-STRUCTURAL-DEFICIT-MISCLASS-1",
+    "ANNUAL-BASIS-GENERATION-1"
   ],
   "iv_move": null,
   "fcf_history": [

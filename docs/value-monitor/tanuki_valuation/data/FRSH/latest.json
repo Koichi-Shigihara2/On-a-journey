@@ -62,7 +62,7 @@
     }
   },
   "upside_percent": 231.6,
-  "calculation_date": "2026-12-25T17:41:17+09:00",
+  "calculation_date": "2026-12-28T02:52:35+09:00",
   "formula": "Koichi式 v8.2.0（動的WACC + two_stage DCF + FCFベース自動判定 + 成長オプション）",
   "dcf_type": "two_stage",
   "growth": {
@@ -227,7 +227,7 @@
       "total_transient_amount": 7032000,
       "ai_assessment": {
         "assessment": "transient",
-        "reasoning": "理由欄に『一過性の事業再編費用』と明記されており、事業運営上の一時的なリストラ費用と判断される。"
+        "reasoning": "理由欄に「一過性の事業再編費用」と明記されており、性質が一時的と判断されるため。"
       }
     },
     "action": "flagged",
@@ -456,6 +456,16 @@
   "risk_free_rate_live": 0.050279998779296876,
   "risk_free_rate_live_date": "2026-12-24",
   "risk_free_rate_live_source": "tnx",
+  "premise_marks": [
+    {
+      "kind": "iv_multiple",
+      "threshold": 3.0,
+      "multiple": 3.32,
+      "iv": 34.648895166159654,
+      "price": 10.449999809265137,
+      "text": "理論株価 $34.65 は株価 $10.45 の 3.3倍です（条件 3倍以上）。誤りではありませんが、前提（成長率・FCFの基準・割引率）を確かめてから使ってください。値は変えていません。"
+    }
+  ],
   "tanuki_score": "BUY",
   "funda_score": 80,
   "score_comment": "割安圏(232%)で買い余地大、FCF黒字、売上安定成長",
@@ -526,7 +536,8 @@
     "SHARES-OPCO-UNITS-1",
     "BASIS-GENERATION-TTM-1",
     "SEGMENT-GROWTH-RULE-1",
-    "LENDING-MODEL-STRUCTURAL-DEFICIT-MISCLASS-1"
+    "LENDING-MODEL-STRUCTURAL-DEFICIT-MISCLASS-1",
+    "ANNUAL-BASIS-GENERATION-1"
   ],
   "iv_move": null,
   "fcf_history": [

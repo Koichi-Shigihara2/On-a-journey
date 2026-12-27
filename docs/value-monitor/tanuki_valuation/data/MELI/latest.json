@@ -62,7 +62,7 @@
     }
   },
   "upside_percent": 330.0,
-  "calculation_date": "2026-12-26T21:37:46+09:00",
+  "calculation_date": "2026-12-28T02:59:23+09:00",
   "formula": "Koichi式 v8.2.0（動的WACC + two_stage DCF + FCFベース自動判定 + 成長オプション）",
   "dcf_type": "two_stage",
   "growth": {
@@ -208,14 +208,42 @@
     "threshold_pct": 0.6,
     "deviation_pct": 85.82764408671233,
     "transient_evidence": {
-      "found": false,
-      "source": null,
-      "items": [],
-      "total_transient_amount": 0.0,
-      "ai_assessment": null
+      "found": true,
+      "source": "adjusted_eps_analyzer",
+      "items": [
+        {
+          "category": "金融関連",
+          "item_name": "貸倒引当金繰入（異常変動分）",
+          "amount": 1342000000,
+          "reason": "マクロ変動による一時的影響"
+        },
+        {
+          "category": "金融関連",
+          "item_name": "貸倒引当金繰入（異常変動分）",
+          "amount": 1276000000,
+          "reason": "マクロ変動による一時的影響"
+        },
+        {
+          "category": "金融関連",
+          "item_name": "貸倒引当金繰入（異常変動分）",
+          "amount": 1244000000,
+          "reason": "マクロ変動による一時的影響"
+        },
+        {
+          "category": "金融関連",
+          "item_name": "貸倒引当金繰入（異常変動分）",
+          "amount": 983000000,
+          "reason": "マクロ変動による一時的影響"
+        }
+      ],
+      "total_transient_amount": 4845000000,
+      "ai_assessment": {
+        "assessment": "transient",
+        "reasoning": "マクロ変動による一時的影響と明記されており、事業運営上の一過性費用と判断される。"
+      }
     },
     "action": "flagged",
-    "note": "TTM 2026-09-30 FCF($12254M)が5年平均($6594M)から86%乖離。一過性費用はEPSアナライザーの同じ期の調整に無い。要確認。"
+    "note": "TTM 2026-09-30 FCF($12254M)が5年平均($6594M)から86%乖離。一過性費用$4845Mはあるが、上方乖離のため一過性費用では除外しない。要確認。"
   },
   "fcf_estimation": {
     "period_label": "TTM 2026-09-30",
@@ -367,7 +395,7 @@
     "shares_cover": 50696802.0,
     "shares_cover_date": "2026-11-04",
     "outstanding_gap_pct": -0.0,
-    "per_adjusted_ttm": null,
+    "per_adjusted_ttm": 13.97,
     "peg": 0.47,
     "ps_ttm_sec": 2.0132501423628644,
     "ev_ebitda": 21.909,
@@ -389,12 +417,12 @@
     "revenue_ttm": 38523000000,
     "revenue_ttm_end": "2026-09-30",
     "analyst_vs_iv": -68.1,
-    "max_eps": 42.9216,
+    "max_eps": 42.9215,
     "per_max_eps_ttm": 35.6,
     "max_eps_reliability": "HIGH",
     "max_eps_ttm_end": "2026-09-30",
-    "max_eps_shares": 50697106,
-    "max_eps_shares_basis": "current_diluted_fallback"
+    "max_eps_shares": 50697256.25,
+    "max_eps_shares_basis": "ttm_weighted_avg"
   },
   "validation": {
     "model": "basic_checks_only",
@@ -422,9 +450,32 @@
   "risk_free_rate_live": 0.050279998779296876,
   "risk_free_rate_live_date": "2026-12-24",
   "risk_free_rate_live_source": "tnx",
-  "tanuki_score": "HOLD",
-  "funda_score": 25,
-  "score_comment": "割安圏(330%)で買い余地大、FCF黒字",
+  "premise_marks": [
+    {
+      "kind": "loan_in_investing",
+      "threshold": 0.25,
+      "share": 0.6181,
+      "loan_increase": 6659000000.0,
+      "fcf": 10773000000,
+      "fcf_year": 2025,
+      "period_end": "2025-12-31",
+      "concepts": [
+        "IncreaseDecreaseInPrincipalLoansReceivableNet"
+      ],
+      "text": "投資CFの貸出の増加 $6,659M（期末 2025-12-31）が 直近の年次FCF（FY2025）$10,773M の 62% あります（条件 25%以上）。FCF は営業CF−設備投資で、貸出の元本の増加を引いていません。営業CFには顧客の預り金などの増減が入ることもあります。値は変えていません。"
+    },
+    {
+      "kind": "iv_multiple",
+      "threshold": 3.0,
+      "multiple": 4.3,
+      "iv": 6578.801267196465,
+      "price": 1529.800048828125,
+      "text": "理論株価 $6,578.80 は株価 $1,529.80 の 4.3倍です（条件 3倍以上）。誤りではありませんが、前提（成長率・FCFの基準・割引率）を確かめてから使ってください。値は変えていません。"
+    }
+  ],
+  "tanuki_score": "BUY",
+  "funda_score": 100,
+  "score_comment": "割安圏(330%)で買い余地大、FCF黒字、売上成長加速",
   "timing_score": 50,
   "upside_band": {
     "key": "strong",
@@ -628,7 +679,7 @@
   "segment_ttm_applied": false,
   "phase1_growth_original": 0.2,
   "phase1_growth_auto_adjusted": false,
-  "recommended_g": 0.3255364191540473,
+  "recommended_g": 0.32553641915404724,
   "fcf_margin_bear_mult_applied": false,
   "fcf_margin_note": null,
   "guidance_gap": {
@@ -668,7 +719,7 @@
   "handset_growth_age": {
     "status": "fresh",
     "updated": "2026-12-26",
-    "age_days": 0,
+    "age_days": 2,
     "label": null
   },
   "growth_sanity": {
@@ -681,15 +732,15 @@
     "rev_cagr_3yr": 0.39966859798760135,
     "rev_cagr_5yr": 0.48704684238360385,
     "g_fundamental": 0.031076121700011835,
-    "recommended_g_median": 0.3255364191540473,
-    "recommended_g": 0.3255364191540473,
+    "recommended_g_median": 0.32553641915404724,
+    "recommended_g": 0.32553641915404724,
     "growth_blend_s": 0.0,
-    "rec_evidence_weight": 4.621522434000236,
+    "rec_evidence_weight": 4.621522434000237,
     "rev_cagr_2yr": null,
     "ttm_rev_yoy": 0.47073645630511973,
     "growth_model": "median",
     "growth_model_reason": "CAGR_max=48.7%のため候補の重み付き平均モデル適用",
-    "hype_phase_used": null,
+    "hype_phase_used": 4,
     "signals": [
       "業界平均Retail (General)(12.8%)の1.6倍 ℹ️",
       "過去実績(3yr:40.0% / 5yr:48.7%)と整合 ✅",

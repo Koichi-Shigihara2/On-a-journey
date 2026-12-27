@@ -62,7 +62,7 @@
     }
   },
   "upside_percent": 5.7,
-  "calculation_date": "2026-12-25T17:42:41+09:00",
+  "calculation_date": "2026-12-28T02:53:51+09:00",
   "formula": "Koichi式 v8.2.0（動的WACC + two_stage DCF + FCFベース自動判定 + 成長オプション）",
   "dcf_type": "two_stage",
   "growth": {
@@ -263,7 +263,7 @@
       "total_transient_amount": 418143000.0,
       "ai_assessment": {
         "assessment": "transient",
-        "reasoning": "全ての費用がマクロ変動や一過性の事業再編による一時的影響と明記されており、構造的悪化の兆候はない。"
+        "reasoning": "すべての項目がマクロ変動による一時的影響または一過性の事業再編費用と明記されており、事業運営上の一時的な問題を示す内容である。"
       }
     },
     "action": "flagged",
@@ -465,6 +465,68 @@
     "max_eps_shares": 191840000.0,
     "max_eps_shares_basis": "ttm_weighted_avg"
   },
+  "ocf_includes_discontinued": {
+    "threshold": 0.05,
+    "flagged_points": [
+      "2024-10-31",
+      "2023-10-31",
+      "2022-10-31"
+    ],
+    "points": [
+      {
+        "date": "2024-10-31",
+        "share": 0.0711,
+        "basis": "revenue",
+        "periods": [
+          {
+            "start": "2023-11-01",
+            "end": "2024-10-31",
+            "active_end": "2024-10-31",
+            "weight": 0.997,
+            "revenue": 468720000,
+            "revenue_source": "SNPS FY2024 10-K 注記3: Revenue FY2024 468,720千ドル（売却は2024-09-30。連結キャッシュフローは Software Integrity を含む、と MD&A に明記）",
+            "net_income": 821670000,
+            "gain_removed": false
+          }
+        ]
+      },
+      {
+        "date": "2023-10-31",
+        "share": 0.0898,
+        "basis": "revenue",
+        "periods": [
+          {
+            "start": "2022-11-01",
+            "end": "2023-10-31",
+            "active_end": "2023-10-31",
+            "weight": 1.0,
+            "revenue": 524605000,
+            "revenue_source": "SNPS FY2024 10-K 注記3: Revenue FY2023 524,605千ドル",
+            "net_income": 2843000,
+            "gain_removed": false
+          }
+        ]
+      },
+      {
+        "date": "2022-10-31",
+        "share": 0.084,
+        "basis": "revenue",
+        "periods": [
+          {
+            "start": "2021-11-01",
+            "end": "2022-10-31",
+            "active_end": "2022-10-31",
+            "weight": 1.0,
+            "revenue": 465828000,
+            "revenue_source": "SNPS FY2024 10-K（2024-12）注記3 Discontinued Operations: Software Integrity の Revenue FY2022 465,828千ドル",
+            "net_income": 14369000,
+            "gain_removed": false
+          }
+        ]
+      }
+    ],
+    "note": "営業CFに売却・分社した事業が含まれる点があります（売上は継続事業だけ）。含む分の営業CFは開示されないため、値は変えていません。大きさは、非継続事業の売上の割合（売上が無ければ純損益÷営業CF）を日数で按分した目安です。"
+  },
   "validation": {
     "model": "basic_checks_only",
     "checks": {
@@ -562,7 +624,8 @@
     "SHARES-OPCO-UNITS-1",
     "BASIS-GENERATION-TTM-1",
     "SEGMENT-GROWTH-RULE-1",
-    "LENDING-MODEL-STRUCTURAL-DEFICIT-MISCLASS-1"
+    "LENDING-MODEL-STRUCTURAL-DEFICIT-MISCLASS-1",
+    "ANNUAL-BASIS-GENERATION-1"
   ],
   "iv_move": {
     "date": "2026-12-20T22:06:06+09:00",

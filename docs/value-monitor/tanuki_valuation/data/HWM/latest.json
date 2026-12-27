@@ -62,7 +62,7 @@
     }
   },
   "upside_percent": -67.1,
-  "calculation_date": "2026-12-25T17:40:14+09:00",
+  "calculation_date": "2026-12-28T02:51:35+09:00",
   "formula": "Koichi式 v8.2.0（動的WACC + two_stage DCF + FCFベース自動判定 + 成長オプション）",
   "dcf_type": "two_stage",
   "growth": {
@@ -520,7 +520,8 @@
     "SHARES-OPCO-UNITS-1",
     "BASIS-GENERATION-TTM-1",
     "SEGMENT-GROWTH-RULE-1",
-    "LENDING-MODEL-STRUCTURAL-DEFICIT-MISCLASS-1"
+    "LENDING-MODEL-STRUCTURAL-DEFICIT-MISCLASS-1",
+    "ANNUAL-BASIS-GENERATION-1"
   ],
   "iv_move": null,
   "fcf_history": [
@@ -613,6 +614,27 @@
   "phase1_growth_original": 0.5,
   "phase1_growth_auto_adjusted": true,
   "recommended_g": 0.12754620645575146,
+  "basis_generation": {
+    "recast_filed": "2021-02-16",
+    "revenue_years_dropped": [
+      2016,
+      2017
+    ],
+    "revenue_years_kept": [
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ],
+    "fcf_basis": null,
+    "fcf_points_dropped": [],
+    "fcf_points_used": null,
+    "note": "年次の売上・FCFの点の基準の世代をそろえた（組み替えの前の申告の年・点を外した）"
+  },
   "fcf_margin_bear_mult_applied": false,
   "fcf_margin_note": null,
   "guidance_gap": {

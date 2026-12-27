@@ -25,7 +25,7 @@
   "intrinsic_value_rf_rate": 0.050279998779296876,
   "v0": 40727087182.045654,
   "v0_note": "v0はβ込みCAPMベース（intrinsic_value_betaの参考値）。メインの理論株価計算根拠はdcf_components.v0_rm（market_return 10%固定・βなし）を参照すること。",
-  "alpha": 0.6056541509303024,
+  "alpha": 0.6056541509303025,
   "alpha_was_capped": false,
   "future_values": {
     "1年後": 307.99,
@@ -62,7 +62,7 @@
     }
   },
   "upside_percent": -1.8,
-  "calculation_date": "2026-12-25T23:50:07+09:00",
+  "calculation_date": "2026-12-28T02:58:59+09:00",
   "formula": "Koichi式 v8.2.0（動的WACC + two_stage DCF + FCFベース自動判定 + 成長オプション）",
   "dcf_type": "two_stage",
   "growth": {
@@ -344,7 +344,7 @@
       757603000
     ],
     "diluted_shares": 168791990,
-    "roe_10yr_avg": 0.14420336926911964,
+    "roe_10yr_avg": 0.14420336926911967,
     "roe_years_used": 10,
     "roe_outlier_adj": false,
     "current_price": 274.3800048828125,
@@ -369,7 +369,7 @@
     "moat_phase1_years_uncapped": 7,
     "pv_high": 10834296557.037,
     "pv_terminal": 29892790625.008656,
-    "roe_used": 0.14420336926911964,
+    "roe_used": 0.14420336926911967,
     "fcf_floor_applied": 0.0,
     "fcf_floor_used_in_base": false,
     "fcf_growth_floor": 0.15,
@@ -378,7 +378,7 @@
     "bull_multiplier": 1.2,
     "rpo_pv": 0.0,
     "growth_option_pv": 0,
-    "alpha_uncapped": 0.6056541509303024,
+    "alpha_uncapped": 0.6056541509303025,
     "per_gaap_ttm_sec": 42.76067584553545,
     "per_forward_yf": 26.705912,
     "market_cap_sec": 46313147273.43085,
@@ -390,7 +390,7 @@
     "shares_cover": 163769007.0,
     "shares_cover_date": "2026-12-01",
     "outstanding_gap_pct": -3.0,
-    "per_adjusted_ttm": null,
+    "per_adjusted_ttm": 30.7,
     "peg": 2.13,
     "ps_ttm_sec": 12.86369830314903,
     "ev_ebitda": 32.825,
@@ -412,12 +412,12 @@
     "revenue_ttm": 3600298000,
     "revenue_ttm_end": "2026-10-31",
     "analyst_vs_iv": 16.9,
-    "max_eps": 9.3977,
-    "per_max_eps_ttm": 29.2,
+    "max_eps": 9.5314,
+    "per_max_eps_ttm": 28.8,
     "max_eps_reliability": "HIGH",
     "max_eps_ttm_end": "2026-10-31",
-    "max_eps_shares": 168791990,
-    "max_eps_shares_basis": "current_diluted_fallback"
+    "max_eps_shares": 166422750.0,
+    "max_eps_shares_basis": "ttm_weighted_avg"
   },
   "validation": {
     "model": "basic_checks_only",
@@ -447,8 +447,8 @@
   "risk_free_rate_live_date": "2026-12-24",
   "risk_free_rate_live_source": "tnx",
   "tanuki_score": "HOLD",
-  "funda_score": 25,
-  "score_comment": "フェアバリュー近辺、FCF黒字",
+  "funda_score": 90,
+  "score_comment": "フェアバリュー近辺、FCF黒字、売上安定成長",
   "timing_score": 10,
   "upside_band": {
     "key": "fair",
@@ -516,7 +516,8 @@
     "SHARES-OPCO-UNITS-1",
     "BASIS-GENERATION-TTM-1",
     "SEGMENT-GROWTH-RULE-1",
-    "LENDING-MODEL-STRUCTURAL-DEFICIT-MISCLASS-1"
+    "LENDING-MODEL-STRUCTURAL-DEFICIT-MISCLASS-1",
+    "ANNUAL-BASIS-GENERATION-1"
   ],
   "iv_move": null,
   "fcf_history": [
@@ -669,7 +670,7 @@
     "ttm_rev_yoy": 0.16883456710925038,
     "growth_model": "median",
     "growth_model_reason": "CAGR_max=22.2%のため候補の重み付き平均モデル適用",
-    "hype_phase_used": null,
+    "hype_phase_used": 4,
     "signals": [
       "過去実績(3yr:14.0% / 5yr:16.9%)と整合 ✅",
       "RR×ROIC(0.3%)：再投資より還元重視型、または期待値先行 ℹ️"
