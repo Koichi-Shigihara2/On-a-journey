@@ -36,6 +36,33 @@
     /* 深い段に登録済みの印（VALUATION 個別へのリンク） */
     a.deep{font-size:10px;color:var(--acc);border:1px solid var(--acc);border-radius:2px;padding:0 4px;margin-left:5px;text-decoration:none}
     a.deep:hover{background:rgba(59,130,246,.15)}
+    /* 短い説明・理由の表示・スマホ */
+    .k[title],.flag[title]{cursor:pointer}
+    .why-box{position:fixed;left:14px;right:14px;bottom:14px;max-width:640px;margin:0 auto;background:var(--sur);border:1px solid var(--acc);border-radius:6px;padding:10px 14px;font-size:13px;line-height:1.7;z-index:1000;box-shadow:0 6px 24px rgba(0,0,0,.6)}
+    .why-box[hidden]{display:none}
+    .list-wrap{max-height:80vh;overflow:auto;border-bottom:1px solid var(--bdr)}
+    .cond-hint{font-size:11px;color:var(--mut)}
+    #conds label{white-space:nowrap}
+    @media(max-width:640px){
+      body{padding:12px 14px 60px}
+      .site-header-inner{flex-wrap:wrap;min-width:0;max-width:100%}
+      .site-header-inner .logo{flex-wrap:wrap;min-width:0}
+      .site-header-inner .logo-subtitle{white-space:normal}
+      .sum-band{padding:10px 14px}
+      #q{font-size:16px;flex:1 1 100%;padding:9px 10px}
+      #conds{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+      #conds label span{display:block}
+      #conds label{white-space:normal;font-size:12px;line-height:1.6}
+      #conds input{font-size:16px;padding:6px 8px;width:72px !important}
+      th,td{padding:7px 8px}
+      .list-wrap{max-height:72vh}
+      .list-wrap td:first-child,.list-wrap th:first-child,#fear td:first-child,#fear th:first-child{position:sticky;left:0;background:var(--bg);z-index:1}
+      .list-wrap th:first-child{z-index:2}
+      .list-wrap td:nth-child(2),#ft-deep td:nth-child(2),#ft-shallow td:nth-child(2),#ft-unk td:nth-child(2){max-width:130px;overflow:hidden;text-overflow:ellipsis}
+      #ft-unk td:last-child,#tu td:last-child{min-width:240px}
+      #tm td{padding:7px 5px}
+      #tm td:nth-child(3){min-width:150px}
+    }
   </style>
   <link rel="stylesheet" href="../../common/site-theme.css">
 </head>
@@ -49,50 +76,69 @@
     <h2 style="margin-top:0">恐怖の局面</h2>
     <p id="fear-notice" style="color:#f59e0b;font-weight:700;margin-bottom:6px"></p>
     <p id="fear-state" class="note" style="margin-bottom:6px"></p>
-    <details id="fear-rules" class="note"><summary>規則（<code>src/universe/fear_regime.py</code> の定数。この画面は読むだけ）</summary><div id="fear-rules-body"></div></details>
+    <p class="note" style="margin-bottom:6px">「恐怖の局面」は、市場の心理を0〜100で表す指数 F&amp;G（Fear &amp; Greed。低いほど投資家が怖がっている）がとても低い日が続いている時期のこと。市場全体が売られたときに、中身のしっかりした銘柄が安くなっていないかを探すための区画。局面でない日の候補は参考として出している。</p>
+    <details id="fear-rules" class="note"><summary>局面と候補の条件</summary><div id="fear-rules-body"></div></details>
     <details id="fear-body">
       <summary id="fear-summary" style="cursor:pointer"></summary>
-      <h3 style="font-size:13px;margin:10px 0 4px">深い段の候補（登録銘柄。条件 A＋EPS 改定の印）</h3>
+      <h3 style="font-size:13px;margin:10px 0 4px">深い段の候補（すでに登録している銘柄）</h3>
+      <p class="note" style="margin-bottom:6px">「上振れ余地の自分比」は、理論株価と今の株価の差が、その銘柄の過去の記録の中でどれくらい大きい方かを0〜100で表す（100に近いほど、過去の自分より割安）。<b>理論株価が今の株価より高いという意味ではない</b>ので、実際の差は TANUKI Valuation で確かめる。「ファンダ点」は TANUKI Score の業績の点数（100点満点）。「理論株価30日」は、この30日で理論株価が何%変わったか。「EPS改定」は、アナリストの利益予想が下げられているかの印。</p>
       <div class="wrap"><table id="ft-deep"></table></div>
-      <h3 style="font-size:13px;margin:10px 0 4px">浅い段の昇格の候補（funda・理論株価は昇格の後に確かめる）</h3>
+      <h3 style="font-size:13px;margin:10px 0 4px">浅い段の候補（まだ登録していない銘柄。ファンダ点と理論株価は、登録した後に確かめる）</h3>
       <div class="wrap"><table id="ft-shallow"></table></div>
-      <h3 style="font-size:13px;margin:10px 0 4px">判定できない（指標が欠けていて、合うかどうか分からない。理由つき）</h3>
+      <h3 style="font-size:13px;margin:10px 0 4px">判定できない（数字が欠けていて、条件に合うか分からない銘柄）</h3>
       <div class="wrap"><table id="ft-unk"></table></div>
     </details>
   </section>
+  <h2>一覧を絞り込む</h2>
+  <p class="note">S&amp;P500 のうち、まだ登録していない銘柄の一覧。<b>自分比</b>は、その銘柄自身の過去の月末の値の中で、今の値がどの位置にあるか（0〜100）。PER・EV/売上の自分比は低いほど過去の自分より割安、ROTCE の自分比は高いほど過去の自分より稼ぐ力が高い。ほかの銘柄と比べた順位ではない。<br><b>浅い段</b>＝登録前の銘柄を広く浅く見る段（この一覧）。<b>深い段</b>＝登録して、理論株価や判定まで詳しく出している銘柄。</p>
   <div class="bar">
     <input id="q" placeholder="銘柄・社名で絞る" oninput="draw()">
-    <label><input type="checkbox" id="onlyok" checked onchange="draw()"> 取れた銘柄だけ</label>
+    <label><input type="checkbox" id="onlyok" checked onchange="draw()"> データが取れた銘柄だけ</label>
     <span id="meta" class="note" style="margin:0"></span>
   </div>
   <div class="bar" id="conds"></div>
-  <p class="note">条件を入れると、<b>条件に合う銘柄</b>と、<b>判定できない銘柄</b>（その指標が欠けていて、合うかどうか分からない。欠けた理由つき）に分けて出します。条件に合わないと分かった銘柄だけを外します。
-    セルの「—」は欠けです。理由は <span class="k k-invalid">定義上</span>（計算できないのが正しい）・<span class="k k-na_industry">対象外</span>（銀行・証券・保険の営業利益率・FCF）・<span class="k k-unavailable">取れない</span>（タグが無い等）の3種で、セルに重ねると文章が出ます。</p>
+  <p class="note">数字を入れると、<b>条件に合う銘柄</b>と、<b>判定できない銘柄</b>（その数字が欠けていて、合うか分からない）に分けて出る。合わないと分かった銘柄は出ない。空欄の条件は使わない。<br>
+    数字の代わりに出る印は3種類。<span class="k k-invalid">定義上</span> 赤字や自己資本のマイナスなどで、計算しても意味のある数字にならない。<span class="k k-na_industry">対象外</span> 銀行・証券・保険で、営業利益率と FCF を使わない。<span class="k k-unavailable">取れない</span> 決算の資料から必要な数字が見つからない、または過去の記録が足りない。印を押す（パソコンでは重ねる）と、理由が出る。</p>
   <h2 id="h-pass">条件に合う銘柄</h2>
-  <div class="wrap"><table id="t"></table></div>
-  <h2 id="h-unk" style="display:none">判定できない銘柄（条件に使った指標が欠けている）</h2>
-  <div class="wrap"><table id="tu"></table></div>
-  <h2 id="h-stat">欠けの理由の件数（指標ごと）</h2>
-  <div class="wrap"><table id="tm"></table></div>
+  <div class="wrap list-wrap"><table id="t"></table></div>
+  <h2 id="h-unk" style="display:none">判定できない銘柄（条件に使った数字が欠けている）</h2>
+  <div class="wrap list-wrap"><table id="tu"></table></div>
+  <h2 id="h-stat">数字が欠けている理由と件数（指標ごと）</h2>
+  <div class="wrap list-wrap"><table id="tm"></table></div>
 
   <details class="about">
     <summary>この画面について（何を、どう読むか）</summary>
     <dl>
       <dt>問い</dt><dd>登録していない銘柄の中に、深く調べる価値のあるものは無いか。</dd>
-      <dt>考え方</dt><dd>PER・EV/売上・ROTCE などを、その銘柄自身の過去の月末の値と比べた位置（自分比 0〜100）で見る。判定・理論株価・ファンダ点は出さない。異常な値は直さず「印」で示す。恐怖の局面（F&amp;G 25以下が2営業日続く）では、検証中の規則で候補を出す。</dd>
-      <dt>読み方</dt><dd>条件を入れて絞り、気になる銘柄を登録（register_ticker.py）して深い段（VALUATION など）で確かめる。条件に合うか分からない銘柄は「判定できない」に理由つきで分けて出る。恐怖の局面の候補で銘柄名の横に出る「深い段」は登録済みの印で、押すと VALUATION の個別ページへ（一覧は登録していない銘柄だけ）。列の見出しを押すと並べ替える。</dd>
+      <dt>考え方</dt><dd>PER・EV/売上・ROTCE などを、その銘柄自身の過去の月末の値と比べた位置（自分比 0〜100）で見る。判定・理論株価・ファンダ点は出さない。計算で気になる点があった銘柄は、値を直さず最後の列の「印」で知らせる。恐怖の局面（F&amp;G 25以下が2営業日続いたら始まり、30を超える日が3営業日続いたら終わる）では、まだ検証中の条件で候補を出す。</dd>
+      <dt>読み方</dt><dd>条件を入れて絞り、気になる銘柄は登録して、TANUKI Valuation などで詳しく確かめる。条件に合うか分からない銘柄は「判定できない」に理由つきで分けて出る。恐怖の局面の候補で銘柄名の横に出る「深い段」は登録済みの印で、押すと VALUATION の個別ページへ（一覧は登録していない銘柄だけ）。列の見出しを押すと並べ替える。</dd>
       <dt>この画面では分からないこと</dt><dd>会社ごとの特殊事情（一時的な損益、事業の入れ替え）は見えない。恐怖の局面の規則は過去3局面でしか検証していない。</dd>
-      <dt>この一覧の数字について</dt><dd>SEC の標準の項目と株価だけで機械的に出した数字の一覧です。<b>判定（BUY など）・理論株価・ファンダ点は出しません</b>（これらは深い段＝登録銘柄だけ）。
-    「自分比」は、その銘柄自身の月末の倍率の履歴の中での現在の位置（0〜100、低いほど自分の過去より低い倍率）。異常な値は直さず「印」に出します。
-    気になる銘柄は、登録の手順（register_ticker.py）で深い段に入れて確かめます。</dd>
+      <dt>この一覧の数字について</dt><dd>SEC（米国の証券取引委員会）に出された決算の数字と株価だけから、機械的に計算した一覧。週に1回作り直す。<b>判定（BUY など）・理論株価・ファンダ点は出さない</b>（登録した銘柄だけに出す）。</dd>
     </dl>
   </details>
+  <details class="about" id="terms">
+    <summary>用語（列と印の意味）</summary>
+    <dl>
+      <dt>PER</dt><dd>時価総額÷直近4四半期の純利益。株価が1年分の利益の何倍か。赤字の会社では計算できない。</dd>
+      <dt>EV/売上</dt><dd>EV（時価総額に借入を足し、現金を引いた額）÷直近4四半期の売上。赤字の会社でも比べられる。</dd>
+      <dt>P/TBV</dt><dd>時価総額÷有形の自己資本（純資産から、のれんなど形のない資産を引いた額。TCE とも呼ぶ）。自社株買いや大きな買収で有形の自己資本がマイナスになった会社では計算できず「定義上」と出る。業績が悪いという意味ではない。</dd>
+      <dt>ROTCE（直近4四半期）</dt><dd>有形の自己資本に対して、1年でどれだけ利益を上げたか。高いほど効率よく稼いでいる。</dd>
+      <dt>PER自分比・EV/売上自分比・ROTCE自分比</dt><dd>その銘柄自身の過去の値の中で、今の値がどの位置にあるか（0〜100）。0なら過去で最も低く、50なら真ん中、100なら最も高い。PER と EV/売上は月末の値を使い、12か月分より少ない銘柄では出さない。</dd>
+      <dt>売上成長%</dt><dd>直近4四半期の売上の合計を、その1年前の合計と比べた伸び。</dd>
+      <dt>営業利益率%</dt><dd>直近4四半期の営業利益÷売上。</dd>
+      <dt>FCF利回り%</dt><dd>FCF（営業で得た現金−設備投資）の直近4四半期の合計÷時価総額。高いほど、株価のわりに多くの現金を生んでいる。</dd>
+      <dt>希薄化%/年</dt><dd>株数がこの約3年で、1年あたり何%増えたか。プラスは株数が増えて1株の価値が薄まっている、マイナスは自社株買いなどで減っている。上場して3年たたない会社は、上場後の期間で計算する。</dd>
+      <dt>印・取れなかった理由</dt><dd>計算に使った数字に注意が要る銘柄の説明。「補正せず」は、決算期の後に増えた株数などを足し引きせず、決算書の株数をそのまま使ったという意味で、時価総額・PER などが少しずれることがある。「株式分割の疑い」が付いた希薄化の数字は当てにしない。</dd>
+      <dt>EPS改定の「見通し悪化の印」</dt><dd>アナリストの今の四半期の利益予想が、この30日で大きく下げられた銘柄に付く。条件の数字は上の「局面と候補の条件」にある。登録していない銘柄は予想を取っていないので「確認できない」と出る。</dd>
+    </dl>
+  </details>
+  <div id="why-box" class="why-box" role="status" hidden></div>
 <script>
 const COLS = [
   ['ticker','銘柄'],['name','社名'],['price','株価'],['per','PER'],['per_own_pctl','PER自分比'],['ev_sales','EV/売上'],['ev_sales_own_pctl','EV/売上自分比'],
-  ['p_tbv','P/TBV'],['rotce_ttm','ROTCE(TTM)'],['rotce_pctl','ROTCE自分比'],['revenue_growth_pct','売上成長%'],['op_margin_pct','営業利益率%'],
+  ['p_tbv','P/TBV'],['rotce_ttm','ROTCE(直近1年)'],['rotce_pctl','ROTCE自分比'],['revenue_growth_pct','売上成長%'],['op_margin_pct','営業利益率%'],
   ['fcf_yield_pct','FCF利回り%'],['dilution_annual_pct','希薄化%/年'],['flags','印・取れなかった理由']];
-const METRIC_NAME = Object.fromEntries(COLS.map(c => [c[0], c[1]]));
+const METRIC_NAME = {...Object.fromEntries(COLS.map(c => [c[0], c[1]])), p_tbv_own_pctl: 'P/TBV自分比'};
 // 条件（指標・向き・値）。向き le は「以下が合う」、ge は「以上が合う」
 const CONDS = [['per_own_pctl','le','PER自分比'],['ev_sales_own_pctl','le','EV/売上自分比'],['rotce_pctl','ge','ROTCE自分比'],
                ['revenue_growth_pct','ge','売上成長%'],['fcf_yield_pct','ge','FCF利回り%'],['dilution_annual_pct','le','希薄化%/年']];
@@ -100,24 +146,39 @@ const KJ = {invalid:'定義上', na_industry:'対象外', unavailable:'取れな
 // 印・取れなかった理由の記号を日本語に（記号はカーソルを当てたときに出す）。作る側: src/universe/shallow_screen.py・common/shares_base.py
 const FLAG_JA = {
   'rotce:tce_nonpositive': 'ROTCE: 有形の自己資本が0以下で定義できない',
-  'rotce:component_missing': 'ROTCE: 計算の部品が欠けている',
+  'rotce:component_missing': 'ROTCE: 計算に必要な数字が欠けている',
   'rotce:shares_missing': 'ROTCE: 株数が取れない',
   'rotce:price_missing': 'ROTCE: 株価が取れない',
-  'shares:cover_not_after_period_end': '株数: 表紙の株数の日付が決算期末の後でない（{a}）。補正せず加重平均のまま',
-  'shares:wd_not_quarterly:annual_weighted': '株数: 四半期でなく年度の加重平均。補正せず',
-  'shares:wd_not_quarterly:period_end_outstanding': '株数: 加重平均でなく期末の発行数。補正せず',
-  'shares:wd_covers_part_of_classes': '株数: 加重平均が一部の種類株だけ。補正せず',
-  'shares:no_basic_weighted': '株数: 基本の加重平均株数が無い。補正せず',
+  'shares:cover_not_after_period_end': '株数: 決算書の表紙の株数が決算期末の日付（{a}）で、その後の増減が分からない。補正せず期間の平均を使用',
+  'shares:wd_not_quarterly:annual_weighted': '株数: 四半期でなく年度の平均を使用。補正せず',
+  'shares:wd_not_quarterly:period_end_outstanding': '株数: 期間の平均でなく期末の発行数を使用。補正せず',
+  'shares:wd_covers_part_of_classes': '株数: 平均の株数が一部の種類の株だけ。補正せず',
+  'shares:no_basic_weighted': '株数: 期間の平均の株数（基本）が見つからない。補正せず',
   'shares:no_shares': '株数が取れない',
-  'shares:no_cover': '株数: 表紙の株数が無い。補正せず',
-  'shares:cover_multi_class': '株数: 表紙の株数が種類株ごと。補正せず',
-  'shares:split_after_period_end': '株数: 期末の後に株式分割。補正せず',
-  'shares:no_previous_cover': '株数: 前の表紙の株数が無い。補正せず',
-  'fcf:from_cf_lines': 'FCF: CF計算書の行から補った',
-  'dilution:split_suspect': '希薄化: 未登録の株式分割の疑い',
-  'multiples:no_shares': '倍率: 株数が無く出せない',
+  'shares:no_cover': '株数: 決算書の表紙に株数が見つからない。補正せず',
+  'shares:cover_multi_class': '株数: 決算書の表紙の株数が株の種類ごとに分かれている。補正せず',
+  'shares:split_after_period_end': '株数: 決算期末の後に株式分割があった。補正せず',
+  'shares:no_previous_cover': '株数: 前の決算書の表紙の株数が見つからない。補正せず',
+  'fcf:from_cf_lines': 'FCF: 決算書のキャッシュフロー計算書を直接読んで補った',
+  'dilution:split_suspect': '希薄化: 株式分割を株数の増減と取り違えている疑い',
+  'multiples:no_shares': 'PER など: 株数が無く計算できない',
   'price_missing': '株価が取れない',
+  'no_annual_10k_data': '年次の決算書（10-K）のデータが無く、計算の対象にできない',
+  'cik_not_found': 'SEC の会社番号が見つからない',
+  'company_facts_fetch_failed': 'SEC から決算データを取得できなかった',
+  'layer3_failed': '決算データを読み取れなかった',
 };
+// データ側の文（理由・規則）に残る内部の言葉を、画面の言葉にそろえる（数字は変えない）
+function plainJa(s) {
+  return String(s ?? '').replace(/funda/g, 'ファンダ点').replace(/高ベータに偏る/g, '市場全体より値動きの大きい銘柄に偏る')
+    .replace(/PER の自分比が下位 (\S+?)%（0〜100）以下/g, 'PER自分比が $1 以下').replace(/深い段に昇格した後/g, '登録した後')
+    .replace(/日続けば出す/g, '日続けば始まり').replace(/営業日続けばしまう/g, '営業日続けば終わる').replace(/始まり／/g, '始まり、')
+    .replace(/上振れ余地が自分の記録の上位 (\S+?)%/g, '上振れ余地（理論株価と今の株価の差）が、その銘柄の過去の記録の中で大きい方から $1% に入る')
+    .replace(/正味の改定（上−下）/g, '予想を上げた件数から下げた件数を引いた数').replace(/（遅れて追う印）/g, '（後から付く印）')
+    .replace(/TCE の部品（純資産・無形資産）/g, '有形の自己資本の計算に必要な純資産・無形資産').replace(/TCE（有形の自己資本）/g, '有形の自己資本')
+    .replace(/（SIC (\S+?)）/g, '（業種コード $1）').replace(/営業CF または CapEx のタグが取れない/g, '営業CF か設備投資の数字が決算の資料から見つからない').replace(/（タグが無い）/g, '（決算の資料に見つからない）')
+    .replace(/（TTM または1年前）/g, '（直近1年、または1年前）').replace(/（(no_shares|price_missing|no_price)）/g, '');
+}
 function flagJa(f) {
   if (FLAG_JA[f]) return FLAG_JA[f];
   const parts = String(f).split(':');
@@ -132,17 +193,17 @@ let DEEP = new Set();
 function deepMark(t) { return DEEP.has(t) ? `<a class="deep" href="../tanuki_valuation/stock.html?ticker=${encodeURIComponent(t)}" title="深い段に登録済み。VALUATION の個別ページへ">深い段</a>` : ''; }
 let rows = [], labels = {}, sortKey = 'ticker', sortDir = 1;
 document.getElementById('conds').innerHTML = CONDS.map(c =>
-  `<label>${c[2]} が <input id="c_${c[0]}" type="number" style="width:64px" oninput="draw()"> ${c[1]==='le'?'以下':'以上'}</label>`).join('');
+  `<label>${c[2]}が <span style="white-space:nowrap"><input id="c_${c[0]}" type="number" style="width:64px" oninput="draw()"> ${c[1]==='le'?'以下':'以上'}</span></label>`).join('');
 function esc(x) { return String(x).replace(/[&<>"]/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m])); }
 function fmt(k, v, r) {
   if (k === 'flags') {
     const fl = [r.reason].concat(v || []).filter(Boolean);
-    return fl.length ? '<span class="flag" title="' + esc(fl.join(' / ')) + '">' + esc(fl.map(flagJa).join(' / ')) + '</span>' : '<span class="flag"></span>';
+    return fl.length ? '<span class="flag">' + esc(fl.map(flagJa).join(' / ')) + '</span>' : '<span class="flag"></span>';
   }
   if (k === 'ticker') return esc(v) + deepMark(v);
   if (v == null) {
     const m = (r.missing || {})[k];
-    return m ? `<span class="k k-${m.kind}" title="${esc((labels[m.kind]||'') + '：' + m.text)}">${KJ[m.kind]}</span>` : '—';
+    return m ? `<span class="k k-${m.kind}" title="${esc((labels[m.kind]||'') + '：' + plainJa(m.text))}">${KJ[m.kind]}</span>` : '—';
   }
   if (typeof v === 'number') return k === 'rotce_ttm' ? (v * 100).toFixed(1) + '%' : (Math.abs(v) >= 1e6 ? v.toExponential(2) : v.toLocaleString('en-US', {maximumFractionDigits: 2}));
   return esc(v);
@@ -159,9 +220,9 @@ function judge(r, active) {
 }
 function table(el, list, withWhy) {
   const cols = withWhy ? COLS.slice(0, -1).concat([['why','判定できない理由']]) : COLS;
-  el.innerHTML = '<tr>' + cols.map(c => `<th onclick="sortBy('${c[0]}')">${c[1]}</th>`).join('') + '</tr>' +
+  el.innerHTML = '<tr>' + cols.map(c => `<th onclick="sortBy('${c[0]}')">${c[1]}${c[0] === sortKey ? (sortDir > 0 ? ' ▲' : ' ▼') : ''}</th>`).join('') + '</tr>' +
     list.map(r => '<tr>' + cols.map(c => c[0] === 'why'
-      ? `<td style="text-align:left;white-space:normal">${esc((r._unk || []).map(k => METRIC_NAME[k] + '：' + ((r.missing || {})[k] || {}).text).join(' ／ '))}</td>`
+      ? `<td style="text-align:left;white-space:normal">${esc((r._unk || []).map(k => METRIC_NAME[k] + '：' + plainJa(((r.missing || {})[k] || {}).text)).join(' ／ '))}</td>`
       : `<td>${fmt(c[0], r[c[0]], r)}</td>`).join('') + '</tr>').join('');
 }
 function draw() {
@@ -174,8 +235,9 @@ function draw() {
   table(document.getElementById('t'), srt(pass), false);
   const hasUnk = active.length > 0;
   document.getElementById('h-unk').style.display = hasUnk ? '' : 'none';
+  document.getElementById('tu').parentElement.style.display = hasUnk ? '' : 'none';
   table(document.getElementById('tu'), hasUnk ? srt(unk) : [], true);
-  document.getElementById('meta').textContent = `合う ${pass.length}` + (hasUnk ? ` / 判定できない ${unk.length}` : '') + ` / 全 ${rows.length} 件`;
+  document.getElementById('meta').textContent = `条件に合う ${pass.length}` + (hasUnk ? ` / 判定できない ${unk.length}` : '') + ` / 全 ${rows.length} 件`;
 }
 function sortBy(k) { sortDir = (sortKey === k) ? -sortDir : 1; sortKey = k; draw(); }
 function stat() {
@@ -183,35 +245,35 @@ function stat() {
   rows.forEach(r => Object.entries(r.missing || {}).forEach(([m, v]) => { const key = v.kind + '|' + v.code + '|' + v.text; ((cnt[m] = cnt[m] || {})[key] = (cnt[m][key] || 0) + 1); }));
   document.getElementById('tm').innerHTML = '<tr><th>指標</th><th>種類</th><th>理由</th><th>件数</th></tr>' +
     Object.entries(cnt).flatMap(([m, d]) => Object.entries(d).sort((a, b) => b[1] - a[1]).map(([key, n]) => {
-      const [kind, , text] = key.split('|'); return `<tr><td style="text-align:left">${esc(METRIC_NAME[m] || m)}</td><td><span class="k k-${kind}">${KJ[kind]}</span></td><td style="text-align:left;white-space:normal">${esc(text)}</td><td>${n}</td></tr>`; })).join('');
+      const [kind, , text] = key.split('|'); return `<tr><td style="text-align:left">${esc(METRIC_NAME[m] || m)}</td><td><span class="k k-${kind}">${KJ[kind]}</span></td><td style="text-align:left;white-space:normal">${esc(plainJa(text))}</td><td>${n}</td></tr>`; })).join('');
 }
 
 // ── 恐怖の局面（規則は読み込んだ JSON の rules。ここには持たない）──
 function eps(m) {
-  if (!m) return '<span class="k k-unavailable" title="EPS 予想の記録が無い（深い段だけ取っている）">確認できない</span>';
-  return m.marked ? `<span class="k" style="color:#f43f5e;border-color:#f43f5e" title="予想 EPS 30日 ${m.eps_change_pct}%・正味の改定 ${m.net_revisions}件">見通し悪化の印</span>` : `<span style="color:var(--mut)">印なし（${m.eps_change_pct}%）</span>`;
+  if (!m) return '<span class="k k-unavailable" title="利益予想の記録が無い（登録している銘柄だけ取っている）">確認できない</span>';
+  return m.marked ? `<span class="k" style="color:#f43f5e;border-color:#f43f5e" title="予想EPSの30日の変化 ${m.eps_change_pct}%、予想を上げた件数から下げた件数を引いた数 ${m.net_revisions}">見通し悪化の印</span>` : `<span style="color:var(--mut)">印なし（${m.eps_change_pct}%）</span>`;
 }
 function ftable(el, head, rowsHtml) {
   el.innerHTML = '<tr>' + head.map(h => `<th>${h}</th>`).join('') + '</tr>' + (rowsHtml.length ? rowsHtml.join('') : `<tr><td colspan="${head.length}" style="text-align:left;color:var(--mut)">該当なし</td></tr>`);
 }
 function drawFear(f) {
   const box = document.getElementById('fear'); box.style.display = '';
-  document.getElementById('fear-notice').textContent = f.notice;
+  document.getElementById('fear-notice').textContent = plainJa(f.notice);
   const st = f.state, on = st.on;
   document.getElementById('fear-state').innerHTML = `F&amp;G <b>${st.fg}</b>（${esc(st.date)}）— ` + (on
     ? `<b style="color:#f43f5e">恐怖の局面${st.strong ? '（強い）' : ''}</b>（${esc(st.since)} から）`
-    : `<b>いまは局面ではありません</b>（${f.rules.regime.split('／')[0]}。いま 25以下は ${st.streak_low} 日目）`);
-  document.getElementById('fear-rules-body').innerHTML = '<ul style="margin:4px 0 0 18px"><li>局面: ' + esc(f.rules.regime) + '</li><li>深い段: ' + f.rules.deep.map(esc).join(' ／ ') +
-    '</li><li>浅い段: ' + f.rules.shallow.map(esc).join(' ／ ') + '</li><li>EPS 改定の印: ' + esc(f.rules.eps_mark) + '</li></ul>';
+    : `<b>いまは局面ではありません</b>（${esc(plainJa(f.rules.regime.split('／')[0]).replace(/始まり$/, '始まる'))}。いま続いているのは ${st.streak_low} 日）`);
+  document.getElementById('fear-rules-body').innerHTML = '<ul style="margin:4px 0 0 18px"><li>局面: ' + esc(plainJa(f.rules.regime)) + '</li><li>深い段: ' + f.rules.deep.map(x => esc(plainJa(x))).join(' ／ ') +
+    '</li><li>浅い段: ' + f.rules.shallow.map(x => esc(plainJa(x))).join(' ／ ') + '</li><li>EPS 改定の印: ' + esc(plainJa(f.rules.eps_mark)) + '</li></ul>';
   const d = document.getElementById('fear-body'); d.open = on;
-  document.getElementById('fear-summary').textContent = (on ? '' : '参考: 今日のデータで条件に合う銘柄　') + `深い段 ${f.deep.length}・浅い段 ${f.shallow.length}・判定できない ${f.shallow_unknown.length}`;
+  document.getElementById('fear-summary').textContent = (on ? '' : '参考: 局面でない今日のデータで、条件に合う銘柄　') + `深い段 ${f.deep.length}・浅い段 ${f.shallow.length}・判定できない ${f.shallow_unknown.length}`;
   const nm = c => esc(c.name || '');
-  ftable(document.getElementById('ft-deep'), ['銘柄','社名','上振れ余地の自分比(%)','理論株価30日(%)','funda','希薄化%/年','EPS改定'],
+  ftable(document.getElementById('ft-deep'), ['銘柄','社名','上振れ余地の自分比','理論株価30日%','ファンダ点','希薄化%/年','EPS改定'],
     f.deep.map(c => `<tr><td>${esc(c.ticker)}${deepMark(c.ticker)}</td><td>${nm(c)}</td><td>${c.upside_pctl}</td><td>${c.iv_change_pct}</td><td>${c.funda}</td><td>${c.dilution_pct ?? '—'}</td><td>${eps(c.eps_mark)}</td></tr>`));
   ftable(document.getElementById('ft-shallow'), ['銘柄','社名','PER自分比','売上成長%','FCF利回り%','希薄化%/年','EPS改定'],
     f.shallow.map(c => `<tr><td>${esc(c.ticker)}${deepMark(c.ticker)}</td><td>${nm(c)}</td><td>${c.per_own_pctl}</td><td>${c.revenue_growth_pct}</td><td>${c.fcf_yield_pct}</td><td>${c.dilution_annual_pct ?? '—'}</td><td>${eps(c.eps_mark)}</td></tr>`));
   ftable(document.getElementById('ft-unk'), ['銘柄','社名','欠けた指標と理由'],
-    f.shallow_unknown.map(c => `<tr><td>${esc(c.ticker)}${deepMark(c.ticker)}</td><td>${nm(c)}</td><td style="text-align:left;white-space:normal">${c.unknown.map(u => esc((METRIC_NAME[u.metric] || u.metric) + '：' + (u.text || ''))).join(' ／ ')}</td></tr>`));
+    f.shallow_unknown.map(c => `<tr><td>${esc(c.ticker)}${deepMark(c.ticker)}</td><td>${nm(c)}</td><td style="text-align:left;white-space:normal">${c.unknown.map(u => esc((METRIC_NAME[u.metric] || u.metric) + '：' + plainJa(u.text))).join(' ／ ')}</td></tr>`));
 }
 fetch('../tanuki_valuation/data/tickers.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(j => {
   DEEP = new Set((j && j.tickers) || []);
@@ -232,6 +294,8 @@ function buyVerdict(bc, fg) {
   return { text: `${bc.action}（確認3つのうち${bc.points}つ）`, cls: (bc.action || '').startsWith('BUY') ? 'v-grn' : 'v-amb' };
 }
 let _fear = null, _mkt = null, _rowsLoaded = false;
+// 一覧の株価の日付（いちばん新しいもの）
+function dataDate() { return rows.reduce((m, r) => (r.price_date || '') > m ? r.price_date : m, ''); }
 function drawSummary() {
   const el = document.getElementById('univ-summary'); if (!el) return;
   const bv = buyVerdict(_mkt?.buy_checklist, _mkt?.fear_greed?.score);
@@ -239,17 +303,23 @@ function drawSummary() {
   if (_fear) {
     const st = _fear.state;
     fearTxt = (st.on ? `<b style="color:#f43f5e">恐怖の局面${st.strong ? '（強い）' : ''}</b>（${esc(st.since)} から、F&amp;G ${st.fg}）`
-                     : `局面ではない（F&amp;G ${st.fg}。25以下は ${st.streak_low} 日目）`)
-      + `　候補: 深い段 <b>${_fear.deep.length}</b>・浅い段 <b>${_fear.shallow.length}</b>・判定できない <b>${_fear.shallow_unknown.length}</b>`;
+                     : `局面ではない（F&amp;G ${st.fg}。25以下が続いた日数 ${st.streak_low}）`)
+      + `　${_fear.state.on ? '候補' : '参考の候補'}: 深い段 <b>${_fear.deep.length}</b>・浅い段 <b>${_fear.shallow.length}</b>・判定できない <b>${_fear.shallow_unknown.length}</b>`;
   }
   el.innerHTML = `<div class="sum-band">
     <div class="sb-title">今日の結論</div>
     <div class="sb-row"><span class="sb-k"><a href="../../market-monitor/market-pulse/#buy">市場の買いの判断（MARKET Pulse）</a></span><span class="sb-v ${bv.cls}">${bv.text}</span></div>
     <div class="sb-row"><span class="sb-k"><a href="#fear">恐怖の局面</a></span><span class="sb-v">${fearTxt}</span></div>
-    <div class="sb-row"><span class="sb-k">一覧</span><span class="sb-v">全 <b>${rows.length}</b> 銘柄（深い段に登録済みの ${DEEP.size || '—'} 銘柄は入らない）</span></div>
+    <div class="sb-row"><span class="sb-k">一覧</span><span class="sb-v">全 <b>${rows.length}</b> 銘柄（S&amp;P500 のうち未登録の銘柄。${dataDate() ? '株価は ' + dataDate() + ' 時点、週1回更新。' : ''}登録済みの ${DEEP.size || '—'} 銘柄は入らない）</span></div>
   </div>`;
 }
 fetch('../../market-monitor/market-pulse/data/latest.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(m => { _mkt = m; drawSummary(); }).catch(() => {});
+// 印を押すと理由を画面の下に出す（スマホでは重ねて見ることができないため）
+document.addEventListener('click', ev => {
+  const box = document.getElementById('why-box'), k = ev.target.closest('.k[title]');
+  if (!k) { box.hidden = true; return; }
+  box.textContent = k.getAttribute('title'); box.hidden = false;
+});
 </script>
   <script src="../../common/site-header.js"></script>
   <script src="../../common/site-nav.js"></script>
