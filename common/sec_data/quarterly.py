@@ -176,6 +176,7 @@ _FIELD_FALLBACKS["FinanceLeasePmts"] = TAG_CANDIDATES["FINANCE_LEASE_PAYMENTS"][
 # [[PARSER-LAYER3-SINGLE-SOURCE-1]] 段0（2026-11-11）: 年数は手で書かず、読み手が要る長さから決める（retention.py）。
 # 今は四半期7年・年次11年（ROE平均の10年＋1年）
 from .retention import ANNUAL_YEARS as _ANNUAL_YEARS, QUARTERLY_YEARS as _QUARTERLY_YEARS  # noqa: E402
+from .retention import anchored, current_anchor, cutoffs as _retention_cutoffs  # noqa: E402
 
 # [[NORMALIZED-FALLBACK-WINDOW-DEPENDENT-1]]（2026-10-14）: normalizedの候補タグの選び直しの判定
 # （主の候補の四半期の件数・最新の期末、_select_best_candidate()の件数）を数える期間。
@@ -187,6 +188,7 @@ _SELECTION_QUARTERLY_YEARS = 5
 _SELECTION_ANNUAL_YEARS = 6
 
 
+@anchored(lambda ticker, company_facts: company_facts)   # [[LAYER3-RETENTION-ANCHOR-1]]: 保持期間の起点を銘柄ごとに決める
 def build_raw_table(ticker: str, company_facts: dict) -> dict:
     """
     company_facts から全フィールドの四半期Raw Tableを抽出。
@@ -636,11 +638,14 @@ def _process_entries(raw_entries: list, quarterly_years: float | None = None,
     提出日）と first_val（その申告の値）、申告の履歴 _asof（メモリの中だけ）を足す。first_filed_floor（earliest_filed_by_period()）を
     渡すと、first_filed はほかの候補のタグを含めた最小にする（first_val はこのタグの値のまま）。
     """
-    today = date.today()
     q_years = _QUARTERLY_YEARS if quarterly_years is None else quarterly_years
     a_years = _ANNUAL_YEARS if annual_years is None else annual_years
-    cutoff_q = (today - timedelta(days=q_years * 365)).isoformat()
-    cutoff_a = (today - timedelta(days=a_years * 365)).isoformat()
+    # [[LAYER3-RETENTION-ANCHOR-1]]: 起点は今日ではなく、その銘柄の最新の決算期末（retention.retention_anchor。銘柄の入口の anchor_scope で決める）。
+    # 100年は「期間で切らない」の意味（earliest_filed_by_period）で、起点を要らない
+    if q_years >= 100 and a_years >= 100:
+        cutoff_q = cutoff_a = ""
+    else:
+        cutoff_q, cutoff_a = _retention_cutoffs(current_anchor(), q_years, a_years)
 
     # (start, end) → 候補リスト（quarterly）、end → 候補リスト（annual）
     quarterly_by_period: dict[tuple, list] = defaultdict(list)

@@ -64,6 +64,7 @@ from collections import defaultdict
 from datetime import date, datetime, timedelta
 
 from .quarterly import _classify_period, _process_entries, earliest_filed_by_period
+from .retention import anchored
 from .ticker_overrides import TICKER_RESTRICTIONS
 from .fact_selection import select_latest_filed  # noqa: F401  (contract of _process_entries)
 from .fact_selection import ZERO_TERM, abs_entry, abs_term, derive, set_derived, strip_asof
@@ -1942,6 +1943,7 @@ def _backfill_operating_income_fourth_quarter(fields_out: dict) -> None:
         oi_field["entries"] = sorted(entries + added, key=lambda x: x["end"])
 
 
+@anchored(lambda ticker: load_company_facts(ticker.upper()))   # [[LAYER3-RETENTION-ANCHOR-1]]: 保持期間の起点を銘柄ごとに決める
 def build_ticker_store(ticker: str) -> dict | None:
     """
     1銘柄分のLayer3データ（36フィールド。2026-10-10に[[ROTCE-PTBV-1]]のTCE控除項目4つを追加）を構築する。

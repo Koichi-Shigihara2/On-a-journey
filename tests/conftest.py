@@ -48,3 +48,21 @@ def _no_close_retry_network(monkeypatch):
     monkeypatch.setattr(fetcher, "CLOSE_RETRY_WAIT_SEC", 0)
     monkeypatch.setattr(fetcher, "_history_bars_single", lambda symbol, start: [])
     monkeypatch.setattr(fetcher, "_futures_contract", lambda symbol: None)
+
+
+# [[LAYER3-RETENTION-ANCHOR-1]]（2026-12-27）: 保持期間の起点は銘柄の入口（build_raw_table・build_ticker_store）が company_facts から決める。
+# 入口を通らず中の関数（_process_entries・extract_field_raw_entries など）を直に呼ぶテストは、起点を「今日」にそろえて従来と同じ動きにする
+# （本番の経路は今日に戻さない。起点が無いときにエラーになることは tests/test_retention_anchor.py が確かめる。`no_default_anchor` の印で外せる）
+@pytest.fixture(autouse=True)
+def _default_retention_anchor(request):
+    if request.node.get_closest_marker("no_default_anchor"):
+        yield
+        return
+    import datetime as _dt
+    from common.sec_data.retention import anchor_scope
+    with anchor_scope(anchor=_dt.date.today().isoformat()):
+        yield
+
+
+def pytest_configure(config):
+    config.addinivalue_line("markers", "no_default_anchor: 保持期間の起点を今日にそろえる既定の設定を外す（LAYER3-RETENTION-ANCHOR-1）")

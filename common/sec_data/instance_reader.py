@@ -230,6 +230,7 @@ GAP_MIN_AGE_DAYS = 7        # 提出から7日たっても companyfacts に無�
 # 「入らない提出」を読む報告期の範囲＝Layer3の保持期間（四半期の保持年数。retention.py。年次だけの穴は範囲外）。条件は期の窓だけで、銘柄にも提出の新しさにも
 # 依らない（以前は「companyfacts の最新の提出日より新しい」ものだけで、後の提出が先に入った穴〈SMTC の 2026-07-26 の 10-Q〉を
 # 拾えなかった。[[INSTANCE-GAP-ANY-AGE-1]]、2026-12-12）
+# [[LAYER3-RETENTION-ANCHOR-1]]（2026-12-27）: この窓は取得側で今日から数える（Layer3 の保持期間の起点〈銘柄の最新の決算期末〉には替えない）。取った行は instance_facts.json に残り、Layer3 の出力は company_facts だけから作るので日付に依らない
 GAP_WINDOW_YEARS = QUARTERLY_YEARS
 COVER_FILINGS = 4           # 種類株の表紙は直近この件数の 10-K・10-Q を見る（前の表紙 c0 に足りる）
 

@@ -27,9 +27,15 @@ OLD = "PaymentsToAcquireProductiveAssets"
 NEW = ct.SEGMENT_TOTAL_CAPEX_TAG
 
 
+def _filed_after(end):
+    """提出日は期末の後（[[LAYER3-RETENTION-ANCHOR-1]]: 提出日より後の期末は保持期間の起点に使わない）"""
+    import datetime as _d
+    return (_d.date.fromisoformat(end) + _d.timedelta(days=28)).isoformat()
+
+
 def _f(start, end, val, form="10-Q"):
     return {"start": start, "end": end, "val": val, "form": form, "fp": "Q2", "fy": int(end[:4]),
-            "filed": end[:8] + "28", "accn": f"acc-{start}-{end}"}
+            "filed": _filed_after(end), "accn": f"acc-{start}-{end}"}
 
 
 def _cf(new_matches=True):
