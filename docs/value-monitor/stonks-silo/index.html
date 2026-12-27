@@ -253,6 +253,59 @@
   .profpath-dot{position:absolute;border-radius:50%;top:50%;transform:translate(-50%,-50%)}
   .profpath-dv{position:absolute;top:calc(50% + 8px);transform:translateX(-50%);font-family:var(--mono);font-size:8px;white-space:nowrap;line-height:1;pointer-events:none}
   .profpath-pill{position:absolute;left:42%;top:50%;transform:translateY(-50%);font-family:var(--mono);font-size:9px;white-space:nowrap;padding:1px 7px;border-radius:10px;pointer-events:none}
+  /* 画面に出す短い説明・用語 */
+  .sec-note{font-size:12px;color:var(--mut);line-height:1.8;margin:-6px 0 16px}
+  .stage-guide{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px 16px;margin:0 0 16px;font-size:12px;color:var(--mut);line-height:1.7}
+  .stage-guide .badge{margin-right:6px}
+  .sub-note{font-size:11px;color:var(--mut);line-height:1.7;margin:4px 0 8px}
+  .about dt .badge,.about dt .def-badge{font-size:10px}
+  @media(max-width:700px){
+    .site-header-inner{flex-wrap:wrap;min-width:0;max-width:100%}
+    .site-header-inner .logo{flex-wrap:wrap;min-width:0}
+    .site-header-inner .logo-subtitle{white-space:normal}
+    .shell{padding:0 14px 40px}
+    header{margin-bottom:12px}
+    .hero{padding:12px 0 16px;margin-bottom:18px;gap:12px}
+    .hero-meta{font-size:12px}
+    .sum-band{padding:10px 14px}
+    .guide-grid,.guide-signals{grid-template-columns:1fr}
+    .guide-toggle{font-size:12px;letter-spacing:0}
+    .guide-col-head,.guide-signal-head{font-size:12px;letter-spacing:0}
+    .guide-col-body,.guide-signal-body{font-size:12px}
+    .sec{font-size:12px}
+    .filter-btn{font-size:12px;letter-spacing:.02em;padding:8px 12px}
+    .tbl-wrap thead th{font-size:11px;letter-spacing:0}
+    .tbl-wrap th.col-ticker,.tbl-wrap td.col-ticker{position:sticky;left:0;z-index:2;background:var(--sur2)}
+    /* 詳細は表の幅ではなく画面の幅に合わせ、表を横に動かしても左端に留める */
+    .detail{position:sticky;left:0;width:calc(100vw - 30px);z-index:3}
+    .detail-inner{padding:12px}
+    .conclusion-layer{flex-direction:column;align-items:stretch;padding:12px;white-space:normal}
+    .conclusion-left{gap:8px 12px}
+    .conclusion-verdict{font-size:12px}
+    .conclusion-summary{flex-basis:100%}
+    .conclusion-pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+    .pillar-mini{min-width:0;padding:8px 4px}
+    .pm-label{font-size:11px;letter-spacing:0}
+    .repro-bar{flex-direction:column;align-items:flex-start;gap:6px;padding:10px 12px;white-space:normal}
+    .repro-left{flex-wrap:wrap}
+    .repro-title,.repro-label,.pillar-title,.chart-title,.detail-col-title,.fv-header-title,.fv-hm-label,.profpath-title{font-size:12px;letter-spacing:0}
+    .detail-key,.detail-val{font-size:12px}
+    .detail-val{text-align:right}
+    .detail summary{font-size:12px !important;letter-spacing:0 !important}
+    .bar-amt{font-size:10px}
+    .fv-body{padding:12px 8px}
+    .fv-spark-grid{grid-template-columns:1fr 1fr}
+    .fv-spark-title{font-size:12px}
+    .fv-spark-stats{font-size:11px;flex-wrap:wrap;gap:2px 8px}
+    .fv-hm-scroll{overflow-x:auto}
+    .fv-hm-scroll .fv-hm-grid{min-width:560px}
+    .fv-hm-row .fv-hm-cell:first-child{position:sticky;left:0;z-index:1}
+    .profpath-label{font-size:11px}
+    .profpath-dv{font-size:10px}
+    .profpath-pill{font-size:10px}
+    .color-legend-bar{gap:8px 14px;padding:10px 12px;white-space:normal}
+    .cl-item{font-size:11px}
+  }
   </style>
   <link rel="stylesheet" href="/On-a-journey/common/site-theme.css">
 </head>
@@ -266,8 +319,8 @@
 
   <div class="hero">
     <div class="hero-left">
-      <div class="hero-label">Value Monitor · Early-Stage Growth</div>
-      <div class="hero-sub">「次のPLTR $7を見つけ、次のSRGAを避ける」<br>良い赤字・生存能力・隠れ黒字化の3本柱で成長初期銘柄を評価。</div>
+      <div class="hero-label">赤字の成長企業を見分ける画面</div>
+      <div class="hero-sub">「次のPLTR $7を見つけ、次のSRGAを避ける」（株価が7ドルだった頃のパランティアのように赤字から伸びる会社を見つけ、サーガライン〔SRGA。2023年に経営破綻〕のように資金が続かない会社を避ける、という意味）<br>まだ本業が赤字の登録銘柄を、赤字の質・資金が尽きるまでの期間・黒字化への近さの3つで採点する。</div>
     </div>
     <div class="hero-meta">
       株価 <span id="hero-updated">—</span><br>
@@ -282,48 +335,55 @@
   <!-- Guide -->
   <div class="guide">
     <div class="guide-toggle" id="guide-toggle" onclick="toggleGuide()">
-      <span>使い方</span><span class="arr">▼</span>
+      <span>使い方（列の読み方と、買い・回避シグナルの条件）</span><span class="arr">▼</span>
     </div>
     <div class="guide-body" id="guide-body">
       <div class="guide-grid">
         <div class="guide-col">
           <div class="guide-col-head">総合判定</div>
-          <div class="guide-col-body">急成長候補 / バランス有望 / 条件付き観察 / 基準未達 の4段階。スコア加重で算出。</div>
+          <div class="guide-col-body">総合スコアだけで分ける4段階。急成長候補（75点以上）／バランス有望（55点以上）／条件付き観察（35点以上）／基準未達（35点未満）。</div>
         </div>
         <div class="guide-col">
           <div class="guide-col-head">赤字品質</div>
-          <div class="guide-col-body">赤字の質。良い赤字 / 要観察 / 悪い赤字 / 純利益黒字。<br>粗利率・R&D比率・売上成長から「投資中の赤字か、単なる損失か」を判定。</div>
+          <div class="guide-col-body">良い赤字（65点以上）／要観察（35点以上）／悪い赤字（35点未満）／純利益黒字（純利益がプラス。点数によらない）。<br>売上の伸び・研究開発費と販管費の割合・粗利率・純利益の4つを足した点数で、「将来への投資による赤字か、ただの損失か」を見る。</div>
         </div>
         <div class="guide-col">
           <div class="guide-col-head">生存期間</div>
-          <div class="guide-col-body">資金余命。<br>現金 ÷ 月次バーンレート。12ヶ月未満は赤表示。∞ はバーンなし。「CF黒字」は営業CFから設備投資を引いてもプラスで、現金が減っていない（月数は出さない）。</div>
+          <div class="guide-col-body">手元の現金が、今の減り方で何か月もつか。<br>現金（短期投資を含む）÷ 毎月の流出額。24ヶ月以上は緑、12〜24ヶ月は黄、12ヶ月未満は赤。「CF黒字」は、営業CFから設備投資を引いてもマイナスにならず、現金が減っていない銘柄（月数は出さない）。「不明」は計算に必要なデータが足りない銘柄。</div>
         </div>
         <div class="guide-col">
           <div class="guide-col-head">CF改善</div>
-          <div class="guide-col-body">営業CFの金額の推移。<br>加速中 / 改善中 / 横ばい / 悪化中。黒字化に向かっているかの点数は、OCFマージンの回帰による推定で別に出す（スコア参照）。</div>
+          <div class="guide-col-body">営業CF（本業で出入りした現金）の年ごとの金額の動き。<br>加速中（前の年より増え、増え方も大きくなった）／改善中（2年続けて増えた）／横ばい（増えたり減ったり、または減ったがまだプラス）／悪化中（前の年より減り、マイナス）。</div>
         </div>
         <div class="guide-col">
           <div class="guide-col-head">スコア</div>
-          <div class="guide-col-body">0〜100の総合スコア。①赤字品質②生存能力③黒字化パスの加重平均。③はOCFマージン（営業CF÷売上）の回帰で推定した黒字化年までの近さ（OCF達成済100〜改善傾向なし20）。</div>
+          <div class="guide-col-body">0〜100点の総合スコア。①赤字品質40%・②生存能力30%・③黒字化パス30%の重みで平均する。③は、営業CFが黒字になる年までの近さ（すでに黒字なら100点、良くなる傾向がなければ20点）。</div>
         </div>
       </div>
       <div class="guide-signals">
         <div class="guide-signal">
           <div class="guide-signal-head pos">▲ 買いシグナル</div>
-          <div class="guide-signal-body">赤字品質が「良い赤字」・生存期間が24ヶ月以上（CF黒字・∞を含む）・CF改善が「改善中」か「加速中」・スコア70以上が揃えば注目候補。</div>
+          <div class="guide-signal-body">赤字品質が「良い赤字」・生存期間が24ヶ月以上（CF黒字・∞を含む）・CF改善が「改善中」か「加速中」・スコア70以上の4つがすべてそろった銘柄。株価が割安かどうかは見ていないので、買ってよいかは TANUKI Score で確かめる。</div>
         </div>
         <div class="guide-signal">
           <div class="guide-signal-head neg">▼ 回避シグナル</div>
-          <div class="guide-signal-body">生存期間が12ヶ月未満（赤）・赤字品質が「悪い赤字」・CF改善が「悪化中」の組み合わせは資金切れリスク大。</div>
+          <div class="guide-signal-body">生存期間が12ヶ月未満（赤）・赤字品質が「悪い赤字」・CF改善が「悪化中」の3つがすべてそろった銘柄。資金切れの危険が大きい。</div>
         </div>
       </div>
     </div>
   </div>
 
   <!-- Filters -->
-  <div class="sec">絞り込み</div>
+  <div class="sec">総合判定の意味と絞り込み</div>
+  <div class="stage-guide">
+    <div><span class="badge badge-10x">急成長候補</span>75点以上</div>
+    <div><span class="badge badge-promising">バランス有望</span>55点以上75点未満</div>
+    <div><span class="badge badge-watch">条件付き観察</span>35点以上55点未満</div>
+    <div><span class="badge badge-avoid">基準未達</span>35点未満</div>
+  </div>
+  <p class="sec-note">総合判定は、赤字品質・生存能力・黒字化パスを合わせた総合スコアだけで決まり、株価が割安かどうかは含まない。売上の伸びが大きくなくても、資金に余裕があり営業CFが黒字なら「急成長候補」になることがある。銘柄をタップすると、点数の内訳が開く。</p>
   <div class="filters">
-    <button class="filter-btn active" data-filter="ALL">ALL</button>
+    <button class="filter-btn active" data-filter="ALL">すべて</button>
     <button class="filter-btn" data-filter="10x_CANDIDATE">急成長候補</button>
     <button class="filter-btn" data-filter="PROMISING">バランス有望</button>
     <button class="filter-btn" data-filter="WATCH">条件付き観察</button>
@@ -338,43 +398,43 @@
           <th style="padding:8px 4px"></th>
           <th data-sort="ticker" class="col-ticker">
             <span class="th-inner">
-              <span class="th-label">TICKER</span>
+              <span class="th-label">銘柄</span>
               <span class="sort-arr" onclick="setSort('ticker')" style="color:var(--mut)"> ⇅</span>
             </span>
           </th>
           <th data-sort="verdict">
             <span class="th-inner">
-              <span class="tip-wrap">総合判定<span class="tip-icon" onclick="event.stopPropagation()">?</span><span class="tip-box">総合判定スコア（0-100点）による4段階評価。スコア≥75→10x候補 / ≥55→有望 / ≥35→要観察 / &lt;35→回避。スコア＝赤字品質(40%)+生存期間(30%)+黒字化パス(30%)の加重平均</span></span>
+              <span class="tip-wrap">総合判定<span class="tip-icon" onclick="event.stopPropagation()">?</span><span class="tip-box">総合スコア（0〜100点）による4段階。75点以上＝急成長候補／55点以上＝バランス有望／35点以上＝条件付き観察／35点未満＝基準未達。スコアは、赤字品質40%・生存能力30%・黒字化パス30%の重みで平均したもの</span></span>
               <span class="sort-arr" onclick="setSort('verdict')" style="color:var(--mut)"> ⇅</span>
             </span>
           </th>
           <th data-sort="deficit">
             <span class="th-inner">
-              <span class="tip-wrap">赤字品質<span class="tip-icon" onclick="event.stopPropagation()">?</span><span class="tip-box">赤字の質を4指標でスコアリング。売上成長率3年(40pt)・研究開発+販売管理比率(30pt)・粗利率(20pt)・純利益(10pt)。≥65点→良い赤字 / ≥35→要観察 / &lt;35→悪い赤字 / 純黒字→純利益黒字</span></span>
+              <span class="tip-wrap">赤字品質<span class="tip-icon" onclick="event.stopPropagation()">?</span><span class="tip-box">赤字の質を4つの点数の合計で見る。3年の売上成長率（最大40点）・研究開発費と販管費の売上比（30点）・粗利率（20点）・純利益（10点）。65点以上＝良い赤字／35点以上＝要観察／35点未満＝悪い赤字。直近の年の純利益がプラスなら、点数によらず純利益黒字</span></span>
               <span class="sort-arr" onclick="setSort('deficit')" style="color:var(--mut)"> ⇅</span>
             </span>
           </th>
           <th data-sort="runway">
             <span class="th-inner">
-              <span class="tip-wrap">生存期間<span class="tip-icon" onclick="event.stopPropagation()">?</span><span class="tip-box">生存可能期間。現金(現金+短期投資)÷月次バーン((OCF+CapEx)÷12)。≥24ヶ月→SAFE(緑) / 12-24ヶ月→WATCH(橙) / &lt;12ヶ月→DANGER(赤)。OCFがプラスなら∞。「–」は計算に必要なデータ（現金・バーンレート等）が取得できず計算不可であることを示す</span></span>
+              <span class="tip-wrap">生存期間<span class="tip-icon" onclick="event.stopPropagation()">?</span><span class="tip-box">手元の現金が何か月もつか。現金（短期投資を含む）÷毎月の流出額（（営業CF−設備投資）÷12。基本は直近4四半期）。24ヶ月以上＝安全（緑）／12〜24ヶ月＝要注意（黄）／12ヶ月未満＝危険（赤）。営業CF−設備投資がマイナスでなければ「CF黒字」。「不明」は計算に必要なデータが足りない。小さな「年」の印は、直近4四半期ではなく年次の数字で計算した銘柄</span></span>
               <span class="sort-arr" onclick="setSort('runway')" style="color:var(--mut)"> ⇅</span>
             </span>
           </th>
           <th data-sort="trend" data-priority="low">
             <span class="th-inner">
-              <span class="tip-wrap">CF改善<span class="tip-icon" onclick="event.stopPropagation()">?</span><span class="tip-box">営業キャッシュフローの改善方向。直近2年のYoY変化と加速度で判定。加速中 / 改善中 / 横ばい / 悪化中</span></span>
+              <span class="tip-wrap">CF改善<span class="tip-icon" onclick="event.stopPropagation()">?</span><span class="tip-box">営業CF（本業で出入りした現金）の、年ごとの金額の動き。加速中＝前の年より増え、増え方も大きくなった／改善中＝2年続けて増えた／横ばい＝増えたり減ったり、または減ったがまだプラス／悪化中＝前の年より減り、マイナス</span></span>
               <span class="sort-arr" onclick="setSort('trend')" style="color:var(--mut)"> ⇅</span>
             </span>
           </th>
           <th class="r" data-sort="price">
             <span class="th-inner" style="justify-content:flex-end">
-              <span class="tip-wrap">株価<span class="tip-icon" onclick="event.stopPropagation()">?</span><span class="tip-box" style="left:auto;right:0;transform:none">最新取得株価（valuation_fetcher.pyによる取得時点。リアルタイムではありません）</span></span>
+              <span class="tip-wrap">株価<span class="tip-icon" onclick="event.stopPropagation()">?</span><span class="tip-box" style="left:auto;right:0;transform:none">画面の上に出ている時刻に取得した株価。リアルタイムではない</span></span>
               <span class="sort-arr" onclick="setSort('price')" style="color:var(--mut)"> ⇅</span>
             </span>
           </th>
           <th class="r" data-sort="gm" data-priority="low">
             <span class="th-inner" style="justify-content:flex-end">
-              <span class="tip-wrap">粗利率<span class="tip-icon" onclick="event.stopPropagation()">?</span><span class="tip-box" style="left:auto;right:0;transform:none">売上総利益÷売上高×100。≥70%=高収益構造(SaaS等) / ≥50%=良好 / ≥30%=普通。SEC未申告の場合はCostOfRevenueから逆算</span></span>
+              <span class="tip-wrap">粗利率<span class="tip-icon" onclick="event.stopPropagation()">?</span><span class="tip-box" style="left:auto;right:0;transform:none">売上総利益÷売上高×100。売上から原価を引いた残りの割合。70%以上＝高い（ソフトウェアなど）／50%以上＝良好／30%以上＝普通／30%未満＝低い。会社が粗利益を開示していないときは、売上−売上原価で計算する</span></span>
               <span class="sort-arr" onclick="setSort('gm')" style="color:var(--mut)"> ⇅</span>
             </span>
           </th>
@@ -386,14 +446,14 @@
           </th>
           <th class="r" data-sort="score">
             <span class="th-inner" style="justify-content:flex-end">
-              <span class="tip-wrap">スコア<span class="tip-icon" onclick="event.stopPropagation()">?</span><span class="tip-box" style="left:auto;right:0;transform:none">総合スコア(0-100点)。赤字品質スコア×40%+生存期間点数×30%+黒字化パス点数×30%。生存期間: SAFE=100/WATCH=60/DANGER=20。黒字化パス（OCFマージンの回帰による黒字化の推定）: OCF達成済=100/推定年まで1年以内=90・2年=80・3年=65・4〜5年=50/5年超=30/改善傾向なし=20/推定不能=OCF金額の傾向で上限50</span></span>
+              <span class="tip-wrap">スコア<span class="tip-icon" onclick="event.stopPropagation()">?</span><span class="tip-box" style="left:auto;right:0;transform:none">総合スコア(0-100点)。赤字品質スコア×40%+生存期間点数×30%+黒字化パス点数×30%。生存期間: 安全=100/要注意=60/危険=20/不明=50。黒字化パス（OCFマージンの回帰による黒字化の推定）: OCF達成済=100/推定年まで1年以内=90・2年=80・3年=65・4〜5年=50/5年超=30/改善傾向なし=20/推定不能=OCF金額の傾向で上限50。OCFは営業CF（本業で出入りした現金）、OCFマージンは営業CF÷売上</span></span>
               <span class="sort-arr" onclick="setSort('score')" style="color:var(--stonks)"> ▼</span>
             </span>
           </th>
         </tr>
       </thead>
       <tbody id="tbl-body">
-        <tr><td colspan="10" class="loading">LOADING DATA ···</td></tr>
+        <tr><td colspan="10" class="loading">読み込み中…</td></tr>
       </tbody>
     </table>
   </div>
@@ -404,10 +464,30 @@
     <summary>この画面について（何を、どう読むか）</summary>
     <dl>
       <dt>問い</dt><dd>この赤字は将来の成長への投資か、ただの損失か。黒字になる前に資金が尽きないか。「次のPLTR $7を見つけ、次のSRGAを避ける」。</dd>
-      <dt>考え方</dt><dd>3本柱の加重平均で0〜100点。①赤字の質（粗利率・研究開発費の比率・売上成長）②生存期間（現金÷毎月の資金流出）③黒字化への道（営業CFマージンの推移から黒字化の年を推定）。点数で4段階（急成長候補／バランス有望／条件付き観察／基準未達）に分ける。</dd>
+      <dt>対象の銘柄</dt><dd>登録銘柄のうち、直近4四半期の合計の営業利益が赤字と判定された銘柄（銀行など、資金の見方が合わない業種は除く）。月末ごとに見て、2か月続けて変わったときだけ赤字・黒字の判定を切り替えるので、黒字になったばかりの銘柄もしばらく残る。</dd>
+      <dt>考え方</dt><dd>3つの点数を重みをつけて平均し、0〜100点にする。①赤字品質（40%。売上の伸び・研究開発費と販管費の割合・粗利率・純利益）②生存能力（30%。現金÷毎月の資金流出）③黒字化パス（30%。営業CFが黒字になる年までの近さ）。点数で4段階（急成長候補／バランス有望／条件付き観察／基準未達）に分ける。</dd>
       <dt>読み方</dt><dd>段階と点数で候補を拾い、生存期間が12ヶ月未満（赤）と営業CFの悪化中を避ける。買い／回避シグナルの条件は「使い方」にあり、当てはまる銘柄の数は頭の帯に出る。銘柄名の横の小さな札は TANUKI Score の判定で、押すと VALUATION の個別ページへ。色は全画面共通で、緑＝前向き・黄＝中立／様子見・赤＝慎重・灰＝判定しない（同じ色の中では塗り＝強い・枠線＝弱い）。</dd>
       <dt>この画面では分からないこと</dt><dd>黒字化の年は過去の傾きを伸ばした推定で、外れることがある。決算データの更新は週1回（株価は毎日）。割安かどうか（TANUKI Valuation）と、最終的に買ってよいか（TANUKI Score）。</dd>
       <dt>用語: 生存期間の「CF黒字」</dt><dd>営業CFから設備投資を引いてもプラスで、現金が減っていない銘柄。資金が減らないので月数は出さない。</dd>
+    </dl>
+  </details>
+
+  <details class="about" id="terms">
+    <summary>用語（区分・点数の意味）</summary>
+    <dl>
+      <dt>赤字品質の点数（100点満点）</dt><dd>①3年の売上成長率（年率）: 50%以上40点・30%以上30点・20%以上20点・10%以上10点・10%未満は0点。②研究開発費と販管費の合計÷売上: 60%以上30点・40%以上20点・20%以上10点・20%未満5点・データがなければ0点。③粗利率: 70%以上20点・50%以上15点・30%以上8点・30%未満0点。④純利益: 黒字10点・赤字5点。</dd>
+      <dt>良い赤字・要観察・悪い赤字・純利益黒字</dt><dd>上の合計が65点以上なら<b>良い赤字</b>（売上が伸びていて、将来への支出が多い赤字）、35点以上なら<b>要観察</b>、35点未満なら<b>悪い赤字</b>。直近の決算年度の純利益がプラスなら、点数によらず<b>純利益黒字</b>。純利益は投資の利益なども含むので、本業（営業利益）は赤字のことがある。</dd>
+      <dt>生存能力の点数</dt><dd>生存期間が24ヶ月以上か CF黒字なら<b>安全</b>で100点、12〜24ヶ月なら<b>要注意</b>で60点、12ヶ月未満なら<b>危険</b>で20点、<b>不明</b>は50点。新しい借入や増資は見込まない。</dd>
+      <dt>黒字化パスの点数</dt><dd>営業CF÷売上（OCFマージン）の直近4年の動きを直線で伸ばし、ゼロを超える年を推定する。直近の決算年度の営業CFがすでに黒字なら100点、推定した年まで1年以内なら90点・2年80点・3年65点・4〜5年50点・5年超30点、良くなる傾向がなければ20点。推定できないときは、CF改善の動きで最大50点。</dd>
+      <dt>CF改善（加速中・改善中・横ばい・悪化中）</dt><dd>営業CFの金額を年ごとに比べる。<b>加速中</b>＝前の年より増え、増えた額も前回より大きい。<b>改善中</b>＝2年続けて増えた。<b>横ばい</b>＝前の年は減って今年は増えた、または減ったがまだプラス。<b>悪化中</b>＝前の年より減り（または同じで）、プラスでない。率ではなく金額なので、会社の規模が大きくなると動きも大きくなる。</dd>
+      <dt>営業CF黒字・営業利益黒字・純利益黒字の違い</dt><dd>営業CFは本業で実際に出入りした現金、営業利益は会計上の本業のもうけ、純利益は税金や利息、投資の損益まで入れた最後のもうけ。社員に株で払う報酬（SBC）は現金が出ないので、営業CFは黒字でも営業利益は赤字という会社が多い。この画面の「営業CF 黒字済」と「営業利益 黒字済」は別の基準。</dd>
+      <dt>拡大再生産（●の数）</dt><dd>売上が増えた分のうち、どれだけが粗利益の増加になったか（増分粗利率）を0〜4点で表す。70%以上4点・50%以上3点・30%以上2点・0%以上1点・マイナス0点で、年ごとの率が良くなる傾向なら0.5点を足す（最大4点）。3.5点以上＝極めて強い、2.5点以上＝兆候あり、1.5点以上＝限定的、0.5点以上＝弱い、それ未満＝なし。</dd>
+      <dt>赤字固定化リスク</dt><dd>赤字が続いてしまう危険の目安。良い赤字で、CF改善が「加速中」か「改善中」なら低、悪い赤字で「悪化中」なら高、それ以外は中。</dd>
+      <dt>SBC・SBC負担</dt><dd>SBC は社員に株で払う報酬。現金は出ないが、株数が増えて1株の価値が薄まる。売上に対する割合が15%以上なら負担は高、8%以上なら中、8%未満なら低。</dd>
+      <dt>成熟想定利益</dt><dd>純利益に研究開発費と販管費をすべて足し戻した額。先行投資をやめたと仮定した場合の目安で、実際にはすべての費用をなくすことはできない。</dd>
+      <dt>Rule of 40</dt><dd>3年の売上成長率（年率）と営業利益率を足した値。40以上なら、伸びと採算のつり合いがよいとされる、ソフトウェア企業でよく使う目安。</dd>
+      <dt>PSR・EV/売上・純現金</dt><dd>PSR は時価総額÷売上。EV は時価総額に借入を足して現金を引いた額で、EV/売上はそれを売上で割った値。どちらも大きいほど、売上のわりに株価が高い。純現金は、現金から借入を引いた額。</dd>
+      <dt>買いシグナル・回避シグナル</dt><dd>「使い方」に書いた条件がすべてそろった銘柄の印。株価の割安さや市場の地合いは見ていないので、これだけで売買を決めるものではない。</dd>
     </dl>
   </details>
 
@@ -468,7 +548,7 @@ async function loadData() {
     loadTanukiBadges(Object.keys(allData));
   } catch(e) {
     document.getElementById('tbl-body').innerHTML =
-      `<tr><td colspan="9" class="empty">データ読み込みエラー: ${e.message}</td></tr>`;
+      `<tr><td colspan="10" class="empty">データ読み込みエラー: ${e.message}</td></tr>`;
   }
 }
 
@@ -601,7 +681,7 @@ function render() {
   rows = [...pinned, ...unpinned];
 
   if (!rows.length) {
-    body.innerHTML = `<tr><td colspan="9" class="empty">該当銘柄なし</td></tr>`;
+    body.innerHTML = `<tr><td colspan="10" class="empty">該当銘柄なし</td></tr>`;
     return;
   }
 
@@ -631,7 +711,7 @@ function render() {
     const burnTitle = ra.burn_basis === 'ttm' ? `流出＝直近4四半期（期末 ${ra.burn_ttm_end || '—'}）の営業CF−設備投資`
       : ra.burn_basis === 'annual_fallback' ? `流出＝最新の年次（直近4四半期が取れない／現金の期末とずれる: ${ra.burn_reason_ja || ra.burn_reason || '—'}）`
       : ra.burn_basis === 'financial_excluded' ? '金融は資金の持ちの対象外' : '';
-    if (burnTitle) runwayHtml = `<span title="${burnTitle}">${runwayHtml}${ra.burn_basis === 'annual_fallback' ? '<sup style="color:var(--mut)">年</sup>' : ''}</span>`;
+    if (burnTitle) runwayHtml = `<span title="${burnTitle}">${runwayHtml}${ra.burn_basis === 'annual_fallback' ? '<sup style="color:var(--mut)" data-info-text="直近4四半期の数字がそろわないため、最新の年次の数字で計算した">年</sup>' : ''}</span>`;
 
     return `
     <tr data-ticker="${ticker}" onclick="toggleDetail('${ticker}')" style="${isPinned?'background:rgba(244,63,94,0.04)':''}">
@@ -718,16 +798,16 @@ async function toggleDetail(ticker) {
       const beEl = document.getElementById(`eps-be-${ticker}`);
       if (beEl) {
         const beReasonLabel = {
-          ACHIEVED: '営業黒字：達成済み', NO_TREND: '黒字化予測不可（営業利益率が上向きでない）',
-          NO_DATA: 'TTMの点が足りない', TOO_FAR: '2年より先', LOW_FIT: '見込み不明（直線に乗らない）',
-          UNCLASSIFIED: '区分なし', NO_ENTRY: '収益の部品に行なし',
+          ACHIEVED: '営業黒字：達成済み', NO_TREND: '推定できない（営業利益率が良くなる傾向にない）',
+          NO_DATA: '推定できない（四半期のデータが足りない）', TOO_FAR: '2年より先', LOW_FIT: '推定できない（営業利益率の上下が大きい）',
+          UNCLASSIFIED: '推定できない（データ不足）', NO_ENTRY: '推定できない（データなし）',
         };
         if (be) {
           beEl.style.display = 'block';
-          beEl.innerHTML = `<div style="font-size:9px;color:var(--mut);margin-bottom:3px;letter-spacing:.1em;text-transform:uppercase">黒字転換目算（TTM営業利益率の回帰）</div><div style="color:var(--grn);font-family:var(--mono);font-size:13px">${be}年頃（推定）</div><div style="font-size:10px;color:var(--mut);margin-top:2px">直近8四半期のTTM営業利益率を線形外挿(R²≥0.5)</div>`;
+          beEl.innerHTML = `<div style="font-size:9px;color:var(--mut);margin-bottom:3px;letter-spacing:0">営業利益が黒字になる年の推定</div><div style="color:var(--grn);font-family:var(--mono);font-size:13px">${be}年頃（推定）</div><div style="font-size:10px;color:var(--mut);margin-top:2px">直近4四半期の合計で見た営業利益率の、直近8回分の動きを直線で伸ばした推定。2年より先の年は確かさが低い</div>`;
         } else if (beReason) {
           beEl.style.display = 'block';
-          beEl.innerHTML = `<div style="font-size:9px;color:var(--mut);margin-bottom:3px;letter-spacing:.1em;text-transform:uppercase">黒字転換目算（TTM営業利益率の回帰）</div><div style="color:var(--mut);font-family:var(--mono);font-size:13px">${beReasonLabel[beReason] || beReason}</div>`;
+          beEl.innerHTML = `<div style="font-size:9px;color:var(--mut);margin-bottom:3px;letter-spacing:0">営業利益が黒字になる年の推定</div><div style="color:var(--mut);font-family:var(--mono);font-size:13px">${beReasonLabel[beReason] || beReason}</div>`;
         } else {
           beEl.style.display = 'none';
         }
@@ -833,7 +913,7 @@ function buildProfitPath(ticker, d) {
     { key: 'oi',  label: '営業利益', val: getLatest('OperatingIncome'), series: getSeries('OperatingIncome'), eta: true  },
     { key: 'ni',  label: '純利益',   val: getLatest('NetIncome'),   series: getSeries('NetIncome'),   eta: true  },
     { key: 'fcf', label: 'FCF',     val: fcfVal,                   series: fcfSeries,                eta: true  },
-    { key: 'adj', label: 'Adj.EPS', val: null,                     series: [],                       eta: false },
+    { key: 'adj', label: '調整後EPS', val: null,                     series: [],                       eta: false },
   ];
 
   // 修正6: ラダー状態（null除外・上=done/最初の負=target/下=pending）
@@ -884,8 +964,8 @@ function buildProfitPath(ticker, d) {
     if (!m.eta || m.state !== 'target') return '';
     const e = calcEtaInfo(m.series);
     if (e.type === 'insufficient') return `<div class="profpath-pill" style="background:rgba(100,116,139,.12);color:var(--mut)">データ不足</div>`;
-    if (e.type === 'no_trend')     return `<div class="profpath-pill" style="background:rgba(244,63,94,.08);color:var(--mut)">改善トレンドなし</div>`;
-    if (e.type === 'imminent')     return `<div class="profpath-pill" style="background:rgba(168,85,247,.12);color:#a855f7">間近（1Q以内）</div>`;
+    if (e.type === 'no_trend')     return `<div class="profpath-pill" style="background:rgba(244,63,94,.08);color:var(--mut)">良くなる傾向がない</div>`;
+    if (e.type === 'imminent')     return `<div class="profpath-pill" style="background:rgba(168,85,247,.12);color:#a855f7">間近（1四半期以内）</div>`;
     const median = Math.round((e.opt + e.pes) / 2);
     return `<div class="profpath-pill" style="background:rgba(168,85,247,.12);color:#a855f7">約${median}ヶ月（楽観${e.opt}〜悲観${e.pes}）</div>`;
   };
@@ -940,18 +1020,19 @@ function buildProfitPath(ticker, d) {
   return `<div class="profpath" data-left="${leftScale}" data-right="${rightScale}" data-target-key="${targetKey}">
     <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px">
       <div class="profpath-title" style="margin-bottom:0">黒字化への道のり</div>
-      <span class="tip-wrap"><span class="tip-icon">?</span><span class="tip-box">各指標が縦の赤ライン（0ライン）を右に越えると黒字化。単位: $B/$M（Adj.EPSのみ1株あたり$）。ラダー方式で指標が順番に黒字化する構造を可視化している。ドット色の意味は下の凡例参照。</span></span>
+      <span class="tip-wrap"><span class="tip-icon">?</span><span class="tip-box">直近の四半期の値。縦の赤い線がゼロで、右にあれば黒字、左なら赤字。上から順に黒字になっていくことが多いので、最初に赤字の指標を「次の目標」として紫で示す。単位は M＝百万ドル、B＝十億ドル（調整後EPS は1株あたりドル）。右側の長さは目安で、金額に比例しない。</span></span>
     </div>
     <div style="display:flex;gap:12px;margin-bottom:8px;flex-wrap:wrap">
       <span style="font-size:9px;color:var(--mut);display:inline-flex;align-items:center;gap:4px"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--grn);flex-shrink:0"></span>黒字達成済み</span>
-      <span style="font-size:9px;color:var(--mut);display:inline-flex;align-items:center;gap:4px"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#a855f7;flex-shrink:0"></span>次の黒字化目標（ETA自動算出）</span>
-      <span style="font-size:9px;color:var(--mut);display:inline-flex;align-items:center;gap:4px"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--mut);flex-shrink:0"></span>ペンディング</span>
+      <span style="font-size:9px;color:var(--mut);display:inline-flex;align-items:center;gap:4px"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#a855f7;flex-shrink:0"></span>次の目標（最初に赤字の指標）</span>
+      <span style="font-size:9px;color:var(--mut);display:inline-flex;align-items:center;gap:4px"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--mut);flex-shrink:0"></span>その先の赤字の指標</span>
     </div>
+    <div class="sub-note">直近の四半期だけの値。「約◯ヶ月」は、直近4四半期の増え方（新しいほど重く見る）がこのまま続いた場合に黒字になるまでの目安で、±30%の幅を付けている。上の「黒字になる年」とは別の計算なので、結果が合わないことがある。</div>
     <div style="display:grid;grid-template-columns:64px 1fr;gap:0 8px;margin-bottom:3px">
       <span></span>
       <div style="position:relative;display:flex;justify-content:space-between">
-        <span style="font-size:9px;color:var(--mut)">← 赤字ゾーン</span>
-        <span style="font-size:9px;color:var(--mut)">黒字ゾーン →</span>
+        <span style="font-size:9px;color:var(--mut)">← 赤字</span>
+        <span style="font-size:9px;color:var(--mut)">黒字 →</span>
         <span style="position:absolute;left:${ZERO}%;transform:translateX(-50%);font-size:8px;color:#E24B4Acc">▼</span>
       </div>
     </div>
@@ -962,7 +1043,8 @@ function buildProfitPath(ticker, d) {
 function buildDetail(ticker, d) {
   const dq = d.deficit_quality || {};
   const ra = d.runway || {};
-  const pp = d.profitability_path || {};
+  const pp = {...(d.profitability_path || {})};
+  pp.path_score_basis = pathBasisJa(pp.path_score_basis);
   const years = d.years || [];
   const yearRange = years.length >= 2 ? `（${years[0]}-${years[years.length-1]}年）` : '';
 
@@ -993,16 +1075,19 @@ function buildDetail(ticker, d) {
   const breReasonJa = {
     'ACHIEVED': '達成済み',
     'PREDICTED': '予測あり',
-    'NO_TREND': '予測不可（悪化中）',
-    'NO_DATA': 'データ不足',
-    'TOO_FAR': '5年超',
+    'NO_TREND': '推定できない（良くなる傾向がない）',
+    'NO_DATA': '推定できない（データ不足）',
+    'TOO_FAR': '5年より先',
+    'LOW_FIT': '推定できない（営業利益率の上下が大きい）',
+    'UNCLASSIFIED': '推定できない（データ不足）',
+    'NO_ENTRY': '推定できない（データなし）',
   };
   const fmtBe = (year, reason) => {
     if (year) return year + '年';
     if (!reason) return '—';
     if (reason.startsWith('NO_TREND:')) {
       const trend = reason.slice(9);
-      return `予測不可（改善なし）<br><span style="font-size:9px;color:var(--mut)">直近マージン: ${trend}</span>`;
+      return `推定できない（良くなる傾向がない）<br><span style="font-size:10px;color:var(--mut)">営業CF÷売上の直近2年: ${trend.replace('→',' から ')}</span>`;
     }
     return breReasonJa[reason] || '—';
   };
@@ -1078,19 +1163,19 @@ function buildDetail(ticker, d) {
   let summaryOneLiner = '';
   const cagr = dq.cagr_3yr;
   if (cagr != null) {
-    if (cagr >= 50) summaryOneLiner = `売上+${cagr.toFixed(0)}%の超高成長`;
-    else if (cagr >= 20) summaryOneLiner = `売上+${cagr.toFixed(0)}%の高成長`;
-    else summaryOneLiner = `売上成長${cagr.toFixed(0)}%`;
+    if (cagr >= 50) summaryOneLiner = `売上は3年で年率+${cagr.toFixed(0)}%の超高成長`;
+    else if (cagr >= 20) summaryOneLiner = `売上は3年で年率+${cagr.toFixed(0)}%の高成長`;
+    else summaryOneLiner = `売上は3年で年率${cagr.toFixed(0)}%の成長`;
   } else {
-    summaryOneLiner = '売上成長データなし';
+    summaryOneLiner = '3年の売上成長率は計算できない';
   }
   const rm = ra.runway_months;
-  if (rm === null && (ra.monthly_burn ?? -1) >= 0) summaryOneLiner += ' × Runway ∞（CF黒字）';
-  else if (rm === Infinity) summaryOneLiner += ' × Runway ∞（CF黒字）';
-  else if (rm != null) summaryOneLiner += rm >= 24 ? ` × Runway ${Math.round(rm)}ヶ月安全` : ` × Runway ${Math.round(rm)}ヶ月（要注意）`;
+  if (rm === null && (ra.monthly_burn ?? -1) >= 0) summaryOneLiner += '・現金は減っていない（CF黒字）';
+  else if (rm === Infinity) summaryOneLiner += '・現金は減っていない（CF黒字）';
+  else if (rm != null) summaryOneLiner += rm >= 24 ? `・現金は約${Math.round(rm)}ヶ月もつ（安全）` : `・現金は約${Math.round(rm)}ヶ月もつ（${rm >= 12 ? '要注意' : '危険'}）`;
   const beYear = pp.ocf_breakeven_year || pp.op_breakeven_year || pp.gaap_breakeven_year;
-  if (pp.hidden_profit_already) summaryOneLiner += ' × OCF黒字達成済み';
-  else if (beYear) summaryOneLiner += ` × ${beYear}年黒字化予測`;
+  if (pp.hidden_profit_already) summaryOneLiner += '・営業CFは黒字';
+  else if (beYear) summaryOneLiner += `・${pp.ocf_breakeven_year ? '営業CF' : '営業利益'}は${beYear}年に黒字化の推定`;
 
   // 拡大再生産バー
   const reproScore = pp.reproduction_score ?? 0;
@@ -1098,26 +1183,27 @@ function buildDetail(ticker, d) {
   const reproColor = reproScore >= 3.5 ? 'var(--grn)' : reproScore >= 2.5 ? '#3b82f6' : reproScore >= 1.5 ? 'var(--amb)' : 'var(--red)';
   const reproFilled = Math.min(4, Math.round(reproScore));
   const reproDots = '●'.repeat(Math.max(0, reproFilled)) + '○'.repeat(Math.max(0, 4 - reproFilled));
+  const fmtDiff = v => `${v >= 0 ? '+' : '−'}${Math.abs(v).toFixed(1)}ポイント`;
   let reproTrendText = '';
   if (pp.incremental_margin_trend === 'IMPROVING' && pp.incremental_margin_prev != null) {
-    reproTrendText = `・前年比+${(pp.incremental_margin - pp.incremental_margin_prev).toFixed(1)}pt改善`;
+    reproTrendText = `・前回との差 ${fmtDiff(pp.incremental_margin - pp.incremental_margin_prev)}、年ごとの傾向は良くなっている`;
   } else if (pp.incremental_margin_trend === 'DETERIORATING' && pp.incremental_margin_prev != null) {
-    reproTrendText = `・前年比-${(pp.incremental_margin_prev - pp.incremental_margin).toFixed(1)}pt悪化`;
+    reproTrendText = `・前回との差 ${fmtDiff(pp.incremental_margin - pp.incremental_margin_prev)}、年ごとの傾向は悪くなっている`;
   }
   const reproDetailText = pp.incremental_margin != null
-    ? `売上+${fmtB(pp.incremental_rev_delta)}増 → 粗利${(pp.incremental_gp_delta??0)>=0?'+':''}${fmtB(pp.incremental_gp_delta)}増（増分粗利率${pp.incremental_margin.toFixed(1)}%${reproTrendText}）`
+    ? `売上が${fmtB(pp.incremental_rev_delta)}増えて、粗利益は${(pp.incremental_gp_delta??0)>=0 ? fmtB(pp.incremental_gp_delta)+'増えた' : fmtShort(Math.abs(pp.incremental_gp_delta))+'減った'}（増分粗利率${pp.incremental_margin.toFixed(1)}%${reproTrendText}）`
     : '—';
-  const reproBar = reproLabel === 'データ不足' ? '' : `<div class="repro-bar"><div class="repro-left"><div class="repro-title" data-info="silo_repro_dots">拡大再生産</div><div class="repro-dots" style="color:${reproColor}">${reproDots}</div><div class="repro-label" style="color:${reproColor}">${reproLabel}</div></div><div class="repro-detail">${reproDetailText}</div></div>`;
+  const reproBar = reproLabel === 'データ不足' ? '' : `<div class="repro-bar"><div class="repro-left"><div class="repro-title" data-info-text="売上が増えた分のうち、どれだけが粗利益の増加になったか（増分粗利率）を0〜4点の●で表す。70%以上4点・50%以上3点・30%以上2点・0%以上1点・マイナス0点。年ごとの率が良くなる傾向なら0.5点を足す">拡大再生産</div><div class="repro-dots" style="color:${reproColor}">${reproDots}</div><div class="repro-label" style="color:${reproColor}">${reproLabel}</div></div><div class="repro-detail">${reproDetailText}</div></div>`;
 
   const valInlineHtml = (() => {
     const v = d.valuation || {};
     if (!v.market_cap && !v.current_price) return '';
     const parts = [];
-    if (v.market_cap) parts.push('MC ' + fmtB(v.market_cap) + (v.market_cap_source === 'yf_fallback' ? '（yfinance値）' : ''));
-    if (v.current_price != null) parts.push('$' + v.current_price.toFixed(2));
-    if (v.psr != null) parts.push('PSR ' + v.psr + 'x' + (v.sales_basis ? '（売上: ' + v.sales_basis + '）' : ''));  // 分母の基準（2026-09-26）
-    if (v.ev_sales != null) parts.push('EV/S ' + v.ev_sales + 'x');
-    if (v.net_cash != null) parts.push('NC ' + fmtB(v.net_cash));
+    if (v.market_cap) parts.push('時価総額 ' + fmtB(v.market_cap) + (v.market_cap_source === 'yf_fallback' ? '（Yahoo Finance の値）' : ''));
+    if (v.current_price != null) parts.push('株価 $' + v.current_price.toFixed(2));
+    if (v.psr != null) parts.push('PSR ' + v.psr + '倍' + (v.sales_basis ? '（売上: ' + String(v.sales_basis).replace(/^TTM /, '直近4四半期 〜') + '）' : ''));  // 分母の基準（2026-09-26）
+    if (v.ev_sales != null) parts.push('EV/売上 ' + v.ev_sales + '倍');
+    if (v.net_cash != null) parts.push('純現金 ' + (v.net_cash < 0 ? '−' : '') + fmtB(Math.abs(v.net_cash)));
     return parts.join('　');
   })();
 
@@ -1130,21 +1216,21 @@ function buildDetail(ticker, d) {
       ${valInlineHtml ? `<div style="flex-basis:100%;font-family:var(--mono);font-size:10px;color:var(--mut);margin-top:2px">${valInlineHtml}</div>` : ''}
       <div style="flex-basis:100%;font-family:var(--mono);font-size:10px;color:var(--mut);margin-top:2px">${asOfDetail(d.financial_as_of)}</div>
       <div id="ned-${ticker}" style="font-family:var(--mono);font-size:11px;color:var(--mut);margin-top:4px">次回決算: —</div>
-      <div style="font-family:var(--mono);font-size:11px;color:var(--mut);margin-top:2px">機関保有: N/A</div>
+      <div style="font-family:var(--mono);font-size:11px;color:var(--mut);margin-top:2px">機関投資家の保有: データなし</div>
     </div>
     <div class="conclusion-pillars">
       <div class="pillar-mini">
-        <div class="pm-label">成長・投資力</div>
+        <div class="pm-label">① 赤字品質</div>
         <div class="pm-score" style="color:${deficitColor(s1)}">${s1}</div>
         <div class="pm-sub">${defLabelMap[dq.verdict]||'—'}</div>
       </div>
       <div class="pillar-mini">
-        <div class="pm-label">資金安全性</div>
+        <div class="pm-label">② 生存能力</div>
         <div class="pm-score" style="color:${pillarColor(s2)}">${s2}</div>
         <div class="pm-sub">${runwayLabelMap[ra.verdict]||'—'}</div>
       </div>
       <div class="pillar-mini">
-        <div class="pm-label">黒字化進捗</div>
+        <div class="pm-label">③ 黒字化パス</div>
         <div class="pm-score" style="color:${pillarColor(s3)}">${s3}</div>
         <div class="pm-sub">${pp.path_score_basis||'—'}</div>
       </div>
@@ -1165,20 +1251,20 @@ function buildDetail(ticker, d) {
         <summary style="padding:6px 12px;cursor:pointer;font-family:var(--mono);font-size:9px;letter-spacing:.12em;color:var(--mut);user-select:none;list-style:none">▶ 詳細</summary>
         <div class="detail-col" style="border-top:1px solid var(--bdr)">
           <div class="detail-col-title">① 赤字品質 · 詳細</div>
-          <div style="font-size:9px;color:var(--mut);margin-top:10px;letter-spacing:.1em;text-transform:uppercase">成長効率</div>
-          <div class="detail-row"><span class="detail-key"><span class="tip-wrap">売上成長率（3年）<span class="tip-icon">?</span><span class="tip-box">直近3年の売上成長率(年率複利)。≥50%=超高成長/≥30%=高成長/≥20%=成長中/≥10%=緩成長</span></span></span><span class="detail-val ${(dq.cagr_3yr||0)>=20?'pos':''}">${fmtPct(dq.cagr_3yr)}</span></div>
-          <div class="detail-row"><span class="detail-key"><span class="tip-wrap">粗利率${dq.gross_margin_derived?'<span class="tip-wrap" style="margin-left:2px"><span style="font-family:var(--mono);font-size:9px;color:var(--amb);border:1px solid var(--amb);border-radius:50%;width:13px;height:13px;display:inline-flex;align-items:center;justify-content:center;line-height:1">逆</span><span class="tip-box" style="width:220px">売上高 − 原価コスト（CostOfRevenue）から逆算した推定値。SEC が GrossProfit タグを未申告のため。</span></span>':''}<span class="tip-icon">?</span><span class="tip-box">売上総利益÷売上高×100。≥70%=高収益構造(SaaS等)/≥50%=良好/≥30%=普通</span></span></span><span class="detail-val">${fmtPct(dq.gross_margin)}</span></div>
-          <div class="detail-row"><span class="detail-key"><span class="tip-wrap">Rule of 40<span class="tip-icon">?</span><span class="tip-box">売上成長率(3年CAGR)+営業利益率の合計。40以上が優良SaaS基準</span></span></span><span class="detail-val ${dq.rule40_cagr3y_opmargin!=null&&dq.rule40_cagr3y_opmargin>=40?'pos':''}">${dq.rule40_cagr3y_opmargin!=null?dq.rule40_cagr3y_opmargin.toFixed(1):'—'}</span></div>
-          <div style="font-size:9px;color:var(--mut);margin-top:10px;letter-spacing:.1em;text-transform:uppercase">投資性赤字分析</div>
-          <div class="detail-row"><span class="detail-key"><span class="tip-wrap">成長投資比率<span class="tip-icon">?</span><span class="tip-box">（研究開発費+販売管理費）÷売上高×100。高いほど将来への積極投資中</span></span></span><span class="detail-val">${fmtPct(dq.rnd_ratio!=null||dq.sm_ratio!=null?(dq.rnd_ratio||0)+(dq.sm_ratio||0):null)}</span></div>
-          <div class="detail-row"><span class="detail-key"><span class="tip-wrap">成熟想定利益<span class="tip-icon">?</span><span class="tip-box">純利益+R&D+販管費。先行投資を除いた「成熟後の利益」試算。プラスなら本業収益力あり</span></span></span><span class="detail-val ${dq.mature_profit!=null?(dq.mature_profit>=0?'pos':'neg'):''}">${fmtB(dq.mature_profit)}${dq.mature_profit_note?` <span style="font-size:9px;color:var(--mut)">※投資除外後も赤字</span>`:''}</span></div>
-          <div class="detail-row"><span class="detail-key"><span class="tip-wrap">SBC調整後FCF<span class="tip-icon">?</span><span class="tip-box">フリーキャッシュフロー − 株式報酬。SBCは非現金だが株主への希薄化コストとして控除</span></span></span><span class="detail-val ${dq.sbc_adjusted_fcf!=null?(dq.sbc_adjusted_fcf>=0?'pos':'neg'):''}">${fmtB(dq.sbc_adjusted_fcf)}</span></div>
-          <div class="detail-row"><span class="detail-key"><span class="tip-wrap">SBC比率（売上比）<span class="tip-icon">?</span><span class="tip-box">株式報酬÷売上高×100。≥15%=HIGH希薄化 / ≥8%=MEDIUM / &lt;8%=LOW</span></span></span><span class="detail-val">${fmtPct(dq.sbc_ratio)}</span></div>
-          <div class="detail-row"><span class="detail-key"><span class="tip-wrap">SBCトレンド（前年比）<span class="tip-icon">?</span><span class="tip-box">株式報酬の前年比変化率。増加=希薄化拡大(赤) / 減少=改善(緑)</span></span></span><span class="detail-val ${dq.sbc_yoy_change!=null?(dq.sbc_yoy_change>0?'neg':'pos'):''}">${fmtPct(dq.sbc_yoy_change)}</span></div>
-          <div style="font-size:9px;color:var(--mut);margin-top:10px;letter-spacing:.1em;text-transform:uppercase">判定</div>
-          <div class="detail-row"><span class="detail-key">投資性赤字</span><span class="detail-val">${deficitBadge(dq.verdict)}</span></div>
-          <div class="detail-row"><span class="detail-key"><span class="tip-wrap">赤字固定化リスク<span class="tip-icon">?</span><span class="tip-box">良い赤字×OCF改善中→LOW / 悪い赤字×悪化中→HIGH</span></span></span>${riskBadge(dq.deficit_fixed_risk)}</div>
-          <div class="detail-row"><span class="detail-key"><span class="tip-wrap">SBC負担<span class="tip-icon">?</span><span class="tip-box">SBC÷売上。≥15%=HIGH / ≥8%=MEDIUM / &lt;8%=LOW（株数の希薄化率ではありません。株数の変化はTANUKIの希薄化率）</span></span></span>${riskBadge(dq.sbc_burden ?? dq.dilution_risk)}</div>
+          <div style="font-size:9px;color:var(--mut);margin-top:10px;letter-spacing:0">成長と採算</div>
+          <div class="detail-row"><span class="detail-key"><span class="tip-wrap">売上成長率（3年）<span class="tip-icon">?</span><span class="tip-box">直近3年の売上の伸びを1年あたりにした率（年率の複利）。50%以上＝40点／30%以上＝30点／20%以上＝20点／10%以上＝10点</span></span></span><span class="detail-val ${(dq.cagr_3yr||0)>=20?'pos':''}">${fmtPct(dq.cagr_3yr)}</span></div>
+          <div class="detail-row"><span class="detail-key"><span class="tip-wrap">粗利率${dq.gross_margin_derived?'<span class="tip-wrap" style="margin-left:2px"><span style="font-family:var(--mono);font-size:9px;color:var(--amb);border:1px solid var(--amb);border-radius:50%;width:13px;height:13px;display:inline-flex;align-items:center;justify-content:center;line-height:1">逆</span><span class="tip-box" style="width:220px">会社が粗利益を開示していないため、売上−売上原価で計算した値。</span></span>':''}<span class="tip-icon">?</span><span class="tip-box">売上から原価を引いた残りの割合。70%以上＝高い（ソフトウェアなど）／50%以上＝良好／30%以上＝普通／30%未満＝低い</span></span></span><span class="detail-val">${fmtPct(dq.gross_margin)}</span></div>
+          <div class="detail-row"><span class="detail-key"><span class="tip-wrap">Rule of 40<span class="tip-icon">?</span><span class="tip-box">3年の売上成長率（年率）と営業利益率を足した値。40以上なら伸びと採算のつり合いがよいとされる、ソフトウェア企業でよく使う目安</span></span></span><span class="detail-val ${dq.rule40_cagr3y_opmargin!=null&&dq.rule40_cagr3y_opmargin>=40?'pos':''}">${dq.rule40_cagr3y_opmargin!=null?dq.rule40_cagr3y_opmargin.toFixed(1):'—'}</span></div>
+          <div style="font-size:9px;color:var(--mut);margin-top:10px;letter-spacing:0">赤字は投資によるものか</div>
+          <div class="detail-row"><span class="detail-key"><span class="tip-wrap">成長投資比率<span class="tip-icon">?</span><span class="tip-box">（研究開発費＋販管費）÷売上。高いほど将来への支出が多い。60%以上＝30点／40%以上＝20点／20%以上＝10点</span></span></span><span class="detail-val">${fmtPct(dq.rnd_ratio!=null||dq.sm_ratio!=null?(dq.rnd_ratio||0)+(dq.sm_ratio||0):null)}</span></div>
+          <div class="detail-row"><span class="detail-key"><span class="tip-wrap">成熟想定利益<span class="tip-icon">?</span><span class="tip-box">純利益に研究開発費と販管費をすべて足し戻した額。先行投資をやめたと仮定した場合の目安で、実際にすべての費用をなくせるわけではない</span></span></span><span class="detail-val ${dq.mature_profit!=null?(dq.mature_profit>=0?'pos':'neg'):''}">${fmtB(dq.mature_profit)}${dq.mature_profit_note?` <span style="font-size:9px;color:var(--mut)">※足し戻しても赤字</span>`:''}</span></div>
+          <div class="detail-row"><span class="detail-key"><span class="tip-wrap">SBC調整後FCF<span class="tip-icon">?</span><span class="tip-box">FCF（営業CF−設備投資）から、社員に株で払う報酬（SBC）を引いた額。SBC は現金が出ないが、株が増えて1株の価値が薄まるので費用とみなす</span></span></span><span class="detail-val ${dq.sbc_adjusted_fcf!=null?(dq.sbc_adjusted_fcf>=0?'pos':'neg'):''}">${fmtB(dq.sbc_adjusted_fcf)}</span></div>
+          <div class="detail-row"><span class="detail-key"><span class="tip-wrap">SBCの売上比<span class="tip-icon">?</span><span class="tip-box">社員に株で払う報酬（SBC）÷売上。15%以上＝高／8%以上＝中／8%未満＝低</span></span></span><span class="detail-val">${fmtPct(dq.sbc_ratio)}</span></div>
+          <div class="detail-row"><span class="detail-key"><span class="tip-wrap">SBCの前年からの変化<span class="tip-icon">?</span><span class="tip-box">株で払う報酬の額が前の年から何%変わったか。増えると赤、減ると緑</span></span></span><span class="detail-val ${dq.sbc_yoy_change!=null?(dq.sbc_yoy_change>0?'neg':'pos'):''}">${fmtPct(dq.sbc_yoy_change)}</span></div>
+          <div style="font-size:9px;color:var(--mut);margin-top:10px;letter-spacing:0">判定</div>
+          <div class="detail-row"><span class="detail-key">赤字品質</span><span class="detail-val">${deficitBadge(dq.verdict)}</span></div>
+          <div class="detail-row"><span class="detail-key"><span class="tip-wrap">赤字固定化リスク<span class="tip-icon">?</span><span class="tip-box">赤字が続いてしまう危険の目安。良い赤字でCF改善が「加速中」か「改善中」＝低／悪い赤字で「悪化中」＝高／それ以外＝中</span></span></span>${riskBadge(dq.deficit_fixed_risk)}</div>
+          <div class="detail-row"><span class="detail-key"><span class="tip-wrap">SBC負担<span class="tip-icon">?</span><span class="tip-box">SBC÷売上。15%以上＝高／8%以上＝中／8%未満＝低。株数が実際に何%増えたかではない（それは TANUKI Valuation の希薄化率）</span></span></span>${riskBadge(dq.sbc_burden ?? dq.dilution_risk)}</div>
         </div>
       </details>
     </div>
@@ -1193,10 +1279,10 @@ function buildDetail(ticker, d) {
         <summary style="padding:6px 12px;cursor:pointer;font-family:var(--mono);font-size:9px;letter-spacing:.12em;color:var(--mut);user-select:none;list-style:none">▶ 詳細</summary>
         <div class="detail-col" style="border-top:1px solid var(--bdr)">
           <div class="detail-col-title">② 生存能力 · 詳細</div>
-          <div class="detail-row"><span class="detail-key">判定</span><span class="detail-val ${ra.verdict==='DANGER'?'neg':ra.verdict==='SAFE'?'pos':''}">${{'SAFE':'安全','WATCH':'要注意','DANGER':'危険','UNKNOWN':'不明'}[ra.verdict]||ra.verdict||'—'}</span></div>
+          <div class="detail-row"><span class="detail-key"><span class="tip-wrap">判定<span class="tip-icon">?</span><span class="tip-box">生存期間が24ヶ月以上かCF黒字＝安全（100点）／12〜24ヶ月＝要注意（60点）／12ヶ月未満＝危険（20点）／データ不足＝不明（50点）</span></span></span><span class="detail-val ${ra.verdict==='DANGER'?'neg':ra.verdict==='SAFE'?'pos':''}">${{'SAFE':'安全','WATCH':'要注意','DANGER':'危険','UNKNOWN':'不明'}[ra.verdict]||ra.verdict||'—'}</span></div>
           <div class="detail-row"><span class="detail-key"><span class="tip-wrap">現金<span class="tip-icon">?</span><span class="tip-box">現金及び現金同等物+短期投資の合計</span></span></span><span class="detail-val">${fmtB(ra.cash)}</span></div>
-          <div class="detail-row"><span class="detail-key"><span class="tip-wrap">月次資金消費<span class="tip-icon">?</span><span class="tip-box">（営業CF+設備投資）÷12。マイナス=現金流出中 / プラス=現金増加中</span></span></span><span class="detail-val ${(ra.monthly_burn||0)<0?'neg':'pos'}">${(ra.monthly_burn||0)>0?`+${fmtB(ra.monthly_burn)}/月 <span style="font-size:9px;color:var(--mut)">（OCF ${fmtB(ra.ocf_annual)} - CapEx ${fmtB(ra.capex_annual)} = CF黒字）</span>`:`${fmtB(ra.monthly_burn)}/月`}</span></div>
-          <div class="detail-row"><span class="detail-key"><span class="tip-wrap">生存可能期間<span class="tip-icon">?</span><span class="tip-box">現金÷月次バーンの絶対値（ヶ月）。現金が減っていない（営業CF−設備投資≧0）ときは「CF黒字」、データが足りないときは「不明」</span></span></span><span class="detail-val">${fmtRunway(ra)}</span></div>
+          <div class="detail-row"><span class="detail-key"><span class="tip-wrap">毎月の資金の増減<span class="tip-icon">?</span><span class="tip-box">（営業CF−設備投資）÷12。基本は直近4四半期の合計。マイナスなら現金が減っている、プラスなら増えている</span></span></span><span class="detail-val ${(ra.monthly_burn||0)<0?'neg':'pos'}">${ra.monthly_burn==null?'—':(ra.monthly_burn||0)>0?`+${fmtB(ra.monthly_burn)}/月 <span style="font-size:9px;color:var(--mut)">（CF黒字。参考: 直近の決算年度は営業CF ${fmtB(ra.ocf_annual)}、設備投資 ${fmtB(ra.capex_annual)}）</span>`:`${fmtB(ra.monthly_burn)}/月`}</span></div>
+          <div class="detail-row"><span class="detail-key"><span class="tip-wrap">生存可能期間<span class="tip-icon">?</span><span class="tip-box">現金÷毎月の流出額（ヶ月）。現金が減っていない（営業CF−設備投資≧0）ときは「CF黒字」、データが足りないときは「不明」</span></span></span><span class="detail-val">${fmtRunway(ra)}</span></div>
           <div id="eps-be-${ticker}" style="display:none;padding:8px 0;border-top:1px solid var(--bdr);margin-top:6px"></div>
         </div>
       </details>
@@ -1213,38 +1299,38 @@ function buildDetail(ticker, d) {
         <div class="detail-col" style="border-top:1px solid var(--bdr)">
           <div class="detail-col-title">③ 黒字化パス · 詳細</div>
           <div style="font-size:10px;color:var(--mut);line-height:1.6;margin-bottom:6px">${PATH_SCORE_NOTE}</div>
-          <div class="detail-row"><span class="detail-key"><span class="tip-wrap">OCFトレンド（金額）<span class="tip-icon">?</span><span class="tip-box">営業CFの金額の直近2年の変化と加速度。点数には、OCFマージンで黒字化年を推定できないときだけ使う（上限50）。参考表示</span></span></span><span class="detail-val">${trendJa[pp.ocf_trend]||'—'}</span></div>
-          <div class="detail-row"><span class="detail-key"><span class="tip-wrap">営業CF黒字<span class="tip-icon">?</span><span class="tip-box">OCF(営業CF)がプラスかどうか。本業のキャッシュ創出力がプラスに転じている状態</span></span></span><span class="detail-val ${pp.hidden_profit_already?'pos':''}">${pp.hidden_profit_already?'✓ 達成済み':'未達'}</span></div>
-          <div class="detail-row"><span class="detail-key"><span class="tip-wrap">営業CF黒字化予測(キャッシュ)<span class="tip-icon">?</span><span class="tip-box">キャッシュの黒字化。年次のOCF率の直近4年の回帰を外挿してゼロを超える年を予測。会計の黒字化(営業利益)とは別の概念</span></span></span><span class="detail-val">${fmtBe(pp.ocf_breakeven_year, pp.ocf_breakeven_reason)}</span></div>
-          <div class="detail-row"><span class="detail-key"><span class="tip-wrap">営業黒字化予測<span class="tip-icon">?</span><span class="tip-box">会計の黒字化。TTM(直近4四半期)の営業利益率の直近8四半期の回帰で、最新の実際の率から2年以内に0に届くか(当てはまりR²≥0.5)。収益の部品(common/profitability.py)の値。営業CFの黒字化(キャッシュ)とは別の概念</span></span></span><span class="detail-val">${fmtBe(pp.op_breakeven_year ?? pp.gaap_breakeven_year, pp.op_breakeven_reason ?? pp.gaap_breakeven_reason)}</span></div>
+          <div class="detail-row"><span class="detail-key"><span class="tip-wrap">OCFトレンド（金額）<span class="tip-icon">?</span><span class="tip-box">一覧の「CF改善」と同じ。営業CF（OCF）の金額が年ごとに増えているか。点数には、黒字化の年を推定できないときだけ使う（最大50点）</span></span></span><span class="detail-val">${trendJa[pp.ocf_trend]||'—'}</span></div>
+          <div class="detail-row"><span class="detail-key"><span class="tip-wrap">営業CF黒字<span class="tip-icon">?</span><span class="tip-box">直近の決算年度の営業CFがプラスかどうか。本業で現金が増えている状態</span></span></span><span class="detail-val ${pp.hidden_profit_already?'pos':''}">${pp.hidden_profit_already?'✓ 達成済み':'未達'}</span></div>
+          <div class="detail-row"><span class="detail-key"><span class="tip-wrap">営業CFが黒字になる年（推定）<span class="tip-icon">?</span><span class="tip-box">現金で見た黒字化。営業CF÷売上の直近4年の動きを直線で伸ばし、ゼロを超える年を推定する。会計で見た黒字化（営業利益）とは別</span></span></span><span class="detail-val">${fmtBe(pp.ocf_breakeven_year, pp.ocf_breakeven_reason)}</span></div>
+          <div class="detail-row"><span class="detail-key"><span class="tip-wrap">営業利益が黒字になる年（推定）<span class="tip-icon">?</span><span class="tip-box">会計で見た黒字化。直近4四半期の合計で見た営業利益率の、直近8回分の動きを直線で伸ばし、ゼロに届く年を推定する。上下が大きく直線に合わないときは推定しない。2年より先の年は確かさが低い。営業CFの黒字化とは別</span></span></span><span class="detail-val">${fmtBe(pp.op_breakeven_year ?? pp.gaap_breakeven_year, pp.op_breakeven_reason ?? pp.gaap_breakeven_reason)}</span></div>
           ${buildNoncashRow(pp.noncash_adjustment)}
           ${buildRunwayBasisRow(ra)}
-          ${pp.discontinuous_growth ? `<div style="font-size:10px;color:var(--amb);margin-top:4px;">⚠ 非連続成長の可能性あり<br><span style="color:var(--mut)">${pp.discontinuous_growth_note}</span></div>` : ''}
+          ${pp.discontinuous_growth ? `<div style="font-size:10px;color:var(--amb);margin-top:4px;">⚠ 直近で売上が急に大きくなった<br><span style="color:var(--mut)">${plainJa(pp.discontinuous_growth_note)}</span></div>` : ''}
         </div>
       </details>
     </div>
   </div>
   <details style="margin-bottom:16px;background:var(--sur2);border:1px solid var(--bdr)">
-    <summary style="padding:8px 14px;cursor:pointer;font-family:var(--mono);font-size:9px;letter-spacing:.15em;color:var(--mut);text-transform:uppercase;user-select:none;list-style:none">▶ 総合スコア 判定根拠</summary>
+    <summary style="padding:8px 14px;cursor:pointer;font-family:var(--mono);font-size:9px;letter-spacing:.15em;color:var(--mut);text-transform:uppercase;user-select:none;list-style:none">▶ 総合スコアの根拠</summary>
     <div style="padding:12px 14px;border-top:1px solid var(--bdr);font-size:12px;color:var(--mut);line-height:1.8">
-      ${formatSummary(d.summary)}${pp.discontinuous_growth ? '<div style="margin-top:8px;font-size:10px;color:var(--mut);border-top:1px solid var(--bdr);padding-top:6px">※黒字化予測は過去トレンドの外挿であり、直近の急成長局面では実際の黒字化が予測より早まる可能性があります</div>' : ''}
+      ${formatSummary(plainJa(d.summary))}${pp.discontinuous_growth ? '<div style="margin-top:8px;font-size:10px;color:var(--mut);border-top:1px solid var(--bdr);padding-top:6px">※黒字化の年は過去の傾きを伸ばした推定なので、直近で急成長している会社では、実際とずれることがあります</div>' : ''}
     </div>
   </details>
 
   <div class="chart-row">
     ${hasRecords ? `
     <div class="chart-col">
-      <div class="chart-title">売上推移${yearRange}${(dq.revenue_outlier_years||[]).length>0?` <span style="font-size:9px;color:var(--mut)">※${dq.revenue_outlier_years.join('・')}年は計算から除外（外れ値）</span>`:''}</div>
+      <div class="chart-title">売上の推移${yearRange}${(dq.revenue_outlier_years||[]).length>0?` <span style="font-size:9px;color:var(--mut)">※${dq.revenue_outlier_years.join('・')}年は極端な値のため計算から除外</span>`:''}</div>
       <div class="chart-latest">${fmtB(latestRev)}</div>
       ${makeChart(revVals)}
     </div>
     <div class="chart-col">
-      <div class="chart-title">純利益推移${yearRange}</div>
+      <div class="chart-title">純利益の推移${yearRange}</div>
       <div class="chart-latest" style="color:${latestNI!==null&&latestNI>=0?'var(--grn)':'var(--red)'}">${fmtB(latestNI)}</div>
       ${makeChart(niVals)}
     </div>` : ''}
     <div class="chart-col" ${!hasRecords?'style="grid-column:1/-1"':''}>
-      <div class="chart-title">営業CF推移${yearRange}</div>
+      <div class="chart-title">営業CFの推移${yearRange}</div>
       <div class="chart-latest" style="color:${latestOCF!==null&&latestOCF>=0?'var(--grn)':'var(--red)'}">${fmtB(latestOCF)}</div>
       ${makeChart(ocfVals)}
     </div>
@@ -1255,8 +1341,8 @@ function buildDetail(ticker, d) {
   ${buildProfitPath(ticker, d)}
   </div>
   <div class="color-legend-bar">
-    <span class="cl-item"><span class="cl-dot" style="background:#3b82f6"></span>良い赤字（戦略的投資）</span>
-    <span class="cl-item"><span class="cl-dot" style="background:#f43f5e"></span>危険な赤字・損失</span>
+    <span class="cl-item"><span class="cl-dot" style="background:#3b82f6"></span>良い赤字（将来への投資）</span>
+    <span class="cl-item"><span class="cl-dot" style="background:#f43f5e"></span>悪い赤字・危険・損失</span>
     <span class="cl-item"><span class="cl-dot" style="background:#10b981"></span>黒字・安全・改善中</span>
     <span class="cl-item"><span class="cl-dot" style="background:#f59e0b"></span>要注意・中間</span>
   </div>`;
@@ -1273,9 +1359,9 @@ function buildVectorPanel(fv) {
   const FIELDS = [
     { key: 'Revenue',     label: '売上',   color: '#378ADD' },
     { key: 'GrossProfit', label: '粗利',   color: '#1D9E75' },
-    { key: 'RD',          label: 'R&D費',  color: '#8B5CF6' },
+    { key: 'RD',          label: '研究開発費',  color: '#8B5CF6' },
     { key: 'NetIncome',   label: '純利益', color: '#E24B4A' },
-    { key: 'OCF',         label: 'OCF',    color: '#BA7517' },
+    { key: 'OCF',         label: '営業CF',    color: '#BA7517' },
   ];
   const uid = 'fv' + Math.random().toString(36).slice(2,6);
 
@@ -1291,8 +1377,8 @@ function buildVectorPanel(fv) {
       <div class="fv-spark-title">${f.label}</div>
       <div class="fv-spark-canvas"><canvas id="${uid}_c${i}" role="img" aria-label="${f.label}"></canvas></div>
       <div class="fv-spark-stats">
-        <span style="color:var(--mut)">YoY <span style="color:${yoyCol}">${fmtP(yoyPct)}</span></span>
-        <span style="color:var(--mut)">QoQ <span style="color:${qoqCol}">${fmtP(qoqPct)}</span></span>
+        <span style="color:var(--mut)">前年同期比 <span style="color:${yoyCol}">${fmtP(yoyPct)}</span></span>
+        <span style="color:var(--mut)">前四半期比 <span style="color:${qoqCol}">${fmtP(qoqPct)}</span></span>
       </div>
     </div>`;
   }).join('');
@@ -1300,7 +1386,7 @@ function buildVectorPanel(fv) {
   // ヒートマップ対象フィールド（全5フィールド）
   const hmFields = FIELDS;
 
-  const hmLabelW = 54;
+  const hmLabelW = 72;
 
   // 日付軸はRD/純利益/OCFの安定フィールドから構築
   // 売上・粗利はその軸にデータがあれば表示、なければ—
@@ -1352,17 +1438,17 @@ function buildVectorPanel(fv) {
   return `
   <div class="fv-section" data-fv-uid="${uid}">
     <div class="fv-header">
-      <span class="fv-header-title">財務トレンド <span style="font-weight:normal;letter-spacing:0;font-size:9px;color:var(--mut)">– 四半期変化の方向と勢い</span></span>
+      <span class="fv-header-title">四半期ごとの推移 <span style="font-weight:normal;letter-spacing:0;font-size:10px;color:var(--mut)">（金額。単位は百万ドル〔M〕・十億ドル〔B〕。赤い点はマイナス）</span></span>
     </div>
     <div class="fv-body" id="${uid}_body">
       <div class="fv-spark-grid">${sparkCols}</div>
       <div class="fv-hm-section">
-        <div class="fv-hm-label">変化ヒートマップ（QoQ）<span style="letter-spacing:0;font-size:9px;color:var(--mut);margin-left:6px">列は期末の年月（yy/mm）</span></div>
-        <div class="fv-hm-grid" id="${uid}_hm">${hmHeader}${hmRows}</div>
+        <div class="fv-hm-label">前の四半期からの変化（%）<span style="letter-spacing:0;font-size:10px;color:var(--mut);margin-left:6px">列は期末の年月（年/月）。赤字のときは、赤字が減るとプラス</span></div>
+        <div class="fv-hm-scroll"><div class="fv-hm-grid" id="${uid}_hm">${hmHeader}${hmRows}</div></div>
       </div>
       <div class="fv-legend">
         <div class="fv-legend-bar" id="${uid}_leg">${legendSegs}</div>
-        <span style="font-family:var(--mono);font-size:9px;color:var(--mut)">悪化 ← → 改善</span>
+        <span style="font-family:var(--mono);font-size:9px;color:var(--mut)">減少（赤） ← → 増加（緑）。研究開発費の緑は、増えたという意味で、良し悪しではない</span>
       </div>
     </div>
   </div>`;
@@ -1432,9 +1518,9 @@ function initFvCharts(uid) {
   const FIELDS = [
     { key: 'Revenue',     label: '売上',   color: '#378ADD' },
     { key: 'GrossProfit', label: '粗利率', color: '#1D9E75' },
-    { key: 'RD',          label: 'R&D費',  color: '#8B5CF6' },
+    { key: 'RD',          label: '研究開発費',  color: '#8B5CF6' },
     { key: 'NetIncome',   label: '純利益', color: '#E24B4A' },
-    { key: 'OCF',         label: 'OCF',    color: '#BA7517' },
+    { key: 'OCF',         label: '営業CF',    color: '#BA7517' },
   ];
 
   if (_fvCharts[uid]) _fvCharts[uid].forEach(c => { try { c.destroy(); } catch(e){} });
@@ -1512,13 +1598,13 @@ document.querySelectorAll('.filter-btn').forEach(btn => {
 // ---------------------------------------------------------------------------
 function verdictBadge(v) {
   const map = {
-    '10x_CANDIDATE': ['急成長候補', '高成長・高リスク', 'badge-10x'],
-    'PROMISING':     ['バランス有望', '成長・生存・黒字化が均衡', 'badge-promising'],
-    'WATCH':         ['条件付き観察', '改善余地あり', 'badge-watch'],
-    'AVOID':         ['基準未達', '複数指標が要件未達', 'badge-avoid'],
+    '10x_CANDIDATE': ['急成長候補', '75点以上', 'badge-10x'],
+    'PROMISING':     ['バランス有望', '55点以上', 'badge-promising'],
+    'WATCH':         ['条件付き観察', '35点以上', 'badge-watch'],
+    'AVOID':         ['基準未達', '35点未満', 'badge-avoid'],
   };
   const [label, sub, cls] = map[v] || [v||'—', '', 'badge-watch'];
-  return `<span class="badge ${cls}"><span style="display:block;font-size:9px;letter-spacing:.1em">${label}</span><span style="display:block;font-size:7px;letter-spacing:0;opacity:0.75;margin-top:1px">${sub}</span></span>`;
+  return `<span class="badge ${cls}"><span style="display:block;font-size:9px;letter-spacing:.1em">${label}</span><span style="display:block;font-size:9px;letter-spacing:0;opacity:0.85;margin-top:1px">${sub}</span></span>`;
 }
 
 function deficitBadge(v) {
@@ -1613,7 +1699,7 @@ function asOfDetail(fa) {
   const q = fa.latest_quarter_end || '不明';
   const fy = fa.scoring_fy != null ? `FY${fa.scoring_fy}（期末 ${fa.scoring_fy_end || '不明'}）` : '不明';
   const stale = fa.stale === true ? ' <span style="color:var(--amb)">古い</span>' : '';
-  return `財務: 最新四半期末 ${q}${stale} ／ スコアの基準 ${fy}`;
+  return `決算データ: 最新の四半期末 ${q}${stale} ／ 点数に使った決算年度 ${fy}`;
 }
 
 function trendCell(t) {
@@ -1643,16 +1729,16 @@ function buildNoncashRow(na) {
   if (rep == null || adj == null || Math.abs(adj - rep) < 1) return '';
   const sm = v => `${v < 0 ? '−' : '+'}$${(Math.abs(v) / 1e6).toLocaleString('en-US', {minimumFractionDigits: 1, maximumFractionDigits: 1})}M`;
   const parts = (na.exclusions || []).join('・');   // 文は common/profitability.py::noncash_exclusion_texts（report.txt と同じ）
-  return `<div class="detail-row"><span class="detail-key"><span class="tip-wrap">営業利益(TTM)<span class="tip-icon">?</span><span class="tip-box">黒字化予測の回帰は、報告された営業利益から現金を伴わない評価損益・減損を除いた調整後の値で行う。差の内訳は種類別。表示だけで、収益の段階（黒字／赤字）の判定は報告値のまま</span></span></span><span class="detail-val">報告値 ${sm(rep)} → 調整後 ${sm(adj)}</span></div><div style="font-size:10px;color:var(--mut);line-height:1.5;margin:2px 0 4px;">${parts}（評価益・評価損＝条件付き対価等の公正価値の変動、減損＝のれん・無形資産・長期性資産）</div>`;
+  return `<div class="detail-row"><span class="detail-key"><span class="tip-wrap">営業利益（直近4四半期）<span class="tip-icon">?</span><span class="tip-box">黒字になる年の推定には、会社が報告した営業利益から、現金の出入りがない評価損益や減損を除いた「調整後」の値を使う。いま黒字か赤字かの判定は、報告された値で行う</span></span></span><span class="detail-val">報告値 ${sm(rep)}、調整後 ${sm(adj)}</span></div><div style="font-size:10px;color:var(--mut);line-height:1.5;margin:2px 0 4px;">${parts}（評価益・評価損＝条件付き対価等の公正価値の変動、減損＝のれん・無形資産・長期性資産）</div>`;
 }
 
 // 資金の持ちの流出の基準（[[STONKS-DEFICIT-REALITY-EPIC-1]] ①）。ttm＝直近4四半期（期末つき）、annual_fallback＝年次（理由つき）、financial_excluded＝金融は対象外
 function buildRunwayBasisRow(ra) {
   if (!ra || !ra.burn_basis) return '';
-  const txt = ra.burn_basis === 'ttm' ? `TTM 〜${ra.burn_ttm_end || '—'}`
+  const txt = ra.burn_basis === 'ttm' ? `直近4四半期（〜${ra.burn_ttm_end || '—'}）`
     : ra.burn_basis === 'annual_fallback' ? `年次（${ra.burn_reason_ja || ra.burn_reason || '—'}ため）`
     : ra.burn_basis === 'financial_excluded' ? '対象外（金融）' : ra.burn_basis;
-  return `<div class="detail-row"><span class="detail-key"><span class="tip-wrap">runwayの基準<span class="tip-icon">?</span><span class="tip-box">資金の持ち（月）の流出の取り方。TTM＝直近4四半期（期末つき）の営業CF−設備投資が基本。年次＝直近4四半期が取れない・現金の期末とずれるとき（理由つき）。金融は対象外</span></span></span><span class="detail-val">${txt}</span></div>`;
+  return `<div class="detail-row"><span class="detail-key"><span class="tip-wrap">生存期間の計算の基準<span class="tip-icon">?</span><span class="tip-box">毎月の流出額を、どの期間の数字で計算したか。基本は直近4四半期の営業CF−設備投資。それが取れない、または現金の時点とずれるときは年次の数字を使う。銀行などは対象外</span></span></span><span class="detail-val">${txt}</span></div>`;
 }
 
 function fmtB(v) {
@@ -1678,19 +1764,47 @@ function fmtPct(v) {
 
 function riskBadge(level) {
   const map = {
-    'LOW':     ['LOW',    'var(--grn)'],
-    'MEDIUM':  ['MEDIUM', 'var(--amb)'],
-    'HIGH':    ['HIGH',   'var(--red)'],
+    'LOW':     ['低', 'var(--grn)'],
+    'MEDIUM':  ['中', 'var(--amb)'],
+    'HIGH':    ['高', 'var(--red)'],
   };
   const [label, color] = map[level] || ['—', 'var(--mut)'];
-  return `<span style="font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:${color};border:1px solid ${color};padding:2px 7px">${label}</span>`;
+  return `<span style="font-family:var(--mono);font-size:9px;color:${color};border:1px solid ${color};padding:2px 7px">${label}</span>`;
+}
+
+// データ側の説明文に残る内部の記号や専門語を、画面の言葉にそろえる（数字は変えない）
+function plainJa(s) {
+  if (!s) return s;
+  return pathBasisJa(s).replace(/営業CF黒字化：NO_TREND:(\S+?)→(\S+)/g, '営業CF黒字化：推定できない（良くなる傾向がない。営業CF÷売上は直近2年で $1 から $2）')
+    .replace(/黒字化予測不可（悪化中）/g, '推定できない（良くなる傾向がない）')
+    .replace(/営業黒字化予測不可（営業利益率が上向きでない）/g, '営業利益の黒字化：推定できない（営業利益率が良くなる傾向にない）')
+    .replace(/営業黒字化：見込み不明（営業利益率が直線に乗らない）/g, '営業利益の黒字化：推定できない（営業利益率の上下が大きい）')
+    .replace(/営業黒字化：TTMの点が足りない/g, '営業利益の黒字化：推定できない（四半期のデータが足りない）')
+    .replace(/営業黒字化予測：/g, '営業利益の黒字化の推定：').replace(/（TTM営業利益率の回帰）/g, '').replace(/達成済み（TTM）/g, '達成済み（直近4四半期）')
+    .replace(/営業CF黒字化予測：/g, '営業CFの黒字化の推定：')
+    .replace(/純利益マージン改善:/g, '純利益率の変化:').replace(/pt\/年/g, 'ポイント')
+    .replace(/月次バーン \$-/g, '毎月の増減 −$').replace(/月次バーン \$/g, '毎月の増減 +$').replace(/月次バーン N\/A\/月/g, '毎月の増減 データなし')
+    .replace(/ランウェイ∞（CF黒字）/g, '現金は減っていない（CF黒字）').replace(/ランウェイ算出不可/g, '生存期間は計算できない').replace(/ランウェイ(\d+ヶ月)確保/g, '生存期間 約$1')
+    .replace(/（UNKNOWN）/g, '（不明。データ不足）').replace(/極めて安全水準/g, '安全').replace(/要注意水準/g, '要注意').replace(/危険水準/g, '危険')
+    .replace(/高成長×積極投資の好例/g, '良い赤字').replace(/成長・投資のバランス要確認/g, '要観察').replace(/採算性に懸念/g, '悪い赤字').replace(/黒字転換済み/g, '純利益黒字')
+    .replace(/極めて強い成長エンジン/g, '超高成長').replace(/将来への戦略的投資を継続/g, '将来への支出がとても多い').replace(/積極的な投資姿勢/g, '将来への支出が多い').replace(/標準的な投資水準/g, '標準的').replace(/投資水準は低め/g, '少なめ')
+    .replace(/高収益ビジネスモデル/g, '高い').replace(/良好な収益構造/g, '良好').replace(/改善余地はあるが安定基盤/g, '普通').replace(/収益構造の改善が課題/g, '低い')
+    .replace(/、予測精度が低下している可能性があります/g, 'したため、黒字化の年の推定は当てになりにくい').replace(/が急拡大（/g, 'が大きく増加（')
+    .replace(/　→　/g, '：').replace(/【総合スコア判定根拠】/g, '3つの点数と、その理由').replace(/N\/A/g, 'データなし');
+}
+
+// ③の点数の根拠（analyzer.py の path_score_basis）の言い換え
+function pathBasisJa(s) {
+  if (!s) return s;
+  return s.replace(/OCF達成済/g, '営業CFはすでに黒字').replace(/OCFマージン 改善傾向なし/g, '営業CF÷売上が良くなる傾向がない').replace(/OCF黒字化 5年超/g, '営業CFの黒字化は5年より先')
+    .replace(/OCF黒字化 (\d+)年/g, '営業CFの黒字化は$1年ごろ').replace(/推定不能: OCF(.+?)（上限50）/g, '黒字化の年は推定できない。CF改善は$1（最大50点）');
 }
 
 function formatSummary(text) {
   if (!text) return '—';
   return text.split('\n').map(line => {
     if (!line.trim()) return '<div style="height:5px"></div>';
-    if (line.startsWith('【')) {
+    if (line.startsWith('【') || line.startsWith('3つの点数')) {
       return `<div style="font-family:var(--mono);font-size:10px;letter-spacing:.15em;color:var(--mut);margin-bottom:4px">${line}</div>`;
     }
     if (/^(赤字品質|生存能力|黒字化パス)/.test(line)) {
