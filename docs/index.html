@@ -133,6 +133,9 @@
     [data-site-cards] .card-desc{font-size:11px;line-height:1.5}
     [data-site-cards] .card-footer{padding-top:4px;border-top:none}
     [data-site-cards] .card-status{font-size:8px}
+    /* カードが3枚以上の段（⑥候補）は2列×2段にして、縦に長くならないようにする（PC でスクロールせずに全画面へ移れる密度） */
+    [data-site-cards] .sec:has(+ .cards > :nth-child(3)),[data-site-cards] .cards:has(> :nth-child(3)){grid-column:span 2}
+    [data-site-cards] .cards:has(> :nth-child(3)){grid-template-columns:1fr 1fr}
     .features{margin-top:32px}
     @media (max-width:820px){
       [data-site-cards]{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:none;grid-auto-flow:row;gap:4px 10px}
