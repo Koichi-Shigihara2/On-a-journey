@@ -283,6 +283,37 @@
       #valMetricsRow { grid-template-columns: 1fr !important; }
     }
 
+    .tag.cat-badge { white-space: normal; line-height: 1.5; }
+    /* 計算の内訳・区画の説明（2026-12-27） */
+    .back-link { white-space: nowrap; }
+    .sub-note { font-size: 12px; color: var(--mut); line-height: 1.7; margin: 0 0 12px; }
+    .tbl-scroll { overflow-x: auto; }
+    .about dl.terms-dl dt { margin-top: 10px; }
+    @media (max-width: 640px) {
+      .shell { padding: 0 14px 56px; }
+      header { flex-wrap: wrap; gap: 8px; }
+      .hdr-l { flex-wrap: wrap; gap: 8px 14px; min-width: 0; }
+      .back-link { border-left: none; padding-left: 0; }
+      .header-right { min-width: 0; max-width: 100%; }
+      .ticker-header { flex-wrap: wrap; gap: 8px; }
+      .ticker-symbol { font-size: 24px !important; line-height: 1.35; overflow-wrap: anywhere; }
+      .ticker-tags { flex-wrap: wrap; min-width: 0; margin-left: 0; }
+      .value-box { padding: 18px 16px !important; }
+      .sensitivity-section { padding: 16px 12px !important; }
+      .matrix-table { min-width: 0; }
+      .matrix-table th, .matrix-table td { padding: 8px 6px !important; font-size: 12px; }
+      .future-table th, .future-table td { padding: 9px 10px; white-space: nowrap; }
+      .future-table th.scenario-header { min-width: 96px; }
+      .future-table th:first-child, .future-table td:first-child { position: sticky; left: 0; background: var(--sur2); z-index: 1; }
+      .calc-step-header { padding: 12px; gap: 10px; }
+      .calc-step-title { min-width: 0; }
+      .step-result { text-align: right; overflow-wrap: anywhere; }
+      .calc-step-body { padding-left: 12px !important; padding-right: 12px !important; }
+      .formula-box code { white-space: normal; overflow-wrap: anywhere; }
+      .layer-header { flex-wrap: wrap; }
+      .matrix-panel { padding: 12px 8px; }
+    }
+
     /* ── 3マトリクス並列表示 ── */
     .matrix-panel-row {
       display: grid;
@@ -458,10 +489,13 @@ function renderCfCharts(records) {
   };
   const cfg = { displayModeBar: false, responsive: true };
 
+  // 描く前に区画を出す（隠れたままだと幅が測れず、スマホで画面からはみ出す）
+  section.style.display = '';
+
   // チャート①: CF推移
   Plotly.newPlot('cf-waterfall-chart', [
-    { name: 'OCF',   type: 'bar', x: labels, y: ocf,      marker: { color: '#4ade80' } },
-    { name: 'CapEx', type: 'bar', x: labels, y: capexNeg, marker: { color: '#f87171' } },
+    { name: '営業CF',   type: 'bar', x: labels, y: ocf,      marker: { color: '#4ade80' } },
+    { name: '設備投資', type: 'bar', x: labels, y: capexNeg, marker: { color: '#f87171' } },
     { name: 'FCF',   type: 'bar', x: labels, y: fcf,      marker: { color: '#c4d0ff' } },
   ], {
     paper_bgcolor: darkBase.paper_bgcolor,
@@ -473,15 +507,23 @@ function renderCfCharts(records) {
     yaxis: { gridcolor: '#1e2840', ticksuffix: 'B' },
     legend: darkBase.legend,
     barmode: 'group',
-    title: { text: 'キャッシュフロー推移（四半期）- ' + ticker, font: { color: '#94a3b8', size: 13 } },
+    title: { text: '現金の出入り（四半期、10億ドル）- ' + ticker, font: { color: '#94a3b8', size: 13 } },
   }, cfg);
+
+  // 設備投資の四半期の値が無い銘柄は FCF と FCFマージンの図が空になる。空の理由を書く
+  if (fcf.every(v => v == null)) {
+    const nd = document.createElement('div');
+    nd.className = 'sub-note';
+    nd.textContent = '※ この銘柄は四半期ごとの設備投資の値がそろわないため、設備投資・FCF・FCFマージンは描けない（空欄）。年ごとの FCF は上の図に。';
+    document.getElementById('cf-margin-chart').before(nd);
+  }
 
   // チャート②: FCFマージン（FCF赤字バナー付き）
   const marginEl = document.getElementById('cf-margin-chart');
   if (fcfNegative) {
     const banner = document.createElement('div');
     banner.style.cssText = 'padding:8px 14px;background:rgba(248,113,113,0.15);border:1px solid rgba(248,113,113,0.5);border-radius:6px;color:#f87171;font-size:12px;margin-bottom:8px';
-    banner.textContent = '⚠️ FCF赤字 — 現在FCFはマイナス。CapExが営業CFを上回っています';
+    banner.textContent = '⚠️ FCF赤字 — 直近1年の FCF はマイナス（設備投資が営業CFを上回っている）';
     marginEl.parentNode.insertBefore(banner, marginEl);
   }
   Plotly.newPlot('cf-margin-chart', [{
@@ -505,7 +547,7 @@ function renderCfCharts(records) {
       title: fcfNegative ? { text: 'マイナス = FCF赤字', font: { color: '#f87171', size: 10 } } : {},
     },
     legend: darkBase.legend,
-    title: { text: 'FCFマージン推移（%）- ' + ticker, font: { color: '#94a3b8', size: 13 } },
+    title: { text: 'FCFマージン（FCF ÷ 売上、%）- ' + ticker, font: { color: '#94a3b8', size: 13 } },
   }, cfg);
 
   // チャート③: SBC・D&A比率（上限キャップ・注記付き）
@@ -513,12 +555,12 @@ function renderCfCharts(records) {
   if (sbcOver100) {
     const note = document.createElement('div');
     note.style.cssText = 'padding:4px 14px 8px;color:#94a3b8;font-size:11px';
-    note.textContent = '※ 売上規模に対してSBCが極めて大きい（成長初期企業）';
+    note.textContent = '※ 株式報酬が売上を超える四半期がある（図は200%まで）';
     qualityEl.parentNode.insertBefore(note, qualityEl);
   }
   Plotly.newPlot('cf-quality-chart', [
-    { name: 'SBC比率', type: 'bar', x: labels, y: sbcPct, marker: { color: '#a78bfa' } },
-    { name: 'D&A比率', type: 'bar', x: labels, y: daPct,  marker: { color: '#fb923c' } },
+    { name: '株式報酬', type: 'bar', x: labels, y: sbcPct, marker: { color: '#a78bfa' } },
+    { name: '減価償却', type: 'bar', x: labels, y: daPct,  marker: { color: '#fb923c' } },
   ], {
     paper_bgcolor: darkBase.paper_bgcolor,
     plot_bgcolor:  darkBase.plot_bgcolor,
@@ -531,10 +573,8 @@ function renderCfCharts(records) {
       : { gridcolor: '#1e2840', ticksuffix: '%' },
     legend: darkBase.legend,
     barmode: 'stack',
-    title: { text: 'SBC・D&A比率（対売上高）- ' + ticker, font: { color: '#94a3b8', size: 13 } },
+    title: { text: '株式報酬・減価償却の売上に対する割合 - ' + ticker, font: { color: '#94a3b8', size: 13 } },
   }, cfg);
-
-  section.style.display = '';
 }
 
 function renderCfFallback(d) {
@@ -544,7 +584,7 @@ function renderCfFallback(d) {
   document.getElementById('cf-waterfall-chart').innerHTML =
     '<div style="padding:32px;color:var(--mut);font-size:13px;text-align:center;line-height:2">' +
     '四半期詳細データは準備中です。<br>' +
-    '年次FCF: ' + fmtB(fcf) + '（5年平均）' +
+    '年ごとの FCF: ' + fmtB(fcf) + '（' + fmtBaseLabel(d.fcf_base?.method) + '）' +
     '</div>';
   document.getElementById('cf-margin-chart').style.display = 'none';
   document.getElementById('cf-quality-chart').style.display = 'none';
@@ -557,7 +597,7 @@ function toggleHypeHistory() {
   if (!body || !lbl) return;
   const open = body.style.display === 'none';
   body.style.display = open ? '' : 'none';
-  lbl.textContent = (open ? '▼' : '▶') + ' HYPECOREフェーズ履歴';
+  lbl.textContent = (open ? '▼' : '▶') + ' 期待の段階の記録（直近5回）';
 }
 
 async function loadAndRenderHypeHistory() {
@@ -597,8 +637,8 @@ async function loadAndRenderHypeHistory() {
     `<div style="font-family:var(--mono);font-size:11px;color:var(--mut);margin-bottom:8px">直近${recent.length}件（新しい順）</div>`
     + `<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:11px">`
     + `<thead><tr style="color:var(--mut);border-bottom:1px solid var(--bdr);text-align:left">`
-    + `<th style="padding:4px 6px">日付</th><th>ライフサイクル</th><th>ステージ</th><th>フェーズ</th>`
-    + `<th>推奨</th><th>株価</th><th>株価÷IV</th><th>売上YoY</th><th>Rule40</th><th>MA200乖離</th><th>高値比</th>`
+    + `<th style="padding:4px 6px">日付</th><th>ライフサイクル</th><th>段階（0〜4）</th><th>段階の中の位置</th>`
+    + `<th>推奨</th><th>株価</th><th>株価÷理論株価</th><th>売上の前年比</th><th>Rule of 40</th><th>200日線との差</th><th>高値からの差</th>`
     + `</tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 
@@ -633,13 +673,13 @@ async function loadAndRenderHypeSignal() {
     }
   } catch(e) {}
   let signalEmoji, signalText, signalColor;
-  if      (quadrant === 1 && stage === 2) { signalEmoji = '🟢'; signalText = '最優先候補（高効率×割安×成長期）';    signalColor = 'var(--green)'; }
-  else if (quadrant === 1 && stage === 1) { signalEmoji = '🟡'; signalText = '高リスク高リターン（高効率×割安×黎明期）'; signalColor = 'var(--yellow)'; }
-  else if (quadrant === 1 && stage === 3) { signalEmoji = '🟡'; signalText = '成熟優良株（高効率×割安×成熟期）';    signalColor = 'var(--yellow)'; }
-  else if (quadrant === 2 && stage === 2) { signalEmoji = '🟠'; signalText = '押し目待ち（高効率×割高×成長期）';    signalColor = '#fb923c'; }
-  else if (quadrant === 3 && stage === 2) { signalEmoji = '🔵'; signalText = '割安成長（低効率×割安×成長期）';     signalColor = '#60a5fa'; }
+  if      (quadrant === 1 && stage === 2) { signalEmoji = '🟢'; signalText = '最優先候補（高効率×割安×期待拡大期）';    signalColor = 'var(--green)'; }
+  else if (quadrant === 1 && stage === 1) { signalEmoji = '🟡'; signalText = '高リスク高リターン（高効率×割安×期待覚醒期）'; signalColor = 'var(--yellow)'; }
+  else if (quadrant === 1 && stage === 3) { signalEmoji = '🟡'; signalText = '成熟優良株（高効率×割安×陶酔期）';    signalColor = 'var(--yellow)'; }
+  else if (quadrant === 2 && stage === 2) { signalEmoji = '🟠'; signalText = '押し目待ち（高効率×割高×期待拡大期）';    signalColor = '#fb923c'; }
+  else if (quadrant === 3 && stage === 2) { signalEmoji = '🔵'; signalText = '割安成長（低効率×割安×期待拡大期）';     signalColor = '#60a5fa'; }
   else                                    { signalEmoji = '⚪'; signalText = '様子見';                       signalColor = 'var(--mut)'; }
-  const stageDisp = stage ? ` <span style="font-size:10px;color:var(--mut);font-family:var(--mono)">[Phase${stage}: ${stageLabel}]</span>` : '';
+  const stageDisp = stage != null ? ` <span style="font-size:10px;color:var(--mut);font-family:var(--mono)">期待の段階: ${stageLabel}</span>` : '';
   const expColor = expPercentile == null ? 'var(--mut)'
     : expPercentile >= 80 ? 'var(--red)'
     : expPercentile >= 50 ? '#fb923c'
@@ -648,17 +688,18 @@ async function loadAndRenderHypeSignal() {
   const expSign = (expScoreCurrent != null && expScoreCurrent >= 0) ? '+' : '';
   const expLine = (expScoreCurrent != null && expPercentile != null)
     ? '<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 10px;margin-top:4px;background:rgba(255,255,255,0.02);border:1px solid var(--bdr);border-radius:6px;">'
-    + '<span style="font-size:11px;color:var(--mut);font-family:var(--mono);letter-spacing:.04em">期待プレミアム</span>'
+    + '<span style="font-size:11px;color:var(--mut);font-family:var(--mono);letter-spacing:.04em;margin-right:10px">期待プレミアム</span>'
     + '<span style="font-size:12px;color:var(--txt)">現在: <span style="font-family:var(--mono);color:' + expColor + '">' + expSign + expScoreCurrent.toFixed(3) + '</span>'
-    + '<span style="font-size:10px;color:var(--mut)"> | 過去' + expScoreCount + 'ヶ月中 </span>'
-    + '<span style="font-family:var(--mono);font-weight:700;color:' + expColor + '">' + expPercentile + '%ile</span>'
+    + '<span style="font-size:10px;color:var(--mut)"> | 過去' + expScoreCount + 'か月の中で下から </span>'
+    + '<span style="font-family:var(--mono);font-weight:700;color:' + expColor + '">' + expPercentile + '%</span>'
     + '</span></div>'
     : '';
   el.innerHTML =
     '<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;background:rgba(255,255,255,0.03);border:1px solid var(--bdr);border-radius:6px;">' +
-    '<span style="font-size:11px;color:var(--mut);font-family:var(--mono);letter-spacing:.04em">MATRIX×HYPE</span>' +
+    '<span style="font-size:11px;color:var(--mut);font-family:var(--mono);letter-spacing:.04em;margin-right:10px">MATRIX×HYPE</span>' +
     '<span style="font-size:12px;font-weight:700;color:' + signalColor + '">' + signalEmoji + '&nbsp;' + signalText + stageDisp + '</span>' +
-    '</div>' + expLine;
+    '</div>' + expLine +
+    '<div style="font-size:11px;color:var(--mut);line-height:1.7;margin-top:6px">MATRIX×HYPE は、RICE（ここでは2.0以上を高効率とする）・理論株価より割安か・期待の段階の3つの組み合わせ。名前の付いた組み合わせ以外は「様子見」と出る。期待プレミアムは、株価の勢い・株価÷理論株価・アナリストの強気の割合を、この銘柄の過去と比べてならした値。0が過去の平均で、大きいほど期待が高い。</div>';
 }
 
 // ERP水準の判定（report.txt既存定義と同一の4段階、pipeline.py:2512-2519参照）
@@ -675,15 +716,15 @@ function erpSignalLabel(erp) {
 // ERPは現在値のみ（月次系列ではない）のため、比較対象は「price_iv_ratioの
 // 推移方向」×「ERPの現在の水準（過熱寄り/冷却寄り、閾値2%で二分）」。
 function judgeSignalConsistency(pivTrend, erp) {
-  if (pivTrend == null) return { text: 'データ不足のため判定不可（price_iv_ratioの推移データが2点未満）', color: 'var(--mut)' };
-  if (erp == null) return { text: 'データ不足のため判定不可（ERP未取得）', color: 'var(--mut)' };
+  if (pivTrend == null) return { text: 'データ不足のため判定不可（株価÷理論株価の記録が2か月分に足りない）', color: 'var(--mut)' };
+  if (erp == null) return { text: 'データ不足のため判定不可（ERP が取れない）', color: 'var(--mut)' };
   if (pivTrend === 0) return { text: '横ばいのため明確な方向性なし', color: 'var(--mut)' };
   const erpHot = erp < 0.02; // 期待過熱圏＋期待やや過熱を「過熱寄り」として統合
   const pivUp = pivTrend > 0;
-  if (pivUp && erpHot) return { text: '一致: price/IV上昇とERP低位（期待過熱寄り）が同じ方向を示す', color: 'var(--green)' };
-  if (!pivUp && !erpHot) return { text: '一致: price/IV低下とERP高位（期待中立〜冷却寄り）が同じ方向を示す', color: 'var(--green)' };
-  if (pivUp && !erpHot) return { text: '説明のつかない乖離: price/IVは上昇しているが、ERPは期待過熱を示していない', color: 'var(--yellow)' };
-  return { text: '説明のつかない乖離: price/IVは低下しているが、ERPは依然期待過熱圏', color: 'var(--yellow)' };
+  if (pivUp && erpHot) return { text: '一致: 株価が理論株価に対して割高になり、ERP も低い（どちらも期待が過熱寄り）', color: 'var(--green)' };
+  if (!pivUp && !erpHot) return { text: '一致: 株価が理論株価に対して割安になり、ERP も高い（どちらも期待が落ち着く向き）', color: 'var(--green)' };
+  if (pivUp && !erpHot) return { text: '食い違い: 株価は理論株価に対して割高になったが、ERP は過熱を示していない', color: 'var(--yellow)' };
+  return { text: '食い違い: 株価は理論株価に対して割安になったが、ERP はまだ過熱寄り（2%未満）', color: 'var(--yellow)' };
 }
 
 async function loadAndRenderSignalConsistency() {
@@ -726,24 +767,24 @@ async function loadAndRenderSignalConsistency() {
     html += `<div style="font-size:10px;color:var(--mut);margin-top:2px">Rf ${(d.risk_free_rate_live * 100).toFixed(2)}%（${erpRfSrc}）</div>`;
   }
   html += '</div>';
-  html += '<div><div style="font-size:11px;color:var(--mut);margin-bottom:4px">price/IV 推移（表示期間中）</div>';
+  html += '<div><div style="font-size:11px;color:var(--mut);margin-bottom:4px">株価 ÷ 理論株価（いちばん新しい月）</div>';
   html += `<div style="font-family:var(--mono);font-size:20px;font-weight:700;color:var(--txt)">${hasPiv ? pivPoints[pivPoints.length - 1].price_iv_ratio.toFixed(3) + 'x' : 'N/A'}</div>`;
-  html += `<div style="font-size:11px;color:var(--mut);margin-top:2px">${pivTrend != null ? (pivTrend >= 0 ? '+' : '') + pivTrend.toFixed(3) + '（期間内変化）' : 'データ不足（1点のみ、または未取得）'}</div></div>`;
+  html += `<div style="font-size:11px;color:var(--mut);margin-top:2px">${pivTrend != null ? (pivTrend >= 0 ? '+' : '') + pivTrend.toFixed(3) + '（図の最初の月からの変化）' : 'データ不足（1点のみ、または未取得）'}</div></div>`;
   html += '</div>';
   html += `<div style="padding:10px 12px;background:rgba(255,255,255,0.03);border:1px solid var(--bdr);border-radius:6px;font-size:12px;color:${verdict.color};margin-bottom:12px">${verdict.text}</div>`;
 
   if (hasPiv) {
     html += '<div id="signal-consistency-chart" style="width:100%;height:260px"></div>';
-    html += '<div style="font-size:10px;color:var(--mut);margin-top:6px">表示期間: history記録開始以降（' + pivPoints[0].month + '〜' + pivPoints[pivPoints.length - 1].month + '、' + pivPoints.length + 'ヶ月分。poc.json自体は33ヶ月保持するがprice_iv_ratioはTANUKI Valuationのhistory記録が蓄積された期間のみ算出可能）</div>';
+    html += '<div style="font-size:10px;color:var(--mut);margin-top:6px">表示期間: ' + pivPoints[0].month + '〜' + pivPoints[pivPoints.length - 1].month + '（理論株価の記録がある' + pivPoints.length + 'か月分）。点線は期待の段階が変わった月</div>';
   } else {
-    html += '<div style="font-size:12px;color:var(--mut)">price_iv_ratioの時系列データがまだありません（history記録の蓄積待ち、またはpoc.json未生成）</div>';
+    html += '<div style="font-size:12px;color:var(--mut)">株価÷理論株価の月ごとの記録がまだ無い</div>';
   }
   body.innerHTML = html;
 
   if (hasPiv) {
     const x = pivPoints.map(m => m.month);
     const y = pivPoints.map(m => m.price_iv_ratio);
-    const stageLabels = pivPoints.map(m => `Phase${m.stage ?? '?'}: ${m.stage_label ?? '—'}`);
+    const stageLabels = pivPoints.map(m => `${m.stage_label ?? '—'}`);
     const shapes = [];
     const annotations = [];
     for (let i = 1; i < pivPoints.length; i++) {
@@ -759,9 +800,9 @@ async function loadAndRenderSignalConsistency() {
       }
     }
     Plotly.newPlot('signal-consistency-chart', [{
-      x, y, mode: 'lines+markers', name: 'price / IV',
+      x, y, mode: 'lines+markers', name: '株価÷理論株価',
       line: { color: '#c4d0ff', width: 2 }, marker: { size: 5 },
-      text: stageLabels, hovertemplate: '%{x}<br>price/IV=%{y:.3f}x<br>%{text}<extra></extra>',
+      text: stageLabels, hovertemplate: '%{x}<br>株価÷理論株価 %{y:.3f}倍<br>%{text}<extra></extra>',
     }], {
       paper_bgcolor: '#111520', plot_bgcolor: '#111520',
       font: { family: 'Space Mono', color: '#94a3b8', size: 11 },
@@ -800,13 +841,13 @@ async function loadAndRenderEventMarks() {
 const STAGES = [
   ['stg1', '理論株価と今の株価', 'メインの理論株価（割引率10%固定・βなし）と今の株価、その差（乖離率）。β込み・金利の上限は参考。',
     ['.value-display']],
-  ['stg2', '理論株価の組み立て', 'どの数字から理論株価を組み立てたか。計算の内訳（成長率・FCF の基準・DCF・受注残・α・成長オプション・現金）、価値の構成、成長率の根拠とセグメント。',
+  ['stg2', '理論株価の組み立て', 'どの数字から理論株価を組み立てたか。計算の内訳（成長率・FCF の基準・現在価値・受注残・成長が続く年数・成長オプション・現金）、価値の構成、成長率の根拠とセグメント。',
     ['#calc-section', '#components-section', '#growth-sanity-container', '#segment-block']],
   ['stg3', '前提がずれたら', '割引率や高成長の年数が変わったとき、成長が強気・弱気に振れたときの理論株価。',
     ['.sensitivity-section', '#scenario-section']],
   ['stg4', '市場の見方との比較', 'アナリストの予想・EPS 予想の改定・今の株価が織り込む成長率（逆算）・目標株価・倍率・インサイダー。どれも参考表示で、理論株価・判定には入れていない。',
     ['#guidance-gap-row', '#eps-revision-row', '#upside-context-row', '#reverse-dcf-block', '#valMetricsRow', '#analyst-target', '#analyst-target-missing', '#insider-row']],
-  ['stg5', '事業の質', '投資の効率（RICE）、財務の健全性、ROE の分解、FCF とキャッシュフローの推移。RICE の区画の「① 強い買い候補」などは、RICE と理論株価との差だけで見た位置で、判定ではない（判定は上の結論の帯）。',
+  ['stg5', '事業の質', '投資の効率（RICE）、財務の健全性、ROE の分解、FCF とキャッシュフローの推移。RICE の区画の「① 強い買い候補」などは、RICE（3以上か）と理論株価との差（プラスか）だけで見た位置で、判定ではない（判定は上の結論の帯）。',
     ['#rice-section', '#fh-block', '#dupont-block', '#fcf-bars-block', '#cf-waterfall-section']],
   ['stg6', '期待の段階との整合', 'HYPE Core の期待の段階と、ほかのシグナルが同じ向きか。MATRIX×HYPE の言葉は、RICE・割安さ・期待の段階の組み合わせで見た位置で、判定ではない。',
     ['#hype-signal-row', '#signal-consistency-section', '#hype-history-section']],
@@ -853,10 +894,26 @@ function arrangeStages(d) {
   about.className = 'about';
   about.innerHTML = `<summary>この画面について（何を、どう読むか）</summary><dl>
     <dt>問い</dt><dd>この銘柄の理論株価はいくらで、今の株価と比べて割安か割高か。その理論株価はどう組み立てたか。</dd>
-    <dt>考え方</dt><dd>会社が将来生み出すお金（フリーキャッシュフロー）を SEC の実績から見積もり、今の価値に割り戻す（3段階 DCF）。割引率は10%に固定し、市場の気分（β）を入れない値をメインにする。そこに成長の見込み・未実現の事業（成長オプション）・手元の現金などを足す。</dd>
+    <dt>考え方</dt><dd>会社が将来生み出すお金（フリーキャッシュフロー）を SEC の実績から見積もり、今の価値に割り戻す（DCF）。割引率は10%に固定し、値動きの大きさ（β）を入れない値をメインにする。そこに受注残の上乗せ・まだ実現していない事業（成長オプション）・手元の現金を足し、借入を引く。</dd>
     <dt>読み方</dt><dd>上から「結論 → 理論株価と今の株価 → 組み立て → 前提がずれたら → 市場の見方 → 事業の質 → 期待の段階 → 推移」の順。判定は結論の帯の TANUKI Score だけで、ほかの区画の言葉（「強い買い候補」「様子見」など）はその見方での位置。色は全画面共通（緑＝前向き・黄＝中立／様子見・赤＝慎重・灰＝判定しない。塗り＝強い、枠線＝弱い）。</dd>
     <dt>この画面では分からないこと</dt><dd>判定の理由の全体（TANUKI Score）、期待の段階の理由（HYPE Core）、調整後 EPS の質（EPS Analyzer）。</dd></dl>`;
   footer.before(about);
+  // 用語（規則は core_calculator.py・adjustments.py・rice.py・hypecore.py のとおり）
+  const terms = document.createElement('details');
+  terms.className = 'about';
+  terms.id = 'terms';
+  terms.innerHTML = `<summary>用語（印・略語の意味）</summary><dl class="terms-dl">
+    <dt>銘柄名の横の印</dt><dd>左から、TANUKI Score の判定、DCF の形、FCF の基準、成長オプションの数、成長率の決め方。DCF の形は、2段階（高い成長の期間とその後）、逓減型（高い成長率を年ごとに下げる）、3段階（間に移行の期間を置く）。</dd>
+    <dt>FCF（フリーキャッシュフロー）</dt><dd>本業で稼いだ現金（営業CF）から設備投資を引いた残り。</dd>
+    <dt>DCF・割引率</dt><dd>将来の FCF を、毎年10%ずつ割り引いて今の価値に直す計算。割引率が高いほど、また遠い将来ほど、今の価値は小さくなる。</dd>
+    <dt>β（ベータ）</dt><dd>市場全体が1動いたときに、この銘柄がどれだけ動くか。割引率に入れた値は参考として出す。</dd>
+    <dt>乖離率</dt><dd>（理論株価 − 今の株価）÷ 今の株価。プラスなら割安。</dd>
+    <dt>Moat（堀）</dt><dd>競争上の強さ（0〜1）。粗利率・ROIC が10%を上回る幅・FCF マージンから作り、高い成長が続く年数（3〜7年）を決める。</dd>
+    <dt>ROIC・WACC</dt><dd>ROIC は事業に投じたお金がどれだけの利益を生むか。WACC はそのお金の調達にかかるコスト。ROIC が WACC を上回るほど、成長が価値につながる。</dd>
+    <dt>期待の段階</dt><dd>株価に乗った期待の盛り上がりを5つに分けたもの（失望/蓄積期、期待覚醒期、期待拡大期、陶酔期、期待剥落期）。決め方は HYPE Core に。</dd>
+    <dt>TTM</dt><dd>直近4四半期（1年分）の合計。</dd>
+    <dt>pt（ポイント）</dt><dd>%どうしの差。50% と 71.5% の差は 21.5pt。</dd></dl>`;
+  footer.before(terms);
   fillBandAsync(d);
 }
 function escHtmlS(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
@@ -1019,6 +1076,11 @@ function render(d) {
   const riceBull = rice.bull || {};
   const riceNote = rice.note || '';
   const riceWarnings = rice.warnings || false;
+  // 注記の文は rice.py の note。記号を日本語にして出す（数字はそのまま）
+  const riceNoteText = riceNote
+    .replace('SBC補正済み（純利益+SBCを分母に使用）', '利益には株式報酬を足し戻している')
+    .replace(/RICE-1価値創造係数=([\d.]+)\(ROIC\/WACC=([-\d.]+)\)/, '価値の係数は$1（ROIC は資本コストの$2倍）')
+    .replace(/投資強度が過小になる可能性/g, '投資が実際より小さく、RICE が高めに出ているかもしれない');
 
   // validation
   const validation = d.validation || {};
@@ -1178,9 +1240,14 @@ function render(d) {
   const insDirColor = insDir === 'Buy優勢' ? 'var(--green)' : insDir === 'Sell優勢' ? 'var(--red)' : 'var(--mut)';
 
   // バッジ構成
-  const dcfTag = dcfType === 'three_stage' ? '3段階DCF' : '2段階DCF';
-  const fcfTag = fcfBaseMethod === 'recent_2yr' ? '直近2年平均' : '5年平均';
-  const segTag = growthSource === 'segment_xbrl' ? 'XBRLセグメント' : growthSource === 'segment_weighted' ? 'セグメント加重' : '';
+  const dcfTag = dcfType === 'three_stage' ? '3段階DCF' : dcfType === 'tapering' ? '逓減型DCF' : '2段階DCF';
+  const fcfTag = 'FCF ' + fmtBaseLabel(fcfBaseMethod);
+  // 成長率の決め方。手の設定が無い銘柄は source が segment_weighted のまま推奨成長率で計算し直している（phase1_growth_auto_adjusted）
+  const growthLabel = d.phase1_growth_auto_adjusted ? '推奨成長率'
+    : { segment_xbrl: '事業別の実績', segment_weighted: '事業別の設定', fcf_cagr: 'FCF の過去の伸び' }[growthSource] || '初期値';
+  const segTag = '成長率 ' + growthLabel;
+  // 高い成長が続く年数: 計算に使った年数（Moat から決まる）。3段階の設定の年数（maturity.phase1.years）は今の計算では使わない
+  const usedHighYears = d.components?.high_growth_years ?? highGrowthYears;
   // [[STOCK-HTML-CLASSIFICATION-MISSING-1]]対応（2026-08-30）: TANUKI SCORE
   // Classification（BUY/WATCH/HOLD/GROWTH_PREMIUM/TRIM/SELL/PASS）。
   // アイコン・配色はtanuki_score/index.htmlのCAT_METAと同一。
@@ -1208,7 +1275,7 @@ function render(d) {
           <span class="logo-dot"></span>
           <span class="logo-text">TANUKI<span class="logo-accent">VALUATION</span></span>
         </a>
-        <a href="index.html" class="back-link">← BACK TO LIST</a>
+        <a href="index.html" class="back-link">← 銘柄一覧に戻る</a>
       </div>
       <div class="header-right" style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
         <nav class="nav-links"></nav>
@@ -1225,7 +1292,7 @@ function render(d) {
           ${clsMeta ? `<span class="tag cat-badge badge-${d.tanuki_score}" title="${d.score_comment ? d.score_comment.replace(/"/g, '&quot;') : ''}">${clsMeta.label}${d.tanuki_score==='UNDETERMINED'&&d.undetermined_label?'（'+d.undetermined_label+'）':''}</span>` : ''}
           <span class="tag dcf">${dcfTag}</span>
           <span class="tag fcf">${fcfTag}</span>
-          ${goCount > 0 ? `<span class="tag go">成長OPT ${goCount}件</span>` : ''}
+          ${goCount > 0 ? `<span class="tag go">成長オプション ${goCount}件</span>` : ''}
           ${d.basis_recast_pending ? `<span class="tag" style="background:#fff4e5;color:#8a5200;border:1px solid #e0b36a" title="${(d.basis_recast_pending.note || '').replace(/"/g, '&quot;')}">⏸ ${d.basis_recast_pending.label}</span>` : ''}
           ${segTag ? `<span class="tag seg">${segTag}</span>` : ''}
         </div>
@@ -1265,12 +1332,12 @@ function render(d) {
       ${d.handset_growth_age && (d.handset_growth_age.status === 'stale' || d.handset_growth_age.status === 'unknown') ? `
       <div id="handset-age-banner" style="margin-bottom:16px;padding:12px 16px;background:rgba(251,191,36,0.08);border:1px solid rgba(251,191,36,0.4);border-radius:8px;font-size:13px;color:var(--yellow);line-height:1.6">
         🕰 <strong>${d.handset_growth_age.label}</strong><br>
-        <span style="font-size:12px">成長率は設定（config/segment_config.json）の手書きの値で、会社の見通しの変化・新しい決算は反映されていません（180日を超えると表示。値は変えていません）。</span>
+        <span style="font-size:12px">成長率は手で設定した値で、会社の見通しの変化・新しい決算は反映されていません（180日を超えると表示。値は変えていません）。</span>
       </div>` : ''}
       ${d.upside_context ? `
       <div id="upside-context-row" style="margin-bottom:16px;padding:10px 16px;background:rgba(148,163,184,0.08);border:1px solid rgba(148,163,184,0.35);border-radius:8px;font-size:13px;line-height:1.6">
         🔎 <strong>上昇余地の補足</strong>:
-        β込みWACCの上昇余地 <span style="font-family:var(--mono)">${d.upside_context.upside_percent_beta != null ? (d.upside_context.upside_percent_beta > 0 ? '+' : '') + d.upside_context.upside_percent_beta.toFixed(0) + '%' : '空欄'}</span>
+        割引率に β を入れた場合の上昇余地 <span style="font-family:var(--mono)">${d.upside_context.upside_percent_beta != null ? (d.upside_context.upside_percent_beta > 0 ? '+' : '') + d.upside_context.upside_percent_beta.toFixed(0) + '%' : '空欄'}</span>
         ／ 市場が織り込んだ成長率（逆算） ${d.upside_context.reverse_g != null ? `<span style="font-family:var(--mono)">${(d.upside_context.reverse_g * 100).toFixed(1)}%</span>
         <span style="font-size:12px;color:var(--text-dim,#94a3b8)">（TANUKIの成長率 ${(d.upside_context.tanuki_growth * 100).toFixed(1)}% との差 ${d.upside_context.gap_tanuki_pt > 0 ? '+' : ''}${d.upside_context.gap_tanuki_pt.toFixed(1)}pt${d.upside_context.gap_analyst_pt != null ? '／アナリストの売上予想 ' + (d.upside_context.analyst_revenue_growth * 100).toFixed(1) + '% との差 ' + (d.upside_context.gap_analyst_pt > 0 ? '+' : '') + d.upside_context.gap_analyst_pt.toFixed(1) + 'pt' : ''}）</span>` : `空欄（${d.upside_context.reason || '解けていない'}）`}
         ${d.upside_context.gap_analyst_pt != null ? `<div id="expectations-gap-note" style="font-size:11px;color:var(--text-dim,#94a3b8)">※ モデルは FCF、コンセンサスは売上の成長なので、比べるのは目安です。</div>` : ''}
@@ -1290,7 +1357,7 @@ function render(d) {
         ⚠️ <strong>${d.latest_period_missing.note}</strong><br>
         <span style="font-size:12px">${d.latest_period_missing.substituted_by_annual
           ? 'FCFは年次の値で評価しています（判定は通常どおり）。'
-          : 'FCFは古い期のTTMで評価しているため、DCF信頼性をLOWにして判定をWATCHに丸めています。'}</span>
+          : 'FCFは古い期のTTMで評価しているため、理論株価の信頼性を低いとみて、判定は WATCH にとどめています（売り・対象外はそのまま）。'}</span>
       </div>` : ''}
       ${d.basis_mix && d.basis_mix.mixed ? `
       <div style="margin-bottom:16px;padding:12px 16px;background:rgba(251,191,36,0.08);border:1px solid rgba(251,191,36,0.4);border-radius:8px;font-size:13px;color:var(--yellow);line-height:1.6">
@@ -1356,15 +1423,15 @@ function render(d) {
 
       <div class="value-display">
         <div class="value-box primary">
-          <div class="value-label">Intrinsic Value <span style="font-size:10px;color:var(--mut);font-weight:400;letter-spacing:.04em">Rm基準（βなし ${(d.wacc?.market_return * 100 || 10).toFixed(1)}%）</span></div>
+          <div class="value-label">理論株価 <span style="font-size:10px;color:var(--mut);font-weight:400;letter-spacing:.04em">割引率 ${(d.wacc?.market_return * 100 || 10).toFixed(1)}% 固定</span></div>
           <div class="value-main" id="displayIvpsMain">$${fmt(ivps)}</div>
-          <div class="value-sub" style="margin-bottom:10px">理論株価（Koichi式・市場独立）</div>
+          <div class="value-sub" style="margin-bottom:10px">1株あたり。値動きの大きさ（β）は入れていない</div>
           <div id="rfValueBlock"></div>
         </div>
         <div class="value-box">
-          <div class="value-label">Current Price</div>
+          <div class="value-label">今の株価</div>
           <div class="value-main" style="color:var(--txt)">$${fmt(currentPrice)}</div>
-          <div class="value-sub">現在株価</div>
+          <div class="value-sub">下の%は、理論株価が今の株価より何%高いか・低いか</div>
           <div class="upside-badge ${upsidePositive ? 'positive' : 'negative'}" id="displayUpside">
             ${upsidePositive ? '▲' : '▼'} ${Math.abs(upside).toFixed(1)}%
           </div>
@@ -1375,14 +1442,14 @@ function render(d) {
 
       <div class="sensitivity-section">
         <div class="sensitivity-header">
-          <div class="sensitivity-title">📈 SENSITIVITY ANALYSIS</div>
+          <div class="sensitivity-title">前提を変えたときの理論株価（SENSITIVITY ANALYSIS）</div>
           <!-- 見出しはメイン理論株価（Rm基準）。表の中央セル（Ke=Rm・基準年数）と同じ値（2026-10-06）。
                以前はβ込みWACCの理論株価を出しており、Rm基準の表と基準が食い違っていた。
                β込みWACCの倍率をRm基準の表に掛ける近似の「WACC調整」スライダーも同日に削除 -->
           <div style="font-size:11px;color:var(--mut);font-family:var(--mono)" id="sensBaseLabel">
-            メイン理論株価（Rm基準）:
+            メインの理論株価:
             <span style="color:var(--acc);font-weight:700" id="sensBaseIvps">$${fmt(ivps)}</span>
-            <span style="color:var(--mut);font-size:10px">（Ke ${fmtPct(sensitivity.base_wacc ?? marketReturn)}・高成長${sensitivity.base_years ?? '—'}年 ＝ 表の中央）</span>
+            <span style="color:var(--mut);font-size:10px">（割引率 ${fmtPct(sensitivity.base_wacc ?? marketReturn)}・高い成長が${sensitivity.base_years ?? '—'}年続く ＝ 表の中央）</span>
           </div>
         </div>
 
@@ -1390,7 +1457,7 @@ function render(d) {
           <table class="matrix-table" id="sensitivityTable">
             <thead>
               <tr>
-                <th class="corner">株主資本コスト(Ke) \ 高成長期間</th>
+                <th class="corner">割引率 ／ 高い成長が続く年数</th>
                 ${growthYears.map(y => `<th>高成長${y}年</th>`).join('')}
               </tr>
             </thead>
@@ -1411,22 +1478,22 @@ function render(d) {
       <div style="margin-top:24px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px" id="valMetricsRow">
         <!-- フェアPER -->
         <div style="background:var(--sur);border:1px solid var(--bdr);border-radius:12px;padding:20px">
-          <div style="font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px">フェアPER</div>
+          <div style="font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px">理論株価に見合う PER（フェアPER）</div>
           <div style="font-family:var(--mono);font-size:28px;font-weight:700;color:var(--acc)">
             ${fairPer != null ? fairPer.toFixed(1) + 'x' : '—'}
           </div>
           <div style="font-size:12px;color:var(--mut);margin-top:6px">
             ${perAdjusted ? '調整後PER' : 'GAAP PER'}: <span style="font-family:var(--mono);color:var(--txt)">${(perAdjusted || perCurrent) != null ? (perAdjusted || perCurrent).toFixed(1) + 'x' : '—'}</span>
-            ${perAdjusted ? '<span style="font-size:10px;color:var(--green);margin-left:4px">AdjEPS</span>' : ''}
+            ${perAdjusted ? '<span style="font-size:10px;color:var(--green);margin-left:4px">調整後 EPS</span>' : ''}
           </div>
           <div style="font-size:11px;color:var(--mut);margin-top:4px;line-height:1.5">
-            理論株価÷${perAdjusted ? '調整後' : 'GAAP'}EPS
+            理論株価 ÷ ${perAdjusted ? '調整後' : 'GAAP'} EPS。上の PER がこれより低ければ、理論株価より安い
           </div>
         </div>
 
         <!-- PEGレシオ -->
         <div style="background:var(--sur);border:1px solid var(--bdr);border-radius:12px;padding:20px">
-          <div style="font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px">PEGレシオ</div>
+          <div style="font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px">PEG（PER ÷ 成長率）</div>
           <div style="display:flex;align-items:baseline;gap:10px">
             <div style="font-family:var(--mono);font-size:28px;font-weight:700;color:var(--acc)">
               ${pegRatio != null ? pegRatio.toFixed(2) : '—'}
@@ -1444,7 +1511,7 @@ function render(d) {
             成長率: <span style="font-family:var(--mono);color:var(--txt)">${fmtPct(growthRate)}</span>
           </div>
           <div style="font-size:11px;color:var(--mut);margin-top:4px;line-height:1.5">
-            ${perAdjusted ? '調整後' : 'GAAP'}PER÷(成長率×100) / &lt;1.0=割安 / 1〜2=適正 / &gt;2=割高
+            ${perAdjusted ? '調整後' : 'GAAP'} PER ÷ 理論株価で使う成長率。1未満＝割安、1〜2＝適正、2超＝割高。アナリスト予想で計算した PEG（TANUKI Score など）とは値が違う
           </div>
         </div>
 
@@ -1475,18 +1542,18 @@ function render(d) {
             <div style="font-size:12px;color:var(--mut);margin-top:4px">${atCount != null ? atCount + '名のアナリスト' : ''}</div>
           </div>
           <div>
-            <div style="font-size:11px;color:var(--mut);margin-bottom:4px">レンジ</div>
+            <div style="font-size:11px;color:var(--mut);margin-bottom:4px">いちばん低い〜高い</div>
             <div style="font-family:var(--mono);font-size:14px;font-weight:600;color:var(--txt);margin-top:4px">
               $${atLow != null ? atLow.toFixed(0) : '—'} 〜 $${atHigh != null ? atHigh.toFixed(0) : '—'}
             </div>
             <div style="font-size:12px;color:var(--mut);margin-top:4px">平均: $${atMean != null ? atMean.toFixed(0) : '—'}</div>
           </div>
           <div>
-            <div style="font-size:11px;color:var(--mut);margin-bottom:4px">推奨 / vs TANUKI IV</div>
+            <div style="font-size:11px;color:var(--mut);margin-bottom:4px">推奨 / 理論株価との差</div>
             <div style="font-size:14px;font-weight:700;color:${atRecColor};margin-top:4px">${atRecLabel}</div>
             <div style="font-family:var(--mono);font-size:13px;font-weight:600;color:${atVsIvColor};margin-top:6px">
               ${atVsIv != null ? (atVsIv >= 0 ? '▲' : '▼') + ' ' + Math.abs(atVsIv).toFixed(1) + '%' : '—'}
-              <span style="font-size:10px;color:var(--mut);font-weight:400;margin-left:4px">中央値 vs IV</span>
+              <span style="font-size:10px;color:var(--mut);font-weight:400;margin-left:4px">目標株価の中央値 ÷ 理論株価</span>
             </div>
           </div>
         </div>
@@ -1496,14 +1563,15 @@ function render(d) {
       <!-- ── インサイダー取引 ── -->
       ${insBuy != null ? `
       <div id="insider-row" style="margin-top:12px;background:var(--sur);border:1px solid var(--bdr);border-radius:12px;padding:14px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap">
-        <div style="font-size:11px;color:var(--mut);white-space:nowrap;text-transform:uppercase;letter-spacing:.08em">インサイダー 直近90日</div>
+        <div style="font-size:11px;color:var(--mut);white-space:nowrap;text-transform:uppercase;letter-spacing:.08em">役員などの売買（直近90日）</div>
         <div style="font-size:13px;color:var(--txt)">買い <strong>${insBuy}</strong>件 / 売り <strong>${insSell}</strong>件</div>
         <div style="font-size:14px;font-weight:700;color:${insDirColor}">→ ${insDir}</div>
         ${insDate ? `<div style="font-size:11px;color:var(--mut);margin-left:auto">最終: ${insDate}</div>` : ''}
       </div>` : ''}
 
       <div class="future-section" id="scenario-section">
-        <h3 class="section-title">将来価値予測（シナリオ別）</h3>
+        <h3 class="section-title">成長が強気・標準・弱気だったとき</h3>
+        <div class="sub-note">「現在」は、それぞれの成長率で計算した今の理論株価。BULL は標準の成長率の1.2倍、BEAR は0.7倍（FCF の利益率が悪化している銘柄はさらに下げる）。「1年後」から先は、理論株価がその成長率で毎年増えたと仮定した額で、株価の予想ではない。いちばん下の行は、今の株価から見て BASE の額まで何%あるか。</div>
         ${(() => {
           // シナリオ定義（segment_weightedの場合のみBEAR/BASE/BULL、それ以外はBASEのみ）
           const scenarios = scenarioValuations ? [
@@ -1569,17 +1637,17 @@ function render(d) {
             const col = annRate >= 0 ? '#10b981' : '#f43f5e';
             const sign = annRate >= 0 ? '+' : '';
             annualReturnStr = '<div style="margin-top:8px;font-family:var(--mono);font-size:12px;color:var(--mut)">' +
-              '5年BASEシナリオ年率換算: <span style="color:' + col + ';font-weight:700">' +
+              '5年後の BASE の額まで、年率にすると: <span style="color:' + col + ';font-weight:700">' +
               sign + annRate.toFixed(1) + '% / 年</span></div>';
           }
 
-          return '<table class="future-table">' +
+          return '<div class="tbl-scroll"><table class="future-table">' +
             '<thead><tr>' +
             '<th class="scenario-header">シナリオ / 成長率</th>' +
             '<th>現在</th>' + thYears +
             '</tr></thead>' +
             '<tbody>' + tbRows + currentRow + '</tbody>' +
-            '</table>' + annualReturnStr;
+            '</table></div>' + annualReturnStr;
         })()}
       </div>
 
@@ -1598,7 +1666,7 @@ function render(d) {
               const revStr = rev >= 1e9 ? `$${(rev/1e9).toFixed(1)}B` : `$${(rev/1e6).toFixed(0)}M`;
               const g = s.growth * 100;
               const gCol = g > 20 ? '#4ade80' : g > 10 ? '#60a5fa' : g > 0 ? '#facc15' : '#f87171';
-              return `<div style="display:grid;grid-template-columns:2fr 80px 80px 70px;align-items:center;gap:8px;font-family:var(--mono);font-size:12px">
+              return `<div style="display:grid;grid-template-columns:minmax(0,2fr) minmax(0,80px) minmax(0,80px) minmax(0,70px);overflow-wrap:anywhere;align-items:center;gap:8px;font-family:var(--mono);font-size:12px">
                 <div>
                   <div style="font-weight:600;color:var(--txt)">${s.name}</div>
                   <div style="height:4px;background:rgba(255,255,255,0.08);border-radius:2px;margin-top:4px">
@@ -1610,18 +1678,18 @@ function render(d) {
                 <div style="color:${gCol};text-align:right">+${g.toFixed(0)}%</div>
               </div>`;
             }).join('')}
-            <div style="font-size:10px;color:var(--mut);margin-top:4px">売上(推定=最新Revenue×weight) | 構成比 | 成長率シナリオ（クリップ前・実績ベース）</div>
+            <div style="font-size:10px;color:var(--mut);margin-top:4px">左から、売上（最新の売上 × 構成比で推定）・構成比・成長率（${growthSource === 'segment_xbrl' ? '実績の前年比' : '事業ごとの設定。推奨成長率を使う銘柄では計算に使わない'}）</div>
             ${d.segment_growth_source === 'segment_xbrl' ? (() => {
               const rawBlend = segmentDetail.raw_weighted_growth != null
                 ? segmentDetail.raw_weighted_growth * 100
                 : segs.reduce((sum, s) => sum + s.weight * s.growth, 0) * 100;
               const refG = sanity?.recommended_g;
               const clipLine = segmentDetail.clipped
-                ? ` ｜ <span style="color:#facc15">DCF採用値（クリップ後）: ${(growthRate * 100).toFixed(1)}%</span>`
+                ? ` ｜ <span style="color:#facc15">理論株価に使った値（50%までに収めた後）: ${(growthRate * 100).toFixed(1)}%</span>`
                 : '';
               return `<div style="font-size:10px;color:var(--mut);margin-top:2px">
-                加重平均（クリップ前・実績ベース${d.segment_growth_quarter ? ' ' + d.segment_growth_quarter : ''}）: ${rawBlend.toFixed(1)}%${clipLine}
-                ${refG != null ? ` ｜ 参考（全社recommended_g、実績CAGR等ベース）: ${(refG * 100).toFixed(1)}%（DCF計算には未使用）` : ''}
+                構成比で平均した実績の伸び（${d.segment_growth_quarter ? d.segment_growth_quarter : ''}）: ${rawBlend.toFixed(1)}%${clipLine}
+                ${refG != null ? ` ｜ 参考（推奨成長率）: ${(refG * 100).toFixed(1)}%（理論株価には使わない）` : ''}
               </div>`;
             })() : ''}
           </div>
@@ -1630,14 +1698,15 @@ function render(d) {
 
       ${riceAvailable ? `
       <div class="future-section" id="rice-section">
-        <h3 class="section-title">RICE RATIO（投資効率指標）</h3>
-        <table class="future-table">
+        <h3 class="section-title">投資の効率（RICE）</h3>
+        <div class="sub-note">投資がどれだけ効率よく成長に変わっているか。成長率 × 価値の係数（ROIC÷資本コスト、0.3〜2倍に収める）× 利益が現金になる割合 × 投資が翌年の売上の伸びに変わる割合 ÷ 10%。3以上を高効率、1〜3を中効率、1未満を低効率とみる。</div>
+        <div class="tbl-scroll"><table class="future-table">
           <thead>
             <tr>
               <th class="scenario-header">シナリオ</th>
               <th>成長率</th>
               <th>RICE</th>
-              <th>RICE_adj</th>
+              <th>RICE（別計算）</th>
               <th>RICE/PER</th>
             </tr>
           </thead>
@@ -1664,18 +1733,18 @@ function render(d) {
               <td>${riceBull.rice_per_ratio != null ? riceBull.rice_per_ratio.toFixed(2) : '—'}</td>
             </tr>
           </tbody>
-        </table>
-        <div style="font-size:10px;color:var(--mut);margin-top:6px">RICE_adj: R&D資本化想定（CapExのみ投資強度）参考値</div>
-        ${riceWarnings ? `<div style="margin-top:10px;padding:10px 14px;background:rgba(251,191,36,0.1);border:1px solid rgba(251,191,36,0.3);border-radius:6px;font-size:12px;color:var(--yellow)">⚠️ ${riceNote}</div>` : ''}
+        </table></div>
+        <div style="font-size:10px;color:var(--mut);margin-top:6px">「RICE（別計算）」は、投資を設備投資だけとみて計算した参考値（研究開発費と販売費を除く）。RICE/PER は RICE を PER で割った値で、高いほど効率のわりに株価が安い</div>
+        ${riceWarnings ? `<div style="margin-top:10px;padding:10px 14px;background:rgba(251,191,36,0.1);border:1px solid rgba(251,191,36,0.3);border-radius:6px;font-size:12px;color:var(--yellow)">計算の注記: ${riceNoteText}</div>` : ''}
         ${(() => {
           const rv = riceBase.rice, uv = upside;
           if (rv == null) return '';
           const isH = rv >= 3.0, isU = uv > 0;
           let ql, qc, qd;
-          if (isU && isH)  { ql='① 強い買い候補';   qc='#4ade80'; qd='割安 × 成長効率高：最も優位な状態'; }
-          else if (!isU && isH) { ql='② 期待プレミアム有'; qc='#facc15'; qd='割高だが成長効率は高い：期待に一定の根拠あり'; }
-          else if (isU && !isH) { ql='③ 割安だが効率低'; qc='#94a3b8'; qd='株価は安いが成長の質に課題'; }
-          else              { ql='④ 要注意';          qc='#f87171'; qd='割高 × 成長効率低：慎重に'; }
+          if (isU && isH)  { ql='① 強い買い候補';   qc='#4ade80'; qd='理論株価より安く、投資の効率も高い（RICE 3以上）'; }
+          else if (!isU && isH) { ql='② 期待プレミアム有'; qc='#facc15'; qd='理論株価より高いが、投資の効率は高い（RICE 3以上）'; }
+          else if (isU && !isH) { ql='③ 割安だが効率低'; qc='#94a3b8'; qd='理論株価より安いが、投資の効率は3に届かない'; }
+          else              { ql='④ 要注意';          qc='#f87171'; qd='理論株価より高く、投資の効率も3に届かない'; }
           const W=300,H=200,P=40,x0=-100,x1=200,y0=0,y1=10;
           const xZ = P+(0-x0)/(x1-x0)*(W-P*2);
           const yT = P+(1-(3.0-y0)/(y1-y0))*(H-P*2);
@@ -1706,7 +1775,7 @@ function render(d) {
             +'<text x="'+(cx+9)+'" y="'+(cy+4)+'" font-size="10" fill="'+qc+'" font-family="monospace" font-weight="bold">'+ticker+'</text>'
             +'</svg>';
           return '<div style="margin-top:20px;">'
-            +'<div style="font-family:var(--mono);font-size:11px;color:var(--mut);letter-spacing:.06em;margin-bottom:10px">RICE × 乖離率 ポジション</div>'
+            +'<div style="font-family:var(--mono);font-size:11px;color:var(--mut);letter-spacing:.06em;margin-bottom:10px">RICE と理論株価との差から見た位置（判定ではない）</div>'
             +'<div style="display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap;">'+svg
             +'<div style="flex:1;min-width:140px;">'
             +'<div style="font-family:var(--mono);font-size:13px;font-weight:700;color:'+qc+';margin-bottom:8px">'+ql+'</div>'
@@ -1714,7 +1783,7 @@ function render(d) {
             +'<div style="display:grid;gap:6px;">'
             +'<div style="display:flex;justify-content:space-between;font-size:12px;"><span style="color:var(--mut)">RICE (base)</span><span style="font-family:var(--mono);color:var(--txt)">'+rv.toFixed(2)+'</span></div>'
             +'<div style="display:flex;justify-content:space-between;font-size:12px;"><span style="color:var(--mut)">乖離率</span><span style="font-family:var(--mono);color:'+(uv>=0?'var(--green)':'var(--red)')+'">'+(uv>=0?'+':'')+uv.toFixed(1)+'%</span></div>'
-            +'<div style="display:flex;justify-content:space-between;font-size:12px;"><span style="color:var(--mut)">RICE閾値</span><span style="font-family:var(--mono);color:var(--mut)">3.0（高効率基準・1.0未満は低効率）</span></div>'
+            +'<div style="display:flex;justify-content:space-between;font-size:12px;"><span style="color:var(--mut)">RICE の境目</span><span style="font-family:var(--mono);color:var(--mut)">3.0（高効率基準・1.0未満は低効率）</span></div>'
             +'</div>'
             +'<div id="hype-signal-row" style="margin-top:10px"></div>'
             +'</div></div></div>';
@@ -1736,22 +1805,22 @@ function render(d) {
         const _priceStr = '$' + currentPrice.toFixed(0);
         const _growthPct = d.growth?.rate != null ? (d.growth.rate * 100).toFixed(1) + '%' : '—';
         let html = '<div class="future-section" style="margin-top:16px;border:1px solid rgba(248,113,113,0.3);background:rgba(248,113,113,0.04);border-radius:12px;padding:20px">';
-        html += '<h3 class="section-title" style="color:var(--red)">市場 vs DCF 乖離分析（Reverse DCF）</h3>';
+        html += '<h3 class="section-title" style="color:var(--red)">今の株価が織り込む成長（逆算）</h3>';
         html += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:8px">';
-        html += '<div><div style="font-size:11px;color:var(--mut);margin-bottom:4px">DCF価値（保守的）</div>';
+        html += '<div><div style="font-size:11px;color:var(--mut);margin-bottom:4px">理論株価（BASE）</div>';
         html += '<div style="font-family:var(--mono);font-size:22px;font-weight:700;color:var(--acc)">' + _baseIvStr + '</div></div>';
         html += '<div><div style="font-size:11px;color:var(--mut);margin-bottom:4px">現在株価</div>';
         html += '<div style="font-family:var(--mono);font-size:22px;font-weight:700;color:var(--red)">' + _priceStr + '</div></div>';
         html += '</div>';
         html += '<div style="margin-top:12px;display:grid;gap:8px;font-family:var(--mono);font-size:12px">';
-        html += '<div style="display:flex;justify-content:space-between"><span style="color:var(--mut)">乖離率</span><span style="color:var(--red);font-weight:700">' + _devPct.toFixed(0) + '%（市場が将来成長を先取り）</span></div>';
+        html += '<div style="display:flex;justify-content:space-between"><span style="color:var(--mut)">乖離率</span><span style="color:var(--red);font-weight:700">' + _devPct.toFixed(0) + '%（株価が理論株価を大きく上回る）</span></div>';
         if (_fcfCur > 0) {
-          html += '<div style="display:flex;justify-content:space-between"><span style="color:var(--mut)">現在FCF（DCFベース）</span><span style="color:var(--txt)">' + _fcfCurStr + '</span></div>';
+          html += '<div style="display:flex;justify-content:space-between"><span style="color:var(--mut)">計算の基準にした FCF</span><span style="color:var(--txt)">' + _fcfCurStr + '</span></div>';
         }
         html += '<div id="gap-implied-growth" style="display:flex;justify-content:space-between"><span style="color:var(--mut)">織り込む成長（毎年・逆算）</span><span style="color:var(--orange);font-weight:700">' + (_rg != null ? (_rg >= 0 ? '+' : '') + (_rg * 100).toFixed(1) + '%/yr' : '空欄（' + (_rgReason || '解けていない') + '）') + '</span></div>';
-        html += '<div style="display:flex;justify-content:space-between"><span style="color:var(--mut)">現在成長率設定（DCF BASE）</span><span style="color:var(--txt)">' + _growthPct + '</span></div>';
+        html += '<div style="display:flex;justify-content:space-between"><span style="color:var(--mut)">理論株価で使っている成長率</span><span style="color:var(--txt)">' + _growthPct + '</span></div>';
         html += '</div>';
-        html += '<div style="margin-top:8px;font-size:10px;color:var(--mut)">織り込む成長は、理論株価と同じ式（割引率 Rm）で、今の株価に合う phase1 の成長率（「上昇余地の補足」の①と同じ値）</div>';
+        html += '<div style="margin-top:8px;font-size:10px;color:var(--mut)">織り込む成長は、理論株価と同じ式（割引率10%）で、今の株価にちょうど合う成長率（「上昇余地の補足」の①と同じ値）。理論株価が今の株価の半分以下のときだけ、この区画を出す</div>';
         html += '</div>';
         return html;
       })()}</div>
@@ -1760,14 +1829,15 @@ function render(d) {
     <!-- HYPECOREフェーズ履歴（パイプライン実行後から蓄積） -->
     <div class="chart-container" id="hype-history-section" style="margin-top:24px;display:none">
       <div style="cursor:pointer;user-select:none;padding-bottom:4px" onclick="toggleHypeHistory()">
-        <span id="hype-history-label" style="font-size:14px;font-weight:700;color:var(--txt);font-family:var(--mono);letter-spacing:.04em">▶ HYPECOREフェーズ履歴</span>
+        <span id="hype-history-label" style="font-size:14px;font-weight:700;color:var(--txt);font-family:var(--mono);letter-spacing:.04em">▶ 期待の段階の記録（直近5回）</span>
       </div>
       <div id="hype-history-body" style="display:none;margin-top:4px"></div>
     </div>
 
     <!-- シグナル整合性チェック（[[STOCKHTML-SIGNAL-CONSISTENCY-SECTION-1]]、2026-09-23） -->
     <div class="chart-container" id="signal-consistency-section" style="margin-top:24px;display:none">
-      <h2 class="section-title">シグナル整合性チェック</h2>
+      <h2 class="section-title">株価の割高さと、市場全体から見た利回りの向き</h2>
+      <div class="sub-note">ERP は、予想 EPS ÷ 株価（株の利回り）から10年国債の利回りを引いた値。4%以上なら期待が冷えた水準、2〜4%は中くらい、0〜2%はやや過熱、マイナスは過熱とみる。株価÷理論株価は、1を超えるほど割高。この2つが同じ向き（株価が割高になり、ERP も低い、など）かどうかを確かめる。</div>
       <div id="signal-consistency-body"></div>
     </div>
 
@@ -1777,7 +1847,8 @@ function render(d) {
     </div>
 
     <div class="chart-container" id="all-matrices-section" style="margin-top:32px">
-      <h2 class="section-title">RICE × VALUATION MATRIX（全銘柄比較）</h2>
+      <h2 class="section-title">4つの地図（全銘柄との比較）</h2>
+      <div class="sub-note">点は1銘柄。いま開いている銘柄は淡い青の大きな点。色は、緑＝割安で力が高い、黄＝割高で力が高い、灰＝割安で力が高くない、赤・橙＝割高で力が高くない（①は割安でも効率が低い点は赤）。①に出ない銘柄は、RICE が計算できない理由に応じて②か③に出る。</div>
       <div id="all-matrices-grid" class="matrix-panel-row">
         <div style="grid-column:1/-1;padding:20px;text-align:center;color:var(--mut);font-size:12px;font-family:var(--mono)">マトリクスを読み込み中...</div>
       </div>
@@ -1793,7 +1864,7 @@ function render(d) {
       const ned = d.next_earnings_date;
       const dilSev = d.dilution_severity;
       const dilComment = d.dilution_comment;
-      const ndStr = nd != null ? (nd < 0 ? `<span style="color:var(--green)">-$${Math.abs(nd/1e9).toFixed(1)}B (Net Cash)</span>` : `<span style="color:var(--red)">+$${(nd/1e9).toFixed(1)}B</span>`) : '—';
+      const ndStr = nd != null ? (nd < 0 ? `<span style="color:var(--green)">-$${Math.abs(nd/1e9).toFixed(1)}B （現金のほうが多い）</span>` : `<span style="color:var(--red)">+$${(nd/1e9).toFixed(1)}B</span>`) : '—';
       const sbcStr = sbc != null ? `$${(sbc/1e9).toFixed(1)}B` : '—';
       // 希薄化レベル別カラー
       const _dilColors = {positive:'var(--green)',low:'var(--green)',medium:'#f59e0b',high:'var(--red)',severe:'#dc2626',critical:'#b91c1c'};
@@ -1802,22 +1873,22 @@ function render(d) {
       const dilBg    = _dilBgs[dilSev]   || 'var(--sur)';
       const dilBorderColor = (dilSev==='critical'||dilSev==='severe'||dilSev==='high') ? dilColor : 'var(--bdr)';
       const dilBarPct = dil != null ? Math.min(Math.abs(dil), 100) : 0;
-      const dilStr = dil != null ? `<span style="color:${dilColor};font-size:15px;font-weight:700">${dil>=0?'+':''}${dil.toFixed(2)}%/yr</span>` : '—';
+      const dilStr = dil != null ? `<span style="color:${dilColor};font-size:15px;font-weight:700">${dil>=0?'+':''}${dil.toFixed(2)}%／年</span>` : '—';
       return `<div class="chart-container" style="margin-top:24px">
-        <h2 class="section-title">FINANCIAL HEALTH</h2>
+        <h2 class="section-title">財務の健全性</h2>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;font-family:var(--mono)">
           <div style="background:var(--sur);border:1px solid var(--bdr);border-radius:6px;padding:12px">
-            <div style="font-size:10px;color:var(--mut);margin-bottom:4px;letter-spacing:.06em">NET DEBT</div>
+            <div style="font-size:10px;color:var(--mut);margin-bottom:4px;letter-spacing:.06em">純有利子負債（借入 − 現金）</div>
             <div style="font-size:15px;font-weight:700">${ndStr}</div>
-            <div style="font-size:10px;color:var(--mut);margin-top:4px">Total Debt: $${((fh.total_debt||0)/1e9).toFixed(1)}B / Cash: $${((fh.cash_and_equivalents||0)/1e9).toFixed(1)}B</div>
+            <div style="font-size:10px;color:var(--mut);margin-top:4px">借入 $${((fh.total_debt||0)/1e9).toFixed(1)}B ／ 現金 $${((fh.cash_and_equivalents||0)/1e9).toFixed(1)}B</div>
           </div>
           <div style="background:var(--sur);border:1px solid var(--bdr);border-radius:6px;padding:12px">
-            <div style="font-size:10px;color:var(--mut);margin-bottom:4px;letter-spacing:.06em">SBC (TTM)</div>
+            <div style="font-size:10px;color:var(--mut);margin-bottom:4px;letter-spacing:.06em">株式報酬（SBC・直近1年）</div>
             <div style="font-size:15px;font-weight:700">${sbcStr}</div>
-            <div style="font-size:10px;color:var(--mut);margin-top:4px">Stock-Based Compensation</div>
+            <div style="font-size:10px;color:var(--mut);margin-top:4px">社員に株で払った報酬。現金は出ないが、株数が増える</div>
           </div>
           <div style="background:${dilBg};border:1px solid ${dilBorderColor};border-radius:6px;padding:12px">
-            <div style="font-size:10px;color:var(--mut);margin-bottom:4px;letter-spacing:.06em">希薄化率 (3yr CAGR)</div>
+            <div style="font-size:10px;color:var(--mut);margin-bottom:4px;letter-spacing:.06em">株数の増え方（3年の年率）</div>
             <div style="margin-bottom:5px">${dilStr}</div>
             ${dil != null ? `<div style="background:var(--bdr);border-radius:3px;height:4px;margin-bottom:6px;overflow:hidden"><div style="background:${dilColor};height:100%;width:${dilBarPct}%;border-radius:3px"></div></div>` : ''}
             ${dilComment ? `<div style="font-size:10px;color:${dilColor};font-weight:600;margin-bottom:3px">${dilComment}</div>` : ''}
@@ -1829,7 +1900,7 @@ function render(d) {
           <div style="background:var(--sur);border:1px solid var(--bdr);border-radius:6px;padding:12px">
             <div style="font-size:10px;color:var(--mut);margin-bottom:4px;letter-spacing:.06em">次回決算</div>
             <div style="font-size:15px;font-weight:700">${ned || '—'}</div>
-            <div style="font-size:10px;color:var(--mut);margin-top:4px">Next Earnings Date</div>
+            <div style="font-size:10px;color:var(--mut);margin-top:4px">予定は変わることがある</div>
           </div>
         </div>
       </div>`;
@@ -1844,16 +1915,16 @@ function render(d) {
       // reasonキーはpipeline.py::_compute_valuation()側のexcluded分岐と対応。
       if (dp.excluded) {
         const reasonLabel = {
-          revenue_too_small: 'TTM売上が過小（$15M未満）のため比率指標が無意味化',
-          negative_equity: '純資産（自己資本）がマイナスのため財務レバレッジが算出不能',
+          revenue_too_small: '直近1年の売上が小さく（$15M未満）、比率に意味がない',
+          negative_equity: '純資産（自己資本）がマイナスのため何倍の資産を持つか（財務レバレッジ）を計算できない',
           total_assets_unavailable: '総資産データが取得できないため算出不能',
           equity_unavailable: '純資産（自己資本）データが取得できないため算出不能',
-          ni_ttm_unavailable: 'TTM純利益が取得できないため算出不能',
-          revenue_unavailable: 'TTM売上が取得できないため算出不能',
+          ni_ttm_unavailable: '直近1年の純利益が取得できないため算出不能',
+          revenue_unavailable: '直近1年の売上が取得できないため算出不能',
           insufficient_data: '必要なデータが不足しているため算出不能',
         }[dp.reason] || `算出不能（reason: ${dp.reason || '不明'}）`;
         return `<div class="chart-container" style="margin-top:24px">
-          <h2 class="section-title">DUPONT ANALYSIS</h2>
+          <h2 class="section-title">ROE の分解（DuPont）</h2>
           <div style="background:var(--sur);border:1px solid var(--bdr);border-radius:6px;padding:12px;color:var(--mut);font-size:12px">
             この銘柄はDuPont分解の対象外です（${reasonLabel}）。
           </div>
@@ -1868,32 +1939,32 @@ function render(d) {
           <div style="font-size:10px;color:var(--mut);margin-top:4px">${sub}</div>
         </div>`;
       return `<div class="chart-container" style="margin-top:24px">
-        <h2 class="section-title">DUPONT ANALYSIS</h2>
+        <h2 class="section-title">ROE の分解（DuPont）</h2>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;font-family:var(--mono)">
-          ${card('純利益率（Net Margin）',          fmtPct(dp.net_margin),          'Net Income / Revenue')}
-          ${card('資産回転率（Asset Turnover）',     fmtX(dp.asset_turnover),        'Revenue / Total Assets')}
-          ${card('財務レバレッジ（Financial Leverage）', fmtX(dp.financial_leverage), 'Total Assets / Equity')}
+          ${card('純利益率',          fmtPct(dp.net_margin),          '純利益 ÷ 売上')}
+          ${card('資産回転率',     fmtX(dp.asset_turnover),        '売上 ÷ 総資産')}
+          ${card('財務レバレッジ', fmtX(dp.financial_leverage), '総資産 ÷ 自己資本（大きいほど借入に頼る）')}
           ${card('ROE（分解値）',                   fmtPct(dp.roe_decomposed),      '純利益率 × 回転率 × レバレッジ', roeCol, 'tscore_dupont_roe_color')}
         </div>
       </div>`;
     })()}</div>
 
     <div class="calc-section" id="calc-section">
-      <h2 class="section-title">CALCULATION BREAKDOWN</h2>
+      <h2 class="section-title">計算の内訳（番号の行を押すと開く）</h2>
       <div class="calc-flow">
 
         <!-- ═══ Layer 1: ファクトベース本質的価値 ═══ -->
         <div class="layer-header layer-fact">
-          <span class="layer-label">Layer 1</span>
-          <span class="layer-title">本質的価値</span>
-          <span class="layer-desc">SEC実績・FCF・DCF・成長オプション・質的プレミアムによる合理的推定（βなし・市場心理独立）</span>
+          <span class="layer-label">本体</span>
+          <span class="layer-title">メインの理論株価</span>
+          <span class="layer-desc">SEC の実績から、成長率・FCF・割り戻し・受注残・成長オプション・純現金の順に組み立てる（β は入れない）</span>
         </div>
         <!-- Step 2: 成長率 -->
         <div class="calc-step">
           <div class="calc-step-header" onclick="toggleStep(this)">
             <div class="calc-step-title">
               <span class="step-num">${nextStep()}</span>
-              <span class="step-name">成長率（${growthSource === 'segment_xbrl' ? 'XBRLセグメント' : growthSource === 'segment_weighted' ? 'セグメント加重' : growthSource === 'fcf_cagr' ? 'FCF CAGR' : 'デフォルト'}）</span>
+              <span class="step-name">成長率（${growthLabel}）</span>
             </div>
             <div style="display:flex;align-items:center;gap:16px">
               <span class="step-result">${fmtPct(growthRate)}</span>
@@ -1902,28 +1973,28 @@ function render(d) {
           </div>
           <div class="calc-step-body">
             <div class="formula-box">
-              <code>優先順位: segment_xbrl &gt; segment_weighted &gt; fcf_cagr &gt; default(25%)</code>
-              <p class="formula-desc">segment_xbrl（[[SEGMENT-KPI-NARRATIVE-EXTRACTION-FUTURE-IDEA-1]]案①）はXBRLセグメント別売上の直近最大4四半期平均の実績YoYを構成比で加重平均し、fcf_cagrと同じ15〜50%でクリップした決定論的な値（対応7銘柄のみ、AI不使用）。<br>未対応銘柄はセグメント別売上構成比×手動設定成長率で加重平均（segment_weighted）。未定義銘柄はFCF CAGR（15〜50%クリップ）。<br>セグメント未設定銘柄は推奨成長率（rev CAGR / 業界ベンチマーク / g_fundamentalの中央値 × HYPE Coreフェーズ補正の平均）をDCFに自動適用。</p>
+              <code>決め方の順番: 事業別の実績 → 事業別の設定 → 推奨成長率</code>
+              <p class="formula-desc">事業別の実績: 事業ごとの売上を SEC から機械的に読める一部の銘柄。最大4四半期の前年比を売上の構成比で平均し、15〜50%の範囲に収める。<br>事業別の設定: 事業ごとに手で設定した成長率を、売上の構成比で平均した値。<br>推奨成長率: 設定が無い銘柄。過去3年・5年と直近1年の売上の伸び、利益の再投資から見た伸び、業界の平均に重みを付けて平均する。伸びが特に速い銘柄は、業界平均との中間に寄せる。</p>
               <div class="inputs-grid" style="margin-top:8px">
-                <div class="input-item"><span class="input-label">FCF CAGR 下限</span><span class="input-value">${fmtPct(d.components?.fcf_growth_floor || 0.15)}</span></div>
-                <div class="input-item"><span class="input-label">FCF CAGR 上限</span><span class="input-value">${fmtPct(d.components?.fcf_growth_cap || 0.50)}</span></div>
-                <div class="input-item"><span class="input-label">Bear乗数</span><span class="input-value">×${(d.components?.bear_multiplier || 0.7).toFixed(1)}</span></div>
-                <div class="input-item"><span class="input-label">Bull乗数</span><span class="input-value">×${(d.components?.bull_multiplier || 1.2).toFixed(1)}</span></div>
+                <div class="input-item"><span class="input-label">実績を使うときの下限</span><span class="input-value">${fmtPct(d.components?.fcf_growth_floor || 0.15)}</span></div>
+                <div class="input-item"><span class="input-label">実績を使うときの上限</span><span class="input-value">${fmtPct(d.components?.fcf_growth_cap || 0.50)}</span></div>
+                <div class="input-item"><span class="input-label">弱気の倍率（BEAR）</span><span class="input-value">×${(d.components?.bear_multiplier || 0.7).toFixed(1)}</span></div>
+                <div class="input-item"><span class="input-label">強気の倍率（BULL）</span><span class="input-value">×${(d.components?.bull_multiplier || 1.2).toFixed(1)}</span></div>
               </div>
             </div>
             <div class="inputs-grid">
-              <div class="input-item"><span class="input-label">成長率ソース</span><span class="input-value">${growthSource}</span></div>
-              <div class="input-item"><span class="input-label">高成長率</span><span class="input-value highlight">${fmtPct(growthRate)}</span></div>
-              <div class="input-item"><span class="input-label">高成長期間</span><span class="input-value">${highGrowthYears}年</span></div>
-              <div class="input-item"><span class="input-label">ターミナル成長率</span><span class="input-value">${fmtPct(terminalGrowth)}</span></div>
+              <div class="input-item"><span class="input-label">成長率の決め方</span><span class="input-value">${growthLabel}</span></div>
+              <div class="input-item"><span class="input-label">高い成長の期間の成長率</span><span class="input-value highlight">${fmtPct(growthRate)}</span></div>
+              <div class="input-item"><span class="input-label">高い成長が続く年数</span><span class="input-value">${usedHighYears}年</span></div>
+              <div class="input-item"><span class="input-label">その後ずっと続く成長率</span><span class="input-value">${fmtPct(terminalGrowth)}</span></div>
               ${growthSource === 'segment_xbrl' && sanity?.recommended_g != null ? `
-              <div class="input-item"><span class="input-label">参考: 実績CAGR等</span><span class="input-value">${fmtPct(sanity.recommended_g)}</span></div>` : ''}
+              <div class="input-item"><span class="input-label">参考: 推奨成長率</span><span class="input-value">${fmtPct(sanity.recommended_g)}</span></div>` : ''}
             </div>
             ${growthSource === 'segment_xbrl' && segmentDetail.clipped ? `
             <div class="formula-box" style="margin-top:8px;border-color:#facc15">
-              <p class="formula-desc" style="color:#facc15">⚠️ 実績YoY(直近最大4四半期平均)は${fmtPct(segmentDetail.raw_weighted_growth)}だが、
+              <p class="formula-desc" style="color:#facc15">⚠️ 実績の前年比（最大4四半期の平均）は${fmtPct(segmentDetail.raw_weighted_growth)}だが、
               ${segmentDetail.raw_weighted_growth > segmentDetail.growth_cap ? `上限${fmtPct(segmentDetail.growth_cap)}` : `下限${fmtPct(segmentDetail.growth_floor)}`}
-              でクリップして採用（一時的な変動を複数年DCFへそのまま複利適用しないため。calculate_fcf_cagr()と同じ基準）。</p>
+              に収めて使っている（一時的な伸びが何年も続く前提にしないため）。</p>
             </div>` : ''}
           </div>
         </div>
@@ -1933,7 +2004,7 @@ function render(d) {
           <div class="calc-step-header" onclick="toggleStep(this)">
             <div class="calc-step-title">
               <span class="step-num">${nextStep()}</span>
-              <span class="step-name">FCFベース自動判定</span>
+              <span class="step-name">FCF の基準</span>
             </div>
             <div style="display:flex;align-items:center;gap:16px">
               <span class="step-result">${fmtBaseLabel(fcfBaseMethod)} / ${fmtB(fcfBaseUsed)}</span>
@@ -1942,18 +2013,18 @@ function render(d) {
           </div>
           <div class="calc-step-body">
             <div class="formula-box">
-              <code>CV = std(FCF過去5年) / |mean(FCF過去5年)|</code>
+              <code>ばらつき（変動係数）= 過去5年の FCF の標準偏差 ÷ 平均の絶対値</code>
               <p class="formula-desc">
-                CV ≤ 0.5（安定） → <strong>avg_5yr</strong>を採用（成熟企業: KO, MSFT等）<br>
-                CV &gt; 0.5（不安定）→ <strong>recent_2yr</strong>を採用（成長企業: NVDA, AMD等）<br>
-                FCFの変動係数で安定性を測定。成長企業の過小評価を構造的に解消。（v6.3）
+                ばらつきが小さい（およそ0.4以下）なら5年平均、大きい（およそ0.6以上）なら直近2年平均を使い、その間は2つを混ぜる。表示の名前は、割合の大きいほう。<br>
+                2年平均が赤字の年や急に減っているときは、5年平均や直近1年に切り替える。5年平均も2年平均も赤字なら、売上の8%を置く。<br>
+                ${d.rd_capitalization?.applied ? `この銘柄は研究開発費が売上の5%以上あるため、その一部を投資とみなして ${fmtB(d.rd_capitalization.rd_adjustment)} を足した後の値が上の基準。` : ''}
               </p>
             </div>
             <div class="inputs-grid">
               <div class="input-item"><span class="input-label">5年平均FCF</span><span class="input-value">${fmtB(fcf5yr)}</span></div>
               <div class="input-item"><span class="input-label">直近2年平均FCF</span><span class="input-value">${fmtB(fcf2yr)}</span></div>
-              <div class="input-item"><span class="input-label">変動係数 (CV)</span><span class="input-value">${fcfCv && fcfCv < 999 ? fcfCv.toFixed(2) : '—'}</span></div>
-              <div class="input-item"><span class="input-label">採用ベース</span><span class="input-value highlight">${fmtBaseLabel(fcfBaseMethod)}</span></div>
+              <div class="input-item"><span class="input-label">ばらつき（変動係数）</span><span class="input-value">${fcfCv && fcfCv < 999 ? fcfCv.toFixed(2) : '—'}</span></div>
+              <div class="input-item"><span class="input-label">使った基準</span><span class="input-value highlight">${fmtBaseLabel(fcfBaseMethod)}</span></div>
             </div>
           </div>
         </div>
@@ -1976,7 +2047,7 @@ function render(d) {
             <div class="calc-step-title">
               <span class="step-num">${nextStep()}</span>
               <span class="step-name">
-                FCF外れ値分析
+                FCF の外れ値
                 ${fcfOutlierAction === 'excluded'
                   ? '<span style="color:var(--grn);font-size:10px;margin-left:6px">除外済</span>'
                   : '<span style="color:var(--yellow);font-size:10px;margin-left:6px">⚠ 要確認</span>'}
@@ -1996,7 +2067,7 @@ function render(d) {
             ${fcfOutlierTransientFound ? `
             <div class="inputs-grid">
               <div class="input-item" style="grid-column:1/-1">
-                <span class="input-label">一過性費用の内訳（EPSアナライザー）</span>
+                <span class="input-label">一時的な費用の内訳（EPS Analyzer）</span>
                 <span class="input-value highlight" style="color:var(--grn)">
                   合計 ${fmtB(fcfOutlierTransientTotal)}（税前）
                 </span>
@@ -2012,7 +2083,7 @@ function render(d) {
             <div class="inputs-grid">
               <div class="input-item" style="grid-column:1/-1">
                 <span class="input-label" style="color:var(--yellow)">
-                  ⚠ EPSアナライザーで一過性費用の証拠が確認されていません。手動確認を推奨します。
+                  ⚠ この年だけの一時的な費用や収入は、EPS Analyzer では見つかっていない。外れ値を除かずに計算している。
                 </span>
               </div>
             </div>
@@ -2093,7 +2164,7 @@ function render(d) {
           <div class="calc-step-header" onclick="toggleStep(this)">
             <div class="calc-step-title">
               <span class="step-num">${nextStep()}</span>
-              <span class="step-name">${dcfType === 'three_stage' ? '3段階DCF計算' : dcfType === 'tapering' ? '逓減型DCF計算' : '2段階DCF計算'}</span>
+              <span class="step-name">FCF の現在価値（${dcfTag}・β を入れた参考値）</span>
             </div>
             <div style="display:flex;align-items:center;gap:16px">
               <span class="step-result">${fmtB(dcfC.v0 || 0)}</span>
@@ -2103,39 +2174,39 @@ function render(d) {
           <div class="calc-step-body">
             <div class="formula-box">
               ${dcfType === 'three_stage'
-                ? `<code>V₀<sub>β</sub> = PV(Phase1) + PV(Phase2) + PV(Terminal)</code>
-                   <p class="formula-desc">β込みWACC基準のDCF（参考値）。高成長期→移行期→永続成長の3段階で鈍化カーブを表現。<br><span style="color:var(--yellow);font-size:11px">※ STEP9のV₀はRM基準（βなし10%）で再計算した値を使用。</span></p>`
+                ? `<code>V₀<sub>β</sub> = 高い成長の期間 + 移行の期間 + その後ずっと（それぞれの現在価値）</code>
+                   <p class="formula-desc">高い成長の期間、移行の期間、その後ずっと続く成長の3段階。高い成長の期間は、成長率を移行の期間の率まで年ごとに下げていく。<br><span style="color:var(--yellow);font-size:11px">※ この段の金額は割引率に β を入れた参考値。メインの理論株価には、割引率10%で計算し直した金額（下の「理論株価の算出」の V₀）を使う。</span></p>`
                 : `<code>V₀<sub>β</sub> = Σ(FCF × (1+g)^t / (1+WACC)^t) + TV/(1+WACC)^n</code>
-                   <p class="formula-desc">β込みWACC基準のDCF（参考値）。<br><span style="color:var(--yellow);font-size:11px">※ STEP9のV₀はRM基準（βなし10%）で再計算した値を使用。</span></p>`}
+                   <p class="formula-desc">${dcfType === 'tapering' ? '高い成長の期間は、成長率を業界の平均に近い率まで年ごとに下げていく。' : '高い成長の期間と、その後ずっと続くゆるやかな成長の2段階。'}<br><span style="color:var(--yellow);font-size:11px">※ この段の金額は割引率に β を入れた参考値。メインの理論株価には、割引率10%で計算し直した金額（下の「理論株価の算出」の V₀）を使う。</span></p>`}
             </div>
 
             ${dcfType === 'three_stage' && maturity ? `
             <div class="phase-row">
               <div class="phase-card p1">
-                <div class="phase-label">Phase 1（高成長）</div>
-                <div style="font-size:9px;color:var(--mut);margin-top:1px">β込みWACC基準（参考）</div>
-                <div class="phase-detail">${maturity.phase1?.years || 0}年 @ ${fmtPct(maturity.phase1?.growth ?? growthRate)}</div>
+                <div class="phase-label">高い成長の期間</div>
+                <div style="font-size:9px;color:var(--mut);margin-top:1px">β を入れた参考値</div>
+                <div class="phase-detail">${usedHighYears}年 @ ${fmtPct(maturity.phase1?.growth ?? growthRate)} から下げていく</div>
                 <div class="phase-value">${fmtB(pvPhase1)}</div>
               </div>
               <div class="phase-card p2">
-                <div class="phase-label">Phase 2（移行期）</div>
-                <div style="font-size:9px;color:var(--mut);margin-top:1px">β込みWACC基準（参考）</div>
+                <div class="phase-label">移行の期間</div>
+                <div style="font-size:9px;color:var(--mut);margin-top:1px">β を入れた参考値</div>
                 <div class="phase-detail">${maturity.phase2?.years || 0}年 @ ${fmtPct(maturity.phase2?.growth)}${maturity.phase2?.growth_configured != null ? `（設定 ${fmtPct(maturity.phase2.growth_configured)}、セクター上限）` : ''}</div>
                 <div class="phase-value">${fmtB(pvPhase2)}</div>
               </div>
               <div class="phase-card tv">
-                <div class="phase-label">Terminal（永続）</div>
-                <div style="font-size:9px;color:var(--mut);margin-top:1px">β込みWACC基準（参考）</div>
+                <div class="phase-label">その後ずっと</div>
+                <div style="font-size:9px;color:var(--mut);margin-top:1px">β を入れた参考値</div>
                 <div class="phase-detail">@ ${fmtPct(terminalGrowth)}</div>
                 <div class="phase-value">${fmtB(pvTerminal)}</div>
               </div>
             </div>
             ` : `
             <div class="inputs-grid">
-              <div class="input-item"><span class="input-label">FCFベース</span><span class="input-value">${fmtB(fcfBaseUsed)}</span></div>
-              <div class="input-item"><span class="input-label">高成長期PV</span><span class="input-value">${fmtB(pvHigh)}</span></div>
-              <div class="input-item"><span class="input-label">ターミナルPV</span><span class="input-value">${fmtB(pvTerminal)}</span></div>
-              <div class="input-item"><span class="input-label">V₀（β込みWACC基準）</span><span class="input-value highlight">${fmtB(dcfC.v0 || 0)}</span></div>
+              <div class="input-item"><span class="input-label">FCF の基準</span><span class="input-value">${fmtB(fcfBaseUsed)}</span></div>
+              <div class="input-item"><span class="input-label">高い成長の期間の分</span><span class="input-value">${fmtB(pvHigh)}</span></div>
+              <div class="input-item"><span class="input-label">その後ずっとの分</span><span class="input-value">${fmtB(pvTerminal)}</span></div>
+              <div class="input-item"><span class="input-label">合計（β を入れた参考値）</span><span class="input-value highlight">${fmtB(dcfC.v0 || 0)}</span></div>
             </div>
             `}
           </div>
@@ -2147,7 +2218,7 @@ function render(d) {
           <div class="calc-step-header" onclick="toggleStep(this)">
             <div class="calc-step-title">
               <span class="step-num">${nextStep()}</span>
-              <span class="step-name">RPO補正（残存履行義務）</span>
+              <span class="step-name">受注残の上乗せ（RPO）</span>
             </div>
             <div style="display:flex;align-items:center;gap:16px">
               <span class="step-result">+${fmtB(rpoPV)}</span>
@@ -2156,15 +2227,15 @@ function render(d) {
           </div>
           <div class="calc-step-body">
             <div class="formula-box">
-              <code>RPO_incremental = max(0, RPO - RPO_前年 × (1 + Revenue_YoY))</code>
-              <code>RPO_PV = RPO_incremental × application_rate × op_margin / (1 + 15%)^1.5</code>
-              <p class="formula-desc">前年比を超えた非連続需要分のみを利益率で補正してPV化。赤字企業（op_margin≤0）はゼロ。</p>
+              <code>増えた受注残 = 今の受注残 − 前年の受注残 ×（1 + 売上の伸び）　マイナスなら0</code>
+              <code>上乗せ = 増えた受注残 × 業種ごとの割合 × 営業利益率 ÷ 1.15の1.5乗</code>
+              <p class="formula-desc">契約済みでまだ売上になっていない額のうち、売上の伸びを上回って増えた分だけを足す。割合はソフトウェア・クラウドと通信サービスが100%、金融が50%、ほかの業種は0%。営業赤字の会社は0。</p>
             </div>
             <div class="inputs-grid">
-              <div class="input-item"><span class="input-label">RPO（生値）</span><span class="input-value">${fmtB(rpo)}</span></div>
-              <div class="input-item"><span class="input-label">非連続RPO</span><span class="input-value">${fmtB(d.rpo_adjustment?.rpo_incremental)}</span></div>
+              <div class="input-item"><span class="input-label">受注残</span><span class="input-value">${fmtB(rpo)}</span></div>
+              <div class="input-item"><span class="input-label">増えた受注残</span><span class="input-value">${fmtB(d.rpo_adjustment?.rpo_incremental)}</span></div>
               <div class="input-item"><span class="input-label">営業利益率</span><span class="input-value">${fmtPct(d.rpo_adjustment?.op_margin)}</span></div>
-              <div class="input-item"><span class="input-label">RPO現在価値</span><span class="input-value highlight">${fmtB(rpoPV)}</span></div>
+              <div class="input-item"><span class="input-label">理論株価に足した額</span><span class="input-value highlight">${fmtB(rpoPV)}</span></div>
             </div>
           </div>
         </div>
@@ -2175,23 +2246,23 @@ function render(d) {
           <div class="calc-step-header" onclick="toggleStep(this)">
             <div class="calc-step-title">
               <span class="step-num">${nextStep()}</span>
-              <span class="step-name">α（成長期待プレミアム）${alphaWasCapped ? ' <span style="color:var(--yellow);font-size:10px">CAPPED</span>' : ''}</span>
+              <span class="step-name">高い成長が続く年数と、α（参考）${alphaWasCapped ? ' <span style="color:var(--yellow);font-size:10px">αは上限</span>' : ''}</span>
             </div>
             <div style="display:flex;align-items:center;gap:16px">
-              <span class="step-result" style="color:var(--mut);font-size:11px" data-info="stock_moat_phase1">Phase1: ${d.components?.moat_phase1_years ?? '—'}年（Moat Score由来${d.components?.moat_score_source === 'neutral_fallback' ? '、<span style="color:var(--yellow)" title="有効指標が2未満のため中立フォールバック値（実測ではない）">※中立フォールバック</span>' : ''}）</span>
+              <span class="step-result" style="color:var(--mut);font-size:11px" data-info-text="高い成長が何年続くとみるかは、競争上の強さ（Moat、0〜1）から決めます。Moat は粗利率・ROIC が10%を上回る幅・FCF マージンから作り、高いほど長く、3〜7年の範囲です。">${d.components?.moat_phase1_years ?? '—'}年（Moat から${d.components?.moat_score_source === 'neutral_fallback' ? '、<span style="color:var(--yellow)" title="測れる指標が2つ未満のため、中立の0.5を置いた">※測れず中立の値</span>' : ''}）</span>
               <span class="toggle-arrow">▼</span>
             </div>
           </div>
           <div class="calc-step-body">
             <div class="formula-box">
-              <code>α = min(cap, max(0, (ROE × 0.6 / Rm) × 0.7))</code>
-              <p class="formula-desc">競争優位性（Moat Score）によりPhase1成長期間を自動算出。αは参照値として保持されるが、DCF計算への乗算は廃止済み（ALPHA-REDESIGN-1）。セクター別上限（Technology:0.8、mega_tech/Communication Services:1.0、Healthcare:0.7等）はMoat Score計算に使用。</p>
+              <code>α = ROE × 0.6 ÷ 10% × 0.7　（業種ごとの上限と0の間に収める）</code>
+              <p class="formula-desc">競争上の強さ（Moat）は、高い成長が続く年数を通じて理論株価に入る。α は自己資本の利益率（ROE）から見た質の上乗せで、以前は理論株価に掛けていたが、二重に数える心配があるため 2026-06-26 にやめた。下の α は参考で、理論株価には入っていない。</p>
             </div>
             <div class="inputs-grid">
               <div class="input-item"><span class="input-label">ROE（平均）</span><span class="input-value">${fmtPct(roeAvg)}</span></div>
-              <div class="input-item"><span class="input-label">Rm（市場期待リターン）</span><span class="input-value">${fmtPct2(d.wacc?.market_return || 0.10)}</span></div>
-              <div class="input-item"><span class="input-label">α（cap前）</span><span class="input-value">${alphaUncapped.toFixed(4)}</span></div>
-              <div class="input-item"><span class="input-label">α（cap後）</span><span class="input-value highlight">${alpha.toFixed(4)}</span></div>
+              <div class="input-item"><span class="input-label">市場に期待する利回り（Rm）</span><span class="input-value">${fmtPct2(d.wacc?.market_return || 0.10)}</span></div>
+              <div class="input-item"><span class="input-label">α（上限をかける前）</span><span class="input-value">${alphaUncapped.toFixed(4)}</span></div>
+              <div class="input-item"><span class="input-label">α（上限をかけた後）</span><span class="input-value highlight">${alpha.toFixed(4)}</span></div>
             </div>
           </div>
         </div>
@@ -2211,9 +2282,9 @@ function render(d) {
           </div>
           <div class="calc-step-body">
             <div class="formula-box">
-              <code>期待FCF = TAM × 侵入率 × FCFマージン × 確率</code>
-              <code>仮説PV = 期待FCF / (1 + 15%)^遅延年数</code>
-              <p class="formula-desc">未実現の成長機会を「仮説セグメント」として定量化。TAM × 侵入率で期待売上、マージン × 確率で期待FCFを算出し、実現遅延を考慮して現在価値化。</p>
+              <code>期待する FCF = 市場の大きさ（TAM）× 取れる割合 × FCF の利益率 × 実現する確率</code>
+              <code>足す額 = 期待する FCF ÷ 1.15の（実現までの年数）乗</code>
+              <p class="formula-desc">まだ売上になっていない事業の期待値。数字はどれも手で置いた仮定。</p>
             </div>
             <div class="go-list">
               ${(growthOptions.options || []).map(opt => `
@@ -2223,7 +2294,7 @@ function render(d) {
                     <div class="go-item-pv">${fmtB(opt.pv)}</div>
                   </div>
                   <div class="go-item-params">
-                    TAM ${fmtB(opt.tam)} × 侵入 ${fmtPct(opt.penetration)} × マージン ${fmtPct(opt.fcf_margin)} × 確率 ${fmtPct(opt.probability)} / ${opt.delay_years}年後
+                    TAM ${fmtB(opt.tam)} × 取れる割合 ${fmtPct(opt.penetration)} × 利益率 ${fmtPct(opt.fcf_margin)} × 確率 ${fmtPct(opt.probability)} / ${opt.delay_years}年後
                   </div>
                   ${opt.note ? `<div class="go-item-note">${opt.note}</div>` : ''}
                 </div>
@@ -2239,7 +2310,7 @@ function render(d) {
           <div class="calc-step-header" onclick="toggleStep(this)">
             <div class="calc-step-title">
               <span class="step-num">${nextStep()}</span>
-              <span class="step-name">BS評価補正（ネットキャッシュ）</span>
+              <span class="step-name">手元の現金と借入（純現金）</span>
             </div>
             <div style="display:flex;align-items:center;gap:16px">
               <span class="step-result" style="color:${bsNetCashPerShare >= 0 ? 'var(--grn)' : 'var(--red)'}">
@@ -2250,12 +2321,10 @@ function render(d) {
           </div>
           <div class="calc-step-body">
             <div class="formula-box">
-              <code>PT = DCF理論株価 + ネットキャッシュ/株</code>
-              <code>ネットキャッシュ = (現金 + 短期投資) - (長期負債 + 短期負債)</code>
+              <code>理論株価 = ここまでの合計 ÷ 株式数 + 1株あたりの純現金</code>
+              <code>純現金 = (現金 + 短期投資) − (長期の借入 + 短期の借入)</code>
               <p class="formula-desc">
-                DCFが捉えきれないバランスシート価値を反映。<br>
-                純キャッシュ企業（NVDA等）はプラス補正、純負債企業はマイナス補正。
-                FY${bsFY}実績ベース。
+                現金のほうが多ければ足し、借入のほうが多ければ引く。FY${bsFY} の実績。
               </p>
             </div>
             <div class="inputs-grid">
@@ -2263,7 +2332,7 @@ function render(d) {
               <div class="input-item"><span class="input-label">短期投資</span><span class="input-value">${fmtB(bsStInv)}</span></div>
               <div class="input-item"><span class="input-label">長期有利子負債</span><span class="input-value">${fmtB(bsLtDebt)}</span></div>
               <div class="input-item"><span class="input-label">短期有利子負債</span><span class="input-value">${fmtB(bsStDebt)}</span></div>
-              <div class="input-item"><span class="input-label">ネットキャッシュ合計</span>
+              <div class="input-item"><span class="input-label">純現金の合計</span>
                 <span class="input-value highlight" style="color:${bsNetCash >= 0 ? 'var(--grn)' : 'var(--red)'}">
                   ${bsNetCash >= 0 ? '+' : ''}${fmtB(bsNetCash)}
                 </span>
@@ -2283,7 +2352,7 @@ function render(d) {
           <div class="calc-step-header" onclick="toggleStep(this)">
             <div class="calc-step-title">
               <span class="step-num">${nextStep()}</span>
-              <span class="step-name">本質的価値（P_t）算出</span>
+              <span class="step-name">理論株価の算出</span>
             </div>
             <div style="display:flex;align-items:center;gap:16px">
               <span class="step-result">$${fmt(ivps)}</span>
@@ -2292,17 +2361,17 @@ function render(d) {
           </div>
           <div class="calc-step-body">
             <div class="formula-box">
-              <code>P_t = V₀ / 株式数 + RPO_PV / 株式数 + GrowthOption_PV / 株式数 + BS補正/株</code>
-              <p class="formula-desc">RPO_PVは確定受注として加算。競争優位性はMoat Score経由でPhase1成長期間（N年）に反映済み。α乗算は廃止（ALPHA-REDESIGN-1）。</p>
+              <code>理論株価 =（V₀ + 受注残の上乗せ + 成長オプション）÷ 株式数 + 1株あたりの純現金</code>
+              <p class="formula-desc">V₀ は、割引率10%で計算した FCF の現在価値の合計。</p>
             </div>
             <div class="inputs-grid">
-              <div class="input-item"><span class="input-label">V₀</span><span class="input-value">${fmtB(v0)}</span></div>
-              <div class="input-item"><span class="input-label">RPO_PV</span><span class="input-value">${fmtB(rpoPV)}</span></div>
-              <div class="input-item"><span class="input-label">GrowthOption_PV</span><span class="input-value">${fmtB(goPv)}</span></div>
+              <div class="input-item"><span class="input-label">V₀（FCF の現在価値）</span><span class="input-value">${fmtB(v0)}</span></div>
+              <div class="input-item"><span class="input-label">受注残の上乗せ</span><span class="input-value">${fmtB(rpoPV)}</span></div>
+              <div class="input-item"><span class="input-label">成長オプション</span><span class="input-value">${fmtB(goPv)}</span></div>
               <div class="input-item"><span class="input-label">希薄化後株式数</span><span class="input-value">${fmtInt(dilutedShares)}</span>${(()=>{const c=d.components||{};const g=c.outstanding_gap_pct;const n=[];if(String(c._shares_source||'').startsWith('yf_'))n.push('yfinance（SEC株数なし）');if(c.shares_note)n.push(c.shares_note);if(g!=null&&Math.abs(g)>10)n.push('表紙の発行済は '+(g>0?'+':'')+g+'%（分母に入れない）'+({TSLA:'。差の中身は業績連動の未確定の株（2025 CEO報酬）'}[ticker]||''));return n.length?'<div style="font-size:10px;color:var(--mut)">'+n.join(' ／ ')+'</div>':'';})()}</div>
-              <div class="input-item"><span class="input-label">P_t（企業価値）</span><span class="input-value">${fmtB(v0 + rpoPV + goPv)}</span></div>
-              <div class="input-item"><span class="input-label">BS補正/株</span><span class="input-value">${bsNetCashPerShare >= 0 ? '+' : ''}$${fmt(bsNetCashPerShare)}</span></div>
-              <div class="input-item"><span class="input-label">1株当り</span><span class="input-value highlight">$${fmt(ivps)}</span></div>
+              <div class="input-item"><span class="input-label">3つの合計</span><span class="input-value">${fmtB(v0 + rpoPV + goPv)}</span></div>
+              <div class="input-item"><span class="input-label">1株あたりの純現金</span><span class="input-value">${bsNetCashPerShare >= 0 ? '+' : ''}$${fmt(bsNetCashPerShare)}</span></div>
+              <div class="input-item"><span class="input-label">理論株価</span><span class="input-value highlight">$${fmt(ivps)}</span></div>
             </div>
           </div>
         </div>
@@ -2310,15 +2379,15 @@ function render(d) {
         <!-- ═══ 参考: 市場リスク調整 ═══ -->
         <div class="layer-header layer-ref">
           <span class="layer-label">参考</span>
-          <span class="layer-title">市場リスク調整（β込み）</span>
-          <span class="layer-desc">β込みWACCによる市場評価との対比（参考値）</span>
+          <span class="layer-title">割引率に β を入れた場合</span>
+          <span class="layer-desc">値動きの大きい銘柄ほど厳しく割り引く見方。メインの理論株価には使わない</span>
         </div>
         <!-- Step 1: WACC -->
         <div class="calc-step">
           <div class="calc-step-header" onclick="toggleStep(this)">
             <div class="calc-step-title">
               <span class="step-num">${nextStep()}</span>
-              <span class="step-name">動的WACC計算（CAPM）</span>
+              <span class="step-name">β を入れた割引率（CAPM）</span>
             </div>
             <div style="display:flex;align-items:center;gap:16px">
               <span class="step-result">${fmtPct2(waccValue)}</span>
@@ -2327,14 +2396,14 @@ function render(d) {
           </div>
           <div class="calc-step-body">
             <div class="formula-box">
-              <code>WACC = Rf + β × (Rm - Rf)</code>
-              <p class="formula-desc">CAPMで銘柄固有のリスク（β）を反映した割引率を計算。</p>
+              <code>割引率 = 金利（Rf）+ β ×（市場に期待する利回り Rm − Rf）</code>
+              <p class="formula-desc">β は、市場全体が1動いたときにこの銘柄がどれだけ動くか。1より大きいほど値動きが大きい。ここの金利は計算用に固定した値。</p>
             </div>
             <div class="inputs-grid">
-              <div class="input-item"><span class="input-label">Rf（リスクフリー）</span><span class="input-value">${fmtPct(riskFreeRate)}</span></div>
-              <div class="input-item"><span class="input-label">Rm（市場期待）</span><span class="input-value">${fmtPct(marketReturn)}</span></div>
+              <div class="input-item"><span class="input-label">金利（Rf）</span><span class="input-value">${fmtPct(riskFreeRate)}</span></div>
+              <div class="input-item"><span class="input-label">市場に期待する利回り（Rm）</span><span class="input-value">${fmtPct(marketReturn)}</span></div>
               <div class="input-item"><span class="input-label">β</span><span class="input-value">${beta.toFixed(2)}</span></div>
-              <div class="input-item"><span class="input-label">WACC</span><span class="input-value highlight">${fmtPct2(waccValue)}</span></div>
+              <div class="input-item"><span class="input-label">割引率</span><span class="input-value highlight">${fmtPct2(waccValue)}</span></div>
             </div>
           </div>
         </div>
@@ -2348,7 +2417,7 @@ function render(d) {
     </div>
 
     <div class="chart-container" id="components-section">
-      <h2 class="section-title">VALUATION COMPONENTS</h2>
+      <h2 class="section-title">理論株価の構成</h2>
       <div id="valuation-chart"></div>
       <div id="valuation-chart-note" style="font-size:11px;color:var(--mut);margin-top:6px"></div>
     </div>
@@ -2426,6 +2495,13 @@ function render(d) {
       'REVIEW':     '#eab308',
       'AGGRESSIVE': '#f97316',
     }[sanity.verdict] || '#6b7280';
+    // 判定の名前と規則は growth_sanity.py（業界平均の2.5倍超・過去の伸びの2倍超を警告として数える）
+    const verdictText = {
+      'PLAUSIBLE':  '無理のない成長率（警告なし）',
+      'REVIEW':     '確かめたい成長率（警告1つ）',
+      'AGGRESSIVE': '高すぎるかもしれない成長率（警告2つ）',
+      'FLOOR_HIT_REVIEW': '確かめる材料が足りない成長率（実績の代わりに初期値を使用）',
+    }[sanity.verdict] || '';
     const signalItems = (sanity.signals || [])
       .map(s => `<li style="margin:2px 0;font-size:12px;">${s}</li>`).join('');
     const warnItems = (sanity.warnings || [])
@@ -2438,26 +2514,26 @@ function render(d) {
     let recBlock = '';
     if (recG != null) {
       let rows = '';
-      if (recM != null) rows += `<div style="display:flex;justify-content:space-between;font-size:11px;padding:2px 0"><span style="color:#64748b">重み付き平均</span><span style="font-family:var(--mono);color:#94a3b8">${(recM*100).toFixed(1)}%</span></div>`;
+      if (recM != null) rows += `<div style="display:flex;justify-content:space-between;font-size:11px;padding:2px 0"><span style="color:#64748b">候補の重み付き平均</span><span style="font-family:var(--mono);color:#94a3b8">${(recM*100).toFixed(1)}%</span></div>`;
       rows += `<div style="display:flex;justify-content:space-between;font-size:11px;padding:3px 0;border-top:1px solid #1e2a3a;margin-top:3px"><span style="color:#94a3b8;font-weight:600">最終推奨値</span><span style="font-family:var(--mono);color:#c4d0ff;font-weight:700">${(recG*100).toFixed(1)}%</span></div>`;
       const adjBanner = autoAdjusted
-        ? `<div style="margin-top:6px;padding:4px 8px;background:rgba(196,208,255,0.1);border:1px solid rgba(196,208,255,0.3);border-radius:4px;font-size:11px;color:#c4d0ff">✓ DCFに自動適用済（推奨値・重み付き平均）</div>`
+        ? `<div style="margin-top:6px;padding:4px 8px;background:rgba(196,208,255,0.1);border:1px solid rgba(196,208,255,0.3);border-radius:4px;font-size:11px;color:#c4d0ff">✓ 理論株価に自動適用済（事業別の設定が無いため）</div>`
         : '';
-      recBlock = `<div style="margin-top:8px;padding:8px 10px;background:#0a0f1a;border:1px solid #1e2a3a;border-radius:4px"><div style="font-size:10px;color:#475569;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px">推奨成長率内訳</div>${rows}${adjBanner}</div>`;
+      recBlock = `<div style="margin-top:8px;padding:8px 10px;background:#0a0f1a;border:1px solid #1e2a3a;border-radius:4px"><div style="font-size:10px;color:#475569;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px">推奨成長率（参考の計算）</div>${rows}${adjBanner}</div>`;
     }
 
     const growthMismatchNote = growthStructuralMismatch
       ? (ticker === 'TER'
-          ? `<div style="margin-top:8px;padding:8px 10px;background:rgba(251,191,36,0.08);border:1px solid rgba(251,191,36,0.4);border-radius:4px;font-size:12px;color:var(--yellow);line-height:1.5">⚠️ 成長率警告は業界平均比ではなく自社の直近実績成長率比によるもの（半導体設備業界のサイクル的な低迷が実績CAGRを一時的に押し下げている可能性。Classificationには影響なし）</div>`
-          : `<div style="margin-top:8px;padding:8px 10px;background:rgba(251,191,36,0.08);border:1px solid rgba(251,191,36,0.4);border-radius:4px;font-size:12px;color:var(--yellow);line-height:1.5">⚠️ ハイパーグロース事業と成熟業種平均（Damodaran業種分類）との構造的ミスマッチ（Classificationには影響なし）</div>`)
+          ? `<div style="margin-top:8px;padding:8px 10px;background:rgba(251,191,36,0.08);border:1px solid rgba(251,191,36,0.4);border-radius:4px;font-size:12px;color:var(--yellow);line-height:1.5">⚠️ 警告は、業界平均ではなく自社の過去の伸びと比べたもの。業界の不況で過去の伸びが一時的に低く出ているのかもしれない。区分の判定には影響しない</div>`
+          : `<div style="margin-top:8px;padding:8px 10px;background:rgba(251,191,36,0.08);border:1px solid rgba(251,191,36,0.4);border-radius:4px;font-size:12px;color:var(--yellow);line-height:1.5">⚠️ 伸びがとても速い事業を、成熟した業界の平均と比べているため、警告が出やすい。区分の判定には影響しない</div>`)
       : '';
 
     const sanityHTML = `
       <div style="margin-top:12px;padding:10px 14px;background:#0f1623;border:1px solid #1e2a3a;border-radius:6px;">
         <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
-          <span style="color:${verdictColor};font-weight:bold;font-size:13px;">● ${sanity.verdict}</span>
+          <span style="color:${verdictColor};font-weight:bold;font-size:13px;">● ${sanity.verdict}${verdictText ? '　' + verdictText : ''}</span>
           <span style="color:#94a3b8;font-size:12px;">
-            成長率根拠 (Phase1: ${(sanity.phase1_growth * 100).toFixed(1)}%)
+            成長率の根拠（使った成長率 ${(sanity.phase1_growth * 100).toFixed(1)}%）
             ${sanity.damodaran_industry ? ` — ${sanity.damodaran_industry}` : ''}
             ${sanity.damodaran_year ? ` [Damodaran ${sanity.damodaran_year}]` : ''}
           </span>
@@ -2465,6 +2541,7 @@ function render(d) {
         <ul style="margin:0;padding-left:16px;list-style:disc;">
           ${signalItems}${warnItems}
         </ul>
+        <div style="font-size:11px;color:#94a3b8;margin-top:6px;line-height:1.6">業界平均の2.5倍、過去の売上の伸びの2倍を超えると警告（⚠️）を付ける。RR×ROIC は、利益をどれだけ再投資し、それがどれだけの利益率で回るかから見た成長率。Damodaran は業界平均の出典。</div>
         ${recBlock}
         ${growthMismatchNote}
       </div>`;
@@ -2499,17 +2576,17 @@ function render(d) {
       const diffBetaSign = diffBeta >= 0 ? '+' : '';
       html +=
         '<div style="' + boxStyle + '">' +
-        '<div style="' + lblStyle + '">参考① β込みWACC（' + waccPct + '%）</div>' +
+        '<div style="' + lblStyle + '">参考① 割引率に <span style="text-transform:none">β</span>  を入れた場合（' + waccPct + '%）</div>' +
         '<div style="' + valStyle + '">$' + fmt(ivpsBeta) + '</div>' +
-        '<div style="' + subStyle + '">メインとの差 ' + diffBetaSign + '$' + fmt(diffBeta) + ' = βによる効果</div>' +
+        '<div style="' + subStyle + '">メインとの差 ' + diffBetaSign + '$' + fmt(diffBeta) + '（値動きの大きさを割り引いた分）</div>' +
         '</div>';
     }
     if (ivpsRf > 0) {
       html +=
         '<div style="' + boxStyle + '">' +
-        '<div style="' + lblStyle + '">参考② Rf理論上限（' + rfPct + '%' + rfRefSrc + '）</div>' +
+        '<div style="' + lblStyle + '">参考② 割引率を国債の利回りまで下げた上限（' + rfPct + '%' + rfRefSrc + '）</div>' +
         '<div style="' + valStyle + '">$' + fmt(ivpsRf) + '</div>' +
-        '<div style="' + subStyle + '">メインとの差 $' + fmt(ivpsRf - ivps) + ' = リスクプレミアム全体</div>' +
+        '<div style="' + subStyle + '">メインとの差 $' + fmt(ivpsRf - ivps) + '（株のリスクをまったく割り引かない場合）</div>' +
         '</div>';
     }
     // 「金利感応度チェック（参考）」は廃止（EXPECTATIONS-INVESTING-EPIC-1 ①。置き換えは上の「上昇余地の補足」の3行）
@@ -2521,25 +2598,25 @@ function render(d) {
   if (rmBlock) {
     const diff = currentPrice - ivps;
     const diffColor = diff >= 0 ? 'var(--red)' : 'var(--grn)';
-    const diffSign = diff >= 0 ? '+' : '';
+    const diffSign = diff >= 0 ? '+' : '−';
     let html =
       '<div style="' + boxStyle + '">' +
-      '<div style="' + lblStyle + '">差額分析（市場価格 - メイン理論株価）</div>' +
+      '<div style="' + lblStyle + '">今の株価 − 理論株価</div>' +
       '<div style="font-family:var(--mono);font-size:20px;font-weight:700;color:' + diffColor + ';margin:4px 0">' +
       diffSign + '$' + fmt(Math.abs(diff)) +
       '</div>' +
-      '<div style="' + subStyle + '">FCFで説明できない市場の評価</div>';
+      '<div style="' + subStyle + '">' + (diff >= 0 ? '理論株価では説明できない、市場が上乗せしている分' : '株価が理論株価を下回っている分') + '</div>';
     if (ivpsBeta > 0) {
       const diffB = currentPrice - ivpsBeta;
       const diffBColor = diffB >= 0 ? 'var(--red)' : 'var(--grn)';
       html +=
         '<div style="border-top:1px solid var(--bdr);margin-top:6px;padding-top:6px;font-size:11px">' +
         '<div style="display:flex;justify-content:space-between;margin-bottom:2px">' +
-        '<span style="color:var(--mut)">vs β込みWACC</span>' +
-        '<span style="font-family:var(--mono);color:' + diffBColor + '">' + (diffB >= 0 ? '+' : '') + '$' + fmt(Math.abs(diffB)) + '</span>' +
+        '<span style="color:var(--mut)">β を入れた理論株価との差</span>' +
+        '<span style="font-family:var(--mono);color:' + diffBColor + '">' + (diffB >= 0 ? '+' : '−') + '$' + fmt(Math.abs(diffB)) + '</span>' +
         '</div>' +
         '<div style="display:flex;justify-content:space-between">' +
-        '<span style="color:var(--mut)">βの効果（メイン - β込み）</span>' +
+        '<span style="color:var(--mut)">β による差（メイン − β込み）</span>' +
         '<span style="font-family:var(--mono);color:var(--mut)">' + (ivps - ivpsBeta >= 0 ? '+' : '') + '$' + fmt(ivps - ivpsBeta) + '</span>' +
         '</div></div>';
     }
@@ -2552,6 +2629,8 @@ function render(d) {
 function fmtBaseLabel(method) {
   if (method === 'recent_2yr') return '直近2年平均';
   if (method === 'avg_5yr') return '5年平均';
+  if (method === 'recent_1yr') return '直近1年';
+  if (method === 'avg_5yr_recovery') return '5年平均（回復の途中）';
   return method;
 }
 
@@ -2620,19 +2699,19 @@ function renderChart(dcfType, dcfC, pvP1Beta, pvP2Beta, pvHighBeta, pvTvBeta, rp
   if (hasThreeStage) {
     const p1 = num(dcfC.pv_phase1_rm), p2 = num(dcfC.pv_phase2_rm), tv = num(dcfC.pv_tv_rm);
     if (p1 != null && p2 != null && tv != null) {
-      parts = [['PV Phase1', p1], ['PV Phase2', p2], ['PV Terminal', tv]];
+      parts = [['高い成長', p1], ['移行', p2], ['その後ずっと', tv]];
       v0 = v0Rm;
     } else {
-      parts = [['PV Phase1', pvP1Beta], ['PV Phase2', pvP2Beta], ['PV Terminal', pvTvBeta]];
+      parts = [['高い成長', pvP1Beta], ['移行', pvP2Beta], ['その後ずっと', pvTvBeta]];
       betaFallback = true;
     }
   } else {
     const hi = num(dcfC.pv_fcf_rm), tv = num(dcfC.pv_tv_rm);
     if (hi != null && tv != null) {
-      parts = [['PV 高成長期', hi], ['PV ターミナル', tv]];
+      parts = [['高い成長', hi], ['その後ずっと', tv]];
       v0 = v0Rm;
     } else {
-      parts = [['PV 高成長期', pvHighBeta], ['PV ターミナル', pvTvBeta]];
+      parts = [['高い成長', pvHighBeta], ['その後ずっと', pvTvBeta]];
       betaFallback = true;
     }
   }
@@ -2658,20 +2737,20 @@ function renderChart(dcfType, dcfC, pvP1Beta, pvP2Beta, pvHighBeta, pvTvBeta, rp
   text.push(fmtB(v0));
 
   if (hasRPO) {
-    x.push('RPO PV');
+    x.push('受注残');
     y.push(rpoPV);
     measure.push('relative');
     text.push(fmtB(rpoPV));
   }
 
   if (hasGO) {
-    x.push('成長OPT PV');
+    x.push('成長オプション');
     y.push(goPv);
     measure.push('relative');
     text.push(fmtB(goPv));
   }
 
-  x.push('本質価値 P_t');
+  x.push('合計');
   y.push(0);
   measure.push('total');
   text.push(fmtB(v0 + rpoPV + goPv));
@@ -2679,8 +2758,8 @@ function renderChart(dcfType, dcfC, pvP1Beta, pvP2Beta, pvHighBeta, pvTvBeta, rp
   const note = document.getElementById('valuation-chart-note');
   if (note) {
     note.textContent = betaFallback
-      ? '※ β込みWACC基準（Rm基準の内訳がないデータのため）。メイン理論株価（Rm基準）とは一致しません。'
-      : 'Rm基準（割引率10%、βなし）。メイン理論株価の内訳。';
+      ? '※ β込みWACC基準（割引率に β を入れた参考値。10%の内訳が無いデータのため）。メインの理論株価とは一致しません。'
+      : '会社全体の金額（割引率10%）。V₀ は FCF の現在価値の合計。右端の合計を株式数で割り、1株あたりの純現金を足すと、メインの理論株価になる。';
     note.style.color = betaFallback ? 'var(--yellow)' : 'var(--mut)';
   }
 
@@ -2721,11 +2800,11 @@ function renderHistoryChart(data) {
   const bull  = data.map(d => d.scenario_bull);
 
   const traces = [
-    { name: '理論株価 (Rm基準)', x: dates, y: iv,    mode: 'lines+markers', line: { color: '#c4d0ff', width: 2 }, marker: { size: 5 } },
+    { name: '理論株価', x: dates, y: iv,    mode: 'lines+markers', line: { color: '#c4d0ff', width: 2 }, marker: { size: 5 } },
     { name: '現在株価',          x: dates, y: price,  mode: 'lines+markers', line: { color: '#facc15', width: 2 }, marker: { size: 5 } },
     { name: '200日MA',           x: dates, y: ma200,  mode: 'lines',         line: { color: '#94a3b8', width: 1, dash: 'dot' } },
-    { name: 'BEAR理論価',        x: dates, y: bear,   mode: 'lines',         line: { color: '#f87171', width: 1, dash: 'dash' } },
-    { name: 'BULL理論価',        x: dates, y: bull,   mode: 'lines',         line: { color: '#4ade80', width: 1, dash: 'dash' } },
+    { name: '弱気（BEAR）',        x: dates, y: bear,   mode: 'lines',         line: { color: '#f87171', width: 1, dash: 'dash' } },
+    { name: '強気（BULL）',        x: dates, y: bull,   mode: 'lines',         line: { color: '#4ade80', width: 1, dash: 'dash' } },
   ];
 
   Plotly.newPlot('history-chart', traces, {
@@ -2989,29 +3068,29 @@ async function loadAndRenderMatrices() {
 
     const panels = [
       {
-        id: 1, title: '① 投資効率系（RICE算出可）',
-        note: 'Y軸: RICE (base, 対数軸) | X軸: 乖離率%（+300%超は右端に折りたたみ表示）\nYThresh=1.0/3.0（低効率<1.0 / 中効率1.0-3.0 / 高効率≥3.0） XThresh=0%',
+        id: 1, title: '① 投資の効率（RICE が計算できる銘柄）',
+        note: '縦は RICE（対数の目盛り。3以上＝高効率、1〜3＝中効率、1未満＝低効率）、横は理論株価との差（右ほど割安）。+300%を超える銘柄は右端に▶で表示。',
         points: m1,
         // ARCH-MATRIX-DUP-1: tanuki_score側のRICE×乖離率マトリクスと同じX_MAX_CLIP=300方式に統一
-        opts: { xMin: -80, xMax: 300, xClip: 300, xThresh: 0, yMin: 0, yMax: 10, yThresh: 1, yThresh2: 3, yScale: 'log', yFloor: 0.1, xLabel: '乖離率 →', yLabel: 'RICE(log) →', fontSize: 8 },
+        opts: { xMin: -80, xMax: 300, xClip: 300, xThresh: 0, yMin: 0, yMax: 10, yThresh: 1, yThresh2: 3, yScale: 'log', yFloor: 0.1, xLabel: '理論株価との差(%) →', yLabel: 'RICE →', fontSize: 8 },
       },
       {
-        id: 2, title: '② 収益性系（セクター除外）',
-        note: 'Y軸: ROE 10yr avg% | X軸: 乖離率%\nYThresh=15%（高ROE基準） XThresh=0%',
+        id: 2, title: '② 収益性（RICE を使わない業種）',
+        note: '縦は ROE の過去平均（最大10年。15%以上＝高ROE）、横は理論株価との差（右ほど割安）。RICE を使わない業種（消費関連・公益・金融など）。',
         points: m2,
-        opts: { xMin: -80, xMax: 100, xThresh: 0, yMin: -20, yMax: 60, yThresh: 15, xLabel: '乖離率 →', yLabel: 'ROE% →', fontSize: 9 },
+        opts: { xMin: -80, xMax: 100, xThresh: 0, yMin: -20, yMax: 60, yThresh: 15, xLabel: '理論株価との差(%) →', yLabel: 'ROE% →', fontSize: 9 },
       },
       {
-        id: 3, title: '③ 成長性系（赤字・Q異常）',
-        note: 'Y軸: 売上成長率%(stonks-silo, cap 150%) | X軸: Runway(年,上限3)\nYThresh=20% XThresh=1年 | ●Q計算不可(赤字) ◎Q異常値(Q>5)',
+        id: 3, title: '③ 成長性（赤字など）',
+        note: '縦は売上の伸び（%。−50〜150%に収める）、横は手元の資金がもつ年数（3年まで）。赤字などで RICE が計算できない銘柄。白い縁の点は、営業CFが利益の5倍を超えて RICE を計算しない銘柄。資金の年数が無い銘柄は3年の所に置く。',
         points: m3,
-        opts: { xMin: 0, xMax: 3, xThresh: 1, yMin: -50, yMax: 150, yThresh: 20, xLabel: 'Runway(年) →', yLabel: '成長率% →', fontSize: 8 },
+        opts: { xMin: 0, xMax: 3, xThresh: 1, yMin: -50, yMax: 150, yThresh: 20, xLabel: '資金がもつ年数 →', yLabel: '成長率% →', fontSize: 8 },
       },
       {
-        id: 4, title: '④ キャッシュ創出力系（FCFマージン）',
-        note: 'Y軸: FCFマージン% | X軸: 乖離率%\nYThresh=15% XThresh=0%（cap 50%）',
+        id: 4, title: '④ 現金を生む力（FCF マージン）',
+        note: '縦は FCF マージン（FCF ÷ 売上。15%以上＝高い、50%まで）、横は理論株価との差（右ほど割安）。計算の基準にした FCF を使うので、赤字の銘柄は売上の8%で補った値のことがある。',
         points: m4,
-        opts: { xMin: -80, xMax: 100, xThresh: 0, yMin: -5, yMax: 50, yThresh: 15, xLabel: '乖離率 →', yLabel: 'FCFマージン% →', svgH: 340, fontSize: 7 },
+        opts: { xMin: -80, xMax: 100, xThresh: 0, yMin: -5, yMax: 50, yThresh: 15, xLabel: '理論株価との差(%) →', yLabel: 'FCFマージン% →', svgH: 340, fontSize: 7 },
       },
     ];
 
