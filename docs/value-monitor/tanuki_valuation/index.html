@@ -138,6 +138,24 @@
 
     #status-msg{text-align:center;padding:40px;color:var(--mut);font-size:13px}
 
+    /* スマホ幅（2026-12-27）: ヘッダーの副題を折り返す・銘柄の列を固定して右の列を読めるようにする */
+    @media (max-width:640px){
+      .shell{padding:0 14px 48px}
+      .site-header-inner{flex-wrap:wrap;min-width:0;max-width:100%}
+      .site-header-inner .logo{flex-wrap:wrap;min-width:0}
+      .site-header-inner .logo-subtitle{white-space:normal}
+      .hero-subtitle{text-align:left}
+      tbody td,thead th{padding:6px 8px}
+      tbody td:first-child,thead th:first-child{position:sticky;left:0;z-index:2;max-width:92px;white-space:normal}
+      tbody td:first-child{background:var(--bg)}
+      thead th:first-child{background:var(--sur2)}
+      tbody td:first-child .bdgs{display:block;white-space:nowrap}
+      tbody td:first-child .bdgs .badge{margin:0 3px 0 0}
+      .method-grid,.legend-grid{grid-template-columns:1fr}
+      .legend-card,.method-card{padding:14px 12px}
+      .legend-formula{overflow-wrap:anywhere}
+    }
+
   </style>
   <link rel="stylesheet" href="../../common/site-theme.css">
 </head>
@@ -154,10 +172,10 @@
 
   <div class="hero">
     <p class="hero-subtitle">
-      SEC の実績から将来のフリーキャッシュフローを見積もり、3段階の DCF で今の価値に割り戻して、1株あたりの理論株価を出す。割引率は10%に固定（β込みは参考）。成長オプション・受注残・手元の現金などを足す。FCF の基準（5年平均か直近2年平均か）は銘柄ごとに自動で選ぶ。
+      SEC の実績から将来のフリーキャッシュフロー（FCF。本業で稼いだ現金から設備投資を引いた残り）を見積もり、今の価値に割り戻して（DCF）、1株あたりの理論株価を出す。割引率は10%に固定（β込みは参考）。成長オプション・受注残・手元の現金を足し、借入を引く。FCF の基準は、5年平均と直近2年平均から銘柄ごとに自動で決める。
     </p>
     <div class="formula-preview">
-      <code>P<sub>t</sub> = V<sub>0</sub> × (1 + α) + RPO<sub>PV</sub> + GO<sub>PV</sub> &nbsp;|&nbsp; RICE = (G × VC_Factor × Q × CF) / WACC</code>
+      <code>理論株価 =（FCF の現在価値 + 受注残の上乗せ + 成長オプション）÷ 株式数 + 1株あたりの純現金</code>
     </div>
   </div>
 
@@ -168,11 +186,11 @@
     </div>
     <div class="stat-item">
       <div class="stat-value" id="avg-moat">--</div>
-      <div class="stat-label"><span data-info="tvidx_avg_moat">平均 Moat</span></div>
+      <div class="stat-label"><span data-info-text="競争上の強さ（0〜1）の平均。測れる指標が2つ未満で中立の0.5を置いた銘柄（※印）は、平均に入れていません。">平均 Moat</span></div>
     </div>
     <div class="stat-item">
       <div class="stat-value" id="avg-rice">--</div>
-      <div class="stat-label"><span data-info="tvidx_avg_rice">平均 RICE</span></div>
+      <div class="stat-label"><span data-info-text="投資の効率（RICE）の平均。RICE が計算できない銘柄（消費関連・公益・金融などの業種と、データが足りない銘柄）は入れていません。大きな値の銘柄に引っ張られやすい単純平均です。">平均 RICE</span></div>
     </div>
   </div>
 
@@ -183,17 +201,17 @@
           <th data-col="ticker"  data-type="str"  style="text-align:left">TICKER</th>
           <th data-col="score"   data-type="str"  style="text-align:left" title="TANUKI Score の判定（理論株価との差に、事業の質・買う時期のよさ・期待の段階を合わせたもの）">判定<br><span style="font-weight:400;opacity:.6">SCORE</span></th>
           <th data-col="price"   data-type="num">現在株価</th>
-          <th data-col="ivps"    data-type="num">理論株価<br><span style="font-weight:400;opacity:.6">BASE</span><span data-info="tvidx_ivps_base"></span></th>
-          <th data-col="ivps_beta" data-type="num">理論株価<br><span style="font-weight:400;opacity:.6">β込み</span><span data-info="tvidx_ivps_beta"></span></th>
+          <th data-col="ivps"    data-type="num">理論株価<br><span style="font-weight:400;opacity:.6">BASE</span><span data-info-text="割引率を10%に固定して計算した、1株あたりの理論株価。この画面のメインの値で、市場の値動きの大きさ（β）は入れていません。"></span></th>
+          <th data-col="ivps_beta" data-type="num">理論株価<br><span style="font-weight:400;opacity:.6">β込み</span><span data-info-text="割引率に、その銘柄の値動きの大きさ（β）を入れて計算した参考値。βが1より大きいほど割引率が上がり、理論株価は低くなります。"></span></th>
           <th data-col="upside"  data-type="num">乖離率<span data-info="tvidx_upside"></span></th>
-          <th data-col="moat"    data-type="num">Moat<span data-info="tvidx_moat"></span></th>
-          <th data-col="rice"    data-type="num" class="col-rice grp-border">RICE<br><span style="font-weight:400;opacity:.7">base</span><span data-info="tvidx_rice"></span></th>
+          <th data-col="moat"    data-type="num">Moat<span data-info-text="競争上の強さ（堀）を0〜1で表した点数。粗利率・資本の利益率（ROIC）が10%を上回る幅・FCF マージンの3つから作ります。高いほど、高い成長が続く年数を長く置きます（3〜7年）。※は測れる指標が2つ未満で、中立の0.5を置いた銘柄です。"></span></th>
+          <th data-col="rice"    data-type="num" class="col-rice grp-border">RICE<br><span style="font-weight:400;opacity:.7">base</span><span data-info-text="投資の効率。成長率に、投資が売上の伸びに変わる割合などを掛けた値です。3以上を高効率、1〜3を中効率、1未満を低効率とみます。「—」は計算の対象にしない業種か、データが足りない銘柄です。"></span></th>
           <th data-col="rice_per" data-type="num">RICE/PER<span data-info="tvidx_rice_per"></span></th>
           <th data-col="ma200"   data-type="num">200MA<br><span style="font-weight:400;opacity:.6">乖離</span><span data-info="tvidx_ma200"></span></th>
-          <th data-col="growth"  data-type="num">成長率<br><span style="font-weight:400;opacity:.6">BASE</span><span data-info="tvidx_growth"></span></th>
-          <th data-col="wacc"    data-type="num" class="grp-border">株主資本<br>コスト(Ke)<span data-info="tvidx_wacc"></span></th>
-          <th data-col="q"       data-type="num">Q<br><span style="font-weight:400;opacity:.6">OCF/NI</span><span data-info="tvidx_q"></span></th>
-          <th data-col="cf"      data-type="num">CF<br><span style="font-weight:400;opacity:.6">投資効率</span><span data-info="tvidx_cf"></span></th>
+          <th data-col="growth"  data-type="num">成長率<br><span style="font-weight:400;opacity:.6">BASE</span><span data-info-text="理論株価の計算で、高い成長が続く期間に使う年間の成長率。事業ごとに設定した成長率、または、設定が無い銘柄は過去の売上の伸びと業界の平均などから出した推奨成長率です。"></span></th>
+          <th data-col="wacc"    data-type="num" class="grp-border">株主資本<br>コスト(Ke)<span data-info-text="株主が求める利回り。4.3% + β × 5.7% で計算します。「β込み」の理論株価の割引率に使い、メインの理論株価（10%固定）には使いません。"></span></th>
+          <th data-col="q"       data-type="num">Q<br><span style="font-weight:400;opacity:.6">OCF/NI</span><span data-info-text="営業キャッシュフロー ÷（純利益 + 株式報酬）の直近3年平均。1以上なら、利益がしっかり現金になっています。"></span></th>
+          <th data-col="cf"      data-type="num">CF<br><span style="font-weight:400;opacity:.6">投資効率</span><span data-info-text="投資の効率。設備・研究開発・販売にかけた費用（売上に対する割合）が、翌年の売上の伸びに何倍で返ってきたかの直近3年平均。上限は10です。"></span></th>
           <th data-col="date"    data-type="str"  class="grp-border">更新日</th>
         </tr>
       </thead>
@@ -209,8 +227,8 @@
     <summary>この画面について（何を、どう読むか）</summary>
     <div class="terms-body"><dl>
       <dt>問い</dt><dd>この銘柄の理論株価はいくらで、今の株価と比べて割安か割高か。その理論株価はどう組み立てたか。</dd>
-      <dt>考え方</dt><dd>会社が将来生み出すお金（フリーキャッシュフロー）を SEC の実績から見積もり、今の価値に割り戻す（3段階 DCF）。割引率は10%に固定し、市場の気分（β）を入れない値をメインにする。そこに成長の見込み・未実現の事業（成長オプション）・手元の現金などを足す。</dd>
-      <dt>読み方</dt><dd>乖離率がプラスなら割安、マイナスなら割高。β込みは参考値。RICE は、投資がどれだけ効率よく成長に変わっているかを銘柄どうしで比べる値。判定の色は全画面共通（緑＝前向き・黄＝中立／様子見・赤＝慎重・灰＝判定しない。同じ色の中は塗り＝強い、枠線＝弱い）。</dd>
+      <dt>考え方</dt><dd>会社が将来生み出すお金（フリーキャッシュフロー）を SEC の実績から見積もり、今の価値に割り戻す（DCF）。割引率は10%に固定し、市場の気分（β）を入れない値をメインにする。そこに受注残の上乗せ・まだ実現していない事業（成長オプション）・手元の現金を足し、借入を引く。</dd>
+      <dt>読み方</dt><dd>乖離率がプラスなら割安、マイナスなら割高。β込みは参考値。銘柄名の横の 2YR・SEG・GO は、計算の前提の印（意味は下の「用語と計算方法」に）。RICE は、投資がどれだけ効率よく成長に変わっているかを銘柄どうしで比べる値。判定の色は全画面共通（緑＝前向き・黄＝中立／様子見・赤＝慎重・灰＝判定しない。同じ色の中は塗り＝強い、枠線＝弱い）。</dd>
       <dt>この画面では分からないこと</dt><dd>今買うべきかの判定の理由（TANUKI Score）、市場の期待の段階（HYPE Core）、調整後 EPS の質（EPS Analyzer）。</dd>
     </dl></div>
   </details>
@@ -223,35 +241,35 @@
     <div class="method-grid">
       <div class="method-card">
         <h3>割引率（メインは10%固定・β込みは参考）</h3>
-        <p>メインの理論株価は割引率を10%（Rm）に固定し、βを入れない。参考の「β込み」は銘柄別βで株主資本コスト（Ke）を出して割り引く。高β銘柄ほど厳しく割り引かれる。<br><code>Ke = Rf + β × (Rm - Rf)</code></p>
+        <p>メインの理論株価は割引率を10%（Rm）に固定し、βを入れない。参考の「β込み」は、銘柄ごとの値動きの大きさ（β）から株主が求める利回り（Ke）を出して割り引く。値動きの大きい銘柄ほど割引率が高く、理論株価は低くなる。<br><code>Ke = 4.3% + β × 5.7%</code></p>
       </div>
       <div class="method-card">
-        <h3>FCFベース自動判定</h3>
-        <p>直近2年/5年平均の変動係数(CV)が閾値を超えると<code>recent_2yr</code>を自動採用。成長企業のFCF急拡大を適切に反映。</p>
+        <h3>FCF の基準の決め方</h3>
+        <p>過去5年の FCF のばらつきが小さければ5年平均、大きければ直近2年平均を使う。境目の近くでは2つを混ぜる。赤字の年や急な減少があるときは別の決まりで選び直し、直近1年だけを使うこともある。5年平均も2年平均も赤字の銘柄は、売上の8%を基準に置く。研究開発費の多い銘柄は、その一部を投資とみなして足し戻す。</p>
       </div>
       <div class="method-card">
-        <h3>3段階DCF</h3>
-        <p>高成長期→移行期→永続成長の3段階で鈍化カーブを表現。銘柄ごとに成熟プロファイルを設定可能。<br><code>maturity_config.py</code></p>
+        <h3>DCF の形（3種類）</h3>
+        <p>多くの銘柄は「高い成長の期間、その後ずっと続くゆるやかな成長」の2段階。成長がとても速い銘柄は、高い成長率を年ごとに下げていく形（逓減）。個別に設定した一部の銘柄は、間に移行の期間を置く3段階。どれを使ったかは個別ページに出る。</p>
       </div>
       <div class="method-card">
-        <h3>セグメント加重成長率 / 推奨成長率</h3>
-        <p>10-K開示のセグメント別売上構成比×成長率で企業固有のCAGRを算出。FCF CAGRより優先される。セグメント未設定銘柄は<strong>推奨成長率</strong>（rev CAGR / 業界ベンチマーク / g_fundamentalの中央値 × HYPE Coreフェーズ重み付き平均の平均値）をDCFに自動適用。</p>
+        <h3>成長率の決め方</h3>
+        <p>事業ごとの売上を SEC から機械的に読める一部の銘柄は、その実績の伸び（15〜50%の範囲に収める）。それ以外で、事業ごとの成長率を手で設定した銘柄は、売上の構成比で平均した値。設定が無い銘柄は<strong>推奨成長率</strong>（過去の売上の伸び・直近1年の伸び・利益の再投資から見た伸び・業界の平均を重みを付けて平均し、伸びが特に速い銘柄は業界平均との中間に寄せた値）を使う。</p>
       </div>
       <div class="method-card">
         <h3>成長オプション（仮説セグメント）</h3>
-        <p>TAM × 侵入率 × マージン × 確率を割引しV₀への加算項として計上。未実現事業の期待価値を反映。</p>
+        <p>まだ売上になっていない事業の期待値。市場の大きさ（TAM）× 取れる割合 × 利益率 × 実現する確率を、今の価値に割り引いて足す。設定した一部の銘柄だけ。</p>
       </div>
       <div class="method-card">
-        <h3>α 成長期待プレミアム</h3>
-        <p>ROE平均 × 内部留保率から個別成長率を算出しWACC比で質的補正を適用。セクター別上限（mega_tech:1.0 / Technology:0.8 / Healthcare:0.7等）。<br><code>α = (ROE × 0.6 / WACC) × 0.7</code></p>
+        <h3>α（参考の値。理論株価には使わない）</h3>
+        <p>自己資本の利益率（ROE）と利益の再投資から見た質の上乗せ。以前は理論株価に掛けていたが、二重に数える心配があるため 2026-06-26 に掛けるのをやめた。今は個別ページに参考として出すだけ。</p>
       </div>
       <div class="method-card">
         <h3>RICE（投資効率指標）</h3>
-        <p>投資が成長として再生産される質と効率を測定。<br><code>RICE = (G × VC_Factor × Q × CF) / WACC</code><br>Q=OCF÷(純利益+SBC)、CF=売上成長÷投資強度（1年ラグ）</p>
+        <p>投資がどれだけ効率よく成長に変わっているか。<br><code>RICE = 成長率 × 価値の係数 × Q × CF ÷ 10%</code><br>価値の係数は ROIC÷資本コスト（0.3〜2倍に収める）。Q と CF は下の説明に。</p>
       </div>
       <div class="method-card">
-        <h3>RPO補正 / BS評価補正</h3>
-        <p>前年比超過の非連続需要分×利益率でPV化。αの外に加算。赤字企業はゼロ。ネットキャッシュ/純負債を1株あたり価値に加算。</p>
+        <h3>受注残と純現金の足し引き</h3>
+        <p>契約済みでまだ売上になっていない額（受注残、RPO）のうち、売上の伸びを上回って増えた分に利益率を掛けて足す。主にソフトウェアの会社が対象で、赤字の会社はゼロ。手元の現金から借入を引いた額（純現金）を1株あたりで足し、借入のほうが多ければ引く。</p>
       </div>
     </div>
   </div>
@@ -262,18 +280,18 @@
 
       <!-- 列の説明 -->
       <div class="legend-card">
-        <h3>📊 テーブル列の説明</h3>
+        <h3>表の列</h3>
 
         <div class="legend-item">
           <div class="legend-term">理論株価 BASE</div>
-          <div class="legend-desc">BASEシナリオ（セグメント加重成長率 × 1.0）で計算した1株あたり本質的価値。WACC=Rm固定（10%）のβなし版。現在株価との差が「乖離率」として表示される。</div>
-          <div class="legend-formula">P_t = V₀ × (1 + α) ÷ 株式数 + RPO_PV ÷ 株式数 + GO_PV ÷ 株式数 + BS補正</div>
+          <div class="legend-desc">標準の成長率のまま、割引率10%で計算した1株あたりの価値。この画面のメインの値で、今の株価との差が「乖離率」。</div>
+          <div class="legend-formula">理論株価 =（FCF の現在価値 + 受注残の上乗せ + 成長オプション）÷ 株式数 + 1株あたりの純現金</div>
         </div>
 
         <div class="legend-item">
           <div class="legend-term">理論株価 β込み</div>
-          <div class="legend-desc">銘柄ごとのβを反映したWACCで計算した理論株価。β込みWACCはリスク感応度が高い銘柄ほど低く算出される。BASEとの差がβリスクプレミアムの影響を示す。</div>
-          <div class="legend-formula">WACC_β = Rf(4.3%) + β × (Rm-Rf)(5.7%)</div>
+          <div class="legend-desc">銘柄ごとの値動きの大きさ（β）を割引率に入れた参考値。βが大きい銘柄ほど割引率が高くなり、理論株価は低くなる。BASE との差が、値動きの大きさを割り引いた分。</div>
+          <div class="legend-formula">割引率 = 4.3% + β × 5.7%</div>
         </div>
 
         <div class="legend-item">
@@ -286,24 +304,24 @@
           <div class="legend-term">200MA乖離</div>
           <div class="legend-desc">（現在株価 − 200日移動平均）÷ 200日移動平均。プラスなら200日MAより上（強気トレンド）、マイナスなら下（弱気トレンド）。長期的な水準感の参考値。</div>
           <div class="legend-formula">200MA乖離 = (現在株価 − 200日MA) / 200日MA</div>
-          <div class="legend-note">yfinanceから取得。パイプライン実行時点の値。</div>
+          <div class="legend-note">毎日の終値から計算。最後に理論株価を計算した時点の値。</div>
         </div>
 
         <div class="legend-item">
           <div class="legend-term">成長率 BASE <span class="tag tag-mut">G</span></div>
-          <div class="legend-desc">TANUKIが使用するBASEシナリオの高成長期成長率。セグメント加重成長率（segment_config.py設定値）が優先される。セグメント未設定銘柄は推奨成長率（中央値ベース × HYPE Coreフェーズ補正の平均）を自動適用（列末尾に「推奨値・中央値を自動適用」と表示）。RICEのGとして使用される。</div>
-          <div class="legend-note">Bull = BASE × 1.2 / Bear = BASE × 0.7</div>
+          <div class="legend-desc">高い成長が続く期間に使う年間の成長率。決め方は上の「成長率の決め方」のとおり。RICE の計算にも使う。</div>
+          <div class="legend-note">強気の場合は BASE × 1.2、弱気の場合は BASE × 0.7（FCF の利益率が悪化している銘柄はさらに下げる）</div>
         </div>
 
         <div class="legend-item">
           <div class="legend-term">株主資本コスト（Ke）</div>
-          <div class="legend-desc">CAPM で出した資本コスト。「理論株価 β込み」の割引率に使い、メインの理論株価（10%固定・βなし）には使わない。高いほど将来の FCF が厳しく割り引かれる。銘柄別βは beta_config.json で設定。</div>
-          <div class="legend-formula">Ke = Rf + β × (Rm − Rf) &nbsp; Rf=4.3% / Rm=10%</div>
+          <div class="legend-desc">CAPM で出した資本コスト。「理論株価 β込み」の割引率に使い、メインの理論株価（10%固定・βなし）には使わない。高いほど将来の FCF が厳しく割り引かれる。βは yfinance の値を 0.3〜2.5 の範囲に収めたもので、値が無い銘柄は株価から計算するか業種の平均を使う。</div>
+          <div class="legend-formula">Ke = 4.3%（金利） + β ×（10% − 4.3%）</div>
         </div>
 
         <div class="legend-item">
           <div class="legend-term">Moat</div>
-          <div class="legend-desc">経済的な濠（競争優位）の強さ。粗利率・ROIC の超過幅（資本コスト比）・FCF マージンの3つを合わせた 0〜1 の点数。高いほど DCF の高成長期（Phase1）を長く置く。有効な指標が2つ未満の銘柄は中立の 0.5（※印）で、平均 Moat には入れない。</div>
+          <div class="legend-desc">競争上の強さ（堀）。粗利率（重み40%）・ROIC が10%を上回る幅（40%）・FCF マージン（20%）を合わせた 0〜1 の点数。高いほど、高い成長が続く年数を長く置く（3〜7年）。有効な指標が2つ未満の銘柄は中立の 0.5（※印）で、平均 Moat には入れない。</div>
         </div>
 
         <div class="legend-item">
@@ -314,95 +332,81 @@
 
       <!-- α・RICE・Q・CF -->
       <div class="legend-card">
-        <h3>🔢 指標の説明（α / RICE / Q / CF）</h3>
-
-        <div class="legend-item">
-          <div class="legend-term">α（アルファ）<span class="tag tag-amb">セクター別上限</span></div>
-          <div class="legend-desc">成長期待プレミアム。ROE平均から個別の成長率ポテンシャルを推定し、市場期待リターン（Rm=10%）との比率で質的補正を加える。高いほど「ROEが高く成長余力がある」企業。セクター別キャップ（mega_tech=1.0 / Technology=0.8 / Healthcare=0.7 / Utilities=0.5等）。</div>
-          <div class="legend-formula">α = min(sector_cap, ROE_avg × 0.6 / Rm × 0.7)</div>
-          <div class="legend-note">α=cap（キャップ適用）= 極めて高いROE。例: NVDA（mega_tech=1.0）/ LLY（Healthcare=0.7）</div>
-        </div>
+        <h3>RICE とその中身</h3>
 
         <div class="legend-item">
           <div class="legend-term">RICE <span class="tag tag-grn">投資効率指標</span></div>
-          <div class="legend-desc">Reinvestment & Compounding Efficiency。投資が成長として再生産される質と効率を測定する純粋な投資効率指標。銘柄間の相対比較に使用。高いほど「少ない投資で高い成長を再生産している」。</div>
-          <div class="legend-formula">RICE = (G × VC_Factor × Q × CF) / WACC</div>
-          <div class="legend-note">G=BASEシナリオ成長率 / VC_Factor=clamp(ROIC/WACC, 0.3, 2.0) / Q=OCF転換効率 / CF=投資再生産効率</div>
+          <div class="legend-desc">投資がどれだけ効率よく成長に変わっているか（Reinvestment &amp; Compounding Efficiency）。高いほど、少ない投資で高い成長を続けている。目安は3以上が高効率、1〜3が中効率、1未満が低効率。消費関連・公益・金融などの業種は、投資の中身が違うので計算しない。</div>
+          <div class="legend-formula">RICE = 成長率 × 価値の係数 × Q × CF ÷ 10%</div>
+          <div class="legend-note">価値の係数は、投下資本の利益率（ROIC）が資本コストの何倍か（0.3〜2倍に収める）</div>
         </div>
 
         <div class="legend-item">
-          <div class="legend-term">RICE/PER <span class="tag tag-grn">割安・割高スクリーニング</span></div>
-          <div class="legend-desc">投資効率（RICE）を現在の株価収益率（PER）で割った指標。値が高いほど「投資効率の割にPERが低い＝割安」を示す。赤字企業や極端なPERの銘柄は「—」で表示。</div>
+          <div class="legend-term">RICE/PER <span class="tag tag-grn">割安さとの組み合わせ</span></div>
+          <div class="legend-desc">RICE を PER（株価が1株利益の何倍か）で割った値。高いほど、投資の効率のわりに株価が安い。赤字で PER が出ない銘柄は「—」。</div>
           <div class="legend-formula">RICE/PER = RICE ÷ PER（GAAP・TTM）</div>
-          <div class="legend-note">PERは倍率の部品（SEC、時価総額÷TTM純利益）の値。赤字は空。</div>
+          <div class="legend-note">PER は時価総額 ÷ 直近4四半期の純利益（SEC）。</div>
         </div>
 
         <div class="legend-item">
-          <div class="legend-term">Q（OCF/NI）<span class="tag tag-mut">キャッシュ転換効率</span></div>
-          <div class="legend-desc">営業キャッシュフロー ÷ 純利益の直近3年平均。1.0以上なら会計利益がしっかりキャッシュに変換されている。SBC（株式報酬）が多い企業はQ>1になりやすい。</div>
-          <div class="legend-formula">Q = OCF ÷ (純利益 + SBC)（直近3年平均）</div>
-          <div class="legend-note">Q&lt;1: キャッシュ化が不十分 / Q&gt;2: 利益以上のキャッシュ創出</div>
+          <div class="legend-term">Q（OCF/NI）<span class="tag tag-mut">利益が現金になる割合</span></div>
+          <div class="legend-desc">本業で入った現金が、会計上の利益の何倍か。1以上なら、利益がしっかり現金になっている。現金の出ない費用である株式報酬（SBC）は、利益に足し戻してから比べる。</div>
+          <div class="legend-formula">Q = 営業キャッシュフロー ÷（純利益 + 株式報酬）　直近3年平均</div>
+          <div class="legend-note">1未満は現金になりにくい。5を超える値は異常とみて RICE を計算しない</div>
         </div>
 
         <div class="legend-item">
-          <div class="legend-term">CF（投資効率）<span class="tag tag-mut">投資再生産効率</span></div>
-          <div class="legend-desc">「1単位の投資強度が翌年の売上成長率に何単位変換されたか」を示す。1年ラグで計算（t年の投資 → t+1年の売上成長）。投資強度 = (R&D + CapEx + 販売・マーケティング費) ÷ 売上。</div>
-          <div class="legend-formula">CF = 売上成長率(t+1) ÷ 投資強度(t)　※直近3点平均</div>
-          <div class="legend-note">投資強度 = (R&D + CapEx + S&M) / Revenue<br>R&D/CapExが極小でも成長する軽資産型企業はCFが高くなる傾向</div>
+          <div class="legend-term">CF（投資効率）<span class="tag tag-mut">投資が売上に変わる割合</span></div>
+          <div class="legend-desc">設備・研究開発・販売にかけた費用（売上に対する割合）が、翌年の売上の伸びに何倍で返ってきたか。</div>
+          <div class="legend-formula">CF = 翌年の売上の伸び ÷ {（設備投資 + 研究開発費 + 販売費）÷ 売上}　直近3年平均</div>
+          <div class="legend-note">1年ごとの値は最大10に抑える。投資が少なくても伸びる会社は高くなりやすい</div>
         </div>
       </div>
 
       <!-- バッジの説明 -->
       <div class="legend-card">
-        <h3>🏷️ バッジの説明</h3>
+        <h3>銘柄名の横の印</h3>
 
         <div class="legend-item">
           <div class="legend-term"><span class="badge fcf2" style="font-size:11px;padding:2px 8px">2YR</span></div>
-          <div class="legend-desc">FCFベースに「直近2年平均」を採用。変動係数(CV)が閾値0.5を超えた場合に自動適用。直近のFCF急拡大を反映し、5年平均より高い値になることが多い。</div>
-          <div class="legend-note">非表示の場合は「5年平均（avg_5yr）」を採用。</div>
+          <div class="legend-desc">FCF の基準が「直近2年平均」寄り。過去5年の FCF のばらつきが大きい（変動係数がおよそ0.5以上の）銘柄に付く。</div>
+          <div class="legend-note">印が無ければ「5年平均」寄り（ごく一部は直近1年）。境目の近くでは2つを混ぜている。</div>
         </div>
 
         <div class="legend-item">
           <div class="legend-term"><span class="badge seg" style="font-size:11px;padding:2px 8px">SEG</span></div>
-          <div class="legend-desc">成長率にセグメント加重成長率を採用。10-K開示のセグメント別売上 × Koichi設定成長率の加重平均。FCF CAGRより企業の実態を反映するため最優先される。SEGバッジがない銘柄でも、推奨成長率（rev CAGR・業界ベンチマーク・g_fundamentalの中央値 × HYPE Coreフェーズ補正）がDCFに自動適用される場合は「推奨値・中央値を自動適用」と表示される。</div>
-          <div class="legend-note">segment_config.pyで銘柄ごとに設定。</div>
+          <div class="legend-desc">成長率に、事業ごとに手で設定した値か、その設定が無い銘柄の推奨成長率を使っている。どちらを使ったかは、個別ページの成長率の根拠に「自動適用済」と出るかどうかで分かる。印が無い銘柄は、事業ごとの売上を SEC から機械的に読んだ実績の伸びを使っている。</div>
         </div>
 
         <div class="legend-item">
           <div class="legend-term"><span class="badge go" style="font-size:11px;padding:2px 8px">GO</span></div>
-          <div class="legend-desc">成長オプション（Growth Option）が設定されている銘柄。現時点では存在しない「仮説セグメント」（例: Sovereign AI、Robotaxi）のTAM × 侵入率 × マージン × 確率を割引してV₀に加算。</div>
-          <div class="legend-note">segment_config.pyのGROWTH_OPTIONSで銘柄ごとに設定。</div>
-        </div>
-
-        <div class="legend-item">
-          <div class="legend-term">バッジなし</div>
-          <div class="legend-desc">セグメント設定・成長オプション・2年FCF採用のいずれもない銘柄。FCF CAGRまたはデフォルト成長率を使用。</div>
+          <div class="legend-desc">成長オプション（Growth Option）を設定した銘柄。まだ売上になっていない事業（例: ロボタクシー）の期待値を理論株価に足している。</div>
         </div>
       </div>
 
       <!-- 読み方・注意事項 -->
       <div class="legend-card">
-        <h3>⚠️ 読み方と注意事項</h3>
+        <h3>読み方の注意</h3>
 
         <div class="legend-item">
           <div class="legend-term">RICEは絶対値ではなく相対比較で使う</div>
-          <div class="legend-desc">RICEは「投資効率の純粋な測定指標」として設計されている。単独では割高・割安を判定できず、銘柄間の相対比較（どの銘柄が効率よく成長を再生産しているか）に使用する。</div>
+          <div class="legend-desc">RICE は投資の効率だけを測る。これだけでは割高・割安は分からないので、銘柄どうしを比べるときに使う。</div>
           <div class="legend-note">割高・割安と事業の質を合わせた判定は <a href="../tanuki_score/" style="color:var(--acc)">TANUKI Score</a> で行う。</div>
         </div>
 
         <div class="legend-item">
-          <div class="legend-term">理論株価は「本質的価値の推定値」</div>
-          <div class="legend-desc">TANUKIの理論株価はβなし・市場心理独立の本質的価値（Layer 1）を算出している。市場が常にこの価格に収束するわけではなく、あくまで投資判断の参考値として使用する。</div>
+          <div class="legend-term">理論株価は前提を置いた推定値</div>
+          <div class="legend-desc">成長率や年数の前提が変われば大きく動く。株価が必ずこの値に近づくわけではなく、判断の材料の1つとして使う。</div>
         </div>
 
         <div class="legend-item">
-          <div class="legend-term">RKLB / ASTS / SOUN などの赤字企業</div>
-          <div class="legend-desc">FCFがマイナスの銘柄は調整済みEPSからFCF実力値を推定して計算。推定値と実績値の乖離が大きい場合は信頼性に注意が必要。パイプラインログに警告が出る。</div>
+          <div class="legend-term">FCF が赤字の銘柄</div>
+          <div class="legend-desc">5年平均も2年平均も赤字の銘柄は、売上の8%を FCF の基準に置いて計算している。実績ではなく仮の値なので、理論株価は目安にとどまる（TANUKI Score では、売り・対象外でないかぎり WATCH にとどめる）。理論株価が0以下の銘柄と、データがそろわず理論株価を出していない銘柄は、この表に出ない。</div>
         </div>
 
         <div class="legend-item">
           <div class="legend-term">データソース</div>
-          <div class="legend-desc">財務データは SEC EDGAR（10-K/10-Q の XBRL）から週1回取り込む。株価・β・株式数は yfinance。理論株価は毎営業日、株価の更新の後に GitHub Actions で計算し直す。</div>
+          <div class="legend-desc">財務データは SEC EDGAR（10-K/10-Q の XBRL）から週1回取り込む。株価と β は yfinance。理論株価は毎営業日、株価の更新の後に GitHub Actions で計算し直す。</div>
         </div>
       </div>
 
@@ -540,13 +544,13 @@ function renderTable() {
     ].join('');
 
     tr.innerHTML = `
-      <td>${r.ticker}${badges}</td>
+      <td>${r.ticker}<span class="bdgs">${badges}</span></td>
       <td style="text-align:left">${scoreCell(r)}</td>
       <td>${fmtDlr(r.price)}</td>
       <td>${fmtDlr(r.ivps)}</td>
       <td>${r.ivps_beta > 0 ? fmtDlr(r.ivps_beta) : '—'}</td>
       <td class="${upsideClass}">${upsideTxt}</td>
-      <td${r.moatSource === 'neutral_fallback' ? ' title="有効指標が2未満のため中立フォールバック値（実測ではない）"' : ''}>${r.moat != null ? r.moat.toFixed(2) : '—'}${r.moatSource === 'neutral_fallback' ? '<span style="color:var(--mut,#888)">※</span>' : ''}</td>
+      <td${r.moatSource === 'neutral_fallback' ? ' title="測れる指標が2つ未満のため、中立の0.5を置いた（実測ではない）"' : ''}>${r.moat != null ? r.moat.toFixed(2) : '—'}${r.moatSource === 'neutral_fallback' ? '<span style="color:var(--mut,#888)">※</span>' : ''}</td>
       <td class="col-rice grp-border">${r.rice != null ? r.rice.toFixed(1) : '—'}</td>
       <td>${ricePERTxt}</td>
       <td class="${ma200Class}">${ma200Txt}</td>
@@ -599,7 +603,7 @@ async function loadTickers() {
   } catch(e) {}
 
   if (CANDIDATE_TICKERS.length === 0) {
-    tbody.innerHTML = '<tr><td colspan="11" style="text-align:center;padding:40px;color:var(--mut)">データがありません。パイプラインを実行してください。</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="11" style="text-align:center;padding:40px;color:var(--mut)">データがまだありません。</td></tr>';
     return;
   }
 
@@ -645,7 +649,7 @@ async function loadTickers() {
   const avgMoatEl = document.getElementById('avg-moat');
   if (avgMoatEl) {
     avgMoatEl.title = moatExcluded > 0
-      ? `中立フォールバック(測定不能)の${moatExcluded}銘柄を平均から除外`
+      ? `測れない${moatExcluded}銘柄を平均から除いた`
       : '';
   }
 
