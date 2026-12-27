@@ -439,6 +439,28 @@
     .ut-summary { color:var(--sub); font-size:11px; max-width:200px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 
     /* この画面について（全画面共通の型） */
+    .note{font-size:12px;color:var(--sub);line-height:1.8;margin:8px 0 0}
+    .note a{color:var(--acc)}
+    /* スマホ幅: 一覧は1銘柄を3段にする（列は減らさない） */
+    @media (max-width:700px){
+      #tail-list, #tail-list tbody{display:block;min-width:0}
+      #tail-list thead{display:none}
+      #tail-list tbody tr{display:grid;grid-template-columns:.9fr 1.25fr .8fr 1.35fr .7fr;gap:6px 8px;padding:10px 6px;border-bottom:1px solid var(--bdr);align-items:center}
+      #tail-list td{border:none;padding:0;min-width:0}
+      #tail-list td[colspan]{grid-column:1/-1}
+      #tail-list td[data-l]::before{content:attr(data-l);display:block;font-family:var(--mono);font-size:10px;color:var(--mut);line-height:1.5}
+      #tail-list tr:not(.empty-row)>td:nth-child(-n+3),#tail-list td:nth-child(10){grid-row:1}
+      #tail-list tr:not(.empty-row)>td:nth-child(1){grid-column:1}
+      #tail-list td:nth-child(2){grid-column:2;justify-self:start}
+      #tail-list td:nth-child(3){grid-column:3/4;white-space:nowrap}
+      #tail-list td:nth-child(10){grid-column:4/6;justify-self:end}
+      #tail-list .btn-detail,#tail-list .jnl-btn{white-space:nowrap;padding:5px 9px}
+      #tail-list td.ut-summary{grid-column:1/-1;max-width:none;white-space:normal;line-height:1.6}
+      #tail-list tr:not(.empty-row)>td:nth-child(n+5):nth-child(-n+9){grid-row:3;align-self:start}
+      #arch-list{min-width:0}
+      #arch-list th,#arch-list td{padding:7px 5px;font-size:11px;white-space:normal;letter-spacing:0}
+      .token-row{flex-wrap:wrap}
+    }
     .about{margin:28px 0 0;border:1px solid var(--bdr);background:var(--sur)}
     .about summary{padding:10px 14px;cursor:pointer;font-weight:600;font-size:13px}
     .about dl{margin:0;padding:4px 16px 12px;font-size:12px;line-height:1.8}
@@ -471,20 +493,20 @@
 <div class="shell">
   <nav data-sub-nav><a href="index.html" class="active">TAIL一覧</a><a href="decision_log.html">DECISION Log</a></nav>
 
-  <div class="sec" data-info="tail_overview">OVERVIEW</div>
+  <div class="sec">保有銘柄の一覧</div>
   <div class="tbl-wrap">
-    <table class="unified-table">
+    <table class="unified-table" id="tail-list">
       <thead>
         <tr>
-          <th>TICKER</th>
-          <th>TYPE</th>
-          <th title="決算ごとの AI レビューの点（TANUKI Score の判定とは別）">AIレビューの点</th>
+          <th>銘柄</th>
+          <th data-info-text="CORE＝投資テーゼを立てて長く持つ銘柄。SAT（SATELLITE）＝戦略と期間を決めて持つ銘柄。">種類</th>
+          <th data-info-text="決算ごとに AI が付けるテーゼの健全さ（0〜100点）と判定。71以上が緑、41以上が黄、40以下が赤。TANUKI Score の判定とは別のもの。">AIレビューの点</th>
           <th>サマリー</th>
-          <th title="楽観バイアス: AIレビューが過度に楽観的な兆候を検出した場合●">BIAS</th>
-          <th>乖離/損益</th>
-          <th title="DCF: BASEシナリオで現在株価を超える最短時期">DCF</th>
-          <th title="内部統制: SEC 10-Q Item4（10-Kの後は Item 9A）の開示統制の有効性。横の「出来事N」は直近1年の提出の印の件数">CTRL</th>
-          <th title="エグジット距離: エグジット条件までの距離（SATELLITEのみ）">EXIT</th>
+          <th data-info-text="●は、見方が楽観に寄っている兆しがあると AI がレビューの中で書いた銘柄。">楽観の警告</th>
+          <th data-info-text="CORE は理論株価との差（プラスなら割安）。SAT は取得単価からの損益。">理論株価との差／損益</th>
+          <th data-info-text="AI の標準シナリオ（BASE）で、理論価格がいまの株価を初めて上回るのは何年後か。1Y＝1年後、3Y＝3年後、5Y＝5年後。「超過」は5年後でも株価に届かない（株価が先に行きすぎている）。">株価に追いつく時期</th>
+          <th data-info-text="会社が SEC に開示した、開示統制の評価。OK＝有効、NG＝無効、?＝判定不能。横の「出来事」の数字は、直近1年の注意したい提出の件数。">内部統制</th>
+          <th data-info-text="エグジット条件までの近さを、AI がレビューで見立てたもの。SAT だけに出す。">出口までの近さ</th>
           <th>アクション</th>
         </tr>
       </thead>
@@ -493,40 +515,41 @@
       </tbody>
     </table>
   </div>
+  <p class="note">判定の意味: CONTINUE＝テーゼは健全／WATCH＝一部に懸念、次の決算で確かめる／REVISE＝テーゼの修正が必要／EXIT＝テーゼが崩れている。各列の読み方は、下の<a href="#terms" onclick="document.getElementById('terms').open=true">用語</a>にあります。</p>
 
   <!-- ── Decision Log link ── -->
-  <div class="sec" style="margin-top:40px" data-info="tail_decision_log">DECISION Log</div>
+  <div class="sec" style="margin-top:40px"><span>DECISION Log（判断の記録）</span></div>
   <div style="padding:10px 0 4px">
     <div id="dl-summary" style="font-family:var(--mono);font-size:11px;color:var(--mut)"></div>
   </div>
 
   <!-- ── Usage flow guide ── -->
   <div style="background:var(--sur);border:1px solid var(--bdr);border-radius:6px;padding:14px 20px;margin-top:24px">
-    <div style="font-family:var(--mono);font-size:9px;color:var(--core);letter-spacing:.15em;text-transform:uppercase;margin-bottom:10px">How to Use <span style="text-transform:none">TANUKI Tail</span></div>
+    <div style="font-family:var(--mono);font-size:9px;color:var(--core);letter-spacing:.15em;text-transform:uppercase;margin-bottom:10px"><span style="text-transform:none">TANUKI Tail の使い方</span></div>
     <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-family:var(--mono);font-size:12px;margin-bottom:10px">
-      <span style="background:rgba(240,165,0,.12);color:var(--core);border:1px solid rgba(240,165,0,.25);border-radius:3px;padding:3px 10px">① 投資仮説を登録</span>
+      <span style="background:rgba(240,165,0,.12);color:var(--core);border:1px solid rgba(240,165,0,.25);border-radius:3px;padding:3px 10px">① 投資テーゼを登録</span>
       <span style="color:var(--mut)">→</span>
-      <span style="background:rgba(74,158,255,.1);color:var(--sat,#4a9eff);border:1px solid rgba(74,158,255,.2);border-radius:3px;padding:3px 10px">② 決算ごとにGrokレビュー実行</span>
+      <span style="background:rgba(74,158,255,.1);color:var(--sat,#4a9eff);border:1px solid rgba(74,158,255,.2);border-radius:3px;padding:3px 10px">② 決算ごとに AI（Grok）がレビュー</span>
       <span style="color:var(--mut)">→</span>
-      <span style="background:rgba(255,255,255,.06);color:var(--sub);border:1px solid var(--bdr);border-radius:3px;padding:3px 10px">③ DECISION Logで判断記録</span>
+      <span style="background:rgba(255,255,255,.06);color:var(--sub);border:1px solid var(--bdr);border-radius:3px;padding:3px 10px">③ 決めたことを DECISION Log に記録</span>
     </div>
     <div id="review-staleness" style="font-family:var(--mono);font-size:11px;color:var(--mut);border-top:1px solid var(--bdr);padding-top:8px"></div>
   </div>
 
-  <div class="sec" style="margin-top:40px" data-info="tail_new_position">NEW POSITION</div>
+  <div class="sec" style="margin-top:40px" >新しい銘柄を登録する</div>
 
   <div class="form-card" id="form-card">
     <div class="token-row">
-      <label>GH TOKEN</label>
+      <label>GitHub のトークン</label>
       <input type="password" id="gh-token" placeholder="github_pat_xxxxxxxxxxxx (Fine-grained / actions:write)" autocomplete="off">
     </div>
     <div class="token-note">
-      Fine-grained PAT（対象リポジトリ限定・Actions: Read and write のみ）を使用してください。
-      書き込みはGitHub Actions経由で非同期に実行されます（反映まで数十秒〜数分）。
+      GitHub の Fine-grained PAT（このリポジトリだけ、権限は Actions: Read and write だけ）を使ってください。
+      登録は GitHub Actions を通して行われ、画面に出るまで数十秒〜数分かかります。
     </div>
     <div class="form-row" style="margin-bottom:20px">
       <div class="field" id="field-ticker">
-        <label>TICKER <span class="req">*</span></label>
+        <label>ティッカー <span class="req">*</span></label>
         <input type="text" id="inp-ticker" placeholder="例: PLTR" autocomplete="off">
         <span class="err">ティッカーを入力してください</span>
       </div>
@@ -574,8 +597,8 @@
       </div>
       <div class="kpi-notice">
         <strong>KPI について</strong><br>
-        KPI はフォーム登録後に Grok へのプロンプトで提案を生成し、確認後に <code>{ticker}_thesis.json</code> の
-        <code>kpis</code> フィールドへ追記します（Phase 1 ではフォームに含みません）。
+        見張る KPI（業績の指標）は、このフォームでは登録しません。登録のあとに AI（Grok）へ提案を求め、確かめてから
+        <code>{ticker}_thesis.json</code> の <code>kpis</code> に書き足します。
       </div>
     </div>
 
@@ -635,15 +658,15 @@
   <div style="margin-top:40px">
     <div class="archive-toggle" onclick="toggleArchive()">
       <span class="archive-arrow" id="archive-arrow">▶</span>
-      <span style="letter-spacing:.08em;font-size:11px">ARCHIVED POSITIONS</span>
+      <span style="letter-spacing:.08em;font-size:11px">登録を終えた銘柄</span>
       <span id="archive-count" style="color:var(--mut);font-size:10px"></span>
     </div>
     <div id="archive-body">
       <div class="tbl-wrap" style="margin-top:8px">
-        <table>
+        <table id="arch-list">
           <thead>
             <tr>
-              <th>TICKER</th><th>タイプ</th><th>テーゼ / 戦略名</th>
+              <th>銘柄</th><th>種類</th><th>テーゼ / 戦略名</th>
               <th>エントリー日</th><th class="num">エントリー価格</th>
             </tr>
           </thead>
@@ -681,38 +704,38 @@
     </div>
     <div style="padding:20px">
       <div class="jmod-field">
-        <label>TICKER</label>
+        <label>銘柄</label>
         <input type="text" id="jnl-ticker" readonly style="color:var(--acc);font-weight:600">
       </div>
       <div class="jmod-row">
         <div class="jmod-field">
-          <label>TYPE <span class="req">*</span></label>
+          <label>種類 <span class="req">*</span></label>
           <select id="jnl-type" onchange="onJnlTypeChange()">
-            <option value="entry">🟢 entry（買い）</option>
-            <option value="exit">🔴 exit（売り）</option>
-            <option value="thesis_revision">🔵 thesis_revision（テーゼ修正）</option>
-            <option value="watchlist">🟡 watchlist（監視強化）</option>
-            <option value="memo">⚪ memo（メモ）</option>
+            <option value="entry">🟢 買い</option>
+            <option value="exit">🔴 売り</option>
+            <option value="thesis_revision">🔵 テーゼの修正</option>
+            <option value="watchlist">🟡 監視（監視を強める）</option>
+            <option value="memo">⚪ メモ</option>
           </select>
         </div>
         <div class="jmod-field">
-          <label>DATE</label>
+          <label>日付</label>
           <input type="date" id="jnl-date">
         </div>
       </div>
       <div class="jmod-field">
-        <label>REASON <span class="req">*</span></label>
+        <label>理由 <span class="req">*</span></label>
         <textarea id="jnl-reason" placeholder="判断理由・背景を記入してください"></textarea>
       </div>
       <!-- entry / exit 追加項目 -->
       <div class="jmod-extra" id="jnl-trade-fields">
         <div class="jmod-row">
           <div class="jmod-field">
-            <label>PRICE（任意）</label>
+            <label>価格（任意）</label>
             <input type="number" id="jnl-price" placeholder="例: 136.77" step="0.01">
           </div>
           <div class="jmod-field">
-            <label>SHARES（任意）</label>
+            <label>株数（任意）</label>
             <input type="number" id="jnl-shares" placeholder="例: 50" step="1">
           </div>
         </div>
@@ -733,7 +756,7 @@
         </div>
       </div>
       <div class="jmod-field">
-        <label>TAGS（カンマ区切り・任意）</label>
+        <label>タグ（カンマ区切り・任意）</label>
         <input type="text" id="jnl-tags" placeholder="例: 決算後, 追加購入">
       </div>
       <div id="jnl-status" style="font-family:var(--mono);font-size:11px;margin-bottom:12px;display:none"></div>
@@ -762,14 +785,27 @@
 </div>
 
 <div class="shell" id="tail-about">
+  <details class="about" id="terms">
+    <summary>用語（判定・一覧の列の読み方）</summary>
+    <dl>
+      <dt>AIレビューの点と判定</dt><dd>決算ごとに AI（Grok）が、登録したテーゼ・エグジットの目安・業績の数字・景気の環境を読んで、テーゼの健全さを0〜100点で付け、判定を4つから選ぶ。点の色は71以上が緑、41以上が黄、40以下が赤。判定は点から機械的に決まるものではない。</dd>
+      <dt>CONTINUE・WATCH・REVISE・EXIT</dt><dd>CONTINUE＝テーゼは健全。WATCH＝一部に懸念があり、次の決算で確かめる。REVISE＝テーゼの修正が必要。EXIT＝テーゼが崩れている。ここの WATCH は、TANUKI Score の WATCH（持ち続け、買い増しは待つ）とは別のもの。</dd>
+      <dt>CORE・SATELLITE（SAT）</dt><dd>CORE＝投資テーゼを立てて長く持つ銘柄。SATELLITE＝戦略と期間を決めて持つ銘柄。</dd>
+      <dt>楽観バイアス</dt><dd>AI がレビューの中で、見方が楽観に寄っている兆しがあると書いた時に付く警告。</dd>
+      <dt>理論株価との差／損益</dt><dd>CORE は、理論株価がいまの株価より何％上か（プラスなら割安、マイナスなら割高）。SAT は、取得単価からの損益。同じ列でも意味が違う。</dd>
+      <dt>株価に追いつく時期（1Y・3Y・5Y・超過）</dt><dd>AI が置いた3つの見通し（悲観 BEAR・標準 BASE・楽観 BULL）のうち標準で、将来の理論価格がいまの株価を初めて上回る時期。「超過」は、5年後でも株価に届かない。将来の理論価格は、いまの理論株価を、AI がレビューで置いた売上の伸び（1〜3年目を3:2:1で重みづけした平均）で3年目まで、その後は長期の伸びで成長させた値。</dd>
+      <dt>内部統制</dt><dd>会社が SEC の 10-Q の Item 4（10-K の後は Item 9A）で開示する、開示統制が有効かどうかの評価。OK＝有効、NG＝無効、?＝判定不能。</dd>
+      <dt>出来事の印</dt><dd>直近1年に SEC へ出された、注意したい提出。決算の提出の遅れ、監査法人の交代、過去の決算は信頼できないという届出、債務の期限の前倒し、撤退・人員削減の費用、上場の基準の不適合、破産・管財、CEO・CFO の交代らしいもの。参考の表示で、判定には入れていない。</dd>
+      <dt>出口までの近さ</dt><dd>登録したエグジット条件に、いまどれだけ近いかの AI の見立て（遠・中・近）。数字から計算したものではない。</dd>
+    </dl>
+  </details>
   <details class="about">
     <summary>この画面について（何を、どう読むか）</summary>
     <dl>
       <dt>問い</dt><dd>保有している銘柄は、買った理由（投資テーゼ）どおりに進んでいるか。</dd>
       <dt>考え方</dt><dd>銘柄ごとに投資テーゼ・入る理由・出る目安を登録し、決算ごとに AI（Grok）がテーゼと照らしてレビューする。「AIレビューの点」はそのレビューの点で、TANUKI Score の判定とは別のもの。</dd>
-      <dt>読み方</dt><dd>Portfolio で全体と要注意の銘柄を見て、ここでその銘柄のテーゼとレビューを確かめ、判断したら DECISION Log に残す。過去の予測の振り返りでは、実績が予測より上なら「予測が低すぎた」、下なら「予測が高すぎた」と出す。</dd>
+      <dt>読み方</dt><dd>Portfolio で全体と要注意の銘柄を見て、ここでその銘柄のテーゼとレビューを確かめ、判断したら DECISION Log に残す。</dd>
       <dt>この画面では分からないこと</dt><dd>AI のレビューは楽観に偏ることがある（楽観バイアスの印で警告）。株価は日次、決算の数字は週1回。</dd>
-      <dt>用語: 内部統制</dt><dd>SEC の 10-Q の Item 4（10-K の後は Item 9A）で会社が開示する、開示統制の有効性の評価。OK＝有効、NG＝無効、?＝判定不能。</dd>
     </dl>
   </details>
 </div>
@@ -961,7 +997,7 @@ function loadJournal() {
       if (dlSummary && journalData.length > 0) {
         var last = journalData[0];
         var days = Math.floor((Date.now() - new Date(last.timestamp)) / 86400000);
-        dlSummary.textContent = '最終ログ: ' + days + '日前（' + (last.ticker || '—') + ' / ' + (last.type || '—') + '）';
+        dlSummary.textContent = '最後の記録: ' + days + '日前（' + (last.ticker || '—') + ' / ' + ({ entry: '買い', exit: '売り', thesis_revision: 'テーゼの修正', watchlist: '監視', memo: 'メモ' }[last.type] || last.type || '—') + '）';
       }
     });
 }
@@ -969,11 +1005,11 @@ function loadJournal() {
 function _updateReviewStaleness() {
   var el = document.getElementById('review-staleness');
   if (!el) return;
-  if (!journalData.length) { el.textContent = 'ログ未登録'; return; }
+  if (!journalData.length) { el.textContent = '判断の記録はまだありません'; return; }
   var latestTs = journalData[0].timestamp;
   var days = Math.floor((Date.now() - new Date(latestTs)) / 86400000);
   var color = days <= 30 ? 'var(--grn)' : days <= 90 ? 'var(--amb)' : 'var(--red)';
-  el.innerHTML = '前回レビューから <span style="color:' + color + ';font-size:14px;font-weight:700">' + days + '日</span> 経過（最終ログ: ' + latestTs.slice(0, 10) + '）';
+  el.innerHTML = '最後に判断を記録してから <span style="color:' + color + ';font-size:14px;font-weight:700">' + days + '日</span>（' + latestTs.slice(0, 10) + ' に記録。30日以内は緑、90日以内は黄、それより前は赤）';
 }
 
 function loadReviewQueue() {
@@ -1105,7 +1141,7 @@ function renderUnifiedTable(items) {
     // スコア
     var score  = s1 ? s1.health_score : null;
     var rec    = s1 ? (s1.recommendation || '') : '';
-    var sColor = score != null ? (score >= 70 ? 'var(--grn)' : score >= 50 ? 'var(--amb)' : 'var(--red)') : 'var(--mut)';
+    var sColor = score != null ? (score >= 71 ? 'var(--grn)' : score >= 41 ? 'var(--amb)' : 'var(--red)') : 'var(--mut)';   // 個別ページの scoreColor と同じ境目
     var recCls = rec ? 'rec-' + rec.toLowerCase() : '';
     var scoreHtml = score != null
       ? '<span class="ut-score" style="color:' + sColor + '">' + score + '</span>' +
@@ -1218,11 +1254,11 @@ function renderUnifiedTable(items) {
       '<td>' + typeBadge + '</td>',
       '<td>' + scoreHtml + '</td>',
       '<td class="ut-summary">' + summaryHtml + '</td>',
-      '<td>' + biasHtml + '</td>',
-      '<td>' + devHtml + '</td>',
-      '<td>' + dcfHtml + '</td>',
-      '<td>' + ctrlHtml + '</td>',
-      '<td>' + exitHtml + '</td>',
+      '<td data-l="楽観の警告">' + biasHtml + '</td>',
+      '<td data-l="' + (isSat ? '取得からの損益' : '理論株価との差') + '">' + devHtml + '</td>',
+      '<td data-l="追いつく">' + dcfHtml + '</td>',
+      '<td data-l="内部統制">' + ctrlHtml + '</td>',
+      '<td data-l="出口">' + exitHtml + '</td>',
       '<td>' + actHtml + '</td>',
       '</tr>'
     ].join('');

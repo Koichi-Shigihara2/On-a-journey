@@ -210,6 +210,17 @@
     @media (max-width: 480px) { .assm-grid { grid-template-columns: 1fr; } }
 
     /* この画面について（全画面共通の型） */
+    .note{font-size:12px;color:var(--sub);line-height:1.7;margin:8px 0 0}
+    .rec-ja{font-family:var(--sans);font-size:12px;font-weight:400;color:var(--sub)}
+    /* KPI予想: 1指標を2段にする。上の段に指標名と現在、下の段に3つの見通しの1年後・3年後（列は減らさない） */
+    .kpi-fc,.kpi-fc thead,.kpi-fc tbody{display:block}
+    .kpi-fc tr{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-bottom:1px solid rgba(30,40,64,.6);padding:4px 0}
+    .kpi-fc th,.kpi-fc td{border:none;padding:3px 2px;white-space:normal;font-size:11px}
+    .kpi-fc td:not(:first-child){font-size:11px;letter-spacing:-.03em}
+    .kpi-fc tr>:first-child{grid-column:1/5;text-align:left}
+    .kpi-fc tr>:nth-child(2){grid-column:5/7}
+    .kpi-fc tr>[colspan]{grid-column:1/-1}
+    .kpi-fc thead tr{background:var(--sur2)}
     .about{margin:28px 0 0;border:1px solid var(--bdr);background:var(--sur)}
     .about summary{padding:10px 14px;cursor:pointer;font-weight:600;font-size:13px}
     .about dl{margin:0;padding:4px 16px 12px;font-size:12px;line-height:1.8}
@@ -223,7 +234,7 @@
 <div id="auth-screen">
   <div class="auth-box">
     <div class="auth-title">TANUKI Tail</div>
-    <div class="auth-sub">DETAIL VIEW</div>
+    <div class="auth-sub">銘柄ごとの画面</div>
     <div class="auth-row">
       <input id="pw-input" type="password" class="auth-input" placeholder="Password">
       <button class="auth-btn" onclick="checkPassword()">→</button>
@@ -251,14 +262,31 @@
       <div class="no-data">読込中...</div>
     </div>
     <div class="shell">
+  <details class="about" id="terms">
+    <summary>用語（判定・見通し・内部統制の読み方）</summary>
+    <dl>
+      <dt>AIレビューの点と判定</dt><dd>決算ごとに AI（Grok）が、登録したテーゼ・エグジットの目安・業績の数字・景気の環境を読んで、テーゼの健全さを0〜100点で付け、判定を4つから選ぶ。点の色は71以上が緑、41以上が黄、40以下が赤。判定は点から機械的に決まるものではない。</dd>
+      <dt>CONTINUE・WATCH・REVISE・EXIT</dt><dd>CONTINUE＝テーゼは健全。WATCH＝一部に懸念があり、次の決算で確かめる。REVISE＝テーゼの修正が必要。EXIT＝テーゼが崩れている。ここの WATCH は、TANUKI Score の WATCH（持ち続け、買い増しは待つ）とは別のもの。</dd>
+      <dt>CORE・SATELLITE（SAT）</dt><dd>CORE＝投資テーゼを立てて長く持つ銘柄。SATELLITE＝戦略と期間を決めて持つ銘柄。</dd>
+      <dt>楽観バイアス</dt><dd>AI がレビューの中で、見方が楽観に寄っている兆しがあると書いた時に付く警告。</dd>
+      <dt>理論株価との差</dt><dd>理論株価がいまの株価より何％上か。プラスなら割安、マイナスなら割高。理論株価は TANUKI Valuation のもの。</dd>
+      <dt>BEAR・BASE・BULL</dt><dd>AI がレビューの時に置いた、悲観・標準・楽観の3つの見通し。</dd>
+      <dt>将来の理論価格</dt><dd>いまの理論株価を、AI がレビューで置いた売上の伸び（1〜3年目を3:2:1で重みづけした平均）で3年目まで、その後は長期の伸びで成長させた値。株価の予想ではない。緑の数字は、いまの株価を上回る。</dd>
+      <dt>業績見通し（KPI予想）</dt><dd>「現在」は最新の実績、1年後・3年後は AI の予想。「決算書の値」と付いた営業利益率・SBC（株式による報酬の費用）・希薄化後EPS は、現在の値を直近の四半期の決算書から取っている。</dd>
+      <dt>内部統制</dt><dd>会社が SEC の 10-Q の Item 4（10-K の後は Item 9A）で開示する、開示統制が有効かどうかの評価。</dd>
+      <dt>出来事の印</dt><dd>直近1年に SEC へ出された、注意したい提出。決算の提出の遅れ、監査法人の交代、過去の決算は信頼できないという届出、債務の期限の前倒し、撤退・人員削減の費用、上場の基準の不適合、破産・管財、CEO・CFO の交代らしいもの。参考の表示で、判定には入れていない。</dd>
+      <dt>マテリアルウィークネス・重要な不備</dt><dd>内部統制の弱点の呼び名。マテリアルウィークネス（material weakness）は、決算書の大きな誤りを防げないおそれがある弱点で、重い方。重要な不備（significant deficiency）は、それより軽いが注意が要るもの。</dd>
+      <dt>後付け</dt><dd>対象の四半期の次の決算が出た後に作ったレビュー。後の結果を知って書かれているおそれがあるので、点の推移と前の期との差には入れない。</dd>
+      <dt>決算の反映前</dt><dd>会社は新しい決算を発表したが、画面の数字とレビューはまだ前の四半期のもの。</dd>
+    </dl>
+  </details>
   <details class="about">
     <summary>この画面について（何を、どう読むか）</summary>
     <dl>
       <dt>問い</dt><dd>保有している銘柄は、買った理由（投資テーゼ）どおりに進んでいるか。</dd>
       <dt>考え方</dt><dd>銘柄ごとに投資テーゼ・入る理由・出る目安を登録し、決算ごとに AI（Grok）がテーゼと照らしてレビューする。「AIレビューの点」はそのレビューの点で、TANUKI Score の判定とは別のもの。</dd>
-      <dt>読み方</dt><dd>Portfolio で全体と要注意の銘柄を見て、ここでその銘柄のテーゼとレビューを確かめ、判断したら DECISION Log に残す。過去の予測の振り返りでは、実績が予測より上なら「予測が低すぎた」、下なら「予測が高すぎた」と出す。</dd>
+      <dt>読み方</dt><dd>Portfolio で全体と要注意の銘柄を見て、ここでその銘柄のテーゼとレビューを確かめ、判断したら DECISION Log に残す。</dd>
       <dt>この画面では分からないこと</dt><dd>AI のレビューは楽観に偏ることがある（楽観バイアスの印で警告）。株価は日次、決算の数字は週1回。</dd>
-      <dt>用語: 内部統制</dt><dd>SEC の 10-Q の Item 4（10-K の後は Item 9A）で会社が開示する、開示統制の有効性の評価。OK＝有効、NG＝無効、?＝判定不能。</dd>
     </dl>
   </details>
     </div>
@@ -469,6 +497,9 @@ function renderSubHeader() {
 /* ══════════════════════════════════
    セクション1: サマリーバー
 ══════════════════════════════════ */
+/* レビューの判定の意味（quarterly_review_generator.py の依頼文の定義どおり） */
+var REC_JA = { CONTINUE: 'テーゼは健全', WATCH: '一部に懸念、次の決算で確かめる', REVISE: 'テーゼの修正が必要', EXIT: 'テーゼが崩れている' };
+
 function buildSummaryBar() {
   var v    = S.val;
   var dev  = v ? v.upside_percent  : null;
@@ -482,17 +513,17 @@ function buildSummaryBar() {
 
   return '<div class="sec-hd">サマリー</div>' +
     '<div class="sum-bar">' +
-    sumItem('乖離率',
+    sumItem('理論株価との差（＋なら割安）',
       dev != null ? '<span style="color:' + devC + '">' + (dev >= 0 ? '+' : '') + dev.toFixed(1) + '%</span>'
                   : '<span style="color:var(--mut)">–</span>') +
-    sumItem('理論株価 IV',
+    sumItem('理論株価',
       iv  != null ? '$' + iv.toFixed(2)  : '<span style="color:var(--mut)">–</span>') +
     sumItem('現在株価',
       cp  != null ? '$' + cp.toFixed(2)  : '<span style="color:var(--mut)">–</span>') +
     sumItem('AIレビューの点 / 判定',
       sc != null
         ? '<span style="color:' + scoreColor(sc) + '">' + sc + '</span>' +
-          (rec ? ' <span class="rec-badge rec-' + rec.toLowerCase() + '" style="font-size:10px">' + esc(rec) + '</span>' : '')
+          (rec ? ' <span class="rec-badge rec-' + rec.toLowerCase() + '" style="font-size:10px">' + esc(rec) + '</span><span class="rec-ja">' + esc(REC_JA[rec] || '') + '</span>' : '')
         : '<span style="color:var(--mut)">–</span>') +
     '</div>';
 }
@@ -512,28 +543,28 @@ function buildThesis() {
   var ep     = th.entry_price != null ? '$' + Number(th.entry_price).toFixed(2) : '–';
 
   out += '<details>'; /* デフォルト閉 */
-  out += '<summary>' + esc(ticker) + ' — ' + (isCore ? 'CORE THESIS' : 'SAT STRATEGY') +
-    '（クリックで展開）</summary>';
+  out += '<summary>' + esc(ticker) + ' — ' + (isCore ? 'CORE（長期）のテーゼ' : 'SATELLITE（戦略）の内容') +
+    '（押すと開く）</summary>';
   out += '<div class="thesis-inner">';
 
   if (isCore) {
     out += '<div class="thesis-text">' + esc(th.thesis || '–') + '</div>';
     if (th.exit_guide)
-      out += '<div class="sub-label">EXIT GUIDE</div><div class="sub-block">' + esc(th.exit_guide) + '</div>';
+      out += '<div class="sub-label">エグジットの目安</div><div class="sub-block">' + esc(th.exit_guide) + '</div>';
     if (th.entry_story)
-      out += '<div class="sub-label">ENTRY STORY</div><div class="sub-block">' + esc(th.entry_story) + '</div>';
+      out += '<div class="sub-label">エントリーストーリー（なぜその時に買ったか）</div><div class="sub-block">' + esc(th.entry_story) + '</div>';
   } else {
     out += '<div class="thesis-text">' + esc(th.strategy_name || th.thesis || '–') + '</div>';
     if (th.exit_condition)
-      out += '<div class="sub-label">EXIT CONDITION</div><div class="sub-block">' + esc(th.exit_condition) + '</div>';
+      out += '<div class="sub-label">エグジット条件</div><div class="sub-block">' + esc(th.exit_condition) + '</div>';
     if (th.entry_condition)
-      out += '<div class="sub-label">ENTRY CONDITION</div><div class="sub-block">' + esc(th.entry_condition) + '</div>';
+      out += '<div class="sub-label">エントリー条件</div><div class="sub-block">' + esc(th.entry_condition) + '</div>';
   }
 
   out += '<div class="meta-row">' +
     '<span>登録日: ' + esc(th.entry_date || '–') + '</span>' +
     '<span>取得単価: ' + ep + '</span>' +
-    '<span>ステータス: ' + esc(th.status || '–') + '</span>' +
+    '<span>状態: ' + esc({ active: '保有中', archived: '登録を終えた' }[th.status] || th.status || '–') + '</span>' +
     '</div>';
 
   return out + '</div></details></div>';
@@ -613,7 +644,7 @@ function buildReview() {
   var ed    = s1.exit_distance || '';
   var edCls = ed.indexOf('遠') !== -1 ? 'ed-far' : ed.indexOf('近い') !== -1 ? 'ed-close' : 'ed-watch';
   if (ed)
-    out += '<div class="exit-row"><span class="exit-dist ' + edCls + '">' + esc(ed) + '</span>' +
+    out += '<div class="sec-sub">エグジット条件までの近さ（AI の見立て）</div><div class="exit-row"><span class="exit-dist ' + edCls + '">' + esc(ed) + '</span>' +
       '<span style="font-size:12px;color:var(--sub)">' + esc(s1.exit_distance_reason || '') + '</span></div>';
 
   var nkH = (s1.next_kpis || []).map(function (k) { return '<span class="nkpi-tag">' + esc(k) + '</span>'; }).join('');
@@ -641,7 +672,7 @@ function buildReview() {
    セクション4-右: DCFシナリオ（将来株価）
 ══════════════════════════════════ */
 function buildDcf() {
-  var out = '<div class="col-card"><div class="sec-hd" style="margin-top:0">DCFシナリオ</div>';
+  var out = '<div class="col-card"><div class="sec-hd" style="margin-top:0">将来の理論価格（3つの見通し）</div>';
 
   /* シナリオファイルあり → 将来株価テーブル */
   if (S.scenarios.bear || S.scenarios.base || S.scenarios.bull) {
@@ -682,9 +713,9 @@ function _buildFuturePriceTable(scd) {
   }).join('') + '</tr>';
 
   var scRows = [
-    { key: 'bear', label: '🐻 BEAR', cls: 'dcf-bear' },
-    { key: 'base', label: '📊 BASE', cls: 'dcf-base' },
-    { key: 'bull', label: '🐂 BULL', cls: 'dcf-bull' },
+    { key: 'bear', label: '🐻 BEAR 悲観', cls: 'dcf-bear' },
+    { key: 'base', label: '📊 BASE 標準', cls: 'dcf-base' },
+    { key: 'bull', label: '🐂 BULL 楽観', cls: 'dcf-bull' },
   ];
   var tbody = scRows.map(function (row) {
     var sd = scd[row.key];
@@ -703,17 +734,17 @@ function _buildFuturePriceTable(scd) {
       '<td colspan="3" style="text-align:center;color:var(--mut);font-size:10px;font-family:var(--mono)">← 緑字 = 現在株価超え</td></tr>'
     : '';
 
-  return (curPrice ? '<div class="muted-meta">現在株価: $' + Number(curPrice).toFixed(2) + ' / 将来理論価格</div>' : '') +
+  return (curPrice ? '<div class="muted-meta">現在株価: $' + Number(curPrice).toFixed(2) + '</div>' : '') +
     '<div class="tbl-wrap"><table class="dcf-tbl"><thead>' + thead + '</thead><tbody>' + tbody + cpRow + '</tbody></table></div>';
 }
 
 function _buildLegacyDcfTable(sc, s2) {
   var rows = [
-    { key: 'bear', label: '🐻 BEAR', cls: 'dcf-bear' },
-    { key: 'base', label: '📊 BASE', cls: 'dcf-base' },
-    { key: 'bull', label: '🐂 BULL', cls: 'dcf-bull' },
+    { key: 'bear', label: '🐻 BEAR 悲観', cls: 'dcf-bear' },
+    { key: 'base', label: '📊 BASE 標準', cls: 'dcf-base' },
+    { key: 'bull', label: '🐂 BULL 楽観', cls: 'dcf-bull' },
   ];
-  var cols = ['Y1成長率', 'Y2成長率', 'Y3成長率', 'Terminal利益率'];
+  var cols = ['1年目の売上の伸び', '2年目', '3年目', '将来の営業利益率'];
   var thead = '<tr><th></th>' + cols.map(function (c) { return '<th>' + c + '</th>'; }).join('') + '</tr>';
   var tbody = rows.map(function (row) {
     var s = sc[row.key] || {};
@@ -728,8 +759,8 @@ function _buildLegacyDcfTable(sc, s2) {
   var riskH = (s2.risk_factors    || []).map(function (r) { return '<li>' + esc(r) + '</li>'; }).join('');
   if (assH || riskH) {
     out += '<div class="assm-grid">';
-    if (assH)  out += '<div class="list-box"><div class="list-title">KEY ASSUMPTIONS</div><ul class="blist">' + assH + '</ul></div>';
-    if (riskH) out += '<div class="list-box"><div class="list-title neg">RISK FACTORS</div><ul class="blist neg">' + riskH + '</ul></div>';
+    if (assH)  out += '<div class="list-box"><div class="list-title">前提</div><ul class="blist">' + assH + '</ul></div>';
+    if (riskH) out += '<div class="list-box"><div class="list-title neg">リスク</div><ul class="blist neg">' + riskH + '</ul></div>';
     out += '</div>';
   }
   return out;
@@ -772,7 +803,7 @@ function buildAi() {
   var ha = c2.historical_analogy || {};
   if (ha.company) {
     out += '<div class="analogy-box" style="margin-top:14px">' +
-      '<div class="analogy-co">歴史的類比: ' + esc(ha.company) + '</div>' +
+      '<div class="analogy-co">過去の似た例: ' + esc(ha.company) + '</div>' +
       '<div class="analogy-row"><strong>類似点:</strong> ' + esc(ha.similarity || '—') + '</div>' +
       '<div class="analogy-row"><strong>その後:</strong> ' + esc(ha.outcome || '—') + '</div>' +
       '<div class="analogy-row"><strong>示唆:</strong> ' + esc(ha.implication || '—') + '</div>' +
@@ -858,7 +889,7 @@ function buildAiKpiForecast(rv) {
   var l2Keys = allKeys.filter(function (k) { return kpiL1Keys.indexOf(k) === -1; });
   var l1Keys = allKeys.filter(function (k) { return kpiL1Keys.indexOf(k) !== -1; });
 
-  var thead = '<tr><th>KPI</th><th>現在</th>' +
+  var thead = '<tr><th>指標</th><th>現在</th>' +
     ['bear', 'base', 'bull'].map(function (s) {
       return '<th class="dcf-' + s + '">' + s.toUpperCase() + '<br><span style="font-size:9px">1年後</span></th>' +
              '<th class="dcf-' + s + '">' + s.toUpperCase() + '<br><span style="font-size:9px">3年後</span></th>';
@@ -868,7 +899,7 @@ function buildAiKpiForecast(rv) {
     var fmt      = kpiFmt[kpiName];
     var curVal   = kpiCurrent[kpiName];
     var nameHtml = isL1
-      ? '<span style="color:var(--mut)">' + esc(kpiName) + '</span> <span style="font-size:9px;color:var(--mut)">(財務推計)</span>'
+      ? '<span style="color:var(--mut)">' + esc(kpiName) + '</span> <span style="font-size:9px;color:var(--mut)">（決算書の値）</span>'
       : esc(kpiName);
     return '<tr><td>' + nameHtml + '</td>' +
       '<td style="text-align:center;color:var(--sub)">' + fmtKv(curVal, fmt) + '</td>' +
@@ -886,7 +917,7 @@ function buildAiKpiForecast(rv) {
       l1Keys.map(function (k) { return buildRow(k, true); }).join('');
   }
 
-  return head + '<div class="tbl-wrap"><table class="dcf-tbl"><thead>' + thead + '</thead><tbody>' + body + '</tbody></table></div>';
+  return head + '<div class="tbl-wrap"><table class="dcf-tbl kpi-fc"><thead>' + thead + '</thead><tbody>' + body + '</tbody></table></div>';
 }
 
 /* ══════════════════════════════════
@@ -973,7 +1004,7 @@ function buildCtrl() {
     out += '</div>';
   });
 
-  if (!hasAny) out += '<div class="no-data">データなし（未取得 or CIK未登録）</div>';
+  if (!hasAny) out += '<div class="no-data">データなし（まだ取得していないか、SEC の登録番号が無い）</div>';
   return out;
 }
 
@@ -1027,7 +1058,7 @@ function buildHistory() {
 /* ─── スパークライン（KPI用） ─── */
 function buildSparkline(data, unit, height) {
   var H  = height || 160;
-  var W  = 560, PL = 50, PR = 14, PT = 10, PB = 24;
+  var W  = 340, PL = 50, PR = 22, PT = 22, PB = 24;   // 列の幅とほぼ同じにして、文字が縮まないようにする
   var cW = W - PL - PR, cH = H - PT - PB;
   var n  = data.length;
   if (!n) return '';
@@ -1049,23 +1080,23 @@ function buildSparkline(data, unit, height) {
 
   var showIs = {}; showIs[0] = true; showIs[n - 1] = true;
   var step = Math.max(1, Math.ceil(n / 4));
-  for (var j = 0; j < n; j += step) showIs[j] = true;
+  for (var j = 0; j < n; j += step) if (n - 1 - j >= step) showIs[j] = true;   // 最後の期の字と重なる所は出さない
   var xLbls = data.map(function (d, i) {
     return showIs[i]
-      ? '<text x="' + xAt(i).toFixed(1) + '" y="' + (H - 4) + '" text-anchor="middle" font-size="8" fill="var(--mut)">' + d.quarter + '</text>'
+      ? '<text x="' + xAt(i).toFixed(1) + '" y="' + (H - 4) + '" text-anchor="middle" font-size="10" fill="var(--mut)">' + d.quarter + '</text>'
       : '';
   }).join('');
 
   var yLbls =
-    '<text x="' + (PL - 3) + '" y="' + (PT + 4)  + '" text-anchor="end" font-size="9" fill="var(--mut)">' + formatVal(maxV, unit) + '</text>' +
-    '<text x="' + (PL - 3) + '" y="' + (PT + cH) + '" text-anchor="end" font-size="9" fill="var(--mut)">' + formatVal(minV, unit) + '</text>';
+    '<text x="' + (PL - 3) + '" y="' + (PT + 4)  + '" text-anchor="end" font-size="10" fill="var(--mut)">' + formatVal(maxV, unit) + '</text>' +
+    '<text x="' + (PL - 3) + '" y="' + (PT + cH) + '" text-anchor="end" font-size="10" fill="var(--mut)">' + formatVal(minV, unit) + '</text>';
 
   var lx  = xAt(n - 1), ly = yAt(data[n - 1].value);
-  var anc = lx > W * 0.72 ? 'end' : 'start';
-  var lxO = anc === 'end' ? -6 : 6;
-  var lyA = ly < PT + 14 ? ly + 12 : ly - 4;
+  var anc = 'end';
+  var lxO = 18;
+  var lyA = (n > 1 && data[n - 2].value > data[n - 1].value) ? ly + 15 : ly - 8;   // 線が来る側を避けて置く
   var lastLbl = '<text x="' + (lx + lxO).toFixed(1) + '" y="' + lyA.toFixed(1) + '" text-anchor="' + anc +
-    '" font-size="10" fill="var(--acc)" font-weight="bold">' + formatVal(data[n - 1].value, unit) + '</text>';
+    '" font-size="11" fill="var(--acc)" font-weight="bold">' + formatVal(data[n - 1].value, unit) + '</text>';
 
   var midY = (PT + cH / 2).toFixed(1);
   var grid = '<line x1="' + PL + '" y1="' + midY + '" x2="' + (W - PR) + '" y2="' + midY + '" stroke="var(--bdr)" stroke-dasharray="3,3"/>';
@@ -1079,7 +1110,7 @@ function buildSparkline(data, unit, height) {
 /* ─── スコア推移ミニグラフ ─── */
 function buildScoreSparkline(data, height) {
   var H  = height || 100;
-  var W  = 560, PL = 30, PR = 10, PT = 8, PB = 20;
+  var W  = 340, PL = 30, PR = 22, PT = 18, PB = 20;
   var cW = W - PL - PR, cH = H - PT - PB;
   var n  = data.length;
   if (!n) return '';
@@ -1096,19 +1127,20 @@ function buildScoreSparkline(data, height) {
   var dots = data.map(function (d, i) {
     return '<circle cx="' + xAt(i).toFixed(1) + '" cy="' + yAt(d.value).toFixed(1) +
       '" r="' + (i === n - 1 ? 3.5 : 2) + '" fill="' + scoreColor(d.value) + '" stroke="var(--bg)" stroke-width="1.5">' +
-      '<title>' + d.quarter + ': ' + d.value + '</title></circle>';
+      '<title>' + d.quarter + ': ' + d.value + '</title></circle>' +
+      (n <= 10 ? '<text x="' + xAt(i).toFixed(1) + '" y="' + (yAt(d.value) - 7).toFixed(1) + '" text-anchor="middle" font-size="10" fill="var(--sub)">' + d.value + '</text>' : '');
   }).join('');
 
   var showIs = {}; showIs[0] = true; showIs[n - 1] = true;
   var xLbls = data.map(function (d, i) {
     return showIs[i]
-      ? '<text x="' + xAt(i).toFixed(1) + '" y="' + (H - 4) + '" text-anchor="middle" font-size="8" fill="var(--mut)">' + d.quarter + '</text>'
+      ? '<text x="' + xAt(i).toFixed(1) + '" y="' + (H - 4) + '" text-anchor="middle" font-size="10" fill="var(--mut)">' + d.quarter + '</text>'
       : '';
   }).join('');
 
   var yLbls =
-    '<text x="' + (PL - 3) + '" y="' + (PT + 4)  + '" text-anchor="end" font-size="9" fill="var(--mut)">' + maxV + '</text>' +
-    '<text x="' + (PL - 3) + '" y="' + (PT + cH) + '" text-anchor="end" font-size="9" fill="var(--mut)">' + minV + '</text>';
+    '<text x="' + (PL - 3) + '" y="' + (PT + 4)  + '" text-anchor="end" font-size="10" fill="var(--mut)">' + maxV + '</text>' +
+    '<text x="' + (PL - 3) + '" y="' + (PT + cH) + '" text-anchor="end" font-size="10" fill="var(--mut)">' + minV + '</text>';
 
   return '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;display:block">' +
     yLbls +
