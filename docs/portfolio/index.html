@@ -39,7 +39,7 @@
     nav.nav-links a:hover{color:var(--acc);border-bottom-color:var(--acc)}
 
     .last-updated{font-family:var(--mono);font-size:11px;color:var(--mut);text-align:right;padding:4px 16px;letter-spacing:.05em;border-bottom:1px solid var(--bdr)}
-    .last-updated::before{content:"保有の内容（株数・取得単価・現金）の更新日: "}
+    #last-updated::before{content:"保有の内容（株数・取得単価・現金）の更新日: "}
 
     /* Summary cards */
     .summary-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:24px 0}
@@ -146,9 +146,30 @@
     .hcc-meta{font-family:var(--mono);font-size:11px;color:var(--mut)}
     .hypemix-cand-empty{font-family:var(--mono);font-size:12px;color:var(--mut);background:var(--sur2);border:1px solid var(--bdr);border-radius:4px;padding:12px 16px}
 
+    /* PC 幅: 右端の「SCORE の判定」まで横に動かさずに見えるように、余白と長い見出しを詰める */
+    @media (min-width:1001px){ #table-section th,#table-section td{padding-left:7px;padding-right:7px} #table-section table{min-width:0} #table-section th{white-space:normal;letter-spacing:0;vertical-align:bottom} #table-section .cat-act{white-space:normal} }
+    .note{font-size:12px;color:var(--mut);line-height:1.7;margin:6px 0 0}
     @media(max-width:700px){
-      .summary-cards{grid-template-columns:repeat(2,1fr)}
-      .hypemix-charts{grid-template-columns:1fr}
+      .summary-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:16px 0}
+      .s-card{padding:12px}
+      .s-card-value{font-size:16px;letter-spacing:0;overflow-wrap:anywhere}
+      .shell{padding:0 12px 48px}
+      .sum-band{padding:10px 12px}
+      .hypemix-wrap{padding:14px 12px}
+      .hypemix-charts{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+      .hypemix-cand-chip{flex-wrap:wrap;gap:4px 10px}
+      /* 明細: 1銘柄を2段にする。上の段に銘柄・段階・判定、下の段に数字（列は減らさない） */
+      #table-section table,#table-section thead,#table-section tbody{display:block}
+      #table-section tr{display:grid;grid-template-columns:.75fr 1.5fr 1.5fr 1fr 1.05fr;border-bottom:1px solid var(--bdr);padding:6px 4px}
+      #table-section th,#table-section td{border:none;background:none;padding:2px 4px;min-width:0;font-size:11px;align-self:end}
+      #table-section th{white-space:normal;letter-spacing:0;line-height:1.4}
+      #table-section thead tr,#table-section tr.total-row,#table-section tr.cash-row{background:var(--sur2)}
+      #table-section tr>:nth-child(1),#table-section tr>:nth-child(11),#table-section tr>:nth-child(12){grid-row:1;align-self:start}
+      #table-section tr>:nth-child(1){grid-column:1}
+      #table-section tr>:nth-child(11){grid-column:2/4}
+      #table-section tr>:nth-child(12){grid-column:4/-1}
+      #table-section td.mono{letter-spacing:-.02em;white-space:normal;overflow-wrap:anywhere}
+      #table-section .cat-act{white-space:normal}
     }
   </style>
   <link rel="stylesheet" href="../common/site-theme.css">
@@ -185,11 +206,26 @@
   <div id="dist-section"></div>
   <div id="chart-section"></div>
 
+  <details class="about" id="terms">
+    <summary>用語（SCORE の判定・期待の段階・HYPEMIX など）</summary>
+    <dl>
+      <dt>SCORE の判定に使う点</dt><dd>ファンダ点（0〜100）＝売上の伸び・Rule of 40（売上の伸び率＋利益率）・EPS の伸び・FCF の4つに25点ずつ。資金の残りが12か月未満、株数の増えすぎは減点。タイミング点＝理論株価より割安なほど、市場が恐れているほど、期待の段階が早いほど高い。</dd>
+      <dt>BUY（買い増してよい）</dt><dd>ファンダ点が50以上で、株価が理論株価より20%を超えて割安、かつタイミング点が50以上。</dd>
+      <dt>WATCH（持ち続け、買い増しは待つ）</dt><dd>ファンダ点が50以上で理論株価より割安だが、BUY の条件には届かない。理論株価の信頼性が低い銘柄も、割安・割高にかかわらずここに入る。</dd>
+      <dt>HOLD（持ち続ける）</dt><dd>ファンダ点が25〜49。または、ファンダ点は50以上だが理論株価より割高で、TRIM の条件には当たらない。</dd>
+      <dt>TRIM（一部利確を検討）</dt><dd>ファンダ点が50以上で、理論株価より30%を超えて割高、かつ期待の段階が陶酔期か期待剥落期。</dd>
+      <dt>SELL（売却を検討）</dt><dd>事業の悪化（売上が前年割れで、Rule of 40 が20未満、FCF がマイナスか予想が基準の8割未満）。または下落の流れ（期待剥落期で、理論株価より20%を超えて割高、200日線より10%を超えて下、ファンダ点が50未満）。</dd>
+      <dt>PASS（対象外）・判定不能・—</dt><dd>PASS はファンダ点が25未満。判定不能は、株価が取れないか理論株価を出せない。「—」は SCORE のデータがまだ無い銘柄。</dd>
+      <dt>期待の段階（HYPE Core）</dt><dd>期待と実体（売上・利益）のずれを、株価の勢い（200日線との差・高値からの下げ・RSI）とアナリストの見方などから、銘柄ごとに月1回5つに分けたもの。失望/蓄積期＝期待がはがれ落ち、低迷している。期待覚醒期＝底から反発し、見直され始めた。期待拡大期＝実体の成長に合わせて上がっている（ほかのどれにも当たらない銘柄もここ）。陶酔期＝期待が実体を大きく上回り、過熱している。期待剥落期＝期待が崩れ、下げている。</dd>
+      <dt>HYPEMIX の判定（良好・要注意・危険）</dt><dd>陶酔期と期待剥落期の銘柄が、保有の銘柄数の40%以下なら良好、60%以下なら要注意、60%を超えたら危険。金額ではなく銘柄の数で数えるので、小さな保有も大きな保有も同じ1つになる。</dd>
+      <dt>倒産距離・信用の弱り</dt><dd>会社の価値が借金の返済の点をどれだけ上回っているか。小さいほど危ない。要注意は、借金が時価総額の半分以上あって倒産距離が1.5未満の会社など（決まりの全部は RATE Pulse の「個別企業の信用の弱り」）。</dd>
+    </dl>
+  </details>
   <details class="about">
     <summary>この画面について（何を、どう読むか）</summary>
     <dl>
       <dt>問い</dt><dd>いま持っている株は、買った理由どおりに進んでいるか。全体の偏りは大きすぎないか。次に何を仕込めるか。</dd>
-      <dt>考え方</dt><dd>保有と現金を合計し、各銘柄に TANUKI Valuation の理論株価・TANUKI Score の判定・HYPE Core の期待の段階を付ける。段階の偏り（陶酔期・期待剥落期が多い）に注意を出し、「SCORE が BUY × 早期の段階 × 未保有」を仕込み候補として出す。</dd>
+      <dt>考え方</dt><dd>保有と現金を合計し、各銘柄に TANUKI Valuation の理論株価・TANUKI Score の判定・HYPE Core の期待の段階を付ける。段階の偏り（陶酔期・期待剥落期が多い）に注意を出し、「SCORE が BUY × 早期の段階 × 未保有」を仕込み候補として、ファンダ点の高い順に5つまで出す。</dd>
       <dt>読み方</dt><dd>頭の帯で全体と要注意の銘柄を見て、明細で各銘柄を確かめ、TANUKI Tail でその銘柄のテーゼとレビューを見る。判断したら DECISION Log に残す。判定の言葉は保有中の言い方（例: TRIM →「一部利確を検討」）。色は全画面共通で、緑＝前向き・黄＝中立／様子見・赤＝慎重・灰＝判定しない（同じ色の中では塗り＝強い・枠線＝弱い）。</dd>
       <dt>この画面では分からないこと</dt><dd>テーゼが崩れていないか（TANUKI Tail）。株価は日次、決算の数字は週1回。</dd>
     </dl>
@@ -333,8 +369,8 @@ async function renderBand(rows, mix, cands) {
     <div class="sb-row"><span class="sb-k"><a href="../market-monitor/market-pulse/#buy">市場の買いの判断（MARKET Pulse）</a></span><span class="sb-v ${bv.cls}">${bv.text}</span></div>
     <div class="sb-row"><span class="sb-k">要注意の保有（SCORE が TRIM・SELL）</span><span class="sb-v"><b>${warn.length}</b> 銘柄${warn.length ? '（' + warn.map(r => `<a class="tkr-a" href="../value-monitor/tanuki_valuation/stock.html?ticker=${r.ticker}">${r.ticker}</a>: ${HELD_ACT[r.cat]}`).join('・') + '）' : ''}</span></div>
     <div class="sb-row"><span class="sb-k"><a href="../market-monitor/rates/#credit">信用の弱りが要注意の保有（RATE Pulse のクレジット）</a></span><span class="sb-v">${credit ? `<b>${credit.length}</b> 銘柄${credit.length ? '（' + credit.map(c => `<a class="tkr-a" href="../value-monitor/tanuki_valuation/stock.html?ticker=${c.ticker}">${c.ticker}</a>: 倒産距離 ${c.dd != null ? c.dd.toFixed(2) : '—'}${(c.sec || []).some(m => m.severe) ? '・SEC の届出' : ''}`).join('・') + '）' : ''}` : '—'}</span></div>
-    <div class="sb-row"><span class="sb-k"><a href="#hypemix-section">期待の段階の偏り</a></span><span class="sb-v">${mix ? `<span class="${mixCls}">${mix.badgeTxt}</span>（陶酔期・期待剥落期が保有の ${mix.s3s4pct.toFixed(0)}%）` : '—'}</span></div>
-    <div class="sb-row"><span class="sb-k">仕込み候補（SCORE BUY × 早期の段階 × 未保有）</span><span class="sb-v"><b>${cands.length}</b> 銘柄${cands.length ? '（' + cands.map(c => `<a class="tkr-a" href="../value-monitor/tanuki_valuation/stock.html?ticker=${c.ticker}">${c.ticker}</a>`).join('・') + '）' : ''}</span></div>
+    <div class="sb-row"><span class="sb-k"><a href="#hypemix-section">期待の段階の偏り</a></span><span class="sb-v">${mix ? `<span class="${mixCls}">${mix.badgeTxt}</span>（陶酔期・期待剥落期が、保有の銘柄数の ${mix.s3s4pct.toFixed(0)}%。40%以下なら良好、60%を超えると危険）` : '—'}</span></div>
+    <div class="sb-row"><span class="sb-k">仕込み候補（SCORE が BUY × 早期の段階 × 未保有。上位5つまで）</span><span class="sb-v"><b>${cands.length}</b> 銘柄${cands.length ? '（' + cands.map(c => `<a class="tkr-a" href="../value-monitor/tanuki_valuation/stock.html?ticker=${c.ticker}">${c.ticker}</a>`).join('・') + '）' : ''}</span></div>
   </div>`;
 }
 
@@ -563,7 +599,7 @@ function _renderBrokers() {
 function _renderTable() {
   const { rows, totalCost, totalValue, totalPnl, totalPnlPct, totalCashAll } = _pfState;
   const tableRows = rows.map(r => {
-    const m = CAT_META[r.cat] ?? CAT_META['PASS'];
+    const m = CAT_META[r.cat] ?? { badge:'badge-UNDETERMINED', label:'—' };   // データが無い銘柄を PASS（対象外）と出さない
     const sharesDisp = r.totalShares > 0 ? r.totalShares.toLocaleString() : '<span class="neu">—</span>';
     return `<tr>
       <td>
@@ -615,7 +651,8 @@ function _renderTable() {
         </tr></thead>
         <tbody>${tableRows}${totalRow}${cashRow}</tbody>
       </table>
-    </div>`;
+    </div>
+    <p class="note">「理論株価との差」はプラスなら割安、マイナスなら割高。判定と段階の意味は、下の<a href="#terms" onclick="document.getElementById('terms').open=true" style="color:var(--acc)">用語</a>にあります。</p>`;
 }
 
 // ── HYPEMIX ──
@@ -705,9 +742,9 @@ function renderHypemix(posAgg, hypeMap, tanukiMap, universeTickers) {
 
   const proposals = [];
   if (s3pct > 40)
-    proposals.push(`陶酔期の銘柄（${phaseMap['陶酔期'].join(', ')}）が過多です。一部利確を検討してください。`);
+    proposals.push(`陶酔期の銘柄（${phaseMap['陶酔期'].join(', ')}）が、保有の銘柄数の4割を超えています。一部利確を検討してください。`);
   if (s4pct > 40)
-    proposals.push(`期待剥落期の銘柄（${phaseMap['期待剥落期'].join(', ')}）が多い状態です。底打ちシグナルを確認してください。`);
+    proposals.push(`期待剥落期の銘柄（${phaseMap['期待剥落期'].join(', ')}）が、保有の銘柄数の4割を超えています。下げ止まりの兆しがあるかを HYPE Core で確かめてください。`);
 
   // PORT-LOGIC-1: 早期フェーズ不足時はDiscoverへの誘導ではなく、
   // 登録済み・分析済み銘柄からTANUKI SCORE BUY×早期フェーズの候補を直接提案する
@@ -717,17 +754,18 @@ function renderHypemix(posAgg, hypeMap, tanukiMap, universeTickers) {
     : [];
 
   if (!proposals.length && !showCandidates)
-    proposals.push('フェーズ分布はバランス良好です。');
+    proposals.push(badgeTxt === '良好' ? '期待の段階の分布は、バランスが取れています。'
+      : `陶酔期と期待剥落期を合わせると ${s3s4pct.toFixed(1)}% で、「${badgeTxt}」です。どちらか1つだけで4割を超えてはいません。`);
 
   const candidatesHtml = !showCandidates ? '' : buyCandidates.length > 0 ? `
-    <div class="hypemix-cand-hdr">仕込みゾーン候補（<span class="nm">TANUKI Score</span> BUY判定 × 早期フェーズ・未保有）</div>
+    <div class="hypemix-cand-hdr">仕込み候補（<span class="nm">TANUKI Score</span> が BUY × 早期の段階 × 未保有。ファンダ点の高い順に5つまで）</div>
     <div class="hypemix-cand-list">${buyCandidates.map(c => `
       <a class="hypemix-cand-chip" href="../value-monitor/tanuki_valuation/stock.html?ticker=${c.ticker}">
         <span class="cat-badge badge-BUY">${c.ticker}</span>
-        <span class="hcc-meta">乖離${c.upside!=null?(c.upside>=0?'+':'')+c.upside.toFixed(0)+'%':'—'} · F:${c.funda} T:${c.timing} · ${c.stageLabel}</span>
+        <span class="hcc-meta">理論株価との差 ${c.upside!=null?(c.upside>=0?'+':'')+c.upside.toFixed(0)+'%':'—'} · ファンダ点 ${c.funda} · タイミング点 ${c.timing} · ${c.stageLabel}</span>
       </a>`).join('')}</div>` : `
-    <div class="hypemix-cand-hdr">仕込みゾーン候補（<span class="nm">TANUKI Score</span> BUY判定 × 早期フェーズ・未保有）</div>
-    <div class="hypemix-cand-empty">BUY判定×仕込みゾーンの新規候補銘柄は現在ありません。</div>`;
+    <div class="hypemix-cand-hdr">仕込み候補（<span class="nm">TANUKI Score</span> が BUY × 早期の段階 × 未保有。ファンダ点の高い順に5つまで）</div>
+    <div class="hypemix-cand-empty">いま、この条件に当たる銘柄はありません。</div>`;
 
   const sec = document.getElementById('hypemix-section');
   if (!sec) return { badgeTxt, s3s4pct };
@@ -735,8 +773,8 @@ function renderHypemix(posAgg, hypeMap, tanukiMap, universeTickers) {
     <div class="sec">HYPEMIX（期待の段階の偏り）</div>
     <div class="hypemix-wrap">
       <div class="hypemix-hdr">
-        <span style="font-family:var(--mono);font-size:11px;color:var(--mut)">保有${total}銘柄のフェーズ分布</span>
-        <span class="hypemix-badge ${badgeCls}" data-info="port_hypemix_badge">${badgeTxt}</span>
+        <span style="font-family:var(--mono);font-size:11px;color:var(--mut)">保有${total}銘柄の、期待の段階ごとの割合（銘柄の数で数える）</span>
+        <span class="hypemix-badge ${badgeCls}" data-info-text="陶酔期と期待剥落期の銘柄が、保有の銘柄数の40%以下なら良好、60%以下なら要注意、60%を超えたら危険。">${badgeTxt}</span>
       </div>
       <div class="hypemix-charts">
         <div class="hypemix-chart-card">
@@ -749,6 +787,7 @@ function renderHypemix(posAgg, hypeMap, tanukiMap, universeTickers) {
         </div>
       </div>
       <div class="hypemix-dev">${devHtml}</div>
+      <p class="note" style="margin:0 0 12px">いまの割合 → 目標の割合（かっこ内は差）。差が +6 以上なら多すぎるので赤、−6 以下なら少ないので緑（増やす余地がある）。早期の段階＝失望/蓄積期・期待覚醒期・期待拡大期。</p>
       ${proposals.length ? `<div class="hypemix-proposal">${proposals.join('<br>')}</div>` : ''}
       ${candidatesHtml}
     </div>`;
