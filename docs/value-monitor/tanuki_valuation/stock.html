@@ -330,6 +330,12 @@ const ticker = params.get('ticker') || 'NVDA';
 let globalData = null;
 let companyNames = {};
 
+// 前提の印の kind ごとの見出しと用語解説のキー（銘柄名の分岐は無い。tests/test_premise_marks.py で固定）
+const PREMISE_KIND_HEAD = {
+  rd_capitalization: { label: 'R&Dの足し戻し', key: 'premise_rd' },
+  loan_in_investing: { label: '貸出の増加', key: 'premise_loan' },
+  iv_multiple: { label: '株価の3倍以上', key: 'premise_multiple' },
+};
 const fmt = (n) => n?.toFixed(2) ?? '—';
 const fmtInt = (n) => n?.toLocaleString() ?? '—';
 const fmtPct = (n) => n != null ? (n * 100).toFixed(1) + '%' : '—';
@@ -1299,8 +1305,8 @@ function render(d) {
       </div>` : ''}
       ${d.premise_marks && d.premise_marks.length ? `
       <div style="margin-bottom:16px;padding:10px 16px;background:rgba(251,191,36,0.08);border:1px solid rgba(251,191,36,0.4);border-radius:8px;font-size:12px;color:var(--yellow);line-height:1.6">
-        ⚠️ <strong>前提を確かめてから使ってください</strong>（誤りとは限りません。値は変えていません）<br>
-        ${d.premise_marks.map(m => `・${m.text}`).join('<br>')}
+        ⚠️ <strong>前提を確かめてから使ってください</strong>（誤りとは限りません。値は変えていません）<span style="margin-left:8px;font-size:11px;color:var(--mut)" data-info="premise_fcf_base">FCFの基準とは</span><br>
+        ${d.premise_marks.map(m => { const h = PREMISE_KIND_HEAD[m.kind]; return `・${h ? `<strong data-info="${h.key}">${h.label}</strong>: ` : ''}${m.text}`; }).join('<br>')}
       </div>` : ''}
       ${d.ocf_includes_discontinued ? `
       <div style="margin-bottom:16px;padding:10px 16px;background:rgba(251,191,36,0.08);border:1px solid rgba(251,191,36,0.4);border-radius:8px;font-size:12px;color:var(--yellow);line-height:1.6">

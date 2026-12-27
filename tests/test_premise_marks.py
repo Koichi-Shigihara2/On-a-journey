@@ -113,3 +113,23 @@ class TestBuild:
         src = inspect.getsource(pm)
         for t in ("FIG", "MELI", "JOBY", "SMCI"):
             assert f'"{t}"' not in src and f"'{t}'" not in src
+
+
+class TestStockHtmlKindHeads:
+    """stock.html の印の枠: 3つの kind すべてに見出しがあり、使うキーが glossary.json にある（2026-12-27）。"""
+
+    def _html(self):
+        import pathlib
+        root = pathlib.Path(__file__).resolve().parent.parent
+        return (root / "docs/value-monitor/tanuki_valuation/stock.html").read_text(encoding="utf-8"), \
+            json.loads((root / "docs/common/glossary.json").read_text(encoding="utf-8"))
+
+    def test_every_kind_has_head_and_glossary_key(self):
+        import re
+        html, gl = self._html()
+        block = re.search(r"const PREMISE_KIND_HEAD = \{(.*?)\};", html, re.S).group(1)
+        heads = dict(re.findall(r"(\w+):\s*\{ label: '[^']+', key: '(\w+)' \}", block))
+        assert set(heads) == {"rd_capitalization", "loan_in_investing", "iv_multiple"}
+        for key in list(heads.values()) + ["premise_fcf_base"]:
+            assert key in gl and gl[key]
+        assert 'data-info="premise_fcf_base"' in html
