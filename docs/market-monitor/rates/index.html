@@ -75,7 +75,20 @@
     .crbadge.bad{background:color-mix(in oklab,var(--red) 70%,transparent);color:#fff}
     .crbadge.mid{background:color-mix(in oklab,var(--amb) 25%,transparent)}
     .crbadge.good{background:color-mix(in oklab,var(--grn) 20%,transparent)}
-    @media(max-width:640px){.shell{padding:0 12px 40px}.card{padding:14px 12px}details.about dl{grid-template-columns:1fr;gap:2px}details.about dd{margin-bottom:8px}.verdict h1{font-size:18px}table.tight{font-size:12px}table.tight th,table.tight td{padding:4px 5px}}
+    @media(max-width:640px){.shell{padding:0 12px 40px}.card{padding:14px 12px}details.about dl{grid-template-columns:1fr;gap:2px}details.about dd{margin-bottom:8px}.verdict h1{font-size:18px}table.tight{font-size:12px}table.tight th,table.tight td{padding:4px 5px}
+      .verdict{padding:14px}.chip{padding:4px 9px}
+      .scroll table{font-size:12px}.scroll th,.scroll td{padding:6px 5px}.scroll th{white-space:normal;vertical-align:bottom;line-height:1.4}
+      #crRatings td:last-child,#distTable td:nth-child(n+2){white-space:normal}
+      #leadTable td:first-child,#leadTable th:first-child{min-width:7em}
+      /* 文の長い列は、数字の下の行に横いっぱいで出す（1文字ずつ縦に折れないように） */
+      #csWarn table,#csWarn tbody,#csWarn thead,#crRules table,#crRules tbody,#crRules thead{display:block}
+      #csWarn tr{display:grid;grid-template-columns:1fr 1fr 1.1fr 1.3fr;border-bottom:1px solid var(--bdr)}
+      #csWarn td,#csWarn th,#crRules td,#crRules th{border-bottom:none}
+      #csWarn td:last-child,#csWarn th:last-child{grid-column:1/-1;padding-top:0}
+      #crRules tr{display:grid;grid-template-columns:5.5em 1fr 1fr;border-bottom:1px solid var(--bdr)}
+      #crRules td:nth-child(2),#crRules th:nth-child(2){grid-column:1/-1;grid-row:2;padding-top:0}
+      .ends{gap:8px}.ends span:nth-child(2){text-align:center}
+    }
   </style>
 </head>
 <body data-tool="rates">
@@ -153,7 +166,7 @@
 
   <section class="card" id="credit">
     <h2><span>クレジット</span>社債の上乗せ金利：株の下げの危険は高まっているか</h2>
-    <p class="lead">社債の利回りが国債よりどれだけ高いか（スプレッド）を見ます。広がる速さで4段に分けます。先回りの合図ではなく、下げの危険がいま高まっているかを確かめる計器です。</p>
+    <p class="lead">社債の利回りが国債よりどれだけ高いか（スプレッド）を見ます。水準と広がる速さで4段（平常・注意・警戒・危機）に分けます。株の下げを先回りして知らせるものではなく、下げの危険がいま高まっているかを確かめるためのものです。</p>
     <div class="verdict na" id="crVerdict" style="margin:10px 0 6px"><h1 style="font-size:19px">読み込み中…</h1></div>
     <h3>いまの段の理由</h3>
     <ul class="plain" id="crHits"></ul>
@@ -170,10 +183,11 @@
     <div class="scroll" id="crRules"></div>
     <ul class="plain" id="crNotes" style="margin-top:8px"></ul>
     <h3>個別企業の信用の弱り（倒産距離）</h3>
-    <p class="small">株価と決算の数字から、会社の価値が借金の返済の点までどれだけ離れているか（倒産距離）を出します。小さいほど危ない。CDS の代わりの目安です。</p>
+    <p class="small">株価と決算の数字から、会社の価値が借金の返済の点までどれだけ離れているか（倒産距離）を出します。小さいほど危ない。CDS（社債の保険の値段）の代わりの目安です。要注意にする決まりは、表の下に書いています。</p>
     <div class="verdict na" id="csVerdict" style="margin:8px 0 6px"><h1 style="font-size:17px">読み込み中…</h1></div>
     <div class="scroll" id="csWarn"></div>
     <h3>SEC の届出の印（直近1年）</h3>
+    <p class="small">会社が SEC に出した届出のうち、信用や決算の信頼に関わるものを並べます。この表に出ただけでは「要注意」にはしません。</p>
     <div class="scroll" id="csSec"></div>
     <ul class="plain" id="csNotes" style="margin-top:8px"></ul>
     <h3>分からないこと</h3>
@@ -201,13 +215,24 @@
       <dt>テイラー則（目安の金利）</dt><dd>2 ＋ 物価 ＋ 0.5×（物価−2）＋ 2×（自然失業率−失業率）。水準ではなく、動いた向きと幅だけを使います。</dd>
       <dt>2年債 − 政策金利</dt><dd>2年債の利回りには、この先2年の政策金利の予想が入ります。実効FF金利より高ければ利上げ、低ければ利下げを市場が見込んでいます。</dd>
       <dt>SEP</dt><dd>FRB が3・6・9・12月の会合で出す経済見通し。参加者の見込みの中央値を使います。</dd>
-      <dt>サーム則</dt><dd>失業率の3か月平均が、直近12か月の最低からどれだけ上がったか。景気後退の始まりに上がります。</dd>
+      <dt>サーム則</dt><dd>失業率の3か月平均が、直近12か月の最低からどれだけ上がったか。景気後退の始まりに上がります。ふつうの目安は0.5%ですが、この画面では早めに気づくため0.3%を境目にします。</dd>
       <dt>実質金利</dt><dd>実効FF金利 − 公表済みのコアPCE前年比。過去の利上げは、これが中立の水準を超え、物価の伸びが上向きでなくなった会合で止まりました。</dd>
       <dt>中立の実質金利</dt><dd>景気を温めも冷やしもしない実質金利。SEP の「長期」の政策金利の中央値から目標の2%を引いて出します。</dd>
+      <dt>政策金利（上限・中値・実効FF金利）</dt><dd>FRB は政策金利を 0.25% の幅で決めます。上限はその幅の上の端、中値は真ん中。実効FF金利は、その幅の中で銀行どうしが実際に貸し借りした金利です。</dd>
+      <dt>FOMC</dt><dd>FRB が政策金利を決める会合。年8回あります。</dd>
+      <dt>判断月</dt><dd>判定に使った月。その月までに発表済みの数字だけを使います（コアPCEは2か月前、失業率は1か月前までの分）。</dd>
+      <dt>予防型・景気後退型の利下げ</dt><dd>予防型は、景気が崩れる前に、物価が落ち着いたのを見て行う利下げ。景気後退型は、失業が増えてから急いで行う利下げで、下げ幅が大きくなります。</dd>
+      <dt>景気後退の兆し（4つ目の問い）</dt><dd>次の3つを見ます。10年債の利回りが3か月物を下回る（逆イールド）。失業率が6か月で0.2ポイント以上上がる。Baa 格の社債の上乗せ金利が6か月で0.3ポイントを超えて広がる。</dd>
+      <dt>板ばさみ</dt><dd>物価高で利上げしたいのに、雇用が弱くて利下げもしたい状態。FRB の2つの目標がぶつかります。</dd>
       <dt>目標回帰</dt><dd>コアPCEが2%からどれだけ離れているかで、その先の戻り方を過去（1986年〜）の平均の速さで見込む方法。失業率は自然失業率への戻り方で同じように見込みます。</dd>
-      <dt>社債の上乗せ金利（スプレッド）</dt><dd>社債の利回りから、同じ長さの国債の利回りを引いたもの。会社が返せなくなる危険が高いと見られるほど広がります。ここでは ICE BofA の OAS（FRED）を使います。</dd>
+      <dt>社債の上乗せ金利（スプレッド）</dt><dd>社債の利回りから、同じ長さの国債の利回りを引いたもの。会社が返せなくなる危険が高いと見られるほど広がります。ここでは ICE BofA の OAS（満期より早く返される分を調整した差。FRED）を使います。</dd>
       <dt>ハイイールド社債（HY）</dt><dd>格付けが BB 以下の、投資適格に届かない会社の社債。上から BB・B・CCC 以下の順に危険が高くなります。</dd>
       <dt>投資適格</dt><dd>格付けが BBB 以上の社債。BBB はその下の端です。</dd>
+      <dt>Baa・Aaa（Moody's）</dt><dd>格付け会社 Moody's の呼び方。Aaa がいちばん上で、Baa は BBB にあたり、投資適格の下の端です。10年国債との差を出します。</dd>
+      <dt>HYG</dt><dd>ハイイールド社債にまとめて投資する ETF。社債の値段の動きを当日のうちに見るのに使います。上乗せ金利が広がると値段は下がります。</dd>
+      <dt>倒産距離</dt><dd>会社の価値が「借金の返済の点」（流動負債＋固定負債の半分）をどれだけ上回っているかを、会社の価値の1年の振れの何倍かで表したもの。0 に近いか負なら、返済の点に近いか下回っています。株価の振れと、この1年の株価の変化も使います。</dd>
+      <dt>借金 ÷ 時価総額</dt><dd>上の「借金の返済の点」を、株の時価総額で割ったもの。1 なら借金と時価総額が同じ大きさです。</dd>
+      <dt>要注意と、届出の印の違い</dt><dd>要注意は、倒産距離の決まりに当たるか、事業継続の疑義・破産・債務の期限の前倒しの届出がある会社。上場の基準の不適合・過去の決算は信頼できない・提出の遅れは、信用の弱りそのものではないので、届出の印に並べるだけにしています。</dd>
     </dl>
   </section>
 
@@ -430,7 +455,7 @@
     const c = A.cut, c1 = Z.cut, h = A.hike;
     $('limits').innerHTML = [
       `転換は ${A.all.turns}回しかなく、同じ転換の前の月を何度も数えています。兆しと数える境目も同じ期間を見て決めたので、これからの当たり方は上の割合より低いと考えてください。`,
-      '設計のときの試算では、両方に兆しが出た月で47%、何も見ない場合が29%でした。この画面の計算とは一致せず、原因は確かめきれていません。どちらでも「兆しが出ると転換が増えるが、外れも多い」という結論は同じです。',
+      '最初の試算では、両方に兆しが出た月で47%、何も見ない場合が29%でした。利上げか利下げかの姿勢が定まらない1985〜89年5月まで数えていた誤りで、1989年6月から数え直したのが上の表です。どちらでも「兆しが出ると転換が増えるが、外れも多い」という結論は同じです。',
       `利下げは早くは分かりません。3〜6か月前に兆しが出ていたのは、動きが ${c.vector}/${c.turns}回、市場が ${c.market}/${c.turns}回。1〜3か月前でも市場の ${c1.market}/${c1.turns}回が頼りで、市場が外せば一緒に外れます。利上げは、動きが ${h.vector}/${h.turns}回で先に兆しが出ていました。`,
       '「当局の見通し」は検証に入っていません。過去の会合の見通しが手元に無いためです。これを含めて兆しが2つ出た場合には、上の割合は当てはまりません。',
       '値は改定後のデータで、当時の速報値ではありません。速報値で数えれば成績は下がるはずです。'
@@ -454,33 +479,49 @@
     const s = d.scenarios.find(x => x.key === 'mid') || d.scenarios[0], ev = s.events || {}, inp = d.inputs, t = d.timeline;
     const lo = d.scenarios.find(x => x.key === 'low'), hi = d.scenarios.find(x => x.key === 'high');
     const yt = s.table || [], last = yt[yt.length - 1] || {};
+    const endM = t.months[t.months.length - 1], END = endM.slice(5) === '12' ? `${endM.slice(0, 4)}年末` : OLJ(endM);   // 予想の終わり
+    const pace = (d.cycle || {}).pace, UW = (d.params || {}).u_watch ?? 4.4;
     $('olVerdict').innerHTML = d.hiking
-      ? `<div style="display:grid;gap:4px"><div style="font-size:22px;font-weight:700">利上げ：あと${s.count}回、${OLJ(s.last)}まで（上限 ${OLP(s.peak_upper, 2)}）</div><div style="font-size:22px;font-weight:700;color:#f0b37e">利下げ：${s.cut ? OLJ(s.cut.month) + 'ごろから可能（実際の開始は過去0〜14か月後）' : '2029年末まで条件がそろわない'}</div></div><p style="margin-top:6px">下の1〜4の順に、過去のFRBの決まりへ今の数字を当てはめて出しています。毎日、最新の実績で計算し直します。</p>`
-      : `<h1 style="font-size:19px">いまは利上げの局面ではありません。</h1>`;
+      ? `<div style="display:grid;gap:4px"><div style="font-size:22px;font-weight:700">${s.count ? `利上げ：あと${s.count}回、${OLJ(s.last)}まで（上限 ${OLP(s.peak_upper, 2)}）` : `利上げ：もう終わった見込み（上限 ${OLP(s.peak_upper, 2)}）`}</div><div style="font-size:22px;font-weight:700;color:#f0b37e">利下げ：${s.cut ? OLJ(s.cut.month) + 'ごろから可能（実際の開始は過去0〜14か月後）' : END + 'まで条件がそろわない'}</div></div><p style="margin-top:6px">下の1〜4の順に、過去のFRBの決まりへ今の数字を当てはめて出しています。毎日、最新の実績で計算し直します。</p>`
+      : `<h1 style="font-size:19px">いまは利上げの局面ではありません。</h1><p>利下げの条件は、${s.cut ? OLJ(s.cut.month) + 'ごろにそろう見込みです' : END + 'までそろわない見込みです'}。</p>`;
     const lit = Object.values((d.unemployment || {}).lights || {}).filter(x => x.lit).length;
+    const rec3 = `景気後退の兆し（3つのうち）は${lit ? lit + 'つ出ている' : '出ていない'}`;
     const ri = m => t.months.indexOf(m), RR = k => s.series.real_rate[ri(k)], PC = k => s.series.core_pce[ri(k)];
     const cm = s.cut ? s.cut.month : null, st = s.stop || {};
+    // 物価の伸び（前年比）が6か月前より高いか。結論の文は決め打ちにせず、いまの値と道筋から選ぶ
+    const iP = ri(inp.core_pce.month), p6 = iP >= 6 ? s.series.core_pce[iP - 6] : null, rising = has(p6) ? inp.core_pce.value >= p6 : null;
+    const overU = t.months.find((m, i) => m > t.today && has(s.series.unemp[i]) && s.series.unemp[i] > UW) || null;
+    const step2 = !d.hiking ? `いまは利上げの局面ではない → <b>利上げの回数は数えない</b>。`
+      : `いまの差は ${OLP(RR(d.month), 2)}。止める水準は ${OLP(s.threshold)}（中立 ${OLP(inp.neutral_real)} ＋0.1）。` +
+        (s.count ? `${pace}か月に1回のペースで上げると、${OLJ(s.last)}の利上げ後の${st.month ? `${OLJ(st.month)}の会合で差が ${OLP(st.real_rate, 2)} になり、物価の伸びも鈍っている` : '会合でも条件に届かない'} → <b>あと${s.count}回（${OLJ(s.last)}まで）、上限 ${OLP(s.peak_upper, 2)} で終わり</b>。`
+          : `もう届いている → <b>利上げは終わった見込み（上限 ${OLP(s.peak_upper, 2)}）</b>。`);
+    const uNow = `いま ${OLP(inp.unemployment.value)} → ${cm ? OLJ(cm) + 'に ' + OLP(s.series.unemp[ri(cm)], 2) + '、' : ''}${last.year}年末に ${OLP(last.unemp, 2)}。`;
+    const step4 = uNow + (!overU ? `予想の終わり（${END}）まで${OLP(UW)}を超えない。` : `${OLP(UW)}を超えるのは${OLJ(overU)}ごろで、利下げの条件（3）が${cm && overU > cm ? 'そろった後' : 'そろう前'}。`) + rec3 + ' → ' +
+      (lit ? '<b>物価が鈍る前に、景気の悪化で利下げになる恐れがある（景気後退型）</b>。'
+        : cm && (!overU || overU > cm) ? '<b>物価が鈍るのを待ってからの利下げ（予防型）になる見込み</b>。'
+        : overU ? '<b>物価が鈍る前に、景気の悪化で利下げになる恐れがある（景気後退型）</b>。' : `<b>${END}までに利下げの条件はそろわず、景気も崩れない見込み</b>。`);
     const steps = [
-      ['1', '物価はいつ下がり始めるか', `物価（コアPCE）は2%から離れるほど、2%へ戻る力が強く働く。過去40年の平均の戻り方を当てはめる。`,
-        `いま ${OLP(inp.core_pce.value, 2)}（${OLJ(inp.core_pce.month)}）でまだ上昇中 → <b>${OLJ(ev.pce_turn)}ごろ上昇が止まる</b>。`],
-      ['2', '利上げはいつ終わるか', `過去5回の利上げ局面のうち4回は、「政策金利−物価」が景気に中立な水準（いま ${OLP(inp.neutral_real)}）前後に届き、物価の上昇が止まった会合で終わった。`,
-        `いまの差は ${OLP(RR(d.month), 2)}。止める水準を ${OLP(s.threshold)}（中立 ${OLP(inp.neutral_real)} ＋0.1）とし、3か月に1回のペースで上げると、${OLJ(s.last)}の利上げ後の${OLJ(st.month)}の会合で差が ${OLP(st.real_rate, 2)} になり、物価も下がっている → <b>あと${s.count}回（${OLJ(s.last)}まで）、上限 ${OLP(s.peak_upper, 2)} で終わり</b>。`],
-      ['3', '利下げはいつできるか', `過去の利下げは、「政策金利−物価」が2%以上で、物価が下がっている時に始まった（条件がそろってから0〜14か月後）。`,
-        `金利を ${OLP(s.peak_upper, 2)} に据え置いたまま物価が ${OLP(PC(cm), 2)} まで下がると差が2%に届く → <b>${cm ? OLJ(cm) + 'ごろ条件がそろう' : '2029年末までそろわない'}</b>。`],
-      ['4', 'その前に景気が崩れないか', `失業率が4.4%を超えると、物価が下がる前に景気後退型の利下げになる恐れ。失業率は自然な水準（${OLP(inp.natural)}）へ戻る過去の平均の速さと、利上げの効き目で見込む。`,
-        `いま ${OLP(inp.unemployment.value)} → ${cm ? OLJ(cm) + 'に ' + OLP(s.series.unemp[ri(cm)], 2) : ''}、${last.year}年末に ${OLP(last.unemp, 2)}。4.4%に近づくのは利下げの条件（3）がそろった後で、景気後退の兆しも${lit ? lit + 'つ出ている' : '出ていない'} → <b>物価が下がるのを待ってからの利下げ（予防型）になる見込み</b>。`]
+      ['1', '物価の伸びはいつ鈍り始めるか', `物価の伸び（コアPCEの前年比）は2%から離れるほど、2%へ戻る力が強く働く。過去40年の平均の戻り方を当てはめる。`,
+        `いま ${OLP(inp.core_pce.value, 2)}（${OLJ(inp.core_pce.month)}）で、${rising === null ? '6か月前との比べは出せない' : rising ? '6か月前より高い' : '6か月前より低い'} → <b>${ev.pce_turn ? (rising === false ? OLJ(ev.pce_turn) + 'も鈍っている' : OLJ(ev.pce_turn) + 'ごろ、6か月前より低くなる') : END + 'まで鈍らない'}</b>。`],
+      ['2', '利上げはいつ終わるか', `過去5回の利上げ局面のうち4回は、「政策金利−物価の伸び」が景気に中立な水準（いま ${OLP(inp.neutral_real)}）前後に届き、物価の伸びの加速が止まった会合で終わった。政策金利は実際に取引される金利（実効FF金利）、物価はその会合までに発表済みの値で計算する。`,
+        step2],
+      ['3', '利下げはいつできるか', `過去の利下げは、「政策金利−物価の伸び」が2%以上で、物価の伸びが鈍っている時に始まった（条件がそろってから0〜14か月後）。`,
+        cm ? `金利の上限を ${OLP(s.peak_upper, 2)} に据え置いたまま物価の伸びが ${OLP(PC(cm), 2)} まで下がると、差が2%に届く（その時に発表済みの物価は ${OLP(s.cut.p, 2)}、実効FF金利は ${OLP(s.cut.ff, 2)}） → <b>${OLJ(cm)}ごろ条件がそろう</b>。`
+          : `金利の上限を ${OLP(s.peak_upper, 2)} に据え置いても、差が2%に届かない → <b>${END}までそろわない</b>。`],
+      ['4', 'その前に景気が崩れないか', `失業率が${OLP(UW)}を超えると、物価の伸びが鈍る前に、景気の悪化で利下げになる恐れ（景気後退型）。失業率は自然な水準（${OLP(inp.natural)}）へ戻る過去の平均の速さと、利上げの効き目で見込む。`,
+        step4]
     ];
     $('olSteps').innerHTML = steps.map(([n, q, why, now]) => `<li><div class="q"><span class="n">${n}</span>${q}</div><div class="why">決まり：${why}</div><div class="now">${now}</div></li>`).join('');
     $('olYear').innerHTML = '<table class="tight" style="width:100%;margin-top:6px"><thead><tr><th style="text-align:left">年末</th><th>政策金利（上限）</th><th>物価（コアPCE）</th><th>失業率</th></tr></thead><tbody>' +
       yt.map(r => `<tr><td>${r.year}年</td><td style="text-align:right">${OLP(r.ff_upper, 2)}</td><td style="text-align:right">${OLP(r.core_pce, 2)}</td><td style="text-align:right">${OLP(r.unemp)}</td></tr>`).join('') + '</tbody></table>';
-    $('olAlt').innerHTML = lo && hi ? `利上げが${lo.count}回で終わる場合、利下げの条件は${lo.cut ? OLJ(lo.cut.month) + 'ごろ' : '2029年末までそろわない'}。${hi.count}回まで続く場合は${hi.cut ? OLJ(hi.cut.month) + 'ごろ' : '2029年末までそろわない'}に早まる。物価と失業率の見通しはほとんど変わらない。` : '';
+    $('olAlt').innerHTML = lo && hi ? `利上げが${lo.count}回で終わる場合、利下げの条件は${lo.cut ? OLJ(lo.cut.month) + 'ごろ' : END + 'までそろわない'}。${hi.count}回まで続く場合は${hi.cut ? OLJ(hi.cut.month) + 'ごろ' + (!s.cut || hi.cut.month < s.cut.month ? 'に早まる' : '') : END + 'までそろわない'}。物価と失業率の見通しはほとんど変わらない。` : '';
     const i0 = t.months.indexOf(t.today), months = t.months.slice(i0), ser = k => s.series[k].slice(i0);
     const ff = ser('ff_upper'), pce = ser('core_pce'), un = ser('unemp');
     const mark = (m, label, arr, col) => { const i = months.indexOf(m); return i < 0 ? null : {coord: [m, arr[i]], value: label, itemStyle: {color: col}}; };
     const c = chart('olChart'); if (!c) return;
     const L = (name, data, col, marks) => ({name, type: 'line', data, showSymbol: false, smooth: name !== '政策金利（上限）', step: name === '政策金利（上限）' ? 'end' : false,
       lineStyle: {width: 3, color: col}, itemStyle: {color: col},
-      markPoint: marks ? {symbol: 'circle', symbolSize: 12, label: {show: true, position: 'top', color: C.txt, fontSize: 12, formatter: p => p.value}, data: marks.filter(Boolean)} : undefined});
+      markPoint: marks ? {symbol: 'circle', symbolSize: 12, label: {show: true, position: $('olChart').clientWidth < 560 ? 'right' : 'top', offset: $('olChart').clientWidth < 560 ? [0, -10] : [0, 0], color: C.txt, fontSize: $('olChart').clientWidth < 560 ? 11 : 12, formatter: p => p.value}, data: marks.filter(Boolean)} : undefined});
     c.setOption({textStyle: {fontFamily: FONT, color: C.mut}, grid: {left: 40, right: 18, top: 40, bottom: 28},
       legend: {top: 0, textStyle: {color: C.txt, fontSize: 12}},
       tooltip: {trigger: 'axis', valueFormatter: v => OLP(v, 2)},
@@ -488,12 +529,13 @@
       yAxis: {type: 'value', min: 2, max: 5.5, interval: 0.5, axisLabel: {color: C.mut, formatter: '{value}%'}, splitLine: {lineStyle: {color: C.line}}},
       series: [
         L('政策金利（上限）', ff, C.s1, [mark(s.last, '最後の利上げ', ff, C.s1)]),
-        L('物価（コアPCE）', pce, C.s2, [mark(ev.pce_turn, '物価の上昇が止まる', pce, C.s2), mark(s.cut && s.cut.month, '利下げの条件がそろう', pce, '#e8b923')]),
-        Object.assign(L('失業率', un, '#a78bfa'), {markLine: {symbol: 'none', silent: true, lineStyle: {color: '#e06a6a', type: 'dashed'}, label: {color: '#e06a6a', formatter: '4.4% 景気後退の注意', position: 'insideEndTop'}, data: [{yAxis: 4.4}]}})
+        L('物価（コアPCE）', pce, C.s2, [mark(ev.pce_turn, '物価の伸びが鈍る', pce, C.s2), mark(s.cut && s.cut.month, '利下げの条件がそろう', pce, '#e8b923')]),
+        Object.assign(L('失業率', un, '#a78bfa'), {markLine: {symbol: 'none', silent: true, lineStyle: {color: '#e06a6a', type: 'dashed'}, label: {color: '#e06a6a', formatter: OLP(UW) + ' 景気後退の注意', position: 'insideEndTop'}, data: [{yAxis: UW}]}})
       ]});
-    $('olChartNote').textContent = `${OLJ(months[0])}からの予想（中心のシナリオ）。青と橙の線の間が2%以上あき、橙の線が下がっていれば、利下げの条件。予想は毎日、最新の実績で計算し直す。`;
+    $('olChartNote').textContent = `${OLJ(months[0])}からの予想（中心のシナリオ）。青と橙の線の間がおよそ2%以上あき、橙の線が下がっていれば、利下げの条件。予想は毎日、最新の実績で計算し直す。`;
     $('olNotes').innerHTML = [
-      `利上げが止まる決まり：政策金利と物価の差が、景気に中立な水準（${OLP(inp.neutral_real)}）前後に届き、物価の上昇が止まった会合。過去5回の利上げ局面のうち4回がこの形。ペースは今回の利上げの間隔（3か月ごと）。`,
+      `利上げが止まる決まり：政策金利と物価の差が、景気に中立な水準（${OLP(inp.neutral_real)}）前後に届き、物価の伸びの加速が止まった会合（6か月前との差が +0.1ポイント以下）。過去5回の利上げ局面のうち4回がこの形。ペースは今回の利上げの間隔（${pace}か月ごと）。`,
+      '利上げの回数は「止める水準」を3通り（中立 −0.3・＋0.1・＋0.6）で数え、＋0.1 を中心のシナリオとして上に出している。',
       '物価は「2%へ戻る過去の平均の速さ」、失業率は「自然失業率へ戻る過去の平均の速さ」で見込み、利上げの効き目（FRBのモデルFRB/US）を足している。',
       '市場の予想は使っていない。予想の外れ幅は、物価で2年先±0.8ポイント、失業率で2年先±1.75ポイントほど。景気後退は当てられない。'
     ].map(x => `<li>${x}</li>`).join('');
@@ -524,7 +566,7 @@
     if (d.low_quality_led) extra.push('広がりは低い格付けに偏っています（CCC以下の広がりが BB の3倍以上）。');
     if (d.easing) extra.push('高い水準から25%以上縮み、落ち着き始めています（参考）。');
     el.innerHTML = `<h1 style="font-size:19px">${crBadge(st.key)}${CR_SAY[st.key] || ''}</h1>` +
-      (row ? `<p>過去にこの段にいた週のうち、13週以内に S&amp;P500 が10%以上下げたのは ${row.hit}%（平常の週は ${bt.rows.find(r => r.stage === 'normal').hit}%、全体では ${bt.base}%）。下げの合図ではなく、振れが大きくなる合図です。</p>` : '') +
+      (row ? `<p>過去にこの段にいた週のうち、13週以内に S&amp;P500 が10%以上下げたのは ${row.hit}%（平常の週は ${bt.rows.find(r => r.stage === 'normal').hit}%、全体では ${bt.base}%）。必ず下げるという意味ではなく、値動きが荒くなりやすい時期という意味です。</p>` : '') +
       (extra.length ? `<p class="small" style="margin-top:6px">${extra.join(' ')}</p>` : '') +
       `<div class="chips"><span class="chip">ハイイールドの上乗せ金利<b>${pct(hy.value)}</b>（${ymd(d.as_of)}）</span>
       <span class="chip">13週の変化<b>${sgn(hy.d13)}</b></span>
@@ -535,11 +577,11 @@
       : '<li>どの条件にも当たっていません。</li>') +
       `<li class="small">1997年以降の中での位置: 低い方から ${num(hy.pct, 0)}%目（いまより低かった週の割合）。</li>`;
     const rs = d.ratings.filter(r => r.value !== null && r.value !== undefined);
-    $('crRatings').innerHTML = rs.length ? table(['区分', 'いま', '13週の変化', '保存した期間の中での位置'],
+    $('crRatings').innerHTML = rs.length ? table(['区分', 'いま', '13週の変化', '保存した期間の中での位置（高いほど、いつもより危険視されている）'],
       rs.map(r => [esc(r.name), pct(r.value), sgn(r.d13), `低い方から ${num(r.pct, 0)}%目（${ym(r.since)}〜）`]).concat(
       (d.long || []).map(r => [esc(r.name) + '（Moody\'s）', pct(r.value), sgn(r.d13), `低い方から ${num(r.pct, 0)}%目（${ym(r.since)}〜）`])))
       : '<p class="small">格付けごとの値は、毎日の保存が始まったばかりで、まだありません。</p>' +
-        ((d.long || []).length ? table(['区分', 'いま', '13週の変化', '保存した期間の中での位置'], d.long.map(r => [esc(r.name) + '（Moody\'s）', pct(r.value), sgn(r.d13), `低い方から ${num(r.pct, 0)}%目（${ym(r.since)}〜）`])) : '');
+        ((d.long || []).length ? table(['区分', 'いま', '13週の変化', '保存した期間の中での位置（高いほど、いつもより危険視されている）'], d.long.map(r => [esc(r.name) + '（Moody\'s）', pct(r.value), sgn(r.d13), `低い方から ${num(r.pct, 0)}%目（${ym(r.since)}〜）`])) : '');
     const g = d.gap;
     $('crGap').innerHTML = has(g.value) ? `CCC以下と BB の差: ${num(g.value)}（13週で ${sgn(g.d13)}。CCC以下 ${sgn(g.d13_ccc)}・BB ${sgn(g.d13_bb)}）。保存した期間（${ym(g.since)}〜）の最小は ${num(g.min)}（${ymd(g.min_at)}）、最大は ${num(g.max)}（${ymd(g.max_at)}）。差が広がるときは、弱い会社から先に資金が引いています。` : '';
     crChart(d, '10y');
@@ -556,9 +598,9 @@
         .map(([k, rule]) => { const r = bt.rows.find(x => x.stage === k) || {}; return [crBadge(k), rule, has(r.share) ? r.share + '%' : '—', has(r.hit) ? r.hit + '%' : '—']; }));
     $('crNotes').innerHTML = [
       `数えた期間は ${bt.period}。段を下げるのは、条件が外れて${d.rules.hold_weeks}週続いてから。全部の週では、13週以内に -10% は ${bt.base}%。`,
-      '危機の段は、初めて8%を超えた時点からでは、その後13週以内の -10% は0%でした（5回）。超えた時は、たいてい下げの後です。',
-      `${esc(bt.first_fire.rule)}: ${bt.first_fire.count}回のうち ${bt.first_fire.hit}% で、その後13週以内に -10%。`,
-      `株が高値圏のうちに上乗せ金利だけが広がり始めた時点（HY が52週の最低から +0.4）は、${bt.early.count}回で当たり ${bt.early.hit}%。クレジットは株の下げを前もって知らせませんでした（前もって点いたのは2007年だけ）。`,
+      '初めて8%を超えて危機に入った5回では、その後13週以内の -10% は0%でした。超えた時は、たいてい下げの後です。',
+      `${esc(bt.first_fire.rule.replace('初めて点いた時点', '初めて当てはまった時点'))}: ${bt.first_fire.count}回のうち ${bt.first_fire.hit}% で、その後13週以内に -10%。`,
+      `株が高値圏のうちに上乗せ金利だけが広がり始めた時点（HY が52週の最低から +0.4）は、${bt.early.count}回で当たり ${bt.early.hit}%。クレジットは株の下げを前もって知らせませんでした。大きな下げの前に広がり始めたのは2007年だけで、そのときも -10% まで下げたのは13週より後です。`,
       `落ち着き始め（${esc(bt.ease.rule)}）: ${bt.ease.count}回のうち ${bt.ease.up26}回は半年後に株が上がっていた。外れは ${esc(bt.ease.miss)}。底入れの合図には使っていません。`
     ].map(x => `<li>${x}</li>`).join('');
   }
@@ -575,7 +617,7 @@
       if ((!on || i === sg.length - 1) && s0 !== null) { areas.push([{xAxis: w[s0]}, {xAxis: w[on ? i : i - 1]}]); s0 = null; }
     });
     c.setOption({textStyle: {fontFamily: FONT, color: C.mut}, grid: {left: 40, right: 18, top: 24, bottom: 28}, tooltip: Object.assign({trigger: 'axis', valueFormatter: x => pct(x)}, tip),
-      xAxis: {type: 'category', data: w, boundaryGap: false, axisLabel: {color: C.mut, interval: (i, x) => i > 0 && x.slice(0, 4) !== w[i - 1].slice(0, 4) && (range !== 'all' || +x.slice(0, 4) % 5 === 0), formatter: x => x.slice(0, 4) + '年'}, axisLine: {lineStyle: {color: C.line}}},
+      xAxis: {type: 'category', data: w, boundaryGap: false, axisLabel: {color: C.mut, interval: (i, x) => i > 0 && x.slice(0, 4) !== w[i - 1].slice(0, 4) && (range === 'all' ? +x.slice(0, 4) % 5 === 0 : range === '3y' || $('crChart').clientWidth >= 560 || +x.slice(0, 4) % 2 === 0), formatter: x => x.slice(0, 4) + '年'}, axisLine: {lineStyle: {color: C.line}}},
       yAxis: {type: 'value', axisLabel: {color: C.mut, formatter: '{value}%'}, splitLine: {lineStyle: {color: C.line}}},
       series: [{name: 'ハイイールド', type: 'line', data: v, showSymbol: false, lineStyle: {width: 1.6, color: C.s2}, itemStyle: {color: C.s2},
         markArea: {silent: true, itemStyle: {color: 'rgba(224,106,106,0.13)'}, data: areas},
@@ -589,7 +631,7 @@
     const c = chart('crRatingChart'); if (!c) return;
     const cols = ['#199e70', '#3987e5', '#e8b923', '#d95926', '#e06a6a'];
     const ser = d.ratings.map((r, i) => ({name: r.name, type: 'line', showSymbol: false, data: g.history[r.id], yAxisIndex: r.id === 'BAMLH0A3HYC' ? 1 : 0, lineStyle: {width: 1.5, color: cols[i]}, itemStyle: {color: cols[i]}}));
-    c.setOption({textStyle: {fontFamily: FONT, color: C.mut}, legend: {top: 0, textStyle: {color: C.txt, fontSize: 12}}, grid: {left: 40, right: 44, top: 40, bottom: 28},
+    c.setOption({textStyle: {fontFamily: FONT, color: C.mut}, legend: {top: 0, textStyle: {color: C.txt, fontSize: 12}}, grid: {left: 40, right: 44, top: $('crRatingChart').clientWidth < 560 ? 66 : 40, bottom: 28},
       tooltip: Object.assign({trigger: 'axis', valueFormatter: x => pct(x)}, tip),
       xAxis: {type: 'category', data: g.history.weeks, boundaryGap: false, axisLabel: {color: C.mut, formatter: x => x.slice(0, 7)}, axisLine: {lineStyle: {color: C.line}}},
       yAxis: [{type: 'value', axisLabel: {color: C.mut, formatter: '{value}%'}, splitLine: {lineStyle: {color: C.line}}},
@@ -610,7 +652,7 @@
     const el = $('csVerdict');
     el.className = 'verdict ' + (warn.length ? 'bad' : 'good');
     el.innerHTML = `<h1 style="font-size:17px">${warn.length ? `要注意は ${warn.length}社` : '要注意の会社はありません'}</h1>` +
-      `<p class="small">深い段の ${cs.length}社を見ています（判定しない ${n.gray}社）。${esc(String(d.generated_at || '').slice(0, 10))} 作成。</p>`;
+      `<p class="small">深い段（登録して理論株価まで計算している銘柄）の ${cs.length}社を見ています（判定しない ${n.gray}社）。${esc(String(d.generated_at || '').slice(0, 10))} 作成。</p>`;
     const link = t => `<a href="../../value-monitor/tanuki_valuation/stock.html?ticker=${encodeURIComponent(t)}">${esc(t)}</a>`;
     $('csWarn').innerHTML = warn.length ? table(['銘柄', '倒産距離', '26週の変化', '借金 ÷ 時価総額', '理由'],
       warn.map(x => [link(x.ticker), num(x.dd), has(x.chg26) ? sgn(x.chg26) : '—', num(x.lev), esc((x.reasons || []).concat((x.sec || []).filter(m => m.severe).map(m => m.label)).join('・'))])) : '';
