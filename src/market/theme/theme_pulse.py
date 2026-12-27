@@ -145,6 +145,62 @@ INDUSTRY_JA = {   # yfinance の業種の日本語（無いものは英語のま
     "Farm & Heavy Construction Machinery": "農機・建機",
     "Industrial Distribution": "産業向け卸",
     "Semiconductors & Related Devices": "半導体",
+    "Electrical Equipment & Parts": "電機・部品",
+    "Medical Distribution": "医薬品卸",
+    "REIT - Healthcare Facilities": "REIT（医療施設）",
+    "Resorts & Casinos": "リゾート・カジノ",
+    "REIT - Industrial": "REIT（物流施設）",
+    "Farm Products": "農産物",
+    "Airlines": "航空会社",
+    "Oil & Gas Refining & Marketing": "石油精製",
+    "Oil & Gas Equipment & Services": "油田サービス",
+    "Agricultural Inputs": "肥料・農薬",
+    "Utilities - Independent Power Producers": "独立系発電",
+    "Building Materials": "建築資材",
+    "Auto Manufacturers": "自動車",
+    "Apparel Retail": "衣料小売",
+    "Advertising Agencies": "広告",
+    "Footwear & Accessories": "靴・服飾雑貨",
+    "Conglomerates": "複合企業",
+    "Drug Manufacturers - Specialty & Generic": "専門・後発薬",
+    "Consulting Services": "コンサルティング",
+    "Security & Protection Services": "警備・防犯",
+    "Tools & Accessories": "工具",
+    "Beverages - Brewers": "ビール",
+    "Waste Management": "廃棄物処理",
+    "Steel": "鉄鋼",
+    "Confectioners": "菓子",
+    "Utilities - Regulated Gas": "ガス（規制）",
+    "Tobacco": "たばこ",
+    "Home Improvement Retail": "住宅用品小売",
+    "Real Estate Services": "不動産サービス",
+    "Health Information Services": "医療情報サービス",
+    "Lodging": "ホテル",
+    "Copper": "銅",
+    "Electronic Gaming & Multimedia": "ゲーム",
+    "REIT - Diversified": "REIT（総合）",
+    "Consumer Electronics": "家電・端末",
+    "Leisure": "レジャー",
+    "Grocery Stores": "食品スーパー",
+    "Food Distribution": "食品卸",
+    "Luxury Goods": "高級品",
+    "Airports & Air Services": "空港・航空サービス",
+    "Insurance - Reinsurance": "再保険",
+    "Shell Companies": "SPAC など",
+    "REIT - Office": "REIT（オフィス）",
+    "Furnishings, Fixtures & Appliances": "家具・住宅設備",
+    "Utilities - Regulated Water": "水道",
+    "Beverages - Wineries & Distilleries": "ワイン・蒸留酒",
+    "Trucking": "トラック輸送",
+    "Mortgage Finance": "住宅ローン",
+    "Personal Services": "個人向けサービス",
+    "Apparel Manufacturing": "衣料製造",
+    "Pollution & Treatment Controls": "環境・水処理",
+    "Auto & Truck Dealerships": "自動車販売",
+    "Gold": "金",
+    "Rental & Leasing Services": "レンタル・リース",
+    "REIT - Hotel & Motel": "REIT（ホテル）",
+    "Solar": "太陽光",
 }
 
 
@@ -315,7 +371,19 @@ def state_at(g: Dict[str, Any], eps: List[Dict[str, int]], i: int) -> Dict[str, 
     return {"key": "none", "weeks": 0}
 
 
-STATE_NAMES = {"fit": "今とらえる時期", "late": "上がった後", "bud": "始まりかけ（芽）", "faded": "崩れた", "none": "テーマではない"}
+STATE_NAMES = {"fit": "今とらえる時期", "late": "上がった後", "bud": "始まりかけ（芽）", "faded": "勢いが途切れた", "none": "テーマではない"}
+KEEP_NAME = "勢いが途切れた（テーマ性は残っている）"   # 途切れた箱のうち、永続性の根拠（広がり・売上の速い伸び）があるもの
+
+
+def theme_kept(spread_on: Optional[bool], revenue_history: List[Dict[str, Any]]) -> Optional[str]:
+    """勢いが途切れた箱に「テーマ性は残っている」と書ける根拠。広がりあり（決算書類の言及が2四半期続けて前年の1.5倍。
+    過去に続いたテーマを見分けた唯一の条件）か、直近2四半期とも売上が前年比+20%以上（検証では本物と流行を分けなかった）。"""
+    if spread_on:
+        return "話の広がり（決算書類の言及）"
+    last2 = [h.get("yoy") for h in revenue_history[:2]]
+    if len(last2) == 2 and all(y is not None and y >= REV_FAST for y in last2):
+        return f"売上の伸び（直近の四半期 前年比{last2[0] * 100:+.0f}%）"
+    return None
 
 
 # ── 売上（SEC） ───────────────────────────────────────────────────
@@ -535,7 +603,7 @@ def past_candidates(groups: Dict[str, Dict[str, Any]], n: int) -> Dict[str, Any]
             rows.append({"id": gid, "kind": g["kind"], "hit": any(i < ep["formed"] <= i + CAND_HORIZON for ep in g["eps"]),
                          "fwd": s["R"][i + CAND_HORIZON] / s["R"][i] - 1})
     out = {}
-    for kind in ("theme", "industry"):
+    for kind in ("theme", "industry"):   # 自動の箱は仲間が週ごとに変わるので、今の仲間で過去を数えない（検証の数字は AUTO_BACKTEST）
         r = [x for x in rows if x["kind"] == kind]
         out[kind] = {"n": len(r), "hit": sum(x["hit"] for x in r),
                      "fwd26_median": statistics.median([x["fwd"] for x in r]) if r else None}
@@ -555,12 +623,113 @@ def industry_groups(attr_dir: str = ATTR_DIR, sp500_path: str = SP500_CACHE) -> 
     return {k: sorted(v) for k, v in g.items() if len(v) >= INDUSTRY_MIN}
 
 
+# ── 自動の箱（値動きのそろい方で銘柄を束ねる） ───────────────────────────
+
+AUTO_LOOK = 78      # 束ねるのに使う週数（52週より箱が続き、寄せ集めが減った。2026-12-27 の比べ）
+AUTO_CUT = 0.40     # 束の中の相関の平均の下限（平均連結）
+AUTO_SPLIT = 0.55   # 10銘柄以上の束は、この相関で束ね直して中を分ける（20銘柄を超える束も分けて拾う）
+AUTO_MIN, AUTO_MAX = 4, 20
+AUTO_PURE = 0.5     # いちばん多い業種が仲間のこの割合未満なら「業種がばらばら」
+AUTO_SAME = 0.5     # 前の週の箱と仲間の重なり（重なり÷合わせた数）がこれ以上なら同じ箱とみなす
+# 検証（/mnt/project-files/theme-backtest/auto/、2022-07〜2026-10 の18時点、仲間は各時点で固定して先読みなし）
+# 方法は前半（束ねる時点が2023年まで）で選び、後半（2024年〜）で確かめた。15とおりの比べは auto2.py・r2〜r4。
+AUTO_BACKTEST = {"cand_rate": 38, "cand_base": 13, "cand_n": 195, "halves": "前半（〜2023年）3.1倍・後半（2024年〜）3.0倍",
+                 "fwd26_median": "前半−2%・後半−8%", "industry_rate": 28, "industry_base": 9, "hand_rate": 38, "hand_base": 18,
+                 "keep13_half": 61, "keep13_half_old": 31, "mixed": 27, "mixed_old": 41}
+
+
+def stock_universe(attr_dir: str = ATTR_DIR, extra: Optional[List[str]] = None) -> List[str]:
+    """自動の箱に使う株: 業種（sector）のある銘柄（ETF・指数・先物は業種が無いので外れる）と台帳の仲間。"""
+    out = set(extra or [])
+    for f in os.listdir(attr_dir) if os.path.isdir(attr_dir) else []:
+        if f.endswith(".json") and load_json_or_default(os.path.join(attr_dir, f), {}).get("sector"):
+            out.add(f[:-5])
+    out.discard(BENCH)
+    return sorted(out)
+
+
+def auto_clusters(weekly: Dict[str, Dict[Week, Tuple[str, float]]], bench: Dict[Week, Tuple[str, float]], weeks: List[Week],
+                  stocks: List[str]) -> List[List[str]]:
+    """最新の AUTO_LOOK 週の「週ごとの S&P500 との差」がそろって動く銘柄の束（4〜20銘柄）。"""
+    import numpy as np
+    from scipy.cluster.hierarchy import fcluster, linkage
+    from scipy.spatial.distance import squareform
+    w = weeks[-(AUTO_LOOK + 1):]
+    if len(w) < AUTO_LOOK + 1:
+        return []
+    sp = np.array([bench[k][1] for k in w])
+    rows, names = [], []
+    for t in stocks:
+        m = weekly.get(t) or {}
+        if not all(k in m for k in w):
+            continue
+        p = np.array([m[k][1] for k in w])
+        x = p[1:] / p[:-1] - sp[1:] / sp[:-1]
+        if x.std() > 0:
+            rows.append((x - x.mean()) / x.std())
+            names.append(t)
+    if len(names) < AUTO_MIN:
+        return []
+    corr = np.corrcoef(np.array(rows))
+
+    def cut(idx: List[int], level: float) -> List[List[int]]:
+        d = np.clip(1 - corr[np.ix_(idx, idx)], 0, 2)
+        np.fill_diagonal(d, 0)
+        lab = fcluster(linkage(squareform(d, checks=False), "average"), 1 - level, "distance")
+        return [[idx[j] for j in range(len(idx)) if lab[j] == k] for k in sorted(set(lab))]
+
+    out = []
+    for g in cut(list(range(len(names))), AUTO_CUT):
+        parts = [p for p in cut(g, AUTO_SPLIT) if len(p) >= AUTO_MIN] if len(g) >= 10 else [g]
+        if len(g) >= 10 and not parts and len(g) <= AUTO_MAX:
+            parts = [g]
+        out += [sorted(names[j] for j in p) for p in parts if AUTO_MIN <= len(p) <= AUTO_MAX]
+    return sorted(out)
+
+
+def _overlap(a: List[str], b: List[str]) -> float:
+    sa, sb = set(a), set(b)
+    return len(sa & sb) / len(sa | sb) if sa | sb else 0.0
+
+
+def auto_name(members: List[str], ledger: Dict[str, Any], attr_dir: str = ATTR_DIR) -> Tuple[str, Optional[str], bool]:
+    """箱の名前（機械が付けた目安）と、重なる台帳のテーマ、業種がばらばらか。
+    台帳のテーマの仲間を2社以上かつ3分の1以上含むならその名前（複数なら並べる）。無ければ、いちばん多い業種が仲間の半分以上なら
+    その業種の名前、半分未満なら「業種がばらばら」と時価総額の大きい2社の名前。"""
+    hand = [th for th in ledger.get("themes", []) if len(set(th["tickers"]) & set(members)) >= max(2, len(th["tickers"]) / 3)]
+    hand.sort(key=lambda th: -len(set(th["tickers"]) & set(members)))
+    at = {t: load_json_or_default(os.path.join(attr_dir, f"{t}.json"), {}) for t in members}
+    inds = [at[t].get("industry") for t in members if at[t].get("industry")]
+    top = max(set(inds), key=inds.count) if inds else None
+    mixed = bool(inds) and len(inds) >= 3 and inds.count(top) / len(inds) < AUTO_PURE and not hand
+    if hand:
+        return "・".join(th["name"] for th in hand), hand[0]["id"], False
+    if mixed:
+        big = sorted(members, key=lambda t: -(at[t].get("market_cap") or 0))[:2]
+        return "業種がばらばら（" + "・".join(big) + " など）", None, True
+    return (INDUSTRY_JA.get(top, top) if top else "業種なし"), None, False
+
+
+def match_previous(clusters: List[List[str]], prev: List[Dict[str, Any]], week_end: str) -> List[Dict[str, Any]]:
+    """前回の箱と仲間が AUTO_SAME 以上重なれば同じ id と「見つけた週」を引き継ぐ。無ければ新しい id。"""
+    out, used = [], set()
+    for m in clusters:
+        best = max(prev, key=lambda p: _overlap(m, p.get("members", [])), default=None)
+        if best and best["id"] not in used and _overlap(m, best["members"]) >= AUTO_SAME:
+            used.add(best["id"])
+            out.append({"id": best["id"], "found": best.get("found", week_end), "members": m})
+        else:
+            out.append({"id": "auto:" + week_end + ":" + "-".join(m[:3]), "found": week_end, "members": m})
+    return out
+
+
 def _r(x: Optional[float], n: int = 3) -> Optional[float]:
     return None if x is None else round(x, n)
 
 
 def build(ledger: Dict[str, Any], weekly: Dict[str, Dict[Week, Tuple[str, float]]], industries: Dict[str, List[str]],
-          revenue: Dict[str, Any], mentions: Dict[str, Any], log: Dict[str, Any], now: datetime) -> Tuple[Dict[str, Any], Dict[str, Any]]:
+          revenue: Dict[str, Any], mentions: Dict[str, Any], log: Dict[str, Any], now: datetime,
+          stocks: Optional[List[str]] = None, prev_auto: Optional[List[Dict[str, Any]]] = None) -> Tuple[Dict[str, Any], Dict[str, Any]]:
     bench = weekly[BENCH]
     weekly = drop_before_listing(weekly, ledger.get("listed") or {})
     weeks = sorted(bench)
@@ -578,6 +747,12 @@ def build(ledger: Dict[str, Any], weekly: Dict[str, Dict[Week, Tuple[str, float]
         if s:
             groups["ind:" + name] = {"kind": "industry", "name": INDUSTRY_JA.get(name, name), "series": s, "eps": episodes(s)}
     last = n - 1
+    auto = match_previous(auto_clusters(weekly, bench, weeks, stocks), prev_auto or [], week_end[last]) if stocks else []
+    for a in auto:
+        s = group_series({t: weekly.get(t) or {} for t in a["members"]}, bench, weeks)
+        if s:
+            name, hand_id, mixed = auto_name(a["members"], ledger)
+            groups[a["id"]] = {"kind": "auto", "name": name, "hand": hand_id, "mixed": mixed, "series": s, "eps": episodes(s), "found": a["found"]}
 
     themes_out = []
     for th in ledger["themes"]:
@@ -595,7 +770,9 @@ def build(ledger: Dict[str, Any], weekly: Dict[str, Dict[Week, Tuple[str, float]
         themes_out.append({
             "id": th["id"], "name": th["name"], "demand": th.get("demand"), "tickers": th["tickers"], "used": s["members"],
             "short_history": s["short"],
-            "state": {**{k: v for k, v in stt.items() if k in ("key", "weeks", "signals")}, "name": STATE_NAMES[stt["key"]],
+            "state": {**{k: v for k, v in stt.items() if k in ("key", "weeks", "signals")},
+                      "name": KEEP_NAME if stt["key"] == "faded" and theme_kept(sp.get("on"), rv["history"]) else STATE_NAMES[stt["key"]],
+                      "kept": theme_kept(sp.get("on"), rv["history"]) if stt["key"] == "faded" else None,
                       "start": week_end[stt["start"]] if "start" in stt else None,
                       "formed": week_end[stt["formed"]] if "formed" in stt else None,
                       "ended": week_end[stt["ended"]] if "ended" in stt else None},
@@ -618,7 +795,7 @@ def build(ledger: Dict[str, Any], weekly: Dict[str, Dict[Week, Tuple[str, float]
             continue
         cands.append({"id": gid, "kind": g["kind"], "name": g["name"], "weeks": s["streak"][last], "ex13": _r(s["E13"][last]),
                       "ex26": _r(s["E26"][last]), "corr": _r(s["C1"][last], 2), "signals": stt.get("signals", []),
-                      "members": s["members"] if g["kind"] == "industry" else None})
+                      "members": s["members"] if g["kind"] != "theme" else None})
     cands.sort(key=lambda c: (-c["weeks"], -(c["ex13"] or -9)))
     new_log = update_log(log, week_end[last], cands)
 
@@ -645,6 +822,19 @@ def build(ledger: Dict[str, Any], weekly: Dict[str, Dict[Week, Tuple[str, float]
                                "corr": _r(s["C1"][last], 2)})
     industries_out.sort(key=lambda x: ({"fit": 0, "late": 1, "bud": 2, "faded": 3, "none": 4}[x["state"]], -(x["ex26"] or -9)))
 
+    auto_out = []
+    for gid, g in groups.items():
+        if g["kind"] != "auto":
+            continue
+        s = g["series"]
+        stt = state_at(s, g["eps"], last)
+        auto_out.append({"id": gid, "name": g["name"], "hand": g["hand"], "mixed": g["mixed"], "found": g["found"], "members": s["members"],
+                         "state": stt["key"], "state_name": STATE_NAMES[stt["key"]], "weeks": s["streak"][last],
+                         "theme_weeks": stt.get("weeks") if stt["key"] in ("fit", "late") else None,
+                         "start": week_end[stt["start"]] if "start" in stt else None,
+                         "ex26": _r(s["E26"][last]), "ex13": _r(s["E13"][last]), "corr": _r(s["C1"][last], 2)})
+    auto_out.sort(key=lambda x: ({"fit": 0, "late": 1, "bud": 2, "faded": 3, "none": 4}[x["state"]], -(x["ex26"] or -9)))
+
     out = {
         "generated_at": now.astimezone(JST).isoformat(timespec="minutes"),
         "as_of": week_end[last],
@@ -655,6 +845,8 @@ def build(ledger: Dict[str, Any], weekly: Dict[str, Dict[Week, Tuple[str, float]
         "candidates": cands,
         "candidate_check": {"logged": check_log(new_log, groups, widx, last), "past": past_candidates(groups, n)},
         "industries": industries_out,
+        "auto": {"boxes": auto_out, "rules": {"look": AUTO_LOOK, "cut": AUTO_CUT, "split": AUTO_SPLIT, "min": AUTO_MIN, "max": AUTO_MAX, "same": AUTO_SAME, "pure": AUTO_PURE},
+                 "backtest": AUTO_BACKTEST},
         "timeline": timeline,
         "backtest": BACKTEST,
     }
@@ -668,7 +860,8 @@ def main() -> None:
     now = datetime.now(timezone.utc)
     ledger = load_json_or_default(LEDGER_PATH, {"themes": []})
     industries = industry_groups()
-    symbols = {BENCH} | {t for th in ledger["themes"] for t in th["tickers"]} | {t for v in industries.values() for t in v}
+    stocks = stock_universe(extra=[t for th in ledger["themes"] for t in th["tickers"]])
+    symbols = {BENCH} | set(stocks) | {t for v in industries.values() for t in v}
     weekly = {t: load_weekly(t) for t in sorted(symbols)}
     if not weekly.get(BENCH):
         raise SystemExit("[ERROR] SPY の日足が無い")
@@ -685,14 +878,15 @@ def main() -> None:
         except Exception as e:
             print(f"[WARN] 決算書類の件数の取得に失敗（控えを使う）: {e}")
     log = load_json_or_default(LOG_PATH, {"entries": []})
-    out, new_log = build(ledger, weekly, industries, revenue, mentions, log, now)
+    prev_auto = (load_json_or_default(OUT_PATH, {}).get("auto") or {}).get("boxes") or []
+    out, new_log = build(ledger, weekly, industries, revenue, mentions, log, now, stocks=stocks, prev_auto=prev_auto)
     os.makedirs(DATA_DIR, exist_ok=True)
     atomic_write_json(REVENUE_CACHE, {"_about": "THEME Pulse の仲間の四半期の売上の控え（SEC companyconcept、USD）", "tickers": revenue})
     atomic_write_json(MENTION_CACHE, {"_about": "THEME Pulse の言葉ごと・四半期ごとの決算書類（10-K・10-Q・8-K）の件数の控え（SEC 全文検索）",
                                       "terms": mentions})
     atomic_write_json(LOG_PATH, new_log)
     atomic_write_json(OUT_PATH, out)
-    print(f"THEME Pulse: {out['as_of']} テーマ{len(out['themes'])}・候補{len(out['candidates'])}・業種{len(out['industries'])}")
+    print(f"THEME Pulse: {out['as_of']} テーマ{len(out['themes'])}・候補{len(out['candidates'])}・業種{len(out['industries'])}・自動の箱{len(out['auto']['boxes'])}")
 
 
 if __name__ == "__main__":

@@ -61,6 +61,8 @@
     .btns button{font:inherit;font-size:12px;padding:3px 12px;border:1px solid var(--bdr);background:var(--sur2);color:var(--mut);cursor:pointer}
     .btns button[aria-pressed=true]{color:var(--txt);border-color:var(--acc)}
     .terms dt{font-weight:600;font-size:13px;margin-top:8px} .terms dd{font-size:13px;color:var(--mut)}
+    dl.states{display:grid;grid-template-columns:150px 1fr;gap:6px 12px;font-size:12px;margin:10px 0 0;color:var(--mut)} dl.states dt{margin:0}
+    details.st{margin-top:10px;font-size:13px} details.st summary{cursor:pointer;color:var(--mut)}
     @media(max-width:760px){.cols{grid-template-columns:1fr}.tl li{grid-template-columns:80px 1fr}.tl li .t{grid-column:1/-1}}
     @media(max-width:640px){.shell{padding:0 12px 40px}.card{padding:14px 12px}details.about dl{grid-template-columns:1fr;gap:2px}details.about dd{margin-bottom:8px}.verdict h1{font-size:18px}table{font-size:12px}th,td{padding:4px 6px}}
   </style>
@@ -78,7 +80,7 @@
     <dl>
       <dt>問い</dt><dd>市場のテーマはどれくらい大きく（規模）、長く続きそうで（永続性）、今とらえるのに適切な時期か（時期）。テーマはどう移り変わり、次に始まりかけているのはどれか。</dd>
       <dt>考え方</dt><dd>テーマは「共通の需要で結びついた銘柄の箱」です。仲間がそろって動き（26週の相関の平均が0.25以上）、半年で市場より強く仲間の6割以上が市場に勝つ状態が13週続いたら「テーマになった」とします。規模は仲間の売上、永続性は仲間以外の会社が決算書類でその話を始めたか（広がり）と売上の伸びが続いたか、時期はテーマになってからの週数と市場との差で見ます。</dd>
-      <dt>読み方</dt><dd>緑＝今とらえる時期（テーマになって26週以内で、半年の上げが+50%未満）、黄＝上がった後（26週を超えたか、半年で+50%以上）、緑の枠＝始まりかけ（芽）、灰＝テーマではない・崩れた。</dd>
+      <dt>読み方</dt><dd>緑＝今とらえる時期（テーマになって26週以内で、半年の上げが+50%未満）、黄＝上がった後（26週を超えたか、半年で+50%以上）、緑の枠＝始まりかけ（芽）、灰＝勢いが途切れた・テーマではない。状態の意味は①の下と用語にあります。</dd>
       <dt>分からないこと</dt><dd>次に来るテーマを半年前に当てることはできません。過去の検証で、いちばん効いた手がかりでも「半年以内に始まる率が平時の約2倍（2〜4割）」まででした。続く本物と一時の流行も、始まった時点では見分けられませんでした。「上がった後」は売りの合図ではありません（過熱の後の値動きは平時と変わりませんでした）。</dd>
     </dl>
   </details>
@@ -89,6 +91,16 @@
     <h2><span>①</span>今日の結論：テーマを3つに分ける</h2>
     <p class="lead">テーマの台帳（手で決めた10のテーマ）を、今の状態で分けました。理由の数字は②の表にあります。</p>
     <div class="cols" id="concl"></div>
+    <details class="st" open><summary>状態の意味</summary>
+    <dl class="states" id="states1">
+      <dt><span class="pill good fill">今とらえる時期</span></dt><dd>テーマになって26週以内で、半年の上げがまだ+50%未満。</dd>
+      <dt><span class="pill mid fill">上がった後</span></dt><dd>テーマになって26週を超えたか、半年で市場より+50%以上上がった。売りの合図ではありません（過熱の後の値動きは平時と変わりませんでした）。</dd>
+      <dt><span class="pill good">始まりかけ（芽）</span></dt><dd>まだテーマではないが、13週で市場より+10%強く、仲間の6割が市場に勝っている。半年以内にテーマになる率が平時の2〜3倍。</dd>
+      <dt><span class="pill na">勢いが途切れた</span></dt><dd>一度テーマになったが、ここ半年のうちに強さが続かなくなった（半年で市場に負けた、または勝っている仲間が6割を切った）。暴落や会社の悪化という意味ではありません。話の広がりか売上の速い伸びが続いていれば「（テーマ性は残っている）」と添えます。</dd>
+      <dt><span class="pill na">テーマではない</span></dt><dd>上のどれにも当たらない。途切れてから半年を過ぎたものもここに入ります。</dd>
+    </dl>
+    </details>
+    <p class="small" id="autoLine" style="margin-top:10px"></p>
   </section>
 
   <section class="card">
@@ -100,7 +112,7 @@
   <section class="card">
     <h2><span>③</span>移り変わり（2021年7月〜）</h2>
     <p class="lead">週ごとの状態です。下の線は、選んだテーマの市場との差の累積（2021年7月＝1）です。</p>
-    <div class="legend"><span><i style="background:#199e70"></i>今とらえる時期</span><span><i style="background:#d9a426"></i>上がった後</span><span><i style="background:#1d5b47"></i>始まりかけ（芽）</span><span><i style="background:#1a2236"></i>テーマではない</span></div>
+    <div class="legend"><span><i style="background:#199e70"></i>今とらえる時期</span><span><i style="background:#d9a426"></i>上がった後</span><span><i style="background:#1d5b47"></i>始まりかけ（芽）</span><span><i style="background:#1a2236"></i>テーマではない・勢いが途切れた</span></div>
     <div id="tlChart" style="width:100%;height:340px"></div>
     <div class="btns" id="relBtns"></div>
     <div id="relChart" style="width:100%;height:220px"></div>
@@ -111,6 +123,9 @@
     <div class="note">候補は買いの合図ではありません。早めに調べ始めるための一覧です。過去の検証では、候補が当たってテーマになっても、その後26週の市場との差の中央はほぼ0%でした。</div>
     <p class="lead" id="candLead"></p>
     <div class="scroll" id="candTable"></div>
+    <h3>自動で見つけた箱（値動きのそろい方で、毎週作り直す）</h3>
+    <p class="lead" id="autoLead"></p>
+    <div class="scroll" id="autoTable"></div>
     <h3>候補の当たり外れ</h3>
     <div class="scroll" id="candCheck"></div>
     <details class="tbl"><summary>S&amp;P500 の全業種の状態</summary><div class="scroll" id="indTable" style="margin-top:8px"></div></details>
@@ -136,7 +151,14 @@
       <dt>そろって動く（共振）</dt><dd>仲間の銘柄の「週ごとの S&amp;P500 との差」の、26週の相関の平均。0.25以上でそろって動くとします。</dd>
       <dt>強さが続く（持続）</dt><dd>26週で市場より強く、仲間の6割以上が市場に勝っている状態。13週続くと「テーマになった」。</dd>
       <dt>広がり</dt><dd>SEC の決算書類（10-K・10-Q・8-K）の全文検索で、テーマの言葉が出た件数。済んだ四半期で、2四半期続けて前年の同じ四半期の1.5倍以上（20件以上）なら「広がりあり」。過去に続いたテーマを見分けた唯一の条件です。</dd>
-      <dt>始まりかけ（芽）</dt><dd>まだテーマになっていない箱のうち、13週で市場より+10%強く、仲間の6割が市場に勝っているもの。</dd>
+      <dt>状態</dt><dd><dl class="states" id="states2">
+      <dt><span class="pill good fill">今とらえる時期</span></dt><dd>テーマになって26週以内で、半年の上げがまだ+50%未満。</dd>
+      <dt><span class="pill mid fill">上がった後</span></dt><dd>テーマになって26週を超えたか、半年で市場より+50%以上上がった。売りの合図ではありません（過熱の後の値動きは平時と変わりませんでした）。</dd>
+      <dt><span class="pill good">始まりかけ（芽）</span></dt><dd>まだテーマではないが、13週で市場より+10%強く、仲間の6割が市場に勝っている。半年以内にテーマになる率が平時の2〜3倍。</dd>
+      <dt><span class="pill na">勢いが途切れた</span></dt><dd>一度テーマになったが、ここ半年のうちに強さが続かなくなった（半年で市場に負けた、または勝っている仲間が6割を切った）。暴落や会社の悪化という意味ではありません。話の広がりか売上の速い伸びが続いていれば「（テーマ性は残っている）」と添えます。</dd>
+      <dt><span class="pill na">テーマではない</span></dt><dd>上のどれにも当たらない。途切れてから半年を過ぎたものもここに入ります。</dd>
+    </dl></dd>
+      <dt>自動の箱</dt><dd>台帳に無い銘柄の組み合わせも拾うため、直近78週の「週ごとの S&amp;P500 との差」がそろって動く株（束の中の相関の平均が0.4以上、4〜20銘柄。10銘柄以上の束は相関0.55で分け直す）を機械で束ねたもの。毎週作り直し、前の週と仲間が半分以上重なれば同じ箱とみなします。名前は機械が付けた目安です。台帳のテーマの仲間を2社以上かつ3分の1以上含めばその名前、無ければいちばん多い業種の名前です。いちばん多い業種が仲間の半分に届かない箱は「業種がばらばら」として、時価総額の大きい2社の名前を出します（偶然そろっただけの可能性が高めです）。</dd>
     </dl>
   </section>
 </div>
@@ -175,6 +197,12 @@
       `<p>台帳の10テーマのうち、テーマになっているのは${fit.length + late.length}つ、始まりかけは${bud.length}つです。S&amp;P500 の業種では${d.candidates.filter(c => c.kind === 'industry').length}業種が始まりかけです（④）。</p>` +
       `<p class="small">始まりかけの候補は買いの合図ではありません。半年以内にテーマになる率が平時の約2倍（2〜4割）、という意味です。「上がった後」も売りの合図ではありません。</p>`;
 
+    // 自動の箱の要約（①の下）
+    const AB = (d.auto && d.auto.boxes) || [];
+    const abN = k => AB.filter(b => b.state === k);
+    $('autoLine').innerHTML = AB.length ? `自動で見つけた箱（④）では、今とらえる時期 ${abN('fit').length}・上がった後 ${abN('late').length}・始まりかけ ${abN('bud').length}・勢いが途切れた ${abN('faded').length}（全${AB.length}箱）。` +
+      (abN('fit').length ? `今とらえる時期は ${abN('fit').map(b => esc(b.name)).join('・')}。` : '') : '';
+
     // ① 結論
     const reason = t => {
       const tm = t.timing, s = t.state;
@@ -196,7 +224,7 @@
       const sp = du.spread || {};
       const spText = sp.on === true ? pill('fit', '広がりあり') : sp.on === false ? pill('none', 'まだ') : pill('na', '判定しない');
       const ratio = has(sp.ratio) ? `直近の四半期は前年の${num(sp.ratio, 1)}倍` : '';
-      const time = s.key === 'fit' || s.key === 'late' ? `${s.weeks}週目（${ym(s.start)}〜）` : s.key === 'bud' ? `強い状態${s.weeks}週` : s.key === 'faded' ? `${ym(s.ended)}に崩れた` : '—';
+      const time = s.key === 'fit' || s.key === 'late' ? `${s.weeks}週目（${ym(s.start)}〜）` : s.key === 'bud' ? `強い状態${s.weeks}週` : s.key === 'faded' ? `${ym(s.ended)}に勢いが途切れた${s.kept ? '<br>根拠: ' + esc(s.kept) : ''}` : '—';
       const main = `<tr class="row" data-i="${i}"><td><b>${esc(t.name)}</b><span class="sub">${esc(t.used.join('・'))}${t.short_history && t.short_history.length ? `<br>直近26週の日足が足りない: ${esc(t.short_history.join('・'))}` : ''}</span></td>` +
         `<td>${pill(s.key, s.name)}<span class="sub">${time}</span></td>` +
         `<td>${pct(tm.ex26)}<span class="sub">13週 ${pct(tm.ex13)}・4週 ${pct(tm.ex4)}</span></td>` +
@@ -230,12 +258,24 @@
     $('candLead').innerHTML = `「13週で市場より+10%強く、仲間の6割が市場に勝つ」箱です。過去の検証で、これが点いた箱が26週以内にテーマになった率は、テーマの箱で${B.themes.rate}%（平時${B.themes.base}%）、S&amp;P500 の業種で${B.industries.rate}%（平時${B.industries.base}%）でした。先回りできるのは数週〜3か月です。`;
     const sigOther = c => c.signals.filter(s => s !== '13週で市場+10%・仲間の6割が勝ち').join('・') || '—';
     const head = [{t: '箱'}, {t: '種類'}, {t: '強い状態'}, {t: '13週の市場との差'}, {t: '半年の市場との差'}, {t: 'そろって動く'}, {t: 'ほかの手がかり', l: 1}];
-    const shown = d.candidates.filter(c => c.kind === 'theme').concat(d.candidates.filter(c => c.kind === 'industry').slice(0, 8));
+    const shown = d.candidates.filter(c => c.kind === 'theme').concat(d.candidates.filter(c => c.kind === 'auto').slice(0, 8), d.candidates.filter(c => c.kind === 'industry').slice(0, 8));
     const rest = d.candidates.filter(c => shown.indexOf(c) < 0);
-    const candRow = c => `<tr><td><b>${esc(c.name)}</b>${c.members ? `<span class="sub">${esc(c.members.join('・'))}</span>` : ''}</td><td>${c.kind === 'theme' ? '台帳のテーマ' : 'S&amp;P500 の業種'}</td>` +
+    const candRow = c => `<tr><td><b>${esc(c.name)}</b>${c.kind === 'auto' && /業種がばらばら/.test(c.name) ? ' <span class="small">（偶然の可能性が高め）</span>' : ''}${c.members ? `<span class="sub">${esc(c.members.join('・'))}</span>` : ''}</td><td>${c.kind === 'theme' ? '台帳のテーマ' : c.kind === 'auto' ? '自動の箱' : 'S&amp;P500 の業種'}</td>` +
         `<td>${c.weeks}週${c.weeks < 13 && c.weeks > 0 ? `<span class="sub">あと${13 - c.weeks}週続けば成立</span>` : c.weeks >= 13 ? '<span class="sub">そろって動かず未成立</span>' : ''}</td><td>${pct(c.ex13)}</td><td>${pct(c.ex26)}</td><td>${num(c.corr)}</td><td class="l">${esc(sigOther(c))}</td></tr>`;
     $('candTable').innerHTML = table(head, shown.map(candRow)) +
       (rest.length ? `<details class="tbl"><summary>ほかの業種の候補（${rest.length}）</summary>${table(head, rest.map(candRow))}</details>` : '');
+    if (d.auto) {
+      const A = d.auto.backtest;
+      $('autoLead').innerHTML = `台帳の10テーマとは別に、機械が値動きだけで束ねた箱です（${AB.length}箱）。過去（2022年7月〜2026年10月）に同じ作り方で試すと、始まりかけの箱が26週以内にテーマになった率は${A.cand_rate}%（平時${A.cand_base}%）で、同じ期間の業種の箱（${A.industry_rate}%・平時${A.industry_base}%）や台帳のテーマ（${A.hand_rate}%・平時${A.hand_base}%）と同じくらいでした。${esc(A.halves)}。ただし26週後の市場との差の中央は${esc(A.fwd26_median)}で、儲けの合図ではありません。13週後も仲間の半分以上が同じ箱は${A.keep13_half}%です。`;
+      const ah = [{t: '箱（名前は機械の目安）'}, {t: '状態'}, {t: '半年の市場との差'}, {t: '13週'}, {t: 'そろって動く'}, {t: '見つけた週'}];
+      const aRow = b => `<tr><td><b>${esc(b.name)}</b>${b.hand ? ' <span class="small">（台帳と重なる）</span>' : ''}<span class="sub">${esc(b.members.join('・'))}</span></td>` +
+        `<td>${pill(b.state, b.state_name)}${b.theme_weeks ? `<span class="sub">${b.theme_weeks}週目（${ym(b.start)}〜）</span>` : b.state === 'bud' ? `<span class="sub">強い状態${b.weeks}週</span>` : ''}</td>` +
+        `<td>${pct(b.ex26)}</td><td>${pct(b.ex13)}</td><td>${num(b.corr)}</td><td>${ymd(b.found)}</td></tr>`;
+      const main = AB.filter(b => b.state !== 'none' && !b.mixed), mixA = AB.filter(b => b.state !== 'none' && b.mixed), restA = AB.filter(b => b.state === 'none');
+      $('autoTable').innerHTML = table(ah, main.map(aRow)) +
+        (mixA.length ? `<details class="tbl"><summary>業種がばらばらの箱（${mixA.length}。偶然そろっただけの可能性が高め）</summary>${table(ah, mixA.map(aRow))}</details>` : '') +
+        (restA.length ? `<details class="tbl"><summary>テーマではない箱（${restA.length}）</summary>${table(ah, restA.map(aRow))}</details>` : '');
+    }
     const cc = d.candidate_check, lg = cc.logged, pa = cc.past;
     const rate = (h, n) => n ? Math.round(h / n * 100) + '%' : '—';
     $('candCheck').innerHTML = table([{t: '', l: 1}, {t: '候補の数'}, {t: '26週以内にテーマになった'}, {t: '26週後の市場との差（中央）'}], [
@@ -274,7 +314,7 @@
       `<tr><td class="l">テーマになった後の26週（17の箱：続いた本物9・流行8）</td><td class="l">市場との差の中央は 本物 ${pct(D.pos_fwd26 / 100)}・流行 ${pct(D.neg_fwd26 / 100)}。52週では ${pct(D.pos_fwd52 / 100)}・${pct(D.neg_fwd52 / 100)}。成立の時点では見分けられない</td></tr>`,
       `<tr><td class="l">広がり（決算書類の言及が2四半期続けて前年の1.5倍）</td><td class="l">出た${D.spread_n}回のうち${D.spread_hits}回が続いた本物。ただし時期（買う時）は教えない</td></tr>`,
       `<tr><td class="l">13週で市場+10%・仲間の6割が勝ち（候補の決まり）</td><td class="l">26週以内に始まる率 テーマ${B.themes.rate}%（平時${B.themes.base}%）・業種${B.industries.rate}%（平時${B.industries.base}%）。${esc(B.halves)}。始まりの${B.coverage}%で先に点いた</td></tr>`
-    ].concat(d.backtest.others.map(o => `<tr><td class="l">${esc(o.name)}</td><td class="l">${o.lift}倍。${esc(o.note)}</td></tr>`)));
+    ].concat(d.auto ? [`<tr><td class="l">自動の箱（値動きで束ねる、2022年7月〜2026年10月の18時点、仲間はその時点で固定。作り方は2023年までで選び、2024年からで確かめた）</td><td class="l">始まりかけの箱が26週以内にテーマになった率 ${d.auto.backtest.cand_rate}%（平時${d.auto.backtest.cand_base}%、${d.auto.backtest.cand_n}回）。${esc(d.auto.backtest.halves)}。26週後の市場との差の中央 ${esc(d.auto.backtest.fwd26_median)}。13週後も仲間の半分以上が同じ箱 ${d.auto.backtest.keep13_half}%（52週で束ねた最初の案は${d.auto.backtest.keep13_half_old}%）、業種がばらばらの箱 ${d.auto.backtest.mixed}%（同${d.auto.backtest.mixed_old}%）。箱はそろって動く銘柄で作るので、テーマの条件の「そろって動く」は満たしやすく、率が高めに出ます</td></tr>`] : []).concat(d.backtest.others.map(o => `<tr><td class="l">${esc(o.name)}</td><td class="l">${o.lift}倍。${esc(o.note)}</td></tr>`)));
     const R = d.rules;
     $('notes').innerHTML = [
       `そろって動く: 仲間の週ごとの S&P500 との差の、${R.win}週の相関の平均が ${R.corr_min} 以上（3銘柄以上で計算）。強さが続く: ${R.win}週で市場より強く、仲間の${Math.round(R.share_min * 100)}%以上が市場に勝つ。これが${R.form_weeks}週続き、${R.form_weeks}週目にそろって動いていればテーマになった。8週以内の再開は同じ回。`,
