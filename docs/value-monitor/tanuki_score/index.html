@@ -162,7 +162,7 @@
     .badge-UNDETERMINED { background: transparent; color: var(--mut); border: 1px dashed var(--mut); }
     .chip-tags {
       font-size: 9px; color: #94a3b8; margin-top: 2px;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 130px;
+      line-height: 1.5; overflow-wrap: anywhere;
     }
 
     /* ── ④ 判定実績バックテスト ── */
@@ -240,6 +240,26 @@
     .about dl { margin: 0; padding: 4px 16px 12px; font-size: 12px; line-height: 1.8; }
     .about dt { color: var(--acc); font-family: var(--mono); font-size: 11px; margin-top: 6px; }
     .about dd { margin: 0; color: var(--sub); }
+    /* 札の読み方（区分ごとの銘柄の上）と、開いて読む表の枠（2026-12-27） */
+    .chip-legend { font-size: 12px; color: var(--sub); line-height: 1.8; margin: 0 0 14px; padding: 8px 12px; background: var(--sur); border: 1px solid var(--bdr); }
+    .chip-legend b { color: var(--txt); font-weight: 600; }
+    .chip-legend .lg { font-family: monospace; font-size: 10px; padding: 1px 6px; border-radius: 3px; white-space: nowrap; }
+    .fold { margin: 10px 0; border: 1px solid var(--bdr); border-radius: 6px; overflow: hidden; }
+    .fold > summary { padding: 10px 14px; cursor: pointer; background: var(--sur); font-weight: 600; font-size: 13px; line-height: 1.6; list-style: none; }
+    .fold > summary::-webkit-details-marker { display: none; }
+    .fold > summary::before { content: '▶'; margin-right: 6px; font-size: 11px; color: var(--sub); }
+    .fold[open] > summary::before { content: '▼'; }
+    .fold-note { font-size: 12px; color: var(--sub); margin: 0 0 8px; line-height: 1.7; }
+    .trap-defs { margin: 0 0 12px; padding-left: 18px; font-size: 12px; color: var(--sub); line-height: 1.8; }
+    .trap-defs b { color: var(--txt); font-weight: 600; }
+    @media (max-width: 640px) {
+      .shell { padding: 0 14px 48px; }
+      .tbl-note, .sv-note { font-size: 11px; line-height: 1.7; }
+      .dtbl th, .dtbl td { padding: 9px 9px; }
+      .dtbl tbody td:first-child, .dtbl thead tr:not(.grp) th:first-child { position: sticky; left: 0; background: var(--sur); z-index: 1; }
+      .sv-card { padding: 14px 12px; }
+      .sv-table td, .sv-table thead th { white-space: nowrap; }
+    }
   </style>
   <link rel="stylesheet" href="../../common/site-theme.css">
 </head>
@@ -273,6 +293,22 @@
       <dt>考え方</dt><dd>2つの点数で分ける。事業の質（ファンダ。売上と EPS の伸び、Rule of 40、FCF を 0〜100点に）と、買う時期のよさ（タイミング。理論株価との差、期待の段階、市場の恐怖・強欲を 0〜100点に）。理論株価は TANUKI Valuation、期待の段階は HYPE Core から受け取る。区分の規則は「区分ごとの銘柄」の各カードに書いてある。</dd>
       <dt>読み方</dt><dd>色は全画面共通で、緑＝前向き・黄＝中立／様子見・赤＝慎重・灰＝判定しない。同じ色の中では、塗り＝強い、枠線＝弱い（例: SELL は赤の塗り、TRIM は赤の枠線）。「保有」の印は Portfolio の保有銘柄。末尾の「答え合わせ」で、過去の判定のその後を確かめられる。</dd>
       <dt>この画面では分からないこと</dt><dd>理論株価の内訳（TANUKI Valuation の個別ページ）、なぜその期待の段階なのか（HYPE Core）、登録していない S&amp;P500 の銘柄（WIDE Scan）。</dd>
+    </dl>
+  </details>
+
+  <details class="about" id="terms">
+    <summary>用語（点の付け方・札・指標の意味）</summary>
+    <dl>
+      <dt>ファンダ（F、0〜100点）</dt><dd>売上の伸び（前年比20%超で25点、0〜20%で15点）、Rule of 40（40超で25点、20〜40で15点）、EPS の伸び（20%超で25点、0〜20%で15点）、FCF の基準がプラス（25点）の合計。手元資金が12か月もたない見込みなら30点、株数の増え方が年20%を超えると最大25点を引く。</dd>
+      <dt>タイミング（T、0〜100点）</dt><dd>理論株価との差（30%超の割安で40点、10〜30%で25点、0〜10%で10点）、市場の恐怖・強欲指数 F&amp;G（30未満で40点、50未満で25点、70未満で10点）、期待の段階（期待覚醒期20点、期待拡大期15点、陶酔期5点、ほかは0点）の合計。株価が無いときは空欄。</dd>
+      <dt>Rule of 40（表では Rule40）</dt><dd>売上の伸び率と純利益率を足した値。40以上なら、成長と利益の釣り合いがよいとみる。</dd>
+      <dt>FCF（フリーキャッシュフロー）</dt><dd>本業で稼いだ現金から設備投資を引いた残り。</dd>
+      <dt>期待の段階</dt><dd>株価に乗った期待の盛り上がりを5つに分けたもの。失望/蓄積期、期待覚醒期、期待拡大期、陶酔期、期待剥落期の順。決め方は HYPE Core に。WATCH の札にある「底打ち兆候」などは、その段階の中の位置。</dd>
+      <dt>RICE</dt><dd>投資の効率。成長率に、研究開発と設備への投資に対して売上がどれだけ伸びたか、利益がどれだけ現金になるか、投下資本の利益率が資本コストの何倍か（0.3〜2倍まで）を掛け、資本コストで割る。3以上を高効率、1〜3を中効率、1未満を低効率とする。「N/A (OCF赤字)」は、本業の現金収支が赤字などで値がマイナスになり、計算の意味がない銘柄。式の詳細は TANUKI Valuation の個別ページに。</dd>
+      <dt>PER の3つの列</dt><dd>GAAP・TTM は直近4四半期の会計上の純利益、先行・予想はアナリストの予想 EPS（yfinance）、最大EPS は純利益に株式報酬を足し戻した利益で割ったもの。混ぜずに別々に出し、赤字のときは「—」。</dd>
+      <dt>PEG・PS</dt><dd>PEG は PER を利益の成長率で割った値（yfinance）。1未満は緑、2超は赤。PS は時価総額が売上の何倍か。20倍超は赤。</dd>
+      <dt>札の印</dt><dd>🕰＝成長率を手で設定してから180日を超えた。⏳＝発表済みの最新決算がまだ数字に入っていない。⚠＝最新の四半期に欠けた項目がある。📉EPS見通し悪化＝当四半期の予想 EPS が30日で5%以上下がった、または下方修正が上方修正より3件以上多く予想も2%以上下がった印（BUY の銘柄だけに表示）。どの印も、それだけで区分は変えない。ただし⚠のうち最新期を年次の値で補えない銘柄は WATCH にとどめる。</dd>
+      <dt>リスクオフの度合い</dt><dd>株式・国債・社債の3つの値動きのうち、投資家が危険を避けている形になっているものの割合（0・33・67・100のどれか。MARKET Pulse の値）。大きいほど避けている。</dd>
     </dl>
   </details>
 
@@ -318,6 +354,8 @@ function buyVerdict(bc, fg) {
 
 // 区分の説明は pipeline.py（_compute_tanuki_score）の規則どおり。判定はここでは計算しない（latest.json を読むだけ）
 // 色は4色（緑＝前向き・黄＝中立/様子見・赤＝慎重・灰＝判定しない）。fill=true は塗り（強い）、false は枠線（弱い）
+// 期待の段階の名前（HYPE Core と同じ。hypecore.py の STAGE）
+const STAGE_NAMES = ['失望/蓄積期', '期待覚醒期', '期待拡大期', '陶酔期', '期待剥落期'];
 const CAT_META = {
   BUY:  { label:'BUY',  icon:'', color:'#10b981', fill:true,  cls:'buy',       badge:'badge-BUY',   desc:'ファンダ50点以上・理論株価より20%を超えて割安・タイミング50点以上',
           act:['仕込んでよい', '買い増してよい'] },
@@ -329,7 +367,7 @@ const CAT_META = {
           act:['—', '—'] },
   TRIM: { label:'TRIM', icon:'', color:'#f43f5e', fill:false, cls:'trim',      badge:'badge-TRIM',   desc:'ファンダ50点以上で、理論株価より30%を超えて割高、かつ期待の段階が陶酔期以降',
           act:['割高。今は買わない', '一部利確を検討'] },
-  SELL: { label:'SELL', icon:'', color:'#f43f5e', fill:true,  cls:'sell',      badge:'badge-SELL',   desc:'事業の悪化（売上が前年割れ・Rule of 40 が20未満・FCF がマイナスか予想が基準の8割未満）、または下落の流れ（期待の段階が崩壊期・割高・200日線より10%超下・ファンダ50点未満）',
+  SELL: { label:'SELL', icon:'', color:'#f43f5e', fill:true,  cls:'sell',      badge:'badge-SELL',   desc:'次のどちらかに、3〜4つの条件がすべて当てはまる。事業の悪化（売上が前年割れ・Rule of 40 が20未満・FCF の基準がマイナス、または推定した FCF が基準の8割未満）、または下落の流れ（期待の段階が期待剥落期・理論株価より20%を超えて割高・200日線より10%超下・ファンダ50点未満）',
           act:['買わない', '売却を検討'] },
   PASS: { label:'PASS', icon:'', color:'#64748b', fill:false, cls:'pass',      badge:'badge-PASS',   desc:'ファンダ25点未満。対象外',
           act:['対象外', '対象外（保有の理由を見直す）'] },
@@ -395,8 +433,8 @@ function renderDetailTable() {
   });
 
   const stageLabel = (s, lbl) => {
-    if (s == null || s === 0 || s < 1 || s > 4) return '<span class="neu">—</span>';
-    const text = lbl || ['', '蓄積期', '上昇期', '陶酔期', '崩壊期'][s] || '—';
+    if (s == null || s < 0 || s > 4) return '<span class="neu">—</span>';
+    const text = lbl || STAGE_NAMES[s];
     return `<span class="s${s}" style="font-family:var(--mono);font-size:12px">${text}</span>`;
   };
 
@@ -467,10 +505,11 @@ function renderDetailTable() {
       </table>
     </div>
     <div class="tbl-note">
-      ファンダ/タイミング: 0–100点。数字の色は 緑75以上・黄50以上・灰25以上。売上成長・EPS成長・TANUKI乖離（理論株価との差）は最新期<br>
-      Fwd = 実績PERがなく予想PERを表示（乖離は算出しない）<br>
-      上昇余地（β込み）= 割引率をβ込みWACCにした上昇余地（参考。メインは10%固定）／成長率−逆算(pt) = TANUKIの成長率 − 今の株価に理論株価が一致する成長率（他の前提は今のまま。解けない銘柄は空欄）<br>
-      成長率−予想(pt) = TANUKIの成長率 − アナリストの売上予想の伸び（次の会計年度）。↑↓はEPS予想の改定（次の会計年度・30日）の引き上げ・引き下げの件数。参考表示で、理論株価・判定には入れていません
+      ファンダ・タイミング: 0〜100点（点の付け方は下の「用語」）。数字の色は 緑75以上・黄50以上・灰25以上。売上成長・EPS成長・TANUKI乖離（理論株価との差）は最新期<br>
+      TANUKI乖離 = 理論株価が今の株価より何%高いか（プラスなら割安）／乖離 = PER（GAAP・TTM） − PER（最大EPS）。オレンジは株式報酬を除いた PER のほうが低い<br>
+      FCF: ✓ = DCF の基準にした FCF がプラス、✗ = 5年平均・2年平均とも赤字、✗設備 = 営業利益は黒字だが設備投資が大きく FCF は赤字、△床 = 実績が低いため売上の8%で補って計算<br>
+      上昇余地（β込み）= 割引率に銘柄ごとの値動きの大きさ（β）を入れた場合の上昇余地（参考。メインは10%固定）／成長率−逆算(pt) = TANUKIの成長率 − 今の株価に理論株価が一致する成長率（他の前提は今のまま。解けない銘柄は空欄）<br>
+      成長率−予想(pt) = TANUKIの成長率 − アナリストの売上予想の伸び（次の会計年度）。↑↓はEPS予想の改定（次の会計年度・30日）の引き上げ・引き下げの件数。EPS改定の「悪化」は見通しが下がった印。どちらも参考表示で、理論株価・判定には入れていません
     </div>`;
 }
 
@@ -683,7 +722,7 @@ function renderDetailTable() {
       parts.push(`<span style="color:${psCol}">PS ${s.ps.toFixed(1)}x</span>`);
     }
     if (!parts.length) return '';
-    return `<span class="chip-tags" title="市場提供値（yfinance）">${parts.join(' ｜ ')}</span>`;
+    return `<span class="chip-tags" title="PER・PS は SEC の直近4四半期から計算。PEG は yfinance の値">${parts.join(' ｜ ')}</span>`;
   }
 
   function chipTag(key, s) {
@@ -711,7 +750,7 @@ function renderDetailTable() {
       return `<span class="chip-tags" title="${s.undeterminedLabel}">${s.undeterminedLabel}</span>`;   // 理由の文は latest.json（pipeline.py UNDETERMINED_REASONS）
     }
     if (key === 'SELL') {
-      return `<span class="chip-tags">${s.sellReason === 'funda' ? '売上鈍化·FCF悪化' : '長期下落·期待剥落'}</span>`;
+      return `<span class="chip-tags">${s.sellReason === 'funda' ? '売上の減少・Rule of 40の低下・FCFの悪化' : '長期の下落・期待の剥落'}</span>`;
     }
     return '';
   }
@@ -768,7 +807,13 @@ function renderDetailTable() {
       <span id="cat-board-arrow" style="font-size:11px;color:var(--mut);margin-left:8px;font-weight:400">▲ 折りたたむ</span>
     </div>
     <div id="cat-board-body" style="display:block">
-      <div class="board-desc">事業の質（ファンダ）と買う時期のよさ（タイミング）の2つの点数に、理論株価との差と期待の段階を合わせて、6つの区分（と判定不能）に分ける。各カードの説明が区分の規則。F はファンダ、T はタイミングの点数。</div>
+      <div class="board-desc">事業の質（ファンダ）と買う時期のよさ（タイミング）の2つの点数に、理論株価との差と期待の段階を合わせて、6つの区分（と判定不能）に分ける。各カードの説明が区分の規則。</div>
+      <div class="chip-legend">
+        <b>F</b>＝ファンダ（事業の質）、<b>T</b>＝タイミング（買う時期のよさ）。どちらも0〜100点。<br>
+        <b>①〜④の札</b>＝「理論株価との差 × 事業の力」。割安・割高は理論株価との差が0%以上か未満か。事業の力の物差しは、①RICE（投資の効率。3以上で高効率）、②ROE の過去平均（15%以上で高ROE。消費関連・公益・金融など RICE を使わない業種）、③売上の伸び（RICE の計算が異常値になる銘柄）、④FCF マージン（15%以上で高FCF。RICE が計算できない銘柄）。<br>
+        札の色: <span class="lg" style="background:#14532d;color:#4ade80">割安で力が高い</span> <span class="lg" style="background:#713f12;color:#facc15">割高で力が高い</span> <span class="lg" style="background:#1e293b;color:#94a3b8">割安で力が高くない</span> <span class="lg" style="background:#450a0a;color:#f87171">割高で力が高くない</span><br>
+        この札は参考で、区分（BUY など）の判定には使わない。PEG・PS、🕰（手書きの成長率が180日を超えて古い）などの意味は、この画面の下の「用語」に。
+      </div>
       <!-- GROWTH_PREMIUM のカードは 2026-12-16 に消した（判定を廃止）。ラベル・色・SCORE_TYPES は過去の記録（score_history）の表示のために残す -->
       <div class="cat-row top3">
         ${catCard('BUY',   cats.BUY)}
@@ -859,7 +904,7 @@ function renderScoreVerify(allEntries) {
   const el = document.getElementById('score-verify-section');
   if (!el) return;
   if (!allEntries.length) {
-    el.innerHTML = '<p style="color:var(--mut);text-align:center;padding:40px">データなし（pipeline.py 実行後に表示）</p>';
+    el.innerHTML = '<p style="color:var(--mut);text-align:center;padding:40px">データがまだ無い</p>';
     return;
   }
 
@@ -897,7 +942,7 @@ function renderScoreVerify(allEntries) {
     if (n90 === 0) return '<span class="sv-lowsample">90日実績なし</span>';
     const nTickers = (tickersByScore[s] || new Set()).size;
     if (nTickers > 0 && nTickers <= 2) return `<span class="sv-lowsample">${nTickers}銘柄のみに由来</span>`;
-    if (n90 < 10) return '<span class="sv-lowsample">n&lt;10</span>';
+    if (n90 < 10) return '<span class="sv-lowsample">10件未満</span>';
     return '';
   };
 
@@ -932,7 +977,8 @@ function renderScoreVerify(allEntries) {
     </tr>`)
     .join('');
 
-  const noData = `<tr><td colspan="99" style="text-align:center;color:var(--mut);padding:16px">データなし（pipeline.py 実行後に表示）</td></tr>`;
+  const d90 = allEntries.filter(e => e.tanuki_score && !e.invalid && e.return_90d != null).map(e => e.date).sort();
+  const noData = `<tr><td colspan="99" style="text-align:center;color:var(--mut);padding:16px">データがまだ無い</td></tr>`;
 
   el.innerHTML = `
     <h2 class="sec sv-section-toggle" onclick="toggleScoreVerify()">
@@ -943,17 +989,17 @@ function renderScoreVerify(allEntries) {
     <div class="sv-card">
       <div class="sv-subtitle">
         TANUKI Scoreが BUY / WATCH / HOLD 等と判定した銘柄を、判定日から30日後・60日後・90日後に保有した場合のリターン実績。
-        90日実績は2026-06-03以降の判定分から蓄積中のため、現時点では判定日が2026年6月前半のものに限られ母数が少ない（下表「補足」列を参照）。過去実績は将来を保証しない。
-        <br><code style="font-size:11px">score_verifier.py</code>が<code style="font-size:11px">common.market_data.reader</code>経由で日次に自動更新する。
+        「勝率」は、その間に株価が上がった（リターンがプラスだった）判定の割合で、市場平均に勝った割合ではない。件数は判定した日ごとに1件と数えるので、同じ銘柄が何日分も入る。
+        ${d90.length ? `90日後まで分かっているのは、判定日が ${d90[0]} から ${d90[d90.length - 1]} までの ${d90.length.toLocaleString('en-US')}件。` : ''}記録は 2026-06-03 からで、まだ1つの相場の時期しか見ていない。過去の実績は将来を保証しない。毎日自動で更新する。
       </div>
       <div class="sv-sec-lbl">判定別勝率・平均リターン（30日・60日・90日後）</div>
       <div class="sv-table-wrap">
         <table class="sv-table">
-          <thead><tr><th>判定</th><th>件数(n)</th><th>30日勝率</th><th>30日平均</th><th>60日勝率</th><th>60日平均</th><th>90日勝率</th><th>90日平均</th><th>補足</th></tr></thead>
+          <thead><tr><th>判定</th><th>件数</th><th>30日勝率</th><th>30日平均</th><th>60日勝率</th><th>60日平均</th><th>90日勝率</th><th>90日平均</th><th>補足</th></tr></thead>
           <tbody>${winRows || noData}</tbody>
         </table>
       </div>
-      <div class="sv-note">※ n &lt; 10、または対象銘柄が1〜2件に集中する区分は統計的信頼性が低い参考値。過去実績は将来を保証しない。</div>
+      <div class="sv-note">※ 件数が10件未満、または1〜2銘柄だけの区分は参考値。補足の列に印を付けている。</div>
       <div class="sv-sec-lbl">直近${recentArr.length}件（全銘柄横断・判定日降順）</div>
       <div class="sv-table-wrap">
         <table class="sv-table">
@@ -969,6 +1015,17 @@ function renderScoreVerify(allEntries) {
 function escAttr(s) {
   return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 }
+
+// 理由の区分は pipeline.py の dupont.reason
+const DUPONT_REASON_LABEL = {
+  revenue_too_small: '売上がごく小さく比率に意味がない',
+  negative_equity: '純資産がマイナス',
+  total_assets_unavailable: '総資産が取れない',
+  equity_unavailable: '純資産が取れない',
+  ni_ttm_unavailable: '直近1年の純利益が取れない',
+  revenue_unavailable: '直近1年の売上が取れない',
+  insufficient_data: 'データが足りない',
+};
 
 function renderDuPontPanel() {
   const el = document.getElementById('dupont-panel');
@@ -990,6 +1047,14 @@ function renderDuPontPanel() {
     });
 
   if (rows.length === 0) { el.innerHTML = ''; return; }
+
+  // 除いた銘柄と理由はデータ（latest.json の dupont）から作る
+  const dpReason = {};
+  _stocks.filter(s => s.dupont?.excluded).forEach(s => {
+    const k = DUPONT_REASON_LABEL[s.dupont.reason] || 'データが足りない';
+    (dpReason[k] = dpReason[k] || []).push(s.ticker);
+  });
+  const dpExcluded = Object.entries(dpReason).map(([k, tks]) => `${k}: ${tks.sort().join('・')}`).join('／');
 
   const pct = v => v == null ? '—' : (v * 100).toFixed(1) + '%';
   const x2  = v => v == null ? '—' : v.toFixed(2) + 'x';
@@ -1036,23 +1101,24 @@ function renderDuPontPanel() {
   }).join('');
 
   el.innerHTML = `
-  <details style="margin:18px 0 10px;border:1px solid var(--border);border-radius:6px;overflow:hidden">
-    <summary style="padding:10px 14px;cursor:pointer;background:var(--surface);font-weight:600;font-size:13px;list-style:none">
-      ▶ ROE の分解（DuPont）: ROE = 純利益率 × 資産回転率 × 財務レバレッジ（${rows.length}銘柄）
+  <details class="fold">
+    <summary>
+      ROE の分解（DuPont）: ROE = 純利益率 × 資産回転率 × 財務レバレッジ（${rows.length}銘柄）
     </summary>
     <div style="padding:10px 14px;overflow-x:auto">
-      <p style="font-size:11px;color:var(--mut);margin:0 0 8px">
-        ※ 純資産マイナス銘柄（ABBV/BKNG/DELL/FICO/MSCI/RBRK）は除外。ROE(実績)は10yr平均。
-        ⚠ は |ROE|>100% または単四半期NI集中（reliability=LOW）を示す。
+      <p class="fold-note">
+        ROE（自己資本に対する純利益の割合）を、利益率・資産の使い方・借入の効き方の3つに分けて、何で稼いでいるかを見る。ROE(実績) は過去（最大10年）の平均。色は 15%以上が緑、0〜15%が黄、マイナスが赤。
+        ${dpExcluded ? `計算できない銘柄は表に入れていない（${dpExcluded}）。` : ''}
+        銘柄名の横の ⚠ は、ROE が ±100% を超えるか、直近1年の純利益が1つの四半期に偏っていて、一時的な値かもしれない印。右端の ⚠ は、分解した ROE と実績の ROE が10ポイント以上離れている印。
       </p>
       <table style="width:100%;border-collapse:collapse;font-size:12px">
         <thead>
-          <tr style="border-bottom:1px solid var(--border)">
+          <tr style="border-bottom:1px solid var(--bdr)">
             ${dpTh('ticker', '銘柄', 'left')}
             ${dpTh('roe_decomposed', 'ROE(DuPont)', 'right', 'data-info="tscore_dupont_roe_color"')}
             ${dpTh('net_margin', '純利益率')}
             ${dpTh('asset_turnover', '資産回転率')}
-            ${dpTh('financial_leverage', '財務ﾚﾊﾞﾚｯｼﾞ')}
+            ${dpTh('financial_leverage', '財務レバレッジ')}
             ${dpTh('roe', 'ROE(実績)')}
           </tr>
         </thead>
@@ -1152,24 +1218,27 @@ async function renderRotcePanel(tickers) {
     + ` <span style="white-space:nowrap"><span style="display:inline-block;width:9px;height:9px;border-radius:50%;border:1.5px solid #7a92b0;margin-right:4px;box-sizing:border-box"></span>判定なし ${noSig}（赤字 ${noSigLoss}・比較できる四半期が不足 ${noSig - noSigLoss}）</span>`;
 
   el.innerHTML = `
-  <details style="margin:10px 0 10px;border:1px solid var(--border);border-radius:6px;overflow:hidden">
-    <summary style="padding:10px 14px;cursor:pointer;background:var(--surface);font-weight:600;font-size:13px;list-style:none">
-      ▶ 有形の資本に対する収益性と株価（ROTCE × P/TBV、${pts.length}銘柄）
+  <details class="fold">
+    <summary>
+      有形の資本に対する収益性と株価（ROTCE × P/TBV、${pts.length}銘柄）
     </summary>
     <div style="padding:10px 14px">
-      <p style="font-size:11px;color:var(--mut);margin:0 0 8px;line-height:1.6">
-        有形自己資本（TCE）＝純資産−優先株−のれん−無形資産（純資産が非支配持分込みのときは非支配持分も引く）。
+      <p class="fold-note">
+        のれんなどの形のない資産を除いた自己資本で、どれだけ稼いでいるか（ROTCE）と、その自己資本の何倍の値段が付いているか（P/TBV）を並べた図。右ほど稼ぐ力が高く、下ほど値段が低い。色は「その会社の過去と比べて」割安か割高かで、会社どうしの比較ではない。
+      </p>
+      <p class="fold-note" style="font-size:11px">
+        計算: 有形自己資本（TCE）＝純資産−優先株−のれん−無形資産（純資産が非支配持分込みのときは非支配持分も引く）。
         ROTCE＝直近の四半期の普通株主帰属純利益（希薄化後。タグが無い銘柄は純利益）×4÷TCE（前の四半期末と当四半期末の平均）、P/TBV＝時価総額（最新終値）÷TCE。
-        色は自社の過去の四半期との比較。比べるROTCEは直近4四半期の普通株主帰属純利益の合計÷TCE（当四半期末と過去4つの四半期末の平均）＝ROTCE（TTM）（P/TBVが下位25%以内かつROTCE（TTM）が中央以上→自社比割安、P/TBVが上位25%以内かつROTCE（TTM）が中央以下→自社比割高、ROTCE（TTM）がマイナス（赤字）の銘柄と、比較できる四半期が8期未満の銘柄は判定なし）。
+        色の決め方: 自社の過去の四半期と比べる。比べるROTCEは直近4四半期の普通株主帰属純利益の合計÷TCE（当四半期末と過去4つの四半期末の平均）＝ROTCE（TTM）（P/TBVが下位25%以内かつROTCE（TTM）が中央以上→自社比割安、P/TBVが上位25%以内かつROTCE（TTM）が中央以下→自社比割高、ROTCE（TTM）がマイナス（赤字）の銘柄と、比較できる四半期が8期未満の銘柄は判定なし）。
         * は期末日に無い控除項目を12か月以内の年度末の値で補った銘柄（${nFilled}）。◂▸ はROTCEが表示範囲（−100%〜+200%）の外。点にカーソルを合わせると値を表示。
       </p>
       <div style="font-size:11px;margin:0 0 6px;display:flex;flex-wrap:wrap;gap:4px 12px">${legend}</div>
-      <svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:${W}px;height:auto;display:block;background:var(--sur)" role="img" aria-label="ROTCEとP/TBVの散布図">
+      <div style="overflow-x:auto"><svg viewBox="0 0 ${W} ${H}" style="width:100%;min-width:600px;max-width:${W}px;height:auto;display:block;background:var(--sur)" role="img" aria-label="ROTCEとP/TBVの散布図">
         ${grid}${dots}
-      </svg>
+      </svg></div>
       <div style="font-size:11px;margin-top:8px;color:var(--sub)">算出できない銘柄: ${ng.length + missing.length}</div>
       <ul style="font-size:11px;margin:4px 0 0;padding-left:18px;line-height:1.7;overflow-wrap:anywhere">${reasonList}</ul>
-      <div style="font-size:10px;color:var(--mut);margin-top:6px">更新: ${escAttr(summary.generated_at || '')}（common/sec_data/rotce.py）</div>
+      <div style="font-size:10px;color:var(--mut);margin-top:6px">更新: ${escAttr(summary.generated_at || '')}</div>
     </div>
   </details>`;
 }
@@ -1190,7 +1259,7 @@ function computeTraps(s) {
     level:   vt_count >= 3 ? 'high' : vt_count >= 2 ? 'medium' : vt_count >= 1 ? 'low' : 'none',
     reasons: [
       vt_low_per     ? `低PER(${s.per.toFixed(1)}x)` : null,
-      vt_fcf_decline ? 'FCF減少トレンド' : null,
+      vt_fcf_decline ? 'FCF が前の年より減少' : null,
       vt_low_growth  ? `低成長率(${((s.growthRate || 0) * 100).toFixed(0)}%)` : null,
     ].filter(Boolean),
   };
@@ -1229,7 +1298,7 @@ function computeTraps(s) {
   const narrative_trap = {
     level:   nt_count >= 3 ? 'high' : nt_count >= 2 ? 'medium' : nt_count >= 1 ? 'low' : 'none',
     reasons: [
-      nt_high_phase ? `HypePhase${s.stage}(${['', '蓄積期', '上昇期', '陶酔期', '崩壊期'][s.stage] || '?'})` : null,
+      nt_high_phase ? `期待の段階が${STAGE_NAMES[s.stage] || '?'}` : null,
       nt_fcf_neg    ? 'FCFマイナス' : null,
       nt_high_prem  ? `割高乖離${s.upside?.toFixed(0)}%` : null,
     ].filter(Boolean),
@@ -1262,8 +1331,8 @@ function computeTraps(s) {
   const one_time_gain = {
     level:   ot_count >= 2 ? 'high' : ot_count >= 1 ? 'medium' : 'none',
     reasons: [
-      ot_low_rel ? `DuPont信頼性LOW(${s.dupont?.reliability_reason || '単四半期NI集中'})` : null,
-      ot_fcf_out ? 'FCF外れ値フラグ' : null,
+      ot_low_rel ? `純利益が1つの四半期に偏る` : null,
+      ot_fcf_out ? 'FCF に外れ値がある' : null,
     ].filter(Boolean),
   };
 
@@ -1396,24 +1465,35 @@ function renderTrapPanel() {
   }).join('');
 
   const toggleLabel = _trapShowAll
-    ? `▲ トラップ0件の${hiddenCnt}銘柄を折りたたむ`
-    : `▶ トラップ0件の${hiddenCnt}銘柄を表示`;
+    ? `▲ 罠が0件の${hiddenCnt}銘柄を折りたたむ`
+    : `▶ 罠が0件の${hiddenCnt}銘柄を表示`;
 
   el.innerHTML = `
-  <details style="margin:10px 0 10px;border:1px solid var(--border);border-radius:6px;overflow:hidden">
-    <summary style="padding:10px 14px;cursor:pointer;background:var(--surface);font-weight:600;font-size:13px;list-style:none">
-      ▶ 投資の罠（6種）の当てはまり（${withTraps.length}銘柄に検出）
+  <details class="fold">
+    <summary>
+      投資の罠（${TRAP_KEYS.length}種）の当てはまり（${withTraps.length}銘柄に検出）
     </summary>
     <div style="padding:8px 14px 4px;overflow-x:auto">
-      <p style="font-size:11px;color:var(--mut);margin:0 0 8px">
-        🔴高 / 🟡中 / 🟢低 / – でトラップ検出度を表示。セルにホバーで判定根拠を確認。
-        Phase1: バリュートラップ・グローストラップ・バリューデストラクション・ナラティブトラップ・サイクリカルピーク・ワンタイムゲイン
+      <p class="fold-note">
+        よくある失敗の形に、どれだけ当てはまるかの目安。🔴高 / 🟡中 / 🟢低 / – は当てはまらないか、データが無い。🟢 も「条件の一部に当てはまる」印で、安全の意味ではない。記号の横の ⓘ で、その銘柄の数字を確かめられる。区分の判定には使わない。
       </p>
+      <ol class="trap-defs">
+        <li><b>バリュー</b>（割安に見えるが事業が縮んでいる）: PER が15倍未満・FCF が前の年より減少・成長率が5%未満。3つで高、2つで中、1つで低。</li>
+        <li><b>グロース</b>（伸びているが資金を外に頼る）: 成長率が20%超・FCF がマイナス・株数が年5%超で増加。3つで高、2つで中、1つで低。</li>
+        <li><b>バリデスト</b>（価値を壊す成長。Value Destruction）: 投下資本の利益率（ROIC）が資本コスト（WACC）の0.8倍未満で高、1.0倍未満で中、1.2倍未満で低。</li>
+        <li><b>ナラティブ</b>（物語が先に走っている）: 期待の段階が陶酔期か期待剥落期・FCF がマイナス・理論株価より20%を超えて割高。3つで高、2つで中、1つで低。</li>
+        <li><b>サイクリカル</b>（景気の山で割安に見える）: 景気に左右されやすい業種・PER が12倍未満・FCF が過去平均の1.5倍超。3つで高、2つで中、1つで低。</li>
+        <li><b>ワンタイム</b>（一時的な利益でよく見える）: 直近1年の純利益が1つの四半期に偏る・FCF に外れ値がある。2つで高、1つで中。</li>
+        <li><b>シガーバット</b>（資産は安いが伸びない）: 純流動資産が時価総額を超えて成長率が5%未満なら高、0.7倍超で5%未満なら中、0.5倍超なら低。</li>
+        <li><b>配当</b>（配当に無理がある）: 配当利回りが4%超で、配当性向が100%超なら高、80%超なら中、それ以外は低。</li>
+        <li><b>キャッシュ</b>（現金を持ちながら株主に返していない）: 現金が借入より多く、配当がほぼ無く自社株買いも確認できなければ高、現金が多いだけなら中。</li>
+        <li><b>アセット重</b>（資産が重く利益が薄い）: 資産回転率が0.3倍未満で純利益率が5%未満なら高、0.5倍未満で10%未満なら中、0.5倍未満なら低。</li>
+      </ol>
       <table style="width:100%;border-collapse:collapse;font-size:12px">
         <thead>
-          <tr style="border-bottom:1px solid var(--border)">
+          <tr style="border-bottom:1px solid var(--bdr)">
             ${trapTh('ticker', '銘柄', 'left')}
-            ${trapTh('trapCount', 'トラップ数')}
+            ${trapTh('trapCount', '罠の数')}
             ${TRAP_KEYS.map(k => trapTh(k + '_s', TRAP_LABELS[k])).join('')}
           </tr>
         </thead>
@@ -1523,7 +1603,7 @@ function renderRiceMatrix() {
   `;
 
   const axisLabels = `
-    <text x="${(ml+pw/2).toFixed(0)}" y="${H-2}" text-anchor="middle" font-size="10" fill="#94a3b8">← 割高（乖離率）割安 →</text>
+    <text x="${(ml+pw/2).toFixed(0)}" y="${H-2}" text-anchor="middle" font-size="10" fill="#94a3b8">← 割高（理論株価との差）割安 →</text>
     <text x="4" y="${mt-5}" text-anchor="start" font-size="10" fill="#94a3b8">↑ RICE</text>
     <text x="4" y="${mt+6}" text-anchor="start" font-size="8" fill="#64748b">対数軸</text>
   `;
@@ -1573,11 +1653,11 @@ function renderRiceMatrix() {
     return `<g style="cursor:pointer" onclick="location.href='${T_BASE}stock.html?ticker=${p.ticker}'">
       <text x="${cx}" y="${(by-2).toFixed(1)}" text-anchor="middle" font-size="11" fill="${col}" opacity="0.9" pointer-events="none">▼</text>
       <text x="${cx}" y="${(by-12).toFixed(1)}" text-anchor="middle" font-family="monospace" font-size="8.5" fill="${col}" opacity="0.88" pointer-events="none">${p.ticker}</text>
-      <title>${p.ticker}  乖離率: ${upsideStr}  RICE: ${p.riceOrig.toFixed(2)}（計算不能・対数軸プロット不可）  ${p.cat}</title>
+      <title>${p.ticker}  乖離率: ${upsideStr}  RICE: ${p.riceOrig.toFixed(2)}（対数の目盛りに置けないため下端に表示）  ${p.cat}</title>
     </g>`;
   }).join('');
 
-  const legendItems = ['BUY','WATCH','HOLD','TRIM','SELL','PASS'].map(k => [k, CAT_META[k].color, CAT_META[k].fill]);
+  const legendItems = ['BUY','WATCH','HOLD','TRIM','SELL','PASS','UNDETERMINED'].map(k => [CAT_META[k].label, CAT_META[k].color, CAT_META[k].fill]);
   const legendHTML = legendItems.map(([lbl,col,fill]) =>
     `<span style="display:inline-flex;align-items:center;gap:4px;margin-right:12px">
       <svg width="10" height="10" style="display:inline-block"><circle cx="5" cy="5" r="${fill ? 4.5 : 3.8}" fill="${fill ? col : 'none'}" stroke="${fill ? 'none' : col}" stroke-width="1.5" opacity="0.85"/></svg>
@@ -1585,7 +1665,8 @@ function renderRiceMatrix() {
     </span>`
   ).join('');
 
-  const svg = `<svg width="${W}" height="${H}" style="max-width:100%;display:block;margin:0 auto">
+  // viewBox が無いと狭い画面で右側が切れるため、図の全体を保ったまま横に送れるようにする
+  const svg = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" style="min-width:${W}px;display:block;margin:0 auto">
     ${q1}${q2}${qm1}${qm2}${q3}${q4}
     ${yTicks}
     ${xTicks}
@@ -1603,12 +1684,12 @@ function renderRiceMatrix() {
     ? `<div style="font-size:10px;color:var(--mut);padding:0 12px 4px">▶ 乖離率+${X_MAX_CLIP}%超（右端に折りたたみ表示）: ${overPoints.map(p => `${p.ticker}(+${p.xOrig.toFixed(0)}%)`).join(', ')}</div>`
     : '';
   const zeroNote = zeroPoints.length > 0
-    ? `<div style="font-size:10px;color:var(--mut);padding:0 12px 4px">▼ RICE≤0（計算不能・マイナス、下端に別枠表示）: ${zeroPoints.map(p => p.ticker).join(', ')}</div>`
+    ? `<div style="font-size:10px;color:var(--mut);padding:0 12px 4px">▼ RICE が0（対数の目盛りに置けないため下端に表示）: ${zeroPoints.map(p => p.ticker).join(', ')}</div>`
     : '';
 
   el.innerHTML = `
     <div class="sec">割安さと投資効率の地図（RICE × 理論株価との差）</div>
-    <div class="sec-note">横は理論株価との差（右ほど割安）、縦は RICE（投資効率、対数）。右上ほど割安で効率が高い（RICE 3以上）。RICE が計算できた ${allPoints.length}銘柄。点を押すと個別ページへ。</div>
+    <div class="sec-note">横は理論株価との差（右ほど割安）、縦は RICE（投資の効率。成長率に、投資に対して売上がどれだけ伸びたかなどを掛け合わせた値。対数の目盛り）。右上ほど割安で効率が高い（RICE 3以上が高効率、1未満が低効率）。RICE が計算できた ${allPoints.length}銘柄。点を押すと個別ページへ。狭い画面では図を横に送って見る。</div>
     <div style="padding:8px 0;overflow-x:auto">${svg}</div>
     ${overNote}
     ${zeroNote}
