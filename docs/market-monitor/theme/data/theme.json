@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T08:20+09:00",
+  "generated_at": "2026-12-27T13:29+09:00",
   "as_of": "2026-12-24",
   "rules": {
     "win": 26,
@@ -41,7 +41,8 @@
       "state": {
         "key": "faded",
         "weeks": 0,
-        "name": "崩れた",
+        "name": "勢いが途切れた（テーマ性は残っている）",
+        "kept": "売上の伸び（直近の四半期 前年比+100%）",
         "start": null,
         "formed": null,
         "ended": "2026-10-16"
@@ -226,6 +227,7 @@
         "key": "none",
         "weeks": 0,
         "name": "テーマではない",
+        "kept": null,
         "start": null,
         "formed": null,
         "ended": null
@@ -361,6 +363,7 @@
         "key": "none",
         "weeks": 0,
         "name": "テーマではない",
+        "kept": null,
         "start": null,
         "formed": null,
         "ended": null
@@ -496,6 +499,7 @@
         "key": "none",
         "weeks": 0,
         "name": "テーマではない",
+        "kept": null,
         "start": null,
         "formed": null,
         "ended": null
@@ -636,6 +640,7 @@
         "key": "none",
         "weeks": 0,
         "name": "テーマではない",
+        "kept": null,
         "start": null,
         "formed": null,
         "ended": null
@@ -770,7 +775,8 @@
       "state": {
         "key": "faded",
         "weeks": 0,
-        "name": "崩れた",
+        "name": "勢いが途切れた（テーマ性は残っている）",
+        "kept": "売上の伸び（直近の四半期 前年比+32%）",
         "start": null,
         "formed": null,
         "ended": "2026-07-02"
@@ -903,6 +909,7 @@
         "key": "late",
         "weeks": 32,
         "name": "上がった後",
+        "kept": null,
         "start": "2026-05-22",
         "formed": "2026-08-14",
         "ended": null
@@ -1113,6 +1120,7 @@
           "そろって動く"
         ],
         "name": "始まりかけ（芽）",
+        "kept": null,
         "start": null,
         "formed": null,
         "ended": null
@@ -1263,7 +1271,8 @@
       "state": {
         "key": "faded",
         "weeks": 0,
-        "name": "崩れた",
+        "name": "勢いが途切れた（テーマ性は残っている）",
+        "kept": "話の広がり（決算書類の言及）",
         "start": null,
         "formed": null,
         "ended": "2026-11-13"
@@ -1408,6 +1417,7 @@
           "4週で市場+15%の急騰"
         ],
         "name": "始まりかけ（芽）",
+        "kept": null,
         "start": null,
         "formed": null,
         "ended": null
@@ -1552,6 +1562,27 @@
       ]
     },
     {
+      "id": "auto:2026-12-24:ABBV-ABT-BDX",
+      "kind": "auto",
+      "name": "業種がばらばら（JNJ・ABBV など）",
+      "weeks": 12,
+      "ex13": 0.144,
+      "ex26": 0.193,
+      "corr": 0.63,
+      "signals": [
+        "13週で市場+10%・仲間の6割が勝ち",
+        "そろって動く"
+      ],
+      "members": [
+        "ABBV",
+        "ABT",
+        "BDX",
+        "DGX",
+        "JNJ",
+        "LH"
+      ]
+    },
+    {
       "id": "ind:Household & Personal Products",
       "kind": "industry",
       "name": "家庭用品・化粧品",
@@ -1596,6 +1627,29 @@
       ]
     },
     {
+      "id": "auto:2026-12-24:AMGN-BIIB-BMY",
+      "kind": "auto",
+      "name": "大手製薬",
+      "weeks": 11,
+      "ex13": 0.122,
+      "ex26": 0.185,
+      "corr": 0.54,
+      "signals": [
+        "13週で市場+10%・仲間の6割が勝ち",
+        "そろって動く"
+      ],
+      "members": [
+        "AMGN",
+        "BIIB",
+        "BMY",
+        "LLY",
+        "MRK",
+        "PFE",
+        "REGN",
+        "VRTX"
+      ]
+    },
+    {
       "id": "ind:Insurance Brokers",
       "kind": "industry",
       "name": "保険仲介",
@@ -1614,6 +1668,56 @@
         "ERIE",
         "MRSH",
         "WTW"
+      ]
+    },
+    {
+      "id": "auto:2026-12-24:ADP-AJG-AON",
+      "kind": "auto",
+      "name": "業種がばらばら（V・MA など）",
+      "weeks": 10,
+      "ex13": 0.243,
+      "ex26": 0.235,
+      "corr": 0.73,
+      "signals": [
+        "13週で市場+10%・仲間の6割が勝ち",
+        "そろって動く"
+      ],
+      "members": [
+        "ADP",
+        "AJG",
+        "AON",
+        "BR",
+        "BRO",
+        "EFX",
+        "JKHY",
+        "MA",
+        "MRSH",
+        "PAYX",
+        "ROP",
+        "TYL",
+        "V",
+        "WTW"
+      ]
+    },
+    {
+      "id": "auto:2026-12-24:FDS-MCO-MSCI",
+      "kind": "auto",
+      "name": "金融データ・取引所",
+      "weeks": 10,
+      "ex13": 0.213,
+      "ex26": 0.219,
+      "corr": 0.64,
+      "signals": [
+        "13週で市場+10%・仲間の6割が勝ち",
+        "そろって動く"
+      ],
+      "members": [
+        "FDS",
+        "MCO",
+        "MSCI",
+        "NDAQ",
+        "SPGI",
+        "VRSK"
       ]
     },
     {
@@ -1660,6 +1764,35 @@
       ]
     },
     {
+      "id": "auto:2026-12-24:ACGL-AFL-AIG",
+      "kind": "auto",
+      "name": "損害保険",
+      "weeks": 10,
+      "ex13": 0.128,
+      "ex26": 0.032,
+      "corr": 0.72,
+      "signals": [
+        "13週で市場+10%・仲間の6割が勝ち",
+        "そろって動く"
+      ],
+      "members": [
+        "ACGL",
+        "AFL",
+        "AIG",
+        "AIZ",
+        "ALL",
+        "BRK-B",
+        "CB",
+        "CINF",
+        "EG",
+        "HIG",
+        "L",
+        "PGR",
+        "TRV",
+        "WRB"
+      ]
+    },
+    {
       "id": "ind:Medical Instruments & Supplies",
       "kind": "industry",
       "name": "医療器具・用品",
@@ -1680,6 +1813,26 @@
         "RMD",
         "SOLV",
         "WST"
+      ]
+    },
+    {
+      "id": "auto:2026-12-24:CAH-COR-MCD",
+      "kind": "auto",
+      "name": "医薬品卸",
+      "weeks": 9,
+      "ex13": 0.266,
+      "ex26": 0.168,
+      "corr": 0.61,
+      "signals": [
+        "13週で市場+10%・仲間の6割が勝ち",
+        "そろって動く"
+      ],
+      "members": [
+        "CAH",
+        "COR",
+        "MCD",
+        "MCK",
+        "YUM"
       ]
     },
     {
@@ -1782,6 +1935,78 @@
       ]
     },
     {
+      "id": "auto:2026-12-24:AZO-CLX-COO",
+      "kind": "auto",
+      "name": "業種がばらばら（MDT・SYK など）",
+      "weeks": 8,
+      "ex13": 0.198,
+      "ex26": 0.056,
+      "corr": 0.56,
+      "signals": [
+        "13週で市場+10%・仲間の6割が勝ち",
+        "そろって動く"
+      ],
+      "members": [
+        "AZO",
+        "CLX",
+        "COO",
+        "ERIE",
+        "IDXX",
+        "MDT",
+        "ORLY",
+        "RMD",
+        "ROL",
+        "STE",
+        "SYK",
+        "VLTO",
+        "ZBH"
+      ]
+    },
+    {
+      "id": "auto:2026-12-24:CHD-CL-COST",
+      "kind": "auto",
+      "name": "業種がばらばら（COST・PG など）",
+      "weeks": 8,
+      "ex13": 0.146,
+      "ex26": 0.047,
+      "corr": 0.75,
+      "signals": [
+        "13週で市場+10%・仲間の6割が勝ち",
+        "そろって動く"
+      ],
+      "members": [
+        "CHD",
+        "CL",
+        "COST",
+        "HSY",
+        "KO",
+        "MDLZ",
+        "PEP",
+        "PG"
+      ]
+    },
+    {
+      "id": "auto:2026-12-24:GD-HII-LHX",
+      "kind": "auto",
+      "name": "防衛",
+      "weeks": 6,
+      "ex13": 0.209,
+      "ex26": 0.1,
+      "corr": 0.72,
+      "signals": [
+        "13週で市場+10%・仲間の6割が勝ち",
+        "そろって動く"
+      ],
+      "members": [
+        "GD",
+        "HII",
+        "LHX",
+        "LMT",
+        "NOC",
+        "RTX"
+      ]
+    },
+    {
       "id": "ind:Telecom Services",
       "kind": "industry",
       "name": "通信",
@@ -1821,6 +2046,71 @@
         "EXPE",
         "NCLH",
         "RCL"
+      ]
+    },
+    {
+      "id": "auto:2026-12-24:GE-HEI-HWM",
+      "kind": "auto",
+      "name": "航空宇宙・防衛",
+      "weeks": 0,
+      "ex13": 0.186,
+      "ex26": -0.032,
+      "corr": 0.64,
+      "signals": [
+        "13週で市場+10%・仲間の6割が勝ち",
+        "そろって動く",
+        "52週の底から+20%（半年ではまだ負け）"
+      ],
+      "members": [
+        "GE",
+        "HEI",
+        "HWM",
+        "LOAR",
+        "TDG"
+      ]
+    },
+    {
+      "id": "auto:2026-12-24:CCL-DAL-LUV",
+      "kind": "auto",
+      "name": "旅行サービス",
+      "weeks": 0,
+      "ex13": 0.184,
+      "ex26": -0.106,
+      "corr": 0.54,
+      "signals": [
+        "13週で市場+10%・仲間の6割が勝ち",
+        "そろって動く",
+        "52週の底から+20%（半年ではまだ負け）"
+      ],
+      "members": [
+        "CCL",
+        "DAL",
+        "LUV",
+        "NCLH",
+        "RCL",
+        "UAL"
+      ]
+    },
+    {
+      "id": "auto:2026-12-24:CEG-DLR-EQIX",
+      "kind": "auto",
+      "name": "AIの電力・設備",
+      "weeks": 0,
+      "ex13": 0.164,
+      "ex26": -0.068,
+      "corr": 0.67,
+      "signals": [
+        "13週で市場+10%・仲間の6割が勝ち",
+        "そろって動く"
+      ],
+      "members": [
+        "CEG",
+        "DLR",
+        "EQIX",
+        "IRM",
+        "NRG",
+        "TLN",
+        "VST"
       ]
     },
     {
@@ -1912,6 +2202,28 @@
       ]
     },
     {
+      "id": "auto:2026-12-24:ALGN-FDX-FTV",
+      "kind": "auto",
+      "name": "業種がばらばら（UPS・FDX など）",
+      "weeks": 0,
+      "ex13": 0.131,
+      "ex26": -0.079,
+      "corr": 0.39,
+      "signals": [
+        "13週で市場+10%・仲間の6割が勝ち",
+        "そろって動く"
+      ],
+      "members": [
+        "ALGN",
+        "FDX",
+        "FTV",
+        "GWW",
+        "JBHT",
+        "ODFL",
+        "UPS"
+      ]
+    },
+    {
       "id": "ind:Integrated Freight & Logistics",
       "kind": "industry",
       "name": "物流",
@@ -1930,6 +2242,35 @@
         "FDXF",
         "JBHT",
         "UPS"
+      ]
+    },
+    {
+      "id": "auto:2026-12-24:CPT-ESS-EXR",
+      "kind": "auto",
+      "name": "業種がばらばら（SPG・PSA など）",
+      "weeks": 0,
+      "ex13": 0.112,
+      "ex26": -0.079,
+      "corr": 0.78,
+      "signals": [
+        "13週で市場+10%・仲間の6割が勝ち",
+        "そろって動く"
+      ],
+      "members": [
+        "CPT",
+        "ESS",
+        "EXR",
+        "FRT",
+        "INVH",
+        "KIM",
+        "MAA",
+        "O",
+        "PSA",
+        "REG",
+        "SPG",
+        "UDR",
+        "VICI",
+        "VMRK"
       ]
     },
     {
@@ -1958,7 +2299,7 @@
     "logged": {
       "done": 0,
       "hit": 0,
-      "pending": 19,
+      "pending": 33,
       "fwd26_median": null
     },
     "past": {
@@ -2159,7 +2500,7 @@
       "name": "石油・ガス開発",
       "n": 9,
       "state": "faded",
-      "state_name": "崩れた",
+      "state_name": "勢いが途切れた",
       "weeks": 0,
       "ex26": 0.011,
       "ex13": 0.006,
@@ -2169,7 +2510,7 @@
       "name": "コンピューター機器",
       "n": 8,
       "state": "faded",
-      "state_name": "崩れた",
+      "state_name": "勢いが途切れた",
       "weeks": 0,
       "ex26": -0.011,
       "ex13": -0.16,
@@ -2179,7 +2520,7 @@
       "name": "医療保険",
       "n": 6,
       "state": "faded",
-      "state_name": "崩れた",
+      "state_name": "勢いが途切れた",
       "weeks": 0,
       "ex26": -0.079,
       "ex13": 0.03,
@@ -2189,7 +2530,7 @@
       "name": "電子部品",
       "n": 5,
       "state": "faded",
-      "state_name": "崩れた",
+      "state_name": "勢いが途切れた",
       "weeks": 0,
       "ex26": -0.221,
       "ex13": -0.083,
@@ -2199,7 +2540,7 @@
       "name": "半導体装置・材料",
       "n": 5,
       "state": "faded",
-      "state_name": "崩れた",
+      "state_name": "勢いが途切れた",
       "weeks": 0,
       "ex26": -0.457,
       "ex13": -0.297,
@@ -2386,6 +2727,970 @@
       "corr": 0.86
     }
   ],
+  "auto": {
+    "boxes": [
+      {
+        "id": "auto:2026-12-24:A-CRL-DHR",
+        "name": "検査・研究受託",
+        "hand": null,
+        "mixed": false,
+        "found": "2026-12-24",
+        "members": [
+          "A",
+          "CRL",
+          "DHR",
+          "ILMN",
+          "IQV",
+          "MTD",
+          "RVTY",
+          "TMO",
+          "WAT"
+        ],
+        "state": "fit",
+        "state_name": "今とらえる時期",
+        "weeks": 20,
+        "theme_weeks": 20,
+        "start": "2026-08-14",
+        "ex26": 0.373,
+        "ex13": 0.112,
+        "corr": 0.42
+      },
+      {
+        "id": "auto:2026-12-24:BAX-CPAY-GEHC",
+        "name": "業種がばらばら（GRMN・GEHC など）",
+        "hand": null,
+        "mixed": true,
+        "found": "2026-12-24",
+        "members": [
+          "BAX",
+          "CPAY",
+          "GEHC",
+          "GRMN",
+          "SOLV"
+        ],
+        "state": "fit",
+        "state_name": "今とらえる時期",
+        "weeks": 20,
+        "theme_weeks": 20,
+        "start": "2026-08-14",
+        "ex26": 0.22,
+        "ex13": 0.136,
+        "corr": 0.55
+      },
+      {
+        "id": "auto:2026-12-24:ESTC-GTLB-OKTA",
+        "name": "業務ソフト",
+        "hand": null,
+        "mixed": false,
+        "found": "2026-12-24",
+        "members": [
+          "ESTC",
+          "GTLB",
+          "OKTA",
+          "SNOW"
+        ],
+        "state": "late",
+        "state_name": "上がった後",
+        "weeks": 21,
+        "theme_weeks": 21,
+        "start": "2026-08-07",
+        "ex26": 0.583,
+        "ex13": 0.082,
+        "corr": 0.51
+      },
+      {
+        "id": "auto:2026-12-24:CRWD-DDOG-FTNT",
+        "name": "サイバーセキュリティ",
+        "hand": "cyber",
+        "mixed": false,
+        "found": "2026-12-24",
+        "members": [
+          "CRWD",
+          "DDOG",
+          "FTNT",
+          "PANW",
+          "S",
+          "ZS"
+        ],
+        "state": "late",
+        "state_name": "上がった後",
+        "weeks": 32,
+        "theme_weeks": 32,
+        "start": "2026-05-22",
+        "ex26": 0.566,
+        "ex13": 0.264,
+        "corr": 0.7
+      },
+      {
+        "id": "auto:2026-12-24:ADP-AJG-AON",
+        "name": "業種がばらばら（V・MA など）",
+        "hand": null,
+        "mixed": true,
+        "found": "2026-12-24",
+        "members": [
+          "ADP",
+          "AJG",
+          "AON",
+          "BR",
+          "BRO",
+          "EFX",
+          "JKHY",
+          "MA",
+          "MRSH",
+          "PAYX",
+          "ROP",
+          "TYL",
+          "V",
+          "WTW"
+        ],
+        "state": "bud",
+        "state_name": "始まりかけ（芽）",
+        "weeks": 10,
+        "theme_weeks": null,
+        "start": null,
+        "ex26": 0.235,
+        "ex13": 0.243,
+        "corr": 0.73
+      },
+      {
+        "id": "auto:2026-12-24:FDS-MCO-MSCI",
+        "name": "金融データ・取引所",
+        "hand": null,
+        "mixed": false,
+        "found": "2026-12-24",
+        "members": [
+          "FDS",
+          "MCO",
+          "MSCI",
+          "NDAQ",
+          "SPGI",
+          "VRSK"
+        ],
+        "state": "bud",
+        "state_name": "始まりかけ（芽）",
+        "weeks": 10,
+        "theme_weeks": null,
+        "start": null,
+        "ex26": 0.219,
+        "ex13": 0.213,
+        "corr": 0.64
+      },
+      {
+        "id": "auto:2026-12-24:ABBV-ABT-BDX",
+        "name": "業種がばらばら（JNJ・ABBV など）",
+        "hand": null,
+        "mixed": true,
+        "found": "2026-12-24",
+        "members": [
+          "ABBV",
+          "ABT",
+          "BDX",
+          "DGX",
+          "JNJ",
+          "LH"
+        ],
+        "state": "bud",
+        "state_name": "始まりかけ（芽）",
+        "weeks": 12,
+        "theme_weeks": null,
+        "start": null,
+        "ex26": 0.193,
+        "ex13": 0.144,
+        "corr": 0.63
+      },
+      {
+        "id": "auto:2026-12-24:AMGN-BIIB-BMY",
+        "name": "大手製薬",
+        "hand": null,
+        "mixed": false,
+        "found": "2026-12-24",
+        "members": [
+          "AMGN",
+          "BIIB",
+          "BMY",
+          "LLY",
+          "MRK",
+          "PFE",
+          "REGN",
+          "VRTX"
+        ],
+        "state": "bud",
+        "state_name": "始まりかけ（芽）",
+        "weeks": 11,
+        "theme_weeks": null,
+        "start": null,
+        "ex26": 0.185,
+        "ex13": 0.122,
+        "corr": 0.54
+      },
+      {
+        "id": "auto:2026-12-24:CAH-COR-MCD",
+        "name": "医薬品卸",
+        "hand": null,
+        "mixed": false,
+        "found": "2026-12-24",
+        "members": [
+          "CAH",
+          "COR",
+          "MCD",
+          "MCK",
+          "YUM"
+        ],
+        "state": "bud",
+        "state_name": "始まりかけ（芽）",
+        "weeks": 9,
+        "theme_weeks": null,
+        "start": null,
+        "ex26": 0.168,
+        "ex13": 0.266,
+        "corr": 0.61
+      },
+      {
+        "id": "auto:2026-12-24:GD-HII-LHX",
+        "name": "防衛",
+        "hand": "defense",
+        "mixed": false,
+        "found": "2026-12-24",
+        "members": [
+          "GD",
+          "HII",
+          "LHX",
+          "LMT",
+          "NOC",
+          "RTX"
+        ],
+        "state": "bud",
+        "state_name": "始まりかけ（芽）",
+        "weeks": 6,
+        "theme_weeks": null,
+        "start": null,
+        "ex26": 0.1,
+        "ex13": 0.209,
+        "corr": 0.72
+      },
+      {
+        "id": "auto:2026-12-24:AZO-CLX-COO",
+        "name": "業種がばらばら（MDT・SYK など）",
+        "hand": null,
+        "mixed": true,
+        "found": "2026-12-24",
+        "members": [
+          "AZO",
+          "CLX",
+          "COO",
+          "ERIE",
+          "IDXX",
+          "MDT",
+          "ORLY",
+          "RMD",
+          "ROL",
+          "STE",
+          "SYK",
+          "VLTO",
+          "ZBH"
+        ],
+        "state": "bud",
+        "state_name": "始まりかけ（芽）",
+        "weeks": 8,
+        "theme_weeks": null,
+        "start": null,
+        "ex26": 0.056,
+        "ex13": 0.198,
+        "corr": 0.56
+      },
+      {
+        "id": "auto:2026-12-24:CHD-CL-COST",
+        "name": "業種がばらばら（COST・PG など）",
+        "hand": null,
+        "mixed": true,
+        "found": "2026-12-24",
+        "members": [
+          "CHD",
+          "CL",
+          "COST",
+          "HSY",
+          "KO",
+          "MDLZ",
+          "PEP",
+          "PG"
+        ],
+        "state": "bud",
+        "state_name": "始まりかけ（芽）",
+        "weeks": 8,
+        "theme_weeks": null,
+        "start": null,
+        "ex26": 0.047,
+        "ex13": 0.146,
+        "corr": 0.75
+      },
+      {
+        "id": "auto:2026-12-24:ACGL-AFL-AIG",
+        "name": "損害保険",
+        "hand": null,
+        "mixed": false,
+        "found": "2026-12-24",
+        "members": [
+          "ACGL",
+          "AFL",
+          "AIG",
+          "AIZ",
+          "ALL",
+          "BRK-B",
+          "CB",
+          "CINF",
+          "EG",
+          "HIG",
+          "L",
+          "PGR",
+          "TRV",
+          "WRB"
+        ],
+        "state": "bud",
+        "state_name": "始まりかけ（芽）",
+        "weeks": 10,
+        "theme_weeks": null,
+        "start": null,
+        "ex26": 0.032,
+        "ex13": 0.128,
+        "corr": 0.72
+      },
+      {
+        "id": "auto:2026-12-24:GE-HEI-HWM",
+        "name": "航空宇宙・防衛",
+        "hand": null,
+        "mixed": false,
+        "found": "2026-12-24",
+        "members": [
+          "GE",
+          "HEI",
+          "HWM",
+          "LOAR",
+          "TDG"
+        ],
+        "state": "bud",
+        "state_name": "始まりかけ（芽）",
+        "weeks": 0,
+        "theme_weeks": null,
+        "start": null,
+        "ex26": -0.032,
+        "ex13": 0.186,
+        "corr": 0.64
+      },
+      {
+        "id": "auto:2026-12-24:CEG-DLR-EQIX",
+        "name": "AIの電力・設備",
+        "hand": "ai_power",
+        "mixed": false,
+        "found": "2026-12-24",
+        "members": [
+          "CEG",
+          "DLR",
+          "EQIX",
+          "IRM",
+          "NRG",
+          "TLN",
+          "VST"
+        ],
+        "state": "bud",
+        "state_name": "始まりかけ（芽）",
+        "weeks": 0,
+        "theme_weeks": null,
+        "start": null,
+        "ex26": -0.068,
+        "ex13": 0.164,
+        "corr": 0.67
+      },
+      {
+        "id": "auto:2026-12-24:ALGN-FDX-FTV",
+        "name": "業種がばらばら（UPS・FDX など）",
+        "hand": null,
+        "mixed": true,
+        "found": "2026-12-24",
+        "members": [
+          "ALGN",
+          "FDX",
+          "FTV",
+          "GWW",
+          "JBHT",
+          "ODFL",
+          "UPS"
+        ],
+        "state": "bud",
+        "state_name": "始まりかけ（芽）",
+        "weeks": 0,
+        "theme_weeks": null,
+        "start": null,
+        "ex26": -0.079,
+        "ex13": 0.131,
+        "corr": 0.39
+      },
+      {
+        "id": "auto:2026-12-24:CPT-ESS-EXR",
+        "name": "業種がばらばら（SPG・PSA など）",
+        "hand": null,
+        "mixed": true,
+        "found": "2026-12-24",
+        "members": [
+          "CPT",
+          "ESS",
+          "EXR",
+          "FRT",
+          "INVH",
+          "KIM",
+          "MAA",
+          "O",
+          "PSA",
+          "REG",
+          "SPG",
+          "UDR",
+          "VICI",
+          "VMRK"
+        ],
+        "state": "bud",
+        "state_name": "始まりかけ（芽）",
+        "weeks": 0,
+        "theme_weeks": null,
+        "start": null,
+        "ex26": -0.079,
+        "ex13": 0.112,
+        "corr": 0.78
+      },
+      {
+        "id": "auto:2026-12-24:CCL-DAL-LUV",
+        "name": "旅行サービス",
+        "hand": null,
+        "mixed": false,
+        "found": "2026-12-24",
+        "members": [
+          "CCL",
+          "DAL",
+          "LUV",
+          "NCLH",
+          "RCL",
+          "UAL"
+        ],
+        "state": "bud",
+        "state_name": "始まりかけ（芽）",
+        "weeks": 0,
+        "theme_weeks": null,
+        "start": null,
+        "ex26": -0.106,
+        "ex13": 0.184,
+        "corr": 0.54
+      },
+      {
+        "id": "auto:2026-12-24:ADBE-CRM-FRSH",
+        "name": "業務ソフト",
+        "hand": null,
+        "mixed": false,
+        "found": "2026-12-24",
+        "members": [
+          "ADBE",
+          "CRM",
+          "FRSH",
+          "HUBS",
+          "NOW",
+          "TEAM",
+          "VEEV",
+          "WDAY"
+        ],
+        "state": "faded",
+        "state_name": "勢いが途切れた",
+        "weeks": 3,
+        "theme_weeks": null,
+        "start": null,
+        "ex26": 0.16,
+        "ex13": -0.176,
+        "corr": 0.59
+      },
+      {
+        "id": "auto:2026-12-24:APA-CF-COP",
+        "name": "業種がばらばら（XOM・CVX など）",
+        "hand": null,
+        "mixed": true,
+        "found": "2026-12-24",
+        "members": [
+          "APA",
+          "CF",
+          "COP",
+          "CVX",
+          "DVN",
+          "EOG",
+          "FANG",
+          "KMI",
+          "MPC",
+          "OKE",
+          "OXY",
+          "PSX",
+          "TRGP",
+          "VLO",
+          "WMB",
+          "XOM"
+        ],
+        "state": "faded",
+        "state_name": "勢いが途切れた",
+        "weeks": 6,
+        "theme_weeks": null,
+        "start": null,
+        "ex26": 0.147,
+        "ex13": 0.055,
+        "corr": 0.72
+      },
+      {
+        "id": "auto:2026-12-24:DELL-HPE-NTAP",
+        "name": "コンピューター機器",
+        "hand": null,
+        "mixed": false,
+        "found": "2026-12-24",
+        "members": [
+          "DELL",
+          "HPE",
+          "NTAP",
+          "SMCI"
+        ],
+        "state": "faded",
+        "state_name": "勢いが途切れた",
+        "weeks": 0,
+        "theme_weeks": null,
+        "start": null,
+        "ex26": 0.116,
+        "ex13": -0.169,
+        "corr": 0.72
+      },
+      {
+        "id": "auto:2026-12-24:ADI-ENTG-MCHP",
+        "name": "半導体",
+        "hand": null,
+        "mixed": false,
+        "found": "2026-12-24",
+        "members": [
+          "ADI",
+          "ENTG",
+          "MCHP",
+          "NXPI",
+          "ON",
+          "TXN"
+        ],
+        "state": "faded",
+        "state_name": "勢いが途切れた",
+        "weeks": 0,
+        "theme_weeks": null,
+        "start": null,
+        "ex26": -0.099,
+        "ex13": 0.023,
+        "corr": 0.66
+      },
+      {
+        "id": "auto:2026-12-24:CI-CNC-CVS",
+        "name": "医療保険",
+        "hand": null,
+        "mixed": false,
+        "found": "2026-12-24",
+        "members": [
+          "CI",
+          "CNC",
+          "CVS",
+          "ELV",
+          "UNH"
+        ],
+        "state": "faded",
+        "state_name": "勢いが途切れた",
+        "weeks": 0,
+        "theme_weeks": null,
+        "start": null,
+        "ex26": -0.117,
+        "ex13": 0.006,
+        "corr": 0.48
+      },
+      {
+        "id": "auto:2026-12-24:EME-FIX-NVT",
+        "name": "建設・エンジニアリング",
+        "hand": null,
+        "mixed": false,
+        "found": "2026-12-24",
+        "members": [
+          "EME",
+          "FIX",
+          "NVT",
+          "PWR"
+        ],
+        "state": "faded",
+        "state_name": "勢いが途切れた",
+        "weeks": 0,
+        "theme_weeks": null,
+        "start": null,
+        "ex26": -0.203,
+        "ex13": -0.113,
+        "corr": 0.85
+      },
+      {
+        "id": "auto:2026-12-24:ALAB-AMD-ARM",
+        "name": "AI半導体",
+        "hand": "ai_semis",
+        "mixed": false,
+        "found": "2026-12-24",
+        "members": [
+          "ALAB",
+          "AMD",
+          "ARM",
+          "CRDO",
+          "MPWR",
+          "MRVL",
+          "RMBS"
+        ],
+        "state": "faded",
+        "state_name": "勢いが途切れた",
+        "weeks": 0,
+        "theme_weeks": null,
+        "start": null,
+        "ex26": -0.294,
+        "ex13": -0.259,
+        "corr": 0.66
+      },
+      {
+        "id": "auto:2026-12-24:ASTS-AVAV-LUNR",
+        "name": "宇宙",
+        "hand": "space",
+        "mixed": false,
+        "found": "2026-12-24",
+        "members": [
+          "ASTS",
+          "AVAV",
+          "LUNR",
+          "ONDS",
+          "PL",
+          "RCAT",
+          "RDW",
+          "RKLB"
+        ],
+        "state": "faded",
+        "state_name": "勢いが途切れた",
+        "weeks": 0,
+        "theme_weeks": null,
+        "start": null,
+        "ex26": -0.421,
+        "ex13": -0.318,
+        "corr": 0.64
+      },
+      {
+        "id": "auto:2026-12-24:MU-SNDK-STX",
+        "name": "コンピューター機器",
+        "hand": null,
+        "mixed": false,
+        "found": "2026-12-24",
+        "members": [
+          "MU",
+          "SNDK",
+          "STX",
+          "WDC"
+        ],
+        "state": "faded",
+        "state_name": "勢いが途切れた",
+        "weeks": 0,
+        "theme_weeks": null,
+        "start": null,
+        "ex26": -0.422,
+        "ex13": -0.331,
+        "corr": 0.76
+      },
+      {
+        "id": "auto:2026-12-24:ACN-CTSH-FOX",
+        "name": "娯楽・メディア",
+        "hand": null,
+        "mixed": false,
+        "found": "2026-12-24",
+        "members": [
+          "ACN",
+          "CTSH",
+          "FOX",
+          "FOXA",
+          "IT",
+          "NWS",
+          "NWSA"
+        ],
+        "state": "none",
+        "state_name": "テーマではない",
+        "weeks": 8,
+        "theme_weeks": null,
+        "start": null,
+        "ex26": 0.348,
+        "ex13": 0.118,
+        "corr": 0.5
+      },
+      {
+        "id": "auto:2026-12-24:APO-ARES-BX",
+        "name": "資産運用",
+        "hand": null,
+        "mixed": false,
+        "found": "2026-12-24",
+        "members": [
+          "APO",
+          "ARES",
+          "BX",
+          "KKR"
+        ],
+        "state": "none",
+        "state_name": "テーマではない",
+        "weeks": 0,
+        "theme_weeks": null,
+        "start": null,
+        "ex26": 0.049,
+        "ex13": 0.044,
+        "corr": 0.73
+      },
+      {
+        "id": "auto:2026-12-24:DE-DOV-FAST",
+        "name": "産業機械",
+        "hand": null,
+        "mixed": false,
+        "found": "2026-12-24",
+        "members": [
+          "DE",
+          "DOV",
+          "FAST",
+          "IEX",
+          "IR",
+          "NDSN",
+          "PCAR",
+          "PH",
+          "WAB"
+        ],
+        "state": "none",
+        "state_name": "テーマではない",
+        "weeks": 8,
+        "theme_weeks": null,
+        "start": null,
+        "ex26": 0.001,
+        "ex13": 0.05,
+        "corr": 0.36
+      },
+      {
+        "id": "auto:2026-12-24:ABNB-BKNG-DASH",
+        "name": "旅行サービス",
+        "hand": null,
+        "mixed": false,
+        "found": "2026-12-24",
+        "members": [
+          "ABNB",
+          "BKNG",
+          "DASH",
+          "EXPE",
+          "LYFT",
+          "UBER"
+        ],
+        "state": "none",
+        "state_name": "テーマではない",
+        "weeks": 0,
+        "theme_weeks": null,
+        "start": null,
+        "ex26": -0.031,
+        "ex13": 0.021,
+        "corr": 0.56
+      },
+      {
+        "id": "auto:2026-12-24:AME-EMR-HUBB",
+        "name": "産業機械",
+        "hand": null,
+        "mixed": false,
+        "found": "2026-12-24",
+        "members": [
+          "AME",
+          "EMR",
+          "HUBB",
+          "TT"
+        ],
+        "state": "none",
+        "state_name": "テーマではない",
+        "weeks": 0,
+        "theme_weeks": null,
+        "start": null,
+        "ex26": -0.055,
+        "ex13": -0.001,
+        "corr": 0.53
+      },
+      {
+        "id": "auto:2026-12-24:ALLE-AOS-DHI",
+        "name": "業種がばらばら（HD・LOW など）",
+        "hand": null,
+        "mixed": true,
+        "found": "2026-12-24",
+        "members": [
+          "ALLE",
+          "AOS",
+          "DHI",
+          "HD",
+          "ITW",
+          "LEN",
+          "LOW",
+          "MAS",
+          "NVR",
+          "PHM",
+          "PPG",
+          "SHW",
+          "SWK"
+        ],
+        "state": "none",
+        "state_name": "テーマではない",
+        "weeks": 0,
+        "theme_weeks": null,
+        "start": null,
+        "ex26": -0.083,
+        "ex13": 0.054,
+        "corr": 0.7
+      },
+      {
+        "id": "auto:2026-12-24:BF-B-HRL-KDP",
+        "name": "業種がばらばら（TGT・KMB など）",
+        "hand": null,
+        "mixed": true,
+        "found": "2026-12-24",
+        "members": [
+          "BF-B",
+          "HRL",
+          "KDP",
+          "KMB",
+          "STZ",
+          "TGT",
+          "TSN",
+          "WY"
+        ],
+        "state": "none",
+        "state_name": "テーマではない",
+        "weeks": 0,
+        "theme_weeks": null,
+        "start": null,
+        "ex26": -0.088,
+        "ex13": 0.094,
+        "corr": 0.54
+      },
+      {
+        "id": "auto:2026-12-24:AMCR-BALL-IP",
+        "name": "包装・容器",
+        "hand": null,
+        "mixed": false,
+        "found": "2026-12-24",
+        "members": [
+          "AMCR",
+          "BALL",
+          "IP",
+          "PKG",
+          "SW"
+        ],
+        "state": "none",
+        "state_name": "テーマではない",
+        "weeks": 0,
+        "theme_weeks": null,
+        "start": null,
+        "ex26": -0.1,
+        "ex13": -0.005,
+        "corr": 0.61
+      },
+      {
+        "id": "auto:2026-12-24:BXP-HLT-HSIC",
+        "name": "業種がばらばら（MAR・HLT など）",
+        "hand": null,
+        "mixed": true,
+        "found": "2026-12-24",
+        "members": [
+          "BXP",
+          "HLT",
+          "HSIC",
+          "HST",
+          "LVS",
+          "MAR",
+          "MGM",
+          "WYNN"
+        ],
+        "state": "none",
+        "state_name": "テーマではない",
+        "weeks": 0,
+        "theme_weeks": null,
+        "start": null,
+        "ex26": -0.112,
+        "ex13": 0.076,
+        "corr": 0.53
+      },
+      {
+        "id": "auto:2026-12-24:BAC-CFG-FITB",
+        "name": "地方銀行",
+        "hand": null,
+        "mixed": false,
+        "found": "2026-12-24",
+        "members": [
+          "BAC",
+          "CFG",
+          "FITB",
+          "HBAN",
+          "JPM",
+          "KEY",
+          "MTB",
+          "PNC",
+          "RF",
+          "TFC",
+          "USB",
+          "WFC"
+        ],
+        "state": "none",
+        "state_name": "テーマではない",
+        "weeks": 0,
+        "theme_weeks": null,
+        "start": null,
+        "ex26": -0.174,
+        "ex13": -0.073,
+        "corr": 0.73
+      },
+      {
+        "id": "auto:2026-12-24:IONQ-JOBY-LEU",
+        "name": "原子力・量子コンピューター",
+        "hand": "nuclear",
+        "mixed": false,
+        "found": "2026-12-24",
+        "members": [
+          "IONQ",
+          "JOBY",
+          "LEU",
+          "NNE",
+          "OKLO",
+          "QBTS",
+          "QUBT",
+          "RGTI",
+          "SMR"
+        ],
+        "state": "none",
+        "state_name": "テーマではない",
+        "weeks": 0,
+        "theme_weeks": null,
+        "start": null,
+        "ex26": -0.517,
+        "ex13": -0.404,
+        "corr": 0.63
+      }
+    ],
+    "rules": {
+      "look": 78,
+      "cut": 0.4,
+      "split": 0.55,
+      "min": 4,
+      "max": 20,
+      "same": 0.5,
+      "pure": 0.5
+    },
+    "backtest": {
+      "cand_rate": 38,
+      "cand_base": 13,
+      "cand_n": 195,
+      "halves": "前半（〜2023年）3.1倍・後半（2024年〜）3.0倍",
+      "fwd26_median": "前半−2%・後半−8%",
+      "industry_rate": 28,
+      "industry_base": 9,
+      "hand_rate": 38,
+      "hand_base": 18,
+      "keep13_half": 61,
+      "keep13_half_old": 31,
+      "mixed": 27,
+      "mixed_old": 41
+    }
+  },
   "timeline": {
     "weeks": [
       "2021-07-09",
