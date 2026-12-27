@@ -131,6 +131,32 @@ header{position:sticky;top:0;z-index:100;background:rgba(10,13,20,.95);backdrop-
 .about dl{margin:0;padding:4px 16px 12px;font-size:12px;line-height:1.8}
 .about dt{color:var(--acc);font-family:var(--mono);font-size:11px;margin-top:6px}
 .about dd{margin:0;color:var(--mut)}
+@media (max-width:640px){
+  header{padding:6px 14px;flex-wrap:wrap}
+  .site-header-inner{flex-wrap:wrap;min-width:0;max-width:100%}
+  .site-header-inner .logo{flex-wrap:wrap;min-width:0}
+  .site-header-inner .logo-subtitle{white-space:normal}
+  .shell{padding:14px 14px 50px}
+  .ticker-bar{flex-wrap:wrap}
+  .hero-bar{grid-template-columns:1fr;gap:1px}
+  .hero-divider{display:none}
+  .hero-cell{padding:12px 16px}
+  .hero-cell-val{font-size:20px}
+  .narrative-toggle{padding:12px 14px;gap:10px}
+  .narrative-toggle-left{flex-wrap:wrap;gap:4px 12px;min-width:0}
+  .narrative-toggle-arrow{white-space:nowrap}
+  .main-grid{flex-direction:column}
+  .main-col{padding:16px 14px}
+  .metric-val{font-size:20px;min-width:72px}
+  .col-title{flex-wrap:wrap}
+  .trans-row{grid-template-columns:132px 1fr 48px;gap:8px}
+  .chart-row{padding:12px 10px}
+  .chart-hdr{flex-wrap:wrap;gap:2px 10px}
+  #valMultiples{padding:14px!important}
+  #valGrid{gap:10px 18px!important}
+  .tbl th:first-child,.tbl td:first-child{position:sticky;left:0;background:var(--sur);z-index:1}
+}
+.tbl-scroll{overflow-x:auto}
 .now-tag{font-family:var(--mono);font-size:9px;color:var(--acc);margin-left:6px}
 </style>
 </head>
@@ -142,7 +168,7 @@ header{position:sticky;top:0;z-index:100;background:rgba(10,13,20,.95);backdrop-
 <div class="shell">
   <div id="judgeMonth" style="font-family:var(--mono);font-size:11px;color:var(--mut);text-align:right;padding:6px 0 0"></div>
   <div class="ticker-bar">
-    <span class="ticker-lbl">TICKER</span>
+    <span class="ticker-lbl">銘柄</span>
     <div id="tickerBtns" style="display:flex;flex-wrap:wrap;gap:6px"></div>
     <div data-ticker-links style="margin-left:auto"></div>
   </div>
@@ -156,7 +182,7 @@ header{position:sticky;top:0;z-index:100;background:rgba(10,13,20,.95);backdrop-
     </div>
     <div class="hero-divider"></div>
     <div class="hero-cell">
-      <div class="hero-cell-lbl" title="市場の期待が今どの段階にあるか（月に1回判定）">期待の段階</div>
+      <div class="hero-cell-lbl" title="市場の期待が今どの段階にあるか（月に1回判定）。決め方は下の用語に">期待の段階</div>
       <div class="hero-cell-val" id="stageVal">—</div>
       <div class="hero-cell-sub" id="stageSub">—</div>
     </div>
@@ -168,7 +194,7 @@ header{position:sticky;top:0;z-index:100;background:rgba(10,13,20,.95);backdrop-
     </div>
     <div class="hero-divider"></div>
     <div class="hero-cell">
-      <div class="hero-cell-lbl" title="期待の段階とその変わり目から出す売買の目安。理論株価（割安・割高）は見ていないので、TANUKI Score の判定と食い違うことがある">推奨 / 現在株価</div>
+      <div class="hero-cell-lbl" title="期待の段階とその変わり目から出す売買の目安。理論株価より割安か割高かでは決めないので、TANUKI Score の判定と食い違うことがある">推奨 / 現在株価</div>
       <div class="hero-cell-val" id="recVal">—</div>
       <div class="hero-cell-sub" id="recPrice">—</div>
     </div>
@@ -195,7 +221,8 @@ header{position:sticky;top:0;z-index:100;background:rgba(10,13,20,.95);backdrop-
       </div>
       <div id="expectMetrics">—</div>
       <div style="margin-top:18px;padding-top:14px;border-top:1px solid var(--bdr)">
-        <div style="font-family:var(--mono);font-size:10px;letter-spacing:.15em;color:var(--mut);margin-bottom:12px">1ヶ月後のステージ遷移確率</div>
+        <div style="font-family:var(--mono);font-size:10px;letter-spacing:.15em;color:var(--mut);margin-bottom:12px">翌月に段階がどう変わったか（この銘柄の過去）</div>
+        <div id="transNote" style="font-size:12px;color:var(--mut);line-height:1.6;margin:-4px 0 10px"></div>
         <div class="trans-list" id="transListLeft"></div>
       </div>
     </div>
@@ -218,7 +245,7 @@ header{position:sticky;top:0;z-index:100;background:rgba(10,13,20,.95);backdrop-
         </div>
         <div class="sub-box-watch" id="subWatch">—</div>
         <div class="sub-box-next">
-          <div class="sub-next-lbl">→ 次に起きること / 次のシグナル</div>
+          <div class="sub-next-lbl">次に見ること</div>
           <div id="subNext">—</div>
         </div>
       </div>
@@ -233,21 +260,21 @@ header{position:sticky;top:0;z-index:100;background:rgba(10,13,20,.95);backdrop-
     <div class="chart-row">
       <div class="chart-hdr">
         <span class="chart-title">株価推移 × 期待の段階</span>
-        <span class="chart-note" data-info="hype_stage_color">背景色=期待の段階 / ▼NOW=現在</span>
+        <span class="chart-note" data-info-text="期待の段階（月に1回、月末の値で判定）。S0 失望/蓄積期（灰）→ S1 期待覚醒期（水色）→ S2 期待拡大期（青）→ S3 陶酔期（橙）→ S4 期待剥落期（紫）。株価に乗った期待が盛り上がり、過熱し、しぼむ流れを表します。">背景の色は期待の段階、▼NOW は今月</span>
       </div>
       <div class="chart-wrap" style="height:240px"><canvas id="priceChart"></canvas></div>
     </div>
     <div class="chart-row">
       <div class="chart-hdr">
         <span class="chart-title">期待の強度</span>
-        <span class="chart-note">MA200乖離（実態から期待で引き離した距離）/ RSI（モメンタム）</span>
+        <span class="chart-note">200日線との差（橙・左の目盛り）と RSI（青・右の目盛り、70超は買われすぎ・30未満は売られすぎ）</span>
       </div>
       <div class="chart-wrap" style="height:140px"><canvas id="expectChart"></canvas></div>
     </div>
     <div class="chart-row">
       <div class="chart-hdr">
         <span class="chart-title">実体の強度</span>
-        <span class="chart-note">売上成長YoY — 加速か減速かに注目</span>
+        <span class="chart-note">直近1年の売上の前年比。伸びが速まっているか、遅くなっているかを見る</span>
       </div>
       <div class="chart-wrap" style="height:120px"><canvas id="fundChart"></canvas></div>
     </div>
@@ -258,60 +285,92 @@ header{position:sticky;top:0;z-index:100;background:rgba(10,13,20,.95);backdrop-
   <!-- テーブル -->
   <div class="tbl-card">
     <div class="tbl-hdr">月次詳細データ（新しい順）</div>
-    <table class="tbl">
+    <div class="tbl-scroll"><table class="tbl">
       <thead><tr>
         <th>月</th><th>期待の段階</th><th>段階の中の位置</th>
-        <th>推奨</th><th>MA200乖離</th><th>高値比</th><th>RSI</th><th>株価</th>
+        <th>推奨</th><th>200日線との差</th><th>高値からの差</th><th>RSI</th><th>株価</th>
       </tr></thead>
       <tbody id="tableBody"></tbody>
-    </table>
+    </table></div>
   </div>
 
   <details class="about">
     <summary>この画面について（何を、どう読むか）</summary>
     <dl>
       <dt>問い</dt><dd>この銘柄に対する市場の期待は、いま盛り上がりの途中か、過熱か、しぼみ始めか。期待と実体（売上・利益）の関係性からハイプサイクル上の現在位置を判定する。</dd>
-      <dt>考え方（4つの軸）</dt><dd><b>ライフサイクル</b>: 売上の伸び率で 黎明期・成熟期・拡大期・成長期 に分ける。<br><b>期待の段階</b>: 株価の位置と勢い（200日線からの乖離・高値からの下落・3か月の値動き・RSI）を中心に、決算への反応・アナリストの評価・予想PERなども加えて、S0 失望/蓄積期 → S1 期待覚醒期 → S2 期待拡大期 → S3 陶酔期 → S4 期待剥落期 のどこかを月に1回判定する。<br><b>段階の中の位置</b>: 同じ段階の中で、入口・中盤・出口のどこにいるか。<br><b>推奨</b>: 期待の段階と、前の月からの変わり目で決める売買の目安。理論株価（割安・割高）は見ていないので、TANUKI Score の判定と食い違うことがある。</dd>
+      <dt>考え方（4つの軸）</dt><dd><b>ライフサイクル</b>: 売上の伸び率で 黎明期・成熟期・拡大期・成長期 に分ける。<br><b>期待の段階</b>: 株価の位置と勢い（200日線からの乖離・高値からの下落・3か月の値動き・RSI）を中心に、決算への反応・アナリストの評価・予想PERなども加えて、S0 失望/蓄積期 → S1 期待覚醒期 → S2 期待拡大期 → S3 陶酔期 → S4 期待剥落期 のどこかを月に1回判定する。<br><b>段階の中の位置</b>: 同じ段階の中で、入口・中盤・出口のどこにいるか。<br><b>推奨</b>: 期待の段階と、前の月からの変わり目で決める売買の目安。理論株価より割安か割高かでは決めない（「期待の強さ」の点数の一部と、「実体維持・バリュエーション過熱」の見分けにだけ、株価÷理論株価を使う）。TANUKI Score の判定と食い違うことがある。</dd>
       <dt>読み方</dt><dd>上の4つの枠が今月の結論。その下のグラフで、株価の動きと段階の移り変わり（背景色）を重ねて見る。末尾の表は月ごとの記録。推奨の色は全画面共通で、緑＝前向き・黄＝中立／様子見・赤＝慎重、同じ色の中では塗り＝強い・枠線＝弱い。</dd>
       <dt>この画面では分からないこと</dt><dd>割安か割高か（TANUKI Valuation）、最終的に買ってよいか（TANUKI Score）。段階の判定が当たったかの答え合わせはまだ無い（作業手順29、2027年11月ごろの予定）。</dd>
+    </dl>
+  </details>
+  <details class="about" id="terms">
+    <summary>用語（段階の決め方・推奨の決め方・言葉の意味）</summary>
+    <dl>
+      <dt>期待の段階の決め方</dt><dd>月末の値で、次の順に当てはまるかを見る。前の月までの段階も使うので、同じ数字でも段階が違うことがある。<br>
+        <b>S3 陶酔期</b>: 株価が期待で大きく押し上げられている。200日線を40%超上回るか、上回り方が12〜25%を超えて RSI も高い（50〜58超）とき。予想 PER が60を超える、PEG が2.5を超えるなどの割高さも条件に入る。<br>
+        <b>S4 期待剥落期</b>: 期待がしぼんでいる。良い決算（EPS が予想を5%超上回る）でも月に3%超下げた、高値から8%超下がって200日線との差も急に縮んだ、200日線を割って高値から15%超下がった、などのとき。いったん入ると、高値から8%超下のままで、200日線からの上振れが30%未満の間は続く。S4 が6か月以上続き、売上の伸びが20%を超え、純利益も増えていれば S2 に戻す。<br>
+        <b>S0 失望/蓄積期</b>: 200日線を20%超下回る、または高値から50%超下がって200日線も15%超下回るなど、期待がほぼ無くなった状態。ただし S3・S4 の条件を先に見る。<br>
+        <b>S1 期待覚醒期</b>: 低い位置から、値動き・出来高・決算が上向き始めた状態。<br>
+        <b>S2 期待拡大期</b>: どれにも当てはまらない状態。</dd>
+      <dt>実体が強い</dt><dd>次のどれか。売上の伸びが15%超で、EPS が予想を5%以上は下回っていない（EPS が分からない場合も含む）。売上が増え、EPS が予想を上回った。売上の伸びが30%超で、EPS の予想割れが30%未満。</dd>
+      <dt>段階の中の位置（S4 期待剥落期）</dt><dd>
+        <b>入口・期待剥落開始</b>: S4 に入って2か月以内で、実体が強いとはいえない。<br>
+        <b>中盤A・実体軟化・期待崩壊中</b>: 実体が強いとはいえないが、売上は5%超伸びている。<br>
+        <b>中盤A・実体も崩壊中</b>: 上のどれにも当てはまらず、売上の伸びも5%以下。売上が減っているとは限らない。<br>
+        <b>中盤B・実体維持・期待崩壊中</b>: 実体は強いが、株価の期待はまだしぼんでいる。<br>
+        <b>中盤B・長期調整・実体強</b>: 同じ状態が、S4 に入って6か月以上続いている。<br>
+        <b>中盤B・実体維持・バリュエーション過熱</b>: 下の「底打ち兆候」の条件はそろったが、まだ割高（株価が理論株価の2倍超、または予想 PER が100倍超）。<br>
+        <b>中盤B*・実体維持の可能性</b>: 売上は15%超伸びているが、EPS の記録が無い。<br>
+        <b>出口・底打ち兆候</b>: 実体が強く、200日線との差の悪化が3か月で5ポイント未満に収まり、RSI が40超、高値からの下げが45%未満。</dd>
+      <dt>段階の中の位置（S3 陶酔期）</dt><dd>
+        <b>入口・陶酔期入り</b>: S3 に入って3か月以内。<b>中盤・陶酔継続</b>: それより長い。<b>中盤・過熱継続</b>: 200日線を50%超上回り、高値の近く（5%以内）にいる。<b>出口・ピークアウト兆候</b>: 高値から5%超下がり、200日線との差も3か月で5ポイント超縮んだ。<b>出口・過熱感に陰り</b>: 200日線を30%超上回ったまま、RSI が40を割った。</dd>
+      <dt>段階の中の位置（S0・S1・S2）</dt><dd>
+        S2 の<b>期待拡大開始</b>は入って3か月以内、<b>拡大継続</b>はそれ以降、<b>過熱の手前</b>は200日線を20%超上回り、RSI が65超、3か月で15%超上げたとき。S1 は<b>覚醒初期</b>と、上向きがそろった<b>S2移行の兆候</b>。S0 は<b>低迷継続</b>と、3か月で10%超上げて RSI が40を超えた<b>物語の萌芽</b>。</dd>
+      <dt>推奨の決め方</dt><dd>期待の段階と、前の月からの変わり目で決まる。<br>
+        <b>強い買い推奨</b>: S4 から S0 に変わった月。<b>買い推奨</b>: S1。<b>保有継続</b>: S2。<b>保有・要注意</b>: S3 で、200日線からの上振れが50%未満。<b>売り準備</b>: S3 で50%以上。<b>売り推奨（転換直後）</b>: S3 から S4 に変わった月。<b>様子見（底打ち兆候）</b>: S4 で実体が強く、200日線との差の悪化が3か月で5ポイント未満（段階の中の位置の「底打ち兆候」より条件はゆるい）。<b>売り継続・底は近い</b>: S4 で実体は強いが、200日線との差がまだ大きく悪化している。「底は近い」は実体の強さからの見立てで、底の時期を計算したものではない。<b>売り継続</b>: S4 で、実体が強いとはいえない。<b>様子見</b>: S0 が続いている。</dd>
+      <dt>ライフサイクル</dt><dd>売上の伸び（yfinance の値。無ければ SEC の直近1年の前年比）だけで分ける。表やグラフの「売上の前年比」は SEC の直近1年の値なので、範囲が食い違うことがある。40%超が成長期、15〜40%が拡大期、0〜15%が成熟期、0%以下が黎明期。会社の若さは見ていないので、売上が減った大きな会社も「黎明期」と出る。</dd>
+      <dt>200日線との差・高値からの差</dt><dd>200日線は過去200日の終値の平均。株価がそれより何%上か下か。高値からの差は、直近2年の月末の株価でいちばん高かった値と比べた下げ幅。</dd>
+      <dt>RSI</dt><dd>直近14日の値上がりと値下がりの勢いを0〜100にしたもの。70超は買われすぎ、30未満は売られすぎとみる。</dd>
+      <dt>Rule of 40</dt><dd>売上の前年比と、直近の四半期の純利益率を足した値。40%を超えると、成長と利益のつり合いが良いとみる。</dd>
+      <dt>株価÷理論株価</dt><dd>理論株価は TANUKI Valuation の値。1.0 なら同じ、2.0 なら株価が理論株価の2倍。</dd>
     </dl>
   </details>
 </div>
 <script>
 const STAGES={
-  0:{n:'失望/蓄積期',h:'#64748b',desc:'期待が完全に剥落。底値形成中。'},
-  1:{n:'期待覚醒期', h:'#06b6d4',desc:'改善の兆し＋価格反応開始。物語が再び語られ始める。'},
-  2:{n:'期待拡大期', h:'#3b82f6',desc:'期待と実体が噛み合っている健全な上昇局面。'},
-  3:{n:'陶酔期',     h:'#f97316',desc:'期待が実体を大幅超過。良ニュースは織り込み済み。'},
-  4:{n:'期待剥落期', h:'#a855f7',desc:'期待の崩壊開始。良決算でも株価が下がる。'},
+  0:{n:'失望/蓄積期',h:'#64748b',desc:'期待がほぼ無くなり、株価が低い所にいる。'},
+  1:{n:'期待覚醒期', h:'#06b6d4',desc:'低い位置から、値動きや出来高が上向き始めた。'},
+  2:{n:'期待拡大期', h:'#3b82f6',desc:'過熱でも、しぼんでもいない状態。'},
+  3:{n:'陶酔期',     h:'#f97316',desc:'期待で株価が大きく押し上げられ、過熱している。'},
+  4:{n:'期待剥落期', h:'#a855f7',desc:'いったん盛り上がった期待がしぼんでいる。'},
 };
 const sh=s=>STAGES[s]?.h||'#fff';
 
 const LIFECYCLE={
   dawn:{label:'黎明期',color:'#f59e0b',
-    headline:'期待の正体は「物語の信憑性」',
-    body:`この時期の株価は実績ではなく「この会社は将来こうなる」という<strong>物語</strong>で動きます。<br><br>
-      <strong>出来高急増</strong>：誰かが大きく動いた＝物語に賭けた人がいる証拠。出来高を伴わない株価上昇は薄商いの誇張の可能性が高い。<br><br>
-      <strong>MA200乖離</strong>：物語への期待が株価を実態から引き離した距離。<br><br>
-      <strong>高値比</strong>：物語が今も信じられているかどうか（高値圏にいるか）。`},
+    headline:'期待の正体は「将来の話を信じられるか」',
+    body:`売上の伸びが0%以下の会社です（若い会社も、売上が減った大きな会社も入ります）。株価は実績より「この会社は将来こうなる」という<strong>話</strong>で動きやすくなります。<br><br>
+      <strong>出来高急増</strong>：大きな売買があったしるし。出来高が増えないままの上昇は、少ない売買で動いただけのことがある。<br><br>
+      <strong>200日線との差</strong>：株価が過去200日の平均からどれだけ離れたか。<br><br>
+      <strong>高値からの差</strong>：高値の近くにいるほど、話がまだ信じられている。`},
   growth:{label:'成長期',color:'#10b981',
     headline:'期待の正体は「成長率の持続性への賭け」',
     body:`市場が問いかけているのは「<strong>この成長率はいつまで続くか</strong>」です。<br><br>
-      <strong>売上加速/減速</strong>：30%→35%と30%→25%は絶対値が似ていても市場の受け取り方が真逆。前期比の方向性が最重要。<br><br>
-      <strong>アナリスト修正</strong>：成長期待の「プロによる集合知」。上方修正が増える＝プロも成長持続を信じている先行指標。<br><br>
-      <strong>ForwardPE変化</strong>：市場が何年分の成長を先食いしているか。EPS成長とForwardPEが同時に上昇＝期待が実績を超えて先走っている過熱の核心。<br><br>
-      <strong>EPSサプライズ×株価反応</strong>：予想を上回ったのに株価が下がる＝「もう織り込み済み」。期待剥落の最強シグナル。`},
+      <strong>売上加速/減速</strong>：30%→35%と30%→25%は同じ30%前後でも、市場の受け取り方が逆になる。どちらへ向かっているかがいちばん大事。<br><br>
+      <strong>アナリスト修正</strong>：上方修正が増えていれば、アナリストも成長が続くとみている。<br><br>
+      <strong>予想PER</strong>：これから1年の予想利益の何倍まで買われているか。利益が伸びているのに予想PERまで上がっていれば、期待が実績より先に進んでいる。<br><br>
+      <strong>決算と株価の反応</strong>：EPS が予想を上回ったのに株価が下がるなら、良い結果はもう株価に入っていた。期待がしぼみ始めたしるしとして、段階の判定でも使っている。`},
   expand:{label:'拡大期',color:'#3b82f6',
-    headline:'期待の正体は「需給と市場地位の強化」',
-    body:`売上成長が証明され、機関投資家が本格参入する局面。<br><br>
-      <strong>指数採用・機関保有率</strong>：パッシブ資金の流入が株価を押し上げる。需給主導の上昇。<br><br>
-      <strong>売上規模と成長の安定性</strong>：「確実に成長する」という確信が広がり、プレミアムが正当化される。`},
+    headline:'期待の正体は「買い手の広がりと市場での地位」',
+    body:`売上の伸びが確かめられ、大口の投資家も買いやすくなる局面。<br><br>
+      <strong>指数採用・機関保有率</strong>：指数に連動する資金が入ると、株価が押し上げられやすい（この画面には数字を出していない）。<br><br>
+      <strong>売上規模と成長の安定性</strong>：成長が続くという見方が広がると、高めの株価も受け入れられやすい。`},
   mature:{label:'成熟期',color:'#94a3b8',
     headline:'期待の正体は「安定したキャッシュの確実性」',
     body:`市場が「どこまで大きくなるか」ではなく「<strong>このキャッシュはどれだけ確実か</strong>」を問うている局面。<br><br>
-      <strong>OCF Yield</strong>：今の株価に対して当四半期の営業キャッシュフローの割合（非年率換算）。<strong>5%超</strong>で割安水準。<br><br>
+      <strong>営業CF利回り</strong>：直近の四半期の営業キャッシュフローが時価総額の何%か（1四半期分のまま。1年分に直していない）。<strong>5%超</strong>を割安とみている。<br><br>
       <strong>PEG</strong>：成長率に対してどれだけ高い期待を払っているか。<strong>2.0超</strong>は「低い成長に高すぎる期待」のサイン。<br><br>
-      <strong>自社株買い・配当</strong>：これが止まると期待は一気に崩れる。`},
+      <strong>自社株買い・配当</strong>：減ったり止まったりすると、期待が崩れやすい（この画面には数字を出していない）。`},
 };
 
 function detectLifecycle(data){
@@ -324,6 +383,17 @@ function detectLifecycle(data){
   const g=usedYf?lat.revenue_growth_yf*100:(lat.rev_yoy??0);
   const stage=g>40?'growth':g>15?'expand':g>0?'mature':'dawn';
   return{stage,g,source:usedYf?'yf':'sec'};
+}
+
+// データの説明文に混じる略語・片仮名を、画面の言葉にそろえる（数字は変えない）
+function plainJa(s){
+  if(!s) return s;
+  return s.replace(/Distribution（大口売り抜け）/g,'大口の売り抜け').replace(/株価÷IV/g,'株価÷理論株価').replace(/FwdPE/g,'予想PER')
+    .replace(/MA200乖離/g,'200日線との差').replace(/MA200復帰/g,'200日線への回復').replace(/スマートマネー/g,'大口の投資家')
+    .replace(/バリュエーション訂正が長引く典型的な長期調整局面/g,'割高さの調整が長引いている').replace(/バリュエーションが正常化/g,'割高さが解消')
+    .replace(/バリュエーションの拡大速度/g,'割高になる速さ').replace(/株価調整はバリュエーション面の見直し/g,'株価の下げは割高さの見直し')
+    .replace(/モメンタム/g,'値動きの勢い').replace(/本格エントリー/g,'本格的な買い').replace(/エントリー検討/g,'買いを検討').replace(/エントリー/g,'買い').replace(/ポジション構築/g,'買い始めること').replace(/ポジション縮小/g,'持ち高を減らすこと')
+    .replace(/S2への回帰/g,'S2（期待拡大期）に戻る時').replace(/シグナル/g,'しるし').replace(/EPSサプライズ/g,'予想を上回るEPS').replace(/ミス/g,'下振れ');
 }
 
 let narrativeOpen=false;
@@ -343,31 +413,31 @@ function buildVsMetrics(d,lc){
   const f=(v,dec=1,u='%')=>v!=null?`${v>=0&&u==='%'?'+':''}${v.toFixed(dec)}${u}`:'—';
   const row=(val,col,label,note)=>`<div class="metric-row"><div class="metric-val" style="color:${col||'var(--txt)'}">${val}</div><div class="metric-info"><div class="metric-label">${label}</div>${note?`<div class="metric-note">${note}</div>`:''}</div></div>`;
   if(lc==='growth')return{
-    e:row(fwdPe!=null?fwdPe.toFixed(1)+'x':'—',fwdPe!=null&&fwdPe>60?'#f43f5e':'var(--txt)','ForwardPE（何年分の成長を先食いしているか）','<strong>60x超</strong>は市場が遠い将来まで織り込んでいる過熱サイン')
-     +row(f(ma),ma>20?'#f97316':ma>=0?'#f59e0b':ma>-10?'var(--txt)':'var(--red)','MA200乖離（成長期待の強度）','成長が認められるほど乖離が拡大する。<strong>マイナス＝MA200割れ</strong>')
-     +row(upRate!=null?(upRate*100).toFixed(0)+'%':'—',upRate!=null&&upRate>0.6?'#f97316':'var(--txt)','アナリスト上方修正率（プロの集合知）','<strong>60%超</strong>でプロも成長持続を信じている先行指標'),
-    r:row(f(revYoy),(revYoy??0)>30?'#10b981':(revYoy??0)>0?'var(--txt)':'var(--red)','売上成長YoY（成長率の強さ）','絶対値より<strong>加速か減速か</strong>の方向性が重要')
-     +row(rule40!=null?'+'+rule40.toFixed(0)+'%':'—',(rule40??0)>40?'#10b981':'var(--txt)','Rule of 40（成長率＋利益率）','<strong>40%超</strong>で成長と収益性のバランスが取れている')
-     +row(epsSurp!=null?(epsSurp>0?'+':'')+epsSurp.toFixed(1)+'%':'—',epsSurp!=null&&epsSurp>0?'#10b981':'var(--mut)','EPSサプライズ（決算の実体）','プラスなのに株価が下がる＝<strong>期待剥落の最強シグナル</strong>')};
+    e:row(fwdPe!=null?fwdPe.toFixed(1)+'x':'—',fwdPe!=null&&fwdPe>60?'#f43f5e':'var(--txt)','予想PER（これから1年の予想利益の何倍か）','<strong>60倍超</strong>を過熱とみる')
+     +row(f(ma),ma>20?'#f97316':ma>=0?'#f59e0b':ma>-10?'var(--txt)':'var(--red)','200日線との差（期待の強さ）','200日の平均より何%上か。<strong>マイナスは平均を下回っている</strong>')
+     +row(upRate!=null?(upRate*100).toFixed(0)+'%':'—',upRate!=null&&upRate>0.6?'#f97316':'var(--txt)','アナリストの強気の割合','アナリストが出し直した評価のうち、買いの評価が占める割合（3か月の平均）。<strong>60%超</strong>で強気が多い。— は記録が無い'),
+    r:row(f(revYoy),(revYoy??0)>30?'#10b981':(revYoy??0)>0?'var(--txt)':'var(--red)','売上の前年比','大きさより、伸びが<strong>速まっているか遅くなっているか</strong>が大事')
+     +row(rule40!=null?(rule40>=0?'+':'')+rule40.toFixed(0)+'%':'—',(rule40??0)>40?'#10b981':'var(--txt)','Rule of 40（売上の前年比＋純利益率）','<strong>40%超</strong>で成長と利益のつり合いが良い')
+     +row(epsSurp!=null?(epsSurp>0?'+':'')+epsSurp.toFixed(1)+'%':'—',epsSurp!=null&&epsSurp>0?'#10b981':'var(--mut)','決算の EPS と予想の差','プラスは予想を上回った。記録が無い銘柄では EPS の前年比で代用していることがある')};
   if(lc==='dawn')return{
-    e:row(f(ma),ma>=0?'#f97316':'var(--mut)','MA200乖離（物語が株価を引き離した距離）','プラスが大きいほど期待が実態を超えている')
-     +row(f(fp),fp>-5?'#f97316':'var(--mut)','高値比（物語が信じられているか）','高値圏（0%近辺）= 物語に継続して資金が入っている')
-     +row(volSurge!=null?volSurge.toFixed(2)+'x':'—',volSurge!=null&&volSurge>1.5?'#f97316':'var(--txt)','出来高急増（物語に賭けた人がいるか）','<strong>1.5x超</strong>で大口参入の可能性'),
-    r:row(f(revYoy),(revYoy??0)>0?'#10b981':'var(--red)','売上成長YoY（実体の芽生え）','黎明期では<strong>存在自体</strong>が重要')
-     +row(rsi.toFixed(0),'var(--txt)','RSI（モメンタムの強さ）','<strong>70超</strong>=過熱 / <strong>30未満</strong>=売られすぎ')
-     +row(pivRatio!=null?pivRatio.toFixed(2)+'x':'—',pivRatio!=null&&pivRatio>1.5?'#f97316':'var(--txt)','株価÷理論価格（期待の先食い度）','<strong>1.0x</strong>が理論適正')};
+    e:row(f(ma),ma>=0?'#f97316':'var(--mut)','200日線との差（期待の強さ）','200日の平均より何%上か。プラスが大きいほど期待が強い')
+     +row(f(fp),fp>-5?'#f97316':'var(--mut)','高値からの差','直近2年の月末の高値より何%下か。0%に近いほど期待が続いている')
+     +row(volSurge!=null?volSurge.toFixed(2)+'x':'—',volSurge!=null&&volSurge>1.5?'#f97316':'var(--txt)','出来高の増え方','今月の出来高が過去6か月の平均の何倍か。<strong>1.5倍超</strong>で大きな売買があったとみる'),
+    r:row(f(revYoy),(revYoy??0)>0?'#10b981':'var(--red)','売上の前年比','黎明期は<strong>0%以下</strong>。ライフサイクルは上の枠の yfinance の伸びで分けるので、この直近1年の値とは範囲が違うことがある')
+     +row(rsi.toFixed(0),'var(--txt)','RSI（値動きの勢い）','<strong>70超</strong>は買われすぎ、<strong>30未満</strong>は売られすぎ')
+     +row(pivRatio!=null?pivRatio.toFixed(2)+'x':'—',pivRatio!=null&&pivRatio>1.5?'#f97316':'var(--txt)','株価÷理論株価','<strong>1.0倍</strong>なら理論株価と同じ。大きいほど割高')};
   if(lc==='expand')return{
-    e:row(psr!=null?psr.toFixed(1)+'x':'—',psr!=null&&psr>20?'#f97316':'var(--txt)','PSR（売上に対する市場の評価）','拡大期では高PSRが許容されるが上限がある')
-     +row(f(ma),ma>=0?'#f97316':'var(--mut)','MA200乖離','')
-     +row(rsi.toFixed(0),'var(--txt)','RSI（需給の強さ）','<strong>70超</strong>が続く=機関の継続的な買いが入っている'),
-    r:row(f(revYoy),(revYoy??0)>15?'#10b981':'var(--txt)','売上成長YoY','拡大期の典型的レンジは<strong>15-40%</strong>')
-     +row(rule40!=null?'+'+rule40.toFixed(0)+'%':'—',(rule40??0)>40?'#10b981':'var(--txt)','Rule of 40','')
-     +row(pivRatio!=null?pivRatio.toFixed(2)+'x':'—','var(--txt)','株価÷理論価格','')};
+    e:row(psr!=null?psr.toFixed(1)+'x':'—',psr!=null&&psr>20?'#f97316':'var(--txt)','PSR（時価総額÷売上）','売上の何倍まで買われているか。20倍を超えると橙で示す')
+     +row(f(ma),ma>=0?'#f97316':'var(--mut)','200日線との差','200日の平均より何%上か下か')
+     +row(rsi.toFixed(0),'var(--txt)','RSI（値動きの勢い）','<strong>70超</strong>は買われすぎ、<strong>30未満</strong>は売られすぎ'),
+    r:row(f(revYoy),(revYoy??0)>15?'#10b981':'var(--txt)','売上の前年比','拡大期は<strong>15〜40%</strong>。ライフサイクルは上の枠の yfinance の伸びで分けるので、この直近1年の値とは範囲が違うことがある')
+     +row(rule40!=null?(rule40>=0?'+':'')+rule40.toFixed(0)+'%':'—',(rule40??0)>40?'#10b981':'var(--txt)','Rule of 40（売上の前年比＋純利益率）','<strong>40%超</strong>で成長と利益のつり合いが良い')
+     +row(pivRatio!=null?pivRatio.toFixed(2)+'x':'—','var(--txt)','株価÷理論株価','<strong>1.0倍</strong>なら理論株価と同じ。大きいほど割高')};
   return{
-    e:row(peg!=null?peg.toFixed(2)+'x':'—',peg!=null&&peg>2?'#f43f5e':'var(--txt)','PEG（成長率に対する期待の高さ）','<strong>1.0x</strong>が理論適正。<strong>2.0x超</strong>は低成長に高すぎる期待')
-     +row(fwdPe!=null?fwdPe.toFixed(1)+'x':'—','var(--txt)','ForwardPE',''),
-    r:row(fcfYield!=null?fcfYield.toFixed(1)+'%':'—',(fcfYield??0)>5?'#10b981':'var(--txt)','OCF Yield（四半期・成熟期の主要な価値の錨）','高いほど割安。<strong>5%超</strong>で割安水準。単一四半期のOCF基準（非年率換算）')
-     +row(f(revYoy),(revYoy??0)>0?'var(--txt)':'var(--red)','売上成長YoY','成熟期は<strong>0-15%</strong>の安定成長が健全')};
+    e:row(peg!=null?peg.toFixed(2)+'x':'—',peg!=null&&peg>2?'#f43f5e':'var(--txt)','PEG（PER ÷ 利益の成長率）','<strong>1.0</strong>がつり合いの目安。<strong>2.0超</strong>は成長のわりに割高')
+     +row(fwdPe!=null?fwdPe.toFixed(1)+'x':'—','var(--txt)','予想PER（これから1年の予想利益の何倍か）',''),
+    r:row(fcfYield!=null?fcfYield.toFixed(1)+'%':'—',(fcfYield??0)>5?'#10b981':'var(--txt)','営業CF利回り（1四半期分）','営業キャッシュフローが時価総額の何%か。高いほど割安で、<strong>5%超</strong>を割安とみる。1年分には直していない')
+     +row(f(revYoy),(revYoy??0)>0?'var(--txt)':'var(--red)','売上の前年比','成熟期は<strong>0〜15%</strong>。ライフサイクルは上の枠の yfinance の伸びで分けるので、この直近1年の値とは範囲が違うことがある')};
 }
 
 function buildRatio(d,lc,stage){
@@ -375,17 +445,18 @@ function buildRatio(d,lc,stage){
   const revYoy=d.rev_yoy,epsSurp=d.eps_surprise,pivRatio=d.price_iv_ratio;
   const items=[];
   if(stage===3){
-    items.push({c:'#f97316',t:`<strong>期待が実体を大幅超過</strong>。MA200+${ma.toFixed(0)}%は市場が将来の成長を先食いしている水準。`});
-    items.push({c:rsi<50?'#f59e0b':'#f97316',t:rsi<50?`RSI${rsi.toFixed(0)}と低下傾向。過熱感に陰りが見え始めている。`:`RSI${rsi.toFixed(0)}。モメンタムは維持。ピークアウトのシグナルを監視。`});
+    items.push({c:'#f97316',t:`<strong>期待で株価が大きく押し上げられている</strong>。200日線との差は${ma>=0?'+':''}${ma.toFixed(0)}%。`});
+    items.push({c:rsi<50?'#f59e0b':'#f97316',t:rsi<50?`RSI は${rsi.toFixed(0)}と50を下回り、勢いが弱い。`:`RSI は${rsi.toFixed(0)}で、勢いは続いている。天井のしるしが出ないかを見る。`});
   }else if(stage===4){
-    items.push({c:'#a855f7',t:`<strong>期待の崩壊が進行中</strong>。高値から${Math.abs(fp).toFixed(0)}%下落。`});
-    items.push({c:ma<0?'#f43f5e':'#f59e0b',t:ma<0?`MA200割れ(${ma.toFixed(1)}%)。本格的な下落局面。`:`MA200はまだ+${ma.toFixed(0)}%上。実体はある程度維持されているが、期待が先に崩れている。`});
-    if(epsSurp!=null&&epsSurp>5)items.push({c:'#f43f5e',t:`<strong>良決算でも株価が下落</strong>。期待剥落の最強シグナルが出ている。`});
+    items.push({c:'#a855f7',t:`<strong>期待がしぼんでいる</strong>。高値から${Math.abs(fp).toFixed(0)}%下落。`});
+    items.push({c:ma<0?'#f43f5e':'#f59e0b',t:ma<0?`株価は200日線を下回っている（${ma.toFixed(1)}%）。`:`株価は200日線をまだ${ma.toFixed(0)}%上回っている。`});
+    if(d.sell_on_good_news===1)items.push({c:'#f43f5e',t:`<strong>良い決算でも株価が下がった</strong>（EPS は予想より${epsSurp!=null?'+'+epsSurp.toFixed(1)+'%':'5%超'}、株価は今月3%超の下げ）。期待がしぼんでいるしるし。`});
+    else if(epsSurp!=null&&epsSurp>5)items.push({c:'#10b981',t:`直近の決算は EPS が予想より+${epsSurp.toFixed(1)}%。今月の株価は3%超の下げにはなっていない。`});
   }else if(stage===2){
-    items.push({c:'#3b82f6',t:`<strong>期待と実体が噛み合っている</strong>健全な拡大局面。`});
-    if(revYoy!=null&&revYoy>20)items.push({c:'#10b981',t:`売上成長+${revYoy.toFixed(0)}%が期待を支えている。`});
-  }else if(stage===1){items.push({c:'#06b6d4',t:`<strong>期待が目覚め始めている</strong>。底打ちからモメンタムが回復中。`});}
-  else{items.push({c:'#64748b',t:`<strong>期待が完全に剥落</strong>した低迷期。スマートマネーが静かに仕込む段階。`});}
+    items.push({c:'#3b82f6',t:`<strong>過熱でも、しぼんでもいない</strong>状態。`});
+    if(revYoy!=null&&revYoy>20)items.push({c:'#10b981',t:`売上は前の年より+${revYoy.toFixed(0)}%で、期待を支えている。`});
+  }else if(stage===1){items.push({c:'#06b6d4',t:`<strong>期待が上向き始めている</strong>。低い位置から勢いが戻ってきた。`});}
+  else{items.push({c:'#64748b',t:`<strong>期待がほぼ無くなった</strong>状態。上向きに変わるしるしを待つ。`});}
   return items;
 }
 
@@ -470,14 +541,14 @@ function render(data,ticker,tanukiLatest){
   // HERO BAR
   document.getElementById('lcVal').textContent=lcd.label;
   document.getElementById('lcVal').style.color=lcd.color;
-  document.getElementById('lcVal').title=`成長率${lcInfo.g!=null?(lcInfo.g>=0?'+':'')+lcInfo.g.toFixed(1)+'%':'—'}（${lcInfo.source==='yf'?'yfinance revenue_growth_yf':'SEC EDGAR rev_yoy（yf欠測時フォールバック）'}）`;
-  document.getElementById('lcSub').textContent=`期待の正体：${lcd.headline}`;
+  document.getElementById('lcVal').title=`成長率${lcInfo.g!=null?(lcInfo.g>=0?'+':'')+lcInfo.g.toFixed(1)+'%':'—'}（${lcInfo.source==='yf'?'yfinance の売上の伸び':'SEC の売上の伸び（yfinance に値が無いため）'}）`;
+  document.getElementById('lcSub').textContent=`売上の前年比 ${lcInfo.g>=0?'+':''}${lcInfo.g.toFixed(1)}% で分類。${lcd.headline}`;
   document.getElementById('stageVal').textContent=`S${stage} ${s.n}`;
   document.getElementById('stageVal').style.color=s.h;
   document.getElementById('stageSub').textContent=s.desc;
   document.getElementById('phaseVal').textContent=phase?`${phase} ${lat.substage_label||''}`:s.n;
   document.getElementById('phaseVal').style.color=pc;
-  document.getElementById('phaseSub').textContent=lat.substage_watch||'—';
+  document.getElementById('phaseSub').textContent=plainJa(lat.substage_watch)||'—';
   document.getElementById('recVal').innerHTML=`<span class="rb ${REC_META[rec.key].rb}" style="font-size:20px;padding:2px 10px">${rec.icon} ${rec.title}</span>`;
   document.getElementById('recPrice').textContent=`$${(lat.price??0).toFixed(2)}`;
 
@@ -504,8 +575,8 @@ function render(data,ticker,tanukiLatest){
   sbd.textContent=phase||'—';sbd.style.color=pc;sbd.style.borderColor=pc;sbd.style.background=pc+'18';
   document.getElementById('subLabel').textContent=lat.substage_label||'—';
   document.getElementById('subLabel').style.color=pc;
-  document.getElementById('subWatch').textContent=lat.substage_watch||'—';
-  document.getElementById('subNext').textContent=lat.substage_next||'—';
+  document.getElementById('subWatch').textContent=plainJa(lat.substage_watch)||'—';
+  document.getElementById('subNext').textContent=plainJa(lat.substage_next)||'—';
 
   // チャート
   const labels=m.map(d=>d.month);
@@ -538,7 +609,7 @@ function render(data,ticker,tanukiLatest){
   if(eChart)eChart.destroy();
   eChart=new Chart(document.getElementById('expectChart'),{type:'line',plugins:[makeBg(m)],
     data:{labels,datasets:[
-      {data:m.map(d=>d.ma200_dev_local),label:'MA200乖離%',borderColor:'#f97316',borderWidth:2,pointBackgroundColor:'#f97316',pointRadius:2,fill:false,tension:.3,yAxisID:'y'},
+      {data:m.map(d=>d.ma200_dev_local),label:'200日線との差 %',borderColor:'#f97316',borderWidth:2,pointBackgroundColor:'#f97316',pointRadius:2,fill:false,tension:.3,yAxisID:'y'},
       {data:m.map(d=>d.rsi),label:'RSI',borderColor:'#3b82f6',borderWidth:1.5,borderDash:[4,2],pointBackgroundColor:'#3b82f6',pointRadius:2,fill:false,tension:.3,yAxisID:'y2'},
     ]},
     options:{responsive:true,maintainAspectRatio:false,
@@ -559,6 +630,8 @@ function render(data,ticker,tanukiLatest){
 
   // 遷移確率
   const trans=calcTrans(m,stage);
+  const transN=m.slice(0,-1).filter(d=>d.stage===stage).length;
+  document.getElementById('transNote').textContent=transN?`${m[0].month} からの記録で S${stage} だった ${transN} か月について、翌月にどの段階だったかの割合。予測ではなく、月数が少ないと偏る。`:'この銘柄がこの段階だった過去の月がまだ無い。';
   document.getElementById('transListLeft').innerHTML=trans.data.map(t=>`
     <div class="trans-row">
       <div class="trans-name" style="color:${sh(t.stage)}">S${t.stage} ${STAGES[t.stage].n}${t.stage===stage?' <span style="font-size:11px;color:var(--mut)">[現在]</span>':''}</div>
@@ -597,8 +670,8 @@ function renderValMultiples(lat, comps) {
 
   // 2-A: latest.jsonが未取得の場合でもセクションを表示（ローディング表示）
   if (comps === null) {
-    panel.innerHTML = `<div style="font-family:var(--mono);font-size:10px;letter-spacing:.15em;color:var(--mut);margin-bottom:8px">EXPECTATION PREMIUM INDICATORS</div>
-      <div style="font-family:var(--mono);font-size:12px;color:var(--mut)">TANUKIデータ読込中...</div>`;
+    panel.innerHTML = `<div style="font-family:var(--mono);font-size:10px;letter-spacing:.15em;color:var(--mut);margin-bottom:8px">株価の倍率（期待がどれだけ乗っているか）</div>
+      <div style="font-family:var(--mono);font-size:12px;color:var(--mut)">TANUKI Valuation のデータが無い</div>`;
     panel.style.display = 'block';
     return;
   }
@@ -630,17 +703,17 @@ function renderValMultiples(lat, comps) {
   const psColor  = ps  === null ? 'var(--txt)' : ps  > 20 ? 'var(--red)' : ps < 5  ? 'var(--grn)' : 'var(--txt)';
   const signals = [];
   if (peg !== null) {
-    if      (peg < 1.0) signals.push(`<span style="color:var(--grn)">✓ PEG&lt;1.0：成長率対比で割安水準</span>`);
-    else if (peg <= 2.0) signals.push(`<span style="color:var(--amb)">〜 PEG 1.0〜2.0：成長率対比で適正水準</span>`);
-    else                 signals.push(`<span style="color:var(--red)">✗ PEG&gt;2.0：成長率対比で割高水準</span>`);
+    if      (peg < 1.0) signals.push(`<span style="color:var(--grn)">✓ PEG 1.0未満: 成長のわりに割安</span>`);
+    else if (peg <= 2.0) signals.push(`<span style="color:var(--amb)">〜 PEG 1.0〜2.0: 成長に見合った水準</span>`);
+    else                 signals.push(`<span style="color:var(--red)">✗ PEG 2.0超: 成長のわりに割高</span>`);
   }
-  if (ps !== null && ps > 20) signals.push(`<span style="color:var(--red)">✗ PS&gt;20：売上対比で高水準の期待が織り込まれている</span>`);
-  else if (ps !== null && ps < 5) signals.push(`<span style="color:var(--grn)">✓ PS&lt;5：売上対比で低水準</span>`);
+  if (ps !== null && ps > 20) signals.push(`<span style="color:var(--red)">✗ PS 20倍超: 売上のわりに高い期待が乗っている</span>`);
+  else if (ps !== null && ps < 5) signals.push(`<span style="color:var(--grn)">✓ PS 5倍未満: 売上のわりに低い</span>`);
   // 2-D: trailing/forward表示分け
   const perLabel = perIsFwd ? 'FwdPE' : 'PER';
   panel.innerHTML = `
-    <div style="font-family:var(--mono);font-size:10px;letter-spacing:.15em;color:var(--mut);margin-bottom:12px">EXPECTATION PREMIUM INDICATORS</div>
-    <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px 32px;margin-bottom:12px">
+    <div style="font-family:var(--mono);font-size:10px;letter-spacing:.15em;color:var(--mut);margin-bottom:12px">株価の倍率（期待がどれだけ乗っているか）</div>
+    <div id="valGrid" style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px 32px;margin-bottom:12px">
       <div style="display:flex;justify-content:space-between;align-items:baseline">
         <span style="font-family:var(--mono);font-size:12px;color:var(--mut)">${perLabel}${perIsFwd ? ' <span style="font-size:9px;color:var(--acc)">(Fwd)</span>' : ''}</span>
         <span style="font-family:var(--mono);font-size:18px;font-weight:700">${fv(perDisplay,1,'x')}</span>
@@ -659,7 +732,7 @@ function renderValMultiples(lat, comps) {
       </div>
     </div>
     ${signals.length ? `<div style="display:flex;flex-direction:column;gap:4px;margin-bottom:10px;font-size:12px;line-height:1.6">${signals.map(s=>`<div>${s}</div>`).join('')}</div>` : ''}
-    <div style="font-family:var(--mono);font-size:10px;color:var(--mut)">ℹ 市場提供値（yfinance）— TANUKIの独自計算値（IV）とは別物</div>
+    <div style="font-family:var(--mono);font-size:10px;color:var(--mut)">PER は株価÷直近1年の利益（赤字は —）、PS は時価総額÷直近1年の売上で、どちらも SEC の実績から。PEG と EV/EBITDA は yfinance の値。TANUKI Valuation の理論株価とは別の見方</div>
   `;
   panel.style.display = 'block';
 }

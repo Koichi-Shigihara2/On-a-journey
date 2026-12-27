@@ -77,7 +77,9 @@ tbody td{padding:5px 10px;vertical-align:middle}
 .spinner{display:inline-block;width:16px;height:16px;border:2px solid var(--bdr);
   border-top-color:var(--acc);border-radius:50%;animation:spin .6s linear infinite;margin-right:8px}
 @keyframes spin{to{transform:rotate(360deg)}}
-.phase-tag{font-size:11px;color:var(--mut);display:inline-block;max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle}
+.phase-tag{font-size:11px;color:var(--mut);display:inline-block;min-width:150px;line-height:1.5;vertical-align:middle}
+.stage-guide{font-size:12px;color:var(--mut);line-height:1.8;margin:0 0 14px}
+.stage-guide b{color:var(--txt);font-weight:500}
 .num-pos{color:#10b981}
 /* 推奨の色（全画面共通の4色: 緑=前向き・黄=中立/様子見・赤=慎重・灰=判定しない。同じ色の中では 塗り=強い・枠線=弱い） */
 .rb{display:inline-block;font-family:var(--sans);font-size:12px;font-weight:700;padding:1px 8px;border-radius:2px;border:1px solid;white-space:nowrap}
@@ -99,6 +101,18 @@ tbody td{padding:5px 10px;vertical-align:middle}
 .rec-legend .lg-h{font-family:var(--mono);font-size:11px;letter-spacing:.1em}
 .num-neg{color:#f43f5e}
 .num-neu{color:var(--mut)}
+
+@media (max-width:640px){
+  header{padding:6px 14px;flex-wrap:wrap}
+  .site-header-inner{flex-wrap:wrap;min-width:0;max-width:100%}
+  .site-header-inner .logo{flex-wrap:wrap;min-width:0}
+  .site-header-inner .logo-subtitle{white-space:normal}
+  .shell{padding:14px 14px 50px}
+  .filter-bar{gap:8px}
+  .search-input{font-size:16px;width:140px}
+  thead th:first-child,tbody td:first-child{position:sticky;left:0;background:var(--bg);z-index:1}
+  .rec-legend .lg{flex-wrap:wrap}
+}
 </style>
 </head>
 <body data-tool="hype">
@@ -111,39 +125,42 @@ tbody td{padding:5px 10px;vertical-align:middle}
 <div class="shell">
 
   <div class="filter-bar">
-    <span class="filter-lbl">STAGE</span>
-    <button class="filter-btn active" data-filter="stage" data-val="all">ALL</button>
+    <span class="filter-lbl">段階</span>
+    <button class="filter-btn active" data-filter="stage" data-val="all">すべて</button>
     <button class="filter-btn" data-filter="stage" data-val="0">S0 失望/蓄積期</button>
     <button class="filter-btn" data-filter="stage" data-val="1">S1 期待覚醒期</button>
     <button class="filter-btn" data-filter="stage" data-val="2">S2 期待拡大期</button>
     <button class="filter-btn" data-filter="stage" data-val="3">S3 陶酔期</button>
     <button class="filter-btn" data-filter="stage" data-val="4">S4 期待剥落期</button>
     <span class="filter-lbl" style="margin-left:8px">推奨</span>
-    <button class="filter-btn active" data-filter="rec" data-val="all">ALL</button>
+    <button class="filter-btn active" data-filter="rec" data-val="all">すべて</button>
     <button class="filter-btn" data-filter="rec" data-val="buy" title="強い買い推奨・買い推奨">買い</button>
     <button class="filter-btn" data-filter="rec" data-val="hold" title="保有継続・保有・要注意・売り継続・底は近い">保有</button>
     <button class="filter-btn" data-filter="rec" data-val="watch" title="様子見（底打ち兆候）・様子見">様子見</button>
     <button class="filter-btn" data-filter="rec" data-val="sell" title="売り準備・売り推奨（転換直後）・売り継続">売り</button>
-    <input class="search-input" id="searchInput" placeholder="TICKER検索" autocomplete="off">
+    <input class="search-input" id="searchInput" placeholder="銘柄を検索" autocomplete="off">
     <span class="count-badge" id="countBadge">— 銘柄</span>
   </div>
   <div class="rec-legend" id="recLegend"></div>
+  <div class="stage-guide">
+    株価に乗った期待は <b>S0 失望/蓄積期</b>（ほぼ無い）→ <b>S1 期待覚醒期</b>（上向き始めた）→ <b>S2 期待拡大期</b>（ふくらんでいる）→ <b>S3 陶酔期</b>（過熱）→ <b>S4 期待剥落期</b>（しぼんでいる）と動くとみる。「実体」は売上と EPS のこと。「期待崩壊中」は株価に乗った期待がしぼんでいるという意味で、会社の業績が崩れたという意味ではない。くわしい決め方は<a href="#terms" id="toTerms" style="color:var(--acc)">いちばん下の用語</a>に。
+  </div>
 
   <div class="table-wrap">
     <table id="mainTable">
       <thead>
         <tr>
-          <th data-col="ticker">TICKER</th>
-          <th data-col="lc" data-priority="low">ライフサイクル</th>
-          <th data-col="stage" data-info="hype_stage_color" title="市場の期待が今どの段階にあるか（月に1回判定）。S0 失望/蓄積期 → S1 期待覚醒期 → S2 期待拡大期 → S3 陶酔期 → S4 期待剥落期">期待の段階</th>
-          <th data-col="phase" title="同じ段階の中で、入口・中盤・出口のどこにいるか">段階の中の位置</th>
-          <th data-col="rec" title="期待の段階とその変わり目から出す売買の目安。割安・割高（理論株価）は見ていないので、TANUKI Score の判定と食い違うことがある">推奨</th>
+          <th data-col="ticker">銘柄</th>
+          <th data-col="lc" data-priority="low" title="yfinance の売上の伸びだけで分ける。40%超=成長期、15〜40%=拡大期、0〜15%=成熟期、0%以下=黎明期（売上が減った大きな会社も入る）">ライフサイクル</th>
+          <th data-col="stage" data-info-text="期待の段階（月に1回、月末の値で判定）。S0 失望/蓄積期（灰）→ S1 期待覚醒期（水色）→ S2 期待拡大期（青）→ S3 陶酔期（橙）→ S4 期待剥落期（紫）。株価に乗った期待が盛り上がり、過熱し、しぼむ流れを表します。">期待の段階</th>
+          <th data-col="phase" title="同じ段階の中で、入口・中盤・出口のどこにいるか。それぞれの条件は下の用語に">段階の中の位置</th>
+          <th data-col="rec" title="期待の段階とその変わり目から出す売買の目安。理論株価より割安か割高かでは決めないので、TANUKI Score の判定と食い違うことがある">推奨</th>
           <th data-col="price">株価</th>
-          <th data-col="piv" title="株価を理論株価（IV、TANUKI Valuation）で割った倍率。1.0x で理論株価と同じ。各セルにポインタを合わせると TANUKI Valuation の乖離率（理論株価が株価より何%上か＝1÷倍率−1）が出る">株価÷IV</th>
-          <th data-col="revyoy">売上YoY</th>
-          <th data-col="rule40" data-priority="low">Rule of 40</th>
-          <th data-col="ma200">MA200乖離</th>
-          <th data-col="peak" data-priority="low">高値比</th>
+          <th data-col="piv" title="株価を理論株価（TANUKI Valuation）で割った倍率。2倍超を赤、0.7倍未満を緑で示す。1.0x で理論株価と同じ。各セルにポインタを合わせると TANUKI Valuation の乖離率（理論株価が株価より何%上か＝1÷倍率−1）が出る">株価÷理論株価</th>
+          <th data-col="revyoy" title="直近1年の売上の前年比">売上の前年比</th>
+          <th data-col="rule40" data-priority="low" title="売上の前年比 + 直近の四半期の純利益率。40%を超えると良いとされる">Rule of 40</th>
+          <th data-col="ma200" title="株価が200日線（過去200日の平均）より何%上か下か">200日線との差</th>
+          <th data-col="peak" data-priority="low" title="直近2年の月末の高値から何%下か">高値からの差</th>
         </tr>
       </thead>
       <tbody id="tableBody">
@@ -155,9 +172,41 @@ tbody td{padding:5px 10px;vertical-align:middle}
     <summary>この画面について（何を、どう読むか）</summary>
     <dl>
       <dt>問い</dt><dd>その銘柄に対する市場の期待は、いま盛り上がりの途中か、過熱か、しぼみ始めか。期待と実体（売上・利益）の関係性からハイプサイクル上の現在位置を判定する。</dd>
-      <dt>考え方（4つの軸）</dt><dd><b>ライフサイクル</b>: 売上の伸び率で、黎明期（0%以下）・成熟期（0〜15%）・拡大期（15〜40%）・成長期（40%超）に分ける。<br><b>期待の段階</b>: 株価の位置と勢い（200日線からの乖離・高値からの下落・3か月の値動き・RSI）を中心に、決算への反応・アナリストの評価・予想PERなども加えて、S0 失望/蓄積期 → S1 期待覚醒期 → S2 期待拡大期 → S3 陶酔期 → S4 期待剥落期 のどこかを月に1回判定する。<br><b>段階の中の位置</b>: 同じ段階の中で、入口・中盤・出口のどこにいるか。<br><b>推奨</b>: 期待の段階と、前の月からの変わり目で決める売買の目安。理論株価（割安・割高）は見ていない。そのため TANUKI Score の判定（理論株価を含めて決める）と食い違うことがある。</dd>
+      <dt>考え方（4つの軸）</dt><dd><b>ライフサイクル</b>: 売上の伸び率で、黎明期（0%以下）・成熟期（0〜15%）・拡大期（15〜40%）・成長期（40%超）に分ける。<br><b>期待の段階</b>: 株価の位置と勢い（200日線からの乖離・高値からの下落・3か月の値動き・RSI）を中心に、決算への反応・アナリストの評価・予想PERなども加えて、S0 失望/蓄積期 → S1 期待覚醒期 → S2 期待拡大期 → S3 陶酔期 → S4 期待剥落期 のどこかを月に1回判定する。<br><b>段階の中の位置</b>: 同じ段階の中で、入口・中盤・出口のどこにいるか。<br><b>推奨</b>: 期待の段階と、前の月からの変わり目で決める売買の目安。理論株価より割安か割高かでは決めない（「期待の強さ」の点数の一部と、「実体維持・バリュエーション過熱」の見分けにだけ、株価÷理論株価を使う）。そのため TANUKI Score の判定（理論株価を含めて決める）と食い違うことがある。</dd>
       <dt>読み方</dt><dd>推奨の色は全画面共通で、緑＝前向き・黄＝中立／様子見・赤＝慎重。同じ色の中では、塗り＝強い、枠線＝弱い。「売り継続・底は近い」は、保有中なら「売りの流れが続く・底は近い」、未保有なら「まだ買わない・底は近い」と出す。「保有」の印は Portfolio の保有銘柄。行を押すと個別の画面（段階の推移と月ごとの記録）に移る。</dd>
       <dt>この画面では分からないこと</dt><dd>割安か割高か（TANUKI Valuation）、最終的に買ってよいか（TANUKI Score）。段階の判定が当たったかの答え合わせはまだ無い（作業手順29、2027年11月ごろの予定）。</dd>
+    </dl>
+  </details>
+  <details class="about" id="terms">
+    <summary>用語（段階の決め方・推奨の決め方・言葉の意味）</summary>
+    <dl>
+      <dt>期待の段階の決め方</dt><dd>月末の値で、次の順に当てはまるかを見る。前の月までの段階も使うので、同じ数字でも段階が違うことがある。<br>
+        <b>S3 陶酔期</b>: 株価が期待で大きく押し上げられている。200日線を40%超上回るか、上回り方が12〜25%を超えて RSI も高い（50〜58超）とき。予想 PER が60を超える、PEG が2.5を超えるなどの割高さも条件に入る。<br>
+        <b>S4 期待剥落期</b>: 期待がしぼんでいる。良い決算（EPS が予想を5%超上回る）でも月に3%超下げた、高値から8%超下がって200日線との差も急に縮んだ、200日線を割って高値から15%超下がった、などのとき。いったん入ると、高値から8%超下のままで、200日線からの上振れが30%未満の間は続く。S4 が6か月以上続き、売上の伸びが20%を超え、純利益も増えていれば S2 に戻す。<br>
+        <b>S0 失望/蓄積期</b>: 200日線を20%超下回る、または高値から50%超下がって200日線も15%超下回るなど、期待がほぼ無くなった状態。ただし S3・S4 の条件を先に見る。<br>
+        <b>S1 期待覚醒期</b>: 低い位置から、値動き・出来高・決算が上向き始めた状態。<br>
+        <b>S2 期待拡大期</b>: どれにも当てはまらない状態。</dd>
+      <dt>実体が強い</dt><dd>次のどれか。売上の伸びが15%超で、EPS が予想を5%以上は下回っていない（EPS が分からない場合も含む）。売上が増え、EPS が予想を上回った。売上の伸びが30%超で、EPS の予想割れが30%未満。</dd>
+      <dt>段階の中の位置（S4 期待剥落期）</dt><dd>
+        <b>入口・期待剥落開始</b>: S4 に入って2か月以内で、実体が強いとはいえない。<br>
+        <b>中盤A・実体軟化・期待崩壊中</b>: 実体が強いとはいえないが、売上は5%超伸びている。<br>
+        <b>中盤A・実体も崩壊中</b>: 上のどれにも当てはまらず、売上の伸びも5%以下。売上が減っているとは限らない。<br>
+        <b>中盤B・実体維持・期待崩壊中</b>: 実体は強いが、株価の期待はまだしぼんでいる。<br>
+        <b>中盤B・長期調整・実体強</b>: 同じ状態が、S4 に入って6か月以上続いている。<br>
+        <b>中盤B・実体維持・バリュエーション過熱</b>: 下の「底打ち兆候」の条件はそろったが、まだ割高（株価が理論株価の2倍超、または予想 PER が100倍超）。<br>
+        <b>中盤B*・実体維持の可能性</b>: 売上は15%超伸びているが、EPS の記録が無い。<br>
+        <b>出口・底打ち兆候</b>: 実体が強く、200日線との差の悪化が3か月で5ポイント未満に収まり、RSI が40超、高値からの下げが45%未満。</dd>
+      <dt>段階の中の位置（S3 陶酔期）</dt><dd>
+        <b>入口・陶酔期入り</b>: S3 に入って3か月以内。<b>中盤・陶酔継続</b>: それより長い。<b>中盤・過熱継続</b>: 200日線を50%超上回り、高値の近く（5%以内）にいる。<b>出口・ピークアウト兆候</b>: 高値から5%超下がり、200日線との差も3か月で5ポイント超縮んだ。<b>出口・過熱感に陰り</b>: 200日線を30%超上回ったまま、RSI が40を割った。</dd>
+      <dt>段階の中の位置（S0・S1・S2）</dt><dd>
+        S2 の<b>期待拡大開始</b>は入って3か月以内、<b>拡大継続</b>はそれ以降、<b>過熱の手前</b>は200日線を20%超上回り、RSI が65超、3か月で15%超上げたとき。S1 は<b>覚醒初期</b>と、上向きがそろった<b>S2移行の兆候</b>。S0 は<b>低迷継続</b>と、3か月で10%超上げて RSI が40を超えた<b>物語の萌芽</b>。</dd>
+      <dt>推奨の決め方</dt><dd>期待の段階と、前の月からの変わり目で決まる。<br>
+        <b>強い買い推奨</b>: S4 から S0 に変わった月。<b>買い推奨</b>: S1。<b>保有継続</b>: S2。<b>保有・要注意</b>: S3 で、200日線からの上振れが50%未満。<b>売り準備</b>: S3 で50%以上。<b>売り推奨（転換直後）</b>: S3 から S4 に変わった月。<b>様子見（底打ち兆候）</b>: S4 で実体が強く、200日線との差の悪化が3か月で5ポイント未満（段階の中の位置の「底打ち兆候」より条件はゆるい）。<b>売り継続・底は近い</b>: S4 で実体は強いが、200日線との差がまだ大きく悪化している。「底は近い」は実体の強さからの見立てで、底の時期を計算したものではない。<b>売り継続</b>: S4 で、実体が強いとはいえない。<b>様子見</b>: S0 が続いている。</dd>
+      <dt>ライフサイクル</dt><dd>売上の伸び（yfinance の値。無ければ SEC の直近1年の前年比）だけで分ける。表やグラフの「売上の前年比」は SEC の直近1年の値なので、範囲が食い違うことがある。40%超が成長期、15〜40%が拡大期、0〜15%が成熟期、0%以下が黎明期。会社の若さは見ていないので、売上が減った大きな会社も「黎明期」と出る。</dd>
+      <dt>200日線との差・高値からの差</dt><dd>200日線は過去200日の終値の平均。株価がそれより何%上か下か。高値からの差は、直近2年の月末の株価でいちばん高かった値と比べた下げ幅。</dd>
+      <dt>RSI</dt><dd>直近14日の値上がりと値下がりの勢いを0〜100にしたもの。70超は買われすぎ、30未満は売られすぎとみる。</dd>
+      <dt>Rule of 40</dt><dd>売上の前年比と、直近の四半期の純利益率を足した値。40%を超えると、成長と利益のつり合いが良いとみる。</dd>
+      <dt>株価÷理論株価</dt><dd>理論株価は TANUKI Valuation の値。1.0 なら同じ、2.0 なら株価が理論株価の2倍。</dd>
     </dl>
   </details>
 </div>
@@ -345,7 +394,7 @@ function renderTable(){
     const pivColor=r.piv!=null?(r.piv>2?'num-neg':r.piv<0.7?'num-pos':'num-neu'):'num-neu';
     return `<tr onclick="location.href='detail.html?ticker=${r.ticker}'">
       <td><a class="ticker-link" href="detail.html?ticker=${r.ticker}" onclick="event.stopPropagation()">${r.ticker}</a>${heldMark(r.ticker)}</td>
-      <td data-priority="low"><span class="badge badge-lc" style="font-size:10px" title="成長率${r.lcGrowth!=null?(r.lcGrowth>=0?'+':'')+r.lcGrowth.toFixed(1)+'%':'—'}（${r.lcSource==='yf'?'yfinance revenue_growth_yf':'SEC EDGAR rev_yoy（yf欠測時フォールバック）'}）">${r.lcLabel}</span></td>
+      <td data-priority="low"><span class="badge badge-lc" style="font-size:10px" title="成長率${r.lcGrowth!=null?(r.lcGrowth>=0?'+':'')+r.lcGrowth.toFixed(1)+'%':'—'}（${r.lcSource==='yf'?'yfinance の売上の伸び':'SEC の売上の伸び（yfinance に値が無いため）'}）">${r.lcLabel}</span></td>
       <td><span class="badge ${STAGE_CLASS[r.stage]}">${STAGE_LABEL[r.stage]}</span></td>
       <td><span class="phase-tag" title="${r.phase}${r.phaseLabel?' · '+r.phaseLabel:''}">${r.phase}${r.phaseLabel?' · '+r.phaseLabel:''}</span></td>
       <td class="rec-cell"><span class="rb ${REC_META[r.rec.key].rb}">${r.rec.text}</span></td>
@@ -370,6 +419,8 @@ document.querySelectorAll('.filter-btn').forEach(btn=>{
     renderTable();
   });
 });
+
+document.getElementById('toTerms').addEventListener('click',()=>{document.getElementById('terms').open=true;});
 
 // 検索
 document.getElementById('searchInput').addEventListener('input',e=>{
