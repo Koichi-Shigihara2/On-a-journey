@@ -109,6 +109,10 @@
     .about dl{margin:0;padding:4px 16px 12px;font-size:12px;line-height:1.8}
     .about dt{color:var(--acc);font-family:var(--mono);font-size:11px;margin-top:6px}
     .about dd{margin:0;color:var(--mut)}
+    /* 帯の言葉の意味（帯のすぐ下。普段は1行に閉じておく） */
+    .about.band-terms{margin:-12px 0 20px}
+    .band-terms summary{padding:6px 16px;font-weight:500;font-size:12px;color:var(--mut)}
+    .band-terms dt{font-family:var(--sans);font-size:12px;font-weight:600}
 
     /* 1画面に収める（スクロールせずに各画面へ移れるように。12-25 本人の要望） */
     header{margin-bottom:16px;padding:10px 0}
@@ -135,6 +139,16 @@
       [data-site-cards] .sec{grid-column:1/-1;margin-top:8px}
       [data-site-cards] .cards{grid-column:1/-1;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
     }
+    /* スマホ幅: ヘッダーの副題が右にはみ出さないように折り返す。帯は見出しとボタンを同じ行に置き、縦を詰める */
+    @media (max-width:640px){
+      header .site-header-inner{flex-shrink:1;min-width:0;gap:2px 14px}
+      .sum-band{padding:6px 12px}
+      .sb-row{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;padding:6px 0}
+      .sb-v{grid-column:1/-1;grid-row:2;min-width:0}
+      .sb-go{grid-column:2;grid-row:1}
+      .sb-go a{padding:4px 8px}
+      .about.band-terms{margin:-14px 0 18px}
+    }
 
     /* Footer */
     footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--bdr);display:flex;align-items:center;justify-content:space-between}
@@ -159,6 +173,19 @@
 
   <!-- 今日の結論（各画面のデータを写すだけ。新しい判定はしない） -->
   <div id="home-band"></div>
+
+  <details class="about band-terms">
+    <summary>帯の言葉の意味</summary>
+    <dl>
+      <dt>① 地合い：晴れ・曇り・嵐</dt><dd>晴れ＝市場が上昇し、資金が安全資産（国債・金）へ逃げていない日。嵐＝広く売られて下がり、資金が安全資産へ逃げたか、すべて売られた日。曇り＝どちらでもない日。</dd>
+      <dt>① 買いの判断：点検しない・WATCH・BUY</dt><dd>F&amp;G（CNN の Fear &amp; Greed 指数。0〜100で、低いほど市場が恐れている）が25以下になったら、買い場かどうかを次の3つで点検し、30を超えるまで続ける。(1) S&amp;P500 が200日線より下か、200日線が下向き。(2) HYスプレッド（低格付け社債と国債の利回りの差）が、90日の最大から0.30ポイントを超えて縮んだ。(3) ヒンデンブルグ・オーメン（新高値と新安値が同時に多いときの警戒の印）が出ていない。2つ以上なら BUY、1つ以下なら WATCH（様子見）。</dd>
+      <dt>② 景気：拡張・踊り場・後退入口・後退</dt><dd>景気後退リスクの点（0〜100。高いほど後退に近い）で分ける。30未満＝拡張、30以上52未満＝踊り場、52以上70未満＝後退入口、70以上＝後退。</dd>
+      <dt>③ 金利：現状維持・兆しあり・転換が近い</dt><dd>今の姿勢（利上げか利下げ）が逆向きに変わる兆しを3つ見て、0＝現状維持、1つ＝兆しあり、2つ以上＝転換が近い。時期を当てるものではない。</dd>
+      <dt>④ 相場の局面：4つの型</dt><dd>金融相場＝業績は弱いが株価は上げ。業績相場＝業績が強く株価も上げ。逆金融相場＝金利の上昇などで下げ。逆業績相場＝業績が崩れて下げ。広がり型は幅広い銘柄が上げ、集中型は一部の大型株だけが引っ張る上げ。急な下げは、過去の検証で選んだ12個の手がかりのうち3.5割以上が当てはまると「起きやすい」。</dd>
+      <dt>⑤ テーマ：今とらえる時期・上がった後・始まりかけ</dt><dd>テーマ＝仲間の銘柄がそろって動き、市場より強い状態が13週続いたもの。今とらえる時期＝強い状態が始まって26週以内で、半年で市場より+50%未満。上がった後＝26週を超えたか、半年で市場より+50%以上。始まりかけ＝まだテーマではないが、13週で市場より+10%以上強く、仲間の6割以上が市場に勝っている。</dd>
+      <dt>⑥ 候補：恐怖の局面、深い段・浅い段</dt><dd>F&amp;G が25以下の営業日が2日続くと恐怖の局面に入り、30を超える日が3営業日続くと終わる。20以下は「強い」。深い段＝登録して理論株価まで計算している銘柄。浅い段＝それ以外の S&amp;P500 の銘柄（株価と決算の数字だけで選ぶ）。</dd>
+    </dl>
+  </details>
 
   <!-- Tools（層の見出しとカードは common/site-nav.js の定義から描く） -->
   <div data-site-cards></div>
@@ -194,7 +221,7 @@
     <summary>この画面について（何を、どう読むか）</summary>
     <dl>
       <dt>問い</dt><dd>今日はどの段から見ればよいか。</dd>
-      <dt>考え方</dt><dd>①地合い（今日の市場）②景気（後退が近いか）③金利（転換が近いか）④相場の局面（今は何相場か・急な下げが起きやすいか）で外の環境を見て、⑤候補 ⑥個別 で銘柄を選び、⑦保有 で持っているものを点検する。帯は各画面の結論を1行ずつ写したもので、ここで新しい判定はしない。</dd>
+      <dt>考え方</dt><dd>①地合い（今日の市場）②景気（後退が近いか）③金利（転換が近いか）④相場の局面（今は何相場か・急な下げが起きやすいか）で外の環境を見て、⑤テーマ（今とらえるテーマはどれか）⑥候補 ⑦個別 で銘柄を選び、⑧保有 で持っているものを点検する。帯は各画面の結論を1行ずつ写したもので、ここで新しい判定はしない。</dd>
       <dt>読み方</dt><dd>帯の色は全画面共通で、緑＝前向き・黄＝中立／様子見・赤＝慎重・灰＝判定しない。気になる行の見出しから、その画面へ進む。</dd>
       <dt>この画面では分からないこと</dt><dd>個別の銘柄の結論（各銘柄のページで見る）と、保有の状態（パスワードの内側なので Portfolio で見る）。</dd>
     </dl>
@@ -290,7 +317,7 @@
           const t = rg.type, rk = rg.risk || {};
           const tc = { good: 'v-grn', mid: 'v-amb', bad: 'v-red' }[t.cls] || 'v-gray';
           const rw = rk.level === 'high' ? '<span class="v-amb">急な下げが起きやすい</span>' : rk.level === 'normal' ? '急な下げの起きやすさは平常' : '<span class="v-gray">急な下げは判定しない</span>';
-          vR = `<span class="${tc}">${esc(t.name)}${t.subtype ? '・' + esc(t.subtype.name) : ''}</span>（${esc(t.since)} から）　${rw}（12本のうち ${rk.lit ?? '—'}本）`;
+          vR = `<span class="${tc}">${esc(t.name)}${t.subtype ? '・' + esc(t.subtype.name) : ''}</span>（${esc(t.since)} から）　${rw}（手がかり${rk.available ?? '—'}個のうち ${rk.lit ?? '—'}個が当てはまる）`;
         }
         // ⑤ テーマ（theme/index.html の結論の帯と同じ分け方。今とらえる時期=緑、上がった後=黄、始まりかけ=緑の文字）
         let vT = '—';
