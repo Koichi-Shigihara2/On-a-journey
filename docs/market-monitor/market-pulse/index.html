@@ -377,6 +377,13 @@
     }
   </style>
   <link rel="stylesheet" href="../../common/site-theme.css">
+  <style>
+    details.about{border:1px solid var(--bdr);background:var(--sur);margin-bottom:10px}
+    details.about>summary{cursor:pointer;padding:8px 14px;font-weight:600;font-size:13px}
+    details.about dl{padding:0 14px 12px;display:grid;grid-template-columns:130px 1fr;gap:6px 14px;font-size:12px;margin:0}
+    details.about dt{color:var(--mut)} details.about dd{margin:0}
+    @media (max-width:720px){details.about dl{grid-template-columns:1fr;gap:2px}details.about dd{margin-bottom:8px}}
+  </style>
 </head>
 <body data-tool="mp">
 <header>
@@ -394,6 +401,15 @@
   <div id="dqBanner"></div>
   <div id="fearLine" style="display:none;font-size:12px;padding:6px 10px;margin-bottom:8px;border:1px solid #f43f5e;border-radius:4px"></div>
   <div id="moveLine" style="display:none;font-size:12px;padding:6px 10px;margin-bottom:8px;border:1px solid var(--bdr);border-radius:4px;line-height:1.6"></div>
+  <details class="about">
+    <summary>この画面について（何を、どう読むか）</summary>
+    <dl>
+      <dt>問い</dt><dd>今日の米国市場はどんな地合いだったか。今日は買い場か。</dd>
+      <dt>考え方</dt><dd>天気（晴れ・曇り・嵐）は「動きは本物か」と「お金はどこへ動いたか」の結果からルールで決める。晴れ＝市場が上昇し、資金が安全資産（国債・金）へ逃げていない日。嵐＝広く売られて下がり、資金が安全資産へ逃げたか、すべて売られた日。曇り＝どちらでもない日。買いの判断は、F&amp;G が25以下になったら3つの確認（200日線・HYスプレッドの縮み・ヒンデンブルグ・オーメン）で点検し、2つ以上なら BUY、1つ以下なら WATCH（様子見）。</dd>
+      <dt>読み方</dt><dd>右の「今日の結論」で天気と買いの判断を見て、理由は左の区画を上から順に追う。色は全画面共通で、緑＝前向き・黄＝中立／様子見・赤＝慎重・灰＝判定しない。「参考」の区画は判断には使わない。</dd>
+      <dt>分からないこと</dt><dd>明日以降の値動きは分からない。「似た日のその後」は過去の似た日の結果で、当てるものではない。AIの見解は、本システムが出した結論と数字だけを入力にした言い換え。</dd>
+    </dl>
+  </details>
   <div class="mp-layout">
   <main>
     <section class="stage" id="buy">

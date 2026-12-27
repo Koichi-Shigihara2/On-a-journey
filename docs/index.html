@@ -279,7 +279,7 @@
       const phaseOf = s => s < 30 ? '拡張' : s < 52 ? '踊り場' : s < 70 ? '後退入口' : '後退';
       const PH_CLS = { '拡張': 'v-grn', '踊り場': 'v-amb', '後退入口': 'v-red', '後退': 'v-red' };
       // 金利画面の段（rates/index.html の STAGE と同じ名前）
-      const RT = { hold: ['現状維持', ''], sign: ['兆しあり', 'v-amb'], near: ['転換が近い', 'v-red'], unknown: ['判定しない', 'v-gray'] };
+      const RT = { hold: ['現状維持', 'v-grn'], sign: ['兆しあり', 'v-amb'], near: ['転換が近い', 'v-red'], unknown: ['判定しない', 'v-gray'] };
       const way = d => d > 0 ? '利上げ' : '利下げ';
       // 行の右に、その段の画面へのボタン（ナビと同じ定義 SiteNav.LAYERS から）
       const L = (window.SiteNav && window.SiteNav.LAYERS) || [];
@@ -304,7 +304,7 @@
         // ② 景気
         let v2 = '—';
         const sc = mac?.current?.score;
-        if (sc != null) { const ph = phaseOf(sc); v2 = `<span class="${PH_CLS[ph]}">${ph}</span>（景気後退リスクの点 ${Math.round(sc)}、${esc(mac.current.as_of || '')}）`; }
+        if (sc != null) { const ph = phaseOf(sc); v2 = `<span class="${PH_CLS[ph]}">${ph === '後退' ? '<b>後退</b>' : ph}</span>（景気後退リスクの点 ${Math.round(sc)}、${esc(mac.current.as_of || '')}）`; }
         // ③ 金利
         let v3 = '—';
         if (rt && rt.stage) {
