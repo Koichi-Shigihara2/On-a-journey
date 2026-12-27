@@ -1851,7 +1851,7 @@ check_dependency_map.py`に整備した（詳細は同ディレクトリのREADM
 （D-01〜D-05、`browser_checks/market_pulse_elements.py`）、要素ごとのデータ基準日の分類を追加した。次回以降、このマップの
 依存先を変更した際は本スクリプトで再確認すること。
 
-### MACRO PULSE 全画面要素（MAC-01〜MAC-48、2026-10-03追加・指示書M-1）
+### MACRO PULSE 全画面要素（MAC-01〜MAC-49、2026-10-03追加・指示書M-1）
 上記①②③⑤（MACRO PULSE分）に加え、`docs/market-monitor/macro-pulse/index.html`の表示要素を表示コンポーネント単位で
 全て洗い出した（48要素。1要素に複数の数値を含むものは(a)欄に列挙。数え方はMP-01〜MP-29と同じ）。
 (a)の行番号はindex.html、(b)の行番号は`src/market/macro_pulse/05_main.py`。生データは
@@ -1864,14 +1864,14 @@ check_dependency_map.py`に整備した（詳細は同ディレクトリのREADM
 `common.macro_data.reader`経由で読む。`Macro_Data_Update.yml`の取得結果を両画面が使う。ナビ・tooltipは
 `docs/common/site-nav.js`・`info-tooltip.js`・`glossary.json`を共有）。
 【二重】= 同じ概念を別の経路で計算している要素。
-実ブラウザ確認は`browser_checks/check_macro_pulse.py`（MAC-01〜MAC-48・導出D-01〜D-08・説明N-01〜N-12）。
+実ブラウザ確認は`browser_checks/check_macro_pulse.py`（MAC-02〜MAC-49・導出D-01〜D-08・説明N-01〜N-12）。
 調査結果とロジックの一覧は`docs/architecture/MACRO_PULSE_LOGIC_INVENTORY.md`。
 
 | ID | (a) 表示コンポーネント | (b) 導出関数 | (c) 生データソース |
 |---|---|---|---|
-| MAC-01 | ヘッダー時刻 `#ts`（`updateTs()` 806） | ブラウザの現在時刻（データではない） | — |
+| MAC-01 | （2026-12-27 に外した。以前はヘッダーの閲覧時刻 `#ts`。日付は MAC-02 の1か所だけ） | — | — |
 | MAC-02 | 最終更新 `#last-updated`（`loadLiquidityData()` 2825・`toJST()` 2814） | `update_liquidity_csv()` 2030 が実行時刻を書く | `05_meta.json`の`generated_at` |
-| MAC-03 | 読込通知 `#notice`（`loadCSVData()` 967） | 行数の表示 | `ev`の行数 |
+| MAC-03 | 読込通知 `#notice`（`loadCSVData()`。2026-12-27 から「読み直す」を押した時と読み込みに失敗した時だけ出す） | 行数の表示 | `ev`の行数 |
 | MAC-04 | REGIME `#rb-regime`・出典`#rb-regime-src`（`renderRegimeBar()` 1008） | `update_fed_context()` 1313 → `analyze_fomc_with_grok()` 1254（Grok）/`_fallback_regime()` 1243（月に1回だけ判定） | `fed`の`record_date`最新行の`regime`・`regime_source`（FOMC声明=federalreserve.gov） |
 | MAC-05 | FF RATE `#rb-ff` | `get_ff_current()` 759（DFEDTARU/DFEDTARLの中心値） | `fed.ff_current` ← FRED `DFEDTARU`・`DFEDTARL`（週1回土曜に更新） |
 | MAC-06 | 1Y EXPECTED FF `#rb-exp` | `get_implied_cuts()` 767（DGS1そのまま） | `fed.zq_rate` ← FRED `DGS1` |
@@ -1916,7 +1916,8 @@ check_dependency_map.py`に整備した（詳細は同ディレクトリのREADM
 | MAC-45 | ④ スライダー・スナップショットのスコア（`buildL3Snapshots()` 1439） | フロント（レーダーは先読み除外なし、スコアは`computeScoreAsOf()`で除外あり） | 同上 |
 | MAC-46 | ⑤ 直近の動き（`renderRecentSignals()` 1876） | フロント（日次4指標を除く全指標の直近90日の行と前の行の差） | `ev`（8指標以外のNFP・Michigan Inflation 1Y・CB Consumer Confidence・Conference Board LEIも出る） |
 | MAC-47 | ⑥ 今後2週間の発表スケジュール（`renderSchedule()` 1984） | `update_schedule()` 548（FRED Release Calendar＋ルール算出、週1回） | `sch` |
-| MAC-48 | 上部の帯 COMPOSITE SCORE・NOW・DETAIL（2865-2993の再配置スクリプト、静的） | — | — |
+| MAC-48 | 番号つきの7区画の見出し ①〜⑦（静的。2026-12-27 に COMPOSITE SCORE・NOW・DETAIL の3つの帯から替えた） | — | — |
+| MAC-49 | 結論の帯 `#macroBand`（`renderBand()`・`renderRegimeBar()`・`renderStealthCard()`・`renderSchedule()`、2026-12-27）。買いの判断・局面・8指標の内訳・FRB とお金の量・次の発表 | 本文と同じ値（新しい計算なし）。買いの判断は `loadMarketVerdict()` | `docs/market-monitor/market-pulse/data/latest.json` の `buy_checklist`・`fear_greed.score`【共有】、`wk`・`05_score_history.json` の `current`・`fed`・`liq`・`sch` |
 
 PORTFOLIO     ← 手動入力 / 証券会社API
 TANUKI TAIL（docs/portfolio/tail/）← EDGAR RSS / Grok（KPI提案・四半期レビュー生成）

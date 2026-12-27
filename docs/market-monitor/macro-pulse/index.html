@@ -6,729 +6,450 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>MACRO Pulse</title>
+  <title>MACRO Pulse — 景気</title>
   <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="icon" href="/On-a-journey/favicon.ico">
+  <link rel="stylesheet" href="../../common/site-theme.css">
   <style>
-    :root {
-      --bg:#0a0d14; --sur:#111520; --sur2:#161c2d; --bdr:#1e2840;
-      --acc:#3b82f6; --grn:#10b981; --red:#f43f5e; --amb:#f59e0b;
-      --txt:#e2e8f0; --mut:#64748b;
-      --mono:'Space Mono',monospace; --sans:'DM Sans',sans-serif;
-    }
     *{box-sizing:border-box;margin:0;padding:0}
-    body{background:var(--bg);color:var(--txt);font-family:var(--sans);font-size:14px;min-height:100vh;overflow-x:hidden}
-    body::before{content:'';position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,.03) 2px,rgba(0,0,0,.03) 4px);pointer-events:none;z-index:999}
-    .shell{max-width:980px;margin:0 auto;padding:0 20px 48px}
-
-    /* ── Header ── */
-    header{border-bottom:1px solid var(--bdr);padding:16px 0;display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
-    .logo{font-family:var(--mono);font-size:16px;font-weight:700;letter-spacing:.15em;display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;cursor:pointer}
-    a.logo:hover .logo-dot{box-shadow:0 0 0 4px rgba(59,130,246,.25)}
-    .logo-dot{width:8px;height:8px;background:var(--acc);border-radius:50%;animation:pdot 2s ease-in-out infinite}
-    @keyframes pdot{0%,100%{box-shadow:0 0 0 0 rgba(59,130,246,.4)}50%{box-shadow:0 0 0 6px rgba(59,130,246,0)}}
-    .hdr-r{display:flex;align-items:center;gap:8px}
-    .ts{font-family:var(--mono);font-size:11px;color:var(--mut);margin-right:4px}
-    .btn{font-family:var(--mono);font-size:11px;padding:5px 12px;border:1px solid var(--bdr);background:var(--sur2);color:var(--txt);cursor:pointer;letter-spacing:.08em}
+    body{min-height:100vh;overflow-x:hidden;line-height:1.7}
+    .shell{max-width:1100px;margin:0 auto;padding:0 20px 48px}
+    header{border-bottom:1px solid var(--bdr);padding:16px 0;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .asof-row{display:flex;justify-content:flex-end;align-items:center;gap:8px;border-bottom:1px solid var(--bdr);margin-bottom:14px;padding:4px 0}
+    .asof-row .last-updated{border-bottom:none;padding:0}
+    .btn{font-family:var(--mono);font-size:12px;padding:3px 12px;border:1px solid var(--bdr);background:var(--sur2);color:var(--txt);cursor:pointer}
     .btn:hover{border-color:var(--acc);color:var(--acc)}
-    .btn-p{border-color:var(--acc);color:var(--acc)}
+    .notice{display:none;font-size:12px;padding:6px 12px;margin-bottom:12px;border-left:3px solid var(--acc);background:var(--sur);gap:8px;align-items:center}
+    .ntag{font-size:11px;padding:1px 6px;background:var(--acc);color:#fff}
 
-    /* ── Notice ── */
-    .notice{display:none;font-family:var(--mono);font-size:10px;padding:6px 12px;margin-bottom:12px;border-left:3px solid var(--acc);background:rgba(59,130,246,.07);gap:8px;align-items:center}
-    .ntag{font-size:9px;padding:1px 6px;border-radius:2px;background:var(--acc);color:#fff;letter-spacing:.1em}
+    /* この画面について・結論の帯・番号つきの区画・用語（全画面共通の型） */
+    details.about,.card{border:1px solid var(--bdr);background:var(--sur);margin-bottom:14px}
+    details.about>summary{cursor:pointer;padding:10px 16px;font-weight:600;font-size:14px}
+    details.about dl{padding:0 16px 14px;display:grid;grid-template-columns:150px 1fr;gap:8px 14px;font-size:13px}
+    details.about dt{color:var(--mut)}
+    .sum-band{background:var(--sur);border:1px solid var(--bdr);border-left:4px solid var(--c,var(--mut));padding:10px 18px;margin-bottom:14px}
+    .sum-band .sb-title{font-family:var(--mono);font-size:15px;font-weight:700;margin-bottom:2px}
+    .sb-row{display:flex;gap:6px 14px;align-items:baseline;font-size:14px;padding:6px 0;border-top:1px solid var(--bdr)}
+    .sb-row:first-of-type{border-top:none}
+    .sb-k{color:var(--mut);font-size:12px;flex:0 0 200px}
+    .sb-k a{color:var(--mut);text-decoration:none;border-bottom:1px dotted var(--mut)}
+    .sb-k a:hover{color:var(--acc)}
+    .sb-v{color:var(--txt);min-width:0}
+    .sb-v .sub{color:var(--mut);font-size:12px}
+    .v-grn{color:var(--grn)}.v-amb{color:var(--amb)}.v-red{color:var(--red)}.v-gray{color:var(--mut)}
+    .card{padding:16px 20px;scroll-margin-top:12px}
+    .card h2{font-size:16px;margin-bottom:2px}
+    .card h2 span{color:var(--acc);margin-right:6px}
+    .card h2 small,.card h3 small{font-family:var(--mono);font-size:11px;font-weight:400;color:var(--mut);margin-left:8px;letter-spacing:.04em}
+    .card h3{font-size:14px;margin:20px 0 8px}
+    .lead{font-size:13px;color:var(--mut);margin-bottom:12px}
+    .small{font-size:12px;color:var(--mut)}
+    .scroll{overflow-x:auto}
+    .ja{font-family:var(--sans)}
+    .terms dl{columns:2;column-gap:28px}
+    .terms dl>div{break-inside:avoid;margin-top:8px}
+    .terms dt{font-weight:600;font-size:13px}.terms dd{font-size:13px;color:var(--mut)}
+    details.fold{margin-top:12px;font-size:13px}
+    details.fold>summary{cursor:pointer;color:var(--mut)}
 
-    /* ── Section label ── */
-    .sec{font-family:var(--mono);font-size:9px;letter-spacing:.2em;color:var(--mut);text-transform:uppercase;margin:20px 0 10px;display:flex;align-items:center;gap:10px}
-    .sec::after{content:'';flex:1;height:1px;background:var(--bdr)}
+    /* 判定の札。緑＝前向き・黄＝中立／様子見・赤の枠線＝弱い慎重・赤の塗り＝強い慎重 */
+    .tag{display:inline-block;font-size:11px;line-height:1.5;padding:0 7px;border:1px solid var(--bdr);white-space:nowrap}
+    .sg-bull{color:var(--grn);border-color:var(--grn)}
+    .sg-neutral{color:var(--amb);border-color:var(--amb)}
+    .sg-caution{color:var(--red);border-color:var(--red)}
+    .sg-bear{color:#fff;border-color:var(--red);background:color-mix(in oklab,var(--red) 65%,#000)}
+    .phase-expand{color:var(--grn)}.phase-plateau{color:var(--amb)}.phase-edge,.phase-recession{color:var(--red)}
+    .up{color:var(--grn)}.dn{color:var(--red)}.neu{color:var(--mut)}
 
-    /* ── Regime Bar (FED) ── */
-    .regime-bar{display:flex;flex-wrap:wrap;gap:0;border:1px solid var(--bdr);background:var(--sur);margin-bottom:16px}
-    .rb-cell{padding:8px 14px;border-right:1px solid var(--bdr);display:flex;flex-direction:column;gap:3px;min-width:110px}
-    .rb-cell:last-child{border-right:none;flex:1}
-    .rb-label{font-family:var(--mono);font-size:8px;letter-spacing:.15em;color:var(--mut);text-transform:uppercase}
-    .rb-val{font-family:var(--mono);font-size:16px;font-weight:700}
-    .rb-sub{font-family:var(--mono);font-size:9px;color:var(--mut)}
-    .rb-regime{display:inline-block;padding:2px 8px;font-size:11px;border-radius:2px}
-    .rg-easing{background:rgba(59,130,246,.15);color:var(--acc)}
-    .rg-tightening{background:rgba(239,68,68,.18);color:#f87171}
-    .rg-balanced{background:rgba(156,163,175,.18);color:#9ca3af}
+    /* ① 景気の局面 */
+    .phase-top{display:flex;align-items:stretch;border:1px solid var(--bdr);background:var(--sur2)}
+    .phase-verdict{padding:16px 20px;min-width:220px;display:flex;flex-direction:column;gap:4px;justify-content:center}
+    .pv-label{font-size:12px;color:var(--mut)}
+    .pv-phase{font-size:38px;font-weight:700;line-height:1.2;white-space:nowrap}
+    .pv-sub{font-size:12px;color:var(--mut)}
+    .phase-score{padding:16px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:120px;border-left:1px solid var(--bdr);border-right:1px solid var(--bdr)}
+    .ps-num{font-family:var(--mono);font-size:38px;font-weight:700;line-height:1.2}
+    .ps-label{font-size:12px;color:var(--mut);text-align:center;line-height:1.4}
+    .phase-track-wrap{flex:1;min-width:0;padding:16px 24px;display:flex;flex-direction:column;justify-content:center}
+    .phase-zones,.phase-scale{position:relative;height:18px;font-size:11px}
+    .phase-zones span,.phase-scale span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+    .phase-scale{font-family:var(--mono);color:var(--mut);margin-top:6px}
+    .phase-bar{position:relative;height:12px;background:var(--bg);border:1px solid var(--bdr)}
+    .phase-bar-fill{height:100%}
+    .phase-bar-marker{position:absolute;top:-5px;width:3px;height:20px;background:var(--txt)}
+    .phase-bar-zone{position:absolute;top:0;width:1px;height:100%;background:rgba(255,255,255,.3)}
+    #pg-signal-text{font-size:12px;color:var(--mut);margin-top:4px}
+    .phase-alert{display:none;gap:10px;padding:10px 14px;margin-top:10px;font-size:13px;border:1px solid var(--red)}
+    .phase-signals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+    .pg-sig{position:relative;padding:8px 12px;background:var(--sur2);border:1px solid var(--bdr);display:flex;flex-direction:column;gap:2px;cursor:help}
+    .pg-sig-ja{font-size:13px;font-weight:600;line-height:1.4}
+    .pg-sig-name{font-family:var(--mono);font-size:11px;color:var(--mut)}
+    .pg-sig-row2{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+    .pg-sig-val{font-family:var(--mono);font-size:16px;font-weight:700}
+    .pg-sig-lead{font-size:11px;color:var(--mut)}
+    .pg-sig-tooltip{display:none;position:absolute;bottom:calc(100% + 6px);left:0;width:300px;background:var(--bg);border:1px solid var(--bdr);padding:10px 14px;z-index:100;box-shadow:0 4px 16px rgba(0,0,0,.5);pointer-events:none}
+    .pg-sig:nth-child(4n) .pg-sig-tooltip,.pg-sig:nth-child(4n+3) .pg-sig-tooltip{left:auto;right:0}
+    .pg-sig:hover .pg-sig-tooltip,.pg-sig:focus .pg-sig-tooltip{display:block}
+    .pg-sig-tooltip-name{font-size:12px;font-weight:700;margin-bottom:4px}
+    .pg-sig-tooltip-desc,.pg-sig-tooltip-basis{font-size:12px;color:var(--mut);line-height:1.6;margin-bottom:6px}
+    .pg-sig-tooltip-row{display:flex;justify-content:space-between;gap:10px;font-size:11px;color:var(--mut);margin-top:3px}
+    .pg-sig-tooltip-row span:last-child{color:var(--txt);text-align:right}
+    .pg-sig-tooltip-basis{font-size:11px;margin:5px 0 0}
+    .compare-bar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+    .cmp-cell{padding:8px 12px;border:1px solid var(--bdr);background:var(--sur2);display:flex;flex-direction:column;gap:2px;min-width:0}
+    .cmp-label{font-size:12px;color:var(--mut)}
+    .cmp-score{font-family:var(--mono);font-size:14px}
+    .cmp-score::before{content:'点数 ';font-family:var(--sans);font-size:11px;color:var(--mut)}
+    .cmp-delta-lg{font-family:var(--mono);font-size:22px;font-weight:700;line-height:1.2}
+    .cmp-delta.up{color:var(--red)}.cmp-delta.dn{color:var(--grn)}.cmp-delta.flat{color:var(--mut)}
+    .cmp-snap-label{font-size:11px;color:var(--mut);line-height:1.5}
+    #cmpDateInput{font-family:var(--mono);font-size:12px;background:var(--sur);border:1px solid var(--bdr);color:var(--txt);padding:3px 6px;width:100%;min-width:0;cursor:pointer;color-scheme:dark}
+    .surprise-banner{display:none;margin-top:12px;border:1px solid var(--red);padding:8px 14px}
+    .surprise-banner-hd{font-size:13px;font-weight:700;color:var(--red)}
+    .surprise-item{display:flex;align-items:flex-start;gap:8px;font-size:13px;margin-top:4px}
+    .surprise-badge{font-size:11px;padding:0 7px;border:1px solid var(--bdr);color:var(--mut);white-space:nowrap}
+    #scoreHelp table{border-collapse:collapse;font-size:13px;margin:6px 0 12px}
+    #scoreHelp td{padding:3px 14px 3px 0;border-bottom:1px solid var(--bdr)}
+    #scoreHelp td+td{text-align:right}
+    #scoreHelp table.l td+td{text-align:left}
 
-    /* ══════════════════════════════════════════
-       ① 景気フェーズ判定（メイン）
-    ══════════════════════════════════════════ */
-    .phase-wrap{border:1px solid var(--bdr);background:var(--sur);margin-bottom:14px;overflow:visible;position:relative}
-    .phase-wrap::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--acc) 0%,transparent 60%)}
-    .phase-top{display:flex;align-items:stretch}
-    /* 左：フェーズ名 */
-    .phase-verdict{padding:16px 20px;min-width:170px;border-right:1px solid var(--bdr);display:flex;flex-direction:column;gap:6px;justify-content:center}
-    .pv-label{font-family:var(--mono);font-size:8px;letter-spacing:.18em;color:var(--mut);text-transform:uppercase}
-    .pv-phase{font-family:var(--mono);font-size:30px;font-weight:700;line-height:1}
-    .pv-sub{font-size:11px;color:var(--mut);margin-top:2px;line-height:1.5}
-    /* 中：スコアバー */
-    .phase-track-wrap{flex:1;padding:18px 24px;display:flex;flex-direction:column;justify-content:center;gap:10px}
-    .phase-zones{display:flex;justify-content:space-between;font-family:var(--mono);font-size:9px;margin-bottom:2px}
-    .phase-bar{position:relative;height:10px;background:var(--sur2);border:1px solid var(--bdr);border-radius:3px;overflow:visible}
-    .phase-bar-fill{height:100%;border-radius:3px;transition:width .6s ease}
-    .phase-bar-marker{position:absolute;top:-5px;width:3px;height:20px;background:var(--txt);border-radius:1px;transition:left .6s ease}
-    /* 境界線 */
-    .phase-bar-zone{position:absolute;top:0;width:1px;height:100%;background:rgba(255,255,255,.12)}
-    .phase-signal-row{font-family:var(--mono);font-size:10px;color:var(--mut);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-    /* 右：スコア数値 */
-    .phase-score{padding:18px 20px;border-left:1px solid var(--bdr);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:110px}
-    .ps-num{font-family:var(--mono);font-size:34px;font-weight:700;line-height:1}
-    .ps-label{font-family:var(--mono);font-size:8px;color:var(--mut);letter-spacing:.12em;text-align:center;margin-top:2px}
-    /* アラート */
-    .phase-alert{padding:10px 24px;font-family:var(--mono);font-size:10px;border-top:1px solid rgba(245,158,11,.25);background:rgba(245,158,11,.05);display:none;align-items:flex-start;gap:10px;line-height:1.7}
-    /* DESIGN-13: マクロサプライズバナー */
-    .surprise-banner{display:none;margin-bottom:14px;border:1px solid rgba(248,113,113,.35);border-radius:8px;overflow:hidden}
-    .surprise-banner-hd{display:flex;align-items:center;gap:8px;padding:8px 14px;background:rgba(248,113,113,.12);font-family:var(--mono);font-size:10px;font-weight:700;color:#f87171;letter-spacing:.06em}
-    .surprise-banner-body{padding:8px 14px 10px;display:flex;flex-direction:column;gap:5px}
-    .surprise-item{display:flex;align-items:flex-start;gap:8px;font-family:var(--mono);font-size:10px;line-height:1.5}
-    .surprise-badge{display:inline-block;padding:1px 7px;border-radius:3px;font-size:9px;font-weight:700;white-space:nowrap;flex-shrink:0}
-    .badge-inflation{background:rgba(245,158,11,.25);color:#f59e0b}
-    .badge-employment{background:rgba(59,130,246,.25);color:#60a5fa}
-    .badge-economy{background:rgba(239,68,68,.25);color:#f87171}
-    .badge-compound{background:rgba(168,85,247,.25);color:#c084fc}
-    .badge-other{background:rgba(100,116,139,.25);color:#94a3b8}
-    /* シグナルグリッド */
-    .phase-signals{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1px;border-top:1px solid var(--bdr);background:var(--bdr)}
-    .pg-sig{display:flex;flex-direction:column;gap:4px;padding:8px 14px;background:var(--sur2);position:relative;cursor:default}
-    .pg-sig-row1{display:flex;align-items:center;gap:6px}
-    .pg-sig-row2{display:flex;align-items:center;gap:8px}
-    .pg-sig-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
-    .pg-sig-name{font-family:var(--mono);font-size:9px;color:var(--mut);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    .pg-sig-val{font-family:var(--mono);font-size:11px;font-weight:700}
-    .pg-sig-badge{font-family:var(--mono);font-size:8px;padding:1px 5px;border-radius:2px;white-space:nowrap}
-    .pg-sig-lead{font-family:var(--mono);font-size:8px;color:var(--mut)}
-    .pg-sig-tooltip{
-      display:none;position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);
-      background:#0d1117;border:1px solid var(--bdr);border-radius:4px;
-      padding:10px 14px;min-width:240px;max-width:300px;z-index:100;
-      box-shadow:0 4px 16px rgba(0,0,0,.5);pointer-events:none;
-    }
-    .pg-sig:hover .pg-sig-tooltip{display:block;}
-    .pg-sig-tooltip-name{font-family:var(--mono);font-size:10px;font-weight:700;color:var(--txt);margin-bottom:6px;letter-spacing:.08em;}
-    .pg-sig-tooltip-desc{font-family:var(--sans);font-size:11px;color:var(--mut);line-height:1.6;margin-bottom:6px;}
-    .pg-sig-tooltip-row{display:flex;justify-content:space-between;font-family:var(--mono);font-size:9px;color:var(--mut);margin-top:3px;}
-    .pg-sig-tooltip-row span:last-child{color:var(--txt);}
-    .pg-sig-tooltip-basis{font-family:var(--mono);font-size:9px;color:var(--mut);margin-top:5px;line-height:1.5;white-space:normal}
-
-    /* phase colors */
-    .phase-expand   {color:var(--grn)}
-    .phase-plateau  {color:var(--acc)}
-    .phase-edge     {color:var(--amb)}
-    .phase-recession{color:var(--red)}
-
-    /* badges */
-    .bg-g{background:rgba(16,185,129,.15);color:#10b981}
-    .bg-r{background:rgba(244,63,94,.15);color:#f43f5e}
-    .bg-a{background:rgba(245,158,11,.15);color:#f59e0b}
-    .bg-m{background:rgba(100,116,139,.15);color:#64748b}
-
-    /* ══════════════════════════════════════════
-       ② 8指標ヘルスバー
-    ══════════════════════════════════════════ */
-    .l2-wrap{border:1px solid var(--bdr);background:var(--sur);margin-bottom:14px;padding:14px 20px}
-    .l2-title{font-family:var(--mono);font-size:9px;letter-spacing:.15em;color:var(--mut);text-transform:uppercase;margin-bottom:12px}
-    .l2-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px}
-    .l2-row{display:flex;flex-direction:column;gap:4px}
-    .l2-row-top{display:flex;align-items:baseline;justify-content:space-between;gap:6px}
-    .l2-name{font-family:var(--mono);font-size:10px;color:var(--mut);letter-spacing:.08em;white-space:nowrap}
-    .l2-val{font-family:var(--mono);font-size:12px;font-weight:700}
-    .l2-meta{font-family:var(--mono);font-size:9px;color:var(--mut)}
-    .l2-bar-track{height:6px;background:var(--sur2);border:1px solid var(--bdr);border-radius:2px;position:relative;overflow:hidden}
-    .l2-bar-fill{height:100%;border-radius:2px;transition:width .6s ease,background .4s ease}
-    .l2-bar-mid{position:absolute;top:0;left:50%;width:1px;height:100%;background:var(--bdr);opacity:.7}
-
-    /* ══════════════════════════════════════════
-       ③ 類似度レーダー
-    ══════════════════════════════════════════ */
-    .l3-wrap{border:1px solid var(--bdr);background:var(--sur);margin-bottom:14px;padding:14px 20px}
-    .l3-title{font-family:var(--mono);font-size:9px;letter-spacing:.15em;color:var(--mut);text-transform:uppercase;margin-bottom:14px}
-    .l3-body{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center}
-    @media(max-width:700px){.l3-body{grid-template-columns:1fr}}
-    .l3-chart{width:100%;height:260px}
-    .l3-scores{display:flex;flex-direction:column;gap:12px}
-    .l3-score-row{display:flex;flex-direction:column;gap:4px}
-    .l3-score-header{display:flex;justify-content:space-between;align-items:baseline}
-    .l3-score-era{font-family:var(--mono);font-size:11px;color:var(--txt)}
-    .l3-score-pct{font-family:var(--mono);font-size:18px;font-weight:700}
-    .l3-score-bar-track{height:5px;background:var(--sur2);border:1px solid var(--bdr);border-radius:2px;overflow:hidden}
-    .l3-score-bar-fill{height:100%;border-radius:2px;transition:width .7s ease}
-    .l3-score-desc{font-family:var(--mono);font-size:9px;color:var(--mut);margin-top:2px}
-    .l3-note{font-family:var(--mono);font-size:9px;color:var(--mut);margin-top:14px;border-top:1px solid var(--bdr);padding-top:10px;line-height:1.7}
-
-    /* ══════════════════════════════════════════
-       ④ RECENT SIGNALS
-    ══════════════════════════════════════════ */
-    .signals-wrap{border:1px solid var(--bdr);background:var(--sur);margin-bottom:14px}
-    .signals-title{font-family:var(--mono);font-size:9px;letter-spacing:.15em;color:var(--mut);text-transform:uppercase;padding:12px 20px;border-bottom:1px solid var(--bdr)}
-    .signals-table{width:100%;border-collapse:collapse}
-    .signals-table th{font-family:var(--mono);font-size:8px;letter-spacing:.12em;color:var(--mut);text-align:left;padding:7px 16px;border-bottom:1px solid var(--bdr);text-transform:uppercase}
-    .signals-table th.r{text-align:right}
-    .signals-table td{padding:8px 16px;border-bottom:1px solid rgba(30,40,64,.5);font-size:13px;vertical-align:middle}
-    .signals-table tr:last-child td{border-bottom:none}
-    .signals-table tr:hover{background:rgba(255,255,255,.015)}
-    .sig-date{font-family:var(--mono);font-size:10px;color:var(--mut);white-space:nowrap}
-    .sig-ind{font-size:13px;font-weight:500}
-    .sig-val{font-family:var(--mono);font-size:12px;font-weight:700;text-align:right}
-    .sig-surp{font-family:var(--mono);font-size:12px;font-weight:700;text-align:right}
-    .sig-prev{font-family:var(--mono);font-size:11px;color:var(--mut);text-align:right}
-    .sig-chg{font-family:var(--mono);font-size:12px;font-weight:700;text-align:right}
-    .sig-badge{display:inline-block;font-family:var(--mono);font-size:8px;padding:2px 7px;border-radius:2px;white-space:nowrap}
-    .sig-arrow{font-size:14px;width:20px;text-align:center}
-    .up{color:var(--grn)}
-    .dn{color:var(--red)}
-    .neu{color:var(--mut)}
-
-    /* ══════════════════════════════════════════
-       ⑤ UPCOMING RELEASES
-    ══════════════════════════════════════════ */
-    .sched-wrap{border:1px solid var(--bdr);background:var(--sur);margin-bottom:14px}
-    .sched-title{font-family:var(--mono);font-size:9px;letter-spacing:.15em;color:var(--mut);text-transform:uppercase;padding:12px 20px;border-bottom:1px solid var(--bdr)}
-    .sched-table{width:100%;border-collapse:collapse}
-    .sched-table th{font-family:var(--mono);font-size:8px;letter-spacing:.12em;color:var(--mut);text-align:left;padding:7px 16px;border-bottom:1px solid var(--bdr);text-transform:uppercase}
-    .sched-table td{padding:7px 16px;border-bottom:1px solid rgba(30,40,64,.5);font-size:12px;vertical-align:middle}
-    .sched-table tr:last-child td{border-bottom:none}
-    .sched-table tr.s-past{opacity:.45}
-    .sched-table tr.s-today td:first-child{border-left:2px solid var(--acc)}
-    .sched-table tr.s-today{background:rgba(59,130,246,.04)}
-    .si-days-tag{font-family:var(--mono);font-size:10px;padding:2px 7px;border-radius:2px}
-    .si-days-tag.today{background:rgba(59,130,246,.15);color:var(--acc)}
-    .si-days-tag.soon{background:rgba(245,158,11,.12);color:var(--amb)}
-    .si-days-tag.past{color:var(--mut)}
-    .si-days-tag.future{color:var(--mut)}
-    .si-dot{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:6px;vertical-align:middle}
-    .si-dot.done{background:#10b981}
-    .si-dot.soon{background:#f59e0b;animation:pulse 1.5s ease-in-out infinite}
-    .si-dot.future{background:var(--bdr)}
-    @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
-
-    /* ══════════════════════════════════════════
-       ⑦ AI WEEKLY COMMENTARY
-    ══════════════════════════════════════════ */
-    .ai-wrap{border:1px solid var(--bdr);background:var(--sur);margin-bottom:14px}
-    .ai-title{font-family:var(--mono);font-size:9px;letter-spacing:.15em;color:var(--mut);text-transform:uppercase;padding:12px 20px;border-bottom:1px solid var(--bdr);display:flex;align-items:center;gap:8px}
-    .ai-title-icon{font-size:13px}
-    .ai-timeline{padding:0}
-    .ai-card{padding:16px 20px;border-bottom:1px solid var(--bdr);transition:background .2s}
-    .ai-card:last-child{border-bottom:none}
-    .ai-card:hover{background:rgba(59,130,246,.02)}
-    .ai-card-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;cursor:pointer}
-    .ai-card-date{font-family:var(--mono);font-size:11px;color:var(--mut);white-space:nowrap}
+    /* ② AI の週次解説 */
+    .ai-card{padding:10px 0;border-top:1px solid var(--bdr)}
+    .ai-card-header{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer}
+    .ai-card-hl{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap}
+    .ai-card-date{font-size:13px;color:var(--mut);white-space:nowrap}
     .ai-card-score{font-family:var(--mono);font-size:16px;font-weight:700}
-    .ai-card-phase{font-family:var(--mono);font-size:10px;padding:2px 8px;border-radius:2px}
-    .ai-card-delta{font-family:var(--mono);font-size:11px;font-weight:700}
-    .ai-card-body{display:none;padding-top:6px}
+    .ai-card-delta{font-size:12px;color:var(--mut)}
+    .ai-card-toggle{font-size:12px;color:var(--mut);white-space:nowrap}
+    .ai-card-toggle::before{content:'開く ▼'}
+    .ai-card.open .ai-card-toggle::before{content:'閉じる ▲'}
+    .ai-card-body{display:none;padding-top:8px}
     .ai-card.open .ai-card-body{display:block}
     .ai-card-section{margin-bottom:10px}
-    .ai-card-section-label{font-family:var(--mono);font-size:8px;letter-spacing:.15em;color:var(--mut);text-transform:uppercase;margin-bottom:4px}
-    .ai-card-section-text{font-family:var(--sans);font-size:12px;color:var(--txt);line-height:1.7}
-    .ai-card-indicators{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:6px;margin-top:8px}
-    .ai-ind-chip{font-family:var(--mono);font-size:9px;padding:4px 8px;background:var(--sur2);border:1px solid var(--bdr);border-radius:3px;color:var(--mut);line-height:1.5}
+    .ai-card-section-label{font-size:12px;font-weight:600;color:var(--acc)}
+    .ai-card-section-text{font-size:14px;line-height:1.8}
+    .ai-card-indicators{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px;margin-top:4px}
+    .ai-ind-chip{font-size:12px;padding:5px 9px;background:var(--sur2);border:1px solid var(--bdr);color:var(--mut);line-height:1.5}
     .ai-ind-chip b{color:var(--txt);font-weight:600}
-    .ai-card-toggle{font-family:var(--mono);font-size:10px;color:var(--mut);cursor:pointer;user-select:none;transition:transform .2s}
-    .ai-card.open .ai-card-toggle{transform:rotate(180deg)}
-    .ai-empty{padding:24px 20px;font-family:var(--mono);font-size:11px;color:var(--mut);text-align:center}
+    .ai-ind-d{display:flex;gap:12px;font-family:var(--mono);font-size:11px}
+    .ai-foot{font-size:11px;color:var(--mut);text-align:right}
 
-    /* ── Ticker ── */
-    .ticker{display:flex;align-items:stretch;gap:0;border:1px solid var(--bdr);background:var(--sur);margin-bottom:16px;overflow:hidden;flex-wrap:wrap}
-    .tick{padding:10px 18px;display:flex;flex-direction:column;gap:2px;border-right:1px solid var(--bdr);min-width:120px}
-    .tick:last-child{border-right:none}
-    .tl{font-family:var(--mono);font-size:8px;letter-spacing:.12em;color:var(--mut);text-transform:uppercase}
-    .tv{font-family:var(--mono);font-size:15px;font-weight:700}
-    .ts2{font-family:var(--mono);font-size:9px;color:var(--mut)}
-    .tsep{width:1px;background:var(--bdr)}
+    /* ③ 8つの指標 */
+    .l2-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 28px}
+    .l2-row-top{display:flex;align-items:flex-end;justify-content:space-between;gap:8px}
+    .l2-ja{display:block;font-size:13px;font-weight:600;line-height:1.4}
+    .l2-name{font-family:var(--mono);font-size:11px;color:var(--mut)}
+    .l2-obs{font-size:11px;color:var(--mut);margin-left:6px}
+    .l2-r{display:flex;align-items:center;gap:8px;white-space:nowrap}
+    .l2-val{font-family:var(--mono);font-size:16px;font-weight:700}
+    .l2-track{position:relative;height:12px;border:1px solid var(--bdr);background:var(--bg);margin-top:4px;overflow:hidden}
+    .l2-track>div{position:absolute;top:0;height:100%}
+    .l2-ends{position:relative;display:flex;justify-content:space-between;font-size:11px;margin-top:2px;height:16px}
+    .l2-ends .th{position:absolute;transform:translateX(-50%);font-family:var(--mono);color:var(--mut);background:var(--sur);padding:0 3px;white-space:nowrap}
 
+    /* ④⑤ 推移・類似度 */
+    .chart-bar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+    .score-range-btn.active{border-color:var(--acc);color:var(--acc)}
+    .legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--mut);margin-bottom:6px}
+    .legend i{display:inline-block;width:12px;height:12px;margin-right:5px;vertical-align:-1px}
+    .l3-slider-wrap{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;font-size:12px;color:var(--mut)}
+    .l3-slider-date{font-family:var(--mono);color:#a855f7;min-width:90px}
+    input[type=range].l3-slider{flex:1;min-width:160px;accent-color:#a855f7;cursor:pointer}
+    .l3-body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:center}
+    .l3-chart{width:100%;height:330px}
+    .l3-scores{display:flex;flex-direction:column;gap:14px;min-width:0}
+    .l3-score-header{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+    .l3-score-era{font-size:13px}
+    .l3-score-pct{font-family:var(--mono);font-size:20px;font-weight:700}
+    .l3-score-bar-track{height:6px;background:var(--bg);border:1px solid var(--bdr)}
+    .l3-score-bar-fill{height:100%}
+    .l3-score-desc,.l3-note{font-size:12px;color:var(--mut)}
 
-    /* ── 比較バー（前日/先週/前月末） ── */
-    .compare-bar{display:flex;flex-wrap:wrap;gap:0;border:1px solid var(--bdr);background:var(--sur);margin-bottom:14px;overflow:hidden}
-    .cmp-cell{padding:8px 14px;border-right:1px solid var(--bdr);display:flex;flex-direction:column;gap:3px;flex:1;min-width:110px}
-    .cmp-cell:last-child{border-right:none}
-    .cmp-label{font-family:var(--mono);font-size:8px;letter-spacing:.15em;color:var(--mut);text-transform:uppercase}
-    .cmp-score{font-family:var(--mono);font-size:20px;font-weight:700}
-    .cmp-delta{font-family:var(--mono);font-size:11px}
-    .cmp-delta-lg{font-family:var(--mono);font-size:22px;font-weight:700;line-height:1.1}
-    .cmp-phase{font-family:var(--mono);font-size:9px;color:var(--mut);margin-top:1px}
-    .cmp-delta.up{color:var(--red)}
-    .cmp-delta.dn{color:var(--grn)}
-    .cmp-delta.flat{color:var(--mut)}
-    .cmp-snap-label{font-family:var(--mono);font-size:8px;color:var(--mut);letter-spacing:.1em}
-    /* ── L3スライダー ── */
-    .l3-slider-wrap{padding:10px 20px 4px;border-top:1px solid var(--bdr);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-    .l3-slider-label{font-family:var(--mono);font-size:9px;color:var(--mut);white-space:nowrap}
-    .l3-slider-date{font-family:var(--mono);font-size:10px;color:#a855f7;min-width:90px}
-    input[type=range].l3-slider{flex:1;min-width:160px;height:3px;accent-color:#a855f7;cursor:pointer}
+    /* ⑥ お金の量と金融政策 */
+    .regime-bar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.6fr);gap:8px}
+    .ticker{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+    .rb-cell,.tick{padding:10px 12px;border:1px solid var(--bdr);background:var(--sur2);display:flex;flex-direction:column;gap:2px;min-width:0}
+    .rb-label,.tl{font-size:12px;color:var(--mut);line-height:1.5}
+    .rb-label small,.tl small,.liq-card-label small{font-family:var(--mono);font-size:10px;margin-left:4px}
+    .rb-val,.tv{font-size:18px;font-weight:700;line-height:1.4}
+    .rb-sub,.ts2{font-size:11px;color:var(--mut);line-height:1.5}
+    .rg-easing{color:var(--grn)}.rg-tightening{color:var(--red)}.rg-balanced{color:var(--amb)}
+    .hollow-rally-badge{display:block;font-size:12px;padding:6px 12px;border:1px solid var(--bdr);background:transparent;color:var(--mut);margin-bottom:10px}
+    .liq-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+    .liq-card,.stealth-card{background:var(--sur2);border:1px solid var(--bdr);padding:12px 14px;display:flex;flex-direction:column;gap:4px;min-width:0}
+    .liq-card-label{font-size:12px;color:var(--mut)}
+    .liq-card-val-row,.st-vr{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+    .liq-card-val{font-family:var(--mono);font-size:22px;font-weight:700;line-height:1.2}
+    .liq-card-unit,.st-unit{font-size:11px;color:var(--mut)}
+    .liq-card-chg-row{display:flex;align-items:baseline;gap:2px 6px;flex-wrap:wrap;font-size:12px}
+    .liq-card-chg{font-family:var(--mono);font-weight:700}
+    .liq-card-chg.up{color:var(--grn)}.liq-card-chg.dn{color:var(--red)}.liq-card-chg.flat{color:var(--mut)}
+    .liq-card-chg-label,.liq-card-date,.liq-rank{font-size:11px;color:var(--mut)}
+    .liq-card-date{margin-top:auto;padding-top:4px}
+    .liq-cmt{font-size:12px;color:var(--txt);border-top:1px solid var(--bdr);padding-top:6px;margin-top:4px}
+    .liq-note{font-size:12px;color:var(--mut);margin-top:10px}
+    .stealth-card{grid-column:1/-1;gap:10px}
+    .stealth-header{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+    .stealth-title{font-size:14px;font-weight:600}
+    .stealth-supply{color:var(--grn);border-color:var(--grn)}.stealth-absorb{color:var(--red);border-color:var(--red)}.stealth-neutral{color:var(--amb);border-color:var(--amb)}
+    .stealth-badge{font-size:13px;padding:2px 10px}
+    .st-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+    .st-3+.st-3{border-top:1px solid var(--bdr);padding-top:10px}
+    .st-k,.stealth-metric-label{font-size:12px;color:var(--mut);overflow-wrap:anywhere}
+    .st-v{font-size:14px;font-weight:700}
+    .st-n,.stealth-metric-chg,.stealth-metric-desc{font-size:12px;color:var(--mut);line-height:1.5}
+    .stealth-metric-val{font-family:var(--mono);font-size:18px;font-weight:700}
+    .st-alert{border:1px solid var(--red);padding:7px 10px;font-size:12px;color:var(--red)}
 
-    /* ── Score History Chart ── */
-    .score-range-btn{font-size:9px;padding:3px 10px;border-radius:2px;transition:background .15s,color .15s}
-    .score-range-btn.active{background:var(--acc);border-color:var(--acc);color:#fff}
+    /* ⑦ 指標の発表 */
+    .tbl{width:100%;border-collapse:collapse;font-size:13px}
+    .tbl th,.tbl td{padding:6px 10px;border-bottom:1px solid var(--bdr);text-align:left}
+    .tbl th{color:var(--mut);font-weight:500;font-size:12px;white-space:nowrap}
+    .tbl .r{text-align:right}.tbl .c{text-align:center}
+    .tbl td.num{font-family:var(--mono);text-align:right;white-space:nowrap}
+    .tbl .d{white-space:nowrap;color:var(--mut)}
+    .tbl td .ja,.ai-ind-chip .ja{color:var(--mut);font-size:12px;margin-left:8px}
+    .sig-val,.sig-chg{font-weight:700}
+    .sched-table tr.s-today{background:var(--sur2);font-weight:600}
 
-    /* ── Spinner ── */
-    .empty{color:var(--mut);font-family:var(--mono);font-size:11px;padding:20px;text-align:center}
+    .empty,.ai-empty{color:var(--mut);font-size:13px;padding:16px;text-align:center}
     .spin{display:inline-block;width:12px;height:12px;border:2px solid var(--bdr);border-top-color:var(--acc);border-radius:50%;animation:spin .8s linear infinite;vertical-align:middle;margin-right:6px}
     @keyframes spin{to{transform:rotate(360deg)}}
-
-    /* ══════════════════════════════════════════
-       💧 流動性モニター
-    ══════════════════════════════════════════ */
-    .liq-wrap{border:1px solid var(--bdr);background:var(--sur);margin-bottom:14px;padding:14px 20px}
-    .liq-title{font-family:var(--mono);font-size:9px;letter-spacing:.15em;color:var(--mut);text-transform:uppercase;margin-bottom:14px}
-    .liq-note{font-family:var(--mono);font-size:9px;color:var(--mut);margin-top:10px;padding-top:8px;border-top:1px solid var(--bdr)}
-    .liq-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-    .liq-card{background:var(--sur2);border:1px solid var(--bdr);padding:14px 16px;display:flex;flex-direction:column;gap:5px}
-    .liq-card-label{font-family:var(--mono);font-size:8px;letter-spacing:.15em;color:var(--mut);text-transform:uppercase}
-    .liq-card-val-row{display:flex;align-items:baseline;gap:6px}
-    .liq-card-val{font-family:var(--mono);font-size:22px;font-weight:700;line-height:1}
-    .liq-card-unit{font-family:var(--mono);font-size:10px;color:var(--mut)}
-    .liq-card-chg-row{display:flex;align-items:center;gap:6px}
-    .liq-card-chg{font-family:var(--mono);font-size:11px;font-weight:700}
-    .liq-card-chg.up{color:var(--grn)}.liq-card-chg.dn{color:var(--red)}.liq-card-chg.flat{color:var(--mut)}
-    .liq-card-chg-label{font-family:var(--mono);font-size:9px;color:var(--mut)}
-    .liq-card-date{font-family:var(--mono);font-size:9px;color:var(--mut);margin-top:2px}
-    /* M-5 STEP 3: 参考情報として出す（警告色にしない） */
-    .hollow-rally-badge{display:block;font-family:var(--mono);font-size:10px;font-weight:400;letter-spacing:.04em;line-height:1.6;padding:4px 10px;border:1px solid var(--bdr);background:transparent;color:var(--mut);margin-top:10px;width:100%}
-    /* ステルス流動性カード */
-    .stealth-card{background:var(--sur2);border:1px solid var(--bdr);padding:14px 16px;display:flex;flex-direction:column;gap:8px;grid-column:1/-1;margin-top:4px}
-    .stealth-header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-    .stealth-title{font-family:var(--mono);font-size:8px;letter-spacing:.15em;color:var(--mut);text-transform:uppercase}
-    .stealth-badge{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.1em;padding:3px 10px;border:1px solid}
-    .stealth-supply{color:#10b981;border-color:rgba(16,185,129,.5);background:rgba(16,185,129,.08);animation:stealth-pulse 2s ease-in-out infinite}
-    .stealth-absorb{color:#f43f5e;border-color:rgba(244,63,94,.5);background:rgba(244,63,94,.08)}
-    .stealth-neutral{color:var(--mut);border-color:var(--bdr);background:transparent}
-    @keyframes stealth-pulse{0%,100%{opacity:1}50%{opacity:.65}}
-    .stealth-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-    @media(max-width:600px){.stealth-metrics{grid-template-columns:1fr}}
-    .stealth-metric{display:flex;flex-direction:column;gap:3px}
-    .stealth-metric-label{font-family:var(--mono);font-size:8px;letter-spacing:.1em;color:var(--mut);text-transform:uppercase}
-    .stealth-metric-val{font-family:var(--mono);font-size:18px;font-weight:700;line-height:1}
-    .stealth-metric-chg{font-family:var(--mono);font-size:10px}
-    .stealth-metric-desc{font-family:var(--mono);font-size:9px;color:var(--mut);line-height:1.4}
-
-    /* ════════════════════════════════════════════════════════
-       ★ v3 — 3か月先予測UI への再構成
-       ① 先行指標を最上部ヒーローに
-       ② 足許の状況を下に視覚的に分離
-       ③ サイドバー（AIコメント＋発表予定）
-       ④ 全データ・全機能は温存（CSS + 軽量JSの追加のみ）
-       ════════════════════════════════════════════════════════ */
-
-    /* shell をやや広く */
-    .shell { max-width: 1320px; }
-
-    /* ---- ダッシュボード・グリッド ---- */
-    .v3-dash {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) 340px;
-      gap: 18px;
-      align-items: start;
-      margin-top: 14px;
+    @media(max-width:900px){
+      .phase-signals,.liq-grid,.ticker{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .pg-sig:nth-child(n) .pg-sig-tooltip{left:0;right:auto}
+      .pg-sig:nth-child(2n) .pg-sig-tooltip{left:auto;right:0}
+      .regime-bar{grid-template-columns:repeat(2,minmax(0,1fr))}.regime-bar .rb-cell:last-child{grid-column:1/-1}
+      .compare-bar{grid-template-columns:repeat(2,minmax(0,1fr))}.compare-bar .cmp-cell:last-child{grid-column:1/-1}
     }
-    .v3-main, .v3-side {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      min-width: 0;
+    @media(max-width:640px){
+      .shell{padding:0 12px 40px}.card{padding:14px 12px}
+      details.about dl{grid-template-columns:1fr;gap:2px}details.about dd{margin-bottom:8px}
+      .sum-band{padding:10px 12px}.sb-row{flex-direction:column;gap:0}.sb-k{flex:none}
+      .phase-top{flex-wrap:wrap}.phase-verdict{flex:1;min-width:0;padding:12px 14px}.pv-phase,.ps-num{font-size:30px}
+      .phase-score{border-right:none;min-width:104px;padding:12px}
+      .phase-track-wrap{flex:1 1 100%;border-top:1px solid var(--bdr);padding:12px 16px}
+      .l2-grid,.l3-body{grid-template-columns:minmax(0,1fr)}
+      .terms dl{columns:1}
+      .pg-sig .pg-sig-tooltip{width:280px}
+      .tbl{font-size:12px}.tbl th,.tbl td{padding:5px 2px}.tbl td.num{font-size:11px}.tbl td .ja{font-size:11px}.tbl td .ja{display:block;margin-left:0}
+      .liq-card,.stealth-card{padding:10px}
     }
-    .v3-side {
-      position: sticky;
-      top: 12px;
-      max-height: calc(100vh - 24px);
-    }
-    @media (max-width: 1000px) {
-      .v3-dash { grid-template-columns: minmax(0, 1fr); }
-      .v3-side { position: static; max-height: none; }
-    }
-
-    /* main / side のなかでは原則 margin-bottom を打ち消す（gap で制御） */
-    .v3-main > *, .v3-side > * { margin-bottom: 0 !important; margin-top: 0 !important; }
-
-    /* ---- セクション・バナー（3段帯） ---- */
-    .v3-banner {
-      padding: 14px 18px;
-      border: 1px solid var(--bdr);
-      border-radius: 4px;
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      font-family: var(--mono);
-    }
-    .v3-banner .v3-banner-tag {
-      font-size: 9px;
-      letter-spacing: .25em;
-      font-weight: 700;
-      padding: 4px 9px;
-      border-radius: 3px;
-      white-space: nowrap;
-    }
-    .v3-banner .v3-banner-title {
-      font-size: 16px;
-      font-weight: 700;
-      letter-spacing: .08em;
-      color: var(--txt);
-    }
-    .v3-banner .v3-banner-sub {
-      font-family: var(--sans);
-      font-size: 12px;
-      color: var(--mut);
-      flex: 1;
-      line-height: 1.5;
-    }
-    .v3-hero-banner {
-      background: linear-gradient(135deg,
-        color-mix(in oklab, var(--acc) 14%, var(--sur)) 0%,
-        var(--sur) 70%);
-      border-color: color-mix(in oklab, var(--acc) 40%, var(--bdr));
-    }
-    .v3-hero-banner .v3-banner-tag { background: var(--acc); color: #0a0d14; }
-    .v3-now-banner { background: var(--sur); }
-    .v3-now-banner .v3-banner-tag {
-      background: color-mix(in oklab, var(--mut) 30%, transparent);
-      color: var(--txt);
-    }
-    .v3-detail-banner { background: var(--sur); border-style: dashed; }
-    .v3-detail-banner .v3-banner-tag {
-      background: color-mix(in oklab, var(--mut) 22%, transparent);
-      color: var(--mut);
-    }
-
-    /* 元の .sec 区切りは v3 では非表示（バナーで代替） */
-    .v3-main > .sec, .v3-side > .sec { display: none; }
-
-    /* ---- 先行指標（phase-wrap）を主役に ---- */
-    .v3-main > .phase-wrap {
-      border-color: color-mix(in oklab, var(--acc) 40%, var(--bdr));
-    }
-    .phase-verdict {
-      min-width: 230px !important;
-      padding: 22px 24px !important;
-      background: linear-gradient(135deg,
-        color-mix(in oklab, var(--acc) 10%, transparent), transparent 65%);
-    }
-    .phase-verdict .pv-label { font-size: 9px !important; letter-spacing: .22em !important; }
-    .phase-verdict .pv-label::before { content: "▸ "; color: var(--acc); }
-    .phase-verdict .pv-label::after {
-      /* [[MACRO-PULSE-3M-FORECAST-SNAPSHOT-MISMATCH-1]]: 「3か月先」は
-         時間シフトした予測値であるかのような誤解を招くため、実態
-         （週次算出のスナップショット）に即した文言へ是正 */
-      content: " · 週次算出";
-      color: var(--acc);
-      font-weight: 700;
-    }
-    .pv-phase {
-      font-size: 52px !important;
-      letter-spacing: .04em !important;
-      display: flex !important;
-      align-items: baseline;
-      gap: 12px;
-      line-height: 1 !important;
-    }
-    .pv-phase::before {
-      font-weight: 700;
-      font-size: 38px;
-      line-height: 1;
-      transform: translateY(2px);
-      display: inline-block;
-    }
-    .pv-phase.phase-expand::before    { content: "↗"; color: var(--grn); }
-    .pv-phase.phase-plateau::before   { content: "→"; color: var(--acc); }
-    .pv-phase.phase-edge::before      { content: "↘"; color: var(--amb); }
-    .pv-phase.phase-recession::before { content: "↓"; color: var(--red); }
-    .pv-sub { font-size: 12px !important; line-height: 1.6 !important; margin-top: 4px; }
-
-    .phase-score {
-      min-width: 140px !important;
-      padding: 16px 20px !important;
-      background: var(--sur2);
-    }
-    .phase-score .ps-num { font-size: 28px !important; opacity: .95; }
-    .phase-score .ps-label { font-size: 7px !important; letter-spacing: .12em !important; }
-
-    .phase-wrap::after {
-      height: 3px !important;
-      background: linear-gradient(90deg,
-        var(--acc) 0%,
-        color-mix(in oklab, var(--acc) 50%, transparent) 40%,
-        transparent 80%) !important;
-    }
-
-    /* ---- 足許セクションは視覚的に控えめ ---- */
-    .v3-main > .regime-bar { opacity: .96; }
-    .v3-main > .ticker     { opacity: .96; }
-    .v3-main > .liq-wrap   { opacity: .96; }
-
-    /* ---- 8指標ヘルスバーを 2 列で俯瞰 ---- */
-    .l2-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-      gap: 8px 18px !important;
-    }
-    .l2-row { padding: 4px 0; }
-    .l2-bar-track { height: 5px !important; }
-    @media (max-width: 720px) {
-      .l2-grid { grid-template-columns: minmax(0, 1fr) !important; }
-    }
-
-    /* ---- AI コメント抑制（TL;DR + 折りたたみ + max-height） ---- */
-    .v3-side .ai-wrap {
-      display: flex;
-      flex-direction: column;
-      max-height: calc(100vh - 24px);
-      overflow: hidden;
-    }
-    .v3-side .ai-wrap .ai-timeline {
-      flex: 1;
-      max-height: calc(100vh - 110px);
-      overflow-y: auto;
-      scrollbar-width: thin;
-    }
-    .ai-timeline::-webkit-scrollbar { width: 6px; }
-    .ai-timeline::-webkit-scrollbar-thumb { background: var(--bdr); border-radius: 3px; }
-    @media (max-width: 1000px) {
-      .v3-side .ai-wrap { max-height: none; }
-      .v3-side .ai-wrap .ai-timeline { max-height: 460px; }
-    }
-
-    /* 概要(TL;DR)は常に表示、それ以外は折りたたみ */
-    .ai-card-body { display: block !important; padding-top: 6px; }
-    .ai-card:not(.open) .ai-card-body > .ai-card-section:not(:first-of-type),
-    .ai-card:not(.open) .ai-card-body > .ai-card-indicators { display: none; }
-    .ai-card:not(.open) .ai-card-body > .ai-card-section:first-of-type .ai-card-section-text {
-      display: -webkit-box;
-      -webkit-line-clamp: 3;
-      line-clamp: 3;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-      mask-image: linear-gradient(180deg, #000 70%, transparent 100%);
-      -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent 100%);
-    }
-    .ai-card:not(.open) .ai-card-body > .ai-card-section:first-of-type .ai-card-section-label::after {
-      content: " · TL;DR";
-      color: var(--acc);
-      font-weight: 700;
-    }
-    .ai-card-toggle::before {
-      content: "詳細";
-      font-size: 9px;
-      letter-spacing: .08em;
-      margin-right: 4px;
-      color: var(--mut);
-    }
-    .ai-card.open .ai-card-toggle::before { content: "閉じる"; color: var(--acc); }
-
-    .v3-side .ai-card { padding: 12px 16px !important; }
-    .v3-side .ai-card-section-text { font-size: 11.5px !important; line-height: 1.65 !important; }
-    .v3-side .ai-title { padding: 10px 16px !important; gap: 6px; }
-    .v3-side .ai-card-header { margin-bottom: 6px !important; flex-wrap: wrap; gap: 6px; }
-    .v3-side .ai-card-date { font-size: 10px !important; }
-    .v3-side .ai-card-score { font-size: 14px !important; }
-    .v3-side .ai-card-phase { font-size: 9px !important; padding: 2px 6px !important; }
-
   </style>
-  <link rel="stylesheet" href="../../common/site-theme.css">
 </head>
 <body data-tool="macro">
 <div class="shell">
 
   <header>
-    <a href="/On-a-journey/" class="logo" aria-label="Go to home"><img src="data:image/png;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEUAAQEAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADb/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCAH0AfQDASIAAhEBAxEB/8QAHQABAAIDAQEBAQAAAAAAAAAAAAcIBQYJAQQCA//EAF8QAAEDAwEFBAMJCQwGCAMJAAEAAgMEBQYRBwgSITETQVFhInGBFDI3cnWRobGzFRYzQlJzgpTCFyM0VmJ0kqKywdHSGCQ4Q1OTCSc1NkVGVdNltOElKERjZIOEhaP/xAAZAQEAAwEBAAAAAAAAAAAAAAAAAwQFAgH/xAAtEQEAAgIBAwMEAQMFAQAAAAAAAQIDEQQSITETQVEiMjNhFCNxgQU0QmKhUv/aAAwDAQACEQMRAD8AuWiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIvHODWlzjoBzJKh7ON4/Zpi9wlt/u+ou1VEdHigjEjGnvHGSG6+orqtZtOohza9axuZTEigC3b2GziomDKqjvVI0/jup2vA/ou1+hS9hWa4tmdB7txq80twjAHG2N/px+Tmnm0+te2x2r5h5XJS/wBsthREXDsREQEREBERARCQBqVGme7ctm+G1D6O43xtVWsJDqaib2z2nwdpyb7SF7Ws2nUPLWisbmUloq+Rb2ezx04Y+23yOMnTj7Fh089A7VSzs92g4lntA6rxm7xVfZ6drCfRli1/KYeYXVsd695hxXLS3astqREXCQREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREFZ99raZVWS202DWapdBU3CLtq+Rh0c2DXRrAf5RDtfJuneqd26grrnWMpLfR1FZUvOjIoIy97vUBzUlb1dfNcNvGRmVziKaVlOzU9GtY3p7SVOm4Vi1FFjF2y6aCN9bUVJpYJCNXRxtALgPDVx5+oLTpMYcPUybxPIzzXfaFTrzjeQWU6XiyXG3+BqKZ8YPtIX5xq/XfHLtDdbJcKihrITqyWFxaR5HxHiDyK6j3S3UF0opKK5UVPWU0reF8U8Yexw8weSqPvPbArFjloqcxxWtprbTMOs9uqZw1pJ/wCCXHr/ACOfl4LnHyovPTaHuXh2x/VSUj7ue8BRZ0YscyYw0OQhukUg9GKs0/J/Jf8Aye/u8BN90ulttVM6pudfS0ULRqXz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NkFl2ZVV6qbdUvqZLnKC3jYB2ETSS2MdSdOLme/QeCnnLHf/AMV4wz9P/qBdgoaN8XJA0aATXHQf/uFXEUQ4LsSp8W2vXHaEy/S1Mla+oeaQwBoZ2ri4+lrz018FLyjvaLTGkmOs1id/Km+/8Ac3xZpOgNvm+0apAod13ZxUUFPK++ZAHPia46VkXUj82to297EKfarebZcZr/LbHUFO+EMZAJA8OcHa8yNOi0Ju6hM0aDaTdAB0Ag0/bUkX+mIidOJx/XMzG1hsMslDjWLW3H7dNJNSW6nZTxPkeHPc1o0BcRoNVpW9F8BOUfzX9oLK7GsCds7xV9ideZ7txVDp+3mbo4cQA4ep8PHvWT2mYtHmuEXLGJat1Iyvi7MzNbxFnMHXTv6KGJ1KWY3CuO7Pgdr2h7tl8x+4tDHuvUz6ao4NXQSiGLhePqI7wSFCeaXbJsdxSp2TZPE8PtV1FTTEu1EY4Hghvix3GHj1nx5Xg2GbN4dl+JVGPw3SS5NmrX1RlfEIyC5jG8OgJ/I+lYfbrsSse1GSirJqx9ruVL6PuqOPjMkfP0HDUa8+YPdz8VPXLEXmZ8IL4bTSIjzrTZtifwQ4l8kU32YW4dyxOG2VuOYparAyczst9JHTNkLdC8MaBrp3dFllXlYjwpAT/wDfi/8A7ln2TVd9Qo/YJTu21fulffFKJfdjar3H7nHDqGhunFr5eCmtSXtFtacY6zXe/eRERRpBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERARER4//Z" style="height:30px;width:auto;object-fit:contain" alt="TANUKI"><span class="logo-dot" style="margin-left:6px"></span>MACRO Pulse <span style="font-size:10px;color:var(--mut);font-weight:400;letter-spacing:.05em">v6.0</span></a>
-    <div class="hdr-r">
-      <nav class="nav-links"></nav>
-      <span class="ts" id="ts">--</span>
-      <button class="btn btn-p" onclick="loadCSVData()">↻ 更新</button>
-    </div>
+    <a class="logo"></a>
+    <nav class="nav-links"></nav>
   </header>
-  <div class="last-updated" id="last-updated"></div>
+  <div class="asof-row"><div class="last-updated" id="last-updated"></div><button class="btn" id="reloadBtn" type="button">読み直す</button></div>
 
-  <!-- Notices -->
+  <!-- 読み込みの知らせ（「読み直す」を押したときと、読めなかったときだけ出す） -->
   <div id="notice" class="notice" style="display:none"><span class="ntag" id="ntag">INFO</span><span id="nmsg"></span></div>
 
-  <!-- FED Regime Bar -->
-  <div class="regime-bar" id="regimeBar">
-    <div class="rb-cell"><span class="rb-label" data-info="macro_regime_action">REGIME</span><span class="rb-val" id="rb-regime">—</span><span class="rb-sub" id="rb-regime-src"></span></div>
-    <div class="rb-cell"><span class="rb-label">FF RATE</span><span class="rb-val" id="rb-ff">—</span><span class="rb-sub">誘導目標中心値</span></div>
-    <div class="rb-cell"><span class="rb-label">1Y EXPECTED FF</span><span class="rb-val" id="rb-exp">—</span><span class="rb-sub" id="rb-src">FRED DGS1（1年国債利回り）</span></div>
-    <div class="rb-cell"><span class="rb-label">IMPLIED CUTS</span><span class="rb-val" id="rb-cuts">—</span><span class="rb-sub">12M / 25bp each</span><span style="font-size:10px;color:var(--mut);display:block;margin-top:2px;">正値=利下げ織り込み / 負値=利上げ/高止まり織り込み</span></div>
-    <div class="rb-cell"><span class="rb-label" id="rb-concern-label">FRB 主眼</span><span class="rb-val" id="rb-concern">—</span><span class="rb-sub" id="rb-reason" style="font-size:9px;line-height:1.4;white-space:normal;max-width:240px">—</span></div>
+  <details class="about">
+    <summary>この画面について（何を、どう読むか）</summary>
+    <dl>
+      <dt>問い</dt><dd>米国の景気は後退に向かっているか。お金の量と金融政策は、株に追い風か向かい風か。</dd>
+      <dt>考え方</dt><dd>先行指標と一致指標の8つ（長短金利差・HYスプレッド・住宅着工許可・フィラデルフィア連銀製造業・シカゴ連銀活動指数・新規失業保険申請・ミシガン消費者信頼感・サームルール）を、それぞれ 0〜100 の点にし、重みをつけて合計する。点が高いほど後退の危険が高い。30・52・70 を境に、拡張／踊り場／後退入口／後退に分ける。あわせて FRB の姿勢（声明を AI が読む）と、M2・NET流動性・FRB の資産・TGA・RRP の動きを見る。お金の量は点数に入れない。</dd>
+      <dt>読み方</dt><dd>頭の帯で局面と点数を見て、①で前の月や先週からの変化を、③でどの指標が悪いかを確かめる。⑤は過去の後退の入口とどれだけ似ているか。色は全画面共通で、緑＝前向き（拡張）・黄＝中立／様子見（踊り場・中立）・赤＝慎重。赤は、枠線＝弱い（後退入口・注意）、塗り＝強い（後退・後退シグナル）。</dd>
+      <dt>この画面では分からないこと</dt><dd>月次の指標は約1か月遅れで入る。①の局面と点数は週1回の週報の値なので、その後の動きは「最新の計算」と③で見る。過去との類似度は目安で、予測ではない。利上げ・利下げの見通し（RATE Pulse）、今が何相場か（REGIME Pulse）、今日が買い場か（MARKET Pulse）。</dd>
+    </dl>
+  </details>
+
+  <!-- 結論の帯。下の各区画の値を写すだけ（新しい計算はしない。renderBand） -->
+  <div class="sum-band" id="macroBand">
+    <div class="sb-title">今日の結論</div>
+    <div class="sb-row"><span class="sb-k"><a href="../market-pulse/#buy">市場の買いの判断（MARKET Pulse）</a></span><span class="sb-v" id="bd-mp">—</span></div>
+    <div class="sb-row"><span class="sb-k"><a href="#sec-phase">景気の局面</a></span><span class="sb-v" id="bd-phase">読み込み中…</span></div>
+    <div class="sb-row"><span class="sb-k"><a href="#sec-l2">8つの指標の内訳</a></span><span class="sb-v" id="bd-sig">—</span></div>
+    <div class="sb-row"><span class="sb-k"><a href="#sec-liq">FRB の姿勢とお金の量</a></span><span class="sb-v"><span id="bd-fed">—</span>　<span id="bd-liq"></span></span></div>
+    <div class="sb-row"><span class="sb-k"><a href="#sec-signals">次の発表</a></span><span class="sb-v" id="bd-next">—</span></div>
   </div>
 
-  <!-- Ticker -->
-  <div class="ticker">
-    <div class="tick"><span class="tl">S&amp;P 500</span><span class="tv" id="tk-sp">—</span><span class="ts2" id="tk-sp-c">—</span></div>
-    <div class="tsep"></div>
-    <div class="tick"><span class="tl">10Y-2Y SPREAD</span><span class="tv" id="tk-yc">—</span><span class="ts2" id="tk-yc-i">—</span></div>
-    <div class="tsep"></div>
-    <div class="tick"><span class="tl">HY SPREAD</span><span class="tv" id="tk-hy">—</span><span class="ts2 neu">credit risk</span></div>
-    <div class="tsep"></div>    <div class="tsep"></div>
-    <div class="tick"><span class="tl">LAST UPDATE</span><span class="tv" style="font-size:13px" id="tk-last">—</span><span class="ts2 neu" id="tk-src">—</span></div>
-  </div>
-
-
-
-  <!-- 💧 流動性モニター -->
-  <div class="sec">💧 流動性モニター <span style="font-size:8px;color:var(--mut);letter-spacing:.05em">参考情報 — スコア計算には影響しません</span></div>
-  <div class="liq-wrap">
-    <div class="liq-title">LIQUIDITY MONITOR</div>
-    <div class="liq-grid" id="liqGrid"><div class="empty"><span class="spin"></span>Loading...</div></div>
-    <div class="liq-note">※ カードの日付は更新日（観測日ではありません）。M2は月次（約1か月遅れで公表）、FRBバランスシート・TGA・準備預金はH.4.1の水曜時点の値（翌木曜公表）で、値は次回発表まで変わりません。HYスプレッド・RRPは日次。</div>
-  </div>
-
-  <!-- ① 景気フェーズ判定 -->
-  <div class="sec">① 景気フェーズ判定</div>
-  <div class="phase-wrap" id="phaseGauge" style="position:relative">
-    <div class="phase-top">
-      <div class="phase-verdict">
-        <span class="pv-label">現在の局面</span>
-        <span class="pv-phase" id="pg-phase-badge">—</span>
-        <span class="pv-sub" id="pg-phase-sub">—</span>
-      </div>
-      <div class="phase-track-wrap">
-        <div class="phase-zones">
-          <span style="color:var(--grn)">拡張</span>
-          <span style="color:var(--acc)">踊り場</span>
-          <span style="color:var(--amb)">後退入口</span>
-          <span style="color:var(--red)">後退</span>
+  <!-- ① 景気の局面 -->
+  <section class="card" id="sec-phase">
+    <h2><span>①</span>景気の局面：後退に向かっているか<small>RECESSION RISK SCORE</small></h2>
+    <p class="lead" id="phaseLead">8つの景気指標（長短金利差・HYスプレッド・フィラデルフィア連銀製造業 等。先行指標と一致指標を含む）を合わせた、景気後退リスクの点数です。②の AI の週報と同じ値で、週1回計算します<span id="phaseDates"></span>。</p>
+    <div id="phaseGauge">
+      <div class="phase-top">
+        <div class="phase-verdict">
+          <span class="pv-label">現在の局面・週次算出</span>
+          <span class="pv-phase" id="pg-phase-badge">—</span>
+          <span class="pv-sub" id="pg-phase-sub">—</span>
         </div>
-        <div class="phase-bar" id="pg-track">
-          <div class="phase-bar-zone" style="left:30%"></div>
-          <div class="phase-bar-zone" style="left:52%"></div>
-          <div class="phase-bar-zone" style="left:70%"></div>
-          <div class="phase-bar-fill" id="pg-track-fill" style="width:0%"></div>
-          <div class="phase-bar-marker" id="pg-track-marker" style="left:0%"></div>
+        <div class="phase-score">
+          <span class="ps-num" id="pg-score-num">—</span>
+          <span class="ps-label">景気後退リスク<br>の点数（0〜100）</span>
         </div>
-        <div style="font-family:var(--mono);font-size:8px;color:var(--mut);display:flex;justify-content:space-between;margin-top:3px">
-          <span>0</span><span>30</span><span>52</span><span>70</span><span>100</span>
+        <div class="phase-track-wrap">
+          <div class="phase-zones"><span class="v-grn" style="left:15%">拡張</span><span class="v-amb" style="left:41%">踊り場</span><span class="v-red" style="left:61%">後退入口</span><span class="v-red" style="left:85%;font-weight:700">後退</span></div>
+          <div class="phase-bar" id="pg-track">
+            <div class="phase-bar-fill" id="pg-track-fill" style="width:0%"></div>
+            <div class="phase-bar-zone" style="left:30%"></div>
+            <div class="phase-bar-zone" style="left:52%"></div>
+            <div class="phase-bar-zone" style="left:70%"></div>
+            <div class="phase-bar-marker" id="pg-track-marker" style="left:0%"></div>
+          </div>
+          <div class="phase-scale"><span style="left:0;transform:none">0</span><span style="left:30%">30</span><span style="left:52%">52</span><span style="left:70%">70</span><span style="left:auto;right:0;transform:none">100</span></div>
+          <div id="pg-signal-text"></div>
         </div>
-        <div id="pg-signal-text" style="font-family:var(--mono);font-size:10px;color:var(--mut);margin-top:6px"></div>
       </div>
-      <div class="phase-score" style="flex-direction:column;gap:6px">
-        <span class="ps-num" id="pg-score-num">—</span>
-        <span class="ps-label">RECESSION<br>RISK SCORE</span>
-        <button onclick="toggleScoreHelp()" style="font-family:var(--mono);font-size:8px;padding:2px 8px;border:1px solid var(--bdr);background:transparent;color:var(--mut);cursor:pointer;border-radius:2px;letter-spacing:.05em">? 見方</button>
-      </div>
-      <div id="scoreHelp" style="display:none;position:absolute;right:0;top:0;width:320px;max-height:80vh;overflow-y:auto;background:#0d1117;border:1px solid var(--bdr);border-radius:4px;padding:14px;z-index:200;box-shadow:0 8px 24px rgba(0,0,0,.6)">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-          <span style="font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--txt)">RECESSION RISK SCORE とは</span>
-          <button onclick="toggleScoreHelp()" style="background:transparent;border:none;color:var(--mut);cursor:pointer;font-size:14px">✕</button>
-        </div>
-        <div style="font-family:var(--sans);font-size:11px;color:var(--mut);line-height:1.7;margin-bottom:10px">8つの経済指標を加重平均して算出する景気後退リスク指数。各指標を 0（完全拡張）〜 100（深刻後退）にスコア化し、ウェイトで合算します。</div>
-        <div style="font-family:var(--mono);font-size:9px;color:var(--mut);border-top:1px solid var(--bdr);padding-top:8px;margin-bottom:6px">指標とウェイト</div>
-        <table style="width:100%;font-family:var(--mono);font-size:9px;border-collapse:collapse">
-          <tr style="color:var(--mut)"><td style="padding:2px 4px">指標</td><td style="padding:2px 4px;text-align:right">WT</td><td style="padding:2px 4px;text-align:right">先行性</td></tr>
-          <tr><td style="padding:2px 4px;color:var(--txt)">長短金利差 (YC 10Y-2Y)</td><td style="padding:2px 4px;text-align:right;color:var(--acc)">20%</td><td style="padding:2px 4px;text-align:right;color:var(--mut)">12ヶ月</td></tr>
-          <tr><td style="padding:2px 4px;color:var(--txt)">フィラデルフィア連銀製造業</td><td style="padding:2px 4px;text-align:right;color:var(--acc)">18%</td><td style="padding:2px 4px;text-align:right;color:var(--mut)">3ヶ月</td></tr>
-          <tr><td style="padding:2px 4px;color:var(--txt)">HYスプレッド</td><td style="padding:2px 4px;text-align:right;color:var(--acc)">15%</td><td style="padding:2px 4px;text-align:right;color:var(--mut)">2ヶ月</td></tr>
-          <tr><td style="padding:2px 4px;color:var(--txt)">シカゴ連銀全米活動指数（3ヶ月MA）</td><td style="padding:2px 4px;text-align:right;color:var(--acc)">12%</td><td style="padding:2px 4px;text-align:right;color:var(--mut)">1ヶ月</td></tr>
-          <tr><td style="padding:2px 4px;color:var(--txt)">新規失業保険申請</td><td style="padding:2px 4px;text-align:right;color:var(--acc)">10%</td><td style="padding:2px 4px;text-align:right;color:var(--mut)">1ヶ月</td></tr>
-          <tr><td style="padding:2px 4px;color:var(--txt)">住宅着工許可件数 (Building Permits)</td><td style="padding:2px 4px;text-align:right;color:var(--acc)">10%</td><td style="padding:2px 4px;text-align:right;color:var(--mut)">3ヶ月</td></tr>
-          <tr><td style="padding:2px 4px;color:var(--txt)">ミシガン消費者信頼感</td><td style="padding:2px 4px;text-align:right;color:var(--acc)">8%</td><td style="padding:2px 4px;text-align:right;color:var(--mut)">2ヶ月</td></tr>
-          <tr><td style="padding:2px 4px;color:var(--txt)">サームルール不況指標</td><td style="padding:2px 4px;text-align:right;color:var(--acc)">7%</td><td style="padding:2px 4px;text-align:right;color:var(--mut)">1ヶ月</td></tr>
-        </table>
-        <div style="font-family:var(--mono);font-size:9px;color:var(--mut);border-top:1px solid var(--bdr);padding-top:8px;margin-top:8px;margin-bottom:4px">スコアの解釈</div>
-        <table style="width:100%;font-family:var(--mono);font-size:9px;border-collapse:collapse">
-          <tr><td style="padding:2px 4px"><span style="color:#10b981">0〜30</span></td><td style="padding:2px 4px;color:var(--mut)">拡張局面 — 景気後退リスク低</td></tr>
-          <tr><td style="padding:2px 4px"><span style="color:#3b82f6">30〜52</span></td><td style="padding:2px 4px;color:var(--mut)">踊り場 — 拡張と後退の境界付近</td></tr>
-          <tr><td style="padding:2px 4px"><span style="color:#f59e0b">52〜70</span></td><td style="padding:2px 4px;color:var(--mut)">後退入口 — 複数指標が悪化傾向</td></tr>
-          <tr><td style="padding:2px 4px"><span style="color:#f43f5e">70〜100</span></td><td style="padding:2px 4px;color:var(--mut)">後退局面 — 景気後退の可能性高</td></tr>
-        </table>
-        <div style="font-family:var(--sans);font-size:10px;color:var(--mut);margin-top:10px;line-height:1.6;border-top:1px solid var(--bdr);padding-top:8px">⚠ このスコアは目安です。単一の指標ではなく複数の指標を総合的に判断し、③類似度と合わせて参照することを推奨します。</div>
-      </div>
+      <div class="phase-alert" id="pg-alert"><b class="v-red">⚠ 警告</b><span id="pg-alert-msg"></span></div>
     </div>
-    <div class="phase-alert" id="pg-alert">
-      <span style="color:var(--amb);font-family:var(--mono)">⚠ ALERT</span>
-      <span id="pg-alert-msg"></span>
+
+    <!-- 前回比の急変（週次更新） -->
+    <div class="surprise-banner" id="surpriseBanner">
+      <div class="surprise-banner-hd">⚡ 前回から急に動いた指標</div>
+      <div class="surprise-banner-body" id="surpriseBannerBody"></div>
     </div>
+
+    <h3>8つの指標の今の判定<small id="cardsAsOf"></small></h3>
     <div class="phase-signals" id="pg-signals"></div>
-    <!-- スコア比較バー -->
-    <div class="compare-bar" id="compareBar" style="display:none;border-top:1px solid var(--bdr);border-left:none;border-right:none;border-bottom:none;margin-top:0">
-      <div class="cmp-cell"><span class="cmp-label">3ヶ月前比</span><span class="cmp-delta cmp-delta-lg" id="cmp-m3-delta">—</span><span class="cmp-score" id="cmp-m3-score">—</span><span class="cmp-snap-label" id="cmp-m3-date">—</span></div>
-      <div class="cmp-cell"><span class="cmp-label">2ヶ月前比</span><span class="cmp-delta cmp-delta-lg" id="cmp-m2-delta">—</span><span class="cmp-score" id="cmp-m2-score">—</span><span class="cmp-snap-label" id="cmp-m2-date">—</span></div>
-      <div class="cmp-cell"><span class="cmp-label">前月比</span><span class="cmp-delta cmp-delta-lg" id="cmp-m1-delta">—</span><span class="cmp-score" id="cmp-m1-score">—</span><span class="cmp-snap-label" id="cmp-m1-date">—</span></div>
-      <div class="cmp-cell"><span class="cmp-label">先週比</span><span class="cmp-delta cmp-delta-lg" id="cmp-w1-delta">—</span><span class="cmp-score" id="cmp-w1-score">—</span><span class="cmp-snap-label" id="cmp-w1-date">—</span></div>
-      <div class="cmp-cell" style="min-width:140px">
-        <span class="cmp-label">カスタム比較</span>
-        <input type="date" id="cmpDateInput" style="font-family:var(--mono);font-size:11px;background:var(--sur2);border:1px solid var(--bdr);border-radius:3px;color:var(--txt);padding:3px 6px;margin-top:2px;width:100%;cursor:pointer;color-scheme:dark" onchange="renderCustomCmp()">
-        <span class="cmp-delta cmp-delta-lg" id="cmp-custom-delta">—</span>
-        <span class="cmp-score" id="cmp-custom-score">—</span>
-        <span class="cmp-snap-label" id="cmp-custom-label">日付を選択</span>
-      </div>
+    <p class="small" style="margin-top:6px">カードに触れると、指標の説明・判定の境目・重み・境目の根拠が出ます。</p>
+
+    <h3>前と比べる</h3>
+    <div class="compare-bar" id="compareBar" style="display:none">
+      <div class="cmp-cell"><span class="cmp-label">3か月前の月末比</span><span class="cmp-delta cmp-delta-lg" id="cmp-m3-delta">—</span><span class="cmp-score" id="cmp-m3-score">—</span><span class="cmp-snap-label" id="cmp-m3-date">—</span></div>
+      <div class="cmp-cell"><span class="cmp-label">2か月前の月末比</span><span class="cmp-delta cmp-delta-lg" id="cmp-m2-delta">—</span><span class="cmp-score" id="cmp-m2-score">—</span><span class="cmp-snap-label" id="cmp-m2-date">—</span></div>
+      <div class="cmp-cell"><span class="cmp-label">前月末比</span><span class="cmp-delta cmp-delta-lg" id="cmp-m1-delta">—</span><span class="cmp-score" id="cmp-m1-score">—</span><span class="cmp-snap-label" id="cmp-m1-date">—</span></div>
+      <div class="cmp-cell"><span class="cmp-label">7日前比</span><span class="cmp-delta cmp-delta-lg" id="cmp-w1-delta">—</span><span class="cmp-score" id="cmp-w1-score">—</span><span class="cmp-snap-label" id="cmp-w1-date">—</span></div>
+      <div class="cmp-cell"><label class="cmp-label" for="cmpDateInput">好きな日と比べる</label>
+        <input type="date" id="cmpDateInput" onchange="renderCustomCmp()">
+        <span class="cmp-delta cmp-delta-lg" id="cmp-custom-delta">—</span><span class="cmp-score" id="cmp-custom-score">—</span><span class="cmp-snap-label" id="cmp-custom-label">日付を選択</span></div>
     </div>
     <!-- [[DUPLICATE-RULES-ZERO-EPIC-1]] 規則11（2026-11-29）: 過去日のスコアは画面で計算せず、Python が書く data/05_score_history.json を読む。
          その日に当時の判定の記録があれば記録の値、無ければ今の基準（STEP-RULES-1）で再計算した参考値。どちらかを日付の横に表示する -->
-    <div style="font-family:var(--mono);font-size:9px;color:var(--mut);margin-top:6px;padding:5px 10px;background:rgba(100,116,139,.08);border-left:2px solid var(--bdr)">
-      ※ 比較先の点数は、その日に「当時の判定の記録」があればその値、無ければ「今の基準（STEP-RULES-1）で再計算した参考値」です（日付の横に表示）。判定の基準を変えた日（2026-11-28）より前の記録は旧基準なので、差分は参考値です。
+    <p class="small" style="margin-top:8px">※ 差が＋なら後退の危険が上がった（赤）、−なら下がった（緑）。比較先の点数は、その日に「当時の判定の記録」があればその値、無ければ「今の基準（STEP-RULES-1）で再計算した参考値」です（日付の横に表示）。判定の基準を変えた日（2026-11-28）より前の記録は旧基準なので、差分は参考値です。「7日前比」は今日から7日前の日の点数との差で、②の週報の「週」（前の週報との差）とは合わないことがあります。</p>
+
+    <details class="fold" id="scoreHelp"><summary>点数の見方（指標と重み・点数の読み方）</summary>
+      <p style="margin:8px 0">8つの経済指標を加重平均して算出する景気後退リスク指数。各指標を 0（完全拡張）〜 100（深刻後退）に点数化し、重みで合算します。</p>
+      <b>指標と重み</b>
+      <div class="scroll"><table>
+        <tr class="neu"><td>指標</td><td>重み</td><td>先行性</td></tr>
+        <tr><td>長短金利差 (YC 10Y-2Y)</td><td>20%</td><td>12ヶ月</td></tr>
+        <tr><td>フィラデルフィア連銀製造業</td><td>18%</td><td>3ヶ月</td></tr>
+        <tr><td>HYスプレッド</td><td>15%</td><td>2ヶ月</td></tr>
+        <tr><td>シカゴ連銀全米活動指数（3ヶ月MA）</td><td>12%</td><td>1ヶ月</td></tr>
+        <tr><td>新規失業保険申請</td><td>10%</td><td>1ヶ月</td></tr>
+        <tr><td>住宅着工許可件数 (Building Permits)</td><td>10%</td><td>3ヶ月</td></tr>
+        <tr><td>ミシガン消費者信頼感</td><td>8%</td><td>2ヶ月</td></tr>
+        <tr><td>サームルール不況指標</td><td>7%</td><td>1ヶ月</td></tr>
+      </table></div>
+      <b>点数の読み方</b>
+      <div class="scroll"><table class="l">
+        <tr><td class="v-grn">0〜30</td><td>拡張 — 景気後退リスク低</td></tr>
+        <tr><td class="v-amb">30〜52</td><td>踊り場 — 拡張と後退の境界付近</td></tr>
+        <tr><td class="v-red">52〜70</td><td>後退入口 — 複数指標が悪化傾向</td></tr>
+        <tr><td class="v-red"><b>70〜100</b></td><td>後退 — 景気後退の可能性高</td></tr>
+      </table></div>
+      <p class="small">⚠ この点数は目安です。単一の指標ではなく複数の指標を総合的に判断し、⑤の類似度と合わせて参照することを推奨します。</p>
+    </details>
+  </section>
+
+  <!-- ② AI の週次解説 -->
+  <section class="card ai-wrap" id="sec-ai">
+    <h2 class="ai-title"><span>②</span>なぜその点数か：AI の週次解説<small>AI WEEKLY COMMENTARY</small></h2>
+    <p class="lead ai-note">毎週日曜 JST 7:11（米国東部時間 土曜18:11）の予定で自動生成します（xAI Grok。使ったモデルは各週の末尾に表示。GitHubの起動の遅れで数時間遅れることがあります）。点数は週報を作った時点の値で、最新の週の点数が①の点数です。</p>
+    <div id="aiTimeline"><div class="ai-empty"><span class="spin"></span>読み込み中…</div></div>
+  </section>
+
+  <!-- ③ 指標ヘルスバー -->
+  <section class="card" id="sec-l2">
+    <h2><span>③</span>どの指標が悪いか：8つの指標の位置<small>INDICATOR HEALTH BARS</small></h2>
+    <p class="lead">今の値が、判定の境目のどこにあるか。右ほど拡張、左ほど後退です。目盛りの数字は、左が「後退シグナル」の境目、右がいちばん良い段の境目。値は最新で、日付は観測日（月次の指標は観測月の1日）です。</p>
+    <div class="l2-grid" id="l2Grid"><div class="empty"><span class="spin"></span>読み込み中…</div></div>
+  </section>
+
+  <!-- ④ 点数の推移 -->
+  <section class="card" id="sec-history">
+    <h2><span>④</span>点数の推移：悪くなっているか<small>SCORE HISTORY</small></h2>
+    <p class="lead">線は今の基準で計算し直した参考値、点は当時の判定の記録です。</p>
+    <div class="legend"><span><i style="background:rgba(16,185,129,.35)"></i>拡張</span><span><i style="background:rgba(245,158,11,.35)"></i>踊り場</span><span><i style="background:rgba(244,63,94,.3)"></i>後退入口</span><span><i style="background:rgba(244,63,94,.65)"></i>後退</span><span><i style="background:rgba(148,163,184,.4)"></i>縦の帯＝NBER の景気後退期（COVID⚠ は外からのショック）</span></div>
+    <div class="chart-bar">
+      <button class="btn score-range-btn active" data-range="1" onclick="setScoreRange(1)">1年</button>
+      <button class="btn score-range-btn" data-range="3" onclick="setScoreRange(3)">3年</button>
+      <button class="btn score-range-btn" data-range="5" onclick="setScoreRange(5)">5年</button>
+      <button class="btn score-range-btn" data-range="0" onclick="setScoreRange(0)">全期間</button>
     </div>
-  </div>
+    <div id="scoreHistoryChart" style="width:100%;height:300px"></div>
+  </section>
 
-  <!-- DESIGN-13: マクロサプライズバナー（週次更新） -->
-  <div class="surprise-banner" id="surpriseBanner">
-    <div class="surprise-banner-hd">⚡ MACRO SURPRISE ALERT — 前回比急変検知</div>
-    <div class="surprise-banner-body" id="surpriseBannerBody"></div>
-  </div>
-
-  <!-- AI週次解説（①の直後） -->
-  <div class="ai-wrap" style="margin-top:14px">
-    <div class="ai-title"><span class="ai-title-icon">🤖</span>AI WEEKLY COMMENTARY — 毎週日曜自動生成（xAI Grok。使ったモデルは各カードの末尾に表示）</div>
-    <div style="font-family:var(--mono);font-size:10px;color:var(--mut);margin:4px 0 8px;padding:6px 10px;background:rgba(100,116,139,.08);border-left:2px solid var(--bdr)">
-      ※ スコアは週報生成時点の値。最新スコアはページ上部のゲージを参照。毎週日曜 JST 7:11（米国東部時間 土曜18:11）の予定で自動更新（GitHubの起動の遅れで数時間遅れることがあります）。
-    </div>
-    <div class="ai-timeline" id="aiTimeline"><div class="ai-empty"><span class="spin"></span>Loading...</div></div>
-  </div>
-
-  <!-- ② 指標ヘルスバー -->
-  <div class="sec">② 各指標の現在地</div>
-  <div class="l2-wrap" id="l2Wrap">
-    <div class="l2-title">INDICATOR HEALTH BARS — 各指標の現在値 vs 閾値（BULL ← 中立 → BEAR）</div>
-    <div class="l2-grid" id="l2Grid"><div class="empty"><span class="spin"></span>Loading...</div></div>
-  </div>
-
-  <!-- score-history chart -->
-  <div class="sec">③ RECESSION RISK SCORE 推移</div>
-  <div class="l3-wrap" id="scoreChartWrap">
-    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px">
-      <div class="l3-title" style="margin-bottom:0">SCORE HISTORY — NBER景気後退期（灼色帯）と合わせて表示</div>
-      <div style="display:flex;gap:6px">
-        <button class="btn score-range-btn active" data-range="1" onclick="setScoreRange(1)">1年</button>
-        <button class="btn score-range-btn" data-range="3" onclick="setScoreRange(3)">3年</button>
-        <button class="btn score-range-btn" data-range="5" onclick="setScoreRange(5)">5年</button>
-        <button class="btn score-range-btn" data-range="0" onclick="setScoreRange(0)">全期間</button>
-      </div>
-    </div>
-    <div id="scoreHistoryChart" style="width:100%;height:260px"></div>
-  </div>
-
-  <!-- ③→④ 過去の後退局面との類似度 -->
-  <div class="sec">④ 過去の後退局面との類似度</div>
-  <div class="l3-wrap" id="l3Wrap">
-    <div class="l3-title">RECESSION SIMILARITY — 8指標を正規化して過去の後退入口時点と比較</div>
+  <!-- ⑤ 過去の後退局面との類似度 -->
+  <section class="card" id="sec-l3">
+    <h2><span>⑤</span>過去の後退の入口と似ているか<small>RECESSION SIMILARITY</small></h2>
+    <p class="lead">8つの指標を 0〜100 にそろえて、2019年11月と2001年9月の形と比べます。外側ほど景気が良い状態です。つまみを動かすと、過去の日の形も重ねて見られます。</p>
     <div class="l3-slider-wrap">
-      <span class="l3-slider-label">過去に戻る:</span>
+      <label for="l3Slider">過去に戻る</label>
       <input type="range" class="l3-slider" id="l3Slider" min="0" max="0" value="0" oninput="onL3SliderInput(this.value)">
       <span class="l3-slider-date" id="l3SliderDate">現在</span>
-      <span id="l3SliderScore" style="font-family:var(--mono);font-size:10px;color:var(--mut);margin-left:8px"></span>
-      <button class="btn" onclick="resetL3Slider()" style="font-size:9px;padding:3px 8px">現在に戻す</button>
+      <span id="l3SliderScore"></span>
+      <button class="btn" onclick="resetL3Slider()">現在に戻す</button>
     </div>
     <div class="l3-body">
       <div class="l3-chart" id="l3Chart"></div>
-      <div class="l3-scores" id="l3Scores"><div class="empty"><span class="spin"></span>Loading...</div></div>
+      <div class="l3-scores" id="l3Scores"><div class="empty"><span class="spin"></span>読み込み中…</div></div>
     </div>
-  </div>
+  </section>
 
-  <!-- ⑤ 直近の動き -->
-  <div class="sec">⑤ 直近の動き（直近90日の発表実績）</div>
-  <div class="signals-wrap">
-    <div class="signals-title">RECENT SIGNALS — 日付の新しい順。日付は観測日（月次指標は観測月の1日、週次指標〈新規失業保険申請〉は週末日）</div>
-    <div id="recentSignals"><div class="empty"><span class="spin"></span>Loading...</div></div>
-  </div>
+  <!-- ⑥ お金の量と金融政策 -->
+  <section class="card" id="sec-liq">
+    <h2><span>⑥</span>お金の量と金融政策は追い風か<small>FED・LIQUIDITY</small></h2>
+    <p class="lead">FRB の金融政策・実勢の金利・お金の量。予測ではなく、今の市場環境です。①の点数の計算には入れていません（長短金利差と HYスプレッドは①にも入っています）。次の利上げ・利下げの見通しは <a href="../rates/">RATE Pulse</a>。</p>
+    <h3>FRB の姿勢</h3>
+    <div class="regime-bar" id="regimeBar">
+      <div class="rb-cell"><span class="rb-label"><span data-info="macro_regime_action">金融政策の向き<small>REGIME</small></span></span><span class="rb-val" id="rb-regime-ja">—</span><span class="rb-sub"><span id="rb-regime">—</span>・<span id="rb-regime-src"></span></span></div>
+      <div class="rb-cell"><span class="rb-label">政策金利<small>FF RATE</small></span><span class="rb-val" id="rb-ff">—</span><span class="rb-sub">誘導目標中心値</span></div>
+      <div class="rb-cell"><span class="rb-label">市場が見る1年後<small>1Y EXPECTED FF</small></span><span class="rb-val" id="rb-exp">—</span><span class="rb-sub" id="rb-src">FRED DGS1（1年国債利回り）</span></div>
+      <div class="rb-cell"><span class="rb-label">織り込まれた利下げ<small>IMPLIED CUTS</small></span><span class="rb-val" id="rb-cuts">—</span><span class="rb-sub">12か月・1回0.25%で換算。正値=利下げ織り込み / 負値=利上げ/高止まり織り込み</span></div>
+      <div class="rb-cell"><span class="rb-label"><span id="rb-concern-label">FRB の主眼</span></span><span class="rb-val" id="rb-concern">—</span><span class="rb-sub" id="rb-reason">—</span></div>
+    </div>
+    <h3>市場の値</h3>
+    <div class="ticker">
+      <div class="tick"><span class="tl">S&amp;P 500</span><span class="tv" id="tk-sp">—</span><span class="ts2" id="tk-sp-c">—</span></div>
+      <div class="tick"><span class="tl">長短金利差<small>10Y-2Y SPREAD</small></span><span class="tv" id="tk-yc">—</span><span class="ts2" id="tk-yc-i">—</span></div>
+      <div class="tick"><span class="tl">HYスプレッド<small>HY SPREAD</small></span><span class="tv" id="tk-hy">—</span><span class="ts2">信用リスクの大きさ</span></div>
+      <div class="tick"><span class="tl">最も新しい観測日<small>LAST UPDATE</small></span><span class="tv" id="tk-last">—</span><span class="ts2" id="tk-src">—</span></div>
+    </div>
+    <h3>お金の量<small>LIQUIDITY MONITOR</small></h3>
+    <div class="liq-wrap">
+      <div class="liq-grid" id="liqGrid"><div class="empty"><span class="spin"></span>読み込み中…</div></div>
+      <div class="liq-note">※ カードの日付は更新日（観測日ではありません）。M2は月次（約1か月遅れで公表）、FRBバランスシート・TGA・準備預金はH.4.1の水曜時点の値（翌木曜公表）で、値は次回発表まで変わりません。HYスプレッド・RRPは日次。</div>
+    </div>
+  </section>
 
-  <!-- ⑥ 今後のスケジュール -->
-  <div class="sec">⑥ 今後2週間の発表スケジュール</div>
-  <div class="sched-wrap">
-    <div class="sched-title">UPCOMING RELEASES</div>
-    <div id="schedGrid"><div class="empty"><span class="spin"></span>Loading...</div></div>
-  </div>
+  <!-- ⑦ 指標の発表 -->
+  <section class="card" id="sec-signals">
+    <h2><span>⑦</span>指標の発表：これからの予定と直近の動き</h2>
+    <h3>今後2週間の発表予定<small>UPCOMING RELEASES</small></h3>
+    <div class="scroll" id="schedGrid"><div class="empty"><span class="spin"></span>読み込み中…</div></div>
+    <h3 class="signals-sec">直近の動き（直近90日の発表実績）<small>RECENT SIGNALS</small></h3>
+    <p class="lead signals-title">日付の新しい順。日付は観測日（月次指標は観測月の1日、週次指標〈新規失業保険申請〉は週末日）。緑＝景気に良い動き、赤＝悪い動き。</p>
+    <div class="scroll" id="recentSignals"><div class="empty"><span class="spin"></span>読み込み中…</div></div>
+  </section>
 
-  <!-- ⑦ AI週次解説 は ①の直後に移動済み -->
+  <section class="card terms">
+    <h2>用語</h2>
+    <dl>
+      <div><dt>長短金利差（YC 10Y-2Y）</dt><dd>10年債と2年債の利回りの差。マイナス（逆イールド）は景気後退の先行指標とされる。</dd></div>
+      <div><dt>HYスプレッド</dt><dd>格付けの低い社債（ハイイールド債）と国債の利回りの差。会社が返せなくなる危険が高いと見られるほど広がる。</dd></div>
+      <div><dt>フィラデルフィア連銀製造業（Philly Fed）</dt><dd>製造業の景況指数。0より上が拡大、下が縮小。</dd></div>
+      <div><dt>シカゴ連銀全米活動指数（CFNAI MA3）</dt><dd>85の経済指標をまとめた景気の指数の、3か月平均。0が長期の平均の成長。</dd></div>
+      <div><dt>新規失業保険申請（Initial Claims）</dt><dd>その週に新しく失業保険を申請した人の数。ここでは4週の平均を使う。</dd></div>
+      <div><dt>サームルール（Sahm Rule）</dt><dd>失業率の3か月平均が、過去12か月の最低からどれだけ上がったか。0.5 以上で景気後退の合図。</dd></div>
+      <div><dt>NBER の景気後退期</dt><dd>全米経済研究所が後から認定した、米国の景気後退の期間。</dd></div>
+      <div><dt>M2</dt><dd>現金・預金など、世の中に出回っているお金の量。</dd></div>
+      <div><dt>NET流動性</dt><dd>FRB の資産から TGA と RRP を引いたもの。市場に回るお金の量の目安。</dd></div>
+      <div><dt>TGA（財務省一般口座）</dt><dd>財務省が FRB に持つ口座。残高が減ると、お金が市場に出る。</dd></div>
+      <div><dt>RRP（リバースレポ、REPO残高）</dt><dd>銀行などが余ったお金を FRB に一時的に預ける仕組み。残高が減ると、お金が市場に戻る。</dd></div>
+      <div><dt>準備預金</dt><dd>銀行が FRB に預けているお金。増えると、銀行のお金に余裕がある。</dd></div>
+      <div><dt>隠れた資金供給（ステルス流動性）</dt><dd>政策の発表に表れない形で、RRP・TGA・準備預金の増減によって市場のお金が増えること。</dd></div>
+      <div><dt>STEP-RULES-1</dt><dd>2026-11-28 から使っている、指標を点数にする基準の名前。</dd></div>
+    </dl>
+  </section>
 
 </div><!-- /shell -->
 
@@ -774,6 +495,7 @@ let CHARTS = {};
 // UTILS
 // ═══════════════════════════════════════════════════════
 const el = id => document.getElementById(id);
+const escHtml = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const n  = v  => { const x = parseFloat(v); return isNaN(x) ? null : x; };
 
 function fmtN(v, d=2) {
@@ -792,18 +514,13 @@ function fmtK(v) {
 function showNotice(msg, type='info') {
   const nb = el('notice'); if (!nb) return;
   const tagEl = el('ntag'), msgEl = el('nmsg');
-  const map = { ok:['OK','#10b981'], warn:['WARN','#f59e0b'], info:['INFO','#3b82f6'] };
+  const map = { ok:['完了','#10b981'], warn:['注意','#f59e0b'], info:['お知らせ','#3b82f6'] };
   const [tag, color] = map[type] || map.info;
   tagEl.textContent = tag; tagEl.style.background = color;
   msgEl.textContent = msg;
   nb.style.display = 'flex';
   clearTimeout(window._noticeTimer);
   window._noticeTimer = setTimeout(() => { nb.style.display='none'; }, 5000);
-}
-
-function updateTs() {
-  const tsEl = el('ts');
-  if (tsEl) tsEl.textContent = new Date().toLocaleString('ja-JP');
 }
 
 // ═══════════════════════════════════════════════════════
@@ -1035,7 +752,7 @@ async function loadSchedule() {
   } catch(e){console.warn('schedule:',e);}
 }
 
-async function loadCSVData() {
+async function loadCSVData(manual) {
   try { await SIGNAL_STEPS_READY; } catch(e) { console.error('signal_steps:', e); showNotice('段の表（05_signal_steps.json）を読めません。','warn'); return; }
   try { await SCORE_HISTORY_READY; } catch(e) { console.error('score_history:', e); }   // 読めなければ過去日の点数は「記録なし」になる
   for (const path of CSV_PATHS) {
@@ -1048,19 +765,18 @@ async function loadCSVData() {
       RAW=parsed;
       DATA=applyForecasts(parsed);
       buildIndex();
-      showNotice(`${DATA.length}行ロード完了 → ${path.split('/').pop()}`,'ok');
+      if(manual) showNotice(`指標のデータを読み直しました（${DATA.length.toLocaleString('en-US')}行）`,'ok');
       render();
       return;
     } catch(e){console.error('loadCSVData:',e);}
   }
-  showNotice('CSVが見つかりません。','warn');
+  showNotice('指標のデータ（05_events.csv）を読めません。','warn');
 }
 
 // ═══════════════════════════════════════════════════════
 // RENDER ENTRY
 // ═══════════════════════════════════════════════════════
 function render() {
-  updateTs();
   updateTicker();
   renderPhaseGauge();
   renderL2();
@@ -1074,10 +790,8 @@ function render() {
 // ═══════════════════════════════════════════════════════
 // REGIME BAR
 // ═══════════════════════════════════════════════════════
-function toggleScoreHelp(){
-  const p=el('scoreHelp');
-  if(p)p.style.display=p.style.display==='none'?'block':'none';
-}
+// FRB の姿勢の日本語名と色（緩和＝緑、どちらでもない＝黄、引き締め＝赤）
+const REGIME_JA={EASING:['緩和','rg-easing','v-grn'],TIGHTENING:['引き締め','rg-tightening','v-red'],BALANCED:['どちらでもない','rg-balanced','v-amb']};
 function renderRegimeBar(d) {
   const regime=(d.regime||'BALANCED').toUpperCase();
   const ff=parseFloat(d.ff_current);
@@ -1087,8 +801,10 @@ function renderRegimeBar(d) {
   const reason=d.ai_reason||'';
   const regimeSrc=d.regime_source||'';
   const fomcDate=d.fomc_date||'';
-  const cls=regime==='EASING'?'rg-easing':regime==='TIGHTENING'?'rg-tightening':'rg-balanced';
-  el('rb-regime').innerHTML=`<span class="rb-regime ${cls}">${regime}</span>`;
+  const [ja,cls,vcls]=REGIME_JA[regime]||[regime,'rg-balanced','v-amb'];
+  el('rb-regime-ja').textContent=ja; el('rb-regime-ja').className='rb-val '+cls;
+  el('rb-regime').textContent=regime;
+  el('bd-fed').innerHTML=`FRB: <b class="${vcls}">${escHtml(ja)}</b>（主眼は${escHtml(concern)}${fomcDate?'、'+escHtml(fomcDate)+' の声明':''}）`;
   el('rb-regime-src').textContent=regimeSrc;
   el('rb-ff').textContent=isNaN(ff)?'—':ff.toFixed(3)+'%';
   el('rb-exp').textContent=isNaN(expFF)?'—':expFF.toFixed(3)+'%';
@@ -1098,8 +814,6 @@ function renderRegimeBar(d) {
   // MACRO-DISP-4: どのFOMC会合の声明に基づく判定かを動的ツールチップで明示
   const concernLabel=el('rb-concern-label');
   if(concernLabel) concernLabel.setAttribute('data-info-text', fomcDate?`${fomcDate}のFOMC声明に基づく判定です。`:'FOMC声明日付が未取得です。');
-  const bar=el('regimeBar');
-  bar.style.borderColor=regime==='EASING'?'rgba(59,130,246,.4)':regime==='TIGHTENING'?'rgba(239,68,68,.4)':'var(--bdr)';
 }
 
 // ═══════════════════════════════════════════════════════
@@ -1151,15 +865,15 @@ function updateTicker() {
           const wd = new Date(t).getUTCDay(); if (wd !== 0 && wd !== 6) skipped++;
         }
       }
-      spCEl.textContent = `${sign}${chg.toFixed(2)} (${sign}${pct.toFixed(2)}%)` + (skipped ? ` vs ${prevAsof.slice(5)}` : '');
+      spCEl.textContent = `${sign}${chg.toFixed(2)} (${sign}${pct.toFixed(2)}%)` + (skipped ? `・${prevAsof.slice(5)} と比べて` : '');
       spCEl.title = prevAsof ? `${curAsof} の終値と ${prevAsof} の終値の差` : '';
-      spCEl.style.color = chg >= 0 ? 'var(--bull)' : 'var(--bear)';
+      spCEl.style.color = chg >= 0 ? 'var(--grn)' : 'var(--red)';
     } else {
       spCEl.textContent = '—';
     }
   }
 
-  if(yc!==null){const e1=el('tk-yc');if(e1)e1.textContent=(yc>=0?'+':'')+yc.toFixed(2)+'%';const e2=el('tk-yc-i');if(e2)e2.textContent=yc<TICKER_YC.inverted_below?'INVERTED':yc<TICKER_YC.flat_below?'FLAT':'NORMAL';}
+  if(yc!==null){const e1=el('tk-yc');if(e1)e1.textContent=(yc>=0?'+':'')+yc.toFixed(2)+'%';const e2=el('tk-yc-i');if(e2)e2.textContent=yc<TICKER_YC.inverted_below?'逆転（INVERTED）':yc<TICKER_YC.flat_below?'ほぼ平ら（FLAT）':'通常（NORMAL）';}
   if(hy!==null){const e1=el('tk-hy');if(e1)e1.textContent=hy.toFixed(2)+'%';}
 
   // Last update（[[MACRO-PULSE-TICKER-FUTURE-ROW-1]]: 今日以前の行だけを見る）
@@ -1289,17 +1003,27 @@ function trendDir3(ind, now) {
 
 // 8指標カードの表示用の固定の文言（名前・先行性・説明・閾値の表示）と、値の表示の形式。値・点数・判定（signal）・重み・観測日は
 // 計算せず、Python が書く 05_score_history.json の current を読む（[[DUPLICATE-RULES-ZERO-EPIC-1]] 規則11、2026-11-29）。並びがカードの並び
+// 判定の言葉と色（カードと位置の図で同じ）。緑＝前向き・黄＝中立・赤の枠線＝注意・赤の塗り＝後退シグナル
+const SIG_JA = {bull:'拡張', neutral:'中立', caution:'注意', bear:'後退シグナル'};
+const SIG_COLOR = {bull:'var(--grn)', neutral:'var(--amb)', caution:'var(--red)', bear:'var(--red)'};
+const threshJa = t => t.replace(/BULL/g,'拡張').replace(/NEUTRAL/g,'中立').replace(/CAUTION/g,'注意').replace(/BEAR/g,'後退');
+// 発表の表・AI の指標コメントに添える日本語名（指標の英語名は events.csv のまま出す）
+const IND_JA = {'Yield Curve 10Y-2Y':'長短金利差','HY Spread':'HYスプレッド','Philadelphia Fed Manufacturing':'フィラデルフィア連銀製造業','Chicago Fed National Activity':'シカゴ連銀全米活動指数',
+  'Sahm Rule Recession Indicator':'サームルール','Building Permits':'住宅着工許可件数','Michigan Consumer Sentiment':'ミシガン消費者信頼感','Initial Claims 4W MA':'新規失業保険申請（4週平均）','Initial Claims':'新規失業保険申請',
+  'Michigan Inflation 1Y':'ミシガン期待インフレ（1年）','Michigan Inflation 5Y':'ミシガン期待インフレ（5年）','NFP':'非農業部門雇用者数','Conference Board LEI':'景気先行指数','CB Consumer Confidence':'CB消費者信頼感'};
+const jaName = ind => IND_JA[ind] ? `<span class="ja">${IND_JA[ind]}</span>` : '';
+
 const CARD_META = [
-  {key:'yc', name:'YC 10Y-2Y', lead:'先行12ヶ月', desc:'10年債と2年債の金利差。逆イールド（マイナス）は景気後退の強力な先行指標。', thresh:'BULL≥+0.5% / BEAR<-0.5%', fmt:v=>(v>=0?'+':'')+v.toFixed(2)+'%'},
-  {key:'hy', name:'HY Spread', lead:'先行2ヶ月', desc:'ハイイールド債と国債の利回り差。信用リスクの高まりを示し、拡大時は景気後退のサイン。', thresh:'BULL≤3.5% / BEAR>6.0%', fmt:v=>v.toFixed(2)+'%'},
-  {key:'cbcc2', name:'Building Permits', lead:'先行3ヶ月', desc:'住宅着工許可件数。住宅投資と建設活動の先行指標。景気サイクルに敏感に反応する。', thresh:'BULL≥1500K / BEAR≤1100K', fmt:v=>v.toFixed(0)+'K'},
-  {key:'philly', name:'Philly Fed Mfg', lead:'先行3ヶ月', desc:'フィラデルフィア連銀製造業景況指数。0超が拡張、0未満が縮小を示す。製造業の先行指標。', thresh:'BULL≥+5 / BEAR<-10', fmt:v=>v.toFixed(1)},
-  {key:'cfnai', name:'CFNAI MA3', lead:'先行1ヶ月', desc:'シカゴ連銀全米活動指数（3ヶ月MA）。85の経済指標を統合した総合景気指数。', thresh:'BULL≥0 / BEAR<-0.7', fmt:v=>v.toFixed(2)},
-  {key:'claims', name:'Initial Claims', lead:'先行1ヶ月', desc:'新規失業保険申請件数4週移動平均。労働市場の健全性を示す週次指標。増加は雇用悪化のサイン。', thresh:'BULL≤215K / BEAR>300K', fmt:v=>(v/1000).toFixed(0)+'K'},
+  {key:'yc', ja:'長短金利差', name:'YC 10Y-2Y', lead:'先行12ヶ月', desc:'10年債と2年債の金利差。逆イールド（マイナス）は景気後退の強力な先行指標。', thresh:'BULL≥+0.5% / BEAR<-0.5%', fmt:v=>(v>=0?'+':'')+v.toFixed(2)+'%'},
+  {key:'hy', ja:'HYスプレッド', name:'HY Spread', lead:'先行2ヶ月', desc:'ハイイールド債と国債の利回り差。信用リスクの高まりを示し、拡大時は景気後退のサイン。', thresh:'BULL≤3.5% / BEAR>6.0%', fmt:v=>v.toFixed(2)+'%'},
+  {key:'cbcc2', ja:'住宅着工許可件数', name:'Building Permits', lead:'先行3ヶ月', desc:'住宅着工許可件数。住宅投資と建設活動の先行指標。景気サイクルに敏感に反応する。', thresh:'BULL≥1500K / BEAR≤1100K', fmt:v=>v.toFixed(0)+'K'},
+  {key:'philly', ja:'フィラデルフィア連銀製造業', name:'Philly Fed Mfg', lead:'先行3ヶ月', desc:'フィラデルフィア連銀製造業景況指数。0超が拡張、0未満が縮小を示す。製造業の先行指標。', thresh:'BULL≥+5 / BEAR<-10', fmt:v=>v.toFixed(1)},
+  {key:'cfnai', ja:'シカゴ連銀全米活動指数', name:'CFNAI MA3', lead:'先行1ヶ月', desc:'シカゴ連銀全米活動指数（3ヶ月MA）。85の経済指標を統合した総合景気指数。', thresh:'BULL≥0 / BEAR<-0.7', fmt:v=>v.toFixed(2)},
+  {key:'claims', ja:'新規失業保険申請', name:'Initial Claims', lead:'先行1ヶ月', desc:'新規失業保険申請件数4週移動平均。労働市場の健全性を示す週次指標。増加は雇用悪化のサイン。', thresh:'BULL≤215K / BEAR>300K', fmt:v=>(v/1000).toFixed(0)+'K'},
   // [[MACRO-TOOLTIP-THRESH-LABEL-MISMATCH-1]]対応: 本指標のステップ関数には 'bull' ティアが構造的に存在しない（最良でも 'neutral' 止まり）ため、
   // thresh は到達可能な最良ティア（NEUTRAL）の境界値を表示する
-  {key:'cbcc', name:'Michigan Sent.', lead:'先行2ヶ月', desc:'ミシガン大学消費者信頼感指数。消費者の現況認識と将来期待を測定。消費支出の先行指標。値は FRED の確定値のみで、約1か月遅れで入る（速報の手入力は使わない）。', thresh:'NEUTRAL≥90 / BEAR<60', fmt:v=>v.toFixed(1)},
-  {key:'sahm', name:'Sahm Rule', lead:'先行1ヶ月', desc:'サームルール不況指標。失業率の3ヶ月移動平均が過去12ヶ月の最低値より0.5pp以上上昇で不況シグナル。', thresh:'BULL<0.3 / BEAR≥0.5', fmt:v=>v.toFixed(2)},
+  {key:'cbcc', ja:'ミシガン消費者信頼感', name:'Michigan Sent.', lead:'先行2ヶ月', desc:'ミシガン大学消費者信頼感指数。消費者の現況認識と将来期待を測定。消費支出の先行指標。値は FRED の確定値のみで、約1か月遅れで入る（速報の手入力は使わない）。', thresh:'NEUTRAL≥90 / BEAR<75', fmt:v=>v.toFixed(1)},
+  {key:'sahm', ja:'サームルール', name:'Sahm Rule', lead:'先行1ヶ月', desc:'サームルール不況指標。失業率の3ヶ月移動平均が過去12ヶ月の最低値より0.5pp以上上昇で不況シグナル。', thresh:'BULL<0.3 / BEAR≥0.5', fmt:v=>v.toFixed(2)},
 ];
 
 // 現在の8指標カードの中身。計算しない（Python の current を読むだけ）。読めなければ null
@@ -1310,7 +1034,7 @@ function buildScoreCards() {
   const signals = CARD_META.map(m => {
     const i = byKey[m.key] || {};
     const has = i.value !== null && i.value !== undefined;
-    return {name:m.name, val:has ? m.fmt(i.value) : '—', score:has ? i.score : 50, signal:has ? i.signal : 'neutral',
+    return {name:m.name, ja:m.ja, val:has ? m.fmt(i.value) : '—', score:has ? i.score : 50, signal:has ? i.signal : 'neutral',
             weight:i.weight, lead:m.lead, desc:m.desc, thresh:m.thresh, obsDate:has ? i.date : null};
   });
   // 集計スコアは AI 週次解説の生成時に保存された値（WEEKLY_SNAPSHOT。[[MACRO-PULSE-3M-FORECAST-SNAPSHOT-MISMATCH-1]]）を正とし、
@@ -1327,8 +1051,8 @@ function renderPhaseGauge() {
 
   // 局面は、週次の保存（05_weekly_analysis.csv の phase。前の公開の局面から境目を2pt越えたときだけ切り替える
   // 〈common/step_rules.py::hysteresis、[[MARKETPULSE-REVIEW-EPIC-1]] 順4〉）があればそれを正とする。無い間は点数の段
-  const PH={'拡張':['phase-expand','景気は拡大局面','var(--grn)'],'踊り場':['phase-plateau','拡張と後退の境界付近','var(--acc)'],
-            '後退入口':['phase-edge','後退局面への移行シグナル','var(--amb)'],'後退':['phase-recession','景気後退の可能性が高い','var(--red)']};
+  const PH={'拡張':['phase-expand','景気は拡大局面','var(--grn)'],'踊り場':['phase-plateau','拡張と後退の境界付近','var(--amb)'],
+            '後退入口':['phase-edge','後退局面への移行シグナル','color-mix(in oklab,var(--red) 45%,transparent)'],'後退':['phase-recession','景気後退の可能性が高い','var(--red)']};
   let phase,phaseClass,phaseSub,trackColor;
   if(score===null){phase='データ不足';phaseClass='';phaseSub=`データ不足（使える指標の重み ${weightTotal}%）`;trackColor='transparent';}
   else{
@@ -1359,39 +1083,66 @@ function renderPhaseGauge() {
     el('pg-alert-msg').textContent=`後退シグナルが${bearCount}指標で点灯中。過去のパターンでは今後3〜6ヶ月以内に景気後退が確認されやすい局面です。`;
   } else { alertEl.style.display='none'; }
 
-  const dotColor={bull:'var(--grn)',neutral:'var(--mut)',caution:'var(--amb)',bear:'var(--red)'};
-  const badgeCls={bull:'bg-g',neutral:'bg-m',caution:'bg-a',bear:'bg-r'};
-  const badgeTxt={bull:'拡張',neutral:'中立',caution:'注意',bear:'後退シグナル'};
 
   // スコア確定後に比較バー更新
   renderCompareBar(score, phase);
 
-  el('pg-signals').innerHTML=signals.map(sg=>{
-    const dot=dotColor[sg.signal]||'var(--mut)';
-    const bcls=badgeCls[sg.signal]||'bg-m';
-    const btxt=badgeTxt[sg.signal]||'—';
-    const valColor=sg.signal==='bear'?'var(--red)':sg.signal==='caution'?'var(--amb)':sg.signal==='bull'?'var(--grn)':'var(--txt)';
-    return `<div class="pg-sig">
-      <div class="pg-sig-row1">
-        <span class="pg-sig-dot" style="background:${dot}"></span>
-        <span class="pg-sig-name">${sg.name}</span>
-      </div>
+  el('pg-signals').innerHTML=signals.map(sg=>`<div class="pg-sig" tabindex="0">
+      <span class="pg-sig-ja">${sg.ja}</span>
+      <span class="pg-sig-name">${sg.name}</span>
       <div class="pg-sig-row2">
-        <span class="pg-sig-val" style="color:${valColor}">${sg.val}</span>
-        <span class="pg-sig-badge badge ${bcls}">${btxt}</span>
-        <span class="pg-sig-lead">${sg.lead}</span>
+        <span class="pg-sig-val" style="color:${sg.val==='—'?'var(--mut)':SIG_COLOR[sg.signal]||'var(--txt)'}">${sg.val}</span>
+        <span class="pg-sig-badge tag sg-${sg.signal}">${SIG_JA[sg.signal]||'—'}</span>
       </div>
+      <span class="pg-sig-lead">${sg.lead}</span>
       <div class="pg-sig-tooltip">
-        <div class="pg-sig-tooltip-name">${sg.name}</div>
+        <div class="pg-sig-tooltip-name">${sg.ja}（${sg.name}）</div>
         <div class="pg-sig-tooltip-desc">${sg.desc||''}</div>
-        <div class="pg-sig-tooltip-row"><span>閾値</span><span>${sg.thresh||'—'}</span></div>
+        <div class="pg-sig-tooltip-row"><span>判定の境目</span><span>${sg.thresh?threshJa(sg.thresh):'—'}</span></div>
         <div class="pg-sig-tooltip-row"><span>先行性</span><span>${sg.lead}</span></div>
-        <div class="pg-sig-tooltip-row"><span>ウェイト</span><span>${sg.weight}%</span></div>
+        <div class="pg-sig-tooltip-row"><span>重み</span><span>${sg.weight}%</span></div>
         <div class="pg-sig-tooltip-row"><span>データの日付</span><span>${sg.obsDate||'—'}${sg.obsDate?'（観測日）':''}</span></div>
         <div class="pg-sig-tooltip-basis">閾値の根拠: ${THRESH_BASIS[sg.name]||'—'}</div>
       </div>
-    </div>`;
-  }).join('');
+    </div>`).join('');
+  renderBand(score, phase, phaseClass, signals);
+}
+
+// ═══════════════════════════════════════════════════════
+// 結論の帯（下の区画の値を写すだけ。新しい計算はしない）
+// ═══════════════════════════════════════════════════════
+function renderBand(score, phase, phaseClass, signals) {
+  const wk=WEEKLY_SNAPSHOT, cur=SCORE_CURRENT;
+  const color={'phase-expand':'var(--grn)','phase-plateau':'var(--amb)','phase-edge':'var(--red)','phase-recession':'var(--red)'}[phaseClass]||'var(--mut)';
+  el('macroBand').style.setProperty('--c', color);
+  const chg=wk&&wk.chg1w!==null?`、前の週報から ${wk.chg1w>0?'+':wk.chg1w<0?'':'±'}${wk.chg1w}`:'';
+  el('bd-phase').innerHTML=`<b class="${phaseClass}">${phase} ${score===null?'':score+'点'}</b>`+
+    (wk?`<span class="sub">（${escHtml(wk.analysis_date)} の週報${chg}）</span>`:'')+
+    (cur&&cur.score!==null&&cur.score!==undefined?`　最新の計算では <b>${cur.score}点</b><span class="sub">（${escHtml(cur.as_of)}。HOME に出る点数）</span>`:'');
+  const names=k=>signals.filter(s=>s.signal===k&&s.val!=='—').map(s=>s.ja);
+  const part=k=>{const a=names(k);return `<span class="tag sg-${k}">${SIG_JA[k]}</span> ${a.length}`+(a.length&&k!=='neutral'&&k!=='bull'?`（${a.join('・')}）`:'');};
+  el('bd-sig').innerHTML=['bear','caution','neutral','bull'].map(part).join('　');
+  if(cur&&cur.as_of){
+    el('cardsAsOf').textContent=`${cur.as_of} の計算`;
+    el('phaseDates').textContent=`（今の点数は ${wk?wk.analysis_date:'—'} の計算。下の8つの指標のカードは毎日更新で ${cur.as_of} の計算）`;
+  }
+}
+
+// 市場の買いの判断は、MARKET PULSE の BUY チェックリストの結論を読む（SCORE・HOME・PORTFOLIO などと同じ表し方）
+function buyVerdict(bc, fg) {
+  if (!bc) return { text: '—', cls: 'v-gray' };
+  const f = bc.fg_score ?? fg;
+  if (!bc.triggered) return { text: `点検しない（F&G ${f != null ? Math.round(f) : '—'}。25以下で点検）`, cls: 'v-gray' };
+  return { text: `${bc.action}（確認3つのうち${bc.points}つ）`, cls: (bc.action || '').startsWith('BUY') ? 'v-grn' : 'v-amb' };
+}
+async function loadMarketVerdict() {
+  try {
+    const r = await fetch('../market-pulse/data/latest.json?t=' + Date.now());
+    if (!r.ok) return;
+    const mkt = await r.json();
+    const bv = buyVerdict(mkt?.buy_checklist, mkt?.fear_greed?.score);
+    el('bd-mp').textContent = bv.text; el('bd-mp').className = 'sb-v ' + bv.cls;
+  } catch (e) { console.warn('market_pulse:', e); }
 }
 
 // ═══════════════════════════════════════════════════════
@@ -1422,20 +1173,15 @@ function renderL2() {
     {label:'Building Permits',labelJa:'住宅着工許可件数',key:'Building Permits',step:'cbcc2',fmt:v=>v.toFixed(0)+'K',rMin:500,rMax:2200},
   ].map(c => ({...c, ...stepMarkers(c.step)}));
 
-  const signalColor={BULL:'var(--grn)',CAUTION:'var(--amb)',NEUTRAL:'var(--mut)',BEAR:'var(--red)'};
 
   grid.innerHTML=L2_CFG.map(cfg=>{
     const val=latestActual(cfg.key);
-    if(val===null)return`<div class="l2-row"><div class="l2-row-top"><span class="l2-name">${cfg.label}</span><span class="l2-val" style="color:var(--mut)">—</span></div></div>`;
+    if(val===null)return`<div class="l2-row"><div class="l2-row-top"><span><span class="l2-ja">${cfg.labelJa}</span><span class="l2-name">${cfg.label}</span></span><span class="l2-val" style="color:var(--mut)">—</span></div></div>`;
+    const obs=new Date(idxLatestAsOf(cfg.key,now).dateMs).toISOString().slice(0,10);
 
     // カードと同じ段（トレンド補正も同じ）
-    const signal=stepSignal(cfg.step, val, trendDir3(cfg.key, now)).signal.toUpperCase();
-    const barColor={BULL:'var(--grn)',BEAR:'var(--red)',CAUTION:'var(--amb)',NEUTRAL:'var(--mut)'}[signal];
-    const barPct=cfg.dir==='right'
-      ? Math.max(0,Math.min(100,(val-cfg.bear)/(cfg.bull-cfg.bear)*100))
-      : Math.max(0,Math.min(100,(cfg.bear-val)/(cfg.bear-cfg.bull)*100));
-
-    const sc=signalColor[signal]||'var(--mut)';
+    const signal=stepSignal(cfg.step, val, trendDir3(cfg.key, now)).signal;
+    const sc=SIG_COLOR[signal]||'var(--mut)';
     const MARGIN=0.05;
     const rMin=cfg.rMin!==undefined?cfg.rMin:cfg.bear;
     const rMax=cfg.rMax!==undefined?cfg.rMax:cfg.bull;
@@ -1450,39 +1196,28 @@ function renderL2() {
     const bullPct=toP(normBull);
     const bearPct=toP(normBear);
     const midPct=toP(normMid);
-    // マーカー位置: 元の値から直接計算（dir:leftの反転に依存しない）
-    const rawBullPct=toP(cfg.bull);
-    const rawBearPct=toP(cfg.bear);
-    // 現在値左側(0～valPct)をシグナル色で塗りつぶし
-    const fillColor=signal==='BULL'?'rgba(16,185,129,.45)':signal==='BEAR'?'rgba(244,63,94,.45)':signal==='CAUTION'?'rgba(245,158,11,.35)':'rgba(100,116,139,.3)';
-    const trackBg='rgba(30,40,64,.6)';
-    // ラベル表示用
-    const bearThreshLabel=cfg.fmt(cfg.dir==='right'?cfg.bear:cfg.bull);
-    const bullThreshLabel=cfg.fmt(cfg.dir==='right'?cfg.bull:cfg.bear);
-    const jaLabel=cfg.labelJa||'';
+    // 目盛りの線と数字も、値と同じ向き（右＝拡張）にそろえて置く。以前は「小さいほど良い」3指標（HY・サームルール・失業保険）の
+    // 線と数字だけ元の向きのままで、値の位置と合っていなかった
+    const fill=signal==='bear'?60:signal==='caution'?30:signal==='bull'?45:35;
+    // 目盛りの数字は、両端の言葉（後退・拡張）と重ならない範囲に収める（線の位置は動かさない）
+    const lab=p=>`clamp(68px,${p}%,calc(100% - 80px))`;
     return`<div class="l2-row">
       <div class="l2-row-top">
-        <span style="display:flex;flex-direction:column;gap:1px">
-          <span class="l2-name">${cfg.label}</span>
-          <span style="font-family:var(--sans);font-size:9px;color:var(--mut);letter-spacing:.02em">${jaLabel}</span>
-        </span>
-        <span style="display:flex;align-items:baseline;gap:8px">
-          <span class="l2-val" style="color:${sc}">${cfg.fmt(val)}</span>
-          <span class="l2-meta" style="color:${sc}">${signal}</span>
-        </span>
+        <span><span class="l2-ja">${cfg.labelJa}</span><span class="l2-name">${cfg.label}</span><span class="l2-obs">${obs}</span></span>
+        <span class="l2-r"><span class="l2-val" style="color:${sc}">${cfg.fmt(val)}</span><span class="l2-meta tag sg-${signal}">${SIG_JA[signal]}</span></span>
       </div>
-      <div style="position:relative;height:10px;border-radius:3px;border:1px solid var(--bdr);background:${trackBg};margin-top:4px;overflow:hidden">
-        <div style="position:absolute;top:0;left:0;width:${valPct}%;height:100%;background:${fillColor};transition:width .6s ease"></div>
-        <div style="position:absolute;top:0;left:${rawBullPct}%;width:1px;height:100%;background:var(--grn);opacity:.6"></div>
-        <div style="position:absolute;top:0;left:${rawBearPct}%;width:1px;height:100%;background:var(--red);opacity:.6"></div>
-        <div style="position:absolute;top:0;left:${midPct}%;width:1px;height:100%;background:var(--mut);opacity:.5"></div>
-        <div style="position:absolute;top:0;left:calc(${valPct}% - 1px);width:3px;height:100%;background:${barColor};box-shadow:0 0 5px ${barColor}"></div>
+      <div class="l2-track">
+        <div style="left:0;width:${valPct}%;background:color-mix(in oklab,${sc} ${fill}%,transparent)"></div>
+        <div style="left:${bullPct}%;width:2px;background:var(--grn)"></div>
+        <div style="left:${bearPct}%;width:2px;background:var(--red)"></div>
+        <div style="left:${midPct}%;width:1px;background:var(--mut);opacity:.6"></div>
+        <div style="left:calc(${valPct}% - 1px);width:4px;background:var(--txt)"></div>
       </div>
-      <div style="display:flex;justify-content:space-between;margin-top:3px;position:relative">
-        <span style="font-family:var(--mono);font-size:8px;color:var(--red);opacity:.8">◀ BEAR</span>
-        <span style="font-family:var(--mono);font-size:8px;color:var(--mut);position:absolute;left:${rawBearPct}%;transform:translateX(-50%)">${cfg.fmt(cfg.dir==='right'?cfg.bear:cfg.bull)}</span>
-        <span style="font-family:var(--mono);font-size:8px;color:var(--mut);position:absolute;left:${rawBullPct}%;transform:translateX(-50%)">${cfg.fmt(cfg.dir==='right'?cfg.bull:cfg.bear)}</span>
-        <span style="font-family:var(--mono);font-size:8px;color:var(--grn);opacity:.8">BULL ▶</span>
+      <div class="l2-ends">
+        <span class="v-red">◀ 後退</span>
+        <span class="th" style="left:${lab(bearPct)}">${cfg.fmt(cfg.bear)}</span>
+        <span class="th" style="left:${lab(bullPct)}">${cfg.fmt(cfg.bull)}</span>
+        <span class="v-grn">拡張 ▶</span>
       </div>
     </div>`;
   }).join('');
@@ -1531,10 +1266,6 @@ function l3similarity(a,b){
   const maxDist=Math.sqrt(L3_INDICATORS.length*100*100);
   const raw=(1-dist/maxDist)*100;
   return Math.round(raw*100)/100; // 小数2桁精度で保持
-}
-
-function l3ScoreColor(s){
-  return s>=75?L3_COLORS.y2001.line:s>=60?L3_COLORS.y2019.line:s>=45?L3_COLORS.now.line:'#10b981';
 }
 
 // 指定日以前の最新値を取得
@@ -1624,7 +1355,7 @@ function resetL3Slider(){
   if(startIdx>=endIdx){onL3SliderInput(endIdx);return;}
 
   const btn=document.querySelector('button[onclick="resetL3Slider()"]');
-  if(btn){btn.disabled=true;btn.textContent='▶ 再生中...';}
+  if(btn){btn.disabled=true;btn.textContent='再生中…';}
 
   const duration=1800; // ms（変化点数に関わらず一定時間で再生）
   const startTime=performance.now();
@@ -1694,21 +1425,21 @@ function drawL3Chart(nowVals, isNow){
 
   chart.setOption({
     backgroundColor:'transparent',
-    tooltip:{trigger:'item',backgroundColor:'#111520',borderColor:'#1e2840',textStyle:{color:'#e2e8f0',fontSize:10,fontFamily:"'Space Mono',monospace"}},
-    legend:{bottom:0,textStyle:{color:'#64748b',fontSize:9,fontFamily:"'Space Mono',monospace"},itemWidth:10,itemHeight:6},
+    tooltip:{trigger:'item',backgroundColor:'#111520',borderColor:'#1e2840',textStyle:{color:'#e2e8f0',fontSize:11,fontFamily:"'Space Mono',monospace"}},
+    legend:{bottom:0,textStyle:{color:'#94a3b8',fontSize:11,fontFamily:"'Space Mono',monospace"},itemWidth:10,itemHeight:6},
     radar:{
       indicator:radarIndicators,
-      center:['50%','48%'],radius:'62%',
+      center:['50%','47%'],radius:chart.getWidth()<420?'45%':'60%',
       axisName:{
-        color:'#64748b',fontSize:9,fontFamily:"'Space Mono',monospace",lineHeight:14,
+        color:'#94a3b8',fontSize:11,fontFamily:"'Space Mono',monospace",lineHeight:14,
         formatter:(name)=>{
           const lines=name.split('\n');
           if(lines.length<2) return name;
           return '{label|'+lines[0]+'}\n{val|'+lines[1]+'}';
         },
         rich:{
-          label:{color:'#64748b',fontSize:9,fontFamily:"'Space Mono',monospace",lineHeight:13},
-          val:{color:'#e2e8f0',fontSize:10,fontFamily:"'Space Mono',monospace",fontWeight:700,lineHeight:14},
+          label:{color:'#94a3b8',fontSize:11,fontFamily:"'Space Mono',monospace",lineHeight:13},
+          val:{color:'#e2e8f0',fontSize:11,fontFamily:"'Space Mono',monospace",fontWeight:700,lineHeight:14},
         }
       },
       splitLine:{lineStyle:{color:'#1e2840'}},
@@ -1737,9 +1468,7 @@ function drawL3Chart(nowVals, isNow){
     mkRow('2019-11-01（後退入口局面）',sim2019,L3_COLORS.y2019.line,d2019)+
     mkRow('2001-09-01（ITバブル崩壊直前）',sim2001,L3_COLORS.y2001.line,d2001)+
     `<div class="l3-note">
-      各指標を 0（ベア）〜 100（ブル）に正規化し、<br>
-      ユークリッド距離から類似度を算出。<br>
-      数値は目安であり予測精度を保証しない。
+      各指標を 0（後退側）〜 100（拡張側）に正規化し、ユークリッド距離から類似度を算出。数値は目安であり予測精度を保証しない。
     </div>`;
 }
 
@@ -1831,10 +1560,10 @@ function renderScoreHistory() {
     [{yAxis:70},{yAxis:100}], // 後退
   ];
   const zoneColors = [
-    'rgba(16,185,129,0.04)',
-    'rgba(59,130,246,0.04)',
-    'rgba(245,158,11,0.06)',
-    'rgba(244,63,94,0.06)',
+    'rgba(16,185,129,0.07)',
+    'rgba(245,158,11,0.07)',
+    'rgba(244,63,94,0.07)',
+    'rgba(244,63,94,0.18)',
   ];
 
   let chart = echarts.getInstanceByDom(chartEl);
@@ -1845,17 +1574,17 @@ function renderScoreHistory() {
   const todayStr = localDateStr(today);
   chart.setOption({
     backgroundColor: 'transparent',
-    grid: {top:34, right:20, bottom:36, left:44},
+    grid: {top:56, right:34, bottom:28, left:34},
     legend: {
       data: [{name: SCORE_LINE_NAME, icon:'rect'}, {name: SCORE_DOT_NAME, icon:'circle'}],
-      top:0, left:44, itemWidth:14, itemHeight:8,
-      textStyle:{color:'#94a3b8', fontSize:9, fontFamily:"'Space Mono',monospace"},
+      top:0, left:0, itemWidth:14, itemHeight:8,
+      textStyle:{color:'#94a3b8', fontSize:11, fontFamily:"'Space Mono',monospace"},
     },
     tooltip: {
       trigger:'axis',
       backgroundColor:'#111520',
       borderColor:'#1e2840',
-      textStyle:{color:'#e2e8f0', fontSize:10, fontFamily:"'Space Mono',monospace"},
+      textStyle:{color:'#e2e8f0', fontSize:11, fontFamily:"'Space Mono',monospace"},
       formatter: params => {
         const line = params.find(x => x.seriesName === SCORE_LINE_NAME);
         const dot = params.find(x => x.seriesName === SCORE_DOT_NAME);
@@ -1863,23 +1592,23 @@ function renderScoreHistory() {
         if(!p) return '';
         const day = p.value[0];
         const rows = [];
-        if(line) rows.push(`再計算の参考値（今の基準）: <span style="color:${phaseColor(line.value[1])};font-weight:700">${line.value[1]}</span> <span style="color:#64748b">(${phaseLabel(line.value[1])})</span>`);
+        if(line) rows.push(`再計算の参考値（今の基準）: <span style="color:${phaseColor(line.value[1])};font-weight:700">${line.value[1]}</span> <span style="color:#94a3b8">(${phaseLabel(line.value[1])})</span>`);
         const rec = SCORE_HISTORY.find(x => x.date === day);
-        if(rec) rows.push(`当時の判定の記録: <span style="color:${phaseColor(rec.score)};font-weight:700">${rec.score}</span> <span style="color:#64748b">(${phaseLabel(rec.score)}・${rec.source === 'step_rules' ? '基準 STEP-RULES-1' : '旧基準・週次'})</span>`);
-        else rows.push('<span style="color:#64748b">当時の判定の記録: なし</span>');
-        return `<span style="font-family:var(--mono);font-size:9px;color:var(--mut)">${day}</span><br>` + rows.join('<br>') +
-               `<br><span style="color:#64748b;font-size:9px">※ 線＝今の基準で再計算した参考値／点＝当時の判定の記録</span>`;
+        if(rec) rows.push(`当時の判定の記録: <span style="color:${phaseColor(rec.score)};font-weight:700">${rec.score}</span> <span style="color:#94a3b8">(${phaseLabel(rec.score)}・${rec.source === 'step_rules' ? '基準 STEP-RULES-1' : '旧基準・週次'})</span>`);
+        else rows.push('<span style="color:#94a3b8">当時の判定の記録: なし</span>');
+        return `<span style="font-family:var(--mono);font-size:11px;color:var(--mut)">${day}</span><br>` + rows.join('<br>') +
+               `<br><span style="color:#94a3b8;font-size:11px">※ 線＝今の基準で再計算した参考値／点＝当時の判定の記録</span>`;
       }
     },
     xAxis: {
       type:'time',
-      axisLabel:{color:'#64748b', fontSize:9, fontFamily:"'Space Mono',monospace"},
+      axisLabel:{hideOverlap:true, formatter:{year:'{yyyy}年', month:'{M}月', day:'{M}/{d}'}, color:'#94a3b8', fontSize:11, fontFamily:"'Space Mono',monospace"},
       axisLine:{lineStyle:{color:'#1e2840'}},
       splitLine:{show:false},
     },
     yAxis: {
       type:'value', min:0, max:100,
-      axisLabel:{color:'#64748b', fontSize:9, fontFamily:"'Space Mono',monospace"},
+      axisLabel:{color:'#94a3b8', fontSize:11, fontFamily:"'Space Mono',monospace"},
       axisLine:{show:false},
       splitLine:{lineStyle:{color:'#1e2840', type:'dashed'}},
     },
@@ -1898,10 +1627,10 @@ function renderScoreHistory() {
         markArea:{
           silent:true,
           data: markAreasNormal,
-          itemStyle:{color:'rgba(244,63,94,0.13)'},
-          label:{show:true, position:'insideTop', fontSize:8,
-                 fontFamily:"'Space Mono',monospace", color:'rgba(244,63,94,0.7)',
-                 formatter: p => p.name || 'RECESSION'}
+          itemStyle:{color:'rgba(148,163,184,0.20)'},
+          label:{show:true, position:'insideTop', fontSize:11,
+                 fontFamily:"'Space Mono',monospace", color:'#cbd5e1',
+                 formatter: p => p.name || '後退期'}
         }
       },
       // NBER後退期帯（外生ショック: 黄色）
@@ -1910,10 +1639,10 @@ function renderScoreHistory() {
         markArea:{
           silent:true,
           data: markAreasExog,
-          itemStyle:{color:'rgba(245,158,11,0.10)'},
-          label:{show:true, position:'insideTop', fontSize:8,
-                 fontFamily:"'Space Mono',monospace", color:'rgba(245,158,11,0.7)',
-                 formatter: p => p.name || 'EXOG'}
+          itemStyle:{color:'rgba(148,163,184,0.12)'},
+          label:{show:true, position:'insideTop', fontSize:11,
+                 fontFamily:"'Space Mono',monospace", color:'#cbd5e1',
+                 formatter: p => p.name || '外からのショック'}
         }
       },
       // 当時の判定の記録（点）。線とは別の系列（記録の値は作り直さない）
@@ -1922,7 +1651,7 @@ function renderScoreHistory() {
         type:'line',
         data: records.map(p => ({value: [p[0], p[1]]})),
         lineStyle:{width:0},
-        itemStyle:{color:'#f59e0b', borderColor:'#0b0f1a', borderWidth:1},
+        itemStyle:{color:'#e8edf5', borderColor:'#0b0f1a', borderWidth:1},
         symbol:'circle',
         symbolSize:7,
         z:5,
@@ -1949,14 +1678,14 @@ function renderScoreHistory() {
         markLine:{
           silent:true, symbol:'none',
           data:[
-            ...(BASIS_START ? [{xAxis: BASIS_START, lineStyle:{color:'rgba(245,158,11,0.8)',type:'solid',width:1},
-              label:{formatter:'判定の基準を変更', color:'rgba(245,158,11,0.9)', fontSize:9, position:'insideEndTop', fontFamily:"'Space Mono',monospace"}}] : []),
+            ...(BASIS_START ? [{xAxis: BASIS_START, lineStyle:{color:'#cbd5e1',type:'solid',width:1},
+              label:{formatter:'判定の基準を変更', color:'#cbd5e1', fontSize:11, position:'end', rotate:0, align:'right', fontFamily:"'Space Mono',monospace"}}] : []),
             {yAxis:30, lineStyle:{color:'rgba(16,185,129,0.4)',type:'dashed',width:1},
-             label:{formatter:'30', color:'rgba(16,185,129,0.6)', fontSize:8, fontFamily:"'Space Mono',monospace"}},
-            {yAxis:52, lineStyle:{color:'rgba(59,130,246,0.4)',type:'dashed',width:1},
-             label:{formatter:'52', color:'rgba(59,130,246,0.6)', fontSize:8, fontFamily:"'Space Mono',monospace"}},
-            {yAxis:70, lineStyle:{color:'rgba(245,158,11,0.4)',type:'dashed',width:1},
-             label:{formatter:'70', color:'rgba(245,158,11,0.6)', fontSize:8, fontFamily:"'Space Mono',monospace"}},
+             label:{formatter:'30', color:'rgba(16,185,129,0.6)', fontSize:11, fontFamily:"'Space Mono',monospace"}},
+            {yAxis:52, lineStyle:{color:'rgba(244,63,94,0.4)',type:'dashed',width:1},
+             label:{formatter:'52', color:'rgba(244,63,94,0.8)', fontSize:11, fontFamily:"'Space Mono',monospace"}},
+            {yAxis:70, lineStyle:{color:'rgba(244,63,94,0.7)',type:'dashed',width:1},
+             label:{formatter:'70', color:'rgba(244,63,94,0.9)', fontSize:11, fontFamily:"'Space Mono',monospace"}},
           ]
         }
       }
@@ -2008,7 +1737,7 @@ function renderRecentSignals() {
   }
 
   if(!recent.length){
-    wrap.innerHTML='<div class="empty" style="padding:24px">直近90日間に発表された指標はありません</div>';
+    wrap.innerHTML='<div class="empty">直近90日間に発表された指標はありません</div>';
     return;
   }
 
@@ -2046,7 +1775,7 @@ function renderRecentSignals() {
       const isBullUp = BULL_UP.has(indName);
       const isBullDown = BULL_DOWN.has(indName);
 
-      prevHtml=`<span class="sig-prev">${fmtK(prevVal)}</span>`;
+      prevHtml=`<span class="neu">${fmtK(prevVal)}</span>`;
 
       if(abschg > threshold){
         const isUp = chg > 0;
@@ -2065,23 +1794,23 @@ function renderRecentSignals() {
     }
 
     return`<tr>
-      <td class="sig-date">${dstr}</td>
-      <td class="sig-ind">${indName}</td>
-      <td class="sig-val">${fmtK(actual)}</td>
-      <td class="sig-prev" style="text-align:right">${prevHtml}</td>
-      <td style="text-align:center">${dirHtml}</td>
-      <td class="sig-chg" style="text-align:right">${chgHtml}</td>
+      <td class="d">${dstr}</td>
+      <td class="sig-ind">${indName}${jaName(indName)}</td>
+      <td class="num sig-val">${fmtK(actual)}</td>
+      <td class="num">${prevHtml}</td>
+      <td class="c">${dirHtml}</td>
+      <td class="num sig-chg">${chgHtml}</td>
     </tr>`;
   }).join('');
 
-  wrap.innerHTML=`<table class="signals-table">
+  wrap.innerHTML=`<table class="tbl signals-table">
     <thead><tr>
-      <th>DATE</th>
-      <th>INDICATOR</th>
-      <th class="r">ACTUAL</th>
-      <th class="r">PREV</th>
-      <th style="text-align:center">DIR</th>
-      <th class="r">CHANGE</th>
+      <th>日付</th>
+      <th>指標</th>
+      <th class="r">値</th>
+      <th class="r">前回</th>
+      <th class="c">向き</th>
+      <th class="r">変化</th>
     </tr></thead>
     <tbody>${rows_html}</tbody>
   </table>`;
@@ -2108,8 +1837,13 @@ function renderSchedule(rows) {
 
   if(!visible.length){
     el('schedGrid').innerHTML='<div class="empty">今後2週間の予定はありません</div>';
+    el('bd-next').textContent='今後2週間の予定はありません';
     return;
   }
+
+  // 結論の帯: いちばん近い日の発表
+  const near=visible.filter(r=>r._date.getTime()===visible[0]._date.getTime()).map(r=>{const i=r['indicator']||r['指標名']||'—';return escHtml(IND_JA[i]||i);});
+  el('bd-next').textContent=visible[0]._date.toLocaleDateString('ja-JP',{month:'numeric',day:'numeric',weekday:'short'})+' '+[...new Set(near)].join('・');
 
   const rows_html=visible.map(r=>{
     const d=r._date;
@@ -2117,24 +1851,19 @@ function renderSchedule(rows) {
     const diffDays=Math.round((d-today)/86400000);
     const indName=r['indicator']||r['指標名']||'—';
     const trCls=isToday?'s-today':'';
-    const dot=diffDays<=3?'soon':'future';
     const dstr=d.toLocaleDateString('ja-JP',{month:'numeric',day:'numeric',weekday:'short'});
-    let daysTag;
-    if(isToday)daysTag=`<span class="si-days-tag today">TODAY</span>`;
-    else if(diffDays<=3)daysTag=`<span class="si-days-tag soon">+${diffDays}d</span>`;
-    else daysTag=`<span class="si-days-tag future">+${diffDays}d</span>`;
-    const cons=r.consensus&&r.consensus.trim()!==''?r.consensus.trim():null;
-    const consCell=cons?`<span style="font-family:var(--mono);font-size:11px;color:var(--acc)">${cons}</span>`:`<span style="color:var(--mut)">—</span>`;
+    const daysTag=isToday?'<b>今日</b>':`<span class="${diffDays<=3?'v-amb':'neu'}">あと${diffDays}日</span>`;
+    const consCell=escHtml((r.consensus||'').trim()||'—');
     return`<tr class="${trCls}">
-      <td style="font-family:var(--mono);font-size:11px;color:var(--mut);white-space:nowrap">${dstr}</td>
-      <td><span class="si-dot ${dot}"></span>${indName}</td>
-      <td>${daysTag}</td>
-      <td style="text-align:right">${consCell}</td>
+      <td class="d">${dstr}</td>
+      <td>${indName}${jaName(indName)}</td>
+      <td class="d">${daysTag}</td>
+      <td class="num">${consCell}</td>
     </tr>`;
   }).join('');
 
-  el('schedGrid').innerHTML=`<table class="sched-table">
-    <thead><tr><th>DATE</th><th>INDICATOR</th><th>DAYS</th><th style="text-align:right">CONSENSUS</th></tr></thead>
+  el('schedGrid').innerHTML=`<table class="tbl sched-table">
+    <thead><tr><th>日付</th><th>指標</th><th>あと何日</th><th class="r">市場予想</th></tr></thead>
     <tbody>${rows_html}</tbody>
   </table>`;
 }
@@ -2153,7 +1882,7 @@ function phaseLabel(score) {
 }
 
 function phaseColor(score){
-  return score<30?'var(--grn)':score<52?'var(--acc)':score<70?'var(--amb)':'var(--red)';
+  return score<30?'var(--grn)':score<52?'var(--amb)':'var(--red)';
 }
 
 // asOf（Date）の日のスコア。計算はしない（Python が書いた 05_score_history.json を読むだけ）。
@@ -2179,7 +1908,7 @@ function readScoreAsOf(asOf) {
 function renderCompareBar(currentScore, currentPhase) {
   const bar = el('compareBar');
   if(!bar) return;
-  bar.style.display = 'flex';
+  bar.style.display = 'grid';
 
 
   function fillCell(scoreId, deltaId, dateId, asOf, label) {
@@ -2189,7 +1918,7 @@ function renderCompareBar(currentScore, currentPhase) {
     const scoreEl=el(scoreId), deltaEl=el(deltaId), dateEl=el(dateId);
     if(score===null || refDate===null){
       scoreEl.textContent='—'; scoreEl.style.color='var(--mut)';
-      deltaEl.textContent='—'; deltaEl.className='cmp-delta-lg flat';
+      deltaEl.textContent='—'; deltaEl.className='cmp-delta cmp-delta-lg flat';
       dateEl.textContent=label;
       return;
     }
@@ -2198,7 +1927,7 @@ function renderCompareBar(currentScore, currentPhase) {
     scoreEl.style.color = phaseColor(score);
     const sign = diff>0?'+':'';
     deltaEl.textContent = `${sign}${diff}`;
-    deltaEl.className = 'cmp-delta-lg '+(diff>0?'up':diff<0?'dn':'flat');
+    deltaEl.className = 'cmp-delta cmp-delta-lg '+(diff>0?'up':diff<0?'dn':'flat');
     dateEl.textContent = refDate+' 時点 ('+phaseLabel(score)+') · '+SCORE_KIND_LABEL[rec.kind];
   }
 
@@ -2230,7 +1959,7 @@ function renderCustomCmp() {
   const labelEl = el('cmp-custom-label');
   if(score===null||refDate===null){
     scoreEl.textContent='—'; scoreEl.style.color='var(--mut)';
-    deltaEl.textContent='データなし'; deltaEl.className='cmp-delta flat';
+    deltaEl.textContent='データなし'; deltaEl.className='cmp-delta cmp-delta-lg flat';
     labelEl.textContent='データなし';
     return;
   }
@@ -2239,7 +1968,7 @@ function renderCustomCmp() {
   scoreEl.textContent = score;
   scoreEl.style.color = phaseColor(score);
   deltaEl.textContent = `${sign}${diff}`;
-  deltaEl.className = 'cmp-delta '+(diff>0?'up':diff<0?'dn':'flat');
+  deltaEl.className = 'cmp-delta cmp-delta-lg '+(diff>0?'up':diff<0?'dn':'flat');
   labelEl.textContent = refDate+' 時点 ('+phaseLabel(score)+') · '+SCORE_KIND_LABEL[rec.kind];
 }
 
@@ -2288,7 +2017,8 @@ function renderWeeklyAnalysis(rows) {
   // ここで再描画して整合させる。
   const snapScoreRaw = parseInt(latestRow.score);
   if(!isNaN(snapScoreRaw)){
-    WEEKLY_SNAPSHOT = { score: snapScoreRaw, phase: latestRow.phase || '', analysis_date: latestRow.analysis_date || '' };
+    WEEKLY_SNAPSHOT = { score: snapScoreRaw, phase: latestRow.phase || '', analysis_date: latestRow.analysis_date || '',
+      chg1w: isNaN(parseInt(latestRow.score_change_1w)) ? null : parseInt(latestRow.score_change_1w) };
     // 判定の基準を変えた日（basis の版が入った最初の週次の行）。スコア推移のグラフに縦線を引く
     const firstBasis = [...rows].filter(r=>r.basis).sort((a,b)=>(a.analysis_date||'').localeCompare(b.analysis_date||''))[0];
     BASIS_START = firstBasis ? firstBasis.analysis_date : null;
@@ -2302,22 +2032,14 @@ function renderWeeklyAnalysis(rows) {
     const surpriseList = surpriseRaw.split(';').map(s=>s.trim()).filter(s=>s.length>0);
     if(surpriseList.length > 0){
       banner.style.display = 'block';
-      const catClass = {
-        'インフレ': 'badge-inflation',
-        '雇用':     'badge-employment',
-        '景気':     'badge-economy',
-        '複合':     'badge-compound',
-      };
       bannerBody.innerHTML = surpriseList.map(alert => {
         // "[カテゴリ] テキスト" の形式からバッジ抽出
         const m = alert.match(/^\[([^\]]+)\]/);
         const cat = m ? m[1] : 'その他';
         const text = alert.replace(/^\[[^\]]+\]\s*/, '');
-        const baseCat = Object.keys(catClass).find(k => cat.startsWith(k)) || 'その他';
-        const badgeCls = catClass[baseCat] || 'badge-other';
         return `<div class="surprise-item">
-          <span class="surprise-badge ${badgeCls}">${cat}</span>
-          <span style="color:var(--txt)">${text}</span>
+          <span class="surprise-badge">${cat}</span>
+          <span>${text}</span>
         </div>`;
       }).join('');
     } else {
@@ -2328,7 +2050,7 @@ function renderWeeklyAnalysis(rows) {
   // 直近12週分のみ表示
   const display = sorted.slice(0, 12);
 
-  timeline.innerHTML = display.map((r, idx) => {
+  const cardHtml = display.map((r, idx) => {
     const date = r.analysis_date || '—';
     const score = parseInt(r.score) || 0;
     const phase = r.phase || '—';
@@ -2340,12 +2062,11 @@ function renderWeeklyAnalysis(rows) {
     const chg1m = parseInt(r.score_change_1m) || 0;
 
     // フェーズカラー
-    const phColor = score<30?'var(--grn)':score<52?'var(--acc)':score<70?'var(--amb)':'var(--red)';
-    const phBg = score<30?'rgba(16,185,129,.15)':score<52?'rgba(59,130,246,.15)':score<70?'rgba(245,158,11,.15)':'rgba(244,63,94,.15)';
+    const phColor = phaseColor(score);
+    const phTag = {'拡張':'sg-bull','踊り場':'sg-neutral','後退入口':'sg-caution','後退':'sg-bear'}[phase] || '';
 
-    // デルタ表示
-    const d1w = chg1w>0?`<span style="color:var(--red)">▲+${chg1w}</span>`:chg1w<0?`<span style="color:var(--grn)">▼${chg1w}</span>`:`<span style="color:var(--mut)">→0</span>`;
-    const d1m = chg1m>0?`<span style="color:var(--red)">▲+${chg1m}</span>`:chg1m<0?`<span style="color:var(--grn)">▼${chg1m}</span>`:`<span style="color:var(--mut)">→0</span>`;
+    // 前の週報・1か月前との差（点が上がる＝後退の危険が増える＝赤）
+    const dTxt = v => `<b class="${v>0?'dn':v<0?'up':'neu'}">${v>0?'+':v<0?'':'±'}${v}</b>`;
 
     // 日付をフォーマット
     const dObj = new Date(date);
@@ -2369,12 +2090,12 @@ function renderWeeklyAnalysis(rows) {
       if(!valStr || valStr==='N/A') return '';
       const v = parseFloat(valStr);
       if(isNaN(v)) return '';
-      if(Math.abs(v)<0.001) return `<span style="color:var(--mut);font-size:8px">±0</span>`;
+      if(Math.abs(v)<0.001) return `<span class="neu">±0</span>`;
       const positive = v > 0;
       const isGood = inverse ? !positive : positive;
       const col = isGood ? 'var(--grn)' : 'var(--red)';
       const fmt = Math.abs(v)>=100 ? Math.abs(v).toFixed(0) : Math.abs(v).toFixed(2);
-      return `<span style="color:${col};font-size:8px">${positive?'▲':'▼'}${fmt}</span>`;
+      return `<span style="color:${col}">${positive?'+':'−'}${fmt}</span>`;
     }
 
     // 指標コメント+差分チップを構築
@@ -2397,9 +2118,9 @@ function renderWeeklyAnalysis(rows) {
           if(d){
             const wBadge = deltaBadge(d.w, inv);
             const mBadge = deltaBadge(d.m, inv);
-            deltaHtml = `<div style="display:flex;gap:8px;margin-top:2px;font-family:var(--mono);font-size:8px;color:var(--mut)"><span>週${wBadge||'—'}</span><span>月${mBadge||'—'}</span></div>`;
+            deltaHtml = `<div class="ai-ind-d"><span>週${wBadge||'—'}</span><span>月${mBadge||'—'}</span></div>`;
           }
-          return `<div class="ai-ind-chip"><b>${name}</b>: ${comment}${deltaHtml}</div>`;
+          return `<div class="ai-ind-chip"><b>${name}</b>${jaName(name)}: ${comment}${deltaHtml}</div>`;
         }
         return `<div class="ai-ind-chip">${s.trim()}</div>`;
       });
@@ -2409,19 +2130,19 @@ function renderWeeklyAnalysis(rows) {
     // 最新の1件はデフォルトで開く
     const openCls = idx===0 ? 'open' : '';
 
-    return `<div class="ai-card ${openCls}" onclick="toggleAiCard(this)">
-      <div class="ai-card-header">
-        <div style="display:flex;align-items:center;gap:12px">
+    return `<div class="ai-card ${openCls}">
+      <div class="ai-card-header" role="button" tabindex="0" aria-expanded="${idx===0}">
+        <div class="ai-card-hl">
           <span class="ai-card-date">${dFmt}</span>
           <span class="ai-card-score" style="color:${phColor}">${score}</span>
-          <span class="ai-card-phase" style="background:${phBg};color:${phColor}">${phase}</span>
-          <span style="font-family:var(--mono);font-size:10px;color:var(--mut)">週${d1w} 月${d1m}</span>
+          <span class="ai-card-phase tag ${phTag}">${phase}</span>
+          <span class="ai-card-delta">週 ${dTxt(chg1w)}　月 ${dTxt(chg1m)}</span>
         </div>
-        <span class="ai-card-toggle">▼</span>
+        <span class="ai-card-toggle"></span>
       </div>
       <div class="ai-card-body">
-        ${idx===0 ? `<div style="font-family:var(--mono);font-size:9px;color:var(--mut);margin-bottom:8px;padding:4px 8px;border-left:2px solid var(--acc);background:color-mix(in oklab, var(--acc) 6%, transparent)">
-          このスコアは${dFmt}時点のものです（週次更新、次回は日曜更新後）。上部「景気後退リスク複合スコア」の数値・ゲージも同じ値を参照しています。
+        ${idx===0 ? `<div class="small" style="margin-bottom:8px">
+          この点数は${dFmt}時点のものです（週次更新、次回は日曜更新後）。①の局面・点数も同じ値を参照しています。
         </div>` : ''}
         <div class="ai-card-section">
           <div class="ai-card-section-label">総括</div>
@@ -2439,17 +2160,20 @@ function renderWeeklyAnalysis(rows) {
           <div class="ai-card-section-label">各指標コメント</div>
           ${indChipsHtml}
         </div>` : ''}
-        <div style="font-family:var(--mono);font-size:8px;color:var(--mut);margin-top:8px;text-align:right">
-          <span data-info="macro_ai_model_fallback">model: ${r.model||'—'}</span> | updated: ${r.updated_at||'—'}
+        <div class="ai-foot">
+          <span data-info="macro_ai_model_fallback">使ったモデル: ${r.model||'—'}</span>・作成: ${r.updated_at||'—'}（UTC）
         </div>
       </div>
     </div>`;
-  }).join('');
-}
-
-function toggleAiCard(card) {
-  // クリックされた要素が内部要素でなくカード自体の場合のみトグル
-  card.classList.toggle('open');
+  });
+  // 最新の1週だけ開き、過去はまとめてたたむ（2026-12-13 決定）
+  timeline.innerHTML = cardHtml[0] + (cardHtml.length > 1
+    ? `<details class="fold"><summary>過去の週報（${cardHtml.length - 1}週分）</summary>${cardHtml.slice(1).join('')}</details>` : '');
+  timeline.querySelectorAll('.ai-card-header').forEach(h => {
+    const toggle = () => h.setAttribute('aria-expanded', h.parentElement.classList.toggle('open'));
+    h.addEventListener('click', toggle);
+    h.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+  });
 }
 
 // ═══════════════════════════════════════════════════════
@@ -2577,17 +2301,17 @@ function renderLiquidityCards(rows) {
     const r = inverse ? 100 - rank : rank;
     const pct = Math.max(2, Math.min(98, r));
     const col = pct >= 70 ? 'var(--grn)' : pct <= 30 ? 'var(--red)' : 'var(--amb)';
-    return '<div style="position:relative;height:4px;background:var(--sur2);border-radius:2px;margin:6px 0 4px;">'
-      + '<div style="position:absolute;left:0;top:0;height:4px;width:' + pct + '%;background:' + col + ';border-radius:2px;transition:width .4s"></div>'
+    return '<div style="position:relative;height:5px;background:var(--bg);margin:6px 0 2px;">'
+      + '<div style="position:absolute;left:0;top:0;height:5px;width:' + pct + '%;background:' + col + '"></div>'
       + '</div>'
-      + '<div style="font-family:var(--mono);font-size:9px;color:var(--mut)">' + (label || ('過去データ内 ' + rank + 'パーセンタイル')) + '</div>';
+      + '<div class="liq-rank">' + (label || ('過去データ内 ' + rank + 'パーセンタイル')) + '</div>';
   }
 
   const cards = [
     {
       label: 'M2 マネーサプライ',
       val:   m2 !== null ? m2.toLocaleString('en-US', {maximumFractionDigits:1}) : '—',
-      unit:  'Billion USD',
+      unit:  '10億ドル',
       chg:   chgHtml(m2, m2Prev, d => (d/Math.abs(m2Prev||1)*100).toFixed(2)+'%', false),
       chgLabel: '前月比',
       date:  latest.date,
@@ -2598,9 +2322,9 @@ function renderLiquidityCards(rows) {
       comment: m2Comment(m2Rank, m2Vec),
     },
     {
-      label: 'NET LIQUIDITY',
+      label: 'NET流動性<small>NET LIQUIDITY</small>',
       val:   netLiq !== null ? netLiq.toFixed(2) : '—',
-      unit:  '兆 USD',
+      unit:  '兆ドル',
       chg:   chgHtml(netLiq, netLiqPrev, d => d.toFixed(3) + '兆', false),
       chgLabel: '前週比',
       date:  latest.date,
@@ -2624,7 +2348,7 @@ function renderLiquidityCards(rows) {
     {
       label: 'FRB バランスシート',
       val:   fed !== null ? (fed/1000000).toFixed(2) : '—',
-      unit:  '兆 USD',
+      unit:  '兆ドル',
       chg:   chgHtml(fed, fedPrev, d => (d/1000000).toFixed(3)+'兆', false),
       chgLabel: '前週比',
       date:  latest.date + (latest.h41_date ? '（H.4.1 ' + latest.h41_date + '）' : ''),
@@ -2661,12 +2385,12 @@ function renderLiquidityCards(rows) {
   }
   liqGridEl.innerHTML = cards.map(c => {
     const vecHtml = c.vec
-      ? '<span style="font-family:var(--mono);font-size:11px;color:'
+      ? '<span style="color:'
         + (c.vec.cls==='up'?'var(--grn)':c.vec.cls==='dn'?'var(--red)':'var(--mut)')
-        + ';margin-left:6px">' + c.vec.icon + ' ' + c.vec.label + '</span>'
+        + '">' + c.vec.icon + ' ' + c.vec.label + '</span>'
       : '';
     const commentHtml = c.comment
-      ? '<div style="font-size:11px;color:var(--mut);margin-top:6px;line-height:1.5;border-top:0.5px solid var(--bdr);padding-top:6px">'
+      ? '<div class="liq-cmt">'
         + c.comment + '</div>'
       : '';
     return `
@@ -2712,9 +2436,9 @@ function renderStealthCard(rows, latest) {
     if (cur === null || prev === null) return '<span style="color:var(--mut)">—</span>';
     const diff = (cur - prev) / divBy;
     const isPos = diff > 0;
-    const cls  = inverse ? (isPos ? 'var(--red)' : 'var(--grn)') : (isPos ? 'var(--grn)' : 'var(--red)');
+    const cls  = diff === 0 ? 'var(--mut)' : inverse ? (isPos ? 'var(--red)' : 'var(--grn)') : (isPos ? 'var(--grn)' : 'var(--red)');
     const sign = isPos ? '+' : '';
-    return `<span style="color:${cls};font-family:var(--mono);font-size:10px">${sign}${diff.toFixed(2)} ${unit}</span>`;
+    return `<span style="color:${cls};font-family:var(--mono)">${sign}${diff.toFixed(2)} ${unit}</span>`;
   }
 
   // DESIGN-12: 3層構造データ取得
@@ -2723,11 +2447,11 @@ function renderStealthCard(rows, latest) {
   const stealthAlerts = (latest.stealth_alert || '').split('|').map(s=>s.trim()).filter(s=>s.length>0);
 
   const badgeCls  = sig === 'supply' ? 'stealth-supply' : sig === 'absorb' ? 'stealth-absorb' : 'stealth-neutral';
-  const badgeTxt  = sig === 'supply' ? '▼ ステルス供給中' : sig === 'absorb' ? '▲ ステルス吸収中' : '→ 中立';
+  const badgeTxt  = sig === 'supply' ? '隠れた資金供給: あり' : sig === 'absorb' ? '隠れた資金吸収: あり' : '隠れた資金の動き: なし（中立）';
   const sigDesc   = sig === 'supply'
-    ? 'REPO残高減少・TGA減少・または準備預金増加 → FRBが表に出ない形で市場に流動性を供給'
+    ? 'REPO残高減少・TGA減少・または準備預金増加 → FRBが表に出ない形で市場に流動性を供給（ステルス供給）'
     : sig === 'absorb'
-    ? 'REPO残高増加かつTGA増加 → 市場から流動性が吸収されている'
+    ? 'REPO残高増加かつTGA増加 → 市場から流動性が吸収されている（ステルス吸収）'
     : '流動性の方向性は中立';
 
   const metrics = [
@@ -2735,7 +2459,7 @@ function renderStealthCard(rows, latest) {
       // rrp は Millions USD → 表示は /1000 で Billions
       label: 'REPO残高 (RRPONTSYD)',
       val:   rrp !== null ? (rrp / 1000).toFixed(1) : '—',
-      unit:  'B USD',
+      unit:  '10億ドル（B）',
       chg:   stealthChg(rrp, rrpPrev, 1000, 'B', true),   // 減少=良い → inverse
       desc:  '減少 → 資金が市場に還流（ステルス供給）',
     },
@@ -2743,7 +2467,7 @@ function renderStealthCard(rows, latest) {
       // rsv は Millions USD → 表示は /1000 で Billions
       label: '準備預金 (WRBWFRBL)',
       val:   rsv !== null ? (rsv / 1000).toFixed(0) : '—',
-      unit:  'B USD',
+      unit:  '10億ドル（B）',
       chg:   stealthChg(rsv, rsvPrev, 1000, 'B', false),  // 増加=良い
       desc:  '増加 → 銀行システムに流動性が多い',
     },
@@ -2751,7 +2475,7 @@ function renderStealthCard(rows, latest) {
       // tga は Millions USD → 表示は /1000 で Billions
       label: 'TGA残高 (WTREGEN)',
       val:   tga !== null ? (tga / 1000).toFixed(0) : '—',
-      unit:  'B USD',
+      unit:  '10億ドル（B）',
       chg:   stealthChg(tga, tgaPrev, 1000, 'B', true),   // 減少=良い → inverse
       desc:  '減少 → 財務省が市場に資金放出（ステルス供給）',
     },
@@ -2759,61 +2483,45 @@ function renderStealthCard(rows, latest) {
 
   // DESIGN-12: Layer 3 — NET流動性トレンドバッジ
   const layer3Color  = declineWeeks >= 3 ? 'var(--red)' : declineWeeks >= 1 ? 'var(--amb)' : 'var(--grn)';
-  const layer3Icon   = declineWeeks >= 3 ? '▼▼▼' : declineWeeks >= 2 ? '▼▼' : declineWeeks >= 1 ? '▼' : '→ 安定';
   const layer3Label  = declineWeeks >= 3 ? `NET流動性${declineWeeks}週連続減少` : declineWeeks >= 1 ? `NET流動性${declineWeeks}週減少` : 'NET流動性 安定';
 
   // DESIGN-12: 警戒アラートHTML
   const alertHtml = stealthAlerts.length > 0
-    ? `<div style="margin-top:8px;padding:7px 10px;border:1px solid rgba(248,113,113,.4);border-radius:5px;background:rgba(248,113,113,.08)">`
+    ? `<div class="st-alert">`
       + stealthAlerts.map(a =>
-          `<div style="font-family:var(--mono);font-size:9px;color:#f87171;line-height:1.6">⚠ ${a}</div>`
+          `<div>⚠ ${a}</div>`
         ).join('')
       + `</div>`
     : '';
   // M-5 STEP 2: WALCLが前週から増えていない週は、EASING関連の2つ（政策EASINGの効果が限定的・EASING認識の見直しを推奨）を判定しない
   const easingNaHtml = (latest.easing_check || '') === '適用外'
-    ? `<div style="margin-top:6px;font-family:var(--mono);font-size:9px;color:var(--mut);line-height:1.6">EASING関連の判定（効果が限定的・認識の見直し）: 適用外 — FRBバランスシート（WALCL）が前週から増えていない週は判定しない</div>`
+    ? `<div class="small">EASING（緩和）関連の判定（効果が限定的・認識の見直し）: 適用外 — FRBバランスシート（WALCL）が前週から増えていない週は判定しない</div>`
     : '';
 
+  el('bd-liq').innerHTML = `<span class="${sig==='supply'?'v-grn':sig==='absorb'?'v-red':'v-amb'}">${badgeTxt}</span>・<span style="color:${layer3Color}">${layer3Label}</span>`;
   return `<div class="stealth-card">
     <div class="stealth-header">
-      <span class="stealth-title" data-info="macro_fed_liquidity_terms">🕵️ ステルス流動性モニター（3層構造）</span>
-      <span class="stealth-badge ${badgeCls}">${badgeTxt}</span>
+      <span class="stealth-title" data-info="macro_fed_liquidity_terms">隠れた資金の動き（ステルス流動性モニター・3層構造）</span>
+      <span class="stealth-badge tag ${badgeCls}">${badgeTxt}</span>
     </div>
     <!-- DESIGN-12 Layer 1/2/3 -->
-    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:8px 0;border-bottom:1px solid var(--bdr);margin-bottom:8px">
-      <div>
-        <div style="font-family:var(--mono);font-size:8px;color:var(--mut);letter-spacing:.1em;margin-bottom:3px">LAYER 1 — FRB政策意図</div>
-        <div id="stealthLayer1" style="font-family:var(--mono);font-size:11px;font-weight:700;color:var(--acc)">—</div>
-        <div style="font-family:var(--mono);font-size:8px;color:var(--mut);margin-top:2px">fed_context.regime</div>
-      </div>
-      <div>
-        <div style="font-family:var(--mono);font-size:8px;color:var(--mut);letter-spacing:.1em;margin-bottom:3px">LAYER 2 — ステルス流動性</div>
-        <div style="font-family:var(--mono);font-size:11px;font-weight:700;color:${
-          sig==='supply'?'var(--grn)':sig==='absorb'?'var(--red)':'var(--mut)'}">${badgeTxt}</div>
-        <div style="font-family:var(--mono);font-size:8px;color:var(--mut);margin-top:2px">RRP${absorbWeeks>0?'吸収'+absorbWeeks+'週':''}・TGA動向</div>
-      </div>
-      <div>
-        <div style="font-family:var(--mono);font-size:8px;color:var(--mut);letter-spacing:.1em;margin-bottom:3px">LAYER 3 — NET流動性スコア</div>
-        <div style="font-family:var(--mono);font-size:11px;font-weight:700;color:${layer3Color}">${layer3Icon}</div>
-        <div style="font-family:var(--mono);font-size:8px;color:var(--mut);margin-top:2px">${layer3Label}</div>
-      </div>
+    <div class="st-3">
+      <div><div class="st-k">1層目: FRB の政策意図</div><div class="st-v" id="stealthLayer1">—</div><div class="st-n">FOMC の声明を AI が読んだ向き</div></div>
+      <div><div class="st-k">2層目: 隠れた資金の動き</div><div class="st-v" style="color:${sig==='supply'?'var(--grn)':sig==='absorb'?'var(--red)':'var(--amb)'}">${badgeTxt}</div><div class="st-n">RRP${absorbWeeks>0?'吸収'+absorbWeeks+'週':''}・TGA動向</div></div>
+      <div><div class="st-k">3層目: NET流動性の向き</div><div class="st-v" style="color:${layer3Color}">${layer3Label}</div><div class="st-n">前の週から続けて減った週の数</div></div>
     </div>
-    <div style="font-family:var(--mono);font-size:9px;color:var(--mut);line-height:1.5">${sigDesc}</div>
+    <div class="small">${sigDesc}</div>
     ${alertHtml}
     ${easingNaHtml}
-    <div class="stealth-metrics">
+    <div class="st-3">
       ${metrics.map(m => `<div class="stealth-metric">
         <div class="stealth-metric-label">${m.label}</div>
-        <div style="display:flex;align-items:baseline;gap:5px">
-          <div class="stealth-metric-val">${m.val}</div>
-          <div style="font-family:var(--mono);font-size:9px;color:var(--mut)">${m.unit}</div>
-        </div>
-        <div class="stealth-metric-chg">${m.chg} <span style="color:var(--mut)">前週比</span></div>
+        <div class="st-vr"><div class="stealth-metric-val">${m.val}</div><div class="st-unit">${m.unit}</div></div>
+        <div class="stealth-metric-chg">${m.chg} <span>前週比</span></div>
         <div class="stealth-metric-desc">${m.desc}</div>
       </div>`).join('')}
     </div>
-    <div style="font-family:var(--mono);font-size:9px;color:var(--mut);margin-top:2px">${latest.date}${latest.h41_date ? '（LAYER 2・3と警戒アラートは H.4.1 ' + latest.h41_date + '〈水曜〉と前週の比較）' : ''}</div>
+    <div class="small">${latest.date}${latest.h41_date ? '（2・3層目と警戒アラートは H.4.1 ' + latest.h41_date + '〈水曜〉と前週の比較）' : ''}</div>
   </div>`;
 }
 
@@ -2825,9 +2533,9 @@ function updateStealthLayer1() {
     .then(latest => {
       if (!latest) return;
       const regime = latest.regime || '—';
-      const color = regime === 'EASING' ? 'var(--grn)' : regime === 'TIGHTENING' ? 'var(--red)' : 'var(--acc)';
-      el1.style.color = color;
-      el1.textContent = regime;
+      const ja = REGIME_JA[regime];
+      el1.className = 'st-v ' + (ja ? ja[2] : 'v-gray');
+      el1.textContent = ja ? `${ja[0]}（${regime}）` : regime;
     }).catch(() => {});
 }
 
@@ -2868,149 +2576,18 @@ async function loadLiquidityData() {
 // INIT
 // ═══════════════════════════════════════════════════════
 document.addEventListener('DOMContentLoaded', () => {
-  updateTs();
   loadFedContext();
+  loadMarketVerdict();
   loadSchedule();
   loadCSVData();
   loadWeeklyAnalysis();
   loadLiquidityData();
-  setInterval(()=>{updateTs();},60000);
+  el('reloadBtn').addEventListener('click', () => loadCSVData(true));
 });
 </script>
+  <script src="../../common/site-header.js"></script>
   <script src="../../common/site-nav.js"></script>
   <script src="../../common/info-tooltip.js"></script>
 
-<script>
-(function () {
-  function init() {
-    var shell = document.querySelector('.shell');
-    if (!shell || shell.dataset.v3Applied) return;
-    shell.dataset.v3Applied = '1';
-
-    // 1) .sec 各要素にテキスト内容で ID を付与
-    shell.querySelectorAll('.sec').forEach(function (el) {
-      if (el.id) return;
-      var t = (el.textContent || '').trim();
-      if (/景気フェーズ|景気予測/.test(t)) el.id = 'sec-phase';
-      else if (/流動性/.test(t)) el.id = 'sec-liq';
-      else if (/各指標の現在地/.test(t)) el.id = 'sec-l2';
-      else if (/SCORE.*推移|RECESSION RISK.*推移/.test(t)) el.id = 'sec-history';
-      else if (/類似度/.test(t)) el.id = 'sec-l3';
-      else if (/直近の動き/.test(t)) el.id = 'sec-signals';
-      else if (/スケジュール/.test(t)) el.id = 'sec-sched';
-    });
-
-    // 2) バナー生成
-    function banner(cls, tag, title, sub) {
-      var d = document.createElement('div');
-      d.className = 'v3-banner ' + cls;
-      d.innerHTML =
-        '<span class="v3-banner-tag">' + tag + '</span>' +
-        '<span class="v3-banner-title">' + title + '</span>' +
-        '<span class="v3-banner-sub">' + sub + '</span>';
-      return d;
-    }
-
-    // [[MACRO-PULSE-3M-FORECAST-SNAPSHOT-MISMATCH-1]]: 「3M FORECAST /
-    // 3か月先のマクロ予測」は、時間シフトした予測計算が存在しないにも
-    // かかわらず「未来の値」であるかのような誤解を招いていたため是正。
-    // 実態はAIウィークリーコメンタリーと同じ、週次算出の複合スコア。
-    var hero   = banner('v3-hero-banner', 'COMPOSITE SCORE',
-                        '景気後退リスク複合スコア',
-                        '8つの景気指標（長短金利差・HYスプレッド・フィラデルフィア連銀製造業 等。先行指標と一致指標を含む）を統合したスコア。AIウィークリーコメンタリーと同一の値（週次算出）。');
-    var now    = banner('v3-now-banner', 'NOW',
-                        '足許の状況',
-                        'FED 金融政策・実勢金利・流動性。予測ではなく現時点の市場環境。');
-    var detail = banner('v3-detail-banner', 'DETAIL',
-                        '指標別の詳細・過去比較',
-                        '各指標の現在地、スコア履歴、過去の後退局面との類似度、直近の発表実績。');
-
-    // 3) main / side カラムを生成
-    var dash = document.createElement('div');
-    dash.className = 'v3-dash';
-    var main = document.createElement('div');
-    main.className = 'v3-main';
-    var side = document.createElement('div');
-    side.className = 'v3-side';
-    dash.appendChild(main);
-    dash.appendChild(side);
-
-    // 4) 既存のチャイルドを分類して詰める
-    //    header, notice, ticker(上部の小バー) は shell 直下に残す。
-    //    main: hero + phase関連 + now + regime/ticker/liq + detail + 詳細群
-    //    side: AI コメント + 今後の発表
-    var children = Array.from(shell.children);
-    var preserved = [];   // header, notice — shell 直下に残す
-    var sideItems = [];   // ai-wrap, sec-sched, sched-wrap
-    var rest = [];        // それ以外（main col 行き）
-
-    children.forEach(function (c) {
-      if (c.tagName === 'HEADER' || c.classList.contains('notice')) {
-        preserved.push(c);
-      } else if (c.classList.contains('ai-wrap') ||
-                 c.id === 'sec-sched' ||
-                 c.classList.contains('sched-wrap')) {
-        sideItems.push(c);
-      } else {
-        rest.push(c);
-      }
-    });
-
-    // 5) main を組み立てる：hero → (phase-wrap, compareBar) → now → (regime-bar, ticker, liq-wrap) → detail → 残り（l2/score/l3/signals）
-    function findFirst(arr, predicate) {
-      for (var i = 0; i < arr.length; i++) { if (predicate(arr[i])) return arr[i]; }
-      return null;
-    }
-    function take(arr, predicate) {
-      for (var i = 0; i < arr.length; i++) {
-        if (predicate(arr[i])) {
-          var el = arr[i];
-          arr.splice(i, 1);
-          return el;
-        }
-      }
-      return null;
-    }
-
-    // 上段：先行指標
-    main.appendChild(hero);
-    var phase    = take(rest, function(e){ return e.id === 'phaseGauge' || e.classList.contains('phase-wrap'); });
-    var compare  = take(rest, function(e){ return e.id === 'compareBar'; });
-    if (phase)   main.appendChild(phase);
-    if (compare) main.appendChild(compare);
-
-    // 中段：足許の状況
-    main.appendChild(now);
-    var regime = take(rest, function(e){ return e.id === 'regimeBar' || e.classList.contains('regime-bar'); });
-    var ticker = take(rest, function(e){ return e.classList.contains('ticker'); });
-    var liq    = take(rest, function(e){ return e.classList.contains('liq-wrap'); });
-    if (regime) main.appendChild(regime);
-    if (ticker) main.appendChild(ticker);
-    if (liq)    main.appendChild(liq);
-
-    // 下段：詳細分析
-    main.appendChild(detail);
-    // rest に残っている要素を全て push（順序保持）
-    rest.forEach(function(e){ main.appendChild(e); });
-
-    // 6) side: AI が先、スケジュールが下
-    var ai     = sideItems.find(function(e){ return e.classList.contains('ai-wrap'); });
-    var schedS = sideItems.find(function(e){ return e.id === 'sec-sched'; });
-    var schedW = sideItems.find(function(e){ return e.classList.contains('sched-wrap'); });
-    if (ai)     side.appendChild(ai);
-    if (schedS) side.appendChild(schedS);
-    if (schedW) side.appendChild(schedW);
-
-    // 7) shell: header → notice → dash の順に
-    preserved.forEach(function(p){ shell.appendChild(p); }); // すでに detach されている要素も含め appendChild で末尾へ
-    shell.appendChild(dash);
-  }
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
-  } else {
-    init();
-  }
-})();
-</script>
 </body>
 </html>

@@ -4,7 +4,7 @@
 - 画面が読む data/05_signal_steps.json が common/step_rules.py の表（MACRO_SIGNAL_STEPS）・ティッカーの境目と同じであること
   （画面は表の写しを持たない。規則12・13）
 - 実ブラウザ（Playwright）で、8指標それぞれの値と直近3点の向きを動かし、実際に描かれたカードの文言（拡張・中立・注意・後退シグナル）と
-  ヘルスバーの判定（BULL・NEUTRAL・CAUTION・BEAR）が全ての値で一致すること。Playwright・chromium が無い環境では飛ばす
+  ヘルスバーの判定（同じ4語）が全ての値で一致すること。Playwright・chromium が無い環境では飛ばす
 """
 import importlib.util
 import json
@@ -34,7 +34,7 @@ INDS = [
     ("cbcc", "Michigan Consumer Sentiment", "Michigan Sent.", "Michigan Sentiment", (50.0, 110.0)),
     ("cbcc2", "Building Permits", "Building Permits", "Building Permits", (500.0, 2200.0)),
 ]
-CARD_TO_BAR = {"拡張": "BULL", "中立": "NEUTRAL", "注意": "CAUTION", "後退シグナル": "BEAR"}
+CARD_LABELS = {"拡張", "中立", "注意", "後退シグナル"}  # 2026-12-27: ヘルスバーもカードと同じ日本語の4語にそろえた
 
 
 STEPS_JSON = HTML.parent / "data" / "05_signal_steps.json"
@@ -121,7 +121,7 @@ def test_card_and_healthbar_agree_for_all_values(page):
       }
       return out;
     }""", cases)
-    mismatch = [r for r in res if CARD_TO_BAR.get(r[3]) != r[4]]
+    mismatch = [r for r in res if r[3] not in CARD_LABELS or r[3] != r[4]]
     by_key = {}
     for k, v, tr, c, b in mismatch:
         by_key.setdefault(k, []).append((round(v, 4), tr, c, b))

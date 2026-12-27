@@ -1,6 +1,6 @@
 """MACRO PULSE 全画面要素の実ブラウザ確認（2026-10-03 新設、指示書 M-1 STEP 4）
 
-SYSTEM_MAP.md「MACRO PULSE 全画面要素（MAC-01〜MAC-48）」の48要素について、
+SYSTEM_MAP.md「MACRO PULSE 全画面要素（MAC-01〜MAC-49）」の要素（MAC-01 は 2026-12-27 に外した）について、
 生データ（docs/market-monitor/macro-pulse/data/ のCSV・JSON）から本スクリプトが
 独立に計算した表示期待値と、実ブラウザ（Playwright・Chromium）の描画値を突き合わせる。
 
@@ -440,7 +440,7 @@ class Model:
         if mi is not None:
             lab = js_fixed(mi, 1)
             s, g = step_sig(STEPS, "cbcc", mi)
-        sig.append(dict(key="cbcc", name="Michigan Sent.", val=lab, score=s, signal=g, weight=8, lead="先行2ヶ月", thresh="NEUTRAL≥90 / BEAR<60", obs=dates["cbcc"]))
+        sig.append(dict(key="cbcc", name="Michigan Sent.", val=lab, score=s, signal=g, weight=8, lead="先行2ヶ月", thresh="NEUTRAL≥90 / BEAR<75", obs=dates["cbcc"]))
         sa = v["sahm"]
         s, g, lab = 50, "neutral", "—"
         if sa is not None:
@@ -525,13 +525,16 @@ COLLECT_JS = r"""() => {
   const q = s => document.querySelector(s);
   const qa = s => Array.from(document.querySelectorAll(s));
   const out = {};
-  out.ts = T(q('#ts')); out.lastUpdated = T(q('#last-updated')); out.notice = T(q('#nmsg'));
-  out.rb = {regime: T(q('#rb-regime')), src: T(q('#rb-regime-src')), ff: T(q('#rb-ff')), exp: T(q('#rb-exp')),
+  // 指標名のセルは英語名＋日本語名（.ja）。突き合わせには英語名だけを使い、日本語名は別に採る
+  const C = c => { const k = c.cloneNode(true); k.querySelectorAll('.ja').forEach(x => x.remove()); return T(k); };
+  out.lastUpdated = T(q('#last-updated')); out.notice = T(q('#nmsg'));
+  out.band = {mp: T(q('#bd-mp')), phase: T(q('#bd-phase')), sig: T(q('#bd-sig')), fed: T(q('#bd-fed')), liq: T(q('#bd-liq')), next: T(q('#bd-next'))};
+  out.rb = {regime: T(q('#rb-regime')), regimeJa: T(q('#rb-regime-ja')), src: T(q('#rb-regime-src')), ff: T(q('#rb-ff')), exp: T(q('#rb-exp')),
             cuts: T(q('#rb-cuts')), concern: T(q('#rb-concern')), reason: T(q('#rb-reason')),
             concernTip: q('#rb-concern-label') ? q('#rb-concern-label').getAttribute('data-info-text') : null};
   out.tk = {sp: T(q('#tk-sp')), spc: T(q('#tk-sp-c')), yc: T(q('#tk-yc')), yci: T(q('#tk-yc-i')), hy: T(q('#tk-hy')),
             last: T(q('#tk-last')), src: T(q('#tk-src'))};
-  out.liqCards = qa('#liqGrid .liq-card').map(c => ({label: T(c.querySelector('.liq-card-label')),
+  out.liqCards = qa('#liqGrid .liq-card').map(c => ({label: (() => { const k = c.querySelector('.liq-card-label').cloneNode(true); k.querySelectorAll('small').forEach(x => x.remove()); return T(k); })(),
       val: T(c.querySelector('.liq-card-val')), unit: T(c.querySelector('.liq-card-unit')),
       chg: T(c.querySelector('.liq-card-chg')), row: T(c.querySelector('.liq-card-chg-row')),
       date: T(c.querySelector('.liq-card-date')), text: (c.innerText || '').replace(/\s+/g, ' ')}));
@@ -559,7 +562,7 @@ COLLECT_JS = r"""() => {
       open: c.classList.contains('open'), chips: c.querySelectorAll('.ai-ind-chip').length,
       sections: Array.from(c.querySelectorAll('.ai-card-section-label')).map(x => T(x)),
       foot: (c.querySelector('.ai-card-body > div:last-child') || {}).textContent}));
-  out.aiNote = T(q('.ai-wrap > div:nth-child(2)'));
+  out.aiNote = T(q('.ai-note'));
   out.aiTitle = T(q('.ai-title'));
   out.l2 = qa('#l2Grid .l2-row').map(r => ({name: T(r.querySelector('.l2-name')), val: T(r.querySelector('.l2-val')),
       sig: T(r.querySelector('.l2-meta')), text: (r.innerText || '').replace(/\s+/g, ' ')}));
@@ -568,16 +571,16 @@ COLLECT_JS = r"""() => {
     out.history = line.map(p => p.value);
     try { out.historyTipLast = o.tooltip[0].formatter([{seriesName: s[s.length - 1].name, value: line[line.length - 1].value}]);
           out.historyTipFirst = o.tooltip[0].formatter([{seriesName: s[s.length - 1].name, value: line[0].value}]); } catch (e) { out.historyTipErr = String(e); }
-    out.historyNber = (s.find(x => x.markArea && x.markArea.itemStyle && x.markArea.itemStyle.color === 'rgba(244,63,94,0.13)') || {markArea: {data: []}}).markArea.data.length; }
+    out.historyNber = (s.find(x => x.markArea && x.markArea.itemStyle && x.markArea.itemStyle.color === 'rgba(148,163,184,0.20)') || {markArea: {data: []}}).markArea.data.length; }
   const l3 = echarts.getInstanceByDom(document.getElementById('l3Chart'));
   if (l3) { const o = l3.getOption(); out.radar = {indicators: o.radar[0].indicator.map(i => i.name), series: o.series[0].data.map(d => ({name: d.name, value: d.value}))}; }
   out.l3Scores = qa('#l3Scores .l3-score-row').map(r => ({era: T(r.querySelector('.l3-score-era')), pct: T(r.querySelector('.l3-score-pct')), desc: T(r.querySelector('.l3-score-desc'))}));
   out.l3Note = T(q('#l3Scores .l3-note'));
   out.slider = {max: q('#l3Slider') ? q('#l3Slider').max : null, value: q('#l3Slider') ? q('#l3Slider').value : null, date: T(q('#l3SliderDate'))};
-  out.signals = qa('#recentSignals tbody tr').map(r => Array.from(r.cells).map(c => T(c)));
-  out.signalsTitle = T(q('.signals-title')); out.signalsSec = qa('.sec').map(x => T(x)).find(t => /直近の動き/.test(t)) || null;
-  out.sched = qa('#schedGrid tbody tr').map(r => Array.from(r.cells).map(c => T(c)));
-  out.banners = qa('.v3-banner').map(b => (b.innerText || '').replace(/\s+/g, ' ').trim());
+  out.signals = qa('#recentSignals tbody tr').map(r => Array.from(r.cells).map(C));
+  out.signalsTitle = T(q('.signals-title')); out.signalsSec = T(q('.signals-sec'));
+  out.sched = qa('#schedGrid tbody tr').map(r => Array.from(r.cells).map(C));
+  out.sections = qa('section.card > h2 > span').map(x => T(x)); out.phaseLead = T(q('#phaseLead'));
   out.liqNote = T(q('.liq-note'));
   return out;
 }"""
@@ -624,6 +627,9 @@ def collect(now_ms: int) -> tuple[dict, list, dict]:
             page.dispatch_event("#cmpDateInput", "change")
             page.wait_for_timeout(200)
             extra["custom"] = page.evaluate("() => ({score: document.querySelector('#cmp-custom-score').textContent, delta: document.querySelector('#cmp-custom-delta').textContent, label: document.querySelector('#cmp-custom-label').textContent})")
+            page.click("#reloadBtn")
+            page.wait_for_function("() => /読み直しました/.test(document.querySelector('#nmsg').textContent)", timeout=30000)
+            extra["reloadNotice"] = page.evaluate("() => document.querySelector('#nmsg').textContent.trim()")
             browser.close()
         return dom, logs, extra
     finally:
@@ -641,20 +647,18 @@ def compare(m: Model, dom: dict, extra: dict) -> list[Result]:
         R.append(Result(i, el, exp, act, ok, layer, note))
 
     now = m.now
-    # MAC-01 ヘッダー時刻（ブラウザの現在時刻、データではない）
-    d = local_dt(now)
-    add("MAC-01", "ヘッダー時刻 #ts", f"{d.year}/{d.month}/{d.day} {d.hour}:{d.minute:02d}:{d.second:02d}", dom["ts"],
-        note="閲覧時刻であり基準日ではない")
+    # MAC-01（ヘッダーの閲覧時刻）は 2026-12-27 の共通化で外した（日付は「最終更新」の1か所だけ）
     # MAC-02 最終更新
     g = datetime.fromisoformat(m.meta["generated_at"]).astimezone(JST)
     add("MAC-02", "最終更新 #last-updated", g.strftime("%Y/%m/%d %H:%M") + " JST", dom["lastUpdated"])
-    # MAC-03 通知
-    add("MAC-03", "読込通知 #notice", f"{len(m.events)}行ロード完了 → 05_events.csv", dom["notice"])
+    # MAC-03 通知（2026-12-27 から、開いた時は出さない。「読み直す」を押した時と、読み込みに失敗した時だけ出す）
+    add("MAC-03", "読込通知 #notice（「読み直す」の後）", ["", f"指標のデータを読み直しました（{len(m.events):,}行）"], [dom["notice"], extra["reloadNotice"]])
 
     # MAC-04〜08 REGIMEバー
     fed = sorted(m.fed, key=lambda r: r.get("record_date") or "", reverse=True)[0]
     reg = (fed.get("regime") or "BALANCED").upper()
-    add("MAC-04", "REGIME", [reg, fed.get("regime_source", "")], [dom["rb"]["regime"], dom["rb"]["src"]])
+    reg_ja = {"EASING": "緩和", "BALANCED": "どちらでもない", "TIGHTENING": "引き締め"}
+    add("MAC-04", "REGIME", [reg, reg_ja.get(reg, reg), fed.get("regime_source", "")], [dom["rb"]["regime"], dom["rb"]["regimeJa"], dom["rb"]["src"]])
     ff = parse_float(fed.get("ff_current"))
     add("MAC-05", "FF RATE", "—" if ff is None else js_fixed(ff, 3) + "%", dom["rb"]["ff"])
     ex = parse_float(fed.get("zq_rate"))
@@ -684,14 +688,14 @@ def compare(m: Model, dom: dict, extra: dict) -> list[Result]:
         add("MAC-09", "S&P500 #tk-sp", js_locale(cur, 2, 2), dom["tk"]["sp"],
             note=f"期待=05_events.csv の sp500_t0_asof {cur_d} の終値。events.csvの未来日付の行={future_rows}（画面は使わない）")
         add("MAC-10", "S&P500 前営業日比 #tk-sp-c",
-            f"{sign}{js_fixed(chg, 2)} ({sign}{js_fixed(pct, 2)}%)" + (f" vs {prev_d[5:]}" if skipped else ""), dom["tk"]["spc"],
-            note=f"期待={prev_d}→{cur_d}（05_events.csv の sp500_t0_asof の観測日順。間の平日があれば「vs 月-日」）")
+            f"{sign}{js_fixed(chg, 2)} ({sign}{js_fixed(pct, 2)}%)" + (f"・{prev_d[5:]} と比べて" if skipped else ""), dom["tk"]["spc"],
+            note=f"期待={prev_d}→{cur_d}（05_events.csv の sp500_t0_asof の観測日順。間の平日があれば「月-日 と比べて」）")
     else:
         add("MAC-09", "S&P500 #tk-sp", None, dom["tk"]["sp"], passed=None, note="05_events.csv に sp500_t0_asof のある行が2つ未満（判定不能）")
         add("MAC-10", "S&P500 前営業日比 #tk-sp-c", None, dom["tk"]["spc"], passed=None, note="同上")
     yc = m.latest_val("Yield Curve 10Y-2Y", now)
     add("MAC-11", "10Y-2Y #tk-yc/#tk-yc-i",
-        [("+" if yc >= 0 else "") + js_fixed(yc, 2) + "%", "INVERTED" if yc < _ticker_yc()["inverted_below"] else "FLAT" if yc < _ticker_yc()["flat_below"] else "NORMAL"] if yc is not None else ["—", "—"],
+        [("+" if yc >= 0 else "") + js_fixed(yc, 2) + "%", "逆転（INVERTED）" if yc < _ticker_yc()["inverted_below"] else "ほぼ平ら（FLAT）" if yc < _ticker_yc()["flat_below"] else "通常（NORMAL）"] if yc is not None else ["—", "—"],
         [dom["tk"]["yc"], dom["tk"]["yci"]])
     hy = m.latest_val("HY Spread", now)
     add("MAC-12", "HY #tk-hy", js_fixed(hy, 2) + "%" if hy is not None else "—", dom["tk"]["hy"])
@@ -781,7 +785,7 @@ def compare(m: Model, dom: dict, extra: dict) -> list[Result]:
         except (OSError, ValueError):
             k = None
         name = {"normal": "平常", "caution": "注意", "alert": "警戒", "crisis": "危機"}.get(k, "—")
-        return f"金利画面のクレジットの段: {name}（詳しくは金利画面）"
+        return f"RATE Pulse のクレジットの段: {name}（詳しくは RATE Pulse）"
 
     def fdc(rk, v):
         if rk is None: return ""
@@ -794,7 +798,7 @@ def compare(m: Model, dom: dict, extra: dict) -> list[Result]:
     cards = [
         ("MAC-14", "M2 マネーサプライ", js_locale(m2, 0, 1) if m2 is not None else "—",
          chg_text(m2, m2p, lambda df: js_fixed(df / abs(m2p or 1) * 100, 2) + "%"), m2v, m2r, m2c(m2r, m2v)),
-        ("MAC-15", "NET LIQUIDITY", js_fixed(nl, 2) if nl is not None else "—",
+        ("MAC-15", "NET流動性", js_fixed(nl, 2) if nl is not None else "—",
          chg_text(nl, nlp, lambda df: js_fixed(df, 3) + "兆"), nlv, nlr, nlc(nlr, nlv)),
         ("MAC-16", "HY スプレッド", js_fixed(hyv, 2) if hyv is not None else "—",
          chg_text(hyv, hyp, lambda df: js_fixed(df, 3) + "%"), hyvv, hyr, hyc(hyv, hyvv)),
@@ -830,11 +834,12 @@ def compare(m: Model, dom: dict, extra: dict) -> list[Result]:
 
     # MAC-19〜26 ステルス
     sig = latest.get("stealth_signal") or "neutral"
-    badge = "▼ ステルス供給中" if sig == "supply" else "▲ ステルス吸収中" if sig == "absorb" else "→ 中立"
+    badge = {"supply": "隠れた資金供給: あり", "absorb": "隠れた資金吸収: あり"}.get(sig, "隠れた資金の動き: なし（中立）")
     stl = dom["stealth"] or {}
     add("MAC-19", "ステルス判定（LAYER 2）", badge, stl.get("badge"))
     fed_last = m.fed[-1]
-    add("MAC-20", "LAYER 1（FRB政策意図）", fed_last.get("regime") or "—", stl.get("layer1"),
+    lr1 = fed_last.get("regime") or ""
+    add("MAC-20", "LAYER 1（FRB政策意図）", f"{reg_ja[lr1]}（{lr1}）" if lr1 in reg_ja else (lr1 or "—"), stl.get("layer1"),
         note="ファイル末尾の行（record_dateで並べ替えない。REGIMEバーは並べ替える）")
     dw = int(latest["net_liq_decline_weeks"]) if latest.get("net_liq_decline_weeks", "") != "" else 0
     l3lab = f"NET流動性{dw}週連続減少" if dw >= 3 else f"NET流動性{dw}週減少" if dw >= 1 else "NET流動性 安定"
@@ -869,10 +874,14 @@ def compare(m: Model, dom: dict, extra: dict) -> list[Result]:
     show = bear >= 3 and sc >= 52
     add("MAC-32", "ALERT", "flex" if show else "none", dom["phase"]["alertDisplay"])
     btxt = {"bull": "拡張", "neutral": "中立", "caution": "注意", "bear": "後退シグナル"}
+    def thresh_ja(t):
+        # 画面の threshJa(): 段の名前を日本語の4語にそろえる
+        return t.replace("BULL", "拡張").replace("NEUTRAL", "中立").replace("BEAR", "後退")
+
     def obs_label(s):
         # M-3b: 行は全て観測日に置く（予定の枠の行を移した）。tooltipは常に「（観測日）」
         return s["obs"] + "（観測日）" if s["obs"] else "—"
-    exp_sig = [[s["name"], s["val"], btxt[s["signal"]], s["lead"], s["thresh"], f"{s['weight']}%", obs_label(s)] for s in sigs]
+    exp_sig = [[s["name"], s["val"], btxt[s["signal"]], s["lead"], thresh_ja(s["thresh"]), f"{s['weight']}%", obs_label(s)] for s in sigs]
     act_sig = [[x["name"], x["val"], x["badge"], x["lead"], (x["tip"][0][1] if len(x["tip"]) > 0 else None),
                 (x["tip"][2][1] if len(x["tip"]) > 2 else None), (x["tip"][3][1] if len(x["tip"]) > 3 else None)] for x in dom["sigs"]]
     add("MAC-33", "8指標カード（値・判定・先行性・閾値・ウェイト・観測日）", exp_sig, act_sig)
@@ -925,8 +934,9 @@ def compare(m: Model, dom: dict, extra: dict) -> list[Result]:
     for c in dom["ai"]:
         act_ai.append([c["date"], c["score"], c["phase"]])
     add("MAC-39", "AIウィークリーコメンタリー（直近12週の日付・スコア・局面）", exp_ai, act_ai)
-    add("MAC-40", "AI欄の見出し・注記", ["AI WEEKLY COMMENTARY — 毎週日曜自動生成（xAI Grok。使ったモデルは各カードの末尾に表示）", "※ スコアは週報生成時点の値。最新スコアはページ上部のゲージを参照。毎週日曜 JST 7:11（米国東部時間 土曜18:11）の予定で自動更新（GitHubの起動の遅れで数時間遅れることがあります）。"],
-        [dom["aiTitle"].replace("🤖", "").strip() if dom["aiTitle"] else None, dom["aiNote"]], note="文言と実際の計算・起動の整合はN-03・N-04")
+    add("MAC-40", "AI欄の見出し・注記", ["②なぜその点数か：AI の週次解説AI WEEKLY COMMENTARY", True],
+        [dom["aiTitle"], all(w in (dom["aiNote"] or "") for w in ("毎週日曜 JST 7:11（米国東部時間 土曜18:11）", "xAI Grok", "GitHubの起動の遅れで数時間遅れることがあります", "週報を作った時点の値"))],
+        note="文言と実際の計算・起動の整合はN-03・N-04")
 
     # MAC-41 ヘルスバー（M-5 STEP 5: 判定はカードと同じ SIGNAL_STEPS の段・トレンド補正）
     cfg = [("YC 10Y-2Y", "Yield Curve 10Y-2Y", "yc", lambda v: ("+" if v >= 0 else "") + js_fixed(v, 2) + "%"),
@@ -942,7 +952,7 @@ def compare(m: Model, dom: dict, extra: dict) -> list[Result]:
         v = m.latest_val(key, now)
         if v is None:
             exp_l2.append([lab, "—", None]); continue
-        exp_l2.append([lab, fmt(v), step_sig(STEPS, stp, v, m.trend3(key))[1].upper()])
+        exp_l2.append([lab, fmt(v), btxt[step_sig(STEPS, stp, v, m.trend3(key))[1]]])
     add("MAC-41", "② 各指標の現在地（8本の値・判定）", exp_l2, [[x["name"], x["val"], x["sig"]] for x in dom["l2"]])
 
     # MAC-42 スコア推移チャート（1年）
@@ -1099,10 +1109,39 @@ def compare(m: Model, dom: dict, extra: dict) -> list[Result]:
     exp_sc = []
     for dd, nm, cons in vis:
         diff = js_round((dd - today0) / DAY_MS)
-        tag = "TODAY" if dd == today0 else f"+{diff}d"
+        tag = "今日" if dd == today0 else f"あと{diff}日"
         exp_sc.append([ja_date(dd, year=False), nm, tag, cons or "—"])
     add("MAC-47", "⑥ 今後2週間の発表スケジュール", exp_sc, dom["sched"])
-    add("MAC-48", "上部の帯（COMPOSITE SCORE・NOW・DETAIL）", 3, len(dom["banners"]), note="件数のみ（文言はN-02）")
+    # 2026-12-27: COMPOSITE SCORE・NOW・DETAIL の3つの帯は、番号つきの7区画の見出しに替えた
+    add("MAC-48", "番号つきの区画（①〜⑦）", list("①②③④⑤⑥⑦"), dom["sections"], note="①の説明文はN-02")
+
+    # MAC-49 結論の帯（2026-12-27）: 本文と同じ値を、読むファイルから独立に作って比べる
+    band = dom["band"]
+    with open(os.path.join(DOCS_DIR, "market-monitor", "market-pulse", "data", "latest.json"), encoding="utf-8") as f:
+        mkt = json.load(f)
+    bc = mkt.get("buy_checklist")
+    if not bc:
+        exp_mp = "—"
+    elif not bc.get("triggered"):
+        fgv = bc.get("fg_score") if bc.get("fg_score") is not None else (mkt.get("fear_greed") or {}).get("score")
+        exp_mp = f"点検しない（F&G {js_round(fgv) if fgv is not None else '—'}。25以下で点検）"
+    else:
+        exp_mp = f"{bc['action']}（確認3つのうち{bc['points']}つ）"
+    add("MAC-49a", "結論の帯: 市場の買いの判断", exp_mp, band["mp"], note="MARKET PULSE の latest.json の buy_checklist")
+    r0 = m.weekly_sorted[0]
+    c1 = parse_float(r0.get("score_change_1w"))
+    chg1 = f"、前の週報から {'+' if c1 > 0 else '' if c1 < 0 else '±'}{int(c1)}" if c1 is not None else ""
+    cur = score_history_doc()["current"]
+    add("MAC-49b", "結論の帯: 景気の局面（週報の点と最新の計算の点）",
+        f"{ph} {sc}点（{r0['analysis_date']} の週報{chg1}）　最新の計算では {cur['score']}点（{cur['as_of']}。HOME に出る点数）", band["phase"])
+    cnt_sig = {k: len([s for s in sigs if s["signal"] == k and s["val"] != "—"]) for k in btxt}
+    add("MAC-49c", "結論の帯: 8つの指標の内訳", [cnt_sig[k] for k in ("bear", "caution", "neutral", "bull")],
+        [int(x) for x in re.findall(r"(?:後退シグナル|注意|中立|拡張) (\d+)", band["sig"] or "")])
+    concern = fed.get("dominant_label") or fed.get("dominant_concern") or "—"
+    add("MAC-49d", "結論の帯: FRB の姿勢とお金の量",
+        [f"FRB: {reg_ja.get(reg, reg)}（主眼は{concern}{'、' + fd + ' の声明' if fd else ''}）", f"{badge}・{l3lab}"], [band["fed"], band["liq"]])
+    first = exp_sc[0][0] if exp_sc else "今後2週間の予定はありません"
+    add("MAC-49e", "結論の帯: 次の発表の日付", first, (band["next"] or "")[:len(first)])
     return R
 
 
@@ -1227,8 +1266,8 @@ def note_checks(m: Model, dom: dict) -> list[Result]:
     has_cb = any("CB" in n for n in names)
     R.append(Result("N-01", "「? 見方」の指標表 vs 計算の8指標", "Building Permits 10%（CB消費者信頼感は計算に無い）",
                     f"表の行: {list(zip(names, wts))}", has_bp and not has_cb, "説明"))
-    hero = next((b for b in dom["banners"] if "COMPOSITE" in b), "")
-    R.append(Result("N-02", "上部の帯の説明（8つの先行指標・ISM）", "ISMは計算に無い", hero, "ISM" not in hero, "説明"))
+    hero = dom["phaseLead"] or ""
+    R.append(Result("N-02", "①の説明文（8つの指標・ISM）", "ISMは計算に無い", hero, "8つの景気指標" in hero and "ISM" not in hero, "説明"))
     R.append(Result("N-03", "AI欄の注記「毎週土曜JST 7:11に自動更新」", "cron 11 22 * * 6（UTC土曜22:11＝JST日曜7:11）",
                     dom["aiNote"], "日曜" in (dom["aiNote"] or ""), "説明"))
     R.append(Result("N-04", "AI欄の見出し「GROK-3-MINI」", "直近の model 列: " + ", ".join(sorted({r.get('model', '') for r in m.weekly_sorted[:4]})),
