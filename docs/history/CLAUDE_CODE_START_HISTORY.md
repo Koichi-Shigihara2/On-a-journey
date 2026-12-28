@@ -6,6 +6,18 @@
 
 ---
 
+## 2026-12-28 終業で確かめた分（12-28 朝の本番 TANUKI・SEC Data Update）
+
+対象の実行: SEC Data Update 52145502468、TANUKI VALUATION 52147016191（03:02 JST）・52147441088（03:23 JST）。コードは非継続事業の除外（`f90e616349`）を push する前の版。
+
+- **ANNUAL-BASIS-GENERATION-1 案1**: 合格。GE 148.13・WDC 276.83・NVT 86.44・RCAT 3.85・APLD −7.31・APP は理論株価なしで WATCH・HON は理論株価なしのまま。🛠 の印は1回目に APLD・APP・GE・HON・NVT・RCAT・WDC の7銘柄に付き、2回目で消えた。判定の変化は APP BUY→WATCH・NVT TRIM→HOLD・WDC TRIM→HOLD。
+- **案B の印**: 合格。`ocf_includes_discontinued` は APP・WDC・JNJ・SNPS の4銘柄だけ。画面の枠は WDC で表示を確認（12-28 の夜。文言は `f90e616349` の版）。
+- **FIG・MELI の判定と注意の印**: 合格。FIG PASS→BUY、MELI HOLD→BUY（理論株価は 133.08・6,578.80 のまま）。印は FIG が R&D資本化・3倍以上、MELI が貸出・3倍以上。画面に見出しと ⓘ が出る。
+- **LAYER3-RETENTION-ANCHOR-1**: 合格。SEC Data Update の commit `83c92063ad` で `common/sec_data/data/` の変更は `_freshness.json`・`_source_watch.json` だけ（Layer3 のファイルは変化なし）。12-28 の rcc に NG-31 は無い。
+- **INV-6 の印**: 消えた。UBER・DUOL・VEEV・PATH・GE の `_poc.json` に `method_change_prev_missing` は無い。
+
+---
+
 ## 2026-12-24 終業で置き換えた分（12-23 終業の「今の状態」の行）
 
 - BACKLOG.md のアクティブは **24件**（`^### [` の機械カウント）。ゲート（12-24）: pytest **3499件通過**・失敗0・skip 4、audit 0、rcc NG 0・**WARN 210**（12-23 の 207 から +3: WYNN の WARN-40〈理論株価が負、台帳に確認済みで登録〉1件と、登録の一時の印2件〈WARN-INV-6 の `last_partial_run_at`・`method_change_prev_missing`。次の定時の SEC Data Update・HypeCore で消える〉）。二重の規則（CHECK-INV-3）は NG 0・WARN 0。コマンド: `env -u DISCORD_WEB_HOOK python -m pytest tests/ src/subport/day_trade/test_logic.py -q -p no:cacheprovider`（`PYTHONUTF8=1`。約6〜8分。長いので分けるときは`-k`で絞る）＋`common/sec_data/audit.py`＋`report_consistency_check.py --fail-on-ng`。**3種が通ってから push する**（事例51）

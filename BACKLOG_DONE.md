@@ -2,6 +2,38 @@
 
 ---
 
+## 2026-12-28（完了）
+
+### [LAYER3-RETENTION-ANCHOR-1] Layer3 の保持期間の起点を「今日」から「銘柄の最新の決算期末」に替える（日付が進むだけで NG-31 が出る問題の根治）
+**完了（2026-12-28 本番で確認）:** 12-27 に push（`b2221630c0`・`c0886ac275`）。12-28 の SEC Data Update（`83c92063ad`）で Layer3 のファイルは変化なし、rcc に NG-31 は無い。
+**型・処置:** 修正（値は変えない。ファイルの範囲は古い期が増えうる）
+**優先度:** 高
+**分類:** SEC データ基盤（Layer3・保持期間）。[[LAYER3-RETENTION-PERIOD-1]] の続き
+**登録日:** 2026-12-27
+**着手条件:** なし（Koichi 決定 2026-12-27。12-27 の 21:00 JST より前に push。理論株価・判定が1銘柄でも変われば止める）
+
+#### 内容
+- `quarterly.py::_process_entries` が「今日 − 年数×365日」で四半期・年次を切るため、日付が進むだけで古い期が外れ、CHECK-31（NG-31）が保存済みファイルとの不一致を出す。NG は手元の push だけでなく TANUKI・Stonks Silo・EPS の自動公開も止める（12-29 の朝から次の日曜まで止まる見込みだった。FINDINGS.md の NG-31 の行）
+- **規則（全銘柄共通・例外なし）**: 起点 = その銘柄の company_facts の 10-K・10-Q の報告期末のうち最新の日。銘柄ごとに1つ（タグごとに求めない）。表紙の日付（dei）と提出日より後の期末は使わない。起点を求める関数は `retention.py::retention_anchor` の1か所。年数（QUARTERLY_YEARS・ANNUAL_YEARS）は変えない。起点が求められないときは今日に戻さずエラー（`RetentionAnchorError`）
+- 入口は `build_raw_table`（quarterly.py）と `build_ticker_store`（layer3_builder.py）の2つ。中の `_process_entries` は `anchor_scope` で決まった起点を読む
+- **今日（today）を読む箇所の洗い出し〔2026-12-27〕**:
+
+| 箇所 | 決定 | 理由 |
+|---|---|---|
+| `quarterly.py::_process_entries` の切り日（四半期7年・年次14年） | **替えた**（起点＝銘柄の最新の決算期末） | 日付が進むだけで古い期が外れ、NG-31 が出ていた本体 |
+| `quarterly.py` の `_selection_entries`（選び直しの判定用の5年・6年） | 起点だけ替わる（同じ `_process_entries` を通る） | 判定の窓も日付で動いていた。年数は変えない |
+| `quarterly.py::earliest_filed_by_period`（100年） | 替えない（期間で切らない扱い） | 切らないので起点が要らない。first_filed の最小を取るだけ |
+| `layer3_builder.py` の `_process_entries` 呼び出し（2か所） | 入口の `anchor_scope` に任せる | 起点を1か所で決め、中では引数で運ばない |
+| `instance_reader.py:269` の `_in_gap_window`（入らない提出を読む窓） | 替えない | 取得側の窓で、足した行は `instance_facts.json` に残り company_facts に入る。Layer3 の出力は company_facts だけから作られ、日付に依らない。窓の外の古い穴は取らないだけで、すでに取ったものは消えない。company_facts の無い取得前の銘柄では起点を求められない |
+| `bs_identity.py:382`・`layer3_files.py:373` | すでに「その銘柄の最新の年」基準 | 今日を読んでいない |
+| `q4_implied.py:285`（会計年度の期末が今日より先なら Q4 を作らない） | 替えない | 保持期間ではなく、まだ終わっていない年度を作らないための時刻の確認 |
+| `registration_validator.py:56`・`fetcher.py`（ファイルの古さ）・`freshness.py` | 替えない | 保持期間ではない（登録の検査・キャッシュの鮮度・遅れ日数）。今日が意味を持つ |
+
+- **実装〔2026-12-27〕**: `retention.py` に `retention_anchor`（起点を求める1か所。dei・提出日より後の期末は除く。求められなければ `RetentionAnchorError`）・`cutoffs`・`anchor_scope`・`current_anchor`。`_process_entries` は起点が決まっていなければ今日に戻さずエラー。テストは `tests/test_retention_anchor.py`〔15件。日付を 12-27〜2028-01-01 の7通りに進めた別プロセスで、AAPL の raw table と Layer3 store が同じ値になること、新しい四半期が入ったときだけ範囲が1四半期動くこと、起点が無いときのエラー〕。入口を通らず内部の関数を直に呼ぶ既存のテストは `tests/conftest.py` の既定で起点を今日にそろえた（`no_default_anchor` の印で外せる）
+- **前後の比較〔2026-12-27、全124銘柄〕**: 理論株価・判定・スコア・推奨成長率の変化 **0**（TANUKI 122銘柄、sim の chain 前後）。HypeCore の `_poc.json` 124 は全部同一〔stage を含む〕。TANUKI の出力の差は CAKE の `moat_score` の 0.4258→0.4259 だけ〔成分の丸め。判定・理論株価は同じ〕。EPS・Stonks Silo は同じ Layer3 の store を読むので、store の前後で比べた〔build_ticker_store を 今日の起点＝従来 と 新しい起点で比較〕: 追加された期 800・消えた期 0・値が変わった既存の期 34〔AAPL・LITE・WDC ほか4銘柄。いずれも従来の窓の端の四半期〈2019-12〜2020-09 の YTD の差し引きの材料が窓の外だった〉で、読み手が使う直近の範囲の外〕。ファイル: 年次・四半期 新しい期 17〔annual 1・quarterly 16〕・既存の期のファイルの変化 11〔窓の端の2020年の四半期。欠けていた値が入る。既存の値が変わったのは AAPL・LITE・LRCX・WDC の2020年の四半期の4ファイル〔LRCX の D&A 16.2M→64.7M など。窓の端で差し引きの材料が欠けていた値〕〕・normalized 46・ttm 2〔RCAT の最古の点に四半期が1つ増え、WDC の最古に近い点の買い戻しが 0 から欠けに〕。ほか200ファイルは丸め・時刻だけで戻した
+
+---
+
 ## 2026-12-25（完了）
 
 ### [LENDING-MODEL-STRUCTURAL-DEFICIT-MISCLASS-1] 融資型の SOFI が構造的赤字（cash_loss 型）に入り、判定が WATCH に固定されている
