@@ -1,6 +1,6 @@
 {
   "ticker": "TASK",
-  "last_updated": "2026-12-22T22:37:15.764428",
+  "last_updated": "2026-12-28T13:04:19.435731",
   "quarters": [
     {
       "gaap_eps": 0.2808610201427224,
@@ -61,23 +61,23 @@
       "tax_expense": 6195000.0,
       "pretax_income": 32410000.0,
       "ai_analysis": {
-        "health": "調整大",
-        "comment": "調整項目の主力であるSBCと無形資産償却は恒常的に発生する非現金費用であり、一過性とは判断しにくいためAdjusted EPS（0.36）がGAAP EPS（0.28）を大幅に上回る結果となっています。市場がGAAP EPS基準で評価する場合、非現金費用の影響を控除した企業の実力（キャッシュ生成力）が過小評価されやすく、株価に反映されていない可能性があります。ただしSBCは株主希薄化を伴う実質コストである点に留意が必要で、過大調整のリスクもあります。投資家は持続可能性のあるコアEPSやFCFを重点的に検証し、過小評価の機会と過大調整による評価リスクの両面を検討すべきです。",
+        "health": "調整中",
+        "comment": "調整項目の主力はSBCと無形資産償却という恒常的・非現金項目であり、貸倒引当異常分のみが一過性。市場がGAAP EPS基準で評価する場合、非現金費用の加回により企業の実力（調整後0.36 vs GAAP 0.28）が過小評価される可能性がある。ただしSBCは実質的な報酬コストのため調整依存は過大評価リスクも孕む。投資家はキャッシュフローと希薄化影響を注視すべき。",
         "sources": [
           {
             "item": "sbc",
-            "snippet": "非現金費用。毎期発生する恒常的な株式報酬費用（us-gaap:ShareBasedCompensation）",
+            "snippet": "非現金費用だが毎期発生する恒常的な株式報酬コスト",
             "confidence": 0.2
           },
           {
             "item": "amortization_intangibles",
-            "snippet": "買収関連無形資産の償却。定期的に発生する非現金費用（us-gaap:AmortizationOfIntangibleAssets）",
+            "snippet": "買収関連無形資産の償却で定期的に発生する非現金費用",
             "confidence": 0.2
           },
           {
             "item": "loan_loss_provision_abnormal",
-            "snippet": "マクロ変動による一時的影響。異常変動分として一過性（us-gaap:ProvisionForDoubtfulAccounts）",
-            "confidence": 0.8
+            "snippet": "マクロ変動による一時的影響のため異常変動分を調整",
+            "confidence": 0.75
           }
         ]
       }

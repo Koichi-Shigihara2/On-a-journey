@@ -1,6 +1,6 @@
 {
   "ticker": "CPRT",
-  "last_updated": "2026-12-22T22:36:39.705916",
+  "last_updated": "2026-12-28T13:03:48.431668",
   "quarters": [
     {
       "gaap_eps": 0.35129719933004805,
@@ -49,16 +49,16 @@
       "pretax_income": 406953000.0,
       "ai_analysis": {
         "health": "調整小",
-        "comment": "SBCは恒常的に発生する非現金費用であり調整の妥当性に議論の余地がある一方、貸倒引当金の異常変動分はマクロ要因による一時的項目と判断できる。調整によるEPS押し上げ幅は約3.4%と小さいため、市場がGAAP EPSで評価している場合でも企業の実力が見えにくくなっている程度は軽微。投資家としてはSBCの継続的な希薄化効果に注意が必要で、過小評価リスクは限定的だが、恒常的調整の積み重ねによる過大評価リスクも意識すべき。",
+        "comment": "SBCは毎期発生する恒常的な非現金報酬コストであるため調整の妥当性に議論の余地があるが、貸倒引当金の異常変動分はマクロ要因による一時的影響と判断される。市場がGAAP EPSのみで評価する場合、これら調整項目により企業の実力（調整後EPS）が過小評価される可能性がある。特に一過性項目の影響を除いた持続的収益力が隠れているが、SBCの加回しにより過大評価リスクも共存する。調整幅全体としては小さいため投資家はSBCの性質を注視し、過小評価の可能性を中程度と見るべき。",
         "sources": [
           {
             "item": "sbc",
-            "snippet": "非現金費用だが株式報酬は企業が継続的に利用する恒常的なコストである(毎期発生するSBC)。",
+            "snippet": "非現金費用だが、株式報酬は企業にとって恒常的なコストであり、毎期発生する可能性が高い",
             "confidence": 0.2
           },
           {
             "item": "loan_loss_provision_abnormal",
-            "snippet": "マクロ変動による一時的影響として異常変動分を調整。一過性の性質が強い。",
+            "snippet": "マクロ変動による一時的影響として異常変動分を調整。一過性の項目と考えられる",
             "confidence": 0.75
           }
         ]
@@ -2241,26 +2241,26 @@
       "years": [
         {
           "year": 2026,
-          "roic_wacc_ratio": null,
-          "reason": "missing_cash_data"
+          "roic_wacc_ratio": 1.8201322522320056,
+          "reason": "ok"
         },
         {
           "year": 2025,
           "roic_wacc_ratio": null,
-          "reason": "missing_cash_data"
+          "reason": "debt_unconfirmed"
         },
         {
           "year": 2024,
-          "roic_wacc_ratio": null,
-          "reason": "missing_cash_data"
+          "roic_wacc_ratio": 2.074894408954121,
+          "reason": "ok"
         },
         {
           "year": 2023,
-          "roic_wacc_ratio": null,
-          "reason": "missing_cash_data"
+          "roic_wacc_ratio": 2.3296521102444707,
+          "reason": "ok"
         }
       ],
-      "reason": "insufficient_data"
+      "reason": "ok"
     },
     "sbc_ratio": {
       "value": 0.011427448337825696,

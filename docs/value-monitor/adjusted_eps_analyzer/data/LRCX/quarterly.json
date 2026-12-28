@@ -1,6 +1,6 @@
 {
   "ticker": "LRCX",
-  "last_updated": "2026-12-22T22:38:14.509404",
+  "last_updated": "2026-12-28T13:05:27.816186",
   "quarters": [
     {
       "gaap_eps": 2.192393817966376,
@@ -35,12 +35,12 @@
       "tax_expense": 559082000.0,
       "pretax_income": 3312220000.0,
       "ai_analysis": {
-        "health": "過大調整",
-        "comment": "SBCは毎期発生する恒常的な報酬コスト（非現金だが株主希薄化を伴う）であり、一過性調整とは言えないため、Adjusted EPSを押し上げすぎる過大調整の可能性が高い。市場がGAAP EPSで判断する場合、企業の実力（持続可能な収益力）が正確に反映されやすく、むしろ非GAAP重視で過小評価のリスクは限定的。ただしSBCを完全に無視した調整は持続可能性を過大評価するリスクがあり、投資家は希薄化効果や将来の現金流出を注視すべき。",
+        "health": "調整中",
+        "comment": "株式報酬費用(SBC)は技術企業において毎期発生する恒常的なコストであり、一過性ではない。GAAP EPSではこの非現金費用が控除されるため、企業の現金創出能力や本業の実力が市場に十分に見えにくくなっており、銘柄の実力を過小評価している可能性がある。ただしSBCは株主希薄化を伴う実質的なコストであるため、調整後EPSを過信すると過大評価リスクも生じる。投資家は調整EPSに加え、希薄化後株式数やFCFを総合的に検証すべき。",
         "sources": [
           {
             "item": "sbc",
-            "snippet": "株式報酬費用は非現金費用だが、技術企業で毎期発生する恒常的なコストであり、株主にとって実質的な負担。",
+            "snippet": "株式報酬費用は非現金費用としてadd_backされており、技術人材確保のための恒常的コストである。",
             "confidence": 0.2
           }
         ]
@@ -1708,52 +1708,6 @@
       "quarter": 3,
       "tax_expense": -44133000.0,
       "pretax_income": 530580000.0
-    },
-    {
-      "gaap_eps": 0.18131500520314042,
-      "adjusted_eps": 0.2147009401407543,
-      "gaap_net_income": 332791000.0,
-      "adjusted_net_income": 394068546.56254464,
-      "diluted_shares_used": 1835430000.0,
-      "adjustments": [
-        {
-          "item_id": "sbc",
-          "item_name": "株式報酬費用",
-          "amount": 32255000,
-          "unit": "USD",
-          "direction": "add_back",
-          "pre_tax": true,
-          "reason": "非現金費用",
-          "extracted_from": "us-gaap:ShareBasedCompensation",
-          "category": "株式報酬関連",
-          "net_amount": 27895099.349020932,
-          "tax_rate_applied": 0.13516976130767533
-        },
-        {
-          "item_id": "amortization_intangibles",
-          "item_name": "無形資産償却費",
-          "amount": 38600000,
-          "unit": "USD",
-          "direction": "add_back",
-          "pre_tax": true,
-          "reason": "買収関連無形資産の償却",
-          "extracted_from": "us-gaap:AmortizationOfIntangibleAssets",
-          "category": "買収・統合関連",
-          "net_amount": 33382447.21352373,
-          "tax_rate_applied": 0.13516976130767533
-        }
-      ],
-      "net_adjustment_total": 61277546.56254466,
-      "filing_date": "2016-12-25",
-      "form": "10-Q",
-      "sector": "Technology",
-      "revenue": 1882299000.0,
-      "diluted_shares": 1835430000.0,
-      "period_end": "2016-12-25",
-      "fiscal_year": 2017,
-      "quarter": 2,
-      "tax_expense": 52014000.0,
-      "pretax_income": 384805000.0
     }
   ],
   "execution_metrics": {

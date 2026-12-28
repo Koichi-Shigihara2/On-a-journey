@@ -1,6 +1,6 @@
 {
   "ticker": "DUOL",
-  "last_updated": "2026-12-25T23:47:08.472278",
+  "last_updated": "2026-12-28T13:07:41.150921",
   "quarters": [
     {
       "gaap_eps": 0.5440616863609052,
@@ -49,16 +49,16 @@
       "pretax_income": 35567000.0,
       "ai_analysis": {
         "health": "過大調整",
-        "comment": "調整項目はSBC（恒常的人材関連非現金コスト）と無形資産償却（買収後定期的に発生）の2つで、Adjusted EPSがGAAPの約2.4倍に跳ね上がる大きな調整となっている。これらは一過性ではなく毎期発生する性質のため、市場がGAAP EPSで判断する場合に企業の実力（特に非現金項目を除いた運用効率）が過小評価される可能性がある。ただしSBCは株主希薄化の実質コストであるため、調整依存の評価は過大評価リスクを伴う。投資家は調整の持続可能性とキャッシュフローへの影響を慎重に検証する必要がある。",
+        "comment": "主な調整項目であるsbc（株式報酬費用）とamortization_intangibles（無形資産償却費）はともに恒常的に発生する項目であり、特にSBCはテック企業の人件費として実質的なコスト（希薄化含む）です。調整によりEPSが2倍以上に引き上げられているため過大調整の可能性が高く、市場がGAAP EPSで判断している場合でも企業の実力（調整後）が過度に強調されやすい一方、恒常コストを無視したAdjusted重視では過大評価リスクがあります。過小評価のリスクは低く、投資家はSBCの継続性と希薄化効果を注視すべきです。",
         "sources": [
           {
             "item": "sbc",
-            "snippet": "株式報酬費用は非現金費用としてadd_backされているが、テック企業では毎期継続的に発生する恒常的コストであり一過性ではない",
+            "snippet": "非現金費用だが毎期発生する恒常的な株式報酬費用であり、テック企業の標準的な運用コスト（us-gaap:ShareBasedCompensation）",
             "confidence": 0.2
           },
           {
             "item": "amortization_intangibles",
-            "snippet": "買収関連無形資産の償却は定期的に発生する非現金費用であり、買収・統合関連カテゴリでも恒常的な調整項目に該当する",
+            "snippet": "買収関連無形資産の償却で継続発生する恒常的費用（us-gaap:AmortizationOfIntangibleAssets）",
             "confidence": 0.2
           }
         ]
@@ -913,11 +913,11 @@
   ],
   "execution_metrics": {
     "revenue_growth_acceleration": {
-      "value": -0.1637196587206242,
+      "value": -0.16371965872062424,
       "reason": "ok",
       "method": "avg4q_yoy_diff",
       "recent_4q_avg_yoy": 0.2338923752026332,
-      "prior_4q_avg_yoy": 0.3976120339232574
+      "prior_4q_avg_yoy": 0.39761203392325745
     },
     "roic_trend": {
       "years": [

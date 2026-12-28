@@ -1,6 +1,6 @@
 {
   "ticker": "MELI",
-  "last_updated": "2026-12-26T21:38:00.093552",
+  "last_updated": "2026-12-28T13:08:00.638217",
   "quarters": [
     {
       "gaap_eps": 8.836796325218248,
@@ -48,9 +48,20 @@
       "tax_expense": 153000000.0,
       "pretax_income": 601000000.0,
       "ai_analysis": {
-        "health": "Caution",
-        "comment": "AI（Grok）の解説は取得できませんでした（XAI_API_KEYが無い）",
-        "sources": []
+        "health": "過大調整",
+        "comment": "調整幅が極めて大きく(GAAP EPS約8.84に対しAdjusted EPS約28.58)、主に貸倒引当金の異常加算によるもので、Adjustedベースでは実力が大幅に上方修正される。無形資産償却は恒常的非現金費用であり一過性とは言えず、貸倒引当金もフィンテック事業の本質的コストである可能性が高いため、市場がGAAP EPSで評価する場合に企業の実力が見えにくくなり過小評価の印象を与える。ただし調整の積極性が高く、将来的に業績下方修正や株価是正による過大評価リスクが大きい。投資家はマクロ変動後の信用コストの持続性と調整の持続可能性を慎重に検証すべき。",
+        "sources": [
+          {
+            "item": "amortization_intangibles",
+            "snippet": "買収関連無形資産の償却。恒常的に発生する非現金費用であり、調整により加算されている。",
+            "confidence": 0.2
+          },
+          {
+            "item": "loan_loss_provision_abnormal",
+            "snippet": "マクロ変動による一時的影響として異常変動分の貸倒引当金をadd_back。金融事業における信用コストの性質を持つ。",
+            "confidence": 0.55
+          }
+        ]
       }
     },
     {
@@ -1828,11 +1839,11 @@
   ],
   "execution_metrics": {
     "revenue_growth_acceleration": {
-      "value": 0.1018327751743538,
+      "value": 0.10183277517435385,
       "reason": "ok",
       "method": "avg4q_yoy_diff",
       "recent_4q_avg_yoy": 0.4711278602066974,
-      "prior_4q_avg_yoy": 0.3692950850323436
+      "prior_4q_avg_yoy": 0.36929508503234354
     },
     "roic_trend": {
       "years": [
