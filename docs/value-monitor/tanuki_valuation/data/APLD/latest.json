@@ -9,7 +9,7 @@
     "reverse_g": 0.8800749291745432,
     "reason": null,
     "consensus_growth": 0.6,
-    "consensus_growth_raw": 0.9469,
+    "consensus_growth_raw": 0.9277,
     "consensus_growth_clamped": true,
     "fcf_multiple": {
       "status": "ok",
@@ -62,7 +62,7 @@
     }
   },
   "upside_percent": -162.1,
-  "calculation_date": "2026-12-28T03:16:39+09:00",
+  "calculation_date": "2026-12-28T22:02:24+09:00",
   "formula": "Koichi式 v8.2.0（動的WACC + two_stage DCF + FCFベース自動判定 + 成長オプション）",
   "dcf_type": "two_stage",
   "growth": {
@@ -343,10 +343,10 @@
     "growth_option_pv": 0,
     "alpha_uncapped": 0.0,
     "per_gaap_ttm_sec": null,
-    "per_forward_yf": -17.174292,
+    "per_forward_yf": -14.829013,
     "market_cap_sec": 3556072835.610924,
     "market_cap_source": "sec",
-    "market_cap_yf_gap": 0.04336731768953839,
+    "market_cap_yf_gap": -3.701018791435473e-08,
     "shares_wd": 291557618.0,
     "shares_issued": 10829522.0,
     "shares_note": null,
@@ -358,11 +358,11 @@
     "ps_ttm_sec": 4.076886995513823,
     "ev_ebitda": null,
     "ma200": 27.71670002937317,
-    "forward_eps": -0.71444,
+    "forward_eps": -0.79304,
     "next_quarter_eps": -0.22,
     "analyst_target_median": 50.0,
-    "analyst_target_mean": 50.35294,
-    "analyst_target_low": 18.0,
+    "analyst_target_mean": 49.11765,
+    "analyst_target_low": 17.0,
     "analyst_target_high": 93.0,
     "analyst_count": 17,
     "analyst_rec_key": "strong_buy",
@@ -402,6 +402,43 @@
     ],
     "fcf_points_used": 3,
     "note": "年次の売上・FCFの点の基準の世代をそろえた（組み替えの前の申告の年・点を外した）"
+  },
+  "ocf_includes_discontinued": {
+    "threshold": 0.05,
+    "excluded": true,
+    "flagged_points": [
+      "2026-08-31"
+    ],
+    "points": [
+      {
+        "date": "2026-08-31",
+        "share": 0.2507,
+        "basis": "net_income",
+        "periods": [
+          {
+            "start": "2025-06-01",
+            "end": "2026-05-31",
+            "active_end": "2026-05-31",
+            "weight": 0.748,
+            "revenue": null,
+            "revenue_source": null,
+            "net_income": -1020000,
+            "gain_removed": false
+          },
+          {
+            "start": "2026-06-01",
+            "end": "2026-08-31",
+            "active_end": "2026-08-31",
+            "weight": 1.0,
+            "revenue": null,
+            "revenue_source": null,
+            "net_income": -16054000,
+            "gain_removed": false
+          }
+        ]
+      }
+    ],
+    "note": "営業CFに売却・分社した事業が含まれる点は、計算から外しています（売上は継続事業だけで、含む分の営業CFは開示されないため）。大きさは、非継続事業の売上の割合（売上が無ければ純損益÷営業CF）を日数で按分した目安です。"
   },
   "val_guard_marks": [
     {
@@ -510,7 +547,8 @@
     "BASIS-GENERATION-TTM-1",
     "SEGMENT-GROWTH-RULE-1",
     "LENDING-MODEL-STRUCTURAL-DEFICIT-MISCLASS-1",
-    "ANNUAL-BASIS-GENERATION-1"
+    "ANNUAL-BASIS-GENERATION-1",
+    "ANNUAL-BASIS-GENERATION-1-2"
   ],
   "iv_move": null,
   "fcf_history": [
@@ -594,7 +632,7 @@
     "roe_decomposed": -0.2605,
     "dupont_bs_period": "2027Q1"
   },
-  "next_earnings_date": "2027-01-06",
+  "next_earnings_date": "2027-01-07",
   "earnings_pending": {
     "status": "none",
     "earnings_date": "2026-10-07",
@@ -625,34 +663,34 @@
   "fcf_margin_note": null,
   "guidance_gap": {
     "status": "ok",
-    "growth_gap_pt": -74.7,
+    "growth_gap_pt": -72.8,
     "tanuki_growth": 0.2,
-    "analyst_revenue_growth": 0.9469,
-    "analyst_count": 9,
+    "analyst_revenue_growth": 0.9277,
+    "analyst_count": 10,
     "revisions_up_30d": 1,
     "revisions_down_30d": 0,
     "reason": null,
-    "estimates_fetched_at": "2026-12-20T18:00:34.397261+00:00"
+    "estimates_fetched_at": "2026-12-27T18:39:13.854029+00:00"
   },
   "eps_revision_mark": {
     "marked": false,
-    "eps_change_pct": 29.6,
+    "eps_change_pct": 31.2,
     "net_revisions": 0,
     "up_30d": 0,
     "down_30d": 0,
-    "estimates_fetched_at": "2026-12-20T18:00:34.397261+00:00"
+    "estimates_fetched_at": "2026-12-27T18:39:13.854029+00:00"
   },
   "upside_context": {
     "upside_percent_beta": -182.4,
     "reverse_g": 0.8800749291745432,
     "tanuki_growth": 0.2,
-    "analyst_revenue_growth": 0.9469,
+    "analyst_revenue_growth": 0.9277,
     "gap_tanuki_pt": -68.0,
-    "gap_analyst_pt": 6.7,
+    "gap_analyst_pt": 4.8,
     "status": "ok",
     "reason": null,
     "consensus_growth": 0.6,
-    "consensus_growth_raw": 0.9469,
+    "consensus_growth_raw": 0.9277,
     "consensus_growth_clamped": true,
     "fcf_multiple": {
       "status": "ok",
@@ -699,7 +737,7 @@
     "fcf_margin_bear_multiplier": 1.0,
     "fcf_margin_note": null
   },
-  "erp": -0.111,
+  "erp": -0.1177,
   "dilution_severity": "severe",
   "dilution_comment": "深刻な希薄化 ⚠️ 株主価値毀損リスク大"
 }

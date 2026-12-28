@@ -8,12 +8,12 @@
     "status": "ok",
     "reverse_g": 0.32014540497852995,
     "reason": null,
-    "consensus_growth": 0.2619,
-    "consensus_growth_raw": 0.2619,
+    "consensus_growth": 0.2651,
+    "consensus_growth_raw": 0.2651,
     "consensus_growth_clamped": false,
     "fcf_multiple": {
       "status": "ok",
-      "value": 1.1697215793446958,
+      "value": 1.1595466345625027,
       "reason": null
     },
     "years_needed": {
@@ -62,7 +62,7 @@
     }
   },
   "upside_percent": null,
-  "calculation_date": "2026-12-28T03:04:28+09:00",
+  "calculation_date": "2026-12-28T21:49:17+09:00",
   "formula": "Koichi式 v8.2.0（動的WACC + three_stage DCF + FCFベース自動判定 + 成長オプション）",
   "dcf_type": "three_stage",
   "growth": {
@@ -330,7 +330,7 @@
       "total_transient_amount": 11000000,
       "ai_assessment": {
         "assessment": "transient",
-        "reasoning": "両項目とも理由に一過性の事業再編費用と明記されており、典型的な一時的リストラ費用であるため。"
+        "reasoning": "理由欄に『一過性の事業再編費用』と明記されており、事業運営上の一時的なリストラ費用と判断される。"
       }
     },
     "action": "flagged",
@@ -496,10 +496,10 @@
     "growth_option_pv": 355058765.51327366,
     "alpha_uncapped": 1.5113338920077233,
     "per_gaap_ttm_sec": 33.53192993472739,
-    "per_forward_yf": 23.431631,
+    "per_forward_yf": 23.373785,
     "market_cap_sec": 168105926129.1382,
     "market_cap_source": "sec",
-    "market_cap_yf_gap": -0.030882650675563283,
+    "market_cap_yf_gap": -0.0034081093411192365,
     "shares_wd": 334769000.0,
     "shares_issued": -2306000.0,
     "shares_note": null,
@@ -507,14 +507,14 @@
     "shares_cover_date": "2026-10-31",
     "outstanding_gap_pct": -0.3,
     "per_adjusted_ttm": 31.86,
-    "peg": 0.11,
+    "peg": 0.12,
     "ps_ttm_sec": 23.0792774929427,
-    "ev_ebitda": 27.012,
+    "ev_ebitda": 27.776,
     "ma200": 404.1285503387451,
-    "forward_eps": 20.98488,
+    "forward_eps": 21.63321,
     "next_quarter_eps": 4.73,
-    "analyst_target_median": 470.0,
-    "analyst_target_mean": 488.92383,
+    "analyst_target_median": 495.0,
+    "analyst_target_mean": 491.27676,
     "analyst_target_low": 347.0,
     "analyst_target_high": 655.0,
     "analyst_count": 34,
@@ -537,7 +537,7 @@
   "basis_mix": {
     "mixed": true,
     "fcf_only": true,
-    "pending_label": "理論株価を出さない（組み替えの後の基準でそろうFCFの点が3点に足りない。点が増えれば戻る）",
+    "pending_label": "理論株価を出さない（売却・分社した事業を含む点を外すと、FCFの点が3点に足りない。点が増えれば戻る）",
     "recast_filed": "2025-08-06",
     "latest_end": "2026-09-30",
     "restated": [],
@@ -547,8 +547,8 @@
       "2022-09-30",
       "2021-09-30"
     ],
-    "note": "組み替え（2025-08-06の申告から）の後の基準でそろうFCFの点がTTMの点で0点・年次で1点しかなく、どちらも3点に足りない",
-    "detail": "組み替えの前の申告から来るFCFの点・年次の値は旧ベースなので使わず、組み替えの後の基準でそろう点が3点に足りません。理論株価は出さず、判定はWATCHに固定しています。新しい四半期の申告で点が増えれば戻ります。"
+    "note": "売却・分社した事業を営業CFに含む点を外すと、組み替え（2025-08-06の申告から）の後の基準でそろうFCFの点がTTMの点で1点・年次で1点しかなく、どちらも3点に足りない",
+    "detail": "売却・分社した事業を営業CFに含む点と、組み替えの前の申告から来る点・年次の値は使わず、残る点が3点に足りません。理論株価は出さず、判定はWATCHに固定しています。新しい四半期の申告で点が増えれば戻ります。"
   },
   "basis_generation": {
     "recast_filed": "2025-08-06",
@@ -575,32 +575,15 @@
   },
   "ocf_includes_discontinued": {
     "threshold": 0.05,
+    "excluded": true,
     "flagged_points": [
-      "2025-12-31",
       "2024-12-31",
       "2023-12-31"
     ],
     "points": [
       {
-        "date": "2025-12-31",
-        "share": 0.1047,
-        "basis": "revenue",
-        "periods": [
-          {
-            "start": "2025-01-01",
-            "end": "2025-12-31",
-            "active_end": "2025-06-30",
-            "weight": 1.0,
-            "revenue": 641000000,
-            "revenue_source": "APP FY2025 10-K 注記 非継続事業: Apps の売上 FY2025 641M（売却は2025年6月）",
-            "net_income": -99444000,
-            "gain_removed": false
-          }
-        ]
-      },
-      {
         "date": "2024-12-31",
-        "share": 0.3153,
+        "share": 0.3154,
         "basis": "revenue",
         "periods": [
           {
@@ -608,8 +591,8 @@
             "end": "2024-12-31",
             "active_end": "2024-12-31",
             "weight": 0.997,
-            "revenue": 1485000000,
-            "revenue_source": "APP FY2025 10-K 注記 非継続事業: Apps の売上 FY2024 1,485M",
+            "revenue": 1485190000,
+            "revenue_source": "連結売上の最初の申告と最新の申告の差（Revenues）",
             "net_income": -9748000,
             "gain_removed": false
           }
@@ -625,15 +608,15 @@
             "end": "2023-12-31",
             "active_end": "2023-12-31",
             "weight": 1.0,
-            "revenue": 1441000000,
-            "revenue_source": "APP FY2025 10-K（2026-02）注記 非継続事業: Apps の売上 FY2023 1,441M",
+            "revenue": 1441325000,
+            "revenue_source": "連結売上の最初の申告と最新の申告の差（Revenues）",
             "net_income": -101115000,
             "gain_removed": false
           }
         ]
       }
     ],
-    "note": "営業CFに売却・分社した事業が含まれる点があります（売上は継続事業だけ）。含む分の営業CFは開示されないため、値は変えていません。大きさは、非継続事業の売上の割合（売上が無ければ純損益÷営業CF）を日数で按分した目安です。"
+    "note": "営業CFに売却・分社した事業が含まれる点は、計算から外しています（売上は継続事業だけで、含む分の営業CFは開示されないため）。大きさは、非継続事業の売上の割合（売上が無ければ純損益÷営業CF）を日数で按分した目安です。"
   },
   "val_guard_marks": [
     {
@@ -673,7 +656,7 @@
   "risk_free_rate_live_source": "tnx",
   "tanuki_score": "WATCH",
   "funda_score": 100,
-  "score_comment": "理論株価を出さない（組み替えの後の基準でそろうFCFの点が3点に足りない。点が増えれば戻る）（組み替えの基準でそろうFCFの点が不足）→WATCH固定",
+  "score_comment": "理論株価を出さない（売却・分社した事業を含む点を外すと、FCFの点が3点に足りない。点が増えれば戻る）（組み替えの基準でそろうFCFの点が不足）→WATCH固定",
   "timing_score": 35,
   "upside_band": null,
   "sell_reason": null,
@@ -690,6 +673,7 @@
     "qx": true,
     "qy": true
   },
+  "method_change": "ANNUAL-BASIS-GENERATION-1-2",
   "method_change_applied": [
     "FCF-DEFINITION-SINGLE-SOURCE-1",
     "FCF-DEFINITION-SINGLE-SOURCE-1-2",
@@ -738,14 +722,15 @@
     "BASIS-GENERATION-TTM-1",
     "SEGMENT-GROWTH-RULE-1",
     "LENDING-MODEL-STRUCTURAL-DEFICIT-MISCLASS-1",
-    "ANNUAL-BASIS-GENERATION-1"
+    "ANNUAL-BASIS-GENERATION-1",
+    "ANNUAL-BASIS-GENERATION-1-2"
   ],
   "iv_move": null,
   "basis_recast_pending": {
-    "label": "理論株価を出さない（組み替えの後の基準でそろうFCFの点が3点に足りない。点が増えれば戻る）",
+    "label": "理論株価を出さない（売却・分社した事業を含む点を外すと、FCFの点が3点に足りない。点が増えれば戻る）",
     "recast_filed": "2025-08-06",
     "latest_end": "2026-09-30",
-    "note": "組み替え（2025-08-06の申告から）の後の基準でそろうFCFの点がTTMの点で0点・年次で1点しかなく、どちらも3点に足りない"
+    "note": "売却・分社した事業を営業CFに含む点を外すと、組み替え（2025-08-06の申告から）の後の基準でそろうFCFの点がTTMの点で1点・年次で1点しかなく、どちらも3点に足りない"
   },
   "fcf_history": [
     {
@@ -861,14 +846,14 @@
   "fcf_margin_note": null,
   "guidance_gap": {
     "status": "ok",
-    "growth_gap_pt": 14.9,
+    "growth_gap_pt": 14.6,
     "tanuki_growth": 0.411,
-    "analyst_revenue_growth": 0.2619,
+    "analyst_revenue_growth": 0.2651,
     "analyst_count": 35,
     "revisions_up_30d": 18,
     "revisions_down_30d": 5,
     "reason": null,
-    "estimates_fetched_at": "2026-12-20T17:51:36.636677+00:00"
+    "estimates_fetched_at": "2026-12-27T18:31:59.497850+00:00"
   },
   "eps_revision_mark": {
     "marked": false,
@@ -876,23 +861,23 @@
     "net_revisions": 15,
     "up_30d": 16,
     "down_30d": 1,
-    "estimates_fetched_at": "2026-12-20T17:51:36.636677+00:00"
+    "estimates_fetched_at": "2026-12-27T18:31:59.497850+00:00"
   },
   "upside_context": {
     "upside_percent_beta": -48.8,
     "reverse_g": 0.32014540497852995,
     "tanuki_growth": 0.411,
-    "analyst_revenue_growth": 0.2619,
+    "analyst_revenue_growth": 0.2651,
     "gap_tanuki_pt": 9.1,
-    "gap_analyst_pt": -5.8,
+    "gap_analyst_pt": -5.5,
     "status": "ok",
     "reason": null,
-    "consensus_growth": 0.2619,
-    "consensus_growth_raw": 0.2619,
+    "consensus_growth": 0.2651,
+    "consensus_growth_raw": 0.2651,
     "consensus_growth_clamped": false,
     "fcf_multiple": {
       "status": "ok",
-      "value": 1.1697215793446958,
+      "value": 1.1595466345625027,
       "reason": null
     },
     "years_needed": {
@@ -933,7 +918,7 @@
     "fcf_margin_bear_multiplier": 1.0,
     "fcf_margin_note": null
   },
-  "erp": -0.0088,
+  "erp": -0.0075,
   "dilution_severity": "positive",
   "dilution_comment": "自社株買いによる株主還元 ✅"
 }

@@ -1,5 +1,5 @@
 APLD INTEGRATED INVESTMENT REPORT
-Generated: 2026-12-28T03:16:39+09:00
+Generated: 2026-12-28T22:02:24+09:00
 Price: $11.76
 Validation_Status: FAIL ⚠️ (要注意チェック: anomaly_detection)
 
@@ -10,7 +10,7 @@ Timing_Score (components):
   Deviation_Rate: -162.1%
   MA200_Deviation: -57.6%
   HypeCore_Phase: Phase2 (期待拡大期)
-  Analyst_Consensus: Strong Buy | Target: $50 median ($18-$93) | 17 analysts | vs IV: +784.4%
+  Analyst_Consensus: Strong Buy | Target: $50 median ($17-$93) | 17 analysts | vs IV: +784.4%
 Comment: 理論株価が0以下（FCF の基準では評価できない）ため判定なし
 Definition:
 
@@ -84,11 +84,13 @@ FCF_Breakdown（FY2026）: OCF=$90M / CapEx=$2,866M / SBC(非現金)=$220M / D&A
    加減算していません（参考表示のみ）。ΔNWCの汎用開示は既存データからの
    直接算出が困難なため見送り、OCF自体の年次推移で代替してください。]
 Layer3の値の守り ⚠️ current_assets 2025-05-31（四半期）: 最新の申告の値が隣の期から大きく外れる（値は変えていない。再表示の可能性もある）（使用 132,800,000 / 別の値 430,593,000）
+営業CFに非継続事業を含むので外した ⚠️ FCFの点 2026-08-31（非継続事業の純損益÷営業CF 約25%、含む期: 2025-06-01〜2026-05-31・2026-06-01〜2026-08-31）
+  [売上は継続事業だけ・営業CFは売却・分社した事業を含みます。大きさは目安（日数で按分）、5%以上の点を計算から外しています。]
 DCF_Reliability: LOW ⚠️ (FCF実績マイナス: revenue_floor適用, IV参考値)
   [Policy A: LOW時はBUY/TRIM/HOLD/WATCHをWATCHへ丸め。SELL/PASSは維持。
    FCF実績がマイナスのためIVはrevenue_floorベース推定値。IV絶対値より方向感参考用。]
-Guidance_Gap: 成長率 20.0% − アナリストの売上予想の伸び（次の会計年度・9人）94.7% = -74.7pt／EPS予想の改定（次の会計年度・30日）引き上げ1・引き下げ0
-Upside_Context: β込みWACCの上昇余地 -182%／逆算した成長率 88.0%・TANUKI 20.0%との差 -68.0pt・アナリストの売上予想 94.7%との差 +6.7pt／コンセンサスの売上成長 60.0% なら: 利益の水準が今の 1.87 倍／6 年続く
+Guidance_Gap: 成長率 20.0% − アナリストの売上予想の伸び（次の会計年度・10人）92.8% = -72.8pt／EPS予想の改定（次の会計年度・30日）引き上げ1・引き下げ0
+Upside_Context: β込みWACCの上昇余地 -182%／逆算した成長率 88.0%・TANUKI 20.0%との差 -68.0pt・アナリストの売上予想 92.8%との差 +4.8pt／コンセンサスの売上成長 60.0% なら: 利益の水準が今の 1.87 倍／6 年続く
 DCF_FCF_PV: $0.24B (4yr discounted FCF sum, pre-alpha, Rm=10%)
 DCF_TV_PV:  $1.02B (terminal value present value, pre-alpha, Rm=10%)
 DCF_v0:     $1.26B (= FCF_PV + TV_PV, Rm=10% enterprise value)
@@ -111,7 +113,7 @@ Financial_Health:
   SBC_TTM: $220M
   Dilution_3yr_Annual: +42.60%/yr  深刻な希薄化 ⚠️ 株主価値毀損リスク大
   Dilution_Comment: 継続なら1株価値を年率42.6%毀損。株主価値毀損リスク大。
-  Next_Earnings_Date: 2027-01-06
+  Next_Earnings_Date: 2027-01-07
   DuPont_ROE: 純利益率-47.9% × 資産回転率0.07x × 財務レバレッジ7.31x = ROE-26.1%
 FCF_History:
   2022: $-0.05B (FCF_Margin: -534.6%)
@@ -263,9 +265,9 @@ PER_Comparison:
   Market_PER_GAAP: N/A
   Adjusted_EPS_PER: N/A
 Forward_Estimates:
-  Next_Earnings_Date: 2027-01-06
+  Next_Earnings_Date: 2027-01-07
   Next_Quarter_EPS: $-0.22 (yfinance analyst estimate)
-  Next_FY_EPS: $-0.71 (yfinance forward EPS)
+  Next_FY_EPS: $-0.79 (yfinance forward EPS)
 Definition:
 
 Market_PER_GAAP: Price / GAAP EPS TTM (market-provided, trailing 12M)
@@ -288,7 +290,7 @@ Phase_History (recent 6 months):
 2026-12: Phase2 (期待拡大期)
 Valuation_Multiples (PER・PS: 倍率の部品〈SEC〉、PEG・EV_EBITDA・Forward PER: yfinance):
   PER: N/A
-  PER_Forward_yf: -17.2x
+  PER_Forward_yf: -14.8x
   PEG: N/A
   PS:  4.1x
   EV_EBITDA: N/A
@@ -311,9 +313,9 @@ Higher alpha in Phase1-2, lower in Phase3-4
 HYPE_Signal: Combined judgment of Matrix quadrant
 and HypeCore phase
 ERP (Equity Risk Premium, 参考表示):
-  Forward_Earnings_Yield: -6.08%  (ForwardEPS $-0.71 / Price $11.76)
+  Forward_Earnings_Yield: -6.74%  (ForwardEPS $-0.79 / Price $11.76)
   Risk_Free_Rate (10Y):  5.03%  (^TNX 2026-12-24)
-  ERP: -11.10%
+  ERP: -11.77%
   ERP_Signal: 期待過熱圏（市場が将来成長を過度に先取りしている）  [Rf 5.03%, ^TNX 2026-12-24]
 Valuation_Multiples: Market-provided values (yfinance),
 NOT self-calculated. Distinct from TANUKI IV.
@@ -335,14 +337,14 @@ Note: Uses ForwardEPS from yfinance (analyst consensus).
 
 [8. STONKS SILO]
 Short_Report_Target: yes
-Short_Interest: 26.3%
+Short_Interest: 26.0%
 Institutional_Ownership: N/A (not in data source)
-Analyst_Consensus: Strong Buy | Target: $50 median ($18-$93) | 17 analysts | vs IV: +784.4%
+Analyst_Consensus: Strong Buy | Target: $50 median ($17-$93) | 17 analysts | vs IV: +784.4%
 Insider_Activity: Buy優勢 | 買い4件 / 売り2件 | 直近90日
 Runway_Months: 7.9
 Runway_Basis: 直近4四半期（営業CF−設備投資）・期末 2026-08-31
 Revenue_Growth_YoY: 167.5%
-Next_Earnings_Date: 2027-01-06
+Next_Earnings_Date: 2027-01-07
 Breakeven_Estimate: 黒字化予測不可（営業利益率が上向きでない）
 Definition:
 

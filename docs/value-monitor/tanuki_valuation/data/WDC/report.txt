@@ -1,17 +1,18 @@
 WDC INTEGRATED INVESTMENT REPORT
-Generated: 2026-12-28T03:16:22+09:00
+Generated: 2026-12-28T22:02:04+09:00
 Price: $359.77
 Validation_Status: PASS (品質ゲート: 全チェック通過)
 
 [1. TANUKI SCORE]
-Classification: HOLD
+Classification: WATCH
+Classification_Pre_Rounding: HOLD
 Funda_Score: 100/100
 Timing_Score (components):
-  Deviation_Rate: -23.1%
+  Deviation_Rate: N/A
   MA200_Deviation: -15.9%
   HypeCore_Phase: Phase4 (期待剥落期)
-  Analyst_Consensus: Buy | Target: $608 median ($300-$900) | 24 analysts | vs IV: +119.5%
-Comment: 割高(-23%超)、FCF黒字、売上成長加速
+  Analyst_Consensus: Buy | Target: $608 median ($300-$900) | 24 analysts | vs IV: N/A
+Comment: 理論株価を出さない（売却・分社した事業を含む点を外すと、FCFの点が3点に足りない。点が増えれば戻る）（組み替えの基準でそろうFCFの点が不足）→WATCH固定
 Definition:
 
 Funda_Score: Composite score of financial health,
@@ -32,7 +33,7 @@ Matrix: ①投資効率系
 Quadrant: 左上
 Label: 割高×高効率
 Key_Metric_Y: RICE = 3.459
-Deviation_Rate: -23.1%
+Deviation_Rate: N/A
 Thresholds:
   RICE_Threshold: 3.0/1.0/0 (>=3.0=high, 1.0-3.0=medium, 0-1.0=low, <0=undefined OCF-negative)
   ROE_Threshold: 15% (above=high profitability)
@@ -57,22 +58,21 @@ Positive deviation = undervalued (intrinsic > current)
 
 [3. TANUKI VALUATION]
 Current_Price: $359.77
-Intrinsic_Value_BASE: $276.83
-Deviation_BASE: -23.1%
+Intrinsic_Value_BASE: N/A
+Deviation_BASE: +0.0%
 Growth_Rate_Original: 50.0% (TTM実績)
 Growth_Rate_Adjusted: 23.9% (推奨値・重み付き平均)
 Scenarios:
-BEAR: Growth=16.8%, IV=$190.16 （推奨値ベース）
-BASE: Growth=23.9%, IV=$276.83 （推奨値ベース）
-BULL: Growth=28.7%, IV=$314.34 （推奨値ベース）
+BEAR: Growth=16.8%, IV=$0.00 （推奨値ベース）
+BASE: Growth=23.9%, IV=$0.00 （推奨値ベース）
+BULL: Growth=28.7%, IV=$0.00 （推奨値ベース）
 Return_Outlook(BASE): 1年後: $343.13 (-4.6%) / 3年後: $527.17 (+46.5%) / 5年後: $809.91 (+125.1%)
   5yr_Annualized_Return: +17.6%/yr
 TTM_YoY_Growth: 43.0%
 (DCF Base vs TTM actual: -19.1pt discount)
 Discount_Rate_Primary: 10.00% (DCF discount rate used)
 WACC_CAPM_Reference: 17.81%
-  参考①β込みWACC_IV: $109.31 (Deviation: -69.6%)
-  参考②Rf理論上限_IV（Rf 5.03%、^TNX 2026-12-24）: $1,313.94 (Deviation: +265.2%)
+  参考②Rf理論上限_IV（Rf 5.03%、^TNX 2026-12-24）: $1,313.94
 Terminal_Growth_Rate: 3.5%
 Beta: 2.37
 FCF_Base: $2,238.33M (直近2yr平均 + R&D補正) [ボトムアップ: OCF-CapEx]
@@ -80,11 +80,15 @@ FCF_Breakdown（FY2026）: OCF=$3,929M / CapEx=$418M / SBC(非現金)=$204M / D&
   [SBCは非現金項目としてOCFに既に加算済みのため、FCF計算には別途
    加減算していません（参考表示のみ）。ΔNWCの汎用開示は既存データからの
    直接算出が困難なため見送り、OCF自体の年次推移で代替してください。]
-営業CFに非継続事業を含む ⚠️ FCFの点 2025-06-27（非継続事業の売上の割合 約31%、含む期: 2023-07-01〜2024-06-28・2024-06-29〜2025-06-27）
-営業CFに非継続事業を含む ⚠️ FCFの点 2024-06-28（非継続事業の売上の割合 約51%、含む期: 2022-07-02〜2023-06-30・2023-07-01〜2024-06-28）
-営業CFに非継続事業を含む ⚠️ FCFの点 2023-06-30（非継続事業の売上の割合 約49%、含む期: 2022-07-02〜2023-06-30）
-  [売上は継続事業だけ・営業CFは売却・分社した事業を含みます。大きさは目安（日数で按分）、5%以上の点だけ表示。値は変えていません。]
-DCF_Reliability: NORMAL  (通常判定適用)
+営業CFに非継続事業を含むので外した ⚠️ FCFの点 2025-10-03（非継続事業の純損益÷営業CF 約8%、含む期: 2024-06-29〜2025-06-27）
+営業CFに非継続事業を含むので外した ⚠️ FCFの点 2025-06-27（非継続事業の純損益÷営業CF 約15%、含む期: 2023-07-01〜2024-06-28・2024-06-29〜2025-06-27）
+営業CFに非継続事業を含むので外した ⚠️ FCFの点 2024-06-28（非継続事業の売上の割合 約51%、含む期: 2022-07-02〜2023-06-30・2023-07-01〜2024-06-28）
+営業CFに非継続事業を含むので外した ⚠️ FCFの点 2023-06-30（非継続事業の売上の割合 約49%、含む期: 2022-07-02〜2023-06-30）
+  [売上は継続事業だけ・営業CFは売却・分社した事業を含みます。大きさは目安（日数で按分）、5%以上の点を計算から外しています。]
+DCF_Reliability: LOW ⚠️ (組み替えの基準でそろうFCFの点が不足) — 理論株価を出さない（売却・分社した事業を含む点を外すと、FCFの点が3点に足りない。点が増えれば戻る）
+  [組み替えの世代がそろうまで理論株価を出さず、判定は WATCH 固定（[[BASIS-GENERATION-TTM-1]]）。
+   売却・分社した事業を営業CFに含む点を外すと、組み替え（2025-08-14の申告から）の後の基準でそろうFCFの点がTTMの点で1点・年次で1点しかなく、どちらも3点に足りない。
+   売却・分社した事業を営業CFに含む点と、組み替えの前の申告から来る点・年次の値は使わず、残る点が3点に足りません。理論株価は出さず、判定はWATCHに固定しています。新しい四半期の申告で点が増えれば戻ります。（Funda_Scoreは通常どおり）]
 Guidance_Gap: 成長率 23.9% − アナリストの売上予想の伸び（次の会計年度・23人）39.0% = -15.1pt／EPS予想の改定（次の会計年度・30日）引き上げ0・引き下げ3
 Upside_Context: β込みWACCの上昇余地 -70%／逆算した成長率 34.0%・TANUKI 23.9%との差 -10.0pt・アナリストの売上予想 39.0%との差 +5.1pt／コンセンサスの売上成長 39.0% なら: 利益の水準が今の 0.88 倍／7 年続く
 DCF_FCF_PV: $25.99B (7yr discounted FCF sum, pre-alpha, Rm=10%)
@@ -95,7 +99,6 @@ RPO_PV: $0
 Growth_Option_PV: $0
 Equity_Value: $108.72B (= v0 + RPO_PV + GO_PV + Net_Cash $0.53B)
 Shares_Used: 392.7M (source: sec_weighted_plus_issuance)
-→ Intrinsic_Value: $276.83 (= Equity_Value ÷ Shares_Used)
 Sensitivity_Matrix (WACC×成長期間 → IV/share):
   WACC\Years  4yr  7yr  10yr
   9.0%       $212.44  $333.99  $512.72
@@ -290,10 +293,10 @@ Phase_History (recent 6 months):
 2026-12: Phase4 (期待剥落期)
 Valuation_Multiples (PER・PS: 倍率の部品〈SEC〉、PEG・EV_EBITDA・Forward PER: yfinance):
   PER: 14.1x
-  PER_Forward_yf: 9.2x
-  PEG: 0.31
+  PER_Forward_yf: 9.1x
+  PEG: 0.29
   PS:  9.8x
-  EV_EBITDA: 21.6x
+  EV_EBITDA: 21.3x
   Shares_Basis: sec_weighted_plus_issuance  加重平均希薄化後 384,000,000・期末後の発行（買い戻しは負） +8,323,269
   PEG_Signal: 割安水準（成長率対比でPEG<1.0）
   PS_Signal: 適正水準
@@ -338,9 +341,9 @@ Note: Uses ForwardEPS from yfinance (analyst consensus).
 
 [8. STONKS SILO]
 Short_Report_Target: no
-Short_Interest: 3.2%
+Short_Interest: 2.7%
 Institutional_Ownership: N/A (not in data source)
-Analyst_Consensus: Buy | Target: $608 median ($300-$900) | 24 analysts | vs IV: +119.5%
+Analyst_Consensus: Buy | Target: $608 median ($300-$900) | 24 analysts | vs IV: N/A
 Insider_Activity: Sell優勢 | 買い3件 / 売り23件 | 直近90日
 Runway_Months: N/A (profitable or not in STONKS)
 Runway_Basis: 直近4四半期（営業CF−設備投資）・期末 2026-10-02

@@ -8,18 +8,18 @@
     "status": "ok",
     "reverse_g": 0.1583102074547697,
     "reason": null,
-    "consensus_growth": null,
-    "consensus_growth_raw": null,
+    "consensus_growth": 0.1998,
+    "consensus_growth_raw": 0.1998,
     "consensus_growth_clamped": false,
     "fcf_multiple": {
-      "status": "unsolved",
-      "value": null,
-      "reason": "コンセンサスの売上成長が取れない"
+      "status": "ok",
+      "value": 0.8256565893589141,
+      "reason": null
     },
     "years_needed": {
-      "status": "unsolved",
-      "value": null,
-      "reason": "コンセンサスの売上成長が取れない"
+      "status": "ok",
+      "value": 5,
+      "reason": null
     }
   },
   "intrinsic_value_rf_rate": 0.050279998779296876,
@@ -62,7 +62,7 @@
     }
   },
   "upside_percent": 55.3,
-  "calculation_date": "2026-12-28T03:17:32+09:00",
+  "calculation_date": "2026-12-28T22:03:42+09:00",
   "formula": "Koichi式 v8.2.0（動的WACC + two_stage DCF + FCFベース自動判定 + 成長オプション）",
   "dcf_type": "two_stage",
   "growth": {
@@ -239,7 +239,7 @@
       "total_transient_amount": 12788000.0,
       "ai_assessment": {
         "assessment": "transient",
-        "reasoning": "マクロ変動による貸倒引当金の増加は理由欄で一時的影響と明記されており、事業の構造的悪化ではなく一過性の財務調整と判断される。"
+        "reasoning": "いずれもマクロ変動による一時的影響と明記されており、事業運営上の恒常的・構造的な問題ではなく、景気変動に伴う一過性の財務調整と判断される。"
       }
     },
     "action": "flagged",
@@ -416,7 +416,7 @@
     "per_adjusted_ttm": 45.35,
     "peg": null,
     "ps_ttm_sec": 7.913982367409118,
-    "ev_ebitda": 303.876,
+    "ev_ebitda": 303.804,
     "ma200": 328.5438492584228,
     "forward_eps": 8.17256,
     "next_quarter_eps": 1.78,
@@ -425,7 +425,7 @@
     "analyst_target_low": 300.0,
     "analyst_target_high": 560.0,
     "analyst_count": 37,
-    "analyst_rec_key": "strong_buy",
+    "analyst_rec_key": "buy",
     "dividend_yield": 0.0,
     "payout_ratio": 0.0,
     "insider_buy_count": 0,
@@ -540,7 +540,8 @@
     "BASIS-GENERATION-TTM-1",
     "SEGMENT-GROWTH-RULE-1",
     "LENDING-MODEL-STRUCTURAL-DEFICIT-MISCLASS-1",
-    "ANNUAL-BASIS-GENERATION-1"
+    "ANNUAL-BASIS-GENERATION-1",
+    "ANNUAL-BASIS-GENERATION-1-2"
   ],
   "iv_move": null,
   "fcf_history": [
@@ -616,7 +617,7 @@
     "roe_decomposed": 0.041,
     "dupont_bs_period": "2027Q3"
   },
-  "next_earnings_date": "2027-03-03",
+  "next_earnings_date": "2027-03-02",
   "earnings_pending": {
     "status": "none",
     "earnings_date": "2026-12-01",
@@ -631,37 +632,45 @@
   "fcf_margin_bear_mult_applied": false,
   "fcf_margin_note": null,
   "guidance_gap": {
-    "status": "no_estimate",
-    "growth_gap_pt": null,
+    "status": "ok",
+    "growth_gap_pt": 6.4,
     "tanuki_growth": 0.2642,
-    "analyst_revenue_growth": null,
-    "analyst_count": null,
-    "revisions_up_30d": null,
-    "revisions_down_30d": null,
-    "reason": "アナリストの売上予想（次の会計年度）が取れていない"
+    "analyst_revenue_growth": 0.1998,
+    "analyst_count": 38,
+    "revisions_up_30d": 27,
+    "revisions_down_30d": 7,
+    "reason": null,
+    "estimates_fetched_at": "2026-12-27T18:39:15.612161+00:00"
   },
-  "eps_revision_mark": null,
+  "eps_revision_mark": {
+    "marked": false,
+    "eps_change_pct": 4.1,
+    "net_revisions": 24,
+    "up_30d": 27,
+    "down_30d": 3,
+    "estimates_fetched_at": "2026-12-27T18:39:15.612161+00:00"
+  },
   "upside_context": {
     "upside_percent_beta": -8.1,
     "reverse_g": 0.1583102074547697,
     "tanuki_growth": 0.2642,
-    "analyst_revenue_growth": null,
+    "analyst_revenue_growth": 0.1998,
     "gap_tanuki_pt": 10.6,
-    "gap_analyst_pt": null,
+    "gap_analyst_pt": 4.1,
     "status": "ok",
     "reason": null,
-    "consensus_growth": null,
-    "consensus_growth_raw": null,
+    "consensus_growth": 0.1998,
+    "consensus_growth_raw": 0.1998,
     "consensus_growth_clamped": false,
     "fcf_multiple": {
-      "status": "unsolved",
-      "value": null,
-      "reason": "コンセンサスの売上成長が取れない"
+      "status": "ok",
+      "value": 0.8256565893589141,
+      "reason": null
     },
     "years_needed": {
-      "status": "unsolved",
-      "value": null,
-      "reason": "コンセンサスの売上成長が取れない"
+      "status": "ok",
+      "value": 5,
+      "reason": null
     }
   },
   "handset_growth_age": {

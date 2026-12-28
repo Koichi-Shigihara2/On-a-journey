@@ -8,18 +8,18 @@
     "status": "ok",
     "reverse_g": 0.39266643656769706,
     "reason": null,
-    "consensus_growth": null,
-    "consensus_growth_raw": null,
+    "consensus_growth": 0.3103,
+    "consensus_growth_raw": 0.3103,
     "consensus_growth_clamped": false,
     "fcf_multiple": {
-      "status": "unsolved",
-      "value": null,
-      "reason": "コンセンサスの売上成長が取れない"
+      "status": "ok",
+      "value": 1.291972457374868,
+      "reason": null
     },
     "years_needed": {
-      "status": "unsolved",
-      "value": null,
-      "reason": "コンセンサスの売上成長が取れない"
+      "status": "ok",
+      "value": 8,
+      "reason": null
     }
   },
   "intrinsic_value_rf_rate": 0.050279998779296876,
@@ -62,7 +62,7 @@
     }
   },
   "upside_percent": -8.7,
-  "calculation_date": "2026-12-28T03:17:19+09:00",
+  "calculation_date": "2026-12-28T22:03:15+09:00",
   "formula": "Koichi式 v8.2.0（動的WACC + tapering DCF + FCFベース自動判定 + 成長オプション）",
   "dcf_type": "tapering",
   "growth": {
@@ -497,7 +497,8 @@
     "BASIS-GENERATION-TTM-1",
     "SEGMENT-GROWTH-RULE-1",
     "LENDING-MODEL-STRUCTURAL-DEFICIT-MISCLASS-1",
-    "ANNUAL-BASIS-GENERATION-1"
+    "ANNUAL-BASIS-GENERATION-1",
+    "ANNUAL-BASIS-GENERATION-1-2"
   ],
   "iv_move": null,
   "fcf_history": [
@@ -578,7 +579,7 @@
     "roe_decomposed": -0.738,
     "dupont_bs_period": "2027Q3"
   },
-  "next_earnings_date": "2027-02-25",
+  "next_earnings_date": "2027-02-24",
   "earnings_pending": {
     "status": "none",
     "earnings_date": "2026-12-02",
@@ -593,37 +594,45 @@
   "fcf_margin_bear_mult_applied": false,
   "fcf_margin_note": null,
   "guidance_gap": {
-    "status": "no_estimate",
-    "growth_gap_pt": null,
+    "status": "ok",
+    "growth_gap_pt": 4.0,
     "tanuki_growth": 0.3503,
-    "analyst_revenue_growth": null,
-    "analyst_count": null,
-    "revisions_up_30d": null,
-    "revisions_down_30d": null,
-    "reason": "アナリストの売上予想（次の会計年度）が取れていない"
+    "analyst_revenue_growth": 0.3103,
+    "analyst_count": 48,
+    "revisions_up_30d": 27,
+    "revisions_down_30d": 12,
+    "reason": null,
+    "estimates_fetched_at": "2026-12-27T18:39:14.738315+00:00"
   },
-  "eps_revision_mark": null,
+  "eps_revision_mark": {
+    "marked": false,
+    "eps_change_pct": 6.2,
+    "net_revisions": 20,
+    "up_30d": 29,
+    "down_30d": 9,
+    "estimates_fetched_at": "2026-12-27T18:39:14.738315+00:00"
+  },
   "upside_context": {
     "upside_percent_beta": -31.8,
     "reverse_g": 0.39266643656769706,
     "tanuki_growth": 0.3503,
-    "analyst_revenue_growth": null,
+    "analyst_revenue_growth": 0.3103,
     "gap_tanuki_pt": -4.2,
-    "gap_analyst_pt": null,
+    "gap_analyst_pt": -8.2,
     "status": "ok",
     "reason": null,
-    "consensus_growth": null,
-    "consensus_growth_raw": null,
+    "consensus_growth": 0.3103,
+    "consensus_growth_raw": 0.3103,
     "consensus_growth_clamped": false,
     "fcf_multiple": {
-      "status": "unsolved",
-      "value": null,
-      "reason": "コンセンサスの売上成長が取れない"
+      "status": "ok",
+      "value": 1.291972457374868,
+      "reason": null
     },
     "years_needed": {
-      "status": "unsolved",
-      "value": null,
-      "reason": "コンセンサスの売上成長が取れない"
+      "status": "ok",
+      "value": 8,
+      "reason": null
     }
   },
   "handset_growth_age": {
