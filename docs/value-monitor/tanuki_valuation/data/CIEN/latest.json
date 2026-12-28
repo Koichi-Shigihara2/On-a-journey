@@ -1,19 +1,19 @@
 {
   "intrinsic_value_per_share": 136.75088047803487,
   "intrinsic_value_beta": 102.51,
-  "upside_percent_beta": -61.7,
-  "intrinsic_value_rf": 431.8,
-  "upside_percent_rf": 61.5,
+  "upside_percent_beta": -61.5,
+  "intrinsic_value_rf": 430.39,
+  "upside_percent_rf": 61.6,
   "reverse_growth": {
     "status": "ok",
-    "reverse_g": 0.5592473457787034,
+    "reverse_g": 0.5569418625818344,
     "reason": null,
     "consensus_growth": 0.2932,
     "consensus_growth_raw": 0.2932,
     "consensus_growth_clamped": false,
     "fcf_multiple": {
       "status": "ok",
-      "value": 1.605432655878758,
+      "value": 1.5992826784440695,
       "reason": null
     },
     "years_needed": {
@@ -22,7 +22,7 @@
       "reason": null
     }
   },
-  "intrinsic_value_rf_rate": 0.050279998779296876,
+  "intrinsic_value_rf_rate": 0.050360002517700196,
   "v0": 15580924525.748661,
   "v0_note": "v0はβ込みCAPMベース（intrinsic_value_betaの参考値）。メインの理論株価計算根拠はdcf_components.v0_rm（market_return 10%固定・βなし）を参照すること。",
   "alpha": 0.558407301946001,
@@ -38,31 +38,31 @@
     "1年後": {
       "future_value": 164.1,
       "value_growth_pct": 20.0,
-      "expected_return_pct": -38.6
+      "expected_return_pct": -38.4
     },
     "2年後": {
       "future_value": 196.92,
       "value_growth_pct": 44.0,
-      "expected_return_pct": -26.3
+      "expected_return_pct": -26.1
     },
     "3年後": {
       "future_value": 236.3,
       "value_growth_pct": 72.8,
-      "expected_return_pct": -11.6
+      "expected_return_pct": -11.3
     },
     "4年後": {
       "future_value": 283.56,
       "value_growth_pct": 107.4,
-      "expected_return_pct": 6.1
+      "expected_return_pct": 6.5
     },
     "5年後": {
       "future_value": 340.28,
       "value_growth_pct": 148.8,
-      "expected_return_pct": 27.3
+      "expected_return_pct": 27.8
     }
   },
-  "upside_percent": -48.8,
-  "calculation_date": "2026-12-28T22:26:25+09:00",
+  "upside_percent": -48.6,
+  "calculation_date": "2026-12-29T06:49:53+09:00",
   "formula": "Koichi式 v8.2.0（動的WACC + tapering DCF + FCFベース自動判定 + 成長オプション）",
   "dcf_type": "tapering",
   "growth": {
@@ -262,7 +262,7 @@
       "total_transient_amount": 200077000.0,
       "ai_assessment": {
         "assessment": "transient",
-        "reasoning": "すべての項目の理由欄に「一過性の」と明記されており、在庫評価損・リストラ費用ともに一時的な性質を示すため、事業運営上の短期的な問題と判断。"
+        "reasoning": "すべての理由欄に「一過性の在庫評価損」「一過性の事業再編費用」と明記されており、性質上事業運営の一時的問題と判断される。"
       }
     },
     "action": "flagged",
@@ -355,19 +355,19 @@
     "bear": {
       "growth_rate": 0.14,
       "rice": 2.099,
-      "rice_per_ratio": 0.0456,
+      "rice_per_ratio": 0.0458,
       "rice_adj": 18.86
     },
     "base": {
       "growth_rate": 0.2,
       "rice": 2.999,
-      "rice_per_ratio": 0.0651,
+      "rice_per_ratio": 0.0654,
       "rice_adj": 26.942
     },
     "bull": {
       "growth_rate": 0.24,
       "rice": 3.598,
-      "rice_per_ratio": 0.0782,
+      "rice_per_ratio": 0.0785,
       "rice_adj": 32.331
     }
   },
@@ -394,7 +394,7 @@
     "roe_10yr_avg": 0.13295411951095262,
     "roe_years_used": 10,
     "roe_outlier_adj": false,
-    "current_price": 267.3500061035156,
+    "current_price": 266.30999755859375,
     "latest_revenue": 6466491000.0,
     "rpo": 4100000000,
     "beta": 1.393,
@@ -426,22 +426,22 @@
     "rpo_pv": 0.0,
     "growth_option_pv": 0,
     "alpha_uncapped": 0.558407301946001,
-    "per_gaap_ttm_sec": 46.026387993666255,
+    "per_gaap_ttm_sec": 45.84734241404219,
     "per_forward_yf": 14.432691,
-    "market_cap_sec": 39058499141.693115,
+    "market_cap_sec": 38906559093.322754,
     "market_cap_source": "sec",
-    "market_cap_yf_gap": -0.02973325691497053,
+    "market_cap_yf_gap": -0.025944117517603615,
     "shares_wd": 146095000.0,
     "shares_issued": 0.0,
     "shares_note": "wd_not_quarterly:annual_weighted",
     "shares_cover": 141751120.0,
     "shares_cover_date": "2026-12-04",
     "outstanding_gap_pct": -3.0,
-    "per_adjusted_ttm": 39.28,
+    "per_adjusted_ttm": 39.13,
     "peg": 3.61,
-    "ps_ttm_sec": 6.0401381741184075,
+    "ps_ttm_sec": 6.016641652067984,
     "ev_ebitda": 33.207,
-    "ma200": 400.6345501708984,
+    "ma200": 400.2819502258301,
     "forward_eps": 18.52392,
     "next_quarter_eps": 2.36,
     "analyst_target_median": 375.0,
@@ -453,14 +453,14 @@
     "dividend_yield": 0.0,
     "payout_ratio": 0.0,
     "insider_buy_count": 1,
-    "insider_sell_count": 18,
+    "insider_sell_count": 17,
     "insider_net_direction": "Sell優勢",
     "insider_latest_date": "2026-12-22",
     "revenue_ttm": 6466491000,
     "revenue_ttm_end": "2026-10-31",
     "analyst_vs_iv": 174.2,
     "max_eps": 7.3646,
-    "per_max_eps_ttm": 36.3,
+    "per_max_eps_ttm": 36.2,
     "max_eps_reliability": "HIGH",
     "max_eps_ttm_end": "2026-10-31",
     "max_eps_shares": 146043750.0,
@@ -489,8 +489,8 @@
     "overall": "PASS",
     "ai_comment": null
   },
-  "risk_free_rate_live": 0.050279998779296876,
-  "risk_free_rate_live_date": "2026-12-24",
+  "risk_free_rate_live": 0.050360002517700196,
+  "risk_free_rate_live_date": "2026-12-28",
   "risk_free_rate_live_source": "tnx",
   "tanuki_score": "TRIM",
   "funda_score": 100,
@@ -635,7 +635,7 @@
   },
   "computed_runway_basis": "ttm",
   "computed_runway_ttm_end": "2026-10-31",
-  "net_current_assets_ratio": 0.0993,
+  "net_current_assets_ratio": 0.0996,
   "dupont": {
     "ni_ttm": 848611000,
     "revenue_ttm": 6466491000,
@@ -708,12 +708,12 @@
     "estimates_fetched_at": "2026-12-27T18:32:50.728152+00:00"
   },
   "upside_context": {
-    "upside_percent_beta": -61.7,
-    "reverse_g": 0.5592473457787034,
+    "upside_percent_beta": -61.5,
+    "reverse_g": 0.5569418625818344,
     "tanuki_growth": 0.2,
     "analyst_revenue_growth": 0.2932,
-    "gap_tanuki_pt": -35.9,
-    "gap_analyst_pt": -26.6,
+    "gap_tanuki_pt": -35.7,
+    "gap_analyst_pt": -26.4,
     "status": "ok",
     "reason": null,
     "consensus_growth": 0.2932,
@@ -721,7 +721,7 @@
     "consensus_growth_clamped": false,
     "fcf_multiple": {
       "status": "ok",
-      "value": 1.605432655878758,
+      "value": 1.5992826784440695,
       "reason": null
     },
     "years_needed": {
@@ -733,7 +733,7 @@
   "handset_growth_age": {
     "status": "fresh",
     "updated": "2026-12-11",
-    "age_days": 17,
+    "age_days": 18,
     "label": null
   },
   "growth_sanity": {
@@ -764,7 +764,7 @@
     "fcf_margin_bear_multiplier": 1.0,
     "fcf_margin_note": null
   },
-  "erp": 0.019,
+  "erp": 0.0192,
   "dilution_severity": "positive",
   "dilution_comment": "自社株買いによる株主還元 ✅"
 }
