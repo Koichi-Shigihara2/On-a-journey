@@ -3,6 +3,33 @@
  "reference_only": true,
  "history": [
   {
+   "end": "2019-09-29",
+   "quarter_net_income": 1753000000,
+   "net_income_source": "net_income",
+   "ttm_net_income": null,
+   "tce": null,
+   "components": {
+    "stockholders_equity": 58210000000,
+    "stockholders_equity_tag": "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
+    "goodwill": 33291000000,
+    "intangible_assets_excl_goodwill": 47846000000,
+    "preferred_stock": null,
+    "minority_interest": null,
+    "intangible_assets_excl_goodwill_tag": "IntangibleAssetsNetExcludingGoodwill"
+   },
+   "filled_from_annual": false,
+   "filled_components": {},
+   "missing_components": [
+    "preferred_stock",
+    "minority_interest"
+   ],
+   "price": null,
+   "price_date": null,
+   "shares": 2669900000.0,
+   "shares_source": "quarterly_weighted",
+   "reason": "component_missing"
+  },
+  {
    "end": "2019-12-29",
    "quarter_net_income": 4010000000,
    "net_income_source": "net_income",
@@ -58,7 +85,7 @@
    "end": "2020-06-28",
    "quarter_net_income": 3626000000,
    "net_income_source": "net_income",
-   "ttm_net_income": null,
+   "ttm_net_income": 15185000000,
    "tce": null,
    "components": {
     "stockholders_equity": 62978000000,
@@ -720,7 +747,8 @@
   "preferred_stock": "PreferredStockValue",
   "minority_interest": "MinorityInterest"
  },
- "generated_at": "2026-12-25T05:27:49",
+ "generated_at": "2026-12-29T06:28:47",
+ "method_change": "ANNUAL-BASIS-GENERATION-1-2",
  "method_change_applied": [
   "FCF-DEFINITION-SINGLE-SOURCE-1",
   "FCF-DEFINITION-SINGLE-SOURCE-1-2",
@@ -765,6 +793,11 @@
   "PARSER-LAYER3-SINGLE-SOURCE-1-8",
   "PARSER-LAYER3-SINGLE-SOURCE-1-9",
   "SHARES-OTHER-CLASSES-1",
-  "SHARES-OPCO-UNITS-1"
+  "SHARES-OPCO-UNITS-1",
+  "BASIS-GENERATION-TTM-1",
+  "SEGMENT-GROWTH-RULE-1",
+  "LENDING-MODEL-STRUCTURAL-DEFICIT-MISCLASS-1",
+  "ANNUAL-BASIS-GENERATION-1",
+  "ANNUAL-BASIS-GENERATION-1-2"
  ]
 }
