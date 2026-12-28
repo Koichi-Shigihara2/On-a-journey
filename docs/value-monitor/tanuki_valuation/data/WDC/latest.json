@@ -62,7 +62,7 @@
     }
   },
   "upside_percent": null,
-  "calculation_date": "2026-12-28T22:02:04+09:00",
+  "calculation_date": "2026-12-28T22:26:35+09:00",
   "formula": "Koichi式 v8.2.0（動的WACC + two_stage DCF + FCFベース自動判定 + 成長オプション）",
   "dcf_type": "two_stage",
   "growth": {
@@ -605,7 +605,6 @@
     "qx": false,
     "qy": true
   },
-  "method_change": "ANNUAL-BASIS-GENERATION-1-2",
   "method_change_applied": [
     "FCF-DEFINITION-SINGLE-SOURCE-1",
     "FCF-DEFINITION-SINGLE-SOURCE-1-2",
@@ -657,28 +656,7 @@
     "ANNUAL-BASIS-GENERATION-1",
     "ANNUAL-BASIS-GENERATION-1-2"
   ],
-  "iv_move": {
-    "date": "2026-12-28T02:56:15+09:00",
-    "before": 136.08626430507587,
-    "after": 276.8278988192128,
-    "ratio": 1.0342089646801145,
-    "parts": [
-      {
-        "key": "growth",
-        "label": "成長率",
-        "value": 173.51976557008805,
-        "detail": "5.6%→23.9%"
-      },
-      {
-        "key": "base",
-        "label": "FCFの基準",
-        "value": -32.778131055951164,
-        "detail": "2.96B→2.24B"
-      }
-    ],
-    "other": 5.684341886080802e-14,
-    "method_changed": true
-  },
+  "iv_move": null,
   "basis_recast_pending": {
     "label": "理論株価を出さない（売却・分社した事業を含む点を外すと、FCFの点が3点に足りない。点が増えれば戻る）",
     "recast_filed": "2025-08-14",
