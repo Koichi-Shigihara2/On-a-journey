@@ -1,29 +1,32 @@
-"""営業CFに売却・分社した事業（非継続事業）が含まれる点の印（[[ANNUAL-BASIS-GENERATION-1]] 案B、2026-12-26）。
+"""営業CFに売却・分社した事業（非継続事業）が含まれる FCF の点の判定（[[ANNUAL-BASIS-GENERATION-1]]）。
 
 営業CFは売上と違い、会社が組み替えない場合がある（WDC・APP・JNJ・SNPS）。投資CF・営業CFに非継続事業の行が無い申告では、
-営業CFは売却・分社の事業を含む総額のまま。含む分の大きさは開示されないことが多く、値は変えずに印だけ出す（画面と report）。
+営業CFは売却・分社の事業を含む総額のまま。含む分の営業CFは開示されないので値は直せない。含む割合が THRESHOLD 以上の点は
+TANUKI VALUATION の FCF の計算から外し（案1、2026-12-28）、外した点と割合を画面と report に出す。
 
-規則（この1か所）:
+規則（この1か所。印と除外の両方がこのモジュールを使う）:
   1. 非継続事業の純損益があり、同じ申告に非継続事業の営業CF・投資CFの行が無い期（common/sec_data/ocf_basis.py と同じ見方。
      行があれば営業CFは継続事業の値なので対象外）。同じ期は最新の申告の値を採る（組み替えで 0 に直された期は対象外）
-  2. 計算に使っている FCF の点ごとに、点の窓〔点の日付の365日前〜点の日付〕と重なる非継続事業の期を日数で按分して測る。
+  2. FCF の点ごとに、点の窓〔点の日付の365日前〜点の日付〕と重なる非継続事業の期を日数で按分して測る。
      重ならない期は対象にしない（DELL: 窓の始まりが分社の翌日）
-  3. 大きさ: 売上が分かるとき＝非継続事業の売上 ÷（連結の売上＋非継続事業の売上）。タグが無ければ config/disc_ops_revenue_text.json
-     〔10-K の本文の値と出典〕。売上が分からないときだけ、非継続事業の純損益 ÷ 営業CF〔絶対値。売却益・売却損のタグ
+  3. 大きさ＝非継続事業の売上 ÷（連結の売上＋非継続事業の売上）。非継続事業の売上は次の順で採る
+       (1) XBRL の非継続事業の売上のタグ
+       (2) 同じ期の連結売上の「最初の申告の値 − 最新の申告の値」（同じタグで比べ、減っているときだけ。1. の期にだけ使う）
+     どちらも無いときだけ、非継続事業の純損益 ÷ 営業CF〔絶対値。売却益・売却損のタグ
      DiscontinuedOperationGainLossOnDisposalOfDiscontinuedOperationNetOfTax が有れば純損益から除く。税引後の値が無ければ除けない〕
-  4. 1点でも 5% 以上なら印を付ける。印は表示だけで、理論株価・判定・スコアは変えない
+  4. THRESHOLD（5%）以上の点が対象
 """
 from __future__ import annotations
 
 import json
 from datetime import date, timedelta
+from functools import lru_cache
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "common" / "sec_data" / "data"
-TEXT_CONFIG = ROOT / "config" / "disc_ops_revenue_text.json"
 
-THRESHOLD = 0.05                       # 1点でもこの割合以上なら印（2026-12-26 Koichi 決定）
+THRESHOLD = 0.05                       # この割合以上の点は印を出し、計算から外す（2026-12-26・28 Koichi 決定）
 WINDOW_DAYS = 365
 NI_TAGS = ("IncomeLossFromDiscontinuedOperationsNetOfTax", "IncomeLossFromDiscontinuedOperationsNetOfTaxAttributableToReportingEntity")
 DISC_CF_TAGS = (   # ocf_basis.DISC_INVESTING_TAGS に営業CFの行を足した、非継続事業のキャッシュフローの行
@@ -79,15 +82,16 @@ def _overlap(ps: str, pe: str, ws: date, we: date) -> float:
     return max(0, (hi - lo).days + 1) / days if days > 0 else 0.0
 
 
-def _text_revenue(ticker: str) -> dict:
-    try:
-        cfg = json.loads(TEXT_CONFIG.read_text(encoding="utf-8"))
-    except Exception:
-        return {}
-    return {(r["start"], r["end"]): r for r in cfg.get(ticker, [])}
+def _restated_revenue(us_gaap: dict, period: tuple) -> tuple | None:
+    """同じ期の連結売上の最初の申告と最新の申告の差（タグの優先順で、最初に「減った」タグ）。(差, 最新の値, タグ) か None"""
+    for t in REVENUE_TAGS:
+        fs = sorted((f for f in _facts(us_gaap, (t,)) if (f["start"], f["end"]) == period), key=lambda f: f["filed"])
+        if fs and fs[0]["val"] > fs[-1]["val"] > 0:
+            return fs[0]["val"] - fs[-1]["val"], fs[-1]["val"], t
+    return None
 
 
-def disc_periods(company_facts: dict, ticker: str = "") -> list:
+def disc_periods(company_facts: dict) -> list:
     """非継続事業の期のリスト（計算に使う点との重なりは見ない）。営業CF・投資CFの非継続事業の行がある申告の期は含めない"""
     us = ((company_facts or {}).get("facts") or {}).get("us-gaap") or {}
     cf_accn = {e.get("accn") for e in _facts(us, DISC_CF_TAGS)}
@@ -100,15 +104,16 @@ def disc_periods(company_facts: dict, ticker: str = "") -> list:
     if not ni:
         return []
     disc_rev = _first_tag_latest(us, DISC_REVENUE_TAGS)
-    text_rev = _text_revenue(ticker)
     gain = _first_tag_latest(us, (GAIN_NET_TAG,))
     out = []
     for (s, e_), f in sorted(ni.items()):
-        rev, src = None, None
+        rev, src, continuing = None, None, None
         if (s, e_) in disc_rev:
             rev, src = disc_rev[(s, e_)]["val"], "XBRL " + DISC_REVENUE_TAGS[0]
-        elif (s, e_) in text_rev:
-            rev, src = text_rev[(s, e_)]["revenue"], text_rev[(s, e_)]["source"]
+        else:
+            r = _restated_revenue(us, (s, e_))
+            if r:
+                rev, continuing, src = r[0], r[1], "連結売上の最初の申告と最新の申告の差（" + r[2] + "）"
         g = gain.get((s, e_))
         # 活動していた終わり: 同じ年の10-Qの累計の値が年次と同じ（1%以内）になる最初の四半期の末（分離・売却の後は値が動かない）。
         # 無ければ期末。売上・純損益はこの日までの日数で按分する
@@ -116,7 +121,7 @@ def disc_periods(company_facts: dict, ticker: str = "") -> list:
                 and abs(f2["val"] - f["val"]) <= 0.01 * abs(f["val"])]
         active_end = min(same) if same else e_
         out.append({"start": s, "end": e_, "active_end": active_end, "net_income": f["val"], "net_income_ex_gain": f["val"] - (g["val"] if g else 0),
-                    "gain_removed": bool(g), "revenue": rev, "revenue_source": src})
+                    "gain_removed": bool(g), "revenue": rev, "revenue_source": src, "continuing_revenue": continuing})
     return out
 
 
@@ -130,16 +135,20 @@ def _window_sum(by_period: dict, ws: date, we: date, only_annual: bool = True) -
     return tot
 
 
-def measure(company_facts: dict, ticker: str, dates: list) -> dict | None:
-    """計算に使っている点（dates: 期末の ISO 日付）ごとの大きさ。印が付く点が無ければ None"""
-    periods = disc_periods(company_facts, ticker)
+def measure(company_facts: dict, dates: list) -> dict:
+    """点（dates: 期末の ISO 日付か会計年度の年）のうち、非継続事業を THRESHOLD 以上含むもの。{渡した値: 点の明細}"""
+    periods = disc_periods(company_facts)
     if not periods or not dates:
-        return None
+        return {}
     us = company_facts["facts"]["us-gaap"]
     rev_all = _first_tag_latest(us, REVENUE_TAGS)
     ocf_all = _latest(_facts(us, (OCF_TAG,)))
-    points = []
-    for dt in dates:
+    for p in periods:
+        if p["continuing_revenue"] is not None:      # (2) で測る期の連結は、差を取ったタグの最新の値
+            rev_all[(p["start"], p["end"])] = {"val": p["continuing_revenue"]}
+    out: dict = {}
+    for key in dates:
+        dt = key
         try:
             if len(str(dt)) == 4:      # 年次の点は年（Layer3 の annual_{年}）。その年に終わる会計年度の期末に直す
                 ends = [e_ for (s, e_) in ocf_all if e_[:4] == str(dt) and 340 <= (_d(e_) - _d(s)).days <= 380]
@@ -165,30 +174,41 @@ def measure(company_facts: dict, ticker: str, dates: list) -> dict | None:
             d_w = sum(abs(p["net_income_ex_gain"]) * w for p, w in hit)
             share = d_w / abs(ocf) if ocf else None
             basis = "net_income"
-        points.append({
+        if share is None or share < THRESHOLD:
+            continue
+        out[key] = {
             "date": str(dt)[:10], "share": None if share is None else round(share, 4), "basis": basis,
             "periods": [{"start": p["start"], "end": p["end"], "active_end": p["active_end"], "weight": round(w, 3), "revenue": p["revenue"],
                          "revenue_source": p["revenue_source"], "net_income": p["net_income"], "gain_removed": p["gain_removed"]}
                         for p, w in hit],
-        })
-    flagged = [p for p in points if p["share"] is not None and p["share"] >= THRESHOLD]
-    if not flagged:
+        }
+    return out
+
+
+def summary(points: list) -> dict | None:
+    """計算から外した点の一覧（latest.json の ocf_includes_discontinued。画面と report が読む）。無ければ None"""
+    if not points:
         return None
     return {
         "threshold": THRESHOLD,
-        "flagged_points": [p["date"] for p in flagged],
-        "points": flagged,
-        "note": ("営業CFに売却・分社した事業が含まれる点があります（売上は継続事業だけ）。含む分の営業CFは開示されないため、"
-                 "値は変えていません。大きさは、非継続事業の売上の割合（売上が無ければ純損益÷営業CF）を日数で按分した目安です。"),
+        "excluded": True,
+        "flagged_points": [p["date"] for p in points],
+        "points": points,
+        "note": ("営業CFに売却・分社した事業が含まれる点は、計算から外しています（売上は継続事業だけで、含む分の営業CFは開示されないため）。"
+                 "大きさは、非継続事業の売上の割合（売上が無ければ純損益÷営業CF）を日数で按分した目安です。"),
     }
 
 
-def load(ticker: str, dates: list) -> dict | None:
-    p = DATA / ticker / "company_facts.json"
-    if not p.exists():
-        return None
+@lru_cache(maxsize=4)
+def _company_facts(path: str) -> dict | None:
     try:
-        cf = json.loads(p.read_text(encoding="utf-8"))
+        return json.loads(Path(path).read_text(encoding="utf-8"))
     except Exception:
         return None
-    return measure(cf, ticker, dates)
+
+
+def load(ticker: str, dates: list) -> dict:
+    """measure を、銘柄の company_facts から"""
+    p = DATA / ticker / "company_facts.json"
+    cf = _company_facts(str(p)) if p.exists() else None
+    return measure(cf, dates) if cf else {}

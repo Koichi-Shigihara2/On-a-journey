@@ -29,6 +29,8 @@ CHECK_FIELDS = ("Revenue", "OCF", "CapEx")   # TTM の点の世代を見る項�
 NOTE = "年次の売上・FCFの点の基準の世代をそろえた（組み替えの前の申告の年・点を外した）"
 WITHHOLD_LABEL = "理論株価を出さない（組み替えの後の基準でそろうFCFの点が3点に足りない。点が増えれば戻る）"
 
+DISC_WITHHOLD_LABEL = "理論株価を出さない（売却・分社した事業を含む点を外すと、FCFの点が3点に足りない。点が増えれば戻る）"
+
 _cache: dict = {}
 
 

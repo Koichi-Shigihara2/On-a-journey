@@ -244,16 +244,26 @@ def _freshest_end(series: list[dict]) -> str | None:
     return max(ends) if ends else None
 
 
+def _without_disc_years(pairs: list, disc_years: dict) -> list:
+    """年次の (年, FCF) から非継続事業を含む年を除く。年は読み手によって文字列か数値なので、文字列にそろえて突き合わせる"""
+    mixed = {str(y) for y in disc_years}
+    return [(y, v) for y, v in pairs if str(y) not in mixed]
+
+
 class TTMReader:
     """TTM系列ファイル（{ticker}_ttm_series.json）の読み込み"""
 
-    def __init__(self, ticker: str, repo_root_path: str | None, generation: dict | None = None):
+    def __init__(self, ticker: str, repo_root_path: str | None, generation: dict | None = None, disc_mixed=None):
         self.ticker = ticker.upper()
         self._series: list[dict] | None = None
         # [[ANNUAL-BASIS-GENERATION-1]]: 組み替えの世代の情報（common/sec_data/basis_generation.py）。
         # あれば FCF の点のうち組み替えの前の申告から来る点を外す。外した期末は dropped_fcf_ends に残す
         self.generation = generation
         self.dropped_fcf_ends: list[str] = []
+        # 非継続事業を含む点（common/sec_data/disc_ops_ocf.py）。disc_mixed は 期末の一覧 → {期末: 明細}。外した点は disc_dropped
+        self.disc_mixed = disc_mixed
+        self.disc_dropped: dict = {}
+        self.points_left = 0
         if repo_root_path:
             self._path: str | None = os.path.join(
                 repo_root_path, "common", "sec_data", "ttm",
@@ -310,6 +320,10 @@ class TTMReader:
             from common.sec_data.basis_generation import ttm_point_is_old
             self.dropped_fcf_ends = [s["ttm_end"] for s in filtered if ttm_point_is_old(self.generation, s["ttm_end"])]
             filtered = [s for s in filtered if s["ttm_end"] not in self.dropped_fcf_ends]
+        if self.disc_mixed:
+            self.disc_dropped = self.disc_mixed([s["ttm_end"] for s in filtered])
+            filtered = [s for s in filtered if s["ttm_end"] not in self.disc_dropped]
+        self.points_left = len(filtered)
         if len(filtered) < 2:
             return None, None
         vals = [s["flow"]["FCF"]["val"] for s in filtered]
@@ -590,9 +604,12 @@ class TanukiDataFetcher:
             print(f"   [INFO] beta_config.json: {len(self._beta_overrides)}銘柄のβオーバーライドを読み込みました")
     
     @staticmethod
-    def _withhold_note_text(recast_filed: str, ttm_points: int, annual_points: int) -> str:
+    def _withhold_note_text(recast_filed: str | None, ttm_points: int, annual_points: int, disc: bool = False) -> str:
         """理論株価を出さない理由の注。点の数は新しい基準でそろう実際の数（TTMの点は古い点を外した後・年次は新基準の年だけ）"""
-        return (f"組み替え（{recast_filed}の申告から）の後の基準でそろうFCFの点が"
+        head = f"組み替え（{recast_filed}の申告から）の後の基準でそろう" if recast_filed else "継続事業だけでそろう"
+        if disc:
+            head = ("売却・分社した事業を営業CFに含む点を外すと、" + head)
+        return (f"{head}FCFの点が"
                 f"TTMの点で{ttm_points}点・年次で{annual_points}点しかなく、どちらも3点に足りない")
 
     @staticmethod
@@ -694,16 +711,31 @@ class TanukiDataFetcher:
                 generation = _load_generation(ticker)
             except Exception as e:
                 print(f"   [{ticker}] 組み替えの世代の判定エラー: {e}")
-        ttm_reader = TTMReader(ticker, repo_root, generation=generation)
+        # 営業CFに売却・分社した事業を含む点は計算から外す（[[ANNUAL-BASIS-GENERATION-1]] 案1。大きさと 5% は common/sec_data/disc_ops_ocf.py）
+        def _disc_mixed(dates: list) -> dict:
+            if not HAS_SEC:
+                return {}
+            try:
+                from common.sec_data.disc_ops_ocf import load as _load_disc_ocf
+                return _load_disc_ocf(ticker, dates)
+            except Exception as e:
+                print(f"   [{ticker}] 営業CFの非継続事業の判定エラー: {e}")
+                return {}
+
+        ttm_reader = TTMReader(ticker, repo_root, generation=generation, disc_mixed=_disc_mixed)
         fcf_series = ttm_reader.get_fcf_series()
         ttm_fcf_dates = ttm_reader.get_fcf_dates()
         sel_annual_list, sel_annual_dates = fcf_list, annual_fcf_dates
         generation_note = None
-        if generation and ttm_reader.dropped_fcf_ends and len(fcf_series or []) < FCF_MIN_POINTS:
-            # TTM の点が3点に足りない: 新しい基準でそろう年次の FCF だけを使う。それでも足りなければ理論株価を出さない
+        disc_years = _disc_mixed(list(annual_fcf_dates or []))
+        dropped_any = bool(ttm_reader.dropped_fcf_ends or ttm_reader.disc_dropped or disc_years)
+        if dropped_any and len(fcf_series or []) < FCF_MIN_POINTS:
+            # TTM の点が3点に足りない: 同じ基準でそろう年次の FCF だけを使う。それでも足りなければ理論株価を出さない
             from common.sec_data.basis_generation import annual_fcf_current
-            _ttm_current = len(fcf_series or [])     # 新しい基準でそろうTTMの点（古い点を外した後の数。年次に切り替える前に数える）
-            cur = annual_fcf_current(generation, list(annual_fcf_dates or []))[:5]
+            _ttm_current = ttm_reader.points_left     # 外した後に残るTTMの点（年次に切り替える前に数える）
+            cur = (annual_fcf_current(generation, list(annual_fcf_dates or [])) if generation
+                   else list(zip(annual_fcf_dates or [], fcf_list)))
+            cur = _without_disc_years(cur, disc_years)[:5]
             if len(cur) >= FCF_MIN_POINTS:
                 sel_annual_list, sel_annual_dates = [v for _y, v in cur], [y for y, _v in cur]
                 fcf_series, ttm_fcf_dates = None, None     # 年次の新基準の一覧を採る
@@ -711,24 +743,27 @@ class TanukiDataFetcher:
             else:
                 fcf_series, ttm_fcf_dates = None, None
                 generation_note = {"fcf_basis": "withheld", "fcf_points": len(cur), "ttm_points_current": _ttm_current}
-        elif generation and ttm_reader.dropped_fcf_ends:
+        elif dropped_any:
             generation_note = {"fcf_basis": "ttm", "fcf_points": len(fcf_series or [])}
         fcf_list, _use_ttm_fcf = _select_fcf_source(sel_annual_list, fcf_series)
         fcf_dates = _select_fcf_dates(_use_ttm_fcf, sel_annual_dates, ttm_fcf_dates)
         fcf_avg = float(mean(fcf_list)) if fcf_list else 0.0     # 採用した系列の平均（年次でもTTMでも同じ1本）
-        # 営業CFに売却・分社した事業を含む点の印（[[ANNUAL-BASIS-GENERATION-1]] 案B、common/sec_data/disc_ops_ocf.py。表示だけで値は変えない）
+        # 外した点の一覧（画面と report。年次の点は、年次の一覧を使う・出さないときだけ）
         ocf_includes_discontinued = None
-        if HAS_SEC and fcf_dates:
-            try:
-                from common.sec_data.disc_ops_ocf import load as _load_disc_ocf
-                ocf_includes_discontinued = _load_disc_ocf(ticker, list(fcf_dates))
-            except Exception as e:
-                print(f"   [{ticker}] 営業CFの非継続事業の印の判定エラー: {e}")
+        _disc_points = list(ttm_reader.disc_dropped.values())
+        if generation_note and generation_note["fcf_basis"] != "ttm":
+            _disc_points += [p for p in disc_years.values() if p["date"] not in {q["date"] for q in _disc_points}]
+            _disc_points.sort(key=lambda p: p["date"], reverse=True)
+        if _disc_points:
+            from common.sec_data.disc_ops_ocf import summary as _disc_summary
+            ocf_includes_discontinued = _disc_summary(_disc_points)
 
         if _use_ttm_fcf:
             fcf_source = "ttm_series"
             fcf_ttm_end = ttm_reader.get_ttm_end()
-            fcf_ttm_periods = ttm_reader.get_periods()
+            if fcf_ttm_end in ttm_reader.disc_dropped and fcf_dates:
+                fcf_ttm_end = fcf_dates[0]
+            fcf_ttm_periods = len(fcf_list)     # 外した点を除いた、実際に使う点の数
             print(f"   [{ticker}] TTM FCF series: {len(fcf_list)}点 end={fcf_ttm_end}")
             if fcf_dates:
                 _flow0 = ttm_reader.flow_at(fcf_dates[0])
@@ -770,14 +805,17 @@ class TanukiDataFetcher:
             print(f"   [{ticker}] ⚠️ {basis_mix['note']}")
         elif generation_note and generation_note["fcf_basis"] == "withheld":
             # 組み替えの後の基準でそろう FCF の点が3点に足りない: HON と同じ扱い（理論株価を出さない・WATCH 固定）。理由を画面に出す
-            from common.sec_data.basis_generation import WITHHOLD_LABEL
+            from common.sec_data.basis_generation import DISC_WITHHOLD_LABEL, WITHHOLD_LABEL
+            _recast = generation["recast_filed"] if generation else None
+            _disc = bool(_disc_points)
             basis_mix = {
-                "mixed": True, "fcf_only": True, "pending_label": WITHHOLD_LABEL, "recast_filed": generation["recast_filed"],
+                "mixed": True, "fcf_only": True, "pending_label": DISC_WITHHOLD_LABEL if _disc else WITHHOLD_LABEL, "recast_filed": _recast,
                 "latest_end": (ttm_reader.get_ttm_end() or None), "restated": [],
                 "fcf_points_dropped": list(ttm_reader.dropped_fcf_ends),
-                "note": self._withhold_note_text(generation["recast_filed"], generation_note["ttm_points_current"], generation_note["fcf_points"]),
-                "detail": ("組み替えの前の申告から来るFCFの点・年次の値は旧ベースなので使わず、組み替えの後の基準でそろう点が"
-                           "3点に足りません。理論株価は出さず、判定はWATCHに固定しています。新しい四半期の申告で点が増えれば戻ります。"),
+                "note": self._withhold_note_text(_recast, generation_note["ttm_points_current"], generation_note["fcf_points"], _disc),
+                "detail": (("売却・分社した事業を営業CFに含む点と、組み替えの前の申告から来る点・年次の値は使わず、残る点が" if _disc else
+                            "組み替えの前の申告から来るFCFの点・年次の値は旧ベースなので使わず、組み替えの後の基準でそろう点が")
+                           + "3点に足りません。理論株価は出さず、判定はWATCHに固定しています。新しい四半期の申告で点が増えれば戻ります。"),
             }
             print(f"   [{ticker}] ⚠️ {basis_mix['note']}")
 

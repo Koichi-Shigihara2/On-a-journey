@@ -1377,9 +1377,9 @@ function render(d) {
       </div>` : ''}
       ${d.ocf_includes_discontinued ? `
       <div style="margin-bottom:16px;padding:10px 16px;background:rgba(251,191,36,0.08);border:1px solid rgba(251,191,36,0.4);border-radius:8px;font-size:12px;color:var(--yellow);line-height:1.6">
-        ⚠️ <strong>営業CFに売却・分社した事業が含まれる点があります</strong>（売上は継続事業だけ）<br>
+        ⚠️ <strong>売却・分社した事業を営業CFに含む点は、計算から外しています</strong>（売上は継続事業だけ）<br>
         ${d.ocf_includes_discontinued.points.map(p => `FCFの点 ${p.date}: ${p.basis === 'revenue' ? '非継続事業の売上の割合' : '非継続事業の純損益÷営業CF'} 約${Math.round(p.share * 100)}%（含む期: ${p.periods.map(x => x.start + '〜' + x.active_end).join('・')}）`).join('<br>')}<br>
-        <span style="color:var(--mut)">含む分の営業CFは開示されないため、値は変えていません。大きさは日数で按分した目安で、${Math.round(d.ocf_includes_discontinued.threshold * 100)}%以上の点だけ表示しています。</span>
+        <span style="color:var(--mut)">含む分の営業CFは開示されないため、その点を外しています。大きさは日数で按分した目安で、${Math.round(d.ocf_includes_discontinued.threshold * 100)}%以上の点が対象です。</span>
       </div>` : ''}
       ${d.fcf_estimation && d.fcf_estimation.capex_note ? `
       <div style="margin-bottom:16px;padding:10px 16px;background:rgba(148,163,184,0.08);border:1px solid rgba(148,163,184,0.3);border-radius:8px;font-size:12px;color:var(--mut);line-height:1.6">
