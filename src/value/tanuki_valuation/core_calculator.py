@@ -885,6 +885,7 @@ class KoichiValuationCalculator:
             # FCF外れ値分析結果（v7.1追加）
             "fcf_outlier": fcf_outlier_result.to_dict(ai_assessment=_fcf_outlier_ai_assessment),
             "fcf_estimation": fcf_composition.to_dict(),
+            **({"custody_money": financials["custody_money"]} if financials.get("custody_money") else {}),
             "software_system_provisional": {
                 "note": _sw_provisional_note,
             },

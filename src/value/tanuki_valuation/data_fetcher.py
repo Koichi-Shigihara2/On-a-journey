@@ -171,6 +171,16 @@ def fcf_period_label(d) -> str | None:
     return f"TTM {s}" if "-" in s else f"FY{s}"
 
 
+def _custody_exempt(ticker: str) -> bool:
+    """金融の会社（ROTCE の併記と同じ判定）は FCF を使わないので、預り金・貸出の除外の対象外"""
+    from calculator.residual_income import is_financial_institution_ticker
+    if not is_financial_institution_ticker(ticker):
+        return False
+    from common.sector_master import is_financial_ticker
+    attrs = (_md_get_attributes(ticker) if HAS_MARKET_DATA else None) or {}
+    return bool(is_financial_ticker(ticker, attrs.get("sector") or "default", attrs.get("industry") or ""))
+
+
 def build_latest_period_missing(missing_fields: list[str], fcf_source: str) -> dict | None:
     """
     最新期欠けのガードの判定結果（latest.jsonの"latest_period_missing"）。欠けが無ければNone。
@@ -747,6 +757,11 @@ class TanukiDataFetcher:
             generation_note = {"fcf_basis": "ttm", "fcf_points": len(fcf_series or [])}
         fcf_list, _use_ttm_fcf = _select_fcf_source(sel_annual_list, fcf_series)
         fcf_dates = _select_fcf_dates(_use_ttm_fcf, sel_annual_dates, ttm_fcf_dates)
+        # 預り金・貸出の増減を FCF の各点から除く（[[TANUKI-FCF-CUSTODY-MONEY-1]]、規則は common/sec_data/custody_money.py）
+        custody_money = None
+        if HAS_SEC and fcf_list:
+            from common.sec_data.custody_money import apply as _apply_custody
+            fcf_list, custody_money = _apply_custody(ticker, fcf_list, fcf_dates, exempt=_custody_exempt(ticker))
         fcf_avg = float(mean(fcf_list)) if fcf_list else 0.0     # 採用した系列の平均（年次でもTTMでも同じ1本）
         # 外した点の一覧（画面と report。年次の点は、年次の一覧を使う・出さないときだけ）
         ocf_includes_discontinued = None
@@ -786,6 +801,12 @@ class TanukiDataFetcher:
             print(f"   [{ticker}] TTM系列点数不足({len(fcf_series)}点<年次{len(fcf_list)}点) → 年次SEC実績を優先")
         else:
             logging.warning("[%s] TTM series unavailable, fallback to annual FCF", ticker)
+
+        _cut = custody_money and custody_money.get("points") and custody_money["points"][0].get("deducted")
+        if _cut:
+            print(f"   [{ticker}] FCF から預り金・貸出の増加を除く（直近の点 ${_cut:,.0f}）")
+            if fcf_latest_components is not None:
+                fcf_latest_components["custody_excluded"] = _cut
 
         # 最新期欠けのガード（[[LAYER3-LATEST-FILING-TAG-DROP-1]]）
         latest_period_missing = build_latest_period_missing(
@@ -1126,6 +1147,7 @@ class TanukiDataFetcher:
             # fcf_list_raw の各点の期のラベル（"TTM 2026-09-30"・"FY2025"）と、直近の点の内訳（段3、注記用）
             "fcf_period_labels": [fcf_period_label(x) for x in (fcf_dates or [])],
             "fcf_latest_components": fcf_latest_components,
+            "custody_money": custody_money,
             "net_cash_data": net_cash_data,
             "diluted_shares": final_shares,
             "roe_10yr_avg": roe_avg,

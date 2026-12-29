@@ -7,18 +7,18 @@
 - 投資判断: 読み手（その場で計算を含む、テストを除く）に`src/value/tanuki_valuation/`・`src/value/tanuki_score/`・`src/value/hypecore/`・`src/tail/`があれば「効く」
 - 残す／消す: 段階2の判断（2026-10-20、チャット側の案をKoichiさんが了承）。スクリプトの`DECISIONS`に写す。消したものは下の「消したもの」に記録だけ残す
 
-**件数**: 出力 19（ファイル 18・人が見るもの 1）／読み手0件 0／テストだけ 0／1件 3／2件以上 15／規則の二重 0（検出式 6種のうち。SEC層のファイルを含むもの 0）
+**件数**: 出力 20（ファイル 19・人が見るもの 1）／読み手0件 0／テストだけ 0／1件 3／2件以上 16／規則の二重 0（検出式 6種のうち。SEC層のファイルを含むもの 0）
 
-**誰も読まないキー**: **38**（この段階のJSONのキーで今の書き手のコードにある 460 のうち。下の「誰も読まないキー」。今の書き手のコードに無いキー 95 は数えない）
+**誰も読まないキー**: **38**（この段階のJSONのキーで今の書き手のコードにある 463 のうち。下の「誰も読まないキー」。今の書き手のコードに無いキー 95 は数えない）
 
-**止める条件**（1割）: 書き手が外にもある・書き手のパスを決めきれない 0＋1件（5.0%）、読み方を決めきれない読み込み 1件＋ファイル名で当たった行 28件／解決できた読み込み 67件＋ファイル名で当たった行 89件（15.7%）→ **当たる**
+**止める条件**（1割）: 書き手が外にもある・書き手のパスを決めきれない 0＋1件（4.8%）、読み方を決めきれない読み込み 1件＋ファイル名で当たった行 28件／解決できた読み込み 69件＋ファイル名で当たった行 92件（15.3%）→ **当たる**
 
 読み手の照合（2026-10-21から）: ファイル名で当たった行は、その行のパスを組み立て（os.path.join・f文字列・Path の /・モジュールの定数・JS の + と定数・ワークフローの代入）までたどって解決し、出力のパスの型と全体で照合する。同じ名前の別のフォルダのファイルを読む行・ファイル名を比べるだけの行は読み手にしない。ワークフローの cp・rsync で写したファイルを読む行は、元の出力の読み手とする
 
 フォルダを決めきれない行（ファイル名で当たった行）:
 - `.github/workflows/SEC_Data_Update.yml` 行 142（`common/sec_data/data/{T}/{kind}_{key}.json`）: `annual_count=$(ls -1 $dir/annual_*.json 2>/dev/null \| wc -l)`
 - `common/health_history.py` 行 69（`common/sec_data/data/{T}/{kind}_{key}.json`）: `"comment": r.get("comment", ""), "source": "warn_acknowledged.json"})`
-- `common/market_data/fetcher.py` 行 339（`common/sec_data/data/{T}/{kind}_{key}.json`）: `DAILY_REJECT_LOG = "_daily_rejected_overwrites.json"`
+- `common/market_data/fetcher.py` 行 341（`common/sec_data/data/{T}/{kind}_{key}.json`）: `DAILY_REJECT_LOG = "_daily_rejected_overwrites.json"`
 - `common/market_data/split_reconcile.py` 行 55（`common/sec_data/data/{T}/{kind}_{key}.json`）: `SKIPS_FILE = "_split_reconcile_skips.json"`
 - `common/method_change.py` 行 44（`common/sec_data/data/{T}/{kind}_{key}.json`）: `"hypecore": ("docs/value-monitor/hypecore/data", "{T}_poc.json"),`
 - `common/method_change.py` 行 47（`docs/common/sec_data/rotce/_summary.json`）: `"rotce_summary": ("docs/common/sec_data/rotce", "_summary.json"),`
@@ -27,7 +27,7 @@
 - `common/sec_data/report_consistency_check.py` 行 1647（`common/sec_data/data/{T}/{kind}_{key}.json`）: `t = name[: -len("_quarterly_normalized.json")]`
 - `common/sec_data/report_consistency_check.py` 行 1696（`common/sec_data/data/{T}/{kind}_{key}.json`）: `t = name[: -len("_ttm_series.json")]`
 - `common/sec_data/rollback_failed.py` 行 29（`common/sec_data/data/{T}/{kind}_{key}.json`）: `RESULT_FILENAME = "sec_update_result.json"`
-- `common/sec_data/update.py` 行 97（`common/sec_data/data/{T}/company_facts.json`）: `with open(os.path.join(ticker_dir, "company_facts.json"), "w", encoding="utf-8") as f:`
+- `common/sec_data/update.py` 行 99（`common/sec_data/data/{T}/company_facts.json`）: `with open(os.path.join(ticker_dir, "company_facts.json"), "w", encoding="utf-8") as f:`
 - `src/market/market_pulse/headlines_store.py` 行 182（`common/sec_data/data/{T}/{kind}_{key}.json`）: `PENDING_NAME = "headlines_pending.json"   # GitHub Actions の一時のフォルダ（RUNNER_TEMP、同じ job の段で共有）に置く`
 - `src/market/market_pulse/headlines_store.py` 行 191（`common/sec_data/data/{T}/{kind}_{key}.json`）: `path = path or os.path.join(os.environ.get("RUNNER_TEMP", ""), "headlines_pending.json")`
 - `src/market/market_pulse/headlines_store.py` 行 200（`common/sec_data/data/{T}/{kind}_{key}.json`）: `path = path or os.path.join(os.environ.get("RUNNER_TEMP", ""), "headlines_pending.json")`
@@ -65,18 +65,19 @@
 | 2件以上 | `${RUNNER_TEMP}/sec_update_result.json` | SEC_Data_Updateの1回の実行の結果（成功・失敗の銘柄）。後の段の通知が読む | `update.py:_finalize` | 2（2） | — | — | — | 残す（2026-10-20） |
 | 2件以上 | `common/sec_data/data/_freshness.json`<br>（1ファイル） | 銘柄ごとのSECデータの新しさ（REFRESHED・SEC_LAG・FAILED等） | `freshness.py:write` | 3・テスト6 | — | — | — | 残す（2026-10-20） |
 | 2件以上 | `common/sec_data/data/_source_watch.json`<br>（1ファイル） | SECの取得元の変化・ばらつきの検知の結果（CIKの照合・タグの途切れ・切り替え・候補外・期末の数日違い）。SEC_Data_Updateが書き、System Healthの[P]が台帳と比べて読む（source_watch.py・external_watch.py） | `source_watch.py:write` | 3・テスト3 | — | — | — | 残す（2026-10-20） |
-| 2件以上 | `common/sec_data/data/{T}/bs_lines/{accn}.json`<br>（2724ファイル） | 申告ごとの貸借対照表の行（借入金・短期投資・優先株・のれん・無形資産・非支配持分、独自タグを含む）。Layer3の欠けの補いとTANUKIの純有利子負債の補いで使う（bs_lines.py） | `bs_lines.py:save_record` | 29・テスト14 | index.html（経由）<br>portfolio/index.html（経由）<br>portfolio/tail/detail.html（経由）<br>portfolio/tail/index.html（経由）<br>value-monitor/adjusted_eps_analyzer/index.html（経由）<br>value-monitor/adjusted_eps_analyzer/stock.html（経由）<br>value-monitor/adjusted_eps_analyzer/tickers.html（経由）<br>value-monitor/hypecore/detail.html（経由）<br>value-monitor/hypecore/index.html（経由）<br>value-monitor/stonks-silo/index.html（経由）<br>value-monitor/tanuki_score/index.html（経由）<br>value-monitor/tanuki_valuation/index.html（経由）<br>value-monitor/tanuki_valuation/stock.html（経由）<br>value-monitor/universe_screen/index.html（経由） | 効く: 理論株価・判定（TANUKI VALUATION）・HypeCore（TANUKI のtiming・判定の入力）・保有銘柄の監視（TANUKI TAIL） | — | 残す（2026-10-20） |
-| 2件以上 | `common/sec_data/data/{T}/cf_lines/{accn}.json`<br>（2724ファイル） | 申告ごとのCF計算書の投資CFの区分の行（2021年以降の10-K・10-Q。CapExの欠けの規則・独自タグの行で使う、cf_lines.py） | `cf_lines.py:save_record` | 26・テスト8 | index.html（経由）<br>portfolio/index.html（経由）<br>portfolio/tail/detail.html（経由）<br>portfolio/tail/index.html（経由）<br>value-monitor/adjusted_eps_analyzer/index.html（経由）<br>value-monitor/adjusted_eps_analyzer/stock.html（経由）<br>value-monitor/adjusted_eps_analyzer/tickers.html（経由）<br>value-monitor/hypecore/detail.html（経由）<br>value-monitor/hypecore/index.html（経由）<br>value-monitor/stonks-silo/index.html（経由）<br>value-monitor/tanuki_score/index.html（経由）<br>value-monitor/tanuki_valuation/index.html（経由）<br>value-monitor/tanuki_valuation/stock.html（経由）<br>value-monitor/universe_screen/index.html（経由） | 効く: 理論株価・判定（TANUKI VALUATION）・HypeCore（TANUKI のtiming・判定の入力）・保有銘柄の監視（TANUKI TAIL） | — | 残す（2026-10-20） |
-| 2件以上 | `common/sec_data/data/{T}/company_facts.json`<br>（117ファイル） | SECから取った、その銘柄の全XBRLの申告の生データ | `fetcher.py:SECFetcher.fetch_company_facts` | 36・テスト30 | index.html（経由）<br>portfolio/index.html（経由）<br>portfolio/tail/detail.html（経由）<br>portfolio/tail/index.html（経由）<br>value-monitor/adjusted_eps_analyzer/index.html（経由）<br>value-monitor/adjusted_eps_analyzer/stock.html（経由）<br>value-monitor/adjusted_eps_analyzer/tickers.html（経由）<br>value-monitor/hypecore/detail.html（経由）<br>value-monitor/hypecore/index.html（経由）<br>value-monitor/stonks-silo/index.html（経由）<br>value-monitor/tanuki_score/index.html（経由）<br>value-monitor/tanuki_valuation/index.html（経由）<br>value-monitor/tanuki_valuation/stock.html（経由）<br>value-monitor/universe_screen/index.html（経由） | 効く: 理論株価・判定（TANUKI VALUATION）・HypeCore（TANUKI のtiming・判定の入力）・保有銘柄の監視（TANUKI TAIL） | — | 残す（2026-10-20） |
-| 2件以上 | `common/sec_data/data/{T}/submissions.json`<br>（117ファイル） | SECから取った、その銘柄の提出書類の一覧（提出日・対象期末） | `fetcher.py:SECFetcher.fetch_submissions` | 15・テスト12 | portfolio/index.html（経由）<br>portfolio/tail/detail.html（経由）<br>portfolio/tail/index.html（経由）<br>value-monitor/adjusted_eps_analyzer/index.html（経由）<br>value-monitor/adjusted_eps_analyzer/stock.html（経由）<br>value-monitor/adjusted_eps_analyzer/tickers.html（経由）<br>value-monitor/hypecore/detail.html（経由）<br>value-monitor/stonks-silo/index.html（経由）<br>value-monitor/tanuki_score/index.html（経由）<br>value-monitor/tanuki_valuation/index.html（経由）<br>value-monitor/tanuki_valuation/stock.html（経由）<br>value-monitor/universe_screen/index.html（経由） | 効く: 理論株価・判定（TANUKI VALUATION） | — | 残す（2026-10-20） |
+| 2件以上 | `common/sec_data/data/{T}/bs_lines/{accn}.json`<br>（2872ファイル） | 申告ごとの貸借対照表の行（借入金・短期投資・優先株・のれん・無形資産・非支配持分、独自タグを含む）。Layer3の欠けの補いとTANUKIの純有利子負債の補いで使う（bs_lines.py） | `bs_lines.py:save_record` | 30・テスト14 | index.html（経由）<br>portfolio/index.html（経由）<br>portfolio/tail/detail.html（経由）<br>portfolio/tail/index.html（経由）<br>value-monitor/adjusted_eps_analyzer/index.html（経由）<br>value-monitor/adjusted_eps_analyzer/stock.html（経由）<br>value-monitor/adjusted_eps_analyzer/tickers.html（経由）<br>value-monitor/hypecore/detail.html（経由）<br>value-monitor/hypecore/index.html（経由）<br>value-monitor/stonks-silo/index.html（経由）<br>value-monitor/tanuki_score/index.html（経由）<br>value-monitor/tanuki_valuation/index.html（経由）<br>value-monitor/tanuki_valuation/stock.html（経由）<br>value-monitor/universe_screen/index.html（経由） | 効く: 理論株価・判定（TANUKI VALUATION）・HypeCore（TANUKI のtiming・判定の入力）・保有銘柄の監視（TANUKI TAIL） | — | 残す（2026-10-20） |
+| 2件以上 | `common/sec_data/data/{T}/cf_lines/{accn}.json`<br>（2872ファイル） | 申告ごとのCF計算書の投資CFの区分の行（2021年以降の10-K・10-Q。CapExの欠けの規則・独自タグの行で使う、cf_lines.py） | `cf_lines.py:save_record` | 30・テスト11 | index.html（経由）<br>portfolio/index.html（経由）<br>portfolio/tail/detail.html（経由）<br>portfolio/tail/index.html（経由）<br>value-monitor/adjusted_eps_analyzer/index.html（経由）<br>value-monitor/adjusted_eps_analyzer/stock.html（経由）<br>value-monitor/adjusted_eps_analyzer/tickers.html（経由）<br>value-monitor/hypecore/detail.html（経由）<br>value-monitor/hypecore/index.html（経由）<br>value-monitor/stonks-silo/index.html（経由）<br>value-monitor/tanuki_score/index.html（経由）<br>value-monitor/tanuki_valuation/index.html（経由）<br>value-monitor/tanuki_valuation/stock.html（経由）<br>value-monitor/universe_screen/index.html（経由） | 効く: 理論株価・判定（TANUKI VALUATION）・HypeCore（TANUKI のtiming・判定の入力）・保有銘柄の監視（TANUKI TAIL） | — | 残す（2026-10-20） |
+| 2件以上 | `common/sec_data/data/{T}/cf_op/{accn}.json`<br>（2822ファイル） | 申告ごとの営業CFの区分のうち預り金・保険準備金の行と、残高の手がかりの値（FCF の点から除く・印を付ける、custody_money.py） | `custody_money.py:fetch_new_filings` | 3・テスト2 | portfolio/index.html（経由）<br>portfolio/tail/detail.html（経由）<br>portfolio/tail/index.html（経由）<br>value-monitor/adjusted_eps_analyzer/index.html（経由）<br>value-monitor/adjusted_eps_analyzer/stock.html（経由）<br>value-monitor/hypecore/detail.html（経由）<br>value-monitor/stonks-silo/index.html（経由）<br>value-monitor/tanuki_score/index.html（経由）<br>value-monitor/tanuki_valuation/index.html（経由）<br>value-monitor/tanuki_valuation/stock.html（経由）<br>value-monitor/universe_screen/index.html（経由） | 効く: 理論株価・判定（TANUKI VALUATION） | — | 残す（2026-10-20） |
+| 2件以上 | `common/sec_data/data/{T}/company_facts.json`<br>（124ファイル） | SECから取った、その銘柄の全XBRLの申告の生データ | `fetcher.py:SECFetcher.fetch_company_facts` | 38・テスト33 | index.html（経由）<br>portfolio/index.html（経由）<br>portfolio/tail/detail.html（経由）<br>portfolio/tail/index.html（経由）<br>value-monitor/adjusted_eps_analyzer/index.html（経由）<br>value-monitor/adjusted_eps_analyzer/stock.html（経由）<br>value-monitor/adjusted_eps_analyzer/tickers.html（経由）<br>value-monitor/hypecore/detail.html（経由）<br>value-monitor/hypecore/index.html（経由）<br>value-monitor/stonks-silo/index.html（経由）<br>value-monitor/tanuki_score/index.html（経由）<br>value-monitor/tanuki_valuation/index.html（経由）<br>value-monitor/tanuki_valuation/stock.html（経由）<br>value-monitor/universe_screen/index.html（経由） | 効く: 理論株価・判定（TANUKI VALUATION）・HypeCore（TANUKI のtiming・判定の入力）・保有銘柄の監視（TANUKI TAIL） | — | 残す（2026-10-20） |
+| 2件以上 | `common/sec_data/data/{T}/submissions.json`<br>（124ファイル） | SECから取った、その銘柄の提出書類の一覧（提出日・対象期末） | `fetcher.py:SECFetcher.fetch_submissions` | 15・テスト12 | portfolio/index.html（経由）<br>portfolio/tail/detail.html（経由）<br>portfolio/tail/index.html（経由）<br>value-monitor/adjusted_eps_analyzer/index.html（経由）<br>value-monitor/adjusted_eps_analyzer/stock.html（経由）<br>value-monitor/adjusted_eps_analyzer/tickers.html（経由）<br>value-monitor/hypecore/detail.html（経由）<br>value-monitor/stonks-silo/index.html（経由）<br>value-monitor/tanuki_score/index.html（経由）<br>value-monitor/tanuki_valuation/index.html（経由）<br>value-monitor/tanuki_valuation/stock.html（経由）<br>value-monitor/universe_screen/index.html（経由） | 効く: 理論株価・判定（TANUKI VALUATION） | — | 残す（2026-10-20） |
 | 2件以上 | `common/sec_data/data/{T}/submissions_legacy_{CIK}.json`<br>（5ファイル） | 社名・CIKが変わった銘柄の、旧CIKの提出書類の一覧 | `fetcher.py:SECFetcher._fetch_legacy_submissions` | 3 | value-monitor/universe_screen/index.html（経由） | — | — | 残す（2026-10-20。fetcher.py の _fetch_legacy_submissions が旧CIKの取得の24時間キャッシュと、取得に失敗したときの代わりとして読む） |
-| 2件以上 | `common/sec_data/data/{T}/{kind}_{key}.json`<br>（3813ファイル） |  | `layer3_files.py:write_ticker` | 45・テスト48 | index.html（経由）<br>portfolio/index.html（経由）<br>portfolio/tail/detail.html（経由）<br>portfolio/tail/index.html（経由）<br>value-monitor/adjusted_eps_analyzer/index.html（経由）<br>value-monitor/adjusted_eps_analyzer/stock.html（経由）<br>value-monitor/adjusted_eps_analyzer/tickers.html（経由）<br>value-monitor/hypecore/detail.html（経由）<br>value-monitor/hypecore/index.html（経由）<br>value-monitor/stonks-silo/index.html（経由）<br>value-monitor/tanuki_score/index.html（経由）<br>value-monitor/tanuki_valuation/index.html（経由）<br>value-monitor/tanuki_valuation/stock.html（経由）<br>value-monitor/universe_screen/index.html（経由） | 効く: 理論株価・判定（TANUKI VALUATION）・HypeCore（TANUKI のtiming・判定の入力）・保有銘柄の監視（TANUKI TAIL） | AS-IS-013・AS-IS-019・AS-IS-033・AS-IS-046・AS-IS-047・AS-IS-056・AS-IS-071・AS-IS-300・AS-IS-334・AS-IS-388・AS-IS-390・AS-IS-391・AS-IS-469・AS-IS-481 | 残す（2026-10-20） |
+| 2件以上 | `common/sec_data/data/{T}/{kind}_{key}.json`<br>（4035ファイル） |  | `layer3_files.py:write_ticker` | 47・テスト51 | index.html（経由）<br>portfolio/index.html（経由）<br>portfolio/tail/detail.html（経由）<br>portfolio/tail/index.html（経由）<br>value-monitor/adjusted_eps_analyzer/index.html（経由）<br>value-monitor/adjusted_eps_analyzer/stock.html（経由）<br>value-monitor/adjusted_eps_analyzer/tickers.html（経由）<br>value-monitor/hypecore/detail.html（経由）<br>value-monitor/hypecore/index.html（経由）<br>value-monitor/stonks-silo/index.html（経由）<br>value-monitor/tanuki_score/index.html（経由）<br>value-monitor/tanuki_valuation/index.html（経由）<br>value-monitor/tanuki_valuation/stock.html（経由）<br>value-monitor/universe_screen/index.html（経由） | 効く: 理論株価・判定（TANUKI VALUATION）・HypeCore（TANUKI のtiming・判定の入力）・保有銘柄の監視（TANUKI TAIL） | AS-IS-013・AS-IS-019・AS-IS-033・AS-IS-046・AS-IS-047・AS-IS-056・AS-IS-071・AS-IS-300・AS-IS-334・AS-IS-388・AS-IS-390・AS-IS-391・AS-IS-469・AS-IS-481 | 残す（2026-10-20） |
 | 2件以上 | `common/sec_data/dimension_aggregate_registry.json`<br>（1ファイル） | セグメント等の内訳タグを合計して使う銘柄・項目の登録簿 | `dimension_aggregate_fetcher.py:_save_dimension_aggregate_registry` | 2・テスト1（1） | — | — | — | 残す（2026-10-20） |
-| 2件以上 | `common/sec_data/normalized/{T}_quarterly_normalized.json`<br>（117ファイル） | 四半期の財務を項目ごとの時系列に並べ直し、Q4の逆算を足したもの | `normalizer.py:save_normalized` | 11・テスト23 | portfolio/index.html（経由）<br>portfolio/tail/detail.html（経由）<br>portfolio/tail/index.html（経由）<br>value-monitor/adjusted_eps_analyzer/index.html（経由）<br>value-monitor/adjusted_eps_analyzer/stock.html（経由）<br>value-monitor/hypecore/detail.html（経由）<br>value-monitor/stonks-silo/index.html（経由）<br>value-monitor/tanuki_score/index.html（経由）<br>value-monitor/tanuki_valuation/index.html（経由）<br>value-monitor/tanuki_valuation/stock.html（直接）<br>value-monitor/universe_screen/index.html（経由） | 効く: 理論株価・判定（TANUKI VALUATION） | AS-IS-071・AS-IS-093・AS-IS-096 | 残す（2026-10-20） |
-| 2件以上 | `common/sec_data/ttm/{T}_ttm_series.json`<br>（117ファイル） | 直近4四半期の合計（TTM）の時系列 | `ttm_calculator.py:save_ttm_series` | 10・テスト13（3） | portfolio/index.html（経由）<br>portfolio/tail/detail.html（経由）<br>portfolio/tail/index.html（経由）<br>value-monitor/adjusted_eps_analyzer/index.html（経由）<br>value-monitor/adjusted_eps_analyzer/stock.html（経由）<br>value-monitor/hypecore/detail.html（経由）<br>value-monitor/stonks-silo/index.html（経由）<br>value-monitor/tanuki_score/index.html（経由）<br>value-monitor/tanuki_valuation/index.html（経由）<br>value-monitor/tanuki_valuation/stock.html（経由）<br>value-monitor/universe_screen/index.html（経由） | 効く: 理論株価・判定（TANUKI VALUATION） | AS-IS-046 | 残す（2026-10-20） |
+| 2件以上 | `common/sec_data/normalized/{T}_quarterly_normalized.json`<br>（124ファイル） | 四半期の財務を項目ごとの時系列に並べ直し、Q4の逆算を足したもの | `normalizer.py:save_normalized` | 11・テスト23 | portfolio/index.html（経由）<br>portfolio/tail/detail.html（経由）<br>portfolio/tail/index.html（経由）<br>value-monitor/adjusted_eps_analyzer/index.html（経由）<br>value-monitor/adjusted_eps_analyzer/stock.html（経由）<br>value-monitor/hypecore/detail.html（経由）<br>value-monitor/stonks-silo/index.html（経由）<br>value-monitor/tanuki_score/index.html（経由）<br>value-monitor/tanuki_valuation/index.html（経由）<br>value-monitor/tanuki_valuation/stock.html（直接）<br>value-monitor/universe_screen/index.html（経由） | 効く: 理論株価・判定（TANUKI VALUATION） | AS-IS-071・AS-IS-093・AS-IS-096 | 残す（2026-10-20） |
+| 2件以上 | `common/sec_data/ttm/{T}_ttm_series.json`<br>（124ファイル） | 直近4四半期の合計（TTM）の時系列 | `ttm_calculator.py:save_ttm_series` | 10・テスト15（3） | portfolio/index.html（経由）<br>portfolio/tail/detail.html（経由）<br>portfolio/tail/index.html（経由）<br>value-monitor/adjusted_eps_analyzer/index.html（経由）<br>value-monitor/adjusted_eps_analyzer/stock.html（経由）<br>value-monitor/hypecore/detail.html（経由）<br>value-monitor/stonks-silo/index.html（経由）<br>value-monitor/tanuki_score/index.html（経由）<br>value-monitor/tanuki_valuation/index.html（経由）<br>value-monitor/tanuki_valuation/stock.html（経由）<br>value-monitor/universe_screen/index.html（経由） | 効く: 理論株価・判定（TANUKI VALUATION） | AS-IS-046 | 残す（2026-10-20） |
 | 2件以上 | `config/cik_lookup.csv`<br>（1ファイル） | 登録銘柄の一覧（CIK・状態・各システムに載せるかの印）。新規登録の検証で状態を書き換える | `registration_validator.py:promote_ticker_status` | 32・テスト20 | portfolio/index.html（経由）<br>portfolio/tail/detail.html（経由）<br>portfolio/tail/index.html（経由）<br>value-monitor/adjusted_eps_analyzer/index.html（経由）<br>value-monitor/adjusted_eps_analyzer/stock.html（経由）<br>value-monitor/adjusted_eps_analyzer/tickers.html（経由）<br>value-monitor/hypecore/detail.html（経由）<br>value-monitor/stonks-silo/index.html（経由）<br>value-monitor/tanuki_score/index.html（経由）<br>value-monitor/tanuki_valuation/index.html（経由）<br>value-monitor/tanuki_valuation/stock.html（経由）<br>value-monitor/universe_screen/index.html（経由） | 効く: 理論株価・判定（TANUKI VALUATION）・保有銘柄の監視（TANUKI TAIL） | AS-IS-264・AS-IS-273 | 残す（2026-10-20） |
 | 2件以上 | `docs/common/sec_data/rotce/_summary.json`<br>（1ファイル） | ROTCEの全銘柄のまとめ | `rotce.py:build_all` | 2 | value-monitor/adjusted_eps_analyzer/stock.html（経由）<br>value-monitor/tanuki_score/index.html（直接） | — | — | 残す（2026-10-20） |
-| 2件以上 | `docs/common/sec_data/rotce/{T}.json`<br>（106ファイル） | 銘柄ごとのROTCE（有形自己資本利益率）の計算結果 | `rotce.py:build_all` | 6・テスト5 | portfolio/index.html（経由）<br>portfolio/tail/detail.html（経由）<br>portfolio/tail/index.html（経由）<br>value-monitor/adjusted_eps_analyzer/index.html（経由）<br>value-monitor/adjusted_eps_analyzer/stock.html（直接）<br>value-monitor/hypecore/detail.html（経由）<br>value-monitor/stonks-silo/index.html（経由）<br>value-monitor/tanuki_score/index.html（経由）<br>value-monitor/tanuki_valuation/index.html（経由）<br>value-monitor/tanuki_valuation/stock.html（経由）<br>value-monitor/universe_screen/index.html（経由） | 効く: 理論株価・判定（TANUKI VALUATION） | — | 残す（2026-10-20） |
+| 2件以上 | `docs/common/sec_data/rotce/{T}.json`<br>（124ファイル） | 銘柄ごとのROTCE（有形自己資本利益率）の計算結果 | `rotce.py:build_all` | 6・テスト5 | portfolio/index.html（経由）<br>portfolio/tail/detail.html（経由）<br>portfolio/tail/index.html（経由）<br>value-monitor/adjusted_eps_analyzer/index.html（経由）<br>value-monitor/adjusted_eps_analyzer/stock.html（直接）<br>value-monitor/hypecore/detail.html（経由）<br>value-monitor/stonks-silo/index.html（経由）<br>value-monitor/tanuki_score/index.html（経由）<br>value-monitor/tanuki_valuation/index.html（経由）<br>value-monitor/tanuki_valuation/stock.html（経由）<br>value-monitor/universe_screen/index.html（経由） | 効く: 理論株価・判定（TANUKI VALUATION） | — | 残す（2026-10-20） |
 
 ### 人が見るもの（Step Summary・Discord）
 
@@ -97,7 +98,7 @@
 
 ### `{T}/instance_facts.json`（1件）
 - 起動元: .github/workflows/Market_Data_Weekly_Update.yml・.github/workflows/SEC_Data_Update.yml
-- Python・保存済みファイル: `common/sec_data/instance_reader.py` 行 228・240
+- Python・保存済みファイル: `common/sec_data/instance_reader.py` 行 228・241
 - テスト・その場で計算: `tests/test_eps_cik_history_merge.py` 行 101（経由 `common/sec_data/fetcher.py::SECFetcher._merge_us_gaap_facts`）
 
 ### `${RUNNER_TEMP}/sec_update_result.json`（2件以上）
@@ -110,10 +111,10 @@
 
 ### `common/sec_data/data/_freshness.json`（2件以上）
 - 起動元: .github/workflows/SEC_Data_Update.yml
-- 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `counts`(4)・`generated_at`(5)・`last_partial_run_at`(2)・`tickers`(6)
+- 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `counts`(4)・`generated_at`(5)・`tickers`(6)
 - Python・保存済みファイル: `common/sec_data/freshness.py` 行 19・147
 - Python・保存済みファイル: `common/sec_data/report_consistency_check.py` 行 1751・3516・3594（経由 `common/sec_data/freshness.py::load`）
-- Python・保存済みファイル: `common/system_health.py` 行 904・1589・1712（経由 `common/sec_data/freshness.py::load`）
+- Python・保存済みファイル: `common/system_health.py` 行 908・1593・1716（経由 `common/sec_data/freshness.py::load`）
 - テスト・保存済みファイル: `tests/test_check41_registration_ng.py` 行 89（経由 `common/sec_data/freshness.py::load`）
 - テスト・保存済みファイル: `tests/test_health_history.py` 行 210（経由 `common/sec_data/freshness.py::load`）
 - テスト・保存済みファイル: `tests/test_registration_consistency_gate.py` 行 65・72・78・83（経由 `common/sec_data/freshness.py::load`）
@@ -126,32 +127,33 @@
 - 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `cik`(4)・`cik_checked_at`(1)・`generated_at`(3)・`tags`(2)・`updated_at`(1)
 - Python・保存済みファイル: `common/external_watch.py` 行 47（経由 `common/sec_data/source_watch.py::load`）
 - Python・保存済みファイル: `common/sec_data/source_watch.py` 行 27・172・179（経由 `common/sec_data/source_watch.py::load`）
-- Python・保存済みファイル: `common/system_health.py` 行 1121（経由 `common/sec_data/source_watch.py::load`）
+- Python・保存済みファイル: `common/system_health.py` 行 1125（経由 `common/sec_data/source_watch.py::load`）
 - テスト・保存済みファイル: `tests/test_external_watch.py` 行 39・41（経由 `common/sec_data/source_watch.py::load`）
 - テスト・保存済みファイル: `tests/test_sector_master.py` 行 106（経由 `common/sec_data/source_watch.py::load`）
 - テスト・保存済みファイル: `tests/test_source_watch_tags.py` 行 54・56（経由 `common/sec_data/source_watch.py::load`）
 
 ### `common/sec_data/data/{T}/bs_lines/{accn}.json`（2件以上）
 - 起動元: .github/workflows/Market_Data_Weekly_Update.yml・.github/workflows/SEC_Data_Update.yml
-- 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `accn`(20)・`concepts`(6)・`filed`(23)・`form`(23)・`lines`(8)・`reason`(16)・`role`(4)・`source_files`(2)・`status`(20)
+- 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `accn`(20)・`concepts`(6)・`filed`(24)・`form`(23)・`lines`(8)・`reason`(16)・`role`(4)・`source_files`(2)・`status`(20)
 - Python・保存済みファイル: `common/multiples.py` 行 399（経由 `common/sec_data/bs_lines.py::load_records`）
 - Python・保存済みファイル: `common/profitability.py` 行 595（経由 `common/sec_data/bs_lines.py::load_records`）
+- Python・保存済みファイル: `common/sec_data/basis_generation.py` 行 85（経由 `common/sec_data/bs_lines.py::load_records`）
 - Python・保存済みファイル: `common/sec_data/basis_mix.py` 行 225（経由 `common/sec_data/bs_lines.py::load_records`）
 - Python・保存済みファイル: `common/sec_data/bs_lines.py` 行 214・241・344・410・439・470（経由 `common/sec_data/bs_lines.py::load_records`）
 - Python・保存済みファイル: `common/sec_data/cf_lines.py` 行 380（経由 `common/sec_data/bs_lines.py::load_records`）
-- Python・保存済みファイル: `common/sec_data/layer3_builder.py` 行 2130・2132（経由 `common/sec_data/bs_lines.py::load_records`）
+- Python・保存済みファイル: `common/sec_data/layer3_builder.py` 行 2132・2134（経由 `common/sec_data/bs_lines.py::load_records`）
 - Python・保存済みファイル: `common/sec_data/layer3_files.py` 行 111（経由 `common/sec_data/bs_lines.py::load_records`）
 - Python・保存済みファイル: `common/sec_data/reader.py` 行 56・143・638・665（経由 `common/sec_data/bs_lines.py::load_records`）
 - Python・保存済みファイル: `common/sec_data/report_consistency_check.py` 行 1074（経由 `common/sec_data/bs_lines.py::load_records`）
 - Python・保存済みファイル: `common/sec_data/revenue_tag_conflict_check.py` 行 77（経由 `common/sec_data/bs_lines.py::load_records`）
 - Python・保存済みファイル: `common/sec_data/roic.py` 行 47・75・123・182（経由 `common/sec_data/bs_lines.py::load_records`）
 - Python・保存済みファイル: `common/sec_data/rotce.py` 行 425（経由 `common/sec_data/bs_lines.py::load_records`）
-- Python・保存済みファイル: `common/sec_data/update.py` 行 216・281・379（経由 `common/sec_data/bs_lines.py::load_records`）
+- Python・保存済みファイル: `common/sec_data/update.py` 行 218・293・391（経由 `common/sec_data/bs_lines.py::load_records`）
 - Python・保存済みファイル: `common/sec_data/val_guard.py` 行 213（経由 `common/sec_data/bs_lines.py::load_records`）
 - Python・保存済みファイル: `common/stage_v2.py` 行 327（経由 `common/sec_data/bs_lines.py::load_records`）
 - Python・保存済みファイル: `src/tail/kpi_proposer.py` 行 545（経由 `common/sec_data/bs_lines.py::load_records`）
-- Python・保存済みファイル: `src/tail/quarterly_review_generator.py` 行 270・1599（経由 `common/sec_data/bs_lines.py::load_records`）
-- Python・保存済みファイル: `src/tail/tail_dcf_bridge.py` 行 137（経由 `common/sec_data/bs_lines.py::load_records`）
+- Python・保存済みファイル: `src/tail/quarterly_review_generator.py` 行 286・1614（経由 `common/sec_data/bs_lines.py::load_records`）
+- Python・保存済みファイル: `src/tail/tail_dcf_bridge.py` 行 138（経由 `common/sec_data/bs_lines.py::load_records`）
 - Python・保存済みファイル: `src/tail/xbrl_segment_fetcher.py` 行 403（経由 `common/sec_data/bs_lines.py::load_records`）
 - Python・保存済みファイル: `src/universe/shallow_screen.py` 行 147・329・381（経由 `common/sec_data/bs_lines.py::load_records`）
 - Python・保存済みファイル: `src/value/adjusted_eps_analyzer/extract_key_facts.py` 行 386（経由 `common/sec_data/bs_lines.py::load_records`）
@@ -160,12 +162,12 @@
 - Python・保存済みファイル: `src/value/stonks_silo/financial_trend_calculator.py` 行 388（経由 `common/sec_data/bs_lines.py::load_records`）
 - Python・保存済みファイル: `src/value/stonks_silo/pipeline.py` 行 121・147（経由 `common/sec_data/bs_lines.py::load_records`）
 - Python・保存済みファイル: `src/value/tanuki_valuation/calculator/segment_growth_xbrl.py` 行 214（経由 `common/sec_data/bs_lines.py::load_records`）
-- Python・保存済みファイル: `src/value/tanuki_valuation/data_fetcher.py` 行 947（経由 `common/sec_data/bs_lines.py::load_records`）
-- Python・保存済みファイル: `src/value/tanuki_valuation/pipeline.py` 行 489・3595（経由 `common/sec_data/bs_lines.py::load_records`）
+- Python・保存済みファイル: `src/value/tanuki_valuation/data_fetcher.py` 行 1077（経由 `common/sec_data/bs_lines.py::load_records`）
+- Python・保存済みファイル: `src/value/tanuki_valuation/pipeline.py` 行 490・3661（経由 `common/sec_data/bs_lines.py::load_records`）
 - Python・保存済みファイル: `tools/sim/regen_derived.py` 行 33（経由 `common/sec_data/bs_lines.py::load_records`）
 - テスト・保存済みファイル: `tests/test_bs_lines.py` 行 84・98・99・105・109・115・135・140・150・161（経由 `common/sec_data/bs_lines.py::load_records`）
 - テスト・保存済みファイル: `tests/test_cf_lines.py` 行 262・267（経由 `common/sec_data/bs_lines.py::load_records`）
-- テスト・保存済みファイル: `tests/test_conditional_tags_and_stale_latest.py` 行 50・89（経由 `common/sec_data/bs_lines.py::load_records`）
+- テスト・保存済みファイル: `tests/test_conditional_tags_and_stale_latest.py` 行 56・95（経由 `common/sec_data/bs_lines.py::load_records`）
 - テスト・保存済みファイル: `tests/test_da_scope_rules.py` 行 139（経由 `common/sec_data/bs_lines.py::load_records`）
 - テスト・保存済みファイル: `tests/test_da_tag_rules.py` 行 71（経由 `common/sec_data/bs_lines.py::load_records`）
 - テスト・保存済みファイル: `tests/test_financial_judgment_master.py` 行 71・73（経由 `common/sec_data/bs_lines.py::load_records`）
@@ -194,23 +196,26 @@
 
 ### `common/sec_data/data/{T}/cf_lines/{accn}.json`（2件以上）
 - 起動元: .github/workflows/Market_Data_Weekly_Update.yml・.github/workflows/SEC_Data_Update.yml
-- 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `accn`(15)・`filed`(18)・`form`(17)・`lines`(4)・`reason`(11)・`role`(2)・`source_files`(1)・`status`(15)
+- 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `accn`(18)・`filed`(23)・`form`(22)・`lines`(8)・`reason`(13)・`role`(2)・`source_files`(1)・`status`(17)
 - Python・保存済みファイル: `common/multiples.py` 行 399（経由 `common/sec_data/cf_lines.py::load_records`）
 - Python・保存済みファイル: `common/profitability.py` 行 595（経由 `common/sec_data/cf_lines.py::load_records`）
+- Python・保存済みファイル: `common/sec_data/basis_generation.py` 行 85（経由 `common/sec_data/cf_lines.py::load_records`）
 - Python・保存済みファイル: `common/sec_data/basis_mix.py` 行 225（経由 `common/sec_data/cf_lines.py::load_records`）
 - Python・保存済みファイル: `common/sec_data/cf_lines.py` 行 269・380・525・567（経由 `common/sec_data/cf_lines.py::load_records`）
-- Python・保存済みファイル: `common/sec_data/layer3_builder.py` 行 759・776・863・2125（経由 `common/sec_data/cf_lines.py::load_records`）
+- Python・保存済みファイル: `common/sec_data/custody_money.py` 行 342（経由 `common/sec_data/cf_lines.py::load_records`）
+- Python・保存済みファイル: `common/sec_data/layer3_builder.py` 行 760・777・864・2127（経由 `common/sec_data/cf_lines.py::load_records`）
 - Python・保存済みファイル: `common/sec_data/layer3_files.py` 行 111（経由 `common/sec_data/cf_lines.py::load_records`）
+- Python・保存済みファイル: `common/sec_data/premise_marks.py` 行 69・114・160（経由 `common/sec_data/premise_marks.py::loan_net_increase`）
 - Python・保存済みファイル: `common/sec_data/reader.py` 行 56・143（経由 `common/sec_data/cf_lines.py::load_records`）
 - Python・保存済みファイル: `common/sec_data/revenue_tag_conflict_check.py` 行 77（経由 `common/sec_data/cf_lines.py::load_records`）
 - Python・保存済みファイル: `common/sec_data/roic.py` 行 47（経由 `common/sec_data/cf_lines.py::load_records`）
 - Python・保存済みファイル: `common/sec_data/rotce.py` 行 425（経由 `common/sec_data/cf_lines.py::load_records`）
-- Python・保存済みファイル: `common/sec_data/update.py` 行 216・281・379（経由 `common/sec_data/cf_lines.py::load_records`）
+- Python・保存済みファイル: `common/sec_data/update.py` 行 218・293・391（経由 `common/sec_data/cf_lines.py::load_records`）
 - Python・保存済みファイル: `common/sec_data/val_guard.py` 行 213（経由 `common/sec_data/cf_lines.py::load_records`）
 - Python・保存済みファイル: `common/stage_v2.py` 行 327（経由 `common/sec_data/cf_lines.py::load_records`）
 - Python・保存済みファイル: `src/tail/kpi_proposer.py` 行 545（経由 `common/sec_data/cf_lines.py::load_records`）
-- Python・保存済みファイル: `src/tail/quarterly_review_generator.py` 行 270・1599（経由 `common/sec_data/cf_lines.py::load_records`）
-- Python・保存済みファイル: `src/tail/tail_dcf_bridge.py` 行 137（経由 `common/sec_data/cf_lines.py::load_records`）
+- Python・保存済みファイル: `src/tail/quarterly_review_generator.py` 行 286・1614（経由 `common/sec_data/cf_lines.py::load_records`）
+- Python・保存済みファイル: `src/tail/tail_dcf_bridge.py` 行 138（経由 `common/sec_data/cf_lines.py::load_records`）
 - Python・保存済みファイル: `src/tail/xbrl_segment_fetcher.py` 行 403（経由 `common/sec_data/cf_lines.py::load_records`）
 - Python・保存済みファイル: `src/universe/shallow_screen.py` 行 147・329・381（経由 `common/sec_data/cf_lines.py::load_records`）
 - Python・保存済みファイル: `src/value/adjusted_eps_analyzer/extract_key_facts.py` 行 386（経由 `common/sec_data/cf_lines.py::load_records`）
@@ -219,14 +224,18 @@
 - Python・保存済みファイル: `src/value/stonks_silo/financial_trend_calculator.py` 行 388（経由 `common/sec_data/cf_lines.py::load_records`）
 - Python・保存済みファイル: `src/value/stonks_silo/pipeline.py` 行 147（経由 `common/sec_data/cf_lines.py::load_records`）
 - Python・保存済みファイル: `src/value/tanuki_valuation/calculator/segment_growth_xbrl.py` 行 214（経由 `common/sec_data/cf_lines.py::load_records`）
-- Python・保存済みファイル: `src/value/tanuki_valuation/pipeline.py` 行 489（経由 `common/sec_data/cf_lines.py::load_records`）
+- Python・保存済みファイル: `src/value/tanuki_valuation/data_fetcher.py` 行 764（経由 `common/sec_data/cf_lines.py::load_records`）
+- Python・保存済みファイル: `src/value/tanuki_valuation/pipeline.py` 行 490・515・1339（経由 `common/sec_data/cf_lines.py::load_records`、`common/sec_data/premise_marks.py::loan_net_increase`）
 - Python・保存済みファイル: `tools/sim/regen_derived.py` 行 33（経由 `common/sec_data/cf_lines.py::load_records`）
 - テスト・保存済みファイル: `tests/test_cf_lines.py` 行 108・161・174・189・201・218・230・240・241・262・265・281 ほか5（経由 `common/sec_data/cf_lines.py::load_records`）
-- テスト・保存済みファイル: `tests/test_conditional_tags_and_stale_latest.py` 行 50・89（経由 `common/sec_data/cf_lines.py::load_records`）
+- テスト・保存済みファイル: `tests/test_conditional_tags_and_stale_latest.py` 行 56・95（経由 `common/sec_data/cf_lines.py::load_records`）
+- テスト・保存済みファイル: `tests/test_custody_money.py` 行 74・80・85・92・97・102（経由 `common/sec_data/cf_lines.py::load_records`）
 - テスト・保存済みファイル: `tests/test_da_scope_rules.py` 行 113・114・115・122・139（経由 `common/sec_data/cf_lines.py::load_records`）
 - テスト・保存済みファイル: `tests/test_da_tag_rules.py` 行 71（経由 `common/sec_data/cf_lines.py::load_records`）
+- テスト・保存済みファイル: `tests/test_data_fetcher_market_data_switch.py` 行 73・81・88・96・120・130・139・150・158・187・199・206 ほか1（経由 `common/sec_data/cf_lines.py::load_records`）
 - テスト・保存済みファイル: `tests/test_layer3_capital_allocation.py` 行 82（経由 `common/sec_data/cf_lines.py::load_records`）
 - テスト・保存済みファイル: `tests/test_layer3_stage7e.py` 行 39（経由 `common/sec_data/cf_lines.py::load_records`）
+- テスト・保存済みファイル: `tests/test_premise_marks.py` 行 53・61・62・66・71・75・79・82・83・86・87・88 ほか6（経由 `common/sec_data/premise_marks.py::loan_net_increase`、`tests/test_premise_marks.py::_cf`）
 - テスト・保存済みファイル: `tests/test_sec_retag_reconcile.py` 行 41（経由 `common/sec_data/cf_lines.py::load_records`）
 - テスト・保存済みファイル: `tests/test_source_watch_tags.py` 行 87（経由 `common/sec_data/cf_lines.py::load_records`）
 - 画面（経由（src/value/hypecore/hypecore.py → docs/value-monitor/hypecore/data/tickers.json））: `docs/index.html`
@@ -244,18 +253,40 @@
 - 画面（経由（src/value/hypecore/hypecore.py → docs/value-monitor/hypecore/data/{T}_poc.json））: `docs/value-monitor/tanuki_valuation/stock.html`
 - 画面（経由（src/universe/shallow_screen.py → docs/value-monitor/universe_screen/data/shallow_summary.json））: `docs/value-monitor/universe_screen/index.html`
 
+### `common/sec_data/data/{T}/cf_op/{accn}.json`（2件以上）
+- 起動元: .github/workflows/SEC_Data_Update.yml
+- 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `accn`(2)・`balances`(2)・`filed`(2)・`form`(3)・`lines`(2)・`periods`(3)・`reason`(3)・`status`(3)
+- Python・保存済みファイル: `common/sec_data/custody_money.py` 行 152・341（経由 `common/sec_data/custody_money.py::load_records`）
+- Python・保存済みファイル: `src/value/tanuki_valuation/data_fetcher.py` 行 764（経由 `common/sec_data/custody_money.py::load_records`）
+- Python・保存済みファイル: `src/value/tanuki_valuation/pipeline.py` 行 515（経由 `common/sec_data/custody_money.py::load_records`）
+- テスト・保存済みファイル: `tests/test_custody_money.py` 行 74・80・85・92・97・102（経由 `common/sec_data/custody_money.py::load_records`）
+- テスト・保存済みファイル: `tests/test_data_fetcher_market_data_switch.py` 行 73・81・88・96・120・130・139・150・158・187・199・206 ほか1（経由 `common/sec_data/custody_money.py::load_records`）
+- 画面（経由（src/value/tanuki_valuation/pipeline.py → docs/value-monitor/tanuki_valuation/data/tickers.json））: `docs/portfolio/index.html`
+- 画面（経由（src/value/tanuki_valuation/pipeline.py → docs/value-monitor/tanuki_valuation/data/{T}/latest.json））: `docs/portfolio/tail/detail.html`
+- 画面（経由（src/value/tanuki_valuation/pipeline.py → docs/value-monitor/tanuki_valuation/data/{T}/latest.json））: `docs/portfolio/tail/index.html`
+- 画面（経由（src/value/tanuki_valuation/pipeline.py → docs/value-monitor/tanuki_valuation/data/{T}/latest.json））: `docs/value-monitor/adjusted_eps_analyzer/index.html`
+- 画面（経由（src/value/tanuki_valuation/pipeline.py → docs/value-monitor/tanuki_valuation/data/{T}/latest.json））: `docs/value-monitor/adjusted_eps_analyzer/stock.html`
+- 画面（経由（src/value/tanuki_valuation/pipeline.py → docs/value-monitor/tanuki_valuation/data/{T}/latest.json））: `docs/value-monitor/hypecore/detail.html`
+- 画面（経由（src/value/tanuki_valuation/pipeline.py → docs/value-monitor/tanuki_valuation/data/{T}/latest.json））: `docs/value-monitor/stonks-silo/index.html`
+- 画面（経由（src/value/tanuki_valuation/pipeline.py → docs/value-monitor/tanuki_valuation/data/tickers.json））: `docs/value-monitor/tanuki_score/index.html`
+- 画面（経由（src/value/tanuki_valuation/pipeline.py → docs/value-monitor/tanuki_valuation/data/tickers.json））: `docs/value-monitor/tanuki_valuation/index.html`
+- 画面（経由（src/value/tanuki_valuation/pipeline.py → docs/value-monitor/tanuki_valuation/data/hypecore_history/{T}.json））: `docs/value-monitor/tanuki_valuation/stock.html`
+- 画面（経由（src/value/tanuki_valuation/pipeline.py → docs/value-monitor/tanuki_valuation/data/tickers.json））: `docs/value-monitor/universe_screen/index.html`
+
 ### `common/sec_data/data/{T}/company_facts.json`（2件以上）
 - 起動元: .github/workflows/Market_Data_Weekly_Update.yml・.github/workflows/SEC_Data_Update.yml
-- 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `cik`(7)・`entityName`(3)・`facts`(24)
+- 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `cik`(7)・`entityName`(3)・`facts`(27)
 - Python・保存済みファイル: `common/multiples.py` 行 376・389・399・433・459（経由 `common/sec_data/layer3_builder.py::load_company_facts`）
 - Python・保存済みファイル: `common/profitability.py` 行 595・603（経由 `common/sec_data/layer3_builder.py::load_company_facts`）
 - Python・保存済みファイル: `common/sec_data/audit.py` 行 157・160・227・382・491（経由 `common/sec_data/audit.py::audit_ticker`）
+- Python・保存済みファイル: `common/sec_data/basis_generation.py` 行 85（経由 `common/sec_data/layer3_builder.py::load_company_facts`）
 - Python・保存済みファイル: `common/sec_data/basis_mix.py` 行 225（経由 `common/sec_data/layer3_builder.py::load_company_facts`）
 - Python・保存済みファイル: `common/sec_data/bs_identity.py` 行 390・412（経由 `common/sec_data/bs_identity.py::violations_for_ticker`）
 - Python・保存済みファイル: `common/sec_data/bs_lines.py` 行 208・211・470（経由 `common/sec_data/bs_lines.py::backfill_ticker`）
+- Python・保存済みファイル: `common/sec_data/disc_ops_ocf.py` 行 205・212・213（経由 `common/sec_data/disc_ops_ocf.py::_company_facts`）
 - Python・保存済みファイル: `common/sec_data/fetcher.py` 行 527・531
 - Python・保存済みファイル: `common/sec_data/fye_change_candidate_scan.py` 行 100・149・166（経由 `common/sec_data/fetcher.py::load_company_facts`）
-- Python・保存済みファイル: `common/sec_data/layer3_builder.py` 行 220・224・1964（経由 `common/sec_data/layer3_builder.py::load_company_facts`）
+- Python・保存済みファイル: `common/sec_data/layer3_builder.py` 行 221・225・1946・1966（経由 `common/sec_data/layer3_builder.py::load_company_facts`）
 - Python・保存済みファイル: `common/sec_data/layer3_files.py` 行 111・359・363・390・406（経由 `common/sec_data/layer3_builder.py::load_company_facts`、`common/sec_data/layer3_files.py::build_ticker`）
 - Python・保存済みファイル: `common/sec_data/reader.py` 行 56・143・479・766（経由 `common/sec_data/layer3_builder.py::load_company_facts`、`common/sec_data/reader.py::SECReader._finance_lease`）
 - Python・保存済みファイル: `common/sec_data/registration_validator.py` 行 392・481・650・664・666（経由 `common/sec_data/registration_validator.py::check_p4_orphan_configs`）
@@ -263,13 +294,13 @@
 - Python・保存済みファイル: `common/sec_data/revenue_tag_conflict_check.py` 行 77・82・118・157・195・207（経由 `common/sec_data/fetcher.py::load_company_facts`、`common/sec_data/layer3_builder.py::load_company_facts`）
 - Python・保存済みファイル: `common/sec_data/roic.py` 行 47・79（経由 `common/sec_data/layer3_builder.py::load_company_facts`）
 - Python・保存済みファイル: `common/sec_data/rotce.py` 行 425・431・705・745（経由 `common/sec_data/layer3_builder.py::load_company_facts`）
-- Python・保存済みファイル: `common/sec_data/update.py` 行 59・147・202・224・231・270・281・379・509・512（経由 `common/sec_data/fetcher.py::load_company_facts`、`common/sec_data/layer3_builder.py::load_company_facts`、`common/sec_data/layer3_files.py::build_ticker`）
+- Python・保存済みファイル: `common/sec_data/update.py` 行 61・149・204・236・243・282・293・391・521・524（経由 `common/sec_data/fetcher.py::load_company_facts`、`common/sec_data/layer3_builder.py::load_company_facts`、`common/sec_data/layer3_files.py::build_ticker`）
 - Python・保存済みファイル: `common/sec_data/val_guard.py` 行 213（経由 `common/sec_data/layer3_builder.py::load_company_facts`）
 - Python・保存済みファイル: `common/stage_v2.py` 行 327（経由 `common/sec_data/layer3_builder.py::load_company_facts`）
-- Python・保存済みファイル: `common/system_health.py` 行 89・799・1576・1587・1712（経由 `common/sec_data/audit.py::audit_ticker`、`common/sec_data/registration_validator.py::check_p4_orphan_configs`）
+- Python・保存済みファイル: `common/system_health.py` 行 90・803・1580・1591・1716（経由 `common/sec_data/audit.py::audit_ticker`、`common/sec_data/registration_validator.py::check_p4_orphan_configs`）
 - Python・保存済みファイル: `src/tail/kpi_proposer.py` 行 182・545・715・773・814（経由 `common/sec_data/fetcher.py::load_company_facts`、`common/sec_data/layer3_builder.py::load_company_facts`）
-- Python・保存済みファイル: `src/tail/quarterly_review_generator.py` 行 270・1599・1610・1817（経由 `common/sec_data/layer3_builder.py::load_company_facts`）
-- Python・保存済みファイル: `src/tail/tail_dcf_bridge.py` 行 137・207（経由 `common/sec_data/layer3_builder.py::load_company_facts`）
+- Python・保存済みファイル: `src/tail/quarterly_review_generator.py` 行 286・1614・1625・1832（経由 `common/sec_data/layer3_builder.py::load_company_facts`）
+- Python・保存済みファイル: `src/tail/tail_dcf_bridge.py` 行 138・208（経由 `common/sec_data/layer3_builder.py::load_company_facts`）
 - Python・保存済みファイル: `src/tail/xbrl_segment_fetcher.py` 行 403・533（経由 `common/sec_data/layer3_builder.py::load_company_facts`）
 - Python・保存済みファイル: `src/universe/shallow_screen.py` 行 145・147・154・194・321・330・381（経由 `common/sec_data/layer3_builder.py::load_company_facts`）
 - Python・保存済みファイル: `src/value/adjusted_eps_analyzer/extract_key_facts.py` 行 386・753（経由 `common/sec_data/layer3_builder.py::load_company_facts`）
@@ -279,19 +310,21 @@
 - Python・保存済みファイル: `src/value/stonks_silo/financial_trend_calculator.py` 行 388（経由 `common/sec_data/layer3_builder.py::load_company_facts`）
 - Python・保存済みファイル: `src/value/stonks_silo/pipeline.py` 行 121・147・150・214・267（経由 `common/sec_data/layer3_builder.py::load_company_facts`、`common/sec_data/reader.py::SECReader._finance_lease`）
 - Python・保存済みファイル: `src/value/tanuki_valuation/calculator/segment_growth_xbrl.py` 行 214・258・309・368（経由 `common/sec_data/layer3_builder.py::load_company_facts`）
-- Python・保存済みファイル: `src/value/tanuki_valuation/data_fetcher.py` 行 707・718・947（経由 `common/sec_data/layer3_builder.py::load_company_facts`、`common/sec_data/reader.py::SECReader._finance_lease`）
-- Python・保存済みファイル: `src/value/tanuki_valuation/pipeline.py` 行 489・514・1317・3219・3242・3368・3696（経由 `common/sec_data/layer3_builder.py::load_company_facts`、`common/sec_data/reader.py::SECReader._finance_lease`）
+- Python・保存済みファイル: `src/value/tanuki_valuation/data_fetcher.py` 行 721・730・822・848・1077（経由 `common/sec_data/disc_ops_ocf.py::load`、`common/sec_data/layer3_builder.py::load_company_facts`、`common/sec_data/reader.py::SECReader._finance_lease`）
+- Python・保存済みファイル: `src/value/tanuki_valuation/pipeline.py` 行 490・515・1329・3258・3281・3407・3621・3762（経由 `common/sec_data/layer3_builder.py::load_company_facts`、`common/sec_data/reader.py::SECReader._finance_lease`）
 - Python・保存済みファイル: `tools/sim/regen_derived.py` 行 27・33・48・49（経由 `common/sec_data/fetcher.py::load_company_facts`、`common/sec_data/layer3_builder.py::load_company_facts`）
 - Python・保存済みファイル: `tools/sim/sim.py` 行 183（経由 `common/sec_data/layer3_builder.py::load_company_facts`）
 - テスト・保存済みファイル: `tests/test_audit_market_data_switch.py` 行 66・71・78（経由 `common/sec_data/audit.py::audit_ticker`）
+- テスト・保存済みファイル: `tests/test_basis_generation.py` 行 198（経由 `common/sec_data/layer3_builder.py::load_company_facts`）
 - テスト・保存済みファイル: `tests/test_basis_mix.py` 行 98（経由 `common/sec_data/layer3_builder.py::load_company_facts`）
 - テスト・保存済みファイル: `tests/test_check41_registration_ng.py` 行 89（経由 `common/sec_data/report_consistency_check.py::check_ticker`）
 - テスト・保存済みファイル: `tests/test_close_missing_price.py` 行 206・211・216（経由 `common/sec_data/layer3_builder.py::load_company_facts`）
 - テスト・保存済みファイル: `tests/test_common_path_guard.py` 行 136・139・151・152（経由 `common/sec_data/layer3_builder.py::load_company_facts`）
-- テスト・保存済みファイル: `tests/test_conditional_tags_and_stale_latest.py` 行 50・69・80・86・89・96・106・157（経由 `common/sec_data/layer3_builder.py::load_company_facts`）
+- テスト・保存済みファイル: `tests/test_conditional_tags_and_stale_latest.py` 行 56・75・86・92・95・102・112・163（経由 `common/sec_data/layer3_builder.py::load_company_facts`）
 - テスト・保存済みファイル: `tests/test_da_scope_rules.py` 行 136・139・152・156・160（経由 `common/sec_data/layer3_builder.py::load_company_facts`、`tests/test_da_scope_rules.py::_annual`）
 - テスト・保存済みファイル: `tests/test_da_tag_rules.py` 行 71・81・100（経由 `common/sec_data/layer3_builder.py::load_company_facts`、`tests/test_da_tag_rules.py::_cumulative_dda`）
 - テスト・保存済みファイル: `tests/test_data_fetcher_market_data_switch.py` 行 73・81・88・96・120・130・139・150・158・187・199・206 ほか1（経由 `common/sec_data/reader.py::SECReader._finance_lease`）
+- テスト・保存済みファイル: `tests/test_disc_ops_ocf.py` 行 131・134・144・159（経由 `tests/test_disc_ops_ocf.py::_real`）
 - テスト・保存済みファイル: `tests/test_discord_user_agent.py` 行 99（経由 `common/sec_data/audit.py::audit_ticker`）
 - テスト・保存済みファイル: `tests/test_eps_layer3_net_income.py` 行 13・19・27（経由 `common/sec_data/layer3_builder.py::load_company_facts`）
 - テスト・保存済みファイル: `tests/test_financial_judgment_master.py` 行 71・73（経由 `common/sec_data/reader.py::SECReader._finance_lease`）
@@ -300,6 +333,7 @@
 - テスト・保存済みファイル: `tests/test_layer3_stage7e.py` 行 39・60・64・72・73・81・82（経由 `common/sec_data/fetcher.py::load_company_facts`、`common/sec_data/layer3_builder.py::load_company_facts`）
 - テスト・保存済みファイル: `tests/test_pipeline_logic.py` 行 1978・1991・2012・2031・2058・2074・2087（経由 `common/sec_data/reader.py::SECReader._finance_lease`）
 - テスト・保存済みファイル: `tests/test_registration_consistency_gate.py` 行 65・72・78・83（経由 `common/sec_data/report_consistency_check.py::check_ticker`）
+- テスト・保存済みファイル: `tests/test_retention_anchor.py` 行 146
 - テスト・保存済みファイル: `tests/test_retention_and_fcf_points.py` 行 96（経由 `common/sec_data/layer3_files.py::build_ticker`）
 - テスト・保存済みファイル: `tests/test_rotce.py` 行 64・70・81・94・96・101・110・119・130・138・145・153 ほか20（経由 `common/sec_data/layer3_builder.py::load_company_facts`）
 - テスト・保存済みファイル: `tests/test_runway_cash_unify.py` 行 149・158・169・170・172（経由 `common/sec_data/reader.py::SECReader._finance_lease`）
@@ -338,14 +372,14 @@
 - Python・保存済みファイル: `common/sec_data/report_consistency_check.py` 行 418・571・724・2512・2518・3076・3298・3594（経由 `common/sec_data/fetcher.py::load_submissions`）
 - Python・保存済みファイル: `common/sector_master.py` 行 190・206・207・233・247・257・280・291・309・330・341・350 ほか3（経由 `common/sector_master.py::_load_json`、`common/sector_master.py::build_entry`）
 - Python・保存済みファイル: `common/stage_v2.py` 行 335・355（経由 `common/sector_master.py::_load_json`）
-- Python・保存済みファイル: `common/system_health.py` 行 1306・1603・1712（経由 `common/system_health.py::_check_t`）
+- Python・保存済みファイル: `common/system_health.py` 行 1310・1607・1716（経由 `common/system_health.py::_check_t`）
 - Python・保存済みファイル: `src/universe/shallow_screen.py` 行 248・321・330・381（経由 `common/dilution.py::first_report_end`）
 - Python・保存済みファイル: `src/value/adjusted_eps_analyzer/pipeline.py` 行 684・1036（経由 `common/sector_master.py::build_entry`）
 - Python・保存済みファイル: `src/value/adjusted_eps_analyzer/sector_classifier_v2.py` 行 34・37（経由 `common/sector_master.py::_load_json`、`common/sector_master.py::build_entry`）
 - Python・保存済みファイル: `src/value/stonks_silo/financial_as_of.py` 行 64・83（経由 `common/sec_data/fetcher.py::load_submissions`）
 - Python・保存済みファイル: `src/value/stonks_silo/pipeline.py` 行 177（経由 `common/sec_data/fetcher.py::load_submissions`）
 - Python・保存済みファイル: `src/value/tanuki_valuation/calculator/residual_income.py` 行 48（経由 `common/sector_master.py::_load_json`）
-- Python・保存済みファイル: `src/value/tanuki_valuation/pipeline.py` 行 577・1088・1173・1234・3256（経由 `common/dilution.py::first_report_end`）
+- Python・保存済みファイル: `src/value/tanuki_valuation/pipeline.py` 行 578・1096・1181・1242・3295（経由 `common/dilution.py::first_report_end`）
 - テスト・保存済みファイル: `tests/test_check41_registration_ng.py` 行 40・89（経由 `common/sec_data/fetcher.py::load_submissions`）
 - テスト・保存済みファイル: `tests/test_dilution.py` 行 164・165（経由 `common/dilution.py::first_report_end`）
 - テスト・保存済みファイル: `tests/test_eps_sector_classifier_master.py` 行 32・33・34・35・36・37・43・45・54（経由 `common/sector_master.py::build_entry`）
@@ -375,24 +409,26 @@
 - 起動元: .github/workflows/SEC_Data_Update.yml
 - 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `accn_to_filingdate`(2)・`accn_to_reportdate`(2)・`cik`(3)・`ticker`(3)
 - Python・保存済みファイル: `common/sec_data/fetcher.py` 行 182・245・252・584（経由 `common/sec_data/fetcher.py::SECFetcher._read_json_or_none`）
-- Python・保存済みファイル: `common/sec_data/update.py` 行 120（経由 `common/sec_data/fetcher.py::SECFetcher._read_json_or_none`）
+- Python・保存済みファイル: `common/sec_data/update.py` 行 122（経由 `common/sec_data/fetcher.py::SECFetcher._read_json_or_none`）
 - Python・保存済みファイル: `src/universe/shallow_screen.py` 行 315（経由 `common/sec_data/fetcher.py::SECFetcher._read_json_or_none`）
 - 画面（経由（src/universe/shallow_screen.py → docs/value-monitor/universe_screen/data/shallow_summary.json））: `docs/value-monitor/universe_screen/index.html`
 
 ### `common/sec_data/data/{T}/{kind}_{key}.json`（2件以上）
 - 起動元: .github/workflows/SEC_Data_Update.yml
-- 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `0000046619-25-000082`(0)・`0000046619-26-000005`(0)・`0000046619-26-000016`(0)・`0000046619-26-000020`(0)・`0000046619-26-000025`(0)・`0000088941-26-000034`(0)・`0000950170-25-114605`(0)・`0001031308-26-000007`(0)・`0001031308-26-000017`(0)・`0001031308-26-000023`(0)・`0001031308-26-000034`(0)・`0001045810-26-000101`(0)・`0001104659-26-135657`(0)・`0001193125-26-067540`(0)・`0001193125-26-068598`(0)・`0001193125-26-199156`(0)・`0001193125-26-216950`(0)・`0001193125-26-333902`(0)・`0001193125-26-342550`(0)・`0001193125-26-453696`(0)・`0001193125-26-453759`(0)・`0001193125-26-458517`(0)・`0001193125-26-492197`(0)・`0001321655-26-000011`(0)・`0001321655-26-000028`(0)・`0001321655-26-000041`(0)・`0001321655-26-000048`(0)・`0001327811-26-000014`(0)・`0001327811-26-000026`(0)・`0001327811-26-000044`(0)・`0001327811-26-000058`(0)・`0001403161-26-000045`(0)・`0001403161-26-000079`(0)・`0001403161-26-000104`(0)・`0001403161-26-000134`(0)・`0001477333-26-000016`(0)・`0001477333-26-000038`(0)・`0001477333-26-000054`(0)・`0001477333-26-000061`(0)・`0001535527-26-000010`(0) ほか107
+- 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `0000046619-25-000082`(0)・`0000046619-26-000005`(0)・`0000046619-26-000016`(0)・`0000046619-26-000020`(0)・`0000046619-26-000025`(0)・`0000088941-26-000034`(0)・`0000950170-25-114605`(0)・`0001031308-26-000007`(0)・`0001031308-26-000017`(0)・`0001031308-26-000023`(0)・`0001031308-26-000034`(0)・`0001045810-26-000101`(0)・`0001104659-26-135657`(0)・`0001193125-26-067540`(0)・`0001193125-26-068598`(0)・`0001193125-26-199156`(0)・`0001193125-26-216950`(0)・`0001193125-26-333902`(0)・`0001193125-26-342550`(0)・`0001193125-26-453696`(0)・`0001193125-26-453759`(0)・`0001193125-26-458517`(0)・`0001193125-26-492197`(0)・`0001321655-26-000011`(0)・`0001321655-26-000028`(0)・`0001321655-26-000041`(0)・`0001321655-26-000048`(0)・`0001327811-26-000014`(0)・`0001327811-26-000026`(0)・`0001327811-26-000044`(0)・`0001327811-26-000058`(0)・`0001403161-26-000045`(0)・`0001403161-26-000079`(0)・`0001403161-26-000104`(0)・`0001403161-26-000134`(0)・`0001477333-26-000016`(0)・`0001477333-26-000038`(0)・`0001477333-26-000054`(0)・`0001477333-26-000061`(0)・`0001535527-26-000010`(0) ほか120
 - Python・保存済みファイル: `common/multiples.py` 行 376・389・399・433・459（経由 `common/sec_data/layer3_builder.py::load_company_facts`）
 - Python・保存済みファイル: `common/profitability.py` 行 595・603（経由 `common/sec_data/layer3_builder.py::load_company_facts`）
 - Python・保存済みファイル: `common/registration/register_ticker.py` 行 230・247・250・453・505・516（経由 `common/registration/register_ticker.py::_segment_review_path`、`common/registration/register_ticker.py::step3_5_segment_config_gate`）
 - Python・保存済みファイル: `common/screening/dcf_validity_checker.py` 行 68・81・82・168・205・228・256・366・369・370・371・372 ほか2（経由 `common/screening/dcf_validity_checker.py::_load_annual`、`common/screening/dcf_validity_checker.py::_load_json`）
 - Python・保存済みファイル: `common/sec_data/audit.py` 行 157・160・227・382・491（経由 `common/sec_data/audit.py::audit_ticker`）
+- Python・保存済みファイル: `common/sec_data/basis_generation.py` 行 85（経由 `common/sec_data/layer3_builder.py::load_company_facts`）
 - Python・保存済みファイル: `common/sec_data/basis_mix.py` 行 225（経由 `common/sec_data/layer3_builder.py::load_company_facts`）
 - Python・保存済みファイル: `common/sec_data/bs_identity.py` 行 390・412（経由 `common/sec_data/bs_identity.py::violations_for_ticker`）
 - Python・保存済みファイル: `common/sec_data/bs_lines.py` 行 208・211・470（経由 `common/sec_data/bs_lines.py::backfill_ticker`）
+- Python・保存済みファイル: `common/sec_data/disc_ops_ocf.py` 行 205・212・213（経由 `common/sec_data/disc_ops_ocf.py::_company_facts`）
 - Python・保存済みファイル: `common/sec_data/fetcher.py` 行 147・154・182・220・226・245・252・331・486・489・527・531 ほか1（経由 `common/sec_data/fetcher.py::SECFetcher._fetch_legacy_company_facts`、`common/sec_data/fetcher.py::SECFetcher._fetch_legacy_submissions`、`common/sec_data/fetcher.py::SECFetcher._read_json_or_none` ほか）
 - Python・保存済みファイル: `common/sec_data/fye_change_candidate_scan.py` 行 100・149・166（経由 `common/sec_data/fetcher.py::load_company_facts`）
-- Python・保存済みファイル: `common/sec_data/layer3_builder.py` 行 220・224・1964（経由 `common/sec_data/layer3_builder.py::load_company_facts`）
+- Python・保存済みファイル: `common/sec_data/layer3_builder.py` 行 221・225・1946・1966（経由 `common/sec_data/layer3_builder.py::load_company_facts`）
 - Python・保存済みファイル: `common/sec_data/layer3_files.py` 行 111・359・363（経由 `common/sec_data/layer3_builder.py::load_company_facts`）
 - Python・保存済みファイル: `common/sec_data/reader.py` 行 56・143・211・235・236・244・253・284・306・332・348・353 ほか11（経由 `common/sec_data/layer3_builder.py::load_company_facts`、`common/sec_data/reader.py::SECReader._finance_lease`、`common/sec_data/reader.py::SECReader._load_json`）
 - Python・保存済みファイル: `common/sec_data/registration_validator.py` 行 392・481・650・664・666（経由 `common/sec_data/registration_validator.py::check_p4_orphan_configs`）
@@ -400,14 +436,14 @@
 - Python・保存済みファイル: `common/sec_data/revenue_tag_conflict_check.py` 行 77・82・118・157・195・207（経由 `common/sec_data/fetcher.py::load_company_facts`、`common/sec_data/layer3_builder.py::load_company_facts`）
 - Python・保存済みファイル: `common/sec_data/roic.py` 行 47・79・107・182（経由 `common/sec_data/layer3_builder.py::load_company_facts`、`common/sec_data/roic.py::invested_capital_parts`）
 - Python・保存済みファイル: `common/sec_data/rotce.py` 行 425・431・705・745（経由 `common/sec_data/layer3_builder.py::load_company_facts`）
-- Python・保存済みファイル: `common/sec_data/update.py` 行 59・61・120・147・202・204・231・270・281・379・509・512（経由 `common/sec_data/fetcher.py::SECFetcher._fetch_legacy_submissions`、`common/sec_data/fetcher.py::SECFetcher.fetch_company_facts`、`common/sec_data/fetcher.py::load_company_facts` ほか）
+- Python・保存済みファイル: `common/sec_data/update.py` 行 61・63・122・149・204・206・243・282・293・391・521・524（経由 `common/sec_data/fetcher.py::SECFetcher._fetch_legacy_submissions`、`common/sec_data/fetcher.py::SECFetcher.fetch_company_facts`、`common/sec_data/fetcher.py::load_company_facts` ほか）
 - Python・保存済みファイル: `common/sec_data/val_guard.py` 行 213（経由 `common/sec_data/layer3_builder.py::load_company_facts`）
 - Python・保存済みファイル: `common/segment_growth.py` 行 49・152（経由 `common/segment_growth.py::annual_revenues`）
 - Python・保存済みファイル: `common/stage_v2.py` 行 327（経由 `common/sec_data/layer3_builder.py::load_company_facts`）
-- Python・保存済みファイル: `common/system_health.py` 行 89・799・1576・1587・1712（経由 `common/sec_data/audit.py::audit_ticker`、`common/sec_data/registration_validator.py::check_p4_orphan_configs`）
+- Python・保存済みファイル: `common/system_health.py` 行 90・803・1580・1591・1716（経由 `common/sec_data/audit.py::audit_ticker`、`common/sec_data/registration_validator.py::check_p4_orphan_configs`）
 - Python・保存済みファイル: `src/tail/kpi_proposer.py` 行 182・545・715・773・814（経由 `common/sec_data/fetcher.py::load_company_facts`、`common/sec_data/layer3_builder.py::load_company_facts`）
-- Python・保存済みファイル: `src/tail/quarterly_review_generator.py` 行 270・1599・1610・1817（経由 `common/sec_data/layer3_builder.py::load_company_facts`）
-- Python・保存済みファイル: `src/tail/tail_dcf_bridge.py` 行 137・207（経由 `common/sec_data/layer3_builder.py::load_company_facts`）
+- Python・保存済みファイル: `src/tail/quarterly_review_generator.py` 行 286・1614・1625・1832（経由 `common/sec_data/layer3_builder.py::load_company_facts`）
+- Python・保存済みファイル: `src/tail/tail_dcf_bridge.py` 行 138・208（経由 `common/sec_data/layer3_builder.py::load_company_facts`）
 - Python・保存済みファイル: `src/tail/xbrl_segment_fetcher.py` 行 403・533（経由 `common/sec_data/layer3_builder.py::load_company_facts`）
 - Python・保存済みファイル: `src/universe/shallow_screen.py` 行 145・147・154・194・315・321・330・381・430（経由 `common/sec_data/fetcher.py::SECFetcher.fetch_company_facts`、`common/sec_data/layer3_builder.py::load_company_facts`）
 - Python・保存済みファイル: `src/value/adjusted_eps_analyzer/execution_metrics.py` 行 85・123（経由 `common/sec_data/roic.py::invested_capital_parts`）
@@ -421,24 +457,26 @@
 - Python・保存済みファイル: `src/value/stonks_silo/pipeline.py` 行 114・121・147・150・177・214・267（経由 `common/sec_data/layer3_builder.py::load_company_facts`、`common/sec_data/reader.py::SECReader._finance_lease`、`src/value/stonks_silo/fetcher.py::load_annual_data` ほか）
 - Python・保存済みファイル: `src/value/tanuki_valuation/calculator/adjustments.py` 行 1391
 - Python・保存済みファイル: `src/value/tanuki_valuation/calculator/segment_growth_xbrl.py` 行 214・258・309・368（経由 `common/sec_data/layer3_builder.py::load_company_facts`）
-- Python・保存済みファイル: `src/value/tanuki_valuation/core_calculator.py` 行 338・450・1070（経由 `common/sec_data/reader.py::SECReader._load_json`、`src/value/tanuki_valuation/calculator/adjustments.py::capitalize_rd`）
-- Python・保存済みファイル: `src/value/tanuki_valuation/data_fetcher.py` 行 617・636・639・643・647・707・718・733・947（経由 `common/sec_data/layer3_builder.py::load_company_facts`、`common/sec_data/reader.py::SECReader._finance_lease`、`common/sec_data/reader.py::SECReader._load_json`）
-- Python・保存済みファイル: `src/value/tanuki_valuation/pipeline.py` 行 489・514・532・538・541・577・1088・1101・1102・1151・1173・1222 ほか16（経由 `common/sec_data/layer3_builder.py::load_company_facts`、`common/sec_data/reader.py::SECReader._finance_lease`、`common/sec_data/roic.py::invested_capital_parts` ほか）
+- Python・保存済みファイル: `src/value/tanuki_valuation/core_calculator.py` 行 338・450・1077（経由 `common/sec_data/reader.py::SECReader._load_json`、`src/value/tanuki_valuation/calculator/adjustments.py::capitalize_rd`）
+- Python・保存済みファイル: `src/value/tanuki_valuation/data_fetcher.py` 行 671・690・693・697・701・721・730・822・848・863・1077（経由 `common/sec_data/disc_ops_ocf.py::load`、`common/sec_data/layer3_builder.py::load_company_facts`、`common/sec_data/reader.py::SECReader._finance_lease` ほか）
+- Python・保存済みファイル: `src/value/tanuki_valuation/pipeline.py` 行 490・515・533・539・542・578・1096・1109・1110・1159・1181・1230 ほか17（経由 `common/sec_data/layer3_builder.py::load_company_facts`、`common/sec_data/reader.py::SECReader._finance_lease`、`common/sec_data/roic.py::invested_capital_parts` ほか）
 - Python・保存済みファイル: `src/value/tanuki_valuation/segment_config.py` 行 173・238（経由 `common/segment_growth.py::annual_revenues`）
 - Python・保存済みファイル: `tools/sim/regen_derived.py` 行 27・33・48・49（経由 `common/sec_data/fetcher.py::load_company_facts`、`common/sec_data/layer3_builder.py::load_company_facts`）
 - Python・保存済みファイル: `tools/sim/sim.py` 行 183（経由 `common/sec_data/layer3_builder.py::load_company_facts`）
 - テスト・保存済みファイル: `tests/test_audit_market_data_switch.py` 行 66・71・78（経由 `common/sec_data/audit.py::audit_ticker`）
+- テスト・保存済みファイル: `tests/test_basis_generation.py` 行 198（経由 `common/sec_data/layer3_builder.py::load_company_facts`）
 - テスト・保存済みファイル: `tests/test_basis_mix.py` 行 98（経由 `common/sec_data/layer3_builder.py::load_company_facts`）
 - テスト・保存済みファイル: `tests/test_check41_registration_ng.py` 行 40・89（経由 `common/sec_data/report_consistency_check.py::_check_operating_income_reconstruction_scope`、`common/sec_data/report_consistency_check.py::_check_revenue_net_income_reconciliation`）
 - テスト・保存済みファイル: `tests/test_close_missing_price.py` 行 206・211・216（経由 `common/sec_data/layer3_builder.py::load_company_facts`）
 - テスト・保存済みファイル: `tests/test_common_path_guard.py` 行 136・139・151・152（経由 `common/sec_data/layer3_builder.py::load_company_facts`）
-- テスト・保存済みファイル: `tests/test_conditional_tags_and_stale_latest.py` 行 50・69・80・86・89・96・106・157（経由 `common/sec_data/layer3_builder.py::load_company_facts`）
+- テスト・保存済みファイル: `tests/test_conditional_tags_and_stale_latest.py` 行 56・75・86・92・95・102・112・163（経由 `common/sec_data/layer3_builder.py::load_company_facts`）
 - テスト・保存済みファイル: `tests/test_core_calculator_rf_reference.py` 行 23・27・28・41（経由 `src/value/tanuki_valuation/calculator/adjustments.py::capitalize_rd`）
 - テスト・保存済みファイル: `tests/test_core_calculator_v0_note.py` 行 47・54・63・72（経由 `src/value/tanuki_valuation/calculator/adjustments.py::capitalize_rd`）
 - テスト・保存済みファイル: `tests/test_da_scope_rules.py` 行 136・139・152・156・160（経由 `common/sec_data/layer3_builder.py::load_company_facts`、`tests/test_da_scope_rules.py::_annual`）
 - テスト・保存済みファイル: `tests/test_da_tag_rules.py` 行 71・81・100（経由 `common/sec_data/layer3_builder.py::load_company_facts`、`tests/test_da_tag_rules.py::_cumulative_dda`）
 - テスト・保存済みファイル: `tests/test_data_fetcher_market_data_switch.py` 行 73・81・88・96・120・130・139・150・158・187・199・206 ほか1（経由 `common/sec_data/reader.py::SECReader._finance_lease`）
 - テスト・保存済みファイル: `tests/test_dcf_validity_checker.py` 行 46・64・77・86・95・107・118・128・133・143・155・165（経由 `common/screening/dcf_validity_checker.py::_load_annual`、`common/screening/dcf_validity_checker.py::_load_json`）
+- テスト・保存済みファイル: `tests/test_disc_ops_ocf.py` 行 131・134・144・159（経由 `tests/test_disc_ops_ocf.py::_real`）
 - テスト・保存済みファイル: `tests/test_discord_user_agent.py` 行 99（経由 `common/sec_data/audit.py::audit_ticker`）
 - テスト・保存済みファイル: `tests/test_eps_layer3_net_income.py` 行 13・19・27（経由 `common/sec_data/layer3_builder.py::load_company_facts`）
 - テスト・保存済みファイル: `tests/test_execution_metrics.py` 行 78・84・96・98・102（経由 `common/sec_data/roic.py::invested_capital_parts`）
@@ -457,6 +495,7 @@
 - テスト・保存済みファイル: `tests/test_reference_check.py` 行 23・26
 - テスト・保存済みファイル: `tests/test_register_ticker_preflight.py` 行 68・90・106・124・141（経由 `common/registration/register_ticker.py::step3_5_segment_config_gate`）
 - テスト・保存済みファイル: `tests/test_registration_consistency_gate.py` 行 65・72・78・83・151（経由 `common/registration/register_ticker.py::step3_5_segment_config_gate`、`common/sec_data/report_consistency_check.py::_check_operating_income_reconstruction_scope`）
+- テスト・保存済みファイル: `tests/test_retention_anchor.py` 行 146
 - テスト・保存済みファイル: `tests/test_reverse_growth.py` 行 43・50・103・107（経由 `src/value/tanuki_valuation/calculator/adjustments.py::capitalize_rd`）
 - テスト・保存済みファイル: `tests/test_roic_shared_module.py` 行 40・50・56・65・79・87・96・106・117・131・143・153 ほか10（経由 `common/sec_data/roic.py::invested_capital_parts`）
 - テスト・保存済みファイル: `tests/test_rotce.py` 行 64・70・81・94・96・101・110・119・130・138・145・153 ほか20（経由 `common/sec_data/layer3_builder.py::load_company_facts`）
@@ -500,7 +539,7 @@
 
 ### `common/sec_data/normalized/{T}_quarterly_normalized.json`（2件以上）
 - 起動元: .github/workflows/SEC_Data_Update.yml
-- 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `basis_mix`(6)・`fields`(19)・`generated_at`(4)・`ticker`(18)
+- 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `basis_mix`(6)・`fields`(20)・`generated_at`(5)・`ticker`(19)
 - Python・保存済みファイル: `common/earnings_pending.py` 行 63・65・128（経由 `common/earnings_pending.py::layer3_latest_period_end`）
 - Python・保存済みファイル: `common/sec_data/reader.py` 行 211・236・244・253・284・306・332・348・353・371・373・399 ほか8（経由 `common/sec_data/reader.py::SECReader._load_json`、`common/sec_data/reader.py::SECReader.get_rpo_series`）
 - Python・保存済みファイル: `common/sec_data/report_consistency_check.py` 行 831・834・1074・1711・2526・3298・3476・3594（経由 `common/sec_data/reader.py::SECReader._load_json`、`common/sec_data/report_consistency_check.py::_check_basis_mix`、`common/sec_data/report_consistency_check.py::_check_ttm_parser_layer3_reconciliation`）
@@ -508,15 +547,16 @@
 - Python・保存済みファイル: `src/market/rates/credit_single.py` 行 77・198・201・260・265・267・281・288（経由 `src/market/rates/credit_single.py::_load`、`src/market/rates/credit_single.py::build`）
 - Python・保存済みファイル: `src/universe/shallow_screen.py` 行 72・365・392・430・438（経由 `src/universe/shallow_screen.py::deep_fingerprint`）
 - Python・保存済みファイル: `src/value/stonks_silo/pipeline.py` 行 121（経由 `common/sec_data/reader.py::SECReader._load_json`）
-- Python・保存済みファイル: `src/value/tanuki_valuation/core_calculator.py` 行 450・1070（経由 `common/sec_data/reader.py::SECReader.get_rpo_context`）
-- Python・保存済みファイル: `src/value/tanuki_valuation/data_fetcher.py` 行 617・636・639・643・647・733・947（経由 `common/sec_data/reader.py::SECReader._load_json`）
-- Python・保存済みファイル: `src/value/tanuki_valuation/pipeline.py` 行 514・541・577・1088・1151・1173・1222・1234・1246・3450（経由 `common/earnings_pending.py::layer3_latest_period_end`、`common/sec_data/reader.py::SECReader._load_json`、`common/sec_data/reader.py::SECReader.get_rpo_context`）
-- JS・HTML・保存済みファイル: `docs/value-monitor/tanuki_valuation/stock.html` 行 365
+- Python・保存済みファイル: `src/value/tanuki_valuation/core_calculator.py` 行 450・1077（経由 `common/sec_data/reader.py::SECReader.get_rpo_context`）
+- Python・保存済みファイル: `src/value/tanuki_valuation/data_fetcher.py` 行 671・690・693・697・701・863・1077（経由 `common/sec_data/reader.py::SECReader._load_json`）
+- Python・保存済みファイル: `src/value/tanuki_valuation/pipeline.py` 行 515・542・578・1096・1159・1181・1230・1242・1254・3489（経由 `common/earnings_pending.py::layer3_latest_period_end`、`common/sec_data/reader.py::SECReader._load_json`、`common/sec_data/reader.py::SECReader.get_rpo_context`）
+- JS・HTML・保存済みファイル: `docs/value-monitor/tanuki_valuation/stock.html` 行 407
 - テスト・その場で計算: `tests/test_capex_sign.py` 行 54（経由 `common/sec_data/quarterly.py::build_raw_table`）
 - テスト・その場で計算: `tests/test_fcf_definition_single_source.py` 行 177（経由 `common/sec_data/normalizer.py::normalize`）
 - テスト・その場で計算: `tests/test_ltdebt_priority_reversal.py` 行 78・99（経由 `common/sec_data/quarterly.py::build_raw_table`）
 - テスト・その場で計算: `tests/test_normalized_selection_window.py` 行 45（経由 `common/sec_data/quarterly.py::build_raw_table`）
 - テスト・その場で計算: `tests/test_normalizer.py` 行 204（経由 `common/sec_data/normalizer.py::normalize`）
+- テスト・その場で計算: `tests/test_retention_anchor.py` 行 78・99・117（経由 `common/sec_data/quarterly.py::build_raw_table`）
 - テスト・その場で計算: `tests/test_tag_fallback_selection.py` 行 152・184・215（経由 `common/sec_data/quarterly.py::build_raw_table`）
 - テスト・保存済みファイル: `tests/test_basis_mix.py` 行 117・120・125（経由 `common/sec_data/report_consistency_check.py::_check_basis_mix`）
 - テスト・保存済みファイル: `tests/test_check41_registration_ng.py` 行 89（経由 `common/sec_data/report_consistency_check.py::_check_basis_mix`）
@@ -554,7 +594,7 @@
 
 ### `common/sec_data/ttm/{T}_ttm_series.json`（2件以上）
 - 起動元: .github/workflows/SEC_Data_Update.yml
-- 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `basis_mix`(5)・`generated_at`(3)・`n_periods`(0)・`series`(11)・`ticker`(15)
+- 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `basis_mix`(6)・`generated_at`(3)・`n_periods`(0)・`series`(13)・`ticker`(16)
 - Python・その場で計算: `common/sec_data/reader.py` 行 57・144（経由 `common/sec_data/ttm_calculator.py::calc_ttm_series`）
 - Python・その場で計算: `src/universe/shallow_screen.py` 行 150（経由 `common/sec_data/ttm_calculator.py::calc_ttm_series`）
 - Python・その場で計算: `src/value/stonks_silo/financial_as_of.py` 行 40（経由 `common/sec_data/ttm_calculator.py::calc_ttm_series`）
@@ -563,21 +603,23 @@
 - Python・保存済みファイル: `common/sec_data/registration_validator.py` 行 79・100・101・108・191・219・236・284・332・449・465・473 ほか5（経由 `common/sec_data/registration_validator.py::_load_json`、`common/sec_data/registration_validator.py::_ttm_end`）
 - Python・保存済みファイル: `common/sec_data/report_consistency_check.py` 行 832・839・1698・2526・3298・3476・3594（経由 `common/sec_data/basis_mix.py::load`、`common/sec_data/report_consistency_check.py::_check_ttm_parser_layer3_reconciliation`）
 - Python・保存済みファイル: `common/sec_data/rollback_failed.py` 行 45・56・94・111（経由 `common/sec_data/rollback_failed.py::ticker_paths`）
-- Python・保存済みファイル: `common/system_health.py` 行 89・1576（経由 `common/sec_data/audit.py::audit_ticker`）
+- Python・保存済みファイル: `common/system_health.py` 行 90・1580（経由 `common/sec_data/audit.py::audit_ticker`）
 - Python・保存済みファイル: `src/universe/shallow_screen.py` 行 71・365・392・430・438（経由 `src/universe/shallow_screen.py::deep_fingerprint`）
-- Python・保存済みファイル: `src/value/tanuki_valuation/data_fetcher.py` 行 254・707（経由 `common/sec_data/basis_mix.py::load`）
-- Python・保存済みファイル: `src/value/tanuki_valuation/pipeline.py` 行 514・577・1088・1104・1173・1234・1472・1476・3280・3295・3519・3524 ほか2（経由 `common/sec_data/basis_mix.py::load`、`src/value/tanuki_valuation/pipeline.py::TanukiValuationPipeline._load_extra_data`、`src/value/tanuki_valuation/pipeline.py::TanukiValuationPipeline._load_ttm_revenue_yoy` ほか）
+- Python・保存済みファイル: `src/value/tanuki_valuation/data_fetcher.py` 行 280・822（経由 `common/sec_data/basis_mix.py::load`）
+- Python・保存済みファイル: `src/value/tanuki_valuation/pipeline.py` 行 515・578・1096・1112・1181・1242・1495・1499・3319・3334・3558・3563 ほか2（経由 `common/sec_data/basis_mix.py::load`、`src/value/tanuki_valuation/pipeline.py::TanukiValuationPipeline._load_extra_data`、`src/value/tanuki_valuation/pipeline.py::TanukiValuationPipeline._load_ttm_revenue_yoy` ほか）
 - ワークフロー・保存済みファイル: `.github/workflows/SEC_Data_Update.yml` 行 143
 - テスト・その場で計算: `tests/test_capex_no_cf_line_note.py` 行 40・46（経由 `common/sec_data/ttm_calculator.py::calc_ttm_series`）
 - テスト・その場で計算: `tests/test_capex_sign.py` 行 68（経由 `common/sec_data/ttm_calculator.py::calc_ttm_series`）
 - テスト・その場で計算: `tests/test_ttm_anchor_reach.py` 行 47・60・67・78・91（経由 `common/sec_data/ttm_calculator.py::calc_ttm_series`）
 - テスト・その場で計算: `tests/test_ttm_calculator.py` 行 95・121（経由 `common/sec_data/ttm_calculator.py::calc_ttm_series`）
 - テスト・保存済みファイル: `tests/test_audit_market_data_switch.py` 行 66・71・78（経由 `common/sec_data/audit.py::audit_ticker`）
+- テスト・保存済みファイル: `tests/test_basis_generation.py` 行 192・193・207・214・245・252（経由 `tests/test_basis_generation.py::_ttm_ends`）
 - テスト・保存済みファイル: `tests/test_basis_mix.py` 行 98・117・120・125（経由 `common/sec_data/basis_mix.py::load`）
 - テスト・保存済みファイル: `tests/test_capex_sign.py` 行 93
 - テスト・保存済みファイル: `tests/test_check41_registration_ng.py` 行 89（経由 `common/sec_data/basis_mix.py::load`）
 - テスト・保存済みファイル: `tests/test_check47_contiguous_window.py` 行 49・55・59・63（経由 `common/sec_data/report_consistency_check.py::_check_ttm_parser_layer3_reconciliation`）
 - テスト・保存済みファイル: `tests/test_data_fetcher_market_data_switch.py` 行 73・81・88・96・120・130・139・150・158・187・199・206 ほか1（経由 `common/sec_data/basis_mix.py::load`）
+- テスト・保存済みファイル: `tests/test_disc_ops_ocf.py` 行 157・158
 - テスト・保存済みファイル: `tests/test_discord_user_agent.py` 行 99（経由 `common/sec_data/audit.py::audit_ticker`）
 - テスト・保存済みファイル: `tests/test_pipeline_logic.py` 行 461・500・522・2227・2244・2287・2314・2344・2367・2379・2392・2403 ほか24（経由 `src/value/tanuki_valuation/pipeline.py::TanukiValuationPipeline._load_extra_data`、`tests/test_pipeline_logic.py::_write_dupont_ttm`）
 - テスト・保存済みファイル: `tests/test_registration_consistency_gate.py` 行 65・72・78・83（経由 `common/sec_data/basis_mix.py::load`）
@@ -614,22 +656,22 @@
 - Python・保存済みファイル: `common/sec_data/rotce.py` 行 744（経由 `common/sec_data/tickers.py::_load`）
 - Python・保存済みファイル: `common/sec_data/source_watch.py` 行 28・139（経由 `common/sec_data/tickers.py::_load`）
 - Python・保存済みファイル: `common/sec_data/tickers.py` 行 13・19・25・38・58・84・101・109・114・119・124・169（経由 `common/sec_data/tickers.py::_load`）
-- Python・保存済みファイル: `common/sec_data/update.py` 行 413・506（経由 `common/sec_data/tickers.py::_load`）
+- Python・保存済みファイル: `common/sec_data/update.py` 行 425・518（経由 `common/sec_data/tickers.py::_load`）
 - Python・保存済みファイル: `common/sector_master.py` 行 229・284（経由 `common/sec_data/tickers.py::_load`）
 - Python・保存済みファイル: `common/stage_v2.py` 行 336（経由 `common/sec_data/tickers.py::_load`）
 - Python・保存済みファイル: `common/stonks_target.py` 行 81・95（経由 `common/sec_data/tickers.py::_load`）
-- Python・保存済みファイル: `common/system_health.py` 行 309・310・386・767・799・1583・1587・1712（経由 `common/sec_data/registration_validator.py::check_p4_orphan_configs`、`common/sec_data/tickers.py::_load`）
+- Python・保存済みファイル: `common/system_health.py` 行 313・314・390・771・803・1587・1591・1716（経由 `common/sec_data/registration_validator.py::check_p4_orphan_configs`、`common/sec_data/tickers.py::_load`）
 - Python・保存済みファイル: `src/tail/kpi_proposer.py` 行 711・814（経由 `common/sec_data/tickers.py::_load`）
 - Python・保存済みファイル: `src/tail/sec_ctrl_fetcher.py` 行 245・297（経由 `common/sec_data/tickers.py::_load`）
 - Python・保存済みファイル: `src/tail/sec_items_fetcher.py` 行 423・455（経由 `common/sec_data/tickers.py::_load`）
-- Python・保存済みファイル: `src/tail/tail_dcf_bridge.py` 行 326（経由 `common/sec_data/tickers.py::_load`）
+- Python・保存済みファイル: `src/tail/tail_dcf_bridge.py` 行 334（経由 `common/sec_data/tickers.py::_load`）
 - Python・保存済みファイル: `src/tail/text_kpi_extractor.py` 行 268・388（経由 `common/sec_data/tickers.py::_load`）
 - Python・保存済みファイル: `src/universe/shallow_screen.py` 行 50・356（経由 `common/sec_data/tickers.py::_load`）
 - Python・保存済みファイル: `src/value/adjusted_eps_analyzer/extract_key_facts.py` 行 53・158・411（経由 `common/sec_data/tickers.py::_load`）
 - Python・保存済みファイル: `src/value/adjusted_eps_analyzer/pipeline.py` 行 393・396・676・986・1003・1010・1079・1080・1100（経由 `common/sec_data/tickers.py::_load`、`src/value/adjusted_eps_analyzer/pipeline.py::load_cik_data`）
 - Python・保存済みファイル: `src/value/stonks_silo/pipeline.py` 行 46（経由 `common/sec_data/tickers.py::_load`）
-- Python・保存済みファイル: `src/value/tanuki_valuation/data_fetcher.py` 行 978
-- Python・保存済みファイル: `src/value/tanuki_valuation/pipeline.py` 行 499・501・514・615・624・625・654・3880（経由 `common/sec_data/tickers.py::_load`、`src/value/tanuki_valuation/data_fetcher.py::TanukiDataFetcher.get_financials`、`src/value/tanuki_valuation/pipeline.py::TanukiValuationPipeline._load_tickers_from_csv`）
+- Python・保存済みファイル: `src/value/tanuki_valuation/data_fetcher.py` 行 1108
+- Python・保存済みファイル: `src/value/tanuki_valuation/pipeline.py` 行 500・502・515・616・625・626・655・3946（経由 `common/sec_data/tickers.py::_load`、`src/value/tanuki_valuation/data_fetcher.py::TanukiDataFetcher.get_financials`、`src/value/tanuki_valuation/pipeline.py::TanukiValuationPipeline._load_tickers_from_csv`）
 - Python・保存済みファイル: `src/value/tanuki_valuation/score_verifier.py` 行 112（経由 `common/sec_data/tickers.py::_load`）
 - テスト・保存済みファイル: `tests/test_check41_registration_ng.py` 行 89（経由 `common/sec_data/tickers.py::_load`）
 - テスト・保存済みファイル: `tests/test_data_fetcher_market_data_switch.py` 行 73・81・88・96・120・130・139・150・158・187・199・206 ほか1（経由 `src/value/tanuki_valuation/data_fetcher.py::TanukiDataFetcher.get_financials`）
@@ -668,18 +710,18 @@
 - 起動元: .github/workflows/Market_Data_Daily_Update.yml
 - 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `generated_at`(2)・`method_change`(0)・`method_change_applied`(0)・`reference_only`(1)・`thresholds`(1)・`tickers`(2)
 - Python・保存済みファイル: `common/sec_data/rotce.py` 行 687
-- JS・HTML・保存済みファイル: `docs/value-monitor/tanuki_score/index.html` 行 294
+- JS・HTML・保存済みファイル: `docs/value-monitor/tanuki_score/index.html` 行 330
 - 画面（経由（common/sec_data/rotce.py → docs/common/sec_data/rotce/{T}.json））: `docs/value-monitor/adjusted_eps_analyzer/stock.html`
 
 ### `docs/common/sec_data/rotce/{T}.json`（2件以上）
 - 起動元: .github/workflows/Market_Data_Daily_Update.yml
-- 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `company_reported`(4)・`current`(6)・`generated_at`(2)・`history`(4)・`method_change`(0)・`method_change_applied`(0)・`notes`(3)・`percentile`(4)・`reference_only`(1)・`tags`(2)・`ticker`(9)
+- 最上位のキー（括弧はキーの名前が出てくる読み手のファイルの数）: `company_reported`(4)・`current`(6)・`generated_at`(2)・`history`(4)・`method_change`(0)・`method_change_applied`(0)・`method_change_prev_missing`(0)・`notes`(3)・`percentile`(4)・`reference_only`(1)・`tags`(2)・`ticker`(9)
 - Python・保存済みファイル: `common/sec_data/report_consistency_check.py` 行 1789・3528・3594（経由 `common/sec_data/rotce.py::unregistered_latest_quarters`）
 - Python・保存済みファイル: `common/sec_data/rotce.py` 行 655・659
 - Python・保存済みファイル: `src/universe/shallow_screen.py` 行 73・365・392・430・438（経由 `src/universe/shallow_screen.py::deep_fingerprint`）
 - Python・保存済みファイル: `src/value/tanuki_valuation/calculator/residual_income.py` 行 54・56
-- Python・保存済みファイル: `src/value/tanuki_valuation/pipeline.py` 行 577・859・1264（経由 `src/value/tanuki_valuation/calculator/residual_income.py::load_rotce_inputs`）
-- JS・HTML・保存済みファイル: `docs/value-monitor/adjusted_eps_analyzer/stock.html` 行 810
+- Python・保存済みファイル: `src/value/tanuki_valuation/pipeline.py` 行 578・865・1272（経由 `src/value/tanuki_valuation/calculator/residual_income.py::load_rotce_inputs`）
+- JS・HTML・保存済みファイル: `docs/value-monitor/adjusted_eps_analyzer/stock.html` 行 838
 - テスト・保存済みファイル: `tests/test_check41_registration_ng.py` 行 89（経由 `common/sec_data/rotce.py::unregistered_latest_quarters`）
 - テスト・保存済みファイル: `tests/test_registration_consistency_gate.py` 行 65・72・78・83（経由 `common/sec_data/rotce.py::unregistered_latest_quarters`）
 - テスト・保存済みファイル: `tests/test_residual_income.py` 行 117・122・124・144・154・161（経由 `src/value/tanuki_valuation/calculator/residual_income.py::load_rotce_inputs`）
@@ -711,9 +753,9 @@
 - `goodwill`（`common/sec_data/data/{T}/{kind}_{key}.json`、`docs/common/sec_data/rotce/_summary.json`、`docs/common/sec_data/rotce/{T}.json`）
 - `investing_cash_flow`（`common/sec_data/ttm/{T}_ttm_series.json`）
 - `lab`（`common/sec_data/data/{T}/cf_lines/{accn}.json`）: 残す（監査用）: 貸借・CF の行の出所（どの申告のどの行〈lab・role〉から作ったか）。TCE・CapEx の値が疑わしいとき、人（Claude Code）が bs_lines・cf_lines を開いて元の行を辿る
-- `last_partial_run_at`（`common/sec_data/data/_freshness.json`）
 - `last_quarter`（`docs/common/sec_data/rotce/{T}.json`）: 残す（監査用）: ROTCE・P/TBV のパーセンタイルの基準（何四半期の、どの系列で、どの範囲で出したか）。SOFI の『安い・高い』の判定（percentile.signal）を疑うとき、ROTCE の基準を変えた前後の比較のときに、人（Claude Code）が rotce/{T}.json・_summary.json を読む
 - `legacy_ciks_merged`（`common/sec_data/data/{T}/submissions.json`）: 残す（監査用）: 旧CIKを合併して取り込んだ銘柄の記録。取り込みの欠け・二重を調べるとき、人（Claude Code）が submissions.json を開いて読む
+- `method_change_prev_missing`（`docs/common/sec_data/rotce/{T}.json`）
 - `min_quarters`（`docs/common/sec_data/rotce/_summary.json`）: 残す（監査用）: ROTCE・P/TBV のパーセンタイルの基準（何四半期の、どの系列で、どの範囲で出したか）。SOFI の『安い・高い』の判定（percentile.signal）を疑うとき、ROTCE の基準を変えた前後の比較のときに、人（Claude Code）が rotce/{T}.json・_summary.json を読む
 - `n_periods`（`common/sec_data/ttm/{T}_ttm_series.json`）
 - `no_instance`（`common/sec_data/data/{T}/{kind}_{key}.json`）
@@ -879,17 +921,17 @@
 | ファイル | 行数 | ワークフロー | ほかのコード | 同じフォルダ | テスト | 残す／消す／移す |
 |---|---|---|---|---|---|---|
 
-### `browser_checks`（2ファイル・1,773行）
+### `browser_checks`（2ファイル・1,812行）
 
 | ファイル | 行数 | ワークフロー | ほかのコード | 同じフォルダ | テスト | 残す／消す／移す |
 |---|---|---|---|---|---|---|
 | `check_dependency_map.py` | 460 | — | — | — | `tests/test_market_pulse_latest.py` | 残す（2026-10-20） |
-| `check_macro_pulse.py` | 1,313 | — | — | — | `tests/test_check_macro_pulse_reference.py` | 残す（2026-10-20） |
+| `check_macro_pulse.py` | 1,352 | — | — | — | `tests/test_check_macro_pulse_reference.py` | 残す（2026-10-20） |
 
 ## 止める条件の内訳
 
 - `outputs_with_writer_outside_layer`: 0件
 - `unresolved_write_sites`: 1件
-  - `common/sec_data/update.py:97` _augment_unchanged_company_facts → `<?>/{T}/company_facts.json`
+  - `common/sec_data/update.py:99` _augment_unchanged_company_facts → `<?>/{T}/company_facts.json`
 - `python_read_sites_unresolved_in_files_mentioning_sec_data`: 1件
   - `common/method_change.py:203` previous_output → `docs/common/sec_data/rotce/<?>`

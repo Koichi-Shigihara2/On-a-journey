@@ -129,7 +129,8 @@ class TestStockHtmlKindHeads:
         html, gl = self._html()
         block = re.search(r"const PREMISE_KIND_HEAD = \{(.*?)\};", html, re.S).group(1)
         heads = dict(re.findall(r"(\w+):\s*\{ label: '[^']+', key: '(\w+)' \}", block))
-        assert set(heads) == {"rd_capitalization", "loan_in_investing", "iv_multiple"}
+        assert set(heads) == {"rd_capitalization", "loan_in_investing", "iv_multiple", "custody_excluded",
+                              "custody_mixed_row", "custody_balance_clue", "custody_insurance", "custody_unverified"}
         for key in list(heads.values()) + ["premise_fcf_base"]:
             assert key in gl and gl[key]
         assert 'data-info="premise_fcf_base"' in html

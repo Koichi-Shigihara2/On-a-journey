@@ -38,9 +38,11 @@ from common.sec_data.basis_mix import from_store as basis_mix_from_store
 from common.sec_data import source_watch  # 取得元の変化の検知（[[EXTERNAL-SOURCE-CHANGE-WATCH-1]] B1・B2）
 from common.sec_data.revenue_tag_conflict_check import check_revenue_tag_conflict, _format_conflict
 from common.sec_data import cf_lines
+from common.sec_data import custody_money
 
 # 1回の実行で cf_lines が使うリクエストの上限（全銘柄で共有。cf_lines.MAX_REQUESTS_PER_RUN）
 _CF_BUDGET = cf_lines.Budget(cf_lines.MAX_REQUESTS_PER_RUN)
+_CF_OP_BUDGET = cf_lines.Budget(custody_money.MAX_REQUESTS_PER_RUN)
 # 失敗の一覧（JSON）の書き出し先。リポジトリの外（環境変数SEC_UPDATE_RESULT → RUNNER_TEMP → 一時ディレクトリ）。
 # 巻き戻しの段（rollback_failed.py）と同じ場所を使う
 from common.sec_data.rollback_failed import default_result_path as result_path
@@ -218,6 +220,16 @@ def process_ticker(ticker: str, fetcher: SECFetcher, data_dir: str,
                 print(f"   cf_lines: 新しい申告 {n['new']}件 → 保存 {n['saved']}件・次の実行で取り直す {n['retry_later']}件")
     except Exception as e:  # noqa: BLE001
         print(f"   [WARN] cf_lines の取得エラー: {e}")
+    # 1c. 営業CFの区分のうち預り金・保険準備金の行（[[TANUKI-FCF-CUSTODY-MONEY-1]]、custody_money.py）。
+    #     失敗した申告は保存しない（次の実行で取り直す。TANUKI は「確かめられていない」の印を付ける）
+    try:
+        cik = int(raw.get("cik") or 0)
+        if cik:
+            n = custody_money.fetch_new_filings(ticker, cik, raw, data_dir=data_dir, budget=_CF_OP_BUDGET)
+            if n["new"]:
+                print(f"   cf_op: 新しい申告 {n['new']}件 → 保存 {n['saved']}件・次の実行で取り直す {n['retry_later']}件")
+    except Exception as e:  # noqa: BLE001
+        print(f"   [WARN] cf_op の取得エラー: {e}")
 
     # 2. 従来パース＆保存（annual等）
     ctx["stage"] = STAGE_PARSE

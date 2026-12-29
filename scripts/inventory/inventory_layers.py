@@ -103,6 +103,7 @@ ANNOTATIONS: Dict[str, str] = {
     "common/sec_data/data/_freshness.json": "銘柄ごとのSECデータの新しさ（REFRESHED・SEC_LAG・FAILED等）",
     "common/sec_data/data/_source_watch.json": "SECの取得元の変化・ばらつきの検知の結果（CIKの照合・タグの途切れ・切り替え・候補外・期末の数日違い）。SEC_Data_Updateが書き、System Healthの[P]が台帳と比べて読む（source_watch.py・external_watch.py）",
     "common/sec_data/data/{T}/bs_lines/{accn}.json": "申告ごとの貸借対照表の行（借入金・短期投資・優先株・のれん・無形資産・非支配持分、独自タグを含む）。Layer3の欠けの補いとTANUKIの純有利子負債の補いで使う（bs_lines.py）",
+    "common/sec_data/data/{T}/cf_op/{accn}.json": "申告ごとの営業CFの区分のうち預り金・保険準備金の行と、残高の手がかりの値（FCF の点から除く・印を付ける、custody_money.py）",
     "common/sec_data/data/{T}/cf_lines/{accn}.json": "申告ごとのCF計算書の投資CFの区分の行（2021年以降の10-K・10-Q。CapExの欠けの規則・独自タグの行で使う、cf_lines.py）",
     "common/sec_data/data/_cik_cache.json": "銘柄とCIKの対応の控え",
     "common/sec_data/dimension_aggregate_registry.json": "セグメント等の内訳タグを合計して使う銘柄・項目の登録簿",

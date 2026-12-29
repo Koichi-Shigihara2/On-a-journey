@@ -1636,6 +1636,9 @@ def compose_fcf_bottom_up(
             f"（{label}。5yr/2yr平均・外れ値除外後の採用値は"
             f"${raw_fcf/1e9:.2f}B）"
         )
+        _cut = (latest_components or {}).get("custody_excluded")
+        if _cut:   # 預り金・貸出の増加を除いた点（common/sec_data/custody_money.py）は、OCF-CapEx と使った値が違う
+            note += f"。この点は預り金・貸出の増加 ${_cut/1e9:.2f}B を除いて使う"
     else:
         note = f"生FCF${raw_fcf/1e9:.2f}Bをそのまま採用"
 

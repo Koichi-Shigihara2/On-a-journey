@@ -1,6 +1,7 @@
 """前提を確かめてから使う値の注意の印（2026-12-26 Koichi 決定、MELI・FIG の登録で見つかった3つの型）。
 
-印は表示だけ。理論株価・スコア・判定・推奨成長率は変えない。銘柄名の例外は持たない（条件に当たれば付く）。
+印は表示だけ。理論株価・スコア・判定・推奨成長率は変えない（預り金・貸出を FCF の点から除く計算そのものは
+custody_money.py。ここはその結果の印も並べる）。銘柄名の例外は持たない（条件に当たれば付く）。
 
 規則（この1か所）:
   1. R&D資本化の足し戻し ÷ FCFの基準（足し戻しを含む）が 50% 以上
@@ -49,6 +50,18 @@ def _period_days(key: str) -> int:
     return (date.fromisoformat(e) - date.fromisoformat(s)).days
 
 
+def loan_lines(rec: dict):
+    """1申告の行から貸出の行 [(概念の名前, 符号, 行)]。custody_money（FCF から除く）と共通の選び方"""
+    for line in rec.get("lines") or []:
+        name = _concept_name(line["concept"])
+        if not _LOAN_RE.search(name) or _LOAN_EXCL.search(name):
+            continue
+        sg = _sign(name)
+        if sg is None:
+            continue
+        yield name, sg, line
+
+
 def loan_net_increase(ticker: str, data_dir: str | None = None):
     """直近の 10-K の cf_lines から、貸出の元本の正味の増加（USD）。(金額, 期間の終わり, 概念の一覧) か None"""
     base = os.path.join(data_dir or DATA, ticker, "cf_lines")
@@ -65,13 +78,7 @@ def loan_net_increase(ticker: str, data_dir: str | None = None):
         return None
     parts = []
     end = None
-    for line in best["lines"]:
-        name = _concept_name(line["concept"])
-        if not _LOAN_RE.search(name) or _LOAN_EXCL.search(name):
-            continue
-        sg = _sign(name)
-        if sg is None:
-            continue
+    for name, sg, line in loan_lines(best):
         periods = [k for k in line["values"] if 300 <= _period_days(k) <= 380]
         if not periods:
             continue
@@ -144,9 +151,14 @@ def build(ticker: str, valuation: dict, fcf_history: list | None, data_dir: str 
     if iv is None:
         return []
     comps = valuation.get("components") or {}
+    from common.sec_data.custody_money import marks as custody_marks
+    custody = valuation.get("custody_money")
+    # FCF の点から貸出を除いた銘柄には「貸出を引いていない」の印は付けない
+    loan_excluded = any((p.get("loan") or 0) and p.get("deducted") for p in (custody or {}).get("points", []))
     marks = [
         rd_mark(valuation.get("rd_capitalization"), comps.get("fcf_base_used")),
-        loan_mark(ticker, fcf_history, data_dir),
+        None if loan_excluded else loan_mark(ticker, fcf_history, data_dir),
+        *custody_marks(custody),
         multiple_mark(iv, comps.get("current_price")),
     ]
     return [m for m in marks if m]
