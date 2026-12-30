@@ -1,6 +1,6 @@
 # On-a-journey — 改善バックログ（全システム）
 
-最終更新: 2026-12-29（[[TANUKI-FCF-CUSTODY-MONEY-1]] を STEP 0 から登録。ANNUAL-BASIS-GENERATION-1 案1 の 12-29 朝の本番の確認は合格。アクティブ34件。12-29: FCF-CUSTODY は実装の前の確認で停止、BKNG の扱いが判断待ち）
+最終更新: 2026-12-29（[[TANUKI-FCF-CUSTODY-MONEY-1]] を STEP 0 から登録。ANNUAL-BASIS-GENERATION-1 案1 の 12-29 朝の本番の確認は合格。アクティブ34件。12-29: FCF-CUSTODY は別ブランチで実装済み、公開は1月4日以降）
 最終更新: 2026-12-28（終業: [[TANUKI-DISC-OPS-ERROR-SILENT-1]] を登録。[[LAYER3-RETENTION-ANCHOR-1]] は本番の確認が済み BACKLOG_DONE へ。ANNUAL-BASIS-GENERATION-1・CYCLICAL-GROWTH-BASE-YEAR-1 の記述を今の状態に直した。アクティブ33件。コード変更なし）
 
 最終更新: 2026-12-28（ANNUAL-BASIS-GENERATION-1 の案1〔5%〕を公開。[[TANUKI-RD-ADDBACK-REMOVE-1]]・[[TANUKI-DISC-OPS-QUARTERLY-MEASURE-1]]・[[TANUKI-DISC-OPS-REFERENCE-IV-1]] を登録。アクティブ33件）
@@ -2010,14 +2010,18 @@ Phase 2の説明も「取得時検証6項目の実装」から「複数ソース
 **優先度:** 高
 **分類:** TANUKI VALUATION（FCF の基準）。関連: [[FCF-DEFINITION-SINGLE-SOURCE-1]]
 **登録日:** 2026-12-29
-**着手条件:** **Koichi の判断待ち（BKNG の扱い）**。実装の前の確認で止めた。公開は2027年1月4日以降、[[TANUKI-RD-ADDBACK-REMOVE-1]] と合わせる
+**着手条件:** **公開は2027年1月4日以降**。[[TANUKI-RD-ADDBACK-REMOVE-1]] の判断と合わせて、ブランチ `feature/fcf-custody-money` を merge する（実装済み・未 merge）
 
 #### 内容
 - STEP 0〔2026-12-29、`docs/architecture/FCF_CUSTODY_MONEY_STEP0.md`〕: 貸出（投資CF）と預り金・加盟店への未払金（営業CF）は除き、保険準備金は印だけ、が勧め。CF計算書の行の表示名と残高のタグで、銘柄名の分岐なしに拾える。
 - 試算（勧めの形）: 判定が変わるのは FLYW・MELI・PAYS の BUY→WATCH。理論株価は PAYS 67.60→17.53、MELI 6578.80→1959.62、BKNG 296.89→239.12、DASH 220.53→187.73。保有11銘柄は変化なし。
 - **決定（Koichi、12-29）**: 貸出と預り金は行の名前で拾えた分を除く（両方ある点は大きいほう）。残高の手がかりと保険準備金は印だけ。
 - **実装の前の確認（12-29、文書 §6）**: BKNG の行はほかの流動負債も含み、預り金の残高の増減の約2倍を引くため、実装せずに止めた（コード・ブランチは無し）。FLYW は問題なし、APLD は顧客に支払う対価のタグを外す規則で外せる、SOFI は金融の判定で外れる、過去の申告だけの当たりは無し。
-- **決めること**: BKNG の扱い。A 印だけ（296.89）／B 行のまま引く（239.12）／C 残高の増減を引く（254.36）。
+- **決定（12-29）**: 他の項目を束ねた行は印だけ。
+- **実装済み（12-29、ブランチ 20fa7746f4、文書 §7）**: 判定が変わるのは FLYW・MELI・PAYS の BUY→WATCH。R&D の廃止と合わせると16銘柄。
+- **merge の前の宿題（12-30、文書 §8）**: MELI の資産側の対（未収金）が未対応。直近の点は売掛金と束ねた行で額が分けられないため停止。案A（印だけ）／案B（分けられない点は貸出だけ引く、BUY）の判断待ち。
+- **決定（12-30）**: INTU・TASK の「確認できない」印はこのまま。
+- **公開の直前にすること**: kaihatsu を取り込み直す、`method_change` を作り直す、前後比較をやり直す、stock.html の印の表示を目で確かめる。
 
 #### 投資判断への影響
 あり（PAYS・MELI の理論株価と BUY）
