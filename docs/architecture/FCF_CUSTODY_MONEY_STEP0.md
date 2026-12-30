@@ -227,3 +227,60 @@ ALAB HOLD→TRIM、BSY WATCH→HOLD、CRDO BUY→WATCH、CRWV SELL→UNDETERMINE
 
 ### 8.5 画面の確認（ブランチ、PC の幅と390px）
 MELI・BKNG・DASH・UBER・INTU の印は出て、はみ出しは無い。見出しの「値は変えていません」が「預り金・貸出を除く」の印と矛盾していたので直した（ブランチ）。ゲート: pytest 3738 passed・9 skipped、audit 0、rcc NG 0・WARN 257。
+
+## 9. 案B の実装（2026-12-30、ブランチ 958d9bf51d。kaihatsu には未 merge・未公開）
+
+**決定（Koichi、12-30）**: 案B。分けられない点は預り金を引かず、貸出だけ引く。
+
+### 9.1 規則（`custody_money.py`。銘柄名の分岐なし）
+- 資産側の対に「card receivables」「other means of payments」を追加。負債側の行がある申告だけで差し引くのは同じ。
+- 一度でも対と判定した会社で、対の額が分かれて載っていない期間は「分けられない」。同じタグが「Receivables」などの名前になった場合と、**行そのものが無くなった場合**（MELI の FY2025 の 10-K は別のタグの「Receivables」）の両方を含む。後者は決定の文（同じタグ）より広げた。
+- 同じ期間に分かれている申告があれば、その値を使う。
+- 印 `custody_pair_unsplit`。貸出の行が無ければ「高めに出ている可能性」も書く。
+- 営業CFは対の候補の行（receivable・funds 等）も保存するように変え、122銘柄を取り直した（11,151件の取得、約7MB）。
+
+### 9.2 確認
+- MELI の引く額（2026→2022）: **8,285・5,958・3,898・1,696・1,971**。理論株価 2,187.46。
+- 他の121銘柄の引く額と印は、前回のブランチと同じ。
+- 新しく対に当たった行は **MELI の `meli:IncreaseDecreaseInFundsReceivableFromCustomers`（表示名が Credit card(s) receivable(s) and other means of payments の申告）だけ**。普通の売掛金を差し引いた銘柄は無い。分けられない期間があるのも MELI だけ。
+- ゲート: pytest 3743 passed・9 skipped、audit 0、rcc NG 0・WARN 257。
+
+### 9.3 全122銘柄の前後比較（12-30 のデータ。前後とも回し直し）
+理論株価が動く銘柄: ①6（FLYW・INTU・MELI・PAYS・TASK・V）②82 ③79。判定が変わる銘柄: ①1・②16・③13。
+
+| 銘柄 | 今 | ① この変更だけ | ③ R&D の廃止だけ | ② 両方 |
+|---|---|---|---|---|
+| ALAB | 160.84 HOLD | 160.84 HOLD | 99.67 TRIM | 99.67 TRIM |
+| BSY | 37.87 WATCH | 37.87 WATCH | 34.47 HOLD | 34.47 HOLD |
+| CRWV | 11.02 SELL | 11.02 SELL | −27.32 UNDETERMINED | −27.32 UNDETERMINED |
+| DASH | 220.53 BUY | 220.53 BUY | 184.19 WATCH | 184.19 WATCH |
+| DDOG | 249.23 BUY | 249.23 BUY | 141.62 HOLD | 141.62 HOLD |
+| DOCN | 59.37 HOLD | 59.37 HOLD | 52.57 TRIM | 52.57 TRIM |
+| FLYW | 29.78 BUY | 27.25 BUY | 26.80 BUY | 24.27 WATCH |
+| FROG | 85.95 HOLD | 85.95 HOLD | 66.63 TRIM | 66.63 TRIM |
+| MDB | 438.16 BUY | 438.16 BUY | 321.95 WATCH | 321.95 WATCH |
+| MELI | 6,578.80 BUY | 2,187.46 BUY | 6,179.43 BUY | 1,788.09 WATCH |
+| ORCL | 1.95 WATCH | 1.95 WATCH | −6.73 UNDETERMINED | −6.73 UNDETERMINED |
+| PAYS | 67.60 BUY | 17.53 WATCH | 67.60 BUY | 17.53 WATCH |
+| SITM | 14.68 TRIM | 14.68 TRIM | −4.07 UNDETERMINED | −4.07 UNDETERMINED |
+| SNOW | 272.40 HOLD | 272.40 HOLD | 143.29 TRIM | 143.29 TRIM |
+| SOUN | 4.53 WATCH | 4.53 WATCH | 1.64 SELL | 1.64 SELL |
+| ZETA | 38.81 WATCH | 38.81 WATCH | 32.19 HOLD | 32.19 HOLD |
+
+**保有11銘柄**（①は全て「今」と同じ。③と②は同じ）
+
+| 銘柄 | 今・① | ③・② |
+|---|---|---|
+| ADBE | 431.11 BUY | 同じ |
+| APP | 理論株価なし WATCH | 同じ |
+| AVGO | 224.30 HOLD | 200.42 HOLD |
+| CELH | 27.34 HOLD | 同じ |
+| CRWV | 11.02 SELL | −27.32 UNDETERMINED |
+| NVDA | 556.14 BUY | 515.73 BUY |
+| ONDS | 1.56 WATCH | 1.43 WATCH |
+| PLTR | 135.01 TRIM | 129.32 TRIM |
+| SOFI | −359.72 UNDETERMINED | −369.35 UNDETERMINED |
+| SOUN | 4.53 WATCH | 1.64 SELL |
+| TSLA | 43.18 WATCH | 28.87 WATCH |
+
+判定は株価でも動く（FLYW の①は 12-29 では WATCH、12-30 の株価では BUY）。公開の直前にもう一度回し直す。
