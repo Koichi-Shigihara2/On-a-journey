@@ -3,6 +3,7 @@
 3つの条件（R&D資本化の足し戻し ÷ 基準 ≥ 50%／投資CFの貸出の増加 ÷ 直近の年次FCF ≥ 25%／理論株価 ÷ 株価 ≥ 3倍）。
 印は表示だけで値は変えない。銘柄名の例外は無い。
 """
+import os
 import json
 
 from common.sec_data import premise_marks as pm
@@ -134,3 +135,10 @@ class TestStockHtmlKindHeads:
         for key in list(heads.values()) + ["premise_fcf_base"]:
             assert key in gl and gl[key]
         assert 'data-info="premise_fcf_base"' in html
+
+
+def test_header_does_not_say_unchanged_when_values_were_deducted():
+    """預り金・貸出を除いた銘柄では、見出しで「値は変えていません」と言い切らない"""
+    root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+    html = open(os.path.join(root, "docs", "value-monitor", "tanuki_valuation", "stock.html"), encoding="utf-8").read()
+    assert "m.kind === 'custody_excluded') ? '「預り金・貸出を除く」のほかは、値を変えていません'" in html
