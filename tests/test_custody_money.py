@@ -104,6 +104,55 @@ class TestApply:
         assert [m["kind"] for m in cm.marks(info)] == ["custody_balance_clue", "custody_insurance"]
 
 
+
+class TestPairedAsset:
+    """対の未収金（資産側）: 分かれていれば差し引き、束ねられたら預り金を引かず貸出だけ引く"""
+    LIAB, ASSET = "Funds payable to customers", "Credit card receivables and other means of payments"
+    TAG = "x:IncreaseDecreaseInFundsReceivableFromCustomers"
+
+    def _write(self, tmp, bundled_label="Receivables", bundled_tag=None, loan=True):
+        _rec(tmp, "cf_op", "a", [_line(self.LIAB, {FY24: 40.0, Y25: 30.0}),
+                                 _line(self.ASSET, {FY24: 25.0, Y25: 10.0}, self.TAG)], [FY24, Y25], "2025-11-01")
+        _rec(tmp, "cf_op", "b", [_line(self.LIAB, {FY24: 40.0, FY25: 100.0})], [FY24, FY25], "2026-02-01")
+        _rec(tmp, "cf_op", "c", [_line(self.LIAB, {Y25: 30.0, Y26: 80.0}),
+                                 _line(bundled_label, {Y25: 12.0, Y26: 50.0}, bundled_tag or self.TAG)],
+             [Y25, Y26], "2026-11-01")
+        rows = [_line("Changes in loans receivable, net", {FY24: 1.0, FY25: 2.0, Y25: 1.0, Y26: 60.0},
+                      "x:PaymentsForProceedsFromLoansReceivable")] if loan else []
+        for accn in "abc":
+            _rec(tmp, "cf_lines", accn, rows, [FY24, FY25, Y25, Y26])
+
+    def test_asset_names(self):
+        assert cm.classify(_line(self.ASSET, {})) == "custody_asset"
+        assert cm.classify(_line("Credit cards receivables and other means of payments", {})) == "custody_asset"
+        assert cm.classify(_line("Receivables", {}, self.TAG)) is None
+        assert cm.classify(_line("Accounts receivable", {}, "us-gaap:IncreaseDecreaseInAccountsReceivable")) is None
+
+    def test_separated_value_wins_and_bundled_period_is_unsplit(self, tmp_path):
+        self._write(tmp_path)
+        per = cm.custody_periods(cm.load_records("XX", str(tmp_path)))
+        assert per["custody"][FY24] == 15.0 and per["custody"][Y25] == 20.0   # 分かれている申告の値
+        assert per["unsplit"] == {FY25, Y26}
+
+    def test_line_disappeared_is_unsplit(self, tmp_path):
+        self._write(tmp_path, bundled_tag="us-gaap:IncreaseDecreaseInAccountsReceivable")
+        assert cm.custody_periods(cm.load_records("XX", str(tmp_path)))["unsplit"] == {FY25, Y26}
+
+    def test_unsplit_point_deducts_loan_only(self, tmp_path):
+        self._write(tmp_path)
+        out, info = cm.apply("XX", [500.0], ["2026-09-30"], data_dir=str(tmp_path))
+        p = info["points"][0]
+        assert p["unsplit"] and p["custody"] is None and p["deducted"] == p["loan"] == 61.0 and out == [439.0]
+        m = [m for m in cm.marks(info) if m["kind"] == "custody_pair_unsplit"][0]
+        assert "対になる未収金を分けられないため除いていません" in m["text"] and "高め" not in m["text"]
+
+    def test_unsplit_without_loan_says_it_may_be_high(self, tmp_path):
+        self._write(tmp_path, loan=False)
+        out, info = cm.apply("XX", [500.0], ["2026-09-30"], data_dir=str(tmp_path))
+        assert out == [500.0]
+        assert "高めに出ている可能性" in [m for m in cm.marks(info) if m["kind"] == "custody_pair_unsplit"][0]["text"]
+
+
 def test_no_ticker_exception():
     src = inspect.getsource(cm)
     for t in ("MELI", "PAYS", "FLYW", "BKNG", "APLD", "DASH", "UBER", "CART", "SOFI"):

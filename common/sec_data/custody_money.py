@@ -6,12 +6,15 @@ common/sec_data/custody_money.py
 決まり（この1か所）:
   - 除く: 貸出（投資CFの貸出の行。選び方は premise_marks.loan_lines と同じ）と、預り金・加盟店への未払金
     （営業CFの行。表示名かタグ名で決める）。同じ点に両方あって向きが同じなら大きいほうだけを引く（同じお金を2回引かない）
+  - 資産側の対（決済の未収金など）は、負債側の行がある申告で差し引く。一度でも対と判定したタグが別の申告で
+    対と分からない名前（Receivables など）なら「束ねられた対」。同じ期間は、分かれている申告の値を使う
+  - 対を分けられない点は預り金を引かず、貸出だけを引く（印を付ける）
   - 値を変えず印だけ: 他の項目を束ねた名前の行（"… and other …"）・残高の手がかり（行が無い会社の
     merchant・driver 等への未払金の残高）・保険準備金
   - 取得や判定に失敗した点は引かず、「該当なし」とは扱わずに印を付ける
   - 金融の会社（ROTCE の併記と同じ判定）は対象外（FCF を使わない。呼び出し側が exempt で渡す）
 
-保存: common/sec_data/data/{T}/cf_op/{accn}.json（営業CFの区分のうち、下の規則に当たる行と、残高の手がかりの値だけ）。
+保存: common/sec_data/data/{T}/cf_op/{accn}.json（営業CFの区分のうち、下の規則に当たる行と対の候補の行、残高の手がかりの値だけ）。
 取得は SEC Data Update の1銘柄ごと（まだ保存していない申告だけ。通信の失敗は保存せず次の実行で取り直す）。
 """
 from __future__ import annotations
@@ -34,7 +37,9 @@ _LIAB = re.compile(r"(?i)(funds|amounts?) payable.{0,40}(customer|client|merchan
                    r"|(customer|client)s?\b.{0,25}\b(funds?|funding)\b|due to (customer|client|merchant)s?"
                    r"|merchant booking|settlement payable|(payable|due|owed).{0,20}(to|for).{0,10}merchant")
 _ASSET = re.compile(r"(?i)funds held at payment processor|funds receivable from payment|settlement receivable"
-                    r"|funds held (for|on behalf of)")
+                    r"|funds held (for|on behalf of)|cards? receivables?|other means of payments?")
+# 対の候補（規則に当たらなくても保存する。束ねられた対を見分けるのに使う）
+_CANDIDATE = re.compile(r"(?i)receivable|means of payment|processor|settlement|funds")
 _INSURANCE = re.compile(r"(?i)insurance reserves?|self[- ]insurance|claims reserves?|unpaid (loss|claim)")
 _NOT = re.compile(r"(?i)deferred revenue|unearned|gift card|loyalty|advances? from")
 _MIXED = re.compile(r"(?i)\band other\b")
@@ -136,7 +141,11 @@ def extract(pre: bytes, inst: bytes, lab: Optional[bytes]) -> Dict[str, Any]:
     total = next((c for c in reversed(concepts) if "NetCashProvidedByUsedInOperatingActivities" in c), None)
     lines = [{"concept": c, "labels": labels.get(c, []), "values": vals[c]} for c in concepts]
     return {"status": "ok", "periods": sorted(vals.get(total) or {}),
-            "lines": [x for x in lines if classify(x)], "balances": balance_values(inst)}
+            "lines": [x for x in lines if classify(x) or _candidate(x)], "balances": balance_values(inst)}
+
+
+def _candidate(line: Dict[str, Any]) -> bool:
+    return any(_CANDIDATE.search(t) for t in (line.get("labels") or []) + [_words(line["concept"])] if len(t) < 120)
 
 
 def records_dir(ticker: str, data_dir: str = DATA_DIR) -> str:
@@ -218,27 +227,26 @@ def _near(a: str, b: str, tol: int = 10) -> bool:
 
 
 def _filing_values(rec: Dict[str, Any]) -> Dict[str, Dict[str, float]]:
-    """1申告の {種類: {期間: FCFから引く向きの額}}。資産側の対は、同じ申告に負債側の行があるときだけ差し引く"""
+    """1申告の {種類: {期間: FCFから引く向きの額}}。資産側の対（custody_asset）は、同じ申告に負債側の行があるときだけ返す"""
     kinds = [(classify(x), x) for x in rec.get("lines") or []]
     paired = any(k in ("custody", "mixed") for k, _ in kinds)
-    mixed = any(k == "mixed" for k, _ in kinds)
     out: Dict[str, Dict[str, float]] = {}
     for k, x in kinds:
         if not k or (k == "custody_asset" and not paired):
             continue
-        sign = 1.0
-        if k == "custody_asset":
-            k, sign = ("mixed" if mixed else "custody"), -1.0
         for p, v in x["values"].items():
             d = out.setdefault(k, {})
-            d[p] = d.get(p, 0.0) + sign * v
+            d[p] = d.get(p, 0.0) + v
     return out
 
 
-def custody_periods(records: Dict[str, Dict[str, Any]]) -> Dict[str, Dict[str, Optional[float]]]:
-    """{種類: {期間: 値 or None（その期間を載せた最新の申告に行が無い）}}"""
+def custody_periods(records: Dict[str, Dict[str, Any]]) -> Dict[str, Any]:
+    """{種類: {期間: 値 or None（その期間を載せた最新の申告に行が無い）}, "unsplit": 対を分けられない期間の集合}。
+    custody・mixed は資産側の対を差し引いた後の額。対の額は、分かれて載っている申告のうち最新のものを使う"""
     out: Dict[str, Dict[str, Optional[float]]] = {"custody": {}, "mixed": {}, "insurance": {}}
-    for rec in sorted(records.values(), key=lambda r: r.get("filed", "")):
+    asset: Dict[str, float] = {}
+    ordered = sorted(records.values(), key=lambda r: r.get("filed", ""))
+    for rec in ordered:
         if rec.get("status") != "ok":
             continue
         vals = _filing_values(rec)
@@ -248,7 +256,20 @@ def custody_periods(records: Dict[str, Dict[str, Any]]) -> Dict[str, Dict[str, O
         for k in out:
             for p in periods:   # その申告に行があれば、値の無い期間（空欄）は0。行そのものが無ければ None
                 out[k][p] = vals[k].get(p, 0.0) if k in vals else None
-    return out
+        if "custody_asset" in vals:
+            for p in periods:
+                asset[p] = vals["custody_asset"].get(p, 0.0)
+    unsplit = set()
+    if asset:   # 資産側の対がある会社だけ
+        for k in ("custody", "mixed"):
+            for p, v in out[k].items():
+                if v is None:
+                    continue
+                if p in asset:
+                    out[k][p] = v - asset[p]
+                elif v:
+                    unsplit.add(p)   # 束ねられた（対と分からない名前になった・行が無くなった）期間
+    return {**out, "unsplit": unsplit}
 
 
 def loan_periods(records: Dict[str, Dict[str, Any]]) -> Dict[str, Optional[float]]:
@@ -270,8 +291,9 @@ def loan_periods(records: Dict[str, Dict[str, Any]]) -> Dict[str, Optional[float
     return out
 
 
-def value_at(periods: Dict[str, Optional[float]], end: str):
-    """期末 end の直近12か月の値。(値, 状態)。状態は ok／none（行が無い）／unverified（組み立てられない）。
+def value_at(periods: Dict[str, Optional[float]], end: str, unsplit: Optional[set] = None):
+    """期末 end の直近12か月の値。(値, 状態)。状態は ok／none（行が無い）／unverified（組み立てられない）／
+    unsplit（組み立てに使う期間に、対を分けられないものがある）。
     通期の期間があればそれ、無ければ 通期＋当年の累計−前年の累計"""
     def fy_ending(e):
         c = [k for k in periods if 340 <= _days(k) <= 390 and _near(k.split("~")[1], e)]
@@ -279,7 +301,7 @@ def value_at(periods: Dict[str, Optional[float]], end: str):
 
     fy = fy_ending(end)
     if fy:
-        parts = [(periods[fy], 1)]
+        keys = [(fy, 1)]
     else:
         ytd = [k for k in periods if 75 <= _days(k) < 300 and _near(k.split("~")[1], end)]
         if not ytd:
@@ -293,7 +315,10 @@ def value_at(periods: Dict[str, Optional[float]], end: str):
         prior = [k for k in periods if _near(k.split("~")[0], prior_start) and abs(_days(k) - _days(cur)) <= 14]
         if not prior:
             return None, "unverified"
-        parts = [(periods[prior_fy], 1), (periods[cur], 1), (periods[prior[0]], -1)]
+        keys = [(prior_fy, 1), (cur, 1), (prior[0], -1)]
+    if unsplit and any(k in unsplit for k, _ in keys):
+        return None, "unsplit"
+    parts = [(periods[k], s) for k, s in keys]
     if all(not v for v, _ in parts):   # どの期間にも行が無いか、値が0
         return 0.0, "none"
     if any(v is None for v, _ in parts):
@@ -344,12 +369,13 @@ def apply(ticker: str, fcf_list: List[float], fcf_dates: Optional[list], exempt:
         loans = loan_periods(inv)
         # CF計算書の行を保存した申告なのに、営業CFの行の記録が無い申告（取得の失敗）
         missing = sorted(a for a, r in inv.items() if r.get("status") == "ok" and ops.get(a, {}).get("status") != "ok")
+        unsplit = custody["unsplit"]
         dates = list(fcf_dates or [None] * len(fcf_list))
         out, points = [], []
         for value, d in zip(fcf_list, dates):
             end = d if isinstance(d, str) else (_annual_end(d, loans, custody["custody"], custody["mixed"]) if d is not None else None)
             p = {"date": d, "reported": value, "loan": None, "custody": None, "mixed": None,
-                 "insurance": None, "balance_delta": None, "deducted": 0.0, "unverified": []}
+                 "insurance": None, "balance_delta": None, "deducted": 0.0, "unverified": [], "unsplit": False}
             if value is None or not end:
                 p["unverified"].append("期末の日付が分からない")
             else:
@@ -358,8 +384,10 @@ def apply(ticker: str, fcf_list: List[float], fcf_dates: Optional[list], exempt:
                                     ("mixed", custody["mixed"]), ("insurance", custody["insurance"])):
                     if not any(v is not None for v in series.values()):
                         continue   # どの申告にもその行が無い
-                    v, state = value_at(series, end)
-                    if state == "unverified":
+                    v, state = value_at(series, end, unsplit if key in ("custody", "mixed") else None)
+                    if state == "unsplit":
+                        p["unsplit"] = True   # 預り金は引かず、貸出だけを引く
+                    elif state == "unverified":
                         p["unverified"].append(key)
                     else:
                         p[key] = amounts[key] = v
@@ -370,7 +398,7 @@ def apply(ticker: str, fcf_list: List[float], fcf_dates: Optional[list], exempt:
             points.append(p)
             out.append(value - p["deducted"] if value is not None else value)
         hit = any(p[k] for p in points for k in ("loan", "custody", "mixed", "insurance", "balance_delta")) \
-            or any(p["unverified"] for p in points) or bool(missing) or not ops
+            or any(p["unverified"] or p["unsplit"] for p in points) or bool(missing) or not ops
         if not hit:
             return out, None
         return out, {"points": points, "missing_filings": missing, "no_records": not ops}
@@ -409,6 +437,12 @@ def marks(info: Optional[Dict[str, Any]]) -> List[Dict[str, Any]]:
         out.append({"kind": "custody_mixed_row", "latest": latest.get("mixed"),
                     "text": (f"営業CFに、預り金とほかの項目を束ねた行があります（直近の点は {_m(latest.get('mixed') or 0)}）。"
                              f"預り金以外も含む行なので除いていません。{lean}。")})
+    cut = [p for p in pts if p.get("unsplit")]
+    if cut:
+        when = "直近の点を含む" if latest.get("unsplit") else "直近の点は含まない"
+        lean = "" if any(p.get("loan") is not None for p in cut) else "理論株価が高めに出ている可能性があります。"
+        out.append({"kind": "custody_pair_unsplit", "latest": None,
+                    "text": (f"預り金は対になる未収金を分けられないため除いていません（{len(cut)}点、{when}）。{lean}")})
     if up("balance_delta"):
         out.append({"kind": "custody_balance_clue", "latest": latest.get("balance_delta"),
                     "text": (f"加盟店・配達員などへの未払金の残高が増えています（直近の点の1年で {_m(latest.get('balance_delta') or 0)}）。"
