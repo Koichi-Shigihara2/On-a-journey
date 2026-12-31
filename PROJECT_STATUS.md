@@ -12,6 +12,12 @@
 自体とは無関係な話題であることに留意）**
 
 **【本線】2026-11-28 から: `[[DUPLICATE-RULES-ZERO-EPIC-1]]`（二重実装の規則を0にする。0になったら機能の追加に入る）。段0＝11-29〜30 の手順55a・b・c の確認、段1＝12-01 の段2a の公開、段2＝段2a の確認の後に古い経路とデッドコードを消す、段3＝小さい種（6・5・3 は11-28 に済、二重 14→11）、段4〜6＝計算方法を変える段（段2a の公開・確認の後。MAC-11・MAC-20 は手順55c の後）。この EPIC の間は、新しい機能・改善・ゲートや手順の改善を行わない（事故を除く）。詳細は BACKLOG と `docs/architecture/DUPLICATE_RULES_AND_OLD_PATHS_2026-11-28.md`。下の番号の作業は、この本線に重ならない範囲で進める**
+**2026-12-31 終業の追記**: 済: 貸出・預り金で FCF が膨らむ件を**別ブランチに実装**（[[TANUKI-FCF-CUSTODY-MONEY-1]]。**未公開のコードの置き場所: ブランチ `feature/fcf-custody-money`、commit `94f9f00146`、push 済み・未 merge**）。決定（Koichi）: BKNG と束ねた行は印だけ、INTU・TASK の印はこのまま、対の行が無くなった場合も「束ねられた対」。kaihatsu の公開の値は変えていない。
+
+**次の作業の順**（1月4日の最初から）: ① 年末年始の自動更新が止まっていないかの確認 → ② R&D の足し戻しの廃止を決める（比較表は `docs/architecture/FCF_CUSTODY_MONEY_STEP0.md` §9.3）→ ③ 決まったら kaihatsu をブランチに取り込み、前後比較と `method_change` を作り直して公開 → ④ 測り漏れ・参考値・判定エラーの扱い（Koichi 判断）→ ANNUAL-BASIS-GENERATION-1 案3 → `[[CHECK-41-YFINANCE-REVENUE-ROW-1]]` → `[[Q4-IMPLIED-BASIS-MIX-1]]`
+
+**終業の数**（`python tools/count_close.py`、コミット `26c1575bd2`）: Python 82,559行・209ファイル（tests・venv 除く、tools 含む）／テスト 48,176行・262ファイル。BACKLOG のアクティブ **34件**（DONE との ID の重複なし）。ゲート pytest **3722件通過**・失敗0・skip 9、audit exit 0、rcc NG 0・**WARN 259**。
+
 **2026-12-28 終業の追記**: 済: **非継続事業を営業CFに5%以上含む FCF の点を外す**（ANNUAL-BASIS-GENERATION-1 案1、`f90e616349` を push。公開の値が変わるのは 12-29 朝の TANUKI から）。SNPS は **5% のまま理論株価なしで公開する**と決定（Koichi）。登録4件: `[[TANUKI-RD-ADDBACK-REMOVE-1]]`・`[[TANUKI-DISC-OPS-QUARTERLY-MEASURE-1]]`・`[[TANUKI-DISC-OPS-REFERENCE-IV-1]]`・`[[TANUKI-DISC-OPS-ERROR-SILENT-1]]`。EPS の24時間ガードと FIG の β は FINDINGS に記録。12-28 朝の本番で案1・案B の印・FIG と MELI・NG-31・INV-6・Layer3 の範囲を確認（`docs/history/CLAUDE_CODE_START_HISTORY.md`）。アクティブ **33件**（4件を登録、`[[LAYER3-RETENTION-ANCHOR-1]]` は本番の確認が済み BACKLOG_DONE へ）。
 
 **次の作業の順**: ① 12-29 朝の確認（`CLAUDE_CODE_START.md` の発火待ち）→ ② 貸出・預り金・保険準備金で FCF が膨らむ件の STEP 0（試算と案だけ、公開の値は変えない）→ ③ 1月4日以降に Koichi が決める件（R&D の足し戻し、測り漏れ、参考値、判定エラーの扱い）→ ANNUAL-BASIS-GENERATION-1 案3（営業利益の代替）の検討 → `[[CHECK-41-YFINANCE-REVENUE-ROW-1]]` → `[[Q4-IMPLIED-BASIS-MIX-1]]`（`[[LAYER3-QUARTERLY-KNOWN-ERRORS-1]]` と一緒に STEP 0 から）→ `[[METHOD-CHANGE-NOTICE-ACCURACY-1]]` → `[[RCC-CONDITIONAL-WARN-SPLIT-1]]` → `[[TEST-ISOLATION-GUARD-1]]`。

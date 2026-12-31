@@ -1,5 +1,6 @@
 # On-a-journey — 改善バックログ（全システム）
 
+最終更新: 2026-12-31（終業: [[TANUKI-FCF-CUSTODY-MONEY-1]] に決定と着手条件を記録。アクティブ34件〈機械カウント〉。完了済みで残っている項目なし。コード変更なし）
 最終更新: 2026-12-29（[[TANUKI-FCF-CUSTODY-MONEY-1]] を STEP 0 から登録。ANNUAL-BASIS-GENERATION-1 案1 の 12-29 朝の本番の確認は合格。アクティブ34件。12-29: FCF-CUSTODY は別ブランチで実装済み、公開は1月4日以降）
 最終更新: 2026-12-28（終業: [[TANUKI-DISC-OPS-ERROR-SILENT-1]] を登録。[[LAYER3-RETENTION-ANCHOR-1]] は本番の確認が済み BACKLOG_DONE へ。ANNUAL-BASIS-GENERATION-1・CYCLICAL-GROWTH-BASE-YEAR-1 の記述を今の状態に直した。アクティブ33件。コード変更なし）
 
@@ -2010,7 +2011,7 @@ Phase 2の説明も「取得時検証6項目の実装」から「複数ソース
 **優先度:** 高
 **分類:** TANUKI VALUATION（FCF の基準）。関連: [[FCF-DEFINITION-SINGLE-SOURCE-1]]
 **登録日:** 2026-12-29
-**着手条件:** **公開は2027年1月4日以降**。[[TANUKI-RD-ADDBACK-REMOVE-1]] の判断と合わせて、ブランチ `feature/fcf-custody-money` を merge する（実装済み・未 merge）
+**着手条件:** 1月4日以降、[[TANUKI-RD-ADDBACK-REMOVE-1]] の判断と一緒に公開（ブランチ `feature/fcf-custody-money` の `94f9f00146`。実装済み・未 merge）
 
 #### 内容
 - STEP 0〔2026-12-29、`docs/architecture/FCF_CUSTODY_MONEY_STEP0.md`〕: 貸出（投資CF）と預り金・加盟店への未払金（営業CF）は除き、保険準備金は印だけ、が勧め。CF計算書の行の表示名と残高のタグで、銘柄名の分岐なしに拾える。
@@ -2021,6 +2022,7 @@ Phase 2の説明も「取得時検証6項目の実装」から「複数ソース
 - **実装済み（12-29、ブランチ 20fa7746f4、文書 §7）**: 判定が変わるのは FLYW・MELI・PAYS の BUY→WATCH。R&D の廃止と合わせると16銘柄。
 - **案B を実装（12-30、ブランチ 958d9bf51d、文書 §9）**: MELI は BUY のまま（2,187.46）。判定が変わるのは ① PAYS のみ、②（R&D の廃止も）16銘柄、廃止だけ13銘柄。1月4日以降に §9.3 の表で並べて決める。
 - **決定（12-30）**: INTU・TASK の「確認できない」印はこのまま。
+- **決定（12-31）**: 対の行そのものが無くなった場合も「束ねられた対」に含める。印の文は実際に引いた種類だけを書くように直した（`94f9f00146`、値は変えていない。文書 §10）。
 - **公開の直前にすること**: kaihatsu を取り込み直す、`method_change` を作り直す、前後比較をやり直す、stock.html の印の表示を目で確かめる。
 
 #### 投資判断への影響
