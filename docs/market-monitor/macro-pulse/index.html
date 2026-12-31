@@ -136,6 +136,11 @@
     .ai-foot{font-size:11px;color:var(--mut);text-align:right}
 
     /* ③ 8つの指標 */
+    .ct-row{display:grid;grid-template-columns:minmax(0,210px) minmax(0,1fr) 52px;gap:4px 12px;align-items:center;padding:4px 0;font-size:13px}
+    .ct-track{height:12px;border:1px solid var(--bdr);background:var(--bg)}
+    .ct-track>div{height:100%}
+    .ct-pt{font-family:var(--mono);font-weight:700;text-align:right;white-space:nowrap}
+    .ct-w{font-size:11px;color:var(--mut);margin-left:6px;white-space:nowrap}
     .l2-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 28px}
     .l2-row-top{display:flex;align-items:flex-end;justify-content:space-between;gap:8px}
     .l2-ja{display:block;font-size:13px;font-weight:600;line-height:1.4}
@@ -230,6 +235,8 @@
       .phase-top{flex-wrap:wrap}.phase-verdict{flex:1;min-width:0;padding:12px 14px}.pv-phase,.ps-num{font-size:30px}
       .phase-score{border-right:none;min-width:104px;padding:12px}
       .phase-track-wrap{flex:1 1 100%;border-top:1px solid var(--bdr);padding:12px 16px}
+      .ct-row{grid-template-columns:minmax(0,1fr) 52px}
+      .ct-track{grid-column:1/-1;grid-row:2}
       .l2-grid,.l3-body{grid-template-columns:minmax(0,1fr)}
       .terms dl{columns:1}
       .pg-sig .pg-sig-tooltip{width:280px}
@@ -359,7 +366,11 @@
 
   <!-- ③ 指標ヘルスバー -->
   <section class="card" id="sec-l2">
-    <h2><span>③</span>どの指標が悪いか：8つの指標の位置<small>INDICATOR HEALTH BARS</small></h2>
+    <h2><span>③</span>どの指標が悪いか：8つの指標の点数と位置<small>INDICATOR HEALTH BARS</small></h2>
+    <h3>点数の内訳：どの指標が何点分か</h3>
+    <p class="lead" id="contribLead"></p>
+    <div id="contribBars"><div class="empty"><span class="spin"></span>読み込み中…</div></div>
+    <h3>判定の境目のどこにいるか</h3>
     <p class="lead">今の値が、判定の境目のどこにあるか。右ほど拡張、左ほど後退です。目盛りの数字は、左が「後退シグナル」の境目、右がいちばん良い段の境目。値は最新で、日付は観測日（月次の指標は観測月の1日）です。</p>
     <div class="l2-grid" id="l2Grid"><div class="empty"><span class="spin"></span>読み込み中…</div></div>
   </section>
@@ -780,6 +791,7 @@ async function loadCSVData(manual) {
 function render() {
   updateTicker();
   renderPhaseGauge();
+  renderContrib();
   renderL2();
   renderRecentSignals();
   requestAnimationFrame(() => {
@@ -1149,6 +1161,22 @@ async function loadMarketVerdict() {
 // ═══════════════════════════════════════════════════════
 // ② LAYER 2 — HEALTH BARS
 // ═══════════════════════════════════════════════════════
+// 点数の内訳（重み × 指標の点数 ÷ 重みの合計）。Python が書いた current を掛けて並べるだけで、合計は current.score と同じ
+function renderContrib() {
+  const cur=SCORE_CURRENT, box=el('contribBars');
+  if(!cur||!cur.weight_total){el('contribLead').textContent='';box.innerHTML='<div class="empty">データなし</div>';return;}
+  const rows=(cur.indicators||[]).filter(i=>i.value!==null&&i.value!==undefined).map(i=>({
+    ja:(CARD_META.find(m=>m.key===i.key)||{ja:i.name}).ja, signal:i.signal, weight:i.weight,
+    pt:i.weight*i.score/cur.weight_total, max:i.weight*100/cur.weight_total})).sort((a,b)=>b.pt-a.pt);
+  const top=Math.max(...rows.map(r=>r.max));
+  el('contribLead').textContent=`最新の計算（${cur.as_of}）の${cur.score}点を、指標ごとに分けたものです。①の大きな点数は週報の値なので、合わないことがあります。枠の長さがその指標の満点（重み）で、色の部分が今の点。良い状態でも少し点が付きます。`;
+  box.innerHTML=rows.map(r=>`<div class="ct-row">
+      <span>${r.ja}<span class="ct-w">満点 ${r.max.toFixed(0)}</span></span>
+      <div class="ct-track" style="width:${r.max/top*100}%"><div style="width:${r.pt/r.max*100}%;background:color-mix(in oklab,${SIG_COLOR[r.signal]||'var(--mut)'} 60%,transparent)"></div></div>
+      <span class="ct-pt">${r.pt.toFixed(1)}点</span>
+    </div>`).join('');
+}
+
 function renderL2() {
   const grid=el('l2Grid');
   if(!DATA.length){grid.innerHTML='<div class="empty">データなし</div>';return;}
@@ -2523,6 +2551,7 @@ function renderStealthCard(rows, latest) {
       </div>`).join('')}
     </div>
     <div class="small">${latest.date}${latest.h41_date ? '（2・3層目と警戒アラートは H.4.1 ' + latest.h41_date + '〈水曜〉と前週の比較）' : ''}</div>
+    <div class="small">※ 四半期末の資金のやりくり、納税の時期、国債の発行でも一時的に動きます。1週の動きだけで、政策が変わったとは言えません。</div>
   </div>`;
 }
 

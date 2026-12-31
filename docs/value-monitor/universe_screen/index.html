@@ -76,6 +76,7 @@
     <h2 style="margin-top:0">恐怖の局面</h2>
     <p id="fear-notice" style="color:#f59e0b;font-weight:700;margin-bottom:6px"></p>
     <p id="fear-state" class="note" style="margin-bottom:6px"></p>
+    <p id="fear-price" class="note" style="margin-bottom:6px"></p>
     <p class="note" style="margin-bottom:6px">「恐怖の局面」は、市場の心理を0〜100で表す指数 F&amp;G（Fear &amp; Greed。低いほど投資家が怖がっている）がとても低い日が続いている時期のこと。市場全体が売られたときに、中身のしっかりした銘柄が安くなっていないかを探すための区画。局面でない日の候補は参考として出している。</p>
     <details id="fear-rules" class="note"><summary>局面と候補の条件</summary><div id="fear-rules-body"></div></details>
     <details id="fear-body">
@@ -181,6 +182,7 @@ function plainJa(s) {
 }
 function flagJa(f) {
   if (FLAG_JA[f]) return FLAG_JA[f];
+  if (String(f).startsWith('error:')) return '計算の途中で失敗した';
   const parts = String(f).split(':');
   for (let n = parts.length - 1; n >= 1; n--) {
     const key = parts.slice(0, n).join(':');
@@ -306,11 +308,15 @@ function drawSummary() {
                      : `局面ではない（F&amp;G ${st.fg}。25以下が続いた日数 ${st.streak_low}）`)
       + `　${_fear.state.on ? '候補' : '参考の候補'}: 深い段 <b>${_fear.deep.length}</b>・浅い段 <b>${_fear.shallow.length}</b>・判定できない <b>${_fear.shallow_unknown.length}</b>`;
   }
+  // 更新で数字を作れなかった銘柄（status が ok 以外）。一覧にも浅い段の候補にも出ないので、件数をここで知らせる
+  const nFail = rows.filter(r => r.status !== 'ok').length;
+  const failTxt = nFail ? `<br><b style="color:#f59e0b">うち ${nFail} 銘柄は、今回の更新で数字を作れなかった</b>（下の一覧と、恐怖の局面の浅い段の候補には入っていない。「データが取れた銘柄だけ」を外すと見られる）` : '';
+  document.getElementById('fear-price').textContent = dataDate() ? `※ 浅い段の候補の株価・PER などは ${dataDate()} 時点（週1回の更新）。F&G の日付とはずれる。` : '';
   el.innerHTML = `<div class="sum-band">
     <div class="sb-title">今日の結論</div>
     <div class="sb-row"><span class="sb-k"><a href="../../market-monitor/market-pulse/#buy">市場の買いの判断（MARKET Pulse）</a></span><span class="sb-v ${bv.cls}">${bv.text}</span></div>
     <div class="sb-row"><span class="sb-k"><a href="#fear">恐怖の局面</a></span><span class="sb-v">${fearTxt}</span></div>
-    <div class="sb-row"><span class="sb-k">一覧</span><span class="sb-v">全 <b>${rows.length}</b> 銘柄（S&amp;P500 のうち未登録の銘柄。${dataDate() ? '株価は ' + dataDate() + ' 時点、週1回更新。' : ''}登録済みの ${DEEP.size || '—'} 銘柄は入らない）</span></div>
+    <div class="sb-row"><span class="sb-k">一覧</span><span class="sb-v">全 <b>${rows.length}</b> 銘柄（S&amp;P500 のうち未登録の銘柄。${dataDate() ? '株価は ' + dataDate() + ' 時点、週1回更新。' : ''}登録済みの ${DEEP.size || '—'} 銘柄は入らない）${failTxt}</span></div>
   </div>`;
 }
 fetch('../../market-monitor/market-pulse/data/latest.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(m => { _mkt = m; drawSummary(); }).catch(() => {});

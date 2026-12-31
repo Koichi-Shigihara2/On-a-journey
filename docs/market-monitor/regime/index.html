@@ -194,7 +194,7 @@
       (mk.crisis.on ? `<p class="small">危機の印が出ています: ${esc(mk.crisis.reading).replace('点くと', '出ると')}。</p>` : '');
 
     // ① 今の型
-    $('typeLead').innerHTML = `3つの軸の今の値です。型は「株価の向き」で上げ相場か下げ相場かを分け、上げなら業績の強さ、下げなら金利の上昇と業績の鈍り方で分けます。`;
+    $('typeLead').innerHTML = `3つの軸の今の値です。型は「株価の向き」で上げ相場か下げ相場かを分け、上げなら業績の強さ、下げなら金利の上昇と業績の鈍り方で分けます。型は、天井から3〜4か月遅れて変わるのがふつうなので、売り買いの時期を計るものではありません。`;
     const tile = (k, val, note, cls) => `<div class="tile"><div class="k">${k}</div><div class="v">${val} ${cls ? pill(cls[0], cls[1]) : ''}</div><div class="n">${note}</div></div>`;
     $('axes').innerHTML =
       tile('株価の向き（S&P500 と10か月平均）', `${num(ax.spx, 0)} / ${num(ax.ma10, 0)}`, `10か月平均より${ax.price_up ? '上＝上げ相場' : '下＝下げ相場'}`, ax.price_up ? ['good', '上'] : ['bad-line', '下']) +
