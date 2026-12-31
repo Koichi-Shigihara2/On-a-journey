@@ -141,4 +141,6 @@ def test_header_does_not_say_unchanged_when_values_were_deducted():
     """預り金・貸出を除いた銘柄では、見出しで「値は変えていません」と言い切らない"""
     root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
     html = open(os.path.join(root, "docs", "value-monitor", "tanuki_valuation", "stock.html"), encoding="utf-8").read()
-    assert "m.kind === 'custody_excluded') ? '「預り金・貸出を除く」のほかは、値を変えていません'" in html
+    assert "m.kind === 'custody_excluded') ? `「${d.premise_marks.find(m => m.kind === 'custody_excluded').label" in html
+    assert "のほかは、値を変えていません` : '値は変えていません'" in html
+    assert "${m.label || h.label}" in html

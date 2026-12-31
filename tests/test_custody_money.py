@@ -153,6 +153,37 @@ class TestPairedAsset:
         assert "高めに出ている可能性" in [m for m in cm.marks(info) if m["kind"] == "custody_pair_unsplit"][0]["text"]
 
 
+class TestMarkText:
+    """印の文は、実際に引いた種類だけを書く"""
+
+    @staticmethod
+    def _marks(*points):
+        base = {"loan": None, "custody": None, "mixed": None, "insurance": None, "balance_delta": None,
+                "unverified": [], "unsplit": False}
+        pts = [{**base, **p, "deducted": cm.combine(p.get("loan") or 0, p.get("custody") or 0)} for p in points]
+        return {m["kind"]: m for m in cm.marks({"points": pts, "missing_filings": [], "no_records": False})}
+
+    def test_smaller_kind_is_not_listed(self):
+        m = self._marks({"loan": 60e6, "custody": 30e6})["custody_excluded"]
+        assert "預り金" not in m["text"] and "直近の点は貸出の増加 $60M" in m["text"] and "大きいほう" not in m["text"]
+        assert m["label"] == "貸出を除く"
+
+    def test_custody_only(self):
+        m = self._marks({"loan": 10e6, "custody": 30e6})["custody_excluded"]
+        assert "貸出" not in m["text"] and "直近の点は預り金の増加 $30M" in m["text"] and m["label"] == "預り金を除く"
+
+    def test_latest_unsplit_reads_consistently(self):
+        ms = self._marks({"loan": 60e6, "unsplit": True}, {"loan": 10e6, "custody": 30e6}, {"loan": 40e6})
+        m = ms["custody_excluded"]
+        assert "直近の点は貸出の増加 $60M" in m["text"] and "両方ある点は大きいほうだけ" in m["text"]
+        assert m["label"] == "預り金・貸出を除く"
+        assert ms["custody_pair_unsplit"]["text"].startswith("直近の点を含む1点では、預り金は")
+
+    def test_opposite_signs_use_both(self):
+        m = self._marks({"loan": 100e6, "custody": -30e6})["custody_excluded"]
+        assert "直近の点は貸出の増加と預り金の増加 $70M" in m["text"]
+
+
 def test_no_ticker_exception():
     src = inspect.getsource(cm)
     for t in ("MELI", "PAYS", "FLYW", "BKNG", "APLD", "DASH", "UBER", "CART", "SOFI"):

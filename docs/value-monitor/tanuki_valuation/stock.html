@@ -1378,8 +1378,8 @@ function render(d) {
       </div>` : ''}
       ${d.premise_marks && d.premise_marks.length ? `
       <div style="margin-bottom:16px;padding:10px 16px;background:rgba(251,191,36,0.08);border:1px solid rgba(251,191,36,0.4);border-radius:8px;font-size:12px;color:var(--yellow);line-height:1.6">
-        ⚠️ <strong>前提を確かめてから使ってください</strong>（誤りとは限りません。${d.premise_marks.some(m => m.kind === 'custody_excluded') ? '「預り金・貸出を除く」のほかは、値を変えていません' : '値は変えていません'}）<span style="margin-left:8px;font-size:11px;color:var(--mut)" data-info="premise_fcf_base">FCFの基準とは</span><br>
-        ${d.premise_marks.map(m => { const h = PREMISE_KIND_HEAD[m.kind]; return `・${h ? `<strong data-info="${h.key}">${h.label}</strong>: ` : ''}${m.text}`; }).join('<br>')}
+        ⚠️ <strong>前提を確かめてから使ってください</strong>（誤りとは限りません。${d.premise_marks.some(m => m.kind === 'custody_excluded') ? `「${d.premise_marks.find(m => m.kind === 'custody_excluded').label || '預り金・貸出を除く'}」のほかは、値を変えていません` : '値は変えていません'}）<span style="margin-left:8px;font-size:11px;color:var(--mut)" data-info="premise_fcf_base">FCFの基準とは</span><br>
+        ${d.premise_marks.map(m => { const h = PREMISE_KIND_HEAD[m.kind]; return `・${h ? `<strong data-info="${h.key}">${m.label || h.label}</strong>: ` : ''}${m.text}`; }).join('<br>')}
       </div>` : ''}
       ${d.ocf_includes_discontinued ? `
       <div style="margin-bottom:16px;padding:10px 16px;background:rgba(251,191,36,0.08);border:1px solid rgba(251,191,36,0.4);border-radius:8px;font-size:12px;color:var(--yellow);line-height:1.6">

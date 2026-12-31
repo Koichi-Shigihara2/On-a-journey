@@ -412,6 +412,14 @@ def _m(v: float) -> str:
     return f"${v / 1e6:,.0f}M"
 
 
+def used_kinds(point: Dict[str, Any]) -> List[str]:
+    """その点で実際に引いた種類（combine と同じ決まり）。同じ向きで両方あれば大きいほうだけ（同じ額なら貸出）"""
+    loan, custody = point.get("loan") or 0.0, point.get("custody") or 0.0
+    if loan * custody > 0:
+        return ["loan" if abs(loan) >= abs(custody) else "custody"]
+    return [k for k, v in (("loan", loan), ("custody", custody)) if v]
+
+
 def marks(info: Optional[Dict[str, Any]]) -> List[Dict[str, Any]]:
     """apply の内訳から注意の印（premise_marks と同じ形）"""
     if not info:
@@ -424,14 +432,16 @@ def marks(info: Optional[Dict[str, Any]]) -> List[Dict[str, Any]]:
     def up(k):   # 直近の点か、使う点の合計が増加
         return (latest.get(k) or 0) > 0 or total[k] > 0
     if any(p.get("deducted") for p in pts):
-        parts = []
-        if any(p.get("loan") for p in pts):
-            parts.append("貸出の増加（投資CF）")
-        if any(p.get("custody") for p in pts):
-            parts.append("預り金・加盟店への未払金の増加（営業CF）")
-        out.append({"kind": "custody_excluded", "latest": latest.get("deducted"),
-                    "text": (f"FCF の各点から、{'と'.join(parts)}を除いています（直近の点は {_m(latest.get('deducted') or 0)}。"
-                             "両方ある点は大きいほうだけ）。株主に配れるお金ではないためです。")})
+        used = {k for p in pts for k in used_kinds(p)}
+        kinds = [k for k in ("loan", "custody") if k in used]
+        parts = [{"loan": "貸出の増加（投資CF）", "custody": "預り金・加盟店への未払金の増加（営業CF）"}[k] for k in kinds]
+        now = "と".join({"loan": "貸出の増加", "custody": "預り金の増加"}[k] for k in used_kinds(latest))
+        note = f"直近の点は{now} {_m(latest.get('deducted') or 0)}" if now else "直近の点は $0M"
+        if len(kinds) > 1:
+            note += "。両方ある点は大きいほうだけ"
+        label = "・".join({"loan": "貸出", "custody": "預り金"}[k] for k in ("custody", "loan") if k in used)
+        out.append({"kind": "custody_excluded", "label": f"{label}を除く", "latest": latest.get("deducted"),
+                    "text": f"FCF の点から、{'と'.join(parts)}を除いています（{note}）。株主に配れるお金ではないためです。"})
     if total["mixed"]:
         lean = "理論株価が高めに出ている可能性があります" if total["mixed"] > 0 else "理論株価がずれている可能性があります"
         out.append({"kind": "custody_mixed_row", "latest": latest.get("mixed"),
@@ -439,10 +449,10 @@ def marks(info: Optional[Dict[str, Any]]) -> List[Dict[str, Any]]:
                              f"預り金以外も含む行なので除いていません。{lean}。")})
     cut = [p for p in pts if p.get("unsplit")]
     if cut:
-        when = "直近の点を含む" if latest.get("unsplit") else "直近の点は含まない"
+        when = "直近の点を含む" if latest.get("unsplit") else "直近の点を含まない"
         lean = "" if any(p.get("loan") is not None for p in cut) else "理論株価が高めに出ている可能性があります。"
         out.append({"kind": "custody_pair_unsplit", "latest": None,
-                    "text": (f"預り金は対になる未収金を分けられないため除いていません（{len(cut)}点、{when}）。{lean}")})
+                    "text": f"{when}{len(cut)}点では、預り金は対になる未収金を分けられないため除いていません。{lean}"})
     if up("balance_delta"):
         out.append({"kind": "custody_balance_clue", "latest": latest.get("balance_delta"),
                     "text": (f"加盟店・配達員などへの未払金の残高が増えています（直近の点の1年で {_m(latest.get('balance_delta') or 0)}）。"
