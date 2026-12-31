@@ -532,7 +532,7 @@ COLLECT_JS = r"""() => {
   out.rb = {regime: T(q('#rb-regime')), regimeJa: T(q('#rb-regime-ja')), src: T(q('#rb-regime-src')), ff: T(q('#rb-ff')), exp: T(q('#rb-exp')),
             cuts: T(q('#rb-cuts')), concern: T(q('#rb-concern')), reason: T(q('#rb-reason')),
             concernTip: q('#rb-concern-label') ? q('#rb-concern-label').getAttribute('data-info-text') : null};
-  out.tk = {sp: T(q('#tk-sp')), spc: T(q('#tk-sp-c')), yc: T(q('#tk-yc')), yci: T(q('#tk-yc-i')), hy: T(q('#tk-hy')),
+  out.tk = {sp: T(q('#tk-sp')), spc: T(q('#tk-sp-c')), yci: T(q('#tk-yc-i')),
             last: T(q('#tk-last')), src: T(q('#tk-src'))};
   out.liqCards = qa('#liqGrid .liq-card').map(c => ({label: (() => { const k = c.querySelector('.liq-card-label').cloneNode(true); k.querySelectorAll('small').forEach(x => x.remove()); return T(k); })(),
       val: T(c.querySelector('.liq-card-val')), unit: T(c.querySelector('.liq-card-unit')),
@@ -694,11 +694,10 @@ def compare(m: Model, dom: dict, extra: dict) -> list[Result]:
         add("MAC-09", "S&P500 #tk-sp", None, dom["tk"]["sp"], passed=None, note="05_events.csv に sp500_t0_asof のある行が2つ未満（判定不能）")
         add("MAC-10", "S&P500 前営業日比 #tk-sp-c", None, dom["tk"]["spc"], passed=None, note="同上")
     yc = m.latest_val("Yield Curve 10Y-2Y", now)
-    add("MAC-11", "10Y-2Y #tk-yc/#tk-yc-i",
-        [("+" if yc >= 0 else "") + js_fixed(yc, 2) + "%", "逆転（INVERTED）" if yc < _ticker_yc()["inverted_below"] else "ほぼ平ら（FLAT）" if yc < _ticker_yc()["flat_below"] else "通常（NORMAL）"] if yc is not None else ["—", "—"],
-        [dom["tk"]["yc"], dom["tk"]["yci"]])
-    hy = m.latest_val("HY Spread", now)
-    add("MAC-12", "HY #tk-hy", js_fixed(hy, 2) + "%" if hy is not None else "—", dom["tk"]["hy"])
+    add("MAC-11", "10Y-2Y の状態の言葉 #tk-yc-i（③の長短金利差の行。値は MAC-41）",
+        "逆転（INVERTED）" if yc < _ticker_yc()["inverted_below"] else "ほぼ平ら（FLAT）" if yc < _ticker_yc()["flat_below"] else "通常（NORMAL）" if yc is not None else None,
+        dom["tk"]["yci"])
+    # MAC-12（「市場の値」の HYスプレッド）は 2026-12-31 に外した（同じ値が MAC-16・MAC-33・MAC-41 にある）
     # 期待値は「今日以前の行の最大日付」（2026-10-03までの画面は未来日付の行も見ていた: B-02、M-2 STEP 3で修正）
     latest_date, latest_src = "", "—"
     for ind, arr in m.index.items():
@@ -836,7 +835,7 @@ def compare(m: Model, dom: dict, extra: dict) -> list[Result]:
     sig = latest.get("stealth_signal") or "neutral"
     badge = {"supply": "隠れた資金供給: あり", "absorb": "隠れた資金吸収: あり"}.get(sig, "隠れた資金の動き: なし（中立）")
     stl = dom["stealth"] or {}
-    add("MAC-19", "ステルス判定（LAYER 2）", badge, stl.get("badge"))
+    add("MAC-19", "ステルス判定（右上の札）", badge, stl.get("badge"))
     fed_last = m.fed[-1]
     lr1 = fed_last.get("regime") or ""
     add("MAC-20", "LAYER 1（FRB政策意図）", f"{reg_ja[lr1]}（{lr1}）" if lr1 in reg_ja else (lr1 or "—"), stl.get("layer1"),
@@ -1104,13 +1103,13 @@ def compare(m: Model, dom: dict, extra: dict) -> list[Result]:
             continue
         dd = set_hours(ms_date_only(ds), 0, 0, 0)
         if today0 <= dd <= cutf:
-            vis.append((dd, nm, (r.get("consensus") or "").strip()))
+            vis.append((dd, nm))
     vis.sort(key=lambda x: x[0])
     exp_sc = []
-    for dd, nm, cons in vis:
+    for dd, nm in vis:
         diff = js_round((dd - today0) / DAY_MS)
         tag = "今日" if dd == today0 else f"あと{diff}日"
-        exp_sc.append([ja_date(dd, year=False), nm, tag, cons or "—"])
+        exp_sc.append([ja_date(dd, year=False), nm, tag])
     add("MAC-47", "⑥ 今後2週間の発表スケジュール", exp_sc, dom["sched"])
     # 2026-12-27: COMPOSITE SCORE・NOW・DETAIL の3つの帯は、番号つきの7区画の見出しに替えた
     add("MAC-48", "番号つきの区画（①〜⑦）", list("①②③④⑤⑥⑦"), dom["sections"], note="①の説明文はN-02")

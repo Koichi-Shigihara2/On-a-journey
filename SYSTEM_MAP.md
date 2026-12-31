@@ -1879,15 +1879,15 @@ check_dependency_map.py`に整備した（詳細は同ディレクトリのREADM
 | MAC-08 | FRB主眼`#rb-concern`・理由`#rb-reason`・tooltip（FOMC日付） | `analyze_fomc_with_grok()` | `fed.dominant_label`・`ai_reason`・`fomc_date` |
 | MAC-09 | S&P 500 `#tk-sp`（`updateTicker()` 1035） | `get_sp500()` 858（`run()`がイベント行の`sp500_t0`に記録） | `ev.sp500_t0`のうち`release_date`最大の行（未来日付の行も対象） ← FRED `SP500` |
 | MAC-10 | S&P 前営業日比 `#tk-sp-c` | フロント計算（日付ごとの先頭行の`sp500_t0`、最後の2日の差） | `ev.sp500_t0` |
-| MAC-11 | 10Y-2Y `#tk-yc`・INVERTED/FLAT/NORMAL `#tk-yc-i` | フロント（`idxLatestVal`、−0.2/0.5の2閾値。境目の正は`common/step_rules.py`の`TICKER_YC_LABELS`、画面は`data/05_signal_steps.json`の`ticker_yc`を読む。スコアの段〈L2・カード〉とは別の粗い境目〈意図的〉。2026-11-29に直書きを廃止し、二重の印を外した） | `ev`の`Yield Curve 10Y-2Y` ← FRED `T10Y2Y` |
-| MAC-12 | HY SPREAD `#tk-hy` | フロント | `ev`の`HY Spread` ← FRED `BAMLH0A0HYM2`【共有】 |
+| MAC-11 | 10Y-2Y の状態の言葉 INVERTED/FLAT/NORMAL `#tk-yc-i`（③の長短金利差の行。2026-12-31 に「市場の値」の値の枠を外して移した） | フロント（`idxLatestVal`、−0.2/0.5の2閾値。境目の正は`common/step_rules.py`の`TICKER_YC_LABELS`、画面は`data/05_signal_steps.json`の`ticker_yc`を読む。スコアの段〈L2・カード〉とは別の粗い境目〈意図的〉。2026-11-29に直書きを廃止し、二重の印を外した） | `ev`の`Yield Curve 10Y-2Y` ← FRED `T10Y2Y` |
+| MAC-12 | （2026-12-31 に外した。以前は「市場の値」の HY SPREAD。同じ値は MAC-16・MAC-33・MAC-41） | — | — |
 | MAC-13 | LAST UPDATE `#tk-last`・`#tk-src` | フロント（各指標の最後の行の最大日付） | `ev.release_date`・`data_source` |
 | MAC-14 | M2カード（値・前月比・方向・水準・解釈・日付）（`renderLiquidityCards()` 2468） | `update_liquidity_csv()`（保存）＋フロント（`liqPrevVal`・`pctRank`・`liqVector`） | `liq.m2` ← FRED `M2SL` |
 | MAC-15 | NET LIQUIDITYカード | `update_liquidity_csv()`（(WALCL−TGA−RRP×1000)/10^6）＋フロント | `liq.net_liquidity` ← `WALCL`・`WTREGEN`（無ければ`WDTGAL`）・`RRPONTSYD` |
 | MAC-16 | HYスプレッドカード | 同上 | `liq.hy_spread` ← FRED `BAMLH0A0HYM2`【共有】。解釈の1行は金利画面 `docs/market-monitor/rates/data/credit.json` の `stage.key`（2026-12-25 から。水準のバーは外した） |
 | MAC-17 | FRBバランスシートカード | 同上 | `liq.fed_balance` ← FRED `WALCL` |
 | MAC-18 | Hollow Rallyバッジ（2630-2654、関数化されていない） | フロント（S&Pの6行前比>+1% かつ NET流動性の直前行比<−0.5%） | `liq.sp500`・`liq.net_liquidity` |
-| MAC-19 | ステルス判定バッジ・LAYER 2（`renderStealthCard()` 2680） | `update_liquidity_csv()`（直前行とのRRP・TGA・準備預金の増減） | `liq.stealth_signal` |
+| MAC-19 | ステルス判定バッジ（右上の札。同じ内容の LAYER 2 の欄は 2026-12-31 に外した。`renderStealthCard()` 2680） | `update_liquidity_csv()`（直前行とのRRP・TGA・準備預金の増減） | `liq.stealth_signal` |
 | MAC-20 | LAYER 1（FRB政策意図）`#stealthLayer1`（`updateStealthLayer1()` 2798） | MAC-04と同じ行を読む（`fetchLatestFedContext()`の1か所。`record_date`が最大の行。2026-11-29に読み方を揃え、二重の印を外した） | `fed.regime` |
 | MAC-21 | LAYER 3（NET流動性の連続減少） | `update_liquidity_csv()`（直近の行の連続減少数） | `liq.net_liq_decline_weeks` |
 | MAC-22 | ステルス警戒アラート | `update_liquidity_csv()`（吸収4以上・減少3以上・吸収額>供給額） | `liq.stealth_alert` |
@@ -1915,7 +1915,7 @@ check_dependency_map.py`に整備した（詳細は同ディレクトリのREADM
 | MAC-44 | ④ 類似度2本と説明（`drawL3Chart()`） | フロント（ユークリッド距離） | 同上 |
 | MAC-45 | ④ スライダー・スナップショットのスコア（`buildL3Snapshots()` 1439） | フロント（レーダーは先読み除外なし、スコアは`computeScoreAsOf()`で除外あり） | 同上 |
 | MAC-46 | ⑤ 直近の動き（`renderRecentSignals()` 1876） | フロント（日次4指標を除く全指標の直近90日の行と前の行の差） | `ev`（8指標以外のNFP・Michigan Inflation 1Y・CB Consumer Confidence・Conference Board LEIも出る） |
-| MAC-47 | ⑥ 今後2週間の発表スケジュール（`renderSchedule()` 1984） | `update_schedule()` 548（FRED Release Calendar＋ルール算出、週1回） | `sch` |
+| MAC-47 | ⑥ 今後2週間の発表スケジュール（`renderSchedule()`。市場予想の列は、`consensus` が全行空のため 2026-12-31 に外した） | `update_schedule()` 548（FRED Release Calendar＋ルール算出、週1回） | `sch` |
 | MAC-48 | 番号つきの7区画の見出し ①〜⑦（静的。2026-12-27 に COMPOSITE SCORE・NOW・DETAIL の3つの帯から替えた） | — | — |
 | MAC-49 | 結論の帯 `#macroBand`（`renderBand()`・`renderRegimeBar()`・`renderStealthCard()`・`renderSchedule()`、2026-12-27）。買いの判断・局面・8指標の内訳・FRB とお金の量・次の発表 | 本文と同じ値（新しい計算なし）。買いの判断は `loadMarketVerdict()` | `docs/market-monitor/market-pulse/data/latest.json` の `buy_checklist`・`fear_greed.score`【共有】、`wk`・`05_score_history.json` の `current`・`fed`・`liq`・`sch` |
 

@@ -173,7 +173,7 @@
 
     /* ⑥ お金の量と金融政策 */
     .regime-bar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.6fr);gap:8px}
-    .ticker{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+    .ticker{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
     .rb-cell,.tick{padding:10px 12px;border:1px solid var(--bdr);background:var(--sur2);display:flex;flex-direction:column;gap:2px;min-width:0}
     .rb-label,.tl{font-size:12px;color:var(--mut);line-height:1.5}
     .rb-label small,.tl small,.liq-card-label small{font-family:var(--mono);font-size:10px;margin-left:4px}
@@ -200,6 +200,7 @@
     .stealth-supply{color:var(--grn);border-color:var(--grn)}.stealth-absorb{color:var(--red);border-color:var(--red)}.stealth-neutral{color:var(--amb);border-color:var(--amb)}
     .stealth-badge{font-size:13px;padding:2px 10px}
     .st-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+    .st-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
     .st-3+.st-3{border-top:1px solid var(--bdr);padding-top:10px}
     .st-k,.stealth-metric-label{font-size:12px;color:var(--mut);overflow-wrap:anywhere}
     .st-v{font-size:14px;font-weight:700}
@@ -222,7 +223,7 @@
     .spin{display:inline-block;width:12px;height:12px;border:2px solid var(--bdr);border-top-color:var(--acc);border-radius:50%;animation:spin .8s linear infinite;vertical-align:middle;margin-right:6px}
     @keyframes spin{to{transform:rotate(360deg)}}
     @media(max-width:900px){
-      .phase-signals,.liq-grid,.ticker{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .phase-signals,.liq-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
       .pg-sig:nth-child(n) .pg-sig-tooltip{left:0;right:auto}
       .pg-sig:nth-child(2n) .pg-sig-tooltip{left:auto;right:0}
       .regime-bar{grid-template-columns:repeat(2,minmax(0,1fr))}.regime-bar .rb-cell:last-child{grid-column:1/-1}
@@ -409,7 +410,7 @@
   <!-- ⑥ お金の量と金融政策 -->
   <section class="card" id="sec-liq">
     <h2><span>⑥</span>お金の量と金融政策は追い風か<small>FED・LIQUIDITY</small></h2>
-    <p class="lead">FRB の金融政策・実勢の金利・お金の量。予測ではなく、今の市場環境です。①の点数の計算には入れていません（長短金利差と HYスプレッドは①にも入っています）。次の利上げ・利下げの見通しは <a href="../rates/">RATE Pulse</a>。</p>
+    <p class="lead">FRB の金融政策・実勢の金利・お金の量。予測ではなく、今の市場環境です。①の点数の計算には入れていません（HYスプレッドは①にも入っています）。次の利上げ・利下げの見通しは <a href="../rates/">RATE Pulse</a>。</p>
     <h3>FRB の姿勢</h3>
     <div class="regime-bar" id="regimeBar">
       <div class="rb-cell"><span class="rb-label"><span data-info="macro_regime_action">金融政策の向き<small>REGIME</small></span></span><span class="rb-val" id="rb-regime-ja">—</span><span class="rb-sub"><span id="rb-regime">—</span>・<span id="rb-regime-src"></span></span></div>
@@ -421,8 +422,6 @@
     <h3>市場の値</h3>
     <div class="ticker">
       <div class="tick"><span class="tl">S&amp;P 500</span><span class="tv" id="tk-sp">—</span><span class="ts2" id="tk-sp-c">—</span></div>
-      <div class="tick"><span class="tl">長短金利差<small>10Y-2Y SPREAD</small></span><span class="tv" id="tk-yc">—</span><span class="ts2" id="tk-yc-i">—</span></div>
-      <div class="tick"><span class="tl">HYスプレッド<small>HY SPREAD</small></span><span class="tv" id="tk-hy">—</span><span class="ts2">信用リスクの大きさ</span></div>
       <div class="tick"><span class="tl">最も新しい観測日<small>LAST UPDATE</small></span><span class="tv" id="tk-last">—</span><span class="ts2" id="tk-src">—</span></div>
     </div>
     <h3>お金の量<small>LIQUIDITY MONITOR</small></h3>
@@ -834,9 +833,6 @@ function renderRegimeBar(d) {
 // ═══════════════════════════════════════════════════════
 function updateTicker() {
   const now = Date.now();
-  const yc = idxLatestVal('Yield Curve 10Y-2Y', now);
-  const hy = idxLatestVal('HY Spread', now);
-
   // [[MACRO-PULSE-TICKER-FUTURE-ROW-1]]: sp500_t0は「その行を書いた実行の時点の最新のS&P500終値」で、
   // 行の日付（release_date）の終値ではない。今日以前の日付の行だけを対象に、書き込み時刻（updated_at）の順に並べ、
   // 最も新しい値を「最新」、それより前で値が違う直近の値を「前営業日」とする（週末・休場日の実行は同じ値を書くため）。
@@ -885,9 +881,6 @@ function updateTicker() {
       spCEl.textContent = '—';
     }
   }
-
-  if(yc!==null){const e1=el('tk-yc');if(e1)e1.textContent=(yc>=0?'+':'')+yc.toFixed(2)+'%';const e2=el('tk-yc-i');if(e2)e2.textContent=yc<TICKER_YC.inverted_below?'逆転（INVERTED）':yc<TICKER_YC.flat_below?'ほぼ平ら（FLAT）':'通常（NORMAL）';}
-  if(hy!==null){const e1=el('tk-hy');if(e1)e1.textContent=hy.toFixed(2)+'%';}
 
   // Last update（[[MACRO-PULSE-TICKER-FUTURE-ROW-1]]: 今日以前の行だけを見る）
   let latestDate='',latestSrc='—';
@@ -1230,9 +1223,11 @@ function renderL2() {
     const fill=signal==='bear'?60:signal==='caution'?30:signal==='bull'?45:35;
     // 目盛りの数字は、両端の言葉（後退・拡張）と重ならない範囲に収める（線の位置は動かさない）
     const lab=p=>`clamp(68px,${p}%,calc(100% - 80px))`;
+    // 長短金利差の状態の言葉（境目は TICKER_YC。段の判定とは別の粗い目安）
+    const ycState=cfg.step==='yc'?`・<span id="tk-yc-i">${val<TICKER_YC.inverted_below?'逆転（INVERTED）':val<TICKER_YC.flat_below?'ほぼ平ら（FLAT）':'通常（NORMAL）'}</span>`:'';
     return`<div class="l2-row">
       <div class="l2-row-top">
-        <span><span class="l2-ja">${cfg.labelJa}</span><span class="l2-name">${cfg.label}</span><span class="l2-obs">${obs}</span></span>
+        <span><span class="l2-ja">${cfg.labelJa}</span><span class="l2-name">${cfg.label}</span><span class="l2-obs">${obs}${ycState}</span></span>
         <span class="l2-r"><span class="l2-val" style="color:${sc}">${cfg.fmt(val)}</span><span class="l2-meta tag sg-${signal}">${SIG_JA[signal]}</span></span>
       </div>
       <div class="l2-track">
@@ -1882,17 +1877,15 @@ function renderSchedule(rows) {
     const trCls=isToday?'s-today':'';
     const dstr=d.toLocaleDateString('ja-JP',{month:'numeric',day:'numeric',weekday:'short'});
     const daysTag=isToday?'<b>今日</b>':`<span class="${diffDays<=3?'v-amb':'neu'}">あと${diffDays}日</span>`;
-    const consCell=escHtml((r.consensus||'').trim()||'—');
     return`<tr class="${trCls}">
       <td class="d">${dstr}</td>
       <td>${indName}${jaName(indName)}</td>
       <td class="d">${daysTag}</td>
-      <td class="num">${consCell}</td>
     </tr>`;
   }).join('');
 
   el('schedGrid').innerHTML=`<table class="tbl sched-table">
-    <thead><tr><th>日付</th><th>指標</th><th>あと何日</th><th class="r">市場予想</th></tr></thead>
+    <thead><tr><th>日付</th><th>指標</th><th>あと何日</th></tr></thead>
     <tbody>${rows_html}</tbody>
   </table>`;
 }
@@ -2530,16 +2523,15 @@ function renderStealthCard(rows, latest) {
   el('bd-liq').innerHTML = `<span class="${sig==='supply'?'v-grn':sig==='absorb'?'v-red':'v-amb'}">${badgeTxt}</span>・<span style="color:${layer3Color}">${layer3Label}</span>`;
   return `<div class="stealth-card">
     <div class="stealth-header">
-      <span class="stealth-title" data-info="macro_fed_liquidity_terms">隠れた資金の動き（ステルス流動性モニター・3層構造）</span>
+      <span class="stealth-title" data-info="macro_fed_liquidity_terms">隠れた資金の動き（ステルス流動性モニター）</span>
       <span class="stealth-badge tag ${badgeCls}">${badgeTxt}</span>
     </div>
-    <!-- DESIGN-12 Layer 1/2/3 -->
-    <div class="st-3">
-      <div><div class="st-k">1層目: FRB の政策意図</div><div class="st-v" id="stealthLayer1">—</div><div class="st-n">FOMC の声明を AI が読んだ向き</div></div>
-      <div><div class="st-k">2層目: 隠れた資金の動き</div><div class="st-v" style="color:${sig==='supply'?'var(--grn)':sig==='absorb'?'var(--red)':'var(--amb)'}">${badgeTxt}</div><div class="st-n">RRP${absorbWeeks>0?'吸収'+absorbWeeks+'週':''}・TGA動向</div></div>
-      <div><div class="st-k">3層目: NET流動性の向き</div><div class="st-v" style="color:${layer3Color}">${layer3Label}</div><div class="st-n">前の週から続けて減った週の数</div></div>
+    <!-- DESIGN-12 の3層: FRB の政策意図・隠れた資金の動き（右上の札）・NET流動性の向き -->
+    <div class="st-2">
+      <div><div class="st-k">FRB の政策意図</div><div class="st-v" id="stealthLayer1">—</div><div class="st-n">FOMC の声明を AI が読んだ向き</div></div>
+      <div><div class="st-k">NET流動性の向き</div><div class="st-v" style="color:${layer3Color}">${layer3Label}</div><div class="st-n">前の週から続けて減った週の数</div></div>
     </div>
-    <div class="small">${sigDesc}</div>
+    <div class="small">${sigDesc}${absorbWeeks>0?`。RRP の吸収は${absorbWeeks}週続いています`:''}</div>
     ${alertHtml}
     ${easingNaHtml}
     <div class="st-3">
@@ -2550,7 +2542,7 @@ function renderStealthCard(rows, latest) {
         <div class="stealth-metric-desc">${m.desc}</div>
       </div>`).join('')}
     </div>
-    <div class="small">${latest.date}${latest.h41_date ? '（2・3層目と警戒アラートは H.4.1 ' + latest.h41_date + '〈水曜〉と前週の比較）' : ''}</div>
+    <div class="small">${latest.date}${latest.h41_date ? '（右上の札・NET流動性の向き・警戒アラートは H.4.1 ' + latest.h41_date + '〈水曜〉と前週の比較）' : ''}</div>
     <div class="small">※ 四半期末の資金のやりくり、納税の時期、国債の発行でも一時的に動きます。1週の動きだけで、政策が変わったとは言えません。</div>
   </div>`;
 }
