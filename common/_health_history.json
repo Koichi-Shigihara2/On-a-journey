@@ -1,6 +1,6 @@
 {
   "_comment": "System Health の問題ごとの継続日数（common/health_history.py）。System_Health.yml が毎日書く。days＝日ごとの問題のキーと重大度、problems＝最新の日の問題ごとの最初に出た日・連続の日数・🆕・昇格。朝の確認では、🔴・🆕・3日以上続く ⚠️ を読んで報告する（CLAUDE_CODE_START.md「毎朝の確認」）",
-  "last_run": "2026-12-31",
+  "last_run": "2027-01-01",
   "overall": 2,
   "problems": {
     "H": {
@@ -8,7 +8,7 @@
       "text": "beta未登録(1件): FIG",
       "severity": 2,
       "first_seen": "2026-12-27",
-      "streak_days": 5,
+      "streak_days": 6,
       "new": false,
       "escalated": true,
       "acknowledged": false
@@ -18,7 +18,7 @@
       "text": "tag_switch SNOW stockholders_equity StockholdersEquity→StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest-MinorityInterest",
       "severity": 2,
       "first_seen": "2026-12-25",
-      "streak_days": 7,
+      "streak_days": 8,
       "new": false,
       "escalated": true,
       "acknowledged": false
@@ -28,7 +28,7 @@
       "text": "tag_gap TEAM short_term_investments",
       "severity": 2,
       "first_seen": "2026-12-25",
-      "streak_days": 7,
+      "streak_days": 8,
       "new": false,
       "escalated": true,
       "acknowledged": false
@@ -38,18 +38,18 @@
       "text": "tag_switch UBER short_term_debt ShortTermBorrowings→CommercialPaper",
       "severity": 2,
       "first_seen": "2026-12-26",
-      "streak_days": 6,
+      "streak_days": 7,
       "new": false,
       "escalated": true,
       "acknowledged": false
     },
     "Q": {
       "item": "Q",
-      "text": "MarketPulse古い: WTI原油(2026-12-29<2026-12-30)・金（GOLD）(2026-12-29<2026-12-30)",
+      "text": "MarketPulse古い: WTI原油(2026-12-29<2026-12-31)・金（GOLD）(2026-12-29<2026-12-31)",
       "severity": 1,
       "first_seen": "2026-12-31",
-      "streak_days": 1,
-      "new": true,
+      "streak_days": 2,
+      "new": false,
       "escalated": false,
       "acknowledged": false
     },
@@ -58,7 +58,7 @@
       "text": "FIG の 10-K・10-Q の保存が無い",
       "severity": 2,
       "first_seen": "2026-12-25",
-      "streak_days": 7,
+      "streak_days": 8,
       "new": false,
       "escalated": true,
       "acknowledged": false
@@ -68,7 +68,7 @@
       "text": "FIG の印のファイルが無い",
       "severity": 2,
       "first_seen": "2026-12-25",
-      "streak_days": 7,
+      "streak_days": 8,
       "new": false,
       "escalated": true,
       "acknowledged": false
@@ -394,6 +394,19 @@
     },
     {
       "date": "2026-12-31",
+      "overall": 2,
+      "keys": {
+        "H": 1,
+        "P:tag_switch:SNOW:stockholders_equity StockholdersEquity→StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest-MinorityInterest": 1,
+        "P:tag_gap:TEAM:short_term_investments": 1,
+        "P:tag_switch:UBER:short_term_debt ShortTermBorrowings→CommercialPaper": 1,
+        "Q": 1,
+        "T": 1,
+        "U": 1
+      }
+    },
+    {
+      "date": "2027-01-01",
       "overall": 2,
       "keys": {
         "H": 1,
